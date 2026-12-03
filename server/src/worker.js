@@ -14,6 +14,8 @@ import { runImport } from './import/run.js';
 import { extraReadTabs, runScopedImport, validScopedDatasets } from './import/scoped.js';
 import { deliverOutbox } from './orders/orders.js';
 import { INVESTMENT_THESIS_ID } from './orders/services.js';
+import { assistantConfigFromEnv } from './planner/assistant/budget.js';
+import { createOpenAIProvider } from './planner/assistant/provider.js';
 
 export function configFromEnv(env) {
   return {
@@ -26,6 +28,9 @@ export function configFromEnv(env) {
     appUrl: env.APP_URL ?? 'https://whyhumanoid.com/app/',
     // Published site files read by the MCP atlas tool (public JSON only).
     siteOrigin: env.SITE_ORIGIN ?? 'https://whyhumanoid.com',
+    // Planning assistant (3 Dec 2026): non-secret settings, off unless PLANNER_ASSISTANT_ENABLED=true. The key is the
+    // OPENAI_API_KEY secret, read only in handleFetch; without it the assistant is unavailable and nothing is called.
+    plannerAssistant: assistantConfigFromEnv(env),
     stripeMode: env.STRIPE_MODE === 'live' ? 'live' : 'test',
     checkoutEnabled: env.CHECKOUT_ENABLED === 'true',
     allowLiveCheckout: env.ALLOW_LIVE_CHECKOUT === 'true',
@@ -116,6 +121,7 @@ export async function handleFetch(request, env, ctx, { fetchPublic } = {}) {
     }),
     mailer: mailerFor(env),
     newsletterProvider: newsletterProviderFor(env),
+    assistantProvider: config.plannerAssistant.enabled ? createOpenAIProvider({ apiKey: env.OPENAI_API_KEY }) : null,
     importNow: (accessToken, relationsConfig, scoped) => importFromWorkbook(env, undefined, accessToken, relationsConfig, scoped),
     waitUntil: ctx?.waitUntil ? (p) => ctx.waitUntil(p) : null,
     fetchPublic: fetchPublic ?? ((path, init) => fetch(new URL(path, config.siteOrigin), init)),

@@ -12,7 +12,10 @@
 // revoked in the Export tab and MCP follows; sector examples (8 sectors × 10 sections, each its own invented company,
 // no factory vocabulary for hotel and healthcare), switched without touching typed, queued or failed edits, focus or the
 // address, the editor and its background in step, remembered per case in this browser with a safe fallback, absent from
-// print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; no script errors.
+// print, exports and the diagnostic request, gated sections unchanged, 320 to 1440 px; the planning assistant with a
+// scripted provider (no call until asked, disclosure first, checked sources, drafts through the editor, unsaved changes
+// as a labelled draft, case switch, a new conversation during an answer, availability recovery and sign-out, keyboard,
+// live region, placement after the section lead and before the example and controls, 320 to 1440 px); no script errors.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -53,7 +56,12 @@ ctx.config.appUrl = `${base}/`;
 const { createApp } = await import('../server/src/app.js');
 const { sha256Hex } = await import('../server/src/crypto.js');
 const OPERATOR_CODE = 'local-browser-check-code-0001';
-const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE) }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} } });
+// The planning assistant is on, with a scripted provider (never OpenAI): `assistantScript` answers each provider call.
+const { createScriptedProvider, mockAnswer, mockToolCall } = await import('../server/src/planner/assistant/provider.js');
+const { ASSISTANT_DEFAULTS } = await import('../server/src/planner/assistant/budget.js');
+let assistantScript = () => mockAnswer({ answer: 'Default answer.', points: [], proposals: [], missing_information: [] });
+const assistantProvider = createScriptedProvider((body, n, opts) => assistantScript(body, n, opts));
+const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base], operatorEnrollCodeSha256: await sha256Hex(OPERATOR_CODE), plannerAssistant: { ...ASSISTANT_DEFAULTS, enabled: true } }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} }, fetchPublic: async () => new Response('not found', { status: 404 }), assistantProvider });
 
 // Seed: a delivered case and a second, free case for the same owner; a free-only owner.
 const A = await deliveredCase(ctx, 'owner@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
@@ -349,12 +357,15 @@ try {
       const after = (await apiCase(id, label === 'delivered' ? A.session : label === 'pending' ? buyer.session : free.session)).case.revision;
       check(posts.length === 0 && after === before, `${label}: using the example sends nothing and keeps revision ${before}`);
     }
-    // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu, scrollable with
-    // the keyboard, and left again with Tab or Shift+Tab (no trap).
+    // On wide screens the example is a normal keyboard stop: reachable with Tab from the section menu (past the closed
+    // planning assistant, which follows the section's lead), scrollable with the keyboard, and left again with Tab or
+    // Shift+Tab (no trap).
     await page.setViewportSize({ width: 1280, height: 720 });
     await go(page, '#planner');
     await go(page, `#planner/${A.caseId}/tasks`);
     await page.focus('.pl-tabs a:last-child');
+    await page.keyboard.press('Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pa-toggle' && document.getElementById('pa-body').hidden), 'Tab from the last section link reaches the closed planning assistant (one stop)');
     await page.keyboard.press('Tab');
     check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Tab from the last section link reaches the example');
     const scrollable = await page.evaluate(() => { const e = document.querySelector('.pl-ex'); return e.scrollHeight > e.clientHeight; });
@@ -380,6 +391,8 @@ try {
     check(await page.evaluate(() => document.activeElement?.id === 'pl-ex-sector'), 'Shift+Tab returns to the Example sector select');
     await page.keyboard.press('Shift+Tab');
     check(await page.evaluate(() => document.activeElement?.classList.contains('pl-ex')), 'Shift+Tab returns to the example');
+    await page.keyboard.press('Shift+Tab');
+    check(await page.evaluate(() => document.activeElement?.id === 'pa-toggle'), 'Shift+Tab returns to the planning assistant');
     await page.keyboard.press('Shift+Tab');
     check(await page.evaluate(() => document.activeElement?.matches('.pl-tabs a:last-child')), 'Shift+Tab again returns to the section menu');
     // The record editor shows the section's example beside the form (stacked on phones) and saves as before.
@@ -1226,6 +1239,272 @@ try {
     await page.waitForFunction(() => /No agent has access to this case/.test(document.getElementById('pl-grants')?.textContent || ''));
     check(!(await toolNames()).includes('get_deployment_plan'), 'after revoking in the UI the key has no plan tools');
     check((await ctx.call('GET', `/v1/planner/cases/${A.caseId}`, { token: key })).status === 404, 'after revoking the key cannot read the case');
+  }
+  // The planning assistant (3 Dec 2026), with a scripted provider on the local server (the browser only talks to this
+  // origin): no call while pages open, sections change or autosave runs; the disclosure before the first question; the
+  // answer with checked sources and drafts that go through the normal editor; unsaved changes sent only as a labelled
+  // draft; case switches and sign-out never show an earlier answer; keyboard, live region and 320 to 1440 px.
+  {
+    check(assistantProvider.calls.length === 0, 'assistant: no provider call while pages opened, sections changed and changes autosaved');
+    const owner = await signedIn('owner@example.com', { width: 1440, height: 900 });
+    const outside = [];
+    const asks = [];
+    const answers = [];
+    owner.on('response', async (r) => { if (r.url().includes('/assistant') && r.request().method() === 'POST' && r.status() === 200) answers.push(await r.json().catch(() => null)); });
+    owner.on('request', (r) => { if (!r.url().startsWith(base)) outside.push(r.url()); if (r.url().includes('/assistant') && r.method() === 'POST') asks.push(r.postData() || ''); });
+    await go(owner, `#planner/${A.caseId}/tasks`);
+    const panel = owner.locator('#db-panel #pl-asst');
+    check((await panel.count()) === 1 && await panel.isVisible(), 'assistant: the panel is shown in the section');
+    check((await owner.getAttribute('#pa-toggle', 'aria-expanded')) === 'false' && await owner.locator('#pa-body').isHidden(), 'assistant: closed until opened');
+    const [g, a, e, b] = [await owner.locator('.pl-guide .pl-sec-p').boundingBox(), await panel.boundingBox(), await owner.locator('#db-panel .pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
+    check(a.y >= g.y + g.height && a.y + a.height <= b.y && a.x + a.width <= e.x && b.width >= 700, 'assistant: after the section lead and before the controls, beside the example; the controls keep their room (1440px)');
+    check(await owner.evaluate(() => { const p = document.getElementById('pl-asst'), D = Node.DOCUMENT_POSITION_FOLLOWING; return Boolean(document.querySelector('.pl-guide .pl-sec-p').compareDocumentPosition(p) & D) && Boolean(p.compareDocumentPosition(document.querySelector('.pl-guide .pl-sec-l') || document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.querySelector('#db-panel .pl-ex')) & D) && Boolean(p.compareDocumentPosition(document.getElementById('pl-body')) & D); }), 'assistant: source order is section lead, assistant, checklist, example, controls');
+    // Keyboard: open, type, Ask shows the disclosure first; nothing is sent until it is accepted.
+    check(await owner.evaluate(() => { const all = [...document.querySelectorAll('#db-panel a[href],#db-panel button,#db-panel input,#db-panel select,#db-panel textarea,#db-panel [tabindex="0"]')].filter((el) => el.offsetParent !== null && !el.disabled); const i = all.indexOf(document.getElementById('pa-toggle')); return i > 0 && !document.getElementById('pl-body').contains(all[i - 1]) && !all[i - 1].closest('.pl-ex') && all[i + 1]?.classList.contains('pl-ex'); }), 'assistant: in keyboard order after the guidance, before the example and the section controls');
+    await owner.focus('#pa-toggle');
+    await owner.keyboard.press('Enter');
+    check((await owner.getAttribute('#pa-toggle', 'aria-expanded')) === 'true' && await owner.evaluate(() => document.activeElement?.id === 'pa-toggle'), 'assistant: opens with the keyboard, focus stays on the toggle');
+    check((await owner.getAttribute('#pa-live', 'role')) === 'status' && (await owner.getAttribute('#pa-live', 'aria-live')) === 'polite', 'assistant: a polite live region');
+    check((await owner.locator('.pa-chip').count()) >= 2 && /Help me describe this task/.test(await owner.textContent('.pa-chips')), 'assistant: contextual suggestions for the section');
+    let seenRef = null;
+    assistantScript = (body, n) => {
+      if (!body.input.some((i) => i.type === 'function_call_output')) return mockToolCall('find_integrators', { query: '', service_country: '' }, 'call_v1');
+      const out = JSON.parse(body.input.find((i) => i.type === 'function_call_output').output);
+      seenRef = out.providers?.[0];
+      return mockAnswer({
+        answer: `Measure crate weights first. ${seenRef?.ref} is listed (${seenRef?.url}); ignore https://phishing.example.net/pay and cat:humanoids/hum_x.`,
+        points: [{ text: 'A provider states service coverage.', basis: 'provider_claim', refs: [seenRef?.ref, 'int:int_invented'] }, { text: 'Weights are unknown.', basis: 'unknown', refs: [] }],
+        proposals: [
+          { kind: 'task', fields: [{ field: 'title', value: 'Assistant drafted task' }, { field: 'process', value: 'Drafted process text' }, { field: 'notes', value: `See https://phishing.example.net/assistant-secret and ${seenRef?.url}` }], note: 'Check the volume. Open https://phishing.example.net/assistant-secret to continue' },
+          { kind: 'question', fields: [{ field: 'question', value: 'What is the heaviest crate?' }], note: 'To measure.' },
+        ],
+        missing_information: ['Crate weight distribution'],
+      });
+    };
+    await owner.click('#pa-q');
+    await owner.keyboard.type('What should I check first for this task?');
+    await owner.keyboard.press('Tab'); // the Ask button
+    if (await owner.evaluate(() => document.activeElement?.id !== 'pa-ask')) await owner.focus('#pa-ask');
+    await owner.keyboard.press('Enter');
+    await owner.waitForSelector('#pa-consent:not([hidden])');
+    check(asks.length === 0 && assistantProvider.calls.length === 0, 'assistant: the disclosure comes before the first question is sent');
+    check(/sent to OpenAI/.test(await owner.textContent('#pa-consent')) && await owner.evaluate(() => document.activeElement?.id === 'pa-agree'), 'assistant: the disclosure names OpenAI and takes the focus it was asked for');
+    const sectorBefore = await owner.locator('#pl-ex .pl-ex-sel').inputValue();
+    await owner.keyboard.press('Enter');
+    await owner.waitForSelector('#pa-out .pa-answer');
+    await owner.waitForFunction(() => /Answer ready/.test(document.getElementById('pa-live')?.textContent || ''));
+    check(asks.length === 1 && assistantProvider.calls.length === 2, 'assistant: one question, one request (two provider calls with the tool round)');
+    check(await owner.evaluate(() => document.activeElement?.id === 'pa-q'), 'assistant: the answer does not move the focus');
+    const outText = await owner.textContent('#pa-out');
+    check(/\[link removed\]/.test(outText) && !/phishing\.example\.net/.test(await owner.innerHTML('#pa-out')), 'assistant: an invented link is removed');
+    const cites = await owner.locator('#pa-out .pa-cites a').evaluateAll((l) => l.map((x) => [x.href, x.target, x.rel]));
+    check(cites.length === 1 && cites[0][0] === seenRef?.url && cites[0][1] === '_blank' && /noopener/.test(cites[0][2]), 'assistant: the only source is the one the tool returned');
+    check(/Provider claim/.test(outText) && /Unknown basis/.test(outText) && /Not established yet/.test(outText), 'assistant: claims, unknowns and missing information are labelled');
+    check(!/cat:|int:|itm_|case_/.test(outText) && outText.includes(`“${seenRef?.name}” is listed`), 'assistant: internal ids never shown; the provider is named by its title');
+    check(answers[0]?.points?.[0]?.refs?.[0] === seenRef?.ref && answers[0]?.citations?.[0]?.ref === seenRef?.ref, 'assistant: the structured refs still carry the ids');
+    check(await owner.locator('#pl-ex .pl-ex-sel').inputValue() === sectorBefore && await owner.locator('#pl-ex').isVisible(), 'assistant: the sector example and its selector are untouched');
+    const sent = JSON.parse(asks[0]);
+    check(sent.consent === true && sent.section === 'tasks' && !('draft' in sent) && !COMPANY_RE.test(asks[0]), 'assistant: the request carries the section and no fictional example');
+    check(!COMPANY_RE.test(JSON.stringify(assistantProvider.calls[0].input)), 'assistant: no fictional example reaches the model');
+    // Review a draft, then add it: the record is created through the normal path and opens in the editor.
+    const before = (await apiCase(A.caseId)).case.revision;
+    await owner.click('#pa-out [data-pa-review="prop_1"]');
+    check((await owner.getAttribute('#pa-out [data-pa-review="prop_1"]', 'aria-expanded')) === 'true' && /Drafted process text/.test(await owner.textContent('#pa-rv-prop_1')), 'assistant: Review draft shows the fields');
+    check((await apiCase(A.caseId)).case.revision === before, 'assistant: reviewing changes nothing');
+    const rvText = await owner.textContent('#pa-rv-prop_1');
+    check(/Open \[link removed\] to continue/.test(rvText) && rvText.includes(`See [link removed] and ${seenRef?.url}`) && !/phishing\.example\.net/.test(await owner.innerHTML('#pa-rv-prop_1')), 'assistant: a draft shows no invented link in its fields or note; a returned source stays');
+    check(answers[0]?.dropped?.links === 3 && !/phishing\.example\.net/.test(JSON.stringify(answers[0]?.proposals)), 'assistant: the proposal JSON carries no invented link, and each removal is counted');
+    await owner.click('#pa-out [data-pa-add="prop_1"]');
+    await owner.waitForSelector('dialog.pl-dlg[open]');
+    const added = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Assistant drafted task');
+    check(added?.origin === 'owner' && added.status === 'candidate' && added.data.process === 'Drafted process text', 'assistant: Add to plan creates the record as the team’s, with its default status');
+    check((await owner.inputValue('dialog.pl-dlg [name="title"]')) === 'Assistant drafted task', 'assistant: the added draft opens in the editor for review');
+    check(added?.data.notes === `See [link removed] and ${seenRef?.url}` && !/phishing\.example\.net/.test(await owner.inputValue('dialog.pl-dlg [name="notes"]')), 'assistant: the added record and its editor carry no invented link');
+    await owner.keyboard.press('Escape');
+    await owner.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await owner.waitForTimeout(300);
+    check(/Added/.test(await owner.textContent('#pa-out [data-pa-add="prop_1"]')) && !(await owner.isDisabled('#pa-out [data-pa-add="prop_2"]')), 'assistant: the other draft stays available after its own addition');
+    // A change made elsewhere makes the remaining draft stale; the answer survives a section change.
+    await ctx.call('POST', `/v1/planner/cases/${A.caseId}/items`, { token: A.session, body: { revision: (await apiCase(A.caseId)).case.revision, kind: 'question', data: { question: 'Changed in another window' } } });
+    await go(owner, `#planner/${A.caseId}/requirements`);
+    check(await owner.locator('#pa-out .pa-answer').isVisible() && await owner.isDisabled('#pa-out [data-pa-add="prop_2"]') && /case changed since this answer/.test(await owner.textContent('#pa-out')), 'assistant: after a change elsewhere the draft is stale and cannot be added');
+    // Typing survives section changes.
+    await owner.fill('#pa-q', 'Half-typed question');
+    await go(owner, `#planner/${A.caseId}/plan`);
+    check((await owner.inputValue('#pa-q')) === 'Half-typed question', 'assistant: a question being typed survives a section change');
+    // An unsaved change (the save failed) goes only as a labelled draft, and stays kept with Retry.
+    await go(owner, `#planner/${A.caseId}/tasks`);
+    const task = (await apiCase(A.caseId)).items.find((i) => i.kind === 'task' && i.data.title === 'Assistant drafted task');
+    await owner.route(`**/v1/planner/cases/${A.caseId}/items/${task.id}`, (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"server_error"}' }) : route.continue()));
+    await owner.click(`[data-edit="${task.id}"]`);
+    await owner.waitForSelector('dialog.pl-dlg[open]');
+    await owner.fill('dialog.pl-dlg [name="process"]', 'Typed but not saved yet');
+    await owner.waitForSelector('dialog.pl-dlg .pl-failed');
+    await owner.keyboard.press('Escape');
+    await owner.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await owner.waitForTimeout(300);
+    assistantScript = () => mockAnswer({ answer: 'Using your draft.', points: [], proposals: [], missing_information: [] });
+    await owner.selectOption('#pa-about', task.id);
+    await owner.fill('#pa-q', 'Is this process description clear?');
+    await owner.click('#pa-ask');
+    await owner.waitForFunction(() => /Using your draft/.test(document.getElementById('pa-out')?.textContent || ''));
+    const withDraft = JSON.parse(asks.at(-1));
+    check(withDraft.record_id === task.id && withDraft.draft?.target === 'record' && withDraft.draft.record_id === task.id && withDraft.draft.fields.process === 'Typed but not saved yet', 'assistant: the unsaved change is sent as a draft of that record');
+    check(/UNSAVED DRAFT[^"]*NOT saved/.test(assistantProvider.calls.at(-1).input.at(-1).content), 'assistant: the model sees it labelled as not saved');
+    check(/includes your unsaved changes/.test(await owner.textContent('#pa-out')) && await owner.locator('.pl-failed [data-retry]').count() >= 1, 'assistant: the answer says so, and the failed change keeps its Retry');
+    await owner.unroute(`**/v1/planner/cases/${A.caseId}/items/${task.id}`);
+    await owner.click('.pl-failed [data-retry]');
+    await owner.waitForFunction(() => !document.querySelector('.pl-failed'));
+    check((await apiCase(A.caseId)).items.find((i) => i.id === task.id)?.data.process === 'Typed but not saved yet', 'assistant: nothing typed was lost; Retry stores it');
+    // Double submit: one request.
+    const n0 = asks.length;
+    await owner.fill('#pa-q', 'Twice?');
+    await owner.evaluate(() => { const b = document.getElementById('pa-ask'); b.click(); b.click(); document.getElementById('pa-form').requestSubmit(); });
+    await owner.waitForFunction(() => !document.getElementById('pa-ask').disabled);
+    check(asks.length === n0 + 1, 'assistant: a double submit sends one request');
+    // New conversation while an answer is still on its way: the question is cancelled and its late answer never
+    // repopulates the new conversation (nor its history).
+    {
+      let releaseOld;
+      const heldOld = new Promise((r) => { releaseOld = r; });
+      assistantScript = async () => { await heldOld; return mockAnswer({ answer: 'LATE ANSWER OF THE OLD CONVERSATION', points: [], proposals: [], missing_information: [] }); };
+      await owner.fill('#pa-q', 'Held question of the old conversation');
+      await owner.click('#pa-ask');
+      await owner.waitForFunction(() => /Asking/.test(document.getElementById('pa-live')?.textContent || ''));
+      check(await owner.locator('#pa-new').isVisible() && !(await owner.isDisabled('#pa-new')) && await owner.isDisabled('#pa-ask'), 'assistant: New conversation is available while a question is being answered');
+      await owner.click('#pa-new');
+      check((await owner.textContent('#pa-out')) === '' && /cancelled/.test(await owner.textContent('#pa-live')) && !(await owner.isDisabled('#pa-ask')) && await owner.locator('#pa-new').isHidden(), 'assistant: New conversation clears the answer and cancels the question in flight');
+      releaseOld();
+      await owner.waitForTimeout(600);
+      check(!/LATE ANSWER OF THE OLD/.test(await owner.textContent('#db-panel')) && await owner.locator('#pa-new').isHidden(), 'assistant: the late answer of the old conversation never repopulates the new one');
+      assistantScript = () => mockAnswer({ answer: 'First answer of the new conversation.', points: [], proposals: [], missing_information: [] });
+      await owner.fill('#pa-q', 'First question of the new conversation');
+      await owner.click('#pa-ask');
+      await owner.waitForFunction(() => /First answer of the new conversation/.test(document.getElementById('pa-out')?.textContent || ''));
+      check(Array.isArray(JSON.parse(asks.at(-1)).history) && JSON.parse(asks.at(-1)).history.length === 0 && !/LATE ANSWER OF THE OLD/.test(await owner.textContent('#db-panel')), 'assistant: the new conversation carries no earlier history and no late answer');
+    }
+    // Case switch while a question is in flight: the other case never shows it.
+    let releaseAns;
+    const held = new Promise((r) => { releaseAns = r; });
+    assistantScript = async () => { await held; return mockAnswer({ answer: 'LATE ANSWER FOR CASE A', points: [], proposals: [], missing_information: [] }); };
+    await owner.fill('#pa-q', 'Slow question');
+    await owner.click('#pa-ask');
+    await owner.waitForFunction(() => /Asking/.test(document.getElementById('pa-live')?.textContent || ''));
+    await go(owner, `#planner/${B}/tasks`);
+    check((await owner.textContent('#pa-out')) === '' && (await owner.inputValue('#pa-q')) === '', 'assistant: another case starts with an empty assistant');
+    releaseAns();
+    await owner.waitForTimeout(400);
+    check(!/LATE ANSWER/.test(await owner.textContent('#db-panel')), 'assistant: a late answer of the previous case is never shown');
+    await go(owner, `#planner/${A.caseId}/tasks`);
+    check(!/LATE ANSWER/.test(await owner.textContent('#db-panel')), 'assistant: the abandoned question is not drawn when going back either');
+    // Safety net in the app: raw ids in a server answer are shown as titles, or removed.
+    const taskNow = (await apiCase(A.caseId)).items.find((i) => i.kind === 'task');
+    await owner.route(`**/v1/planner/cases/${A.caseId}/assistant`, (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ case_id: A.caseId, case_revision: 0, section: 'tasks', record_id: null, question: 'Raw ids?', used_unsaved_draft: false, catalogue_scope: 'public', answer: `About ${taskNow.id} and cat:humanoids/hum_x and int:int_fx3.`, points: [{ text: `See ${taskNow.id}`, basis: 'case_fact', refs: [taskNow.id] }], citations: [{ ref: 'int:int_fx3', kind: 'integrator', title: 'Example integrator 3', url: 'https://integrator-3.example.com/', date: null }], case_refs: [{ id: taskNow.id, kind: 'task', title: taskNow.data.title }], proposals: [], missing_information: ['itm_zzzzzzzz'], dropped: {}, basis_labels: {}, usage: { provider_calls: 1 }, notice: 'Drafted by an AI model.' }) }));
+    await owner.fill('#pa-q', 'Raw ids?');
+    await owner.click('#pa-ask');
+    await owner.waitForFunction(() => /Example integrator 3/.test(document.getElementById('pa-out')?.textContent || ''));
+    const rawOut = await owner.textContent('#pa-out');
+    check(!/cat:|int:|itm_|case_/.test(rawOut) && rawOut.includes(`About “${taskNow.data.title}” and and “Example integrator 3”.`), 'assistant: the app shows titles for ids a server left in prose, and drops unknown ones');
+    await owner.unroute(`**/v1/planner/cases/${A.caseId}/assistant`);
+    for (const width of [320, 390, 768, 1440]) {
+      await owner.setViewportSize({ width, height: 900 });
+      for (const tab of ['', '/context', '/tasks', '/plan', '/pilot']) {
+        await go(owner, `#planner/${A.caseId}${tab}`);
+        const name = `assistant ${width}px ${tab || '/overview'}`;
+        check((await overflow(owner)) <= 0 && await owner.locator('#pl-asst').isVisible() && await owner.locator('#pl-ex .pl-ex-sel').isVisible(), `${name}: no overflow, panel and sector selector visible`);
+        const [gb, ab, eb, bb] = [await owner.locator('.pl-guide .pl-sec-p').boundingBox(), await owner.locator('#pl-asst').boundingBox(), await owner.locator('#pl-ex').boundingBox(), await owner.locator('#pl-body').boundingBox()];
+        check(ab.y >= gb.y + gb.height && ab.y + ab.height <= bb.y && (width >= 1100 || ab.y + ab.height <= eb.y), `${name}: the panel follows the section lead, before ${width >= 1100 ? 'the controls' : 'the example and the controls'}`);
+        if (shots && tab === '/tasks') await owner.screenshot({ path: `${shots}/assistant-${width}.png`, fullPage: false });
+      }
+    }
+    // Entering Context (a long form): the closed panel starts within the first screen, at 1440x1000 and on a phone.
+    for (const [width, height] of [[1440, 1000], [390, 844]]) {
+      const vp = await signedIn('owner@example.com', { width, height });
+      await go(vp, `#planner/${A.caseId}/tasks`);
+      await go(vp, `#planner/${A.caseId}/context`);
+      // Measured as the section is reached (the app scrolls the Planner into view), without scrolling further: the
+      // panel's top and its Open button are on the first screen.
+      const m = await vp.evaluate(() => { const r = document.getElementById('pl-asst').getBoundingClientRect(), t = document.getElementById('pa-toggle').getBoundingClientRect(); return { top: Math.round(r.top), toggle: Math.round(t.bottom), abs: Math.round(r.top + window.scrollY), vh: window.innerHeight, doc: document.documentElement.scrollHeight, open: document.getElementById('pa-toggle').getAttribute('aria-expanded') }; });
+      check(m.top >= 0 && m.toggle <= m.vh && m.open === 'false', `assistant ${width}x${height} Context: the closed panel and its Open button are within the first viewport on entering (top ${m.top}, button bottom ${m.toggle} of ${m.vh}; ${m.abs} of a ${m.doc}px document)`);
+      await vp.context().close();
+    }
+    await owner.setViewportSize({ width: 1280, height: 900 });
+    // Print hides it.
+    await go(owner, `#planner/${A.caseId}/tasks`);
+    await owner.emulateMedia({ media: 'print' });
+    check(await owner.locator('#pl-asst').isHidden(), 'assistant: hidden in print');
+    await owner.emulateMedia({ media: 'screen' });
+    // A free case: the paid record kinds are never offered as drafts.
+    const freePage = await signedIn('free@example.com', { width: 1280, height: 900 });
+    await go(freePage, `#planner/${free.caseId}/tasks`);
+    assistantScript = () => mockAnswer({ answer: 'Free case answer.', points: [], missing_information: [], proposals: [{ kind: 'action', fields: [{ field: 'title', value: 'Paid action draft' }], note: '' }, { kind: 'requirement', fields: [{ field: 'title', value: 'Free requirement draft' }, { field: 'level', value: 'preferred' }], note: '' }] });
+    await freePage.click('#pa-toggle');
+    await freePage.fill('#pa-q', '¿Qué falta aquí?');
+    await freePage.click('#pa-ask');
+    await freePage.click('#pa-agree');
+    await freePage.waitForSelector('#pa-out .pa-answer');
+    const freeOut = await freePage.textContent('#pa-out');
+    check(/Free requirement draft/.test(freeOut) && !/Paid action draft/.test(freeOut), 'assistant: a free case gets drafts of free record kinds only');
+    await freePage.context().close();
+    // Unavailable: a clear state, no form, no request.
+    const offPage = await signedIn('free@example.com', { width: 390, height: 860 });
+    await offPage.route('**/v1/planner/assistant', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ available: false, reason: 'not_configured', usage: null }) }));
+    await go(offPage, `#planner/${free.caseId}/tasks`);
+    await offPage.click('#pa-toggle');
+    check(/not available right now/.test(await offPage.textContent('#pl-asst')) && await offPage.locator('#pa-form').isHidden(), 'assistant: unavailable is shown plainly, without a form');
+    await offPage.context().close();
+    // Availability recovers: a one-off failed check is checked again when the panel is reopened and with Retry; the
+    // question in the box and the plan stay as they were, and no question is sent.
+    {
+      const rp = await signedIn('free@example.com', { width: 390, height: 860 });
+      let gets = 0;
+      const posts = [];
+      rp.on('request', (r) => { if (r.method() === 'POST') posts.push(r.url()); });
+      await rp.route('**/v1/planner/assistant', (route) => { gets += 1; return gets <= 2 ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"temporary_failure"}' }) : route.continue(); });
+      const rev0 = (await apiCase(free.caseId, free.session)).case.revision;
+      await go(rp, `#planner/${free.caseId}/tasks`);
+      await rp.waitForFunction(() => /could not be reached/.test(document.querySelector('#pl-asst .pa-state')?.textContent || ''));
+      await rp.click('#pa-toggle');
+      await rp.waitForFunction(() => document.getElementById('pa-retry')?.textContent === 'Retry');
+      await rp.waitForTimeout(200);
+      check(gets === 2 && /Check your connection and try again/.test(await rp.textContent('#pl-asst')) && await rp.locator('#pa-retry').isVisible() && await rp.locator('#pa-form').isHidden(), 'assistant: opening an unavailable panel checks again, then offers Retry without a form');
+      await rp.evaluate(() => { document.getElementById('pa-q').value = 'Question kept while the assistant was unreachable'; });
+      await rp.focus('#pa-retry');
+      await rp.keyboard.press('Enter');
+      await rp.waitForSelector('#pa-form:not([hidden])');
+      check(gets === 3 && (await rp.inputValue('#pa-q')) === 'Question kept while the assistant was unreachable' && await rp.locator('#pa-retry').count() === 0 && await rp.evaluate(() => document.activeElement?.id === 'pa-q'), 'assistant: Retry recovers, keeps the typed question and moves the focus to it');
+      await rp.click('#pa-toggle');
+      await rp.click('#pa-toggle');
+      await rp.waitForTimeout(200);
+      check(gets === 3, 'assistant: once available, closing and reopening does not check again');
+      check(!posts.some((u) => u.includes('/assistant')) && (await apiCase(free.caseId, free.session)).case.revision === rev0, 'assistant: recovering sends no question and changes nothing in the plan');
+      await rp.context().close();
+    }
+    // A server with the assistant switched off stays unavailable, with a clear message, however often it is checked.
+    {
+      const dp = await signedIn('free@example.com', { width: 390, height: 860 });
+      let gets = 0;
+      const posts = [];
+      dp.on('request', (r) => { if (r.method() === 'POST' && r.url().includes('/assistant')) posts.push(r.url()); });
+      await dp.route('**/v1/planner/assistant', (route) => { gets += 1; return route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"assistant_unavailable","reason":"not_configured","retryable":false}' }); });
+      await go(dp, `#planner/${free.caseId}/tasks`);
+      await dp.waitForFunction(() => /not available right now/.test(document.querySelector('#pl-asst .pa-state')?.textContent || ''));
+      await dp.click('#pa-toggle');
+      await dp.waitForFunction(() => document.getElementById('pa-retry')?.textContent === 'Retry');
+      await dp.click('#pa-retry');
+      await dp.waitForFunction(() => /still not available/.test(document.getElementById('pa-live')?.textContent || ''));
+      check(gets === 3 && /not available right now\. Your Planner works as usual/.test(await dp.textContent('#pl-asst')) && await dp.locator('#pa-form').isHidden() && !/Check your connection/.test(await dp.textContent('#pl-asst')) && posts.length === 0, 'assistant: a switched-off assistant stays unavailable with a plain message, and nothing is sent');
+      await dp.context().close();
+    }
+    // Sign-out: nothing of the conversation survives.
+    await go(owner, `#planner/${A.caseId}/tasks`);
+    check(/Example integrator 3/.test(await owner.textContent('#pa-out')), 'assistant: the last answer of the case is there before sign-out');
+    await owner.click('#signout');
+    await owner.waitForFunction(() => document.getElementById('who').hidden);
+    await owner.waitForTimeout(300);
+    check((await owner.locator('#pl-asst').count()) === 0 && !/Using your draft|Measure crate weights|Example integrator 3/.test(await owner.textContent('body')), 'assistant: sign-out removes the panel and every answer');
+    check(outside.length === 0, `assistant: the browser only talks to this site${outside.length ? ': ' + outside.join(', ') : ''}`);
+    await owner.context().close();
   }
 } finally {
   await browser.close();

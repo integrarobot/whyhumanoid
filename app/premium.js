@@ -2145,6 +2145,304 @@
     return `<ul class="pl-list">${items.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus(kind, i.status))}${cols ? ' · ' + cols(i) : ''}</span></li>`).join('')}</ul>`;
   }
 
+  // ---- Planning assistant (3 Dec 2026, server/src/planner/assistant/) ---------------------------------------------------
+  // One compact panel in the guidance of each section, right after its lead and before its checklist, the fictional
+  // example and the real Planner controls (so help is found at the start of the step), kept as the same element while the sections of a case are redrawn, so a
+  // question being typed, the focus and the last answer survive every redraw. Nothing is sent until the person presses
+  // Ask, and only after the disclosure has been accepted once in this page; opening the page, choosing a section and
+  // autosave never call it. Before a question the case's pending changes are sent and awaited; a change that could not be
+  // saved goes only as a draft explicitly labelled unsaved. The fictional examples (.pl-ex) are never read. The short
+  // conversation is held in memory per account and case only (never in storage), dropped on sign-out, and an answer that
+  // arrives after the case, the account or the session changed is discarded. Proposals are drafts: "Add to plan" creates
+  // the record through the normal revision path and opens it in the editor for review; nothing is changed automatically.
+  const PA = { node: null, caseId: null, who: null, gen: 0, ctrl: null, busy: false, open: false, consented: false, status: null, statusFor: null, statusLoading: null, threads: new Map(), answers: new Map(), tab: null, recordId: '', pending: null };
+  const PA_CHIPS = { overview: ['missing', 'options'], context: ['missing'], tasks: ['describe_task', 'missing', 'options'], requirements: ['missing', 'options'], diagnostic: ['missing'], plan: ['missing', 'options'], options: ['options', 'missing'], pilot: ['pilot_criteria', 'missing'], history: ['missing'], export: ['missing'] };
+  const PA_CHIP_TEXT = { missing: 'What is missing here?', describe_task: 'Help me describe this task', options: 'Which options should I investigate?', pilot_criteria: 'Help me define pilot acceptance criteria' };
+  const PA_KINDS = { tasks: ['task'], requirements: ['requirement'], diagnostic: ['task', 'requirement', 'question'], plan: ['action', 'milestone'], options: ['option', 'assumption', 'scenario'], pilot: ['pilot', 'decision'] };
+  const PA_BASIS = { case_fact: 'From your case', catalogue_record: 'Catalogue record (claim as recorded)', provider_claim: 'Provider claim', scenario: 'Scenario', assumption: 'Assumption', general_advice: 'General advice', unknown: 'Unknown basis' };
+  const PA_DISCLOSURE = 'Your question, the relevant information of this case (context, records and the section you are in) and any unsaved change you include are sent to OpenAI to prepare the answer. Nothing is sent until you press Ask. Answers are drafts to check, not a professional review, and they change nothing in your plan.';
+  const paKey = (caseId) => `${state.me?.email || ''}|${caseId}`;
+  const paSay = (text) => { const s = PA.node?.querySelector('#pa-live'); if (s) s.textContent = text; };
+  // Ends whatever is in flight and forgets the conversations (sign-out, another account).
+  function plAsstReset() {
+    PA.ctrl?.abort();
+    PA.gen += 1; PA.ctrl = null; PA.busy = false; PA.consented = false; PA.status = null; PA.statusFor = null; PA.caseId = null; PA.recordId = '';
+    PA.threads.clear(); PA.answers.clear();
+    PA.node?.remove(); PA.node = null;
+  }
+  function paShell() {
+    const n = document.createElement('section');
+    n.className = 'pl-asst';
+    n.id = 'pl-asst';
+    n.setAttribute('aria-labelledby', 'pa-h');
+    n.innerHTML = `<div class="pa-head"><h3 id="pa-h" class="pa-h">Planning assistant</h3><button type="button" class="btn ghost pa-toggle" id="pa-toggle" aria-expanded="false" aria-controls="pa-body">Open</button></div>` +
+      '<p class="pa-lead lbl">Ask about this section of your case. Answers are drafts to check; nothing changes in your plan unless you add it.</p>' +
+      '<div class="pa-body" id="pa-body" hidden><div class="pa-state"></div>' +
+      '<form class="pa-form" id="pa-form" novalidate><div class="pa-chips" role="group" aria-label="Suggested questions"></div>' +
+      '<div class="q-f pa-about-f"><label for="pa-about">About</label><select id="pa-about" autocomplete="off"></select></div>' +
+      '<div class="q-f"><label for="pa-q">Your question</label><textarea id="pa-q" rows="3" maxlength="2000" autocomplete="off" aria-describedby="pa-q-hint"></textarea><p class="q-hint" id="pa-q-hint">In English or Spanish. The answer comes in the language of your question.</p></div>' +
+      `<div class="pa-consent" id="pa-consent" hidden><p>${esc(PA_DISCLOSURE)}</p><div class="row"><button type="button" class="btn" id="pa-agree">Send to the assistant</button><button type="button" class="btn ghost" id="pa-cancel">Cancel</button></div></div>` +
+      '<div class="row pa-actions"><button type="submit" class="btn" id="pa-ask">Ask</button><button type="button" class="btn ghost" id="pa-new" hidden>New conversation</button></div>' +
+      '<p class="lbl pa-usage" id="pa-usage"></p></form>' +
+      '<p class="pa-live" id="pa-live" role="status" aria-live="polite"></p><div class="pa-out" id="pa-out"></div></div>';
+    n.querySelector('#pa-toggle').addEventListener('click', () => {
+      PA.open = !PA.open; paSync(); paState();
+      if (PA.open && PA.status?.available === false) paStatus({ refresh: true }); // reopening an unavailable panel checks again
+    });
+    n.querySelector('.pa-state').addEventListener('click', (e) => { if (e.target.closest('#pa-retry')) paStatus({ refresh: true, retry: true }); });
+    n.querySelector('#pa-form').addEventListener('submit', (e) => { e.preventDefault(); paAsk(null); });
+    n.querySelector('.pa-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-pa-chip]'); if (b) paAsk(b.dataset.paChip); });
+    n.querySelector('#pa-about').addEventListener('change', (e) => { PA.recordId = e.target.value; });
+    n.querySelector('#pa-agree').addEventListener('click', () => { PA.consented = true; n.querySelector('#pa-consent').hidden = true; n.querySelector('#pa-q').focus(); const pend = PA.pending; PA.pending = null; paAsk(pend ?? null, { confirmed: true }); });
+    n.querySelector('#pa-cancel').addEventListener('click', () => { PA.pending = null; n.querySelector('#pa-consent').hidden = true; n.querySelector('#pa-q').focus(); });
+    n.querySelector('#pa-new').addEventListener('click', () => {
+      // A question still being answered belongs to the old conversation: it is cancelled here, and the generation moves on
+      // so a late answer is discarded before it can be drawn or added to the new conversation's history.
+      const wasBusy = PA.busy;
+      PA.ctrl?.abort(); PA.gen += 1; PA.ctrl = null; PA.busy = false; PA.pending = null;
+      PA.threads.delete(paKey(PA.caseId)); PA.answers.delete(paKey(PA.caseId));
+      paSync(); paDraw();
+      paSay(wasBusy ? 'New conversation started. The question that was being answered was cancelled.' : 'New conversation started.');
+      n.querySelector('#pa-q').focus();
+    });
+    n.querySelector('#pa-out').addEventListener('click', paOutClick);
+    return n;
+  }
+  // Puts the panel into the freshly drawn tab (called by plRenderTab). keep: the focus inside the panel before the redraw.
+  function plAsstKeep() {
+    const a = document.activeElement;
+    if (!PA.node || !a || !PA.node.contains(a)) return null;
+    return { el: a, caret: typeof a.selectionStart === 'number' ? [a.selectionStart, a.selectionEnd] : null };
+  }
+  function plAsstMount(caseId, tab, keep) {
+    const slot = document.getElementById('pl-asst-slot');
+    if (!slot || !state.session) return;
+    const who = state.me?.email || '';
+    if (PA.who !== null && PA.who !== who) plAsstReset();
+    PA.who = who;
+    if (!PA.node) PA.node = paShell();
+    if (PA.caseId !== caseId) {
+      // Another case: whatever was asked for the previous one is abandoned and never drawn here.
+      PA.ctrl?.abort(); PA.gen += 1; PA.ctrl = null; PA.busy = false; PA.pending = null;
+      PA.caseId = caseId; PA.recordId = '';
+      PA.node.querySelector('#pa-q').value = '';
+      PA.node.querySelector('#pa-consent').hidden = true;
+      paSay('');
+    }
+    PA.tab = tab;
+    slot.replaceWith(PA.node);
+    paSync();
+    paDraw();
+    paStatus(); // availability only (a read of this service): never a call to the model
+    if (keep?.el?.isConnected && PA.node.contains(keep.el)) { keep.el.focus({ preventScroll: true }); if (keep.caret) try { keep.el.setSelectionRange(keep.caret[0], keep.caret[1]); } catch { /* not a text field */ } }
+  }
+  // Section-dependent controls: chips and the record choice, redrawn without touching the question being typed.
+  function paSync() {
+    const n = PA.node;
+    if (!n) return;
+    const tog = n.querySelector('#pa-toggle');
+    tog.setAttribute('aria-expanded', String(PA.open));
+    tog.textContent = PA.open ? 'Hide' : 'Open';
+    n.querySelector('#pa-body').hidden = !PA.open;
+    n.classList.toggle('open', PA.open);
+    const chips = PA_CHIPS[PA.tab] || ['missing'];
+    n.querySelector('.pa-chips').innerHTML = chips.map((c) => `<button type="button" class="pa-chip" data-pa-chip="${c}"${PA.busy ? ' disabled' : ''}>${esc(PA_CHIP_TEXT[c])}</button>`).join('');
+    const sel = n.querySelector('#pa-about'), hadFocus = document.activeElement === sel;
+    const kinds = PA_KINDS[PA.tab] || [];
+    const items = (PL.view?.items || []).filter((i) => kinds.includes(i.kind));
+    if (!items.some((i) => i.id === PA.recordId)) PA.recordId = '';
+    sel.innerHTML = `<option value="">This section in general</option>${items.map((i) => `<option value="${esc(i.id)}"${i.id === PA.recordId ? ' selected' : ''}>${esc(PL.model.kinds[i.kind].label)}: ${esc(plTitle(i).slice(0, 90))}</option>`).join('')}`;
+    n.querySelector('.pa-about-f').hidden = !items.length;
+    if (hadFocus) sel.focus({ preventScroll: true });
+    n.querySelector('#pa-ask').disabled = PA.busy || PA.status?.available === false;
+    n.querySelector('#pa-new').hidden = !(PA.threads.get(paKey(PA.caseId)) || []).length && !PA.busy;
+  }
+  // Availability: a read of this service, never a call to the model. It is kept for the page while available; an
+  // unavailable answer is checked again when the panel is reopened or Retry is pressed (the question typed and the plan
+  // stay as they are).
+  async function paStatus({ refresh = false, retry = false } = {}) {
+    const who = state.me?.email || '';
+    if (PA.status && PA.statusFor === who && !refresh) return paState();
+    if (PA.statusLoading === who) return;
+    PA.statusLoading = who;
+    const n0 = PA.node, hadFocus = Boolean(retry && n0?.contains(document.activeElement));
+    if (n0 && retry) { const b = n0.querySelector('#pa-retry'); if (b) { b.textContent = 'Checking…'; b.setAttribute('aria-disabled', 'true'); } paSay('Checking whether the assistant is available…'); }
+    const r = await api('/v1/planner/assistant');
+    PA.statusLoading = null;
+    if (!PA.node || PA.node !== n0 || (state.me?.email || '') !== who) return;
+    PA.status = r.status === 200 && r.data && typeof r.data.available === 'boolean' ? r.data
+      : { available: false, reason: r.data?.error === 'assistant_unavailable' ? (r.data.reason || 'not_configured') : 'unreachable' };
+    PA.statusFor = who;
+    paState();
+    paSync();
+    if (!retry) return;
+    if (PA.status.available !== false) { paSay('The assistant is available again.'); if (hadFocus) PA.node.querySelector('#pa-q').focus(); }
+    else { paSay(PA.status.reason === 'unreachable' ? 'The assistant still could not be reached.' : 'The assistant is still not available.'); if (hadFocus) PA.node.querySelector('#pa-retry')?.focus(); }
+  }
+  function paState() {
+    const n = PA.node;
+    if (!n) return;
+    const s = PA.status;
+    const off = s && s.available === false;
+    const checking = Boolean(PA.statusLoading);
+    n.querySelector('.pa-state').innerHTML = off ? `<div class="notice"><p>${s.reason === 'unreachable' ? 'The planning assistant could not be reached. Check your connection and try again.' : 'The planning assistant is not available right now. Your Planner works as usual.'}</p><button type="button" class="btn ghost" id="pa-retry"${checking ? ' aria-disabled="true"' : ''}>${checking ? 'Checking…' : 'Retry'}</button></div>` : '';
+    n.querySelector('#pa-form').hidden = off;
+    n.querySelector('.pa-lead').textContent = off ? 'Not available right now. Your Planner works as usual.' : 'Ask about this section of your case. Answers are drafts to check; nothing changes in your plan unless you add it.';
+    const u = s?.usage;
+    n.querySelector('#pa-usage').textContent = u ? `Questions today: ${u.requests.used} of ${u.requests.limit} assistant calls used. A question can use more than one call. Resets at 00:00 UTC.` : '';
+  }
+  // The unsaved change to include, if a write of this case could not be saved: the selected record first, then the
+  // context, then any record. Only plain values the server accepts; never an example, never another case.
+  function paDraft(caseId) {
+    const cs = plCase(caseId);
+    if (!cs.failed.size) return null;
+    const ops = [...cs.failed.values()];
+    const plain = (obj) => Object.fromEntries(Object.entries(obj || {}).filter(([, v]) => (typeof v === 'string' && v.length <= 4000) || (typeof v === 'number' && Number.isFinite(v)) || (Array.isArray(v) && v.length <= 20 && v.every((x) => typeof x === 'string' && x.length <= 300))));
+    const rec = (op) => /^\/items\/(itm_[A-Za-z0-9_-]+)$/.exec(op.path)?.[1];
+    const pick = ops.find((op) => PA.recordId && rec(op) === PA.recordId) || ops.find((op) => op.path === '' && op.body.context) || ops.find((op) => rec(op) && op.body.data) || ops.find((op) => op.path === '/items' && op.body.data);
+    if (!pick) return null;
+    if (pick.path === '') return { draft: { target: 'context', fields: plain(pick.body.context) }, label: 'your unsaved changes to the context' };
+    const id = rec(pick), item = id ? PL.view?.items.find((i) => i.id === id) : null;
+    if (id && !item) return null;
+    const kind = item?.kind || pick.body.kind;
+    const fields = plain(pick.body.data);
+    if (!Object.keys(fields).length) return null;
+    return { draft: { target: 'record', ...(id ? { record_id: id } : { kind }), fields }, label: `your unsaved changes to ${item ? `“${plTitle(item)}”` : 'a new record'}` };
+  }
+  const PA_ERRORS = {
+    assistant_unavailable: (d) => (d.reason === 'provider_busy' ? 'The assistant is busy at the moment. Try again in a few minutes.' : 'The planning assistant is not available right now. Your Planner works as usual.'),
+    assistant_limit_reached: (d) => `${d.scope === 'service' ? 'The assistant has reached its limit for today.' : 'You have reached today’s limit of assistant calls.'} It opens again after 00:00 UTC.`,
+    assistant_busy: () => 'Another question is still being answered. Wait for it to finish, then ask again.',
+    assistant_timeout: () => 'The assistant took too long to answer. Try again, perhaps with a shorter question.',
+    assistant_invalid_output: () => 'The assistant could not prepare a usable answer. Try again or rephrase the question.',
+    assistant_incomplete: () => 'The answer was cut short. Try a narrower question.',
+    assistant_context_too_large: () => 'This case is too large for one question. Choose a single record under “About” and ask again.',
+    consent_required: () => 'Accept the notice before sending a question.',
+    unknown_record: () => 'That record is no longer in this case. Choose another one under “About”.',
+    case_not_found: () => 'This case is not available in your account.',
+  };
+  async function paAsk(chip, { confirmed = false } = {}) {
+    const n = PA.node, caseId = PA.caseId;
+    if (!n || PA.busy || !caseId || !plActive(caseId)) return;
+    const q = n.querySelector('#pa-q');
+    const question = q.value.trim();
+    if (!chip && !question) { paSay('Type a question or choose one of the suggestions.'); q.focus(); return; }
+    if (!PA.consented && !confirmed) { PA.pending = chip; n.querySelector('#pa-consent').hidden = false; n.querySelector('#pa-agree').focus(); return; }
+    const gen = PA.gen, who = state.me?.email || '', section = PA.tab, recordId = PA.recordId;
+    PA.busy = true; paSync();
+    paSay('Saving your pending changes first…');
+    await plFlush();
+    if (gen !== PA.gen || PA.caseId !== caseId || !plActive(caseId)) return;
+    const cs = plCase(caseId);
+    if (cs.conflict) { PA.busy = false; paSync(); paSay('This case changed elsewhere. Load the latest version before asking.'); return; }
+    const draft = paDraft(caseId);
+    paSay(draft ? `Asking… Your answer will take into account ${draft.label}, marked as not saved.` : 'Asking… This can take up to a minute.');
+    const ctrl = new AbortController();
+    PA.ctrl = ctrl;
+    const body = { section, consent: true, revision: PL.view.case.revision, history: (PA.threads.get(paKey(caseId)) || []).slice(-6) };
+    if (question) body.question = question;
+    if (chip && !question) body.chip = chip;
+    if (chip && question) body.question = `${PA_CHIP_TEXT[chip]}\n${question}`;
+    if (recordId) body.record_id = recordId;
+    if (draft) body.draft = draft.draft;
+    let status = 0, data = {};
+    try {
+      const res = await fetch(`${API}/v1/planner/cases/${encodeURIComponent(caseId)}/assistant`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store', credentials: 'same-origin', signal: ctrl.signal });
+      status = res.status; data = await res.json().catch(() => ({}));
+    } catch { status = ctrl.signal.aborted ? -1 : 0; }
+    // Discarded if the case, the account or the session changed meanwhile.
+    if (gen !== PA.gen || PA.caseId !== caseId || (state.me?.email || '') !== who || !state.session || status === -1) return;
+    PA.busy = false; PA.ctrl = null;
+    if (status === 200 && data.case_id === caseId) {
+      const thread = PA.threads.get(paKey(caseId)) || [];
+      thread.push({ role: 'user', text: (body.question || PA_CHIP_TEXT[chip]).slice(0, 4000) }, { role: 'assistant', text: String(data.answer).slice(0, 4000) });
+      while (thread.length > 6 || thread.reduce((s, t) => s + t.text.length, 0) > 16000) thread.shift();
+      PA.threads.set(paKey(caseId), thread);
+      PA.answers.set(paKey(caseId), paSafeLinks({ ...data, base: data.case_revision, added: new Set() }));
+      if (PA.status?.usage) PA.status.usage.requests.used += data.usage?.provider_calls || 1;
+      if (q.value.trim() === question) q.value = '';
+      paSync(); paState(); paDraw();
+      paSay(`Answer ready${data.proposals?.length ? `, with ${data.proposals.length} draft${data.proposals.length === 1 ? '' : 's'} to review` : ''}. It is shown below the question.`);
+      return;
+    }
+    paSync();
+    if (status === 401) { paSay('Your session has ended. Sign in again to use the assistant.'); return; }
+    paSay((PA_ERRORS[data.error] || (() => (status ? 'The assistant could not answer. Try again.' : 'No connection. Your question is still in the box: try again.')))(data));
+  }
+  const paFieldLabel = (kind, id) => PL.model.kinds[kind]?.fields.find((f) => f.id === id)?.label || human(id);
+  const paFieldValue = (kind, id, v) => {
+    const f = PL.model.kinds[kind]?.fields.find((x) => x.id === id);
+    if (f?.kind === 'select') return f.options.find(([k]) => k === v)?.[1] || v;
+    if (f?.kind === 'multi') return v.map((x) => f.options.find(([k]) => k === x)?.[1] || x).join(', ');
+    if (f?.kind === 'ref') { const it = PL.view?.items.find((i) => i.id === v); return it ? plTitle(it) : v; }
+    return Array.isArray(v) ? v.join('\n') : String(v);
+  };
+  const paText = (s) => esc(s).split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  // Safety net (the server already does this): an internal id in prose becomes the title it names, or is removed.
+  const PA_REF_RE = /\b(?:cat:[a-z][a-z-]*\/[A-Za-z0-9_-]+|(?:int|orm|orc|off):[A-Za-z0-9_.-]+|itm_[A-Za-z0-9_-]{6,64}|case_[A-Za-z0-9_-]{6,64})/g;
+  const paReadable = (text, a) => String(text ?? '').replace(PA_REF_RE, (ref) => {
+    const id = ref.replace(/[.-]+$/, ''), tail = ref.slice(id.length);
+    const t = (a.citations || []).find((c) => c.ref === id)?.title || (a.case_refs || []).find((c) => c.id === id)?.title || ((it) => (it ? plTitle(it) : ''))((PL.view?.items || []).find((i) => i.id === id));
+    return t ? `“${t}”${tail}` : tail;
+  }).replace(/\(\s*\)|\[\s*\]/g, '').replace(/[ \t]{2,}/g, ' ').replace(/ +([.,;:])/g, '$1').trim();
+  // Safety net (the server already does this): outside the answer's own sources and the sources recorded in this case,
+  // a link in the answer or in a proposal (any field, the note, a Sources list) is removed before it is shown or added.
+  const PA_URL_RE = /\bhttps?:\/\/[^\s<>"'`)\]]+/gi;
+  function paSafeLinks(a) {
+    const ok = new Set([...(a.citations || []).map((c) => c.url), ...(PL.view?.items || []).flatMap((i) => (Array.isArray(i.data?.source_urls) ? i.data.source_urls : []))].filter(Boolean));
+    const strip = (t) => String(t).replace(PA_URL_RE, (u) => (ok.has(u.replace(/[.,;:!?]+$/, '')) ? u : '[link removed]'));
+    a.answer = strip(a.answer ?? '');
+    a.points = (a.points || []).map((p) => ({ ...p, text: strip(p.text ?? '') }));
+    a.missing_information = (a.missing_information || []).map(strip);
+    a.proposals = (a.proposals || []).map((p) => ({ ...p, note: p.note ? strip(p.note) : p.note, data: Object.fromEntries(Object.entries(p.data || {}).map(([k, v]) => [k, typeof v === 'string' ? strip(v) : Array.isArray(v) && k === 'source_urls' ? v.filter((u) => ok.has(u)) : v]).filter(([k, v]) => !(k === 'source_urls' && Array.isArray(v) && !v.length))) }));
+    return a;
+  }
+  function paDraw() {
+    const out = PA.node?.querySelector('#pa-out');
+    if (!out) return;
+    const a = PA.answers.get(paKey(PA.caseId));
+    if (!a) { out.innerHTML = ''; return; }
+    const cites = a.citations || [];
+    const stale = PL.view && PL.view.case.revision !== a.base;
+    out.innerHTML = `<article class="pa-answer" aria-labelledby="pa-ans-h"><h4 id="pa-ans-h" class="pa-sub">Answer</h4><p class="lbl">${esc(paReadable(a.question, a))}${a.used_unsaved_draft ? ' · includes your unsaved changes' : ''}</p><div class="pa-text">${paText(paReadable(a.answer, a))}</div>` +
+      (a.points?.length ? `<ul class="pa-points">${a.points.map((p) => `<li><span class="dst pa-basis pa-b-${esc(p.basis)}">${esc(PA_BASIS[p.basis] || 'Unknown basis')}</span> ${esc(paReadable(p.text, a))}${p.refs?.length ? ` <span class="lbl">[${p.refs.map((r) => { const i = cites.findIndex((c) => c.ref === r); return i >= 0 ? String(i + 1) : esc((a.case_refs || []).find((c) => c.id === r)?.title || 'your case'); }).join(', ')}]</span>` : ''}</li>`).join('')}</ul>` : '') +
+      (a.missing_information?.length ? `<h4 class="pa-sub">Not established yet</h4><ul>${a.missing_information.map((m) => `<li>${esc(paReadable(m, a))}</li>`).join('')}</ul>` : '') +
+      (cites.length ? `<h4 class="pa-sub">Sources</h4><ol class="pa-cites">${cites.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a> <span class="lbl">${esc(human(c.kind))}${c.date ? ' · checked ' + esc(c.date) : ''}</span></li>`).join('')}</ol>` : '') +
+      (a.proposals?.length ? `<h4 class="pa-sub">Drafts you can add</h4>${stale ? '<p class="rel-note">The case changed since this answer. Ask again for drafts based on the current plan.</p>' : ''}<ul class="pa-props">${a.proposals.map((p) => {
+        const title = paReadable(p.data.title || p.data.question || p.data.scope || p.label, a);
+        const added = a.added.has(p.id);
+        return `<li class="pa-prop"><p><span class="dst">${esc(p.label)}${p.mode === 'fill_empty' ? ' · completes empty fields' : ''}</span> ${esc(String(title).slice(0, 160))}</p>` +
+          `<div class="row"><button type="button" class="btn ghost" data-pa-review="${esc(p.id)}" aria-expanded="false" aria-controls="pa-rv-${esc(p.id)}">Review draft</button><button type="button" class="btn" data-pa-add="${esc(p.id)}"${added || stale ? ' disabled' : ''}>${added ? 'Added' : 'Add to plan'}</button></div>` +
+          `<div class="pa-review" id="pa-rv-${esc(p.id)}" hidden><dl class="db-kv">${Object.entries(p.data).map(([k, v]) => `<dt>${esc(paFieldLabel(p.kind, k))}</dt><dd>${paText(paReadable(paFieldValue(p.kind, k, v), a))}</dd>`).join('')}</dl>${p.note ? `<p class="rel-note">${esc(paReadable(p.note, a))}</p>` : ''}<p class="rel-note">Adding creates a record of your team, then opens it so you can check and complete it.</p></div></li>`;
+      }).join('')}</ul>` : '') +
+      `<p class="rel-note">${esc(a.notice)}</p></article>`;
+  }
+  async function paOutClick(e) {
+    const rv = e.target.closest('[data-pa-review]');
+    if (rv) { const box = document.getElementById(`pa-rv-${rv.dataset.paReview}`); const show = box.hidden; box.hidden = !show; rv.setAttribute('aria-expanded', String(show)); rv.textContent = show ? 'Hide draft' : 'Review draft'; return; }
+    const add = e.target.closest('[data-pa-add]');
+    if (!add || PA.busy) return;
+    const caseId = PA.caseId, a = PA.answers.get(paKey(caseId)), p = a?.proposals.find((x) => x.id === add.dataset.paAdd);
+    if (!p || a.added.has(p.id) || !plActive(caseId)) return;
+    await plFlush();
+    if (!plActive(caseId) || PA.caseId !== caseId) return;
+    if (PL.view.case.revision !== a.base) { paDraw(); paSay('The case changed since this answer, so this draft was not added. Ask again for an up-to-date draft.'); return; }
+    add.disabled = true;
+    let item = null;
+    if (p.mode === 'fill_empty') {
+      const cur = PL.view.items.find((i) => i.id === p.target_id);
+      const fill = cur ? Object.fromEntries(Object.entries(p.data).filter(([k]) => cur.data[k] === undefined || cur.data[k] === '')) : {};
+      if (cur && Object.keys(fill).length) { const r = await plSend(caseId, `/items/${cur.id}`, { data: { ...cur.data, ...fill } }); if (r.status === 200) item = r.data.item || cur; }
+    } else item = await plAdd(caseId, p.kind, p.data);
+    if (!plActive(caseId) || PA.caseId !== caseId) return;
+    if (!item) { add.disabled = false; paSay('The draft was not added. Check the message above and try again.'); return; }
+    a.added.add(p.id);
+    a.base = PL.view.case.revision; // this addition is the only change since the answer: the other drafts stay valid
+    paSay(`${p.label} added to your plan. It opens in the editor so you can check it.`);
+    await plRenderTab();
+    plEdit(item.kind || p.kind, item.id, document.querySelector(`[data-edit="${item.id}"]`), caseId);
+  }
+
   // ---- Views ----
   async function showPlanner(r) {
     const panel = $('db-panel');
@@ -2190,7 +2488,7 @@
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? 'Planner open' : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p></div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button></div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
@@ -2208,10 +2506,15 @@
     // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
-    // Two columns on wide screens: the case's own controls on the left, a read-only fictional example on the right. On
-    // narrow screens the example follows the guidance, before the controls.
+    const asstKeep = plAsstKeep();
+    // Two columns on wide screens: the guidance (with the planning assistant) and the case's own controls on the left, a
+    // read-only fictional example on the right. On narrow screens everything stacks in the same order as the source.
+    // The assistant sits in the guidance, right after the section's lead and before its checklist, the example and the
+    // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
+    // Reading and keyboard order are that same order; the assistant is the same element across redraws.
     $('db-panel').innerHTML = head + `<div class="pl-split"><div class="pl-guide">${sec}</div>${plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     plWireTab(tab);
+    plAsstMount(id, tab, asstKeep);
     plRestore(typing);
     plShowFailed(PL.id);
   }
@@ -2230,9 +2533,9 @@
     const where = `${PL.id}|${PL.tab}`;
     if (panel.dataset.where !== where) { panel.dataset.where = where; return null; }
     const values = [];
-    panel.querySelectorAll('input,textarea,select').forEach((el) => { if (el.closest('.pl-ex')) return; const k = plKey(el); if (k && plDirty(el)) values.push([k, el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value]); });
+    panel.querySelectorAll('input,textarea,select').forEach((el) => { if (el.closest('.pl-ex') || el.closest('.pl-asst')) return; const k = plKey(el); if (k && plDirty(el)) values.push([k, el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value]); });
     const a = document.activeElement;
-    const focus = a && panel.contains(a) ? plKey(a) : null;
+    const focus = a && panel.contains(a) && !a.closest('.pl-asst') ? plKey(a) : null;
     return { values, focus, caret: focus && typeof a.selectionStart === 'number' ? [a.selectionStart, a.selectionEnd] : null };
   }
   function plRestore(t) {
@@ -2616,6 +2919,7 @@
   async function refresh() {
     const before = full();
     await refreshMe();
+    if (!state.session) plAsstReset();
     if (before !== full()) { Object.keys(cache).forEach((k) => delete cache[k]); rel.mode = null; rel.g = null; }
     await render(true);
   }
@@ -2636,6 +2940,7 @@
         return;
       }
       state.session = false; state.me = null;
+      plAsstReset(); // no answer, question or conversation of this account survives sign-out
       notice(message);
       await refresh();
     } finally {

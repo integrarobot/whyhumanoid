@@ -51,6 +51,8 @@ import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, off
 import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
+import { assistantRoutes } from './planner/assistant/routes.js';
+import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 
 const MAX_API_KEYS = 5;
 
@@ -59,7 +61,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
   // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
@@ -613,6 +615,21 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    // Schema-only operation for the planning assistant (3 Dec 2026, server/src/planner/assistant/schema.js): the hardcoded
+    // statements of migration 0011, on the import's authentication. The body is exactly { "operation": "schema-0011" }
+    // with an optional boolean "dry_run"; anything else is refused. A dry run only reads.
+    [
+      'POST',
+      /^\/v1\/admin\/schema\/planner-assistant$/,
+      async (request, now) => {
+        await requireImportAuth(request, now);
+        const body = await readJson(request, 2_000);
+        if (!validAssistantSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+        const receipt = await runAssistantSchema(db, { dryRun: body.dry_run === true, now });
+        return privateJson(receipt.ok ? 200 : 500, receipt);
+      },
+    ],
+
     // ---- Agent API keys (sessions only): create (above), list, revoke. The key itself is shown once at creation;
     // a key is identified afterwards by the first 12 characters of its hash.
     [
@@ -817,6 +834,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
 
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
+    // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
+    ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, isSubscriber: async (accountId, now) => hasAccess(await getEntitlement(db, accountId), now) }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.
@@ -864,7 +883,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       }
       response = await route[2](request, now, url.pathname.match(route[1]), url);
     } catch (error) {
-      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.body && typeof error.body === 'object' ? error.body : {}), ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && !['contact_rate_limited', 'newsletter_rate_limited'].includes(error.code) ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
+      if (error instanceof HttpError) response = json(error.status, { error: error.code, ...(error.body && typeof error.body === 'object' ? error.body : {}), ...(error.code === 'login_rate_limited' ? { detail: 'Too many sign-in requests from this network. Try again later.', support: SUPPORT_EMAIL } : error.status === 429 && !['contact_rate_limited', 'newsletter_rate_limited', 'assistant_limit_reached', 'assistant_busy'].includes(error.code) ? { detail: 'Fair-use limit for this API key: 60 requests a minute and 5,000 a day.', support: SUPPORT_EMAIL } : error.status >= 500 ? { support: SUPPORT_EMAIL } : {}) }, error.retryAfter ? { 'retry-after': String(error.retryAfter) } : {});
       else {
         log.error?.('unhandled error', error);
         response = json(500, { error: 'internal_error' });
