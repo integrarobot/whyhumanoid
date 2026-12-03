@@ -16,7 +16,7 @@ Product pages are image-only; specifications not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2024 (XiaQi X02 first public introduction year)
 - **Platform and mobility**: General-purpose humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified

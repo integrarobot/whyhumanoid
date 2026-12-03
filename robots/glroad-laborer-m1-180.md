@@ -16,7 +16,7 @@ Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, &gt;
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2025 (Laborer M1 publicly presented at China International Supply Chain Expo)
 - **Platform and mobility**: Heavy-load labour humanoid
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
