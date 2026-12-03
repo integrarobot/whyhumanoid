@@ -114,5 +114,10 @@ jobs:
       - name: API tests
         working-directory: server
         run: npm ci && npm test
+      - name: Chromium for the physical Planner browser check
+        working-directory: tools
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
+        run: node tools/verify-planner-physics.mjs --extended
       - name: Agent access with the real clients over HTTP (CLI process, official MCP client; subscriber, visitor, revoked key)
         run: node --no-warnings --test tools/test-agents.mjs
