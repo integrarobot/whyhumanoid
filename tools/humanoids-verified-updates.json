@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T21:11:45.211775+00:00",
-    "import_run": "workbook export of 2026-12-03T21:11:45.211775+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-03T21:53:59.447586+00:00",
+    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -1413,6 +1413,11 @@
     },
     {
       "id": 53,
+      "field": "Robot",
+      "value": "QTrobot (family)"
+    },
+    {
+      "id": 53,
       "field": "Linkedin",
       "value": "https://www.linkedin.com/company/luxai/"
     },
@@ -1429,7 +1434,12 @@
     {
       "id": 53,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2017 (QTrobot family public presentation at ETIS 2017)"
+    },
+    {
+      "id": 53,
+      "field": "Model checked",
+      "value": "LuxAI S.A. QTrobot product family; legacy maker label Lux, same luxai.com identity and existing maker-sourced QTrobot image; hardware revision unspecified, checked 2026-12-03"
     },
     {
       "id": 53,
@@ -1439,7 +1449,7 @@
     {
       "id": 53,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://luxai.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://luxai.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://luxai.com/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://luxai.com/\n2026-11-19 | Added: LinkedIn, YouTube, Careers | https://luxai.com/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://luxai.com/\n2026-12-03 | Introduction-date review | 2017 | Luxembourg Institute of Science and Technology, ETIS 2017 proceedings | QTrobot family public presentation at ETIS 2017 | https://ceur-ws.org/Vol-1861/preface.pdf | Scope: Proceedings page 1 dates ETIS to 18-23 June 2017; page 3 explicitly records LuxAI founders presenting QTrobot as their first toddler-like product. Official LuxAI product page and this record's existing QTrobot image provenance establish the previously unnamed family. Retain year only; not the 2016 company founding, 2021 Home launch or current RD-V3/AI@Edge release. Existing unspecified technical fields are not filled from a different revision. | Corroboration: https://luxai.com/humanoid-social-robot-for-research-and-teaching/"
     },
     {
       "id": 54,
@@ -1494,7 +1504,12 @@
     {
       "id": 57,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026 (First public look at Model.inc humanoid prototype)"
+    },
+    {
+      "id": 57,
+      "field": "Model checked",
+      "value": "Model.inc home-humanoid prototype shown at January 2026 founder/investor event; product name unpublished; original model.inc domain is historical and is not restored as a current maker website, checked 2026-12-03"
     },
     {
       "id": 57,
@@ -1504,7 +1519,7 @@
     {
       "id": 57,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://model.inc/\n2026-11-19 | Corrected: C https://model.inc/ → Not found | https://model.inc/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://model.inc/\n2026-11-19 | Corrected: C https://model.inc/ → Not found | https://model.inc/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found\n2026-12-03 | Introduction-date review | 2026 | Andra Keay, Robots & Startups / Silicon Valley Robotics | First public look at Model.inc humanoid prototype | https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit | Scope: First-hand event recap dated 17 January 2026 says Model.inc came out of stealth to give attendees a first look at its new humanoid, naming founders Jonas Blanck, Josh Chen and Tom Jacobs. The historical model.inc link exactly matches the original source domain of this catalogue row. This is a robot presentation, not merely fundraising. Keep year precision and unpublished product name; current parked-domain ownership is not attributed to the maker."
     },
     {
       "id": 58,
@@ -2979,7 +2994,7 @@
     {
       "id": 108,
       "field": "Release",
-      "value": "Not verified (no dated presentation source established for this model)"
+      "value": "2026 (Peri public presentation at SRS 2026)"
     },
     {
       "id": 108,
@@ -2989,7 +3004,7 @@
     {
       "id": 108,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.peritas.ai/\n2026-11-19 | Added: LinkedIn, Careers | https://www.peritas.ai/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.peritas.ai/"
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://www.peritas.ai/\n2026-11-19 | Added: LinkedIn, Careers | https://www.peritas.ai/\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.peritas.ai/\n2026-12-03 | Introduction-date review | 2026 | Tom Salemi / DeviceTalks, on-site interview with PeritasAI; maker and SRS corroboration | Peri public presentation at SRS 2026 | https://www.linkedin.com/posts/tom-salemi-7118948_srs2026-medtech-surgicalrobotics-activity-7488557537018167296-k-J0 | Scope: On-site video report explicitly identifies Peri at the PeritasAI booth at SRS 2026; maker posts invite visitors to meet Peri at that edition and the organizer lists Peritas/Lightwheel humanoid presentation. Use explicit event year, not relative post age or 2025 trademark. Documents the branded demonstration, not proven earliest global launch or surgical capability. Underlying hardware OEM/version remain unestablished; no claim of a newly manufactured independent robot. | Corroboration: https://www.linkedin.com/company/peritasai"
     },
     {
       "id": 109,

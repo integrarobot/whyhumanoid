@@ -12,7 +12,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026 (First public look at Model.inc humanoid prototype)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
 - **Software**: Not found
 - **Voice**: Not disclosed
@@ -37,7 +37,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
-- **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
+- **Model identity**: Model.inc home-humanoid prototype shown at January 2026 founder/investor event; product name unpublished; original model.inc domain is historical and is not restored as a current maker website, checked 2026-12-03
 - <https://model.inc/>
 
 ## Per-attribute verification

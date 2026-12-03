@@ -975,7 +975,7 @@
     "53": {
       "recorded": {
         "Lab": "Lux",
-        "Robot": "Not disclosed"
+        "Robot": "QTrobot (family)"
       },
       "status": "published",
       "previous_reason": "No exact model in the record.",
@@ -991,7 +991,8 @@
           "verdict": "usable_cutout",
           "detail": "alpha mask; RGB exact; prepared 722 × 1586 with 20 px padding."
         }
-      ]
+      ],
+      "reason": "QTrobot family identity confirmed from the same maker domain, existing maker-sourced image and ETIS 2017 proceedings; hardware revision unspecified. Image retained unchanged (2026-12-03)."
     },
     "56": {
       "recorded": {
