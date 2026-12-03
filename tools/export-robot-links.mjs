@@ -19,7 +19,7 @@ export const LINKS_FILE = 'data/robots/commercial-links.json';
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 const json = (v) => `${JSON.stringify(v, null, 1)}\n`;
-const NOTE = 'Reviewed routes from a humanoid robot to the maker or a provider where a reader can act on it, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.';
+const NOTE = 'Reviewed routes to makers, providers and marketplace listings, each with its availability, scope, source and review date. A route is not an endorsement, a ranking or a confirmation of stock, price or delivery; a reservation is not a delivery. Free.';
 
 const urlsIn = (v) => String(v ?? '').match(/https:\/\/[^\s|;,]+/g) ?? [];
 // What the validator checks rows against: the published catalogue, the Integrators atlas and its reviewed mapping.
@@ -29,6 +29,8 @@ export function references() {
   const byLabRobot = new Map(catalogue.map((r) => [`${r.Lab}|${r.Robot}`, r.id]));
   return {
     catalogue: new Map(catalogue.map((r) => [String(r.id), { Robot: r.Robot, Lab: r.Lab, Web: r.Web, sources: urlsIn(r['Sources / checked']) }])),
+    otherModels: new Map((existsSync(new URL('data/other-robots/atlas.json', root)) ? read('data/other-robots/atlas.json').models : [])
+      .filter((r) => !r.canonical_catalogue_url).map((r) => [r.model_id, { Robot: r.name }])),
     providers: new Map(read('data/integrators/atlas.json').providers.map((p) => [p.id, {
       status: p.status, url: p.url, sources: p.sources ?? [], roles: p.tags.roles ?? [], confirmed: p.tags.capability_platforms ?? [],
       citedRobots: p.links.robots.filter((x) => x.excerpt).map((x) => x.id),

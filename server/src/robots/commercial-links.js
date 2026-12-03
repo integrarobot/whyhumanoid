@@ -1,6 +1,6 @@
 // Robot Commercial Links (Javier, 1 Dec 2026): reader and validator of the optional master tab "Robot Commercial Links",
-// one reviewed route per row from a catalogue robot to the place where a reader can act on it: the maker, or a provider
-// of the Integrators directory. Shared by the static exporter (tools/export-robot-links.mjs) and its tests. The Worker
+// one reviewed route per row from a catalogue robot to its maker, a directory provider or a marketplace listing.
+// Shared by the static exporter (tools/export-robot-links.mjs) and its tests. The Worker
 // import does not read this tab, and a workbook without it stays valid everywhere else.
 //
 // The tab only adds specific, reviewed actions. Every robot page already shows the maker's website from the catalogue
@@ -33,6 +33,7 @@ export const ROLE = Object.freeze({
   distributor: 'Distributor',
   reseller: 'Reseller',
   integrator: 'Integrator',
+  marketplace: 'Marketplace',
 });
 export const SCOPE = Object.freeze({
   exact_model: 'This model',
@@ -98,6 +99,9 @@ export const makerKey = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/
 // Affiliate or referral tags are never published.
 const TRACKING = /[?&](ref|referral|aff|affiliate|utm_[a-z]+|tag|partner|campaign)=/i;
 
+// A reviewed marketplace can link directly to a product listing, never a redirect, store search or checkout URL.
+export const marketplaceName = (url) => /^https:\/\/www\.mediamarkt\.es\/es\/product\/_[a-z0-9-]+-\d+\.html$/.test(url) ? 'MediaMarkt Spain' : null;
+
 // Rows of the tab: exact header, then one record per non-empty row. Only this exact title is read: archive copies with
 // another title never are. An absent tab returns rows: null.
 export function readCommercialLinks(workbook) {
@@ -122,7 +126,7 @@ export function readCommercialLinks(workbook) {
 // catalogue: Map of robot id (string) -> { Robot, Lab, Web, sources: [url] }
 // providers: Map of provider id -> { status, url, sources: [url], roles: [role id], confirmed: [platform id], citedRobots: [robot id] }
 // platformRobot: Map of platform id -> catalogue robot id (reviewed mapping); platforms: [{ id, maker }]
-export function commercialProblems(rows, { catalogue, providers, platformRobot = new Map(), platforms = [] }) {
+export function commercialProblems(rows, { catalogue, otherModels = new Map(), providers, platformRobot = new Map(), platforms = [] }) {
   const problems = [];
   const p = (m) => problems.push(m);
   const ids = new Set();
@@ -132,8 +136,10 @@ export function commercialProblems(rows, { catalogue, providers, platformRobot =
     else if (ids.has(r.link_id)) p(`${at}: duplicate LINK ID`);
     ids.add(r.link_id);
     for (const f of ['robot_id', 'robot', 'role', 'scope', 'availability', 'action', 'target_url', 'source_url', 'source_locator', 'reviewed_at', 'limitations']) if (!r[f]) p(`${at}: ${f.toUpperCase().replace(/_/g, ' ')} is required`);
-    const robot = catalogue.get(r.robot_id);
-    if (r.robot_id && !/^\d+$/.test(r.robot_id)) p(`${at}: ROBOT ID must be a catalogue record number`);
+    const marketplace = r.role === 'marketplace';
+    const otherModel = marketplace && /^OR-M-/.test(r.robot_id);
+    const robot = (otherModel ? otherModels : catalogue).get(r.robot_id);
+    if (r.robot_id && !otherModel && !/^\d+$/.test(r.robot_id)) p(`${at}: ROBOT ID must be a catalogue record number`);
     else if (r.robot_id && !robot) p(`${at}: ROBOT ID ${r.robot_id} is not a current catalogue robot`);
     else if (robot && r.robot !== robot.Robot) p(`${at}: ROBOT "${r.robot}" is not the catalogue Robot cell "${robot.Robot}" of record ${r.robot_id}`);
     if (r.role && !(r.role in ROLE)) p(`${at}: unknown ROLE "${r.role}"`);
@@ -146,6 +152,10 @@ export function commercialProblems(rows, { catalogue, providers, platformRobot =
     if (r.role === 'maker') {
       if (r.provider_id) p(`${at}: a maker row has no PROVIDER ID`);
       if (r.scope && r.scope !== 'exact_model') p(`${at}: a maker row is for its exact model`);
+    } else if (marketplace) {
+      if (r.provider_id) p(`${at}: a marketplace listing has no Integrators PROVIDER ID`);
+      if (r.action !== 'buy' || r.availability !== 'orderable') p(`${at}: a marketplace listing must be offered for order`);
+      if (!marketplaceName(r.target_url) || r.target_redirect || r.source_url !== r.target_url) p(`${at}: a marketplace listing needs a direct, canonical product URL as both source and target`);
     } else if (r.role) {
       if (!PROVIDER_ID.test(r.provider_id)) p(`${at}: a ${r.role} row needs a PROVIDER ID such as int_example`);
       else if (!providers.has(r.provider_id)) p(`${at}: PROVIDER ID ${r.provider_id} is not in the Integrators atlas`);
@@ -182,7 +192,7 @@ export function commercialProblems(rows, { catalogue, providers, platformRobot =
   // One maker route per robot and action, and never the same provider twice for a robot.
   const seen = new Set();
   for (const r of rows ?? []) {
-    const key = `${r.robot_id}|${r.role === 'maker' ? 'maker' : r.provider_id}|${r.action}`;
+    const key = r.role === 'marketplace' ? r.target_url : `${r.robot_id}|${r.role === 'maker' ? 'maker' : r.provider_id}|${r.action}`;
     if (seen.has(key)) p(`${TAB} row ${r.sheet_row}: duplicate route ${key}`);
     seen.add(key);
   }
@@ -190,4 +200,4 @@ export function commercialProblems(rows, { catalogue, providers, platformRobot =
 }
 
 // The public shape, in the tab's order, without workbook row numbers.
-export const publicLinks = (rows) => rows.map(({ sheet_row, ...rest }) => ({ ...rest, robot_id: Number(rest.robot_id) }));
+export const publicLinks = (rows) => rows.map(({ sheet_row, ...rest }) => ({ ...rest, robot_id: /^\d+$/.test(rest.robot_id) ? Number(rest.robot_id) : rest.robot_id }));

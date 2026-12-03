@@ -48,7 +48,7 @@ import { hostKey, urlKey } from '../server/src/import/identity.js';
 import { renderEvolutionSection } from './evolution-view.mjs';
 import { OFFERS_PATH, offersModel, offersPaths, readOffersAtlas, renderOfferPage, renderOffersIndex } from './offers-view.mjs';
 import { routeInputs, robotRoutes } from './robot-routes.mjs';
-import { renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
+import { renderPurchaseOptions, renderRobotRoutes, renderRouteHero } from './robot-routes-view.mjs';
 import { SAFETY_HUB_PATH, companySafetyHtml, renderSafetyHub, renderSafetyProfile, renderSafetySection, robotSafetyHtml, safetyPaths, safetyProfilePath } from './safety-view.mjs';
 import { editorialPages, editorialUrls, longDate } from './editorial-view.mjs';
 import { companyRoute, declaredMakerRoutes, makerChainProblems, readMakersConfig } from './other-robots-makers.mjs';
@@ -499,6 +499,7 @@ const routesOf = (rb, model) => (rb.routes ??= robotRoutes({
 }, routeInputsCache ??= routeInputs(), { providerCompany: (id) => model.providerCompany.get(id) ?? null, companyByName: model.companyByName, known }));
 export const allRobotRoutes = (model = publicModel()) => model.robots.map((rb) => routesOf(rb, model));
 const routesHead = () => `<link rel="stylesheet" href="/assets/robot-routes.css?v=${assetVersion('assets/robot-routes.css')}">\n`;
+const marketplaceListings = (id) => (routeInputsCache ??= routeInputs()).links.links.filter((row) => row.role === 'marketplace' && row.robot_id === id);
 function robotHead(rb, m, summary, routes) {
   const p = rb.present;
   const by = m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab);
@@ -517,6 +518,7 @@ function robotPage(rb, model) {
   const r = rb.record, chk = rb.facet.chk, m = rb.maker;
   const summary = robotSummary(rb);
   const routes = routesOf(rb, model);
+  const purchases = renderPurchaseOptions(marketplaceListings(rb.id));
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
@@ -527,7 +529,7 @@ ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r[
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
 <section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
 ${renderRobotRoutes(routes)}
-<section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
+${purchases ? `${purchases}\n` : ''}<section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
 <section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
 ${evidenceHtml(rb.summary?.evidence)}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
@@ -1321,13 +1323,16 @@ function otherRobotsAtlasPages(model) {
   const out = new Map();
   const m = orModel(model);
   if (!m) return out;
-  const wrap = (path, crumbsList, title, description, body, type = 'website') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description: clip(description), path, type, section: 'other-robots', head: orHead(), tail: orTail(), wide: true, body: `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
+  const wrap = (path, crumbsList, title, description, body, type = 'website', extraHead = '') => out.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description: clip(description), path, type, section: 'other-robots', head: orHead() + extraHead, tail: orTail(), wide: true, body: `${crumbs([['/', 'Why Humanoid?'], [OR_PATH, 'Other Robots'], ...crumbsList])}\n<article class="entity orx">\n${body}\n</article>` }));
   out.set(`${OR_PATHS.archive.slice(1)}index.html`, otherRobotsArchive(model, { asCategory: false }));
   for (const f of m.families) wrap(f.path, [[null, f.title]], `${f.title}: models, cases and providers`, `${f.title}: ${f.overview}`, renderFamily(m, f));
   wrap(OR_PATHS.models, [[null, 'Models']], 'Other Robots models: specialised robots and mobile manipulators', `${m.models.length} researched robot models beyond humanoids, by task and family, with their sources.`, renderModelsDirectory(m));
   wrap(OR_PATHS.cases, [[null, 'Cases']], 'Other Robots cases: documented uses of specialised robots', `${m.cases.length} cases of specialised robots from public sources, with status, who reports them and their limits.`, renderCasesPage(m));
   wrap(OR_PATHS.providers, [[null, 'Providers']], 'Other Robots providers: makers, integrators and services', `${m.providers.length} providers of specialised robots by role, platform and territory as their sources state them.`, renderProvidersPage(m));
-  for (const x of m.models.filter((y) => y.kind === 'page')) wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, `${renderModelPage(m, x)}${offerLinksHtml(model, { robot: { kind: 'other_robot_model', id: x.model_id } })}`, 'article');
+  for (const x of m.models.filter((y) => y.kind === 'page')) {
+    const purchases = renderPurchaseOptions(marketplaceListings(x.model_id));
+    wrap(x.path, [[OR_PATHS.models, 'Models'], [null, x.name]], `${x.name} by ${x.manufacturer}: tasks, cases and sources`, `${x.name} by ${x.manufacturer}: ${x.tasks.map((t) => t).join(', ')}; architecture, control, availability, cases and providers as the sources state them.`, `${renderModelPage(m, x, { purchases })}${offerLinksHtml(model, { robot: { kind: 'other_robot_model', id: x.model_id } })}`, 'article', purchases ? routesHead() : '');
+  }
   for (const sc of m.scenarios) wrap(sc.path, [[`${OR_PATH}#workflows`, 'Workflows'], [null, sc.title]], `${sc.title}: ${sc.status} workflow`, `${sc.title}: task, robot or person, handoff, exception and oversight, step by step. ${sc.status === 'conceptual' ? 'A conceptual workflow, not a documented deployment.' : 'Documented by a related case.'}`, renderWorkflow(m, sc), 'article');
   return out;
 }

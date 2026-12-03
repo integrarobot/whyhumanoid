@@ -1,10 +1,25 @@
 // Robot routes section (Javier, 1 Dec 2026): renders the model of tools/robot-routes.mjs on a humanoid robot page, next
 // to Market. Plain HTML, readable without JavaScript, with real links; layout in assets/robot-routes.css.
 
+import { marketplaceName } from '../server/src/robots/commercial-links.js';
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fmt = (iso) => { if (!/^\d{4}-\d{2}-\d{2}/.test(iso ?? '')) return esc(iso ?? ''); const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 const ext = (url, label, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}" rel="noopener noreferrer external">${label} <span aria-hidden="true">↗</span></a>`;
+
+export function renderPurchaseOptions(listings) {
+  if (!listings.length) return '';
+  const cards = listings.map((listing) => `<li class="rt-card">
+<h3>${esc(listing.source_locator)}</h3>
+<p>${esc(listing.limitations)}</p>
+<p class="rt-src">Listing checked ${fmt(listing.reviewed_at)}</p>
+<p>${ext(listing.target_url, `Buy ${esc(listing.source_locator)} on ${esc(marketplaceName(listing.target_url))}`, 'rt-btn rt-btn-strong')}</p>
+</li>`);
+  return `<section id="where-to-buy" class="rt"><h2>Where to buy</h2>
+<p class="rt-intro">Check the marketplace listing for the current price, shipping and delivery to your postcode.</p>
+<ul class="rt-grid rt-providers">${cards.join('\n')}</ul></section>`;
+}
 
 function actionHtml(a, name) {
   const facts = [

@@ -388,10 +388,10 @@ ${rows.map((r) => relatedSummary(m, r)).join('\n')}
 </section>`;
 }
 
-export function renderModelPage(m, x) {
+export function renderModelPage(m, x, { purchases = '' } = {}) {
   const legacy = x.legacyEntry ? `<p class="note">The earlier Other Robots list records <a href="${esc(x.legacyEntry.path)}">${esc(x.legacyEntry.name)}</a>, which may name the maker, a project or a family rather than this model.</p>` : '';
   return `<header class="orx-head"><p class="kicker">Other Robots · robot model</p><h1>${esc(x.name)} <em>by ${esc(x.manufacturer)}</em></h1>${legacy}</header>
-${renderModelProfile(m, x)}
+${purchases ? `${purchases}\n` : ''}${renderModelProfile(m, x)}
 <p class="orx-back"><a href="${OR_PATHS.models}">All models</a> · <a href="${OR_PATH}">Other Robots</a></p>`;
 }
 
