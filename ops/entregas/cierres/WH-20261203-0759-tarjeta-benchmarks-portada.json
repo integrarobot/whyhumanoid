@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261203-0759-tarjeta-benchmarks-portada",
+  "tarea": "Enlazar las cifras de Benchmarks en portada y en el Atlas a los resultados que las sustentan, con corte, protocolo, entorno y fuente",
+  "origen": "Javier, petición y autorización de publicación del 2026-12-03",
+  "fecha": "2026-12-03T07:59:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex/GPT-6",
+  "cambios": [
+    "Tarjeta de Benchmarks junto a Deployments y cifras enlazadas en el encabezado del Atlas.",
+    "Con corte del 2 de diciembre de 2026, 2.717 observaciones de 26 benchmarks enlazan al índice completo y las 314 con entorno Real robot en siete benchmarks abren su lista exacta.",
+    "Cada observación lleva a su fila canónica y conserva el protocolo, las condiciones, el entorno y la fuente. La fecha de corte figura también en el índice y las páginas de resultados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tarjeta de portada",
+      "url": "https://whyhumanoid.com/#benchmark-results-summary-h"
+    },
+    {
+      "etiqueta": "Atlas de Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "Índice completo",
+      "url": "https://whyhumanoid.com/benchmarks/results/"
+    },
+    {
+      "etiqueta": "Observaciones en robots físicos",
+      "url": "https://whyhumanoid.com/benchmarks/results/#real-robot-results"
+    },
+    {
+      "etiqueta": "PR 468",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/468"
+    },
+    {
+      "etiqueta": "CI 1230",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47053115132"
+    },
+    {
+      "etiqueta": "Pages 459",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47054000570"
+    }
+  ],
+  "despliegue": [
+    "Javier autorizó la publicación, CI 1230 pasó en a00706b15, PR 468 se fusionó en d91b9e811 y GitHub Pages 459 completó el despliegue."
+  ],
+  "verificaciones": [
+    "Pruebas dirigidas de Benchmarks, Deployments, diario, gráficos y CSP, generación reproducible y guardia de datos públicos. La prueba compara las 314 filas con sus fuentes y enlaces canónicos y reconcilia el total del índice.",
+    "En producción, mismas cifras en portada y Atlas, índice y subconjunto con el corte correcto, y navegación a resultado, protocolo, entorno y fuente, a 320, 390 y 1440 píxeles y también a 390 sin JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El proceso habitual de publicación actualiza ambos recuentos, sus enlaces y el corte cuando cambia la instantánea pública del Atlas."
+}
