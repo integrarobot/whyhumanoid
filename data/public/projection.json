@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-03T10:37:24+01:00",
+ "snapshot": "2026-12-03T17:02:04Z",
  "totals": {
-  "records": 234,
-  "deployments": 142,
-  "organisations": 95
+  "records": 241,
+  "deployments": 145,
+  "organisations": 98
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 16,
+   "op": 19,
    "pilot": 109,
    "ann": 46,
-   "unc": 63
+   "unc": 67
   },
   "by_sector": [
    {
@@ -20,12 +20,12 @@
     "records": 51
    },
    {
-    "key": "manufacturing",
-    "records": 30
+    "key": "logistics",
+    "records": 36
    },
    {
-    "key": "logistics",
-    "records": 29
+    "key": "manufacturing",
+    "records": 30
    },
    {
     "key": "automotive_components",
@@ -95,7 +95,7 @@
    },
    {
     "key": "United States",
-    "records": 48
+    "records": 55
    },
    {
     "key": "Germany",
@@ -157,11 +157,11 @@
    },
    {
     "key": "2026",
-    "records": 135
+    "records": 138
    },
    {
     "key": "other",
-    "records": 15
+    "records": 19
    }
   ]
  },
@@ -296,6 +296,39 @@
    "years": [
     2023,
     2024
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 3,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 4,
+   "organisation": {
+    "company": "org_highline_commerce",
+    "name": "Highline Commerce"
+   },
+   "maker": {
+    "company": "mfr_ultra_robotics",
+    "name": "Ultra Robotics"
+   },
+   "robot_recorded": "Ultra Robotics OP1 Operator",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -3329,6 +3362,36 @@
   },
   {
    "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_manifest",
+    "name": "Manifest.eco"
+   },
+   "maker": {
+    "company": "mfr_ultra_robotics",
+    "name": "Ultra Robotics"
+   },
+   "robot_recorded": "Ultra Robotics OP1 Operator",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
+  },
+  {
+   "stage": "unc",
    "dated": true,
    "tie": false,
    "status": {
@@ -3551,6 +3614,36 @@
     2026,
     2026
    ]
+  },
+  {
+   "stage": "unc",
+   "dated": false,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_shipsalot",
+    "name": "Ships A Lot"
+   },
+   "maker": {
+    "company": "mfr_ultra_robotics",
+    "name": "Ultra Robotics"
+   },
+   "robot_recorded": "Ultra Robotics OP1 Operator",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": null
   },
   {
    "stage": "unc",
@@ -11834,6 +11927,99 @@
    }
   },
   {
+   "id": "mfr_ultra_robotics",
+   "slug": "ultra-robotics",
+   "name": "Ultra Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 7
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 7,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 4
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Highline Commerce",
+      "company": "org_highline_commerce",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 4
+     },
+     {
+      "name": "Ships A Lot",
+      "company": "org_shipsalot",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": null,
+      "records": 2
+     },
+     {
+      "name": "Manifest.eco",
+      "company": "org_manifest",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Highline Commerce",
+    "robot_recorded": "Ultra Robotics OP1 Operator",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Automated Warehouse",
+    "source_url": "https://www.automatedwarehouseonline.com/highline-commerce-uses-ultra-robotics-op1-logistics-industry-city/",
+    "publication_date": "2026-07-23"
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -18469,6 +18655,195 @@
     "verification_status": "vendor_reported",
     "source_publisher": "OakDeer Robotics (XiangLu Robotics)",
     "source_url": "https://flygood.top/site/news_detail/72",
+    "publication_date": null
+   }
+  },
+  {
+   "id": "org_highline_commerce",
+   "slug": "highline-commerce",
+   "name": "Highline Commerce",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 4
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_highline_commerce"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 4,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Ultra Robotics",
+      "company": "mfr_ultra_robotics",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 4
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Highline Commerce",
+    "robot_recorded": "Ultra Robotics OP1 Operator",
+    "country": "United States",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Automated Warehouse",
+    "source_url": "https://www.automatedwarehouseonline.com/highline-commerce-uses-ultra-robotics-op1-logistics-industry-city/",
+    "publication_date": "2026-07-23"
+   }
+  },
+  {
+   "id": "org_manifest",
+   "slug": "manifest",
+   "name": "Manifest.eco",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_manifest"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Ultra Robotics",
+      "company": "mfr_ultra_robotics",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": null,
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Manifest.eco",
+    "robot_recorded": "Ultra Robotics OP1 Operator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Ultra Robotics",
+    "source_url": "https://ultra.tech/",
+    "publication_date": null
+   }
+  },
+  {
+   "id": "org_shipsalot",
+   "slug": "shipsalot",
+   "name": "Ships A Lot",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_shipsalot"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 2
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": null,
+    "counterparts": [
+     {
+      "name": "Ultra Robotics",
+      "company": "mfr_ultra_robotics",
+      "robot_recorded": "Ultra Robotics OP1 Operator",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": null,
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Ships A Lot",
+    "robot_recorded": "Ultra Robotics OP1 Operator",
+    "country": "United States",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Ultra Robotics",
+    "source_url": "https://ultra.tech/",
     "publication_date": null
    }
   }

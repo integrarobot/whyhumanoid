@@ -22,6 +22,7 @@ import { queryUpdates } from './deployments/service.js';
 import { CHANGE_TYPES } from './deployments/updates.js';
 import { OTHER_ROBOTS_PATH, readPublicOtherRobots } from './other-robots/public.js';
 import { OFFERS_PATH, readPublicOffers } from './offers/public.js';
+import { MANUFACTURING_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
 import { caseView, readableCase } from './planner/service.js';
@@ -36,6 +37,7 @@ export const ATLASES = Object.freeze({
   integrators: { title: 'Integrators atlas', path: '/data/integrators/atlas.json' },
   evolution: { title: 'Evolution charts (seven categories)', path: '/data/evolution/charts.json' },
   'other-robots': { title: 'Other Robots atlas (structured models, cases and providers)', path: OTHER_ROBOTS_PATH },
+  manufacturing: { title: 'Manufacturing capacity, reported output and targets', path: MANUFACTURING_PATH },
   'commercial-offers': { title: 'Commercial offers atlas (purchase, rental, RaaS and robot-delivered services)', path: OFFERS_PATH },
 });
 
@@ -146,11 +148,15 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
-    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) or commercial-offers (offers, charges, responsibilities and evidence). Public for everyone. Legacy Other Robots rows remain in get_rows.',
+    description: 'A published snapshot: datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`) },
   }, async ({ name }) => {
     if (name === 'other-robots') {
       try { return text(await readPublicOtherRobots(fetchPublic)); }
+      catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
+    }
+    if (name === 'manufacturing') {
+      try { return text(await readPublicManufacturing(fetchPublic)); }
       catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
     }
     if (name === 'commercial-offers') {

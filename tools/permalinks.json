@@ -6025,6 +6025,40 @@
       "robots": [],
       "organization_ids": []
     },
+    "org_highline_commerce": {
+      "slugs": [
+        "highline-commerce"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_highline_commerce"
+      ]
+    },
+    "org_manifest": {
+      "slugs": [
+        "manifest"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_manifest"
+      ]
+    },
+    "org_shipsalot": {
+      "slugs": [
+        "shipsalot"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_shipsalot"
+      ]
+    },
+    "mfr_ultra_robotics": {
+      "slugs": [
+        "ultra-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
     "int_robotnik.eu": {
       "slugs": [
         "robotnik"
@@ -8213,6 +8247,15 @@
     ],
     "dep_oakdeer_meishanshi_hilton_foshan": [
       "oakdeer-meishanshi-hilton-foshan"
+    ],
+    "dep_ultra_op1_highline_brooklyn": [
+      "ultra-op1-highline-brooklyn"
+    ],
+    "dep_ultra_op1_manifest": [
+      "ultra-op1-manifest"
+    ],
+    "dep_ultra_op1_shipsalot": [
+      "ultra-op1-shipsalot"
     ]
   },
   "software": [

@@ -22,6 +22,7 @@ const CLI = fileURLToPath(new URL('agents/whyhumanoid.mjs', root));
 
 const ctx = await setup();
 for (const name of ['reports', 'datasets', 'benchmarks', 'integrators', 'simulators', 'other-robots', 'commercial-offers']) ctx.publicFiles.set(`/data/${name}/atlas.json`, await readFile(new URL(`data/${name}/atlas.json`, root), 'utf8'));
+ctx.publicFiles.set('/data/companies/manufacturing.json', await readFile(new URL('data/companies/manufacturing.json', root), 'utf8'));
 const server = createServer(async (req, res) => {
   const chunks = [];
   for await (const c of req) chunks.push(c);
@@ -74,6 +75,9 @@ test('CLI: a subscriber key reads every field of Deployments; without a key, the
   const offers = await cli(['atlas', 'commercial-offers']);
   assert.equal(offers.code, 0, offers.err);
   assert.equal(JSON.parse(offers.out).content_sha256, JSON.parse(await readFile(new URL('data/commercial-offers/atlas.json', root), 'utf8')).content_sha256);
+  const manufacturing = await cli(['atlas', 'manufacturing']);
+  assert.equal(manufacturing.code, 0, manufacturing.err);
+  assert.deepEqual(JSON.parse(manufacturing.out), JSON.parse(await readFile(new URL('data/companies/manufacturing.json', root), 'utf8')));
   assert.match(help.out, /compare-offers <id,id\[,id,id\]>/);
   const found = JSON.parse((await cli(['offers', '--modality', 'raas'])).out);
   assert.ok(found.offers.length && found.offers.every((o) => o.modality === 'raas'), 'the CLI reads /v1/offers');

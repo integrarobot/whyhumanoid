@@ -591,6 +591,7 @@
   <url><loc>https://whyhumanoid.com/companies/hesai-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hexagon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hiab-corporation/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/highline-commerce/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hilton-foshan/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hirata/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hiro-industries/</loc></url>
@@ -686,6 +687,7 @@
   <url><loc>https://whyhumanoid.com/companies/magiclab/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magna/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mangdang/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/manifest/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/martur-fompak/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/marvell-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/matrix-robotics/</loc></url>
@@ -887,6 +889,7 @@
   <url><loc>https://whyhumanoid.com/companies/shenzhen-zhaowei-machinery-and-electronics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/shibaura-machine/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/shift/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/shipsalot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/shuanglin/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/siasun-robot-and-automation/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/siemens/</loc></url>
@@ -953,6 +956,7 @@
   <url><loc>https://whyhumanoid.com/companies/uc-berkeley/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ugo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/uipath-inc/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/ultra-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/uma/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/undisclosed-xsquare-parcel-customer/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unitree/</loc></url>
@@ -1798,6 +1802,9 @@
   <url><loc>https://whyhumanoid.com/deployments/neuromeka-saramh-pnuyh-live-animal-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/oakdeer-meishanshi-hilton-foshan/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ultra-op1-highline-brooklyn/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ultra-op1-manifest/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/ultra-op1-shipsalot/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/agility/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/</loc></url>

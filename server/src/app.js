@@ -47,6 +47,7 @@ import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
+import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
 import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, offerIndex } from './offers/service.js';
 import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
@@ -181,12 +182,17 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
     ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
       if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
       return json(200, await readPublicOtherRobots(fetchPublic), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    }],
+    ['GET', /^\/v1\/atlases\/manufacturing$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
+      return json(200, await readPublicManufacturing(fetchPublic), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
     }],
     // Commercial offers (2 Dec 2026): the validated public snapshot through one deterministic service, the same for
     // HTTP, MCP and the CLI (server/src/offers/). Public for everyone; strict parameters; no ranking.
