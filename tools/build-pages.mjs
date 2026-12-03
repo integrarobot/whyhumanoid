@@ -740,11 +740,26 @@ function notFound() {
 // workbook are stated, never filled.
 const accessBadge = (c) => (c.access === 'subscription' ? '<span class="badge sub">Subscription</span>' : '<span class="badge">Free</span>');
 const subscriptionCta = (what) => `<p class="cta"><a href="/subscribe/">${esc(what)} comes with the data subscription, ${esc(price())} billed annually${LIVE_SALES_OPEN ? '' : ' (new subscriptions open soon)'} →</a></p>`;
-function serviceHtml(id) {
+function palletisingReportSamples() {
+  const sampleLink = (edition, label) => {
+    const file = `assets/palletising-report-${edition}.pdf`;
+    return `<a href="/${file}?v=${assetVersion(file)}">${label} (PDF)</a>`;
+  };
+  return `<div class="report-samples" role="group" aria-labelledby="report-samples-title">
+<p id="report-samples-title"><strong>Palletising sample reports</strong></p>
+<p>Compare two 20-page PDFs based on the same fictional case.</p>
+<ul>
+<li>${sampleLink('executive', 'Executive sample')} · decision, investment and impact.</li>
+<li>${sampleLink('technical', 'Technical sample')} · site conditions, integration and pilot acceptance.</li>
+</ul>
+</div>`;
+}
+function serviceHtml(id, { showSamples = false } = {}) {
   const sv = SERVICES.find((x) => x.id === id);
   if (!sv) return '';
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : '';
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
@@ -1473,7 +1488,7 @@ ${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: fal
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription renews each year at its own price until you cancel. Cancel at any time from your account, in the Stripe billing portal, and keep access until the end of the paid year. Subscriptions bought earlier keep their contract, currency and renewal price.</p>
 ${LIVE_SALES_OPEN ? '<p class="cta"><a href="/app/#subscribe">Sign in and subscribe →</a></p>' : '<p class="note"><b>New subscriptions open soon.</b> Existing subscribers keep full access and manage their subscription in the <a href="/app/">app</a>.</p>'}</section>
 <section id="reports"><h2>Custom company reports</h2><p>A report answers one question for one company, with our analysis and judgement, drawing on the research behind Why Humanoid?. It is a one-off payment, separate from the subscription: you do not need a subscription to order one, and a report does not include one.</p>
-<div class="report-options">${SERVICES.map((sv) => serviceHtml(sv.id)).join('')}</div>
+<div class="report-options">${SERVICES.map((sv) => serviceHtml(sv.id, { showSamples: true })).join('')}</div>
 <h3>How it works</h3><ol><li>For integration, start with the Deployment Planner and submit your case for review. For diversification, complete the private company questionnaire. Estimates and "Unknown" are fine. Submitting is free.</li><li>We review the information and ask for anything missing before accepting payment.</li><li>Once the information is approved, we email a private payment link for your US$1,000 report. No subscription is required.</li><li>Your PDF is due within 24 hours of confirmed payment. The integration report and its populated Planner are available from the same case.</li></ol><p><a href="/app/#planner">Start the AGENTE deployment plan</a> · <a href="/app/#reports?service=component-manufacturing-study">Start the industrial diversification questionnaire</a></p>
 <p>Questions before or after ordering: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>. How we handle your answers: <a href="/privacy/">privacy</a>.</p></section>
 <section><h2>Free for everyone</h2><p>${CATEGORIES.filter((c) => c.access === 'free').map((c) => `<a href="${c.path}">${esc(c.label)}</a>`).join(', ')} in full; every <a href="/deployments/">Deployments case</a> and every <a href="/components/">Components product</a> with its public summary and sources; a page for every robot, company, case and product.</p></section>
