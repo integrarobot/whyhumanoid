@@ -39,15 +39,24 @@
 //   node --no-warnings tools/etf-overlap-build.mjs --check [--dir <dir>]                          every listed snapshot validates
 // Writing the snapshot also records it (as_of, file, SHA-256) in index.json beside it, append-only: a published date
 // is never rewritten and a date earlier than the newest cut is refused (tools/etf-overlap-history.mjs).
+//
+// Exact-date comparison groups (schema 3, tools/etf-overlap-groups.mjs) use the same audit with three differences:
+//   {"t":"meta","as_of","verified_on","group":["KOID","BOTZ","ROBO","ROBT"]}   the funds, 2 up to the whole register, in register order
+//   each fund record adds "holdings_as_of" (the date the issuer's file states; must be as_of) and
+//   "holdings_date_locator" (where the file states it), and carries the register identity (name, issuer, listing,
+//   isin_fund) of tools/etf-overlap-schema2.mjs exactly;
+//   node --no-warnings tools/etf-overlap-build.mjs --from <file.jsonl|dir> --out data/investment/etf-overlap/groups/<as_of>/<group_id>.json [--check]
+// The group is recorded in data/investment/etf-overlap/groups/index.json; the weekly index is never touched.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORY_IDS, ROLE_IDS, httpsProblem, isFigi, isIsin, isSedol } from './etf-overlap.mjs';
 import {
-  CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, HOLDINGS_FORMATS, LISTING, METHOD2, NON_EQUITY_TYPES, PAIRS4, RBOT_FUND_ISIN, TITLE, UNIT_DEFINITION,
-  boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, isFixtureDir, parsePct, securityKey, serializeEtf2, sha256, sumU,
+  CATEGORIES2, EQUITY_TYPES, ETF2_DIR, FIGI_KINDS, FUNDS4, FUND_REGISTRY, HOLDINGS_FORMATS, LISTING, METHOD2, METHOD3, NON_EQUITY_TYPES, RBOT_FUND_ISIN, REGISTRY_FIELDS, TITLE, UNIT_DEFINITION,
+  boundPerPosition, cmpSource, decimalsOf, etf2DirectoryProblems, etf2RepositoryProblems, formatU, groupFundsProblems, groupIdOf, isFixtureDir, pairsOf, parsePct, securityKey, serializeEtf2, sha256, sumU,
 } from './etf-overlap-schema2.mjs';
 import { appendCut } from './etf-overlap-history.mjs';
+import { appendGroup, groupFile, groupRepositoryProblems, groupsDirOf, nextGroupsIndex } from './etf-overlap-groups.mjs';
 
 const rootPath = fileURLToPath(new URL('../', import.meta.url));
 export const RECORD_FIELDS = {
@@ -60,7 +69,10 @@ export const RECORD_FIELDS = {
   chunk: ['id', 'lines'],
 };
 // Optional fields: the issuer's total, when the file shows one, is checked against the sum of its rows.
-export const OPTIONAL_FIELDS = { fund: ['reported_weight_pct'] };
+// An exact-date comparison group (schema 3, tools/etf-overlap-groups.mjs): meta names its funds, and each fund record
+// states the date the issuer's own file gives (holdings_as_of, which must be as_of) and where it gives it.
+export const OPTIONAL_FIELDS = { meta: ['group'], fund: ['reported_weight_pct', 'holdings_as_of', 'holdings_date_locator'] };
+export const GROUP_FUND_FIELDS = ['holdings_as_of', 'holdings_date_locator'];
 export const IDENTITY_SOURCES = ['issuer', 'openfigi', 'filing'];
 // Optional text fields of a row in which the issuer's blank ('') reads as null.
 const BLANK_AS_NULL = ['issuer_ticker', 'issuer_asset_class', 'sedol', 'cusip', 'exchange_mic', 'currency'];
@@ -135,12 +147,20 @@ export function buildEtf2(parsed) {
   if (metas.length && !isDate(asOf)) p.push(`${meta.where}: as_of must be a date (YYYY-MM-DD)`);
   if (metas.length && !isDate(verified)) p.push(`${meta.where}: verified_on must be a date (YYYY-MM-DD)`);
   else if (isDate(asOf) && isDate(verified) && verified < asOf) p.push(`${meta.where}: verified_on cannot precede as_of`);
+  // The funds: the four of the weekly cross, or the funds the meta record names for an exact-date group.
+  const group = Object.hasOwn(meta, 'group') ? meta.group : null;
+  if (group !== null) {
+    const gp = groupFundsProblems(group);
+    if (gp.length) throw new AuditRefused([...p, ...gp.map((e) => `${meta.where}: group: ${e}`)]);
+  }
+  const F = group ?? FUNDS4;
+  const P = pairsOf(F);
 
-  // Funds: the four, each with its identity, precision and the counts the issuer file shows.
+  // Funds: each with its identity, precision and the counts the issuer file shows.
   const funds = {};
   for (const fd of by('fund')) {
     const where = `${fd.where} (fund ${fd.fund})`;
-    if (!FUNDS4.includes(fd.fund)) { p.push(`${where}: fund must be one of ${FUNDS4.join(', ')}`); continue; }
+    if (!F.includes(fd.fund)) { p.push(`${where}: fund must be one of ${F.join(', ')}`); continue; }
     if (funds[fd.fund]) { p.push(`${where}: a second fund record for ${fd.fund}`); continue; }
     funds[fd.fund] = fd;
     const f = fd.fund;
@@ -150,13 +170,21 @@ export function buildEtf2(parsed) {
     else if (isDate(asOf) && utcTime(fd.holdings_retrieved_at).slice(0, 10) < asOf) p.push(`${where}: holdings retrieved before the ${asOf} close`);
     if (!/^[a-f0-9]{64}$/.test(fd.holdings_sha256 ?? '')) p.push(`${where}: holdings_sha256 must be a SHA-256 in lower-case hex`);
     if (!HOLDINGS_FORMATS.includes(fd.holdings_format)) p.push(`${where}: holdings_format must be one of ${HOLDINGS_FORMATS.join(', ')}`);
-    if (fd.listing !== LISTING[f]) p.push(`${where}: listing must be ${LISTING[f]}`);
-    if (f === 'RBOT' ? fd.isin_fund !== RBOT_FUND_ISIN : fd.isin_fund !== null && !isIsin(fd.isin_fund)) p.push(`${where}: isin_fund must be ${f === 'RBOT' ? RBOT_FUND_ISIN : 'a valid ISIN or null'}`);
+    if (group) {
+      for (const k of REGISTRY_FIELDS) if (fd[k] !== FUND_REGISTRY[f][k]) p.push(`${where}: ${k} must be ${FUND_REGISTRY[f][k]} (the reviewed fund register)`);
+      for (const k of GROUP_FUND_FIELDS) if (!Object.hasOwn(fd, k)) p.push(`${where}: ${k} is required in a group`);
+      if (Object.hasOwn(fd, 'holdings_as_of') && fd.holdings_as_of !== asOf) p.push(`${where}: holdings_as_of ${fd.holdings_as_of} is not the group's as_of ${asOf}; a group never mixes dates`);
+      if (Object.hasOwn(fd, 'holdings_date_locator') && !text(fd.holdings_date_locator)) p.push(`${where}: holdings_date_locator must say where the issuer's file states its date`);
+    } else {
+      for (const k of GROUP_FUND_FIELDS) if (Object.hasOwn(fd, k)) p.push(`${where}: ${k} belongs to a group's fund record (meta names no group)`);
+      if (fd.listing !== LISTING[f]) p.push(`${where}: listing must be ${LISTING[f]}`);
+      if (f === 'RBOT' ? fd.isin_fund !== RBOT_FUND_ISIN : fd.isin_fund !== null && !isIsin(fd.isin_fund)) p.push(`${where}: isin_fund must be ${f === 'RBOT' ? RBOT_FUND_ISIN : 'a valid ISIN or null'}`);
+    }
     if (!Number.isInteger(fd.published_decimals) || fd.published_decimals < 0 || fd.published_decimals > 5) p.push(`${where}: published_decimals must be an integer from 0 to 5`);
     for (const k of ['reported_rows', 'reported_equity_rows']) if (!Number.isSafeInteger(fd[k]) || fd[k] < 0) p.push(`${where}: ${k} must be a non-negative integer`);
     if (Object.hasOwn(fd, 'reported_weight_pct')) { try { parsePct(fd.reported_weight_pct); } catch (e) { p.push(`${where}: reported_weight_pct: ${e.message}`); } }
   }
-  const missingFunds = FUNDS4.filter((f) => !funds[f]);
+  const missingFunds = F.filter((f) => !funds[f]);
   if (missingFunds.length) p.push(`fund records missing for ${missingFunds.join(', ')}`);
 
   // Rows: exact weights, instrument types, identifiers.
@@ -167,7 +195,7 @@ export function buildEtf2(parsed) {
   for (const r of rows) {
     const where = `${r.where} (${r.fund} row ${r.row}, ${r.issuer_name})`;
     const n0 = p.length;
-    if (!FUNDS4.includes(r.fund)) p.push(`${where}: fund must be one of ${FUNDS4.join(', ')}`);
+    if (!F.includes(r.fund)) p.push(`${where}: fund must be one of ${F.join(', ')}`);
     if (!Number.isSafeInteger(r.row) || r.row < 1) p.push(`${where}: row must be a positive integer`);
     else if (rowKeys.has(`${r.fund}|${r.row}`)) p.push(`${where}: row number repeated in ${r.fund}`);
     rowKeys.add(`${r.fund}|${r.row}`);
@@ -233,7 +261,7 @@ export function buildEtf2(parsed) {
   }
   const secRows = new Map(); // key → rows of the identified equity security
   for (const r of good.filter((g) => g.resolved)) (secRows.get(r.key) ?? secRows.set(r.key, []).get(r.key)).push(r);
-  const nameOf = new Map([...secRows].map(([k, rs]) => [k, [...rs].sort((a, b) => FUNDS4.indexOf(a.fund) - FUNDS4.indexOf(b.fund))[0].issuer_name]));
+  const nameOf = new Map([...secRows].map(([k, rs]) => [k, [...rs].sort((a, b) => F.indexOf(a.fund) - F.indexOf(b.fund))[0].issuer_name]));
 
   // Classifications: one per identified equity security, looked up by ISIN or, with isin null, by FIGI. Profiles: one per
   // ISIN, only for securities a fund holds as identified equity.
@@ -276,8 +304,8 @@ export function buildEtf2(parsed) {
   }
 
   // Counts and totals against what the issuer files show: every row 1..reported_rows, once.
-  const per = new Map(FUNDS4.map((f) => [f, good.filter((r) => r.fund === f)]));
-  for (const f of FUNDS4) {
+  const per = new Map(F.map((f) => [f, good.filter((r) => r.fund === f)]));
+  for (const f of F) {
     const fd = funds[f];
     if (!fd) continue;
     const all = rows.filter((r) => r.fund === f);
@@ -302,9 +330,9 @@ export function buildEtf2(parsed) {
   if (p.length) throw new AuditRefused(p);
 
   // ---- derived fields ----
-  const hold = new Map(FUNDS4.map((f) => [f, new Map(per.get(f).filter((r) => r.resolved).map((r) => [r.key, r]))]));
+  const hold = new Map(F.map((f) => [f, new Map(per.get(f).filter((r) => r.resolved).map((r) => [r.key, r]))]));
   const fundsOut = {};
-  for (const f of FUNDS4) {
+  for (const f of F) {
     const fd = funds[f];
     const rs = per.get(f);
     const eq = rs.filter((r) => r.equity);
@@ -315,6 +343,7 @@ export function buildEtf2(parsed) {
     fundsOut[f] = {
       name: fd.name, issuer: fd.issuer, issuer_url: fd.issuer_url, holdings_url: fd.holdings_url, holdings_retrieved_at: utcTime(fd.holdings_retrieved_at),
       holdings_sha256: fd.holdings_sha256, holdings_format: fd.holdings_format, listing: fd.listing, isin_fund: fd.isin_fund, published_decimals: fd.published_decimals,
+      ...(group ? { holdings_as_of: fd.holdings_as_of, holdings_date_locator: fd.holdings_date_locator } : {}),
       stats: {
         rows: rs.length,
         equity_rows: eq.length,
@@ -330,7 +359,7 @@ export function buildEtf2(parsed) {
       top_five: top.map((r) => ({ name: r.resolved ? nameOf.get(r.key) : r.issuer_name, isin: r.resolved ? r.isin : null, figi: r.resolved ? figiOf.get(r.key).figi : null, figi_kind: r.resolved ? figiOf.get(r.key).kind : null, local_ticker: r.issuer_ticker, weight_u: r.u, category: role(r), profile_key: r.resolved && r.isin ? keyOf.get(r.isin) ?? null : null })),
     };
   }
-  const pairs = PAIRS4.map(([a, b]) => {
+  const pairs = P.map(([a, b]) => {
     // Only ISIN keys can be shared: a FIGI-only security held by two funds was refused above.
     const shared = [...hold.get(a).keys()].filter((isin) => hold.get(b).has(isin) && isIsin(isin)).map((isin) => {
       const ra = hold.get(a).get(isin);
@@ -344,8 +373,8 @@ export function buildEtf2(parsed) {
   const expected = new Set();
   for (const e of by('expect')) {
     const where = `${e.where} (expect ${Array.isArray(e.pair) ? e.pair.join('–') : e.pair})`;
-    const q = Array.isArray(e.pair) && e.pair.length === 2 ? pairs.find((x) => x.funds.join('|') === [...e.pair].sort((m, n) => FUNDS4.indexOf(m) - FUNDS4.indexOf(n)).join('|')) : null;
-    if (!q || e.pair[0] === e.pair[1]) { p.push(`${where}: pair must be two of ${FUNDS4.join(', ')}`); continue; }
+    const q = Array.isArray(e.pair) && e.pair.length === 2 ? pairs.find((x) => x.funds.join('|') === [...e.pair].sort((m, n) => F.indexOf(m) - F.indexOf(n)).join('|')) : null;
+    if (!q || e.pair[0] === e.pair[1]) { p.push(`${where}: pair must be two of ${F.join(', ')}`); continue; }
     if (expected.has(q.funds.join('|'))) p.push(`${where}: the pair is expected twice`);
     expected.add(q.funds.join('|'));
     let u = null;
@@ -355,11 +384,11 @@ export function buildEtf2(parsed) {
   }
   if (p.length) throw new AuditRefused(p);
 
-  const profileWeights = Object.fromEntries([...keyOf].sort(([, x], [, y]) => (x < y ? -1 : x > y ? 1 : 0)).map(([isin, key]) => [key, { isin, ...Object.fromEntries(FUNDS4.map((f) => [f, hold.get(f).get(isin)?.u ?? null])) }]));
+  const profileWeights = Object.fromEntries([...keyOf].sort(([, x], [, y]) => (x < y ? -1 : x > y ? 1 : 0)).map(([isin, key]) => [key, { isin, ...Object.fromEntries(F.map((f) => [f, hold.get(f).get(isin)?.u ?? null])) }]));
   // One source per classified security, under the security's public identity, with the funds that hold it (no weight).
-  const sources = [...roleOf].map(([key, c]) => ({ isin: secRows.get(key)[0].isin, figi: figiOf.get(key).figi, label: c.label, category: c.category, url: c.url, locator: c.locator, funds: FUNDS4.filter((f) => hold.get(f).has(key)) })).sort(cmpSource);
+  const sources = [...roleOf].map(([key, c]) => ({ isin: secRows.get(key)[0].isin, figi: figiOf.get(key).figi, label: c.label, category: c.category, url: c.url, locator: c.locator, funds: F.filter((f) => hold.get(f).has(key)) })).sort(cmpSource);
   return {
-    schema_version: 2, title: TITLE, as_of: asOf, verified_on: verified, unit: 'u', unit_definition: UNIT_DEFINITION, method: { ...METHOD2 }, categories: CATEGORIES2.map((c) => ({ ...c })),
+    schema_version: group ? 3 : 2, title: TITLE, ...(group ? { group_id: groupIdOf(F) } : {}), as_of: asOf, verified_on: verified, unit: 'u', unit_definition: UNIT_DEFINITION, method: { ...(group ? METHOD3 : METHOD2) }, categories: CATEGORIES2.map((c) => ({ ...c })),
     funds: fundsOut, pairs, profile_weights: profileWeights, classification_sources: sources,
   };
 }
@@ -377,6 +406,39 @@ export function nextIndex(indexRaw, snapshotRaw, asOf) {
   const newest = index.snapshots.at(-1);
   if (newest && !(asOf > newest.as_of)) throw new Error(`${asOf} is not later than the newest published cut ${newest.as_of}; the history only grows forward`);
   return `${JSON.stringify({ schema_version: 1, snapshots: [...index.snapshots, entry] }, null, 2)}\n`;
+}
+
+// An exact-date group (meta.group): written to <groups dir>/<as_of>/<group_id>.json and recorded in that directory's
+// index through tools/etf-overlap-groups.mjs (lock, one fact per fund and date, never rewritten). Exits the process.
+function buildGroupCli(x, out, outPath, { check, breakStale, from }) {
+  const fail = (msg) => { console.error(msg); process.exit(1); };
+  const gdir = relative(rootPath, dirname(dirname(outPath))).split('\\').join('/');
+  if (gdir.startsWith('..')) fail(`--out must be inside this checkout (${out})`);
+  const file = groupFile(x.as_of, x.group_id);
+  if (`${gdir}/${file}` !== relative(rootPath, outPath).split('\\').join('/') || !/(^|\/)groups$/.test(gdir)) fail(`--out must be <groups dir>/${file}, for example ${groupsDirOf(ETF2_DIR)}/${file}`);
+  const raw = serializeEtf2(x);
+  const fixture = isFixtureDir(gdir.replace(/\/groups$/, ''));
+  const problems = groupRepositoryProblems({ x, raw, file: `${gdir}/${file}`, dir: gdir, fixture });
+  if (problems.length) fail(`the built group does not validate:\n- ${problems.join('\n- ')}`);
+  const indexPath = resolve(rootPath, gdir, 'index.json');
+  const indexRaw = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : '';
+  let index;
+  try { index = nextGroupsIndex(indexRaw, raw, x); } catch (e) { fail(e.message); }
+  const summary = x.pairs.map((q) => `${q.funds.join('–')} ${formatU(q.overlap_u)} (${q.shared_count} shared, bound ${q.rounding_bound_u} u)`).join('; ');
+  if (check) {
+    const diffs = [];
+    if (!existsSync(outPath) || readFileSync(outPath, 'utf8') !== raw) diffs.push(`${out} is not the build of ${from.join(', ')}`);
+    if (indexRaw !== index) diffs.push(`${gdir}/index.json does not record this group's SHA-256`);
+    if (diffs.length) fail(diffs.join('\n'));
+    console.log(`${out} is the build of the audit (group ${x.group_id}, ${x.pairs.length} pairs)`);
+    process.exit(0);
+  }
+  let plan;
+  try { plan = appendGroup({ dir: gdir, raw, given: sha256(raw), breakStale }); } catch (e) { fail(e.message); }
+  if (plan.action === 'refuse') fail(`the group is refused; nothing was written:\n- ${plan.problems.join('\n- ')}`);
+  if (plan.action === 'unchanged') { console.log(`${out} is already published with these bytes; nothing to do`); process.exit(0); }
+  console.log(`wrote ${out} and ${gdir}/index.json (SHA-256 ${plan.sha256}): ${summary}`);
+  process.exit(0);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -397,6 +459,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     let x;
     try { x = buildFromFiles(from); } catch (e) { fail(e.message); }
     const outPath = resolve(out);
+    if (x.schema_version === 3) buildGroupCli(x, out, outPath, { check, breakStale: args.includes('--break-stale-lock'), from });
     const dir = relative(rootPath, dirname(outPath)).split('\\').join('/');
     if (dir.startsWith('..')) fail(`--out must be inside this checkout (${out})`);
     if (basename(outPath) !== `${x.as_of}.json`) fail(`--out must be named after as_of: ${x.as_of}.json`);

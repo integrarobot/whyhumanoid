@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "groups": [
+    {
+      "as_of": "2026-12-02",
+      "group_id": "botz-robt",
+      "funds": [
+        "BOTZ",
+        "ROBT"
+      ],
+      "file": "2026-12-02/botz-robt.json",
+      "sha256": "8c01157927e4e5c5a77224474c0067e09763522a207512cd4ce7c06c5d2369ff"
+    },
+    {
+      "as_of": "2026-12-02",
+      "group_id": "koid-botz-robo-robt",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "ROBT"
+      ],
+      "file": "2026-12-02/koid-botz-robo-robt.json",
+      "sha256": "57dd2b072f950ae91de6b1963ca78ae18205232c7d4b067de39e2b931b25f91b"
+    },
+    {
+      "as_of": "2026-12-03",
+      "group_id": "bott-arkq",
+      "funds": [
+        "BOTT",
+        "ARKQ"
+      ],
+      "file": "2026-12-03/bott-arkq.json",
+      "sha256": "ca38fa2db33233a73a39f40fa3cc3b5474bb738d72865a626c2c373b38068103"
+    },
+    {
+      "as_of": "2026-12-04",
+      "group_id": "koid-botz-robo-rbot-bott-arkq-robt",
+      "funds": [
+        "KOID",
+        "BOTZ",
+        "ROBO",
+        "RBOT",
+        "BOTT",
+        "ARKQ",
+        "ROBT"
+      ],
+      "file": "2026-12-04/koid-botz-robo-rbot-bott-arkq-robt.json",
+      "sha256": "e78706f91adf73acab321b98eb7dffadcf182a8c52b4704afd4bfecc8aed093b"
+    }
+  ]
+}

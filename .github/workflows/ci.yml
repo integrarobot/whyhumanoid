@@ -80,6 +80,10 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
         run: node tools/etf-overlap-history.mjs --check --base "$BASE" && node --no-warnings tools/etf-overlap-history-fixtures.mjs --check && node --no-warnings --test tools/test-etf-overlap-history.mjs
+      - name: ETF exact-date groups (two to all seven register funds on one issuer-reported holdings date, schema 3; immutable index under the lock, one fact per fund, pair and security per date, published groups unchanged against the base; group pages linked from the comparator and the history)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: node tools/etf-overlap-groups.mjs --check --base "$BASE" && node --no-warnings --test tools/test-etf-overlap-groups.mjs
       - name: Catalogue coherence across surfaces (canonical counts, current status, countries, classification, redirects, freshness)
         run: node --no-warnings --test tools/test-coherence.mjs && node --no-warnings --test tools/test-frame.mjs
       - name: Reviewed robot presentation (display name, cutout image, maker order link) matches the catalogue
