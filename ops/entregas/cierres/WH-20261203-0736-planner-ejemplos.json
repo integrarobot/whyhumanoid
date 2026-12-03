@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261203-0736-planner-ejemplos",
+  "tarea": "Añadir a cada sección del Deployment Planner una guía ampliada y un ejemplo ficticio de solo lectura junto al espacio de trabajo real",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex",
+  "fecha": "2026-12-03T07:36:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Las diez secciones del caso tienen una guía práctica (propósito, qué registrar y cómo prepara el paso siguiente) y un ejemplo ficticio continuo, Aster Components y la carga de un banco de pruebas, marcado «Fictional example · for illustration».",
+    "En escritorio, el trabajo real queda a la izquierda y el ejemplo a la derecha, también dentro del editor detallado de cada registro; en móvil se apilan con el ejemplo cerca del formulario y botones de salto que no cambian la ruta.",
+    "El ejemplo es de solo lectura, enfocable con teclado, no se guarda, no aparece en la impresión ni en las exportaciones y no desbloquea secciones de pago; las cifras son objetivos y supuestos inventados, sin presupuestos de proveedor ni ROI medido. Cambio solo de interfaz en GitHub Pages, sin Worker, D1, esquema ni pin de TEST."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR462",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/462"
+    },
+    {
+      "etiqueta": "App",
+      "url": "https://whyhumanoid.com/app/#planner"
+    }
+  ],
+  "despliegue": [
+    "PR462 head d55bcdd1672d1c9527046479271c7cfedf1f53f8, CI requerida 47049565383 correcta; fusión normal dc56e321f3a0ee870e666ef92f8f1b7bcd1772b7; Pages 47050642645 correcto. Solo GitHub Pages: sin despliegue de Worker ni migración, y el pin del sitio de TEST no cambia."
+  ],
+  "verificaciones": [
+    "Verificador del Planner 492/492: diez secciones en casos gratuito, pendiente y entregado a 320, 390, 1280 y 1440 px; leer el ejemplo no envía POST ni cambia la revisión; salto sin cambio de ruta; impresión y exportaciones sin el ejemplo; editores detallados con formulario y ejemplo legibles; edición real guardada y recargada; teclado sin trampa.",
+    "Revisión independiente de Codex: 150 vistas de secciones y 45 de editores detallados correctas, sin escrituras desde el ejemplo, sin IDs duplicados ni desbordamiento; build-app --check y sintaxis JS correctos.",
+    "Producción (2026-12-03T06:35:19Z): whyhumanoid.com/app/ sirve premium.js?v=f23bfa131a1e, SHA-256 f23bfa131a1e58a9a22b1734e445c3461493874a8d5953cef58dc496f6d81ae3, idéntico al head revisado; los bloques CSS del HTML servido coinciden, incluidas las áreas de rejilla del diálogo."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Sin acción adicional; usar el Planner con la guía y el ejemplo."
+}
