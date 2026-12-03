@@ -1,0 +1,62 @@
+{
+  "id": "WH-20261203-1644-tiendas-y-precios-de-robots",
+  "tarea": "Mostrar el precio comprobado, la fecha y los enlaces de todas las tiendas verificadas en las fichas de los seis robots con ofertas de MediaMarkt",
+  "origen": "Javier, ampliación del encargo del 2026-12-03",
+  "fecha": "2026-12-03T16:44:58+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Nueve precios de MediaMarkt España con fecha 2026-12-03, IVA incluido y los portes observados, junto al vendedor y enlace directo de cada anuncio.",
+    "31 ofertas nuevas con precio de 13 tiendas españolas o europeas comprobadas, más los precios de dos rutas de Bipedal existentes. Se distinguen variante, paquete, IVA y envío según la fuente.",
+    "La pestaña Robot Commercial Links admite la columna opcional OBSERVED PRICE y la vista publica cada importe con REVIEWED AT. Instrucción de conservar todos los comercios con oferta verificable y sus enlaces directos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Unitree G1",
+      "url": "https://whyhumanoid.com/humanoids/unitree-g1-138/#where-to-buy"
+    },
+    {
+      "etiqueta": "AGIBOT A3",
+      "url": "https://whyhumanoid.com/humanoids/agibot-a3-144/#where-to-buy"
+    },
+    {
+      "etiqueta": "AGIBOT X2",
+      "url": "https://whyhumanoid.com/humanoids/agibot-x2-x2-neo-x2-ultra-145/#where-to-buy"
+    },
+    {
+      "etiqueta": "Booster Robotics K1",
+      "url": "https://whyhumanoid.com/humanoids/booster-k1-149/#where-to-buy"
+    },
+    {
+      "etiqueta": "Loona Petbot",
+      "url": "https://whyhumanoid.com/other-robots/models/keyi-loona-petbot/#where-to-buy"
+    },
+    {
+      "etiqueta": "Unitree Go2",
+      "url": "https://whyhumanoid.com/other-robots/models/unitree-go2/#where-to-buy"
+    },
+    {
+      "etiqueta": "Cambio de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/511"
+    },
+    {
+      "etiqueta": "Pruebas del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47138596909"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47141007719"
+    }
+  ],
+  "despliegue": [
+    "PR 511 fusionada en e451fb405b196c68d680cede0d516a823d5af2f7 tras pruebas correctas. GitHub Pages publicó esa versión. La comprobación de producción del 2026-12-03 a las 16:44, hora de Madrid, confirmó el lote."
+  ],
+  "verificaciones": [
+    "Relectura nativa de 94 rutas en el lote preparado. Se verificaron 42 precios, la cabecera y la conservación de las 63 rutas previas. Una carga concurrente posterior añadió filas propias y dejó intactas las filas de esta comparación.",
+    "25 pruebas locales de enlaces comerciales y CSP correctas, guardas de publicación correctas y concordancia de los HTML generados.",
+    "42 precios, fechas y destinos únicos comprobados en seis fichas públicas. Los botones y los precios se verificaron a 320, 390 y 1440 píxeles, incluida lectura con JavaScript desactivado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este encargo. Cuando se compruebe otra tienda, registrar su anuncio con la configuración y las condiciones observadas."
+}
