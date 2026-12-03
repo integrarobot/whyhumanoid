@@ -9,7 +9,8 @@ import { newId } from '../crypto.js';
 import { INTAKE_VERSION, MAX_TASKS, validateIntakeAnswers } from '../orders/questionnaire.js';
 import { getRequest, intakeReady, requestView, submissionPlan } from '../orders/requests.js';
 import { CHARACTERISTICS, KINDS } from './model.js';
-import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, conflict, findCase, itemFromRow } from './service.js';
+import { CONTEXT_FIELDS, DIAGNOSTIC_SERVICE, commit, conflict, findCase, itemFromRow, entitlementOf } from './service.js';
+import { evidenceRecords } from './vision/service.js';
 
 const OPEN = ['draft', 'submitted', 'needs_information', 'approved'];
 const parse = (s) => { try { return s ? JSON.parse(s) : {}; } catch { return {}; } };
@@ -63,16 +64,24 @@ async function openRequest(db, accountId) {
   return db.prepare(`SELECT * FROM report_requests WHERE account_id = ? AND service = ? AND status IN (${OPEN.map(() => '?').join(',')})`).bind(accountId, DIAGNOSTIC_SERVICE, ...OPEN).first();
 }
 
-export async function diagnosticView(db, account, caseId) {
+export async function diagnosticView(db, account, caseId, config = null, now = 0) {
   const row = await findCase(db, caseId, account.accountId);
   const request = await db.prepare('SELECT * FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(caseId).first();
   const derived = await deriveAnswers(db, row, { acknowledgement: true });
   const open = await openRequest(db, account.accountId);
+  let operationEvidence = null, evidenceFrozen = false;
+  if (config?.plannerVisionEnabled) {
+    if (request && !['draft','needs_information'].includes(request.status)) {
+      const frozen = await db.prepare('SELECT evidence_json FROM planner_vision_scopes WHERE request_id = ? AND request_revision = ? AND case_id = ?').bind(request.id, request.approved_revision ?? request.revision, caseId).first();
+      if (frozen) { operationEvidence = JSON.parse(frozen.evidence_json); evidenceFrozen = true; }
+    } else if ((await entitlementOf(db, caseId, now, config)).active) operationEvidence = await evidenceForScope(db, caseId, derived.tasks_used);
+  }
   return {
     case_revision: row.revision,
     request: request ? { ...requestView(request, { answers: true }), case_revision: request.case_revision } : null,
     other_open_request: open && open.case_id !== caseId ? { id: open.id, status: open.status, case_id: open.case_id ?? null } : null,
     derived: derived.answers, problems: derived.problems, tasks_used: derived.tasks_used,
+    ...(operationEvidence ? { operation_evidence: operationEvidence, operation_evidence_frozen: evidenceFrozen } : {}),
   };
 }
 
@@ -132,6 +141,7 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
   if (!['draft', 'needs_information'].includes(request.status)) return { submitted: true, already: true, request: await getRequest(db, request.id, account.accountId), case_revision: request.case_revision };
   const derived = await deriveAnswers(db, row, { acknowledgement: true });
   if (derived.problems.length) return { submitted: false, problems: derived.problems };
+  const evidence = config?.plannerVisionEnabled && (await entitlementOf(db, caseId, now, config)).active ? await evidenceForScope(db, caseId, derived.tasks_used) : null;
   let plan = null;
   const revision = row.revision + 1;
   await commit(db, {
@@ -142,6 +152,9 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
       const submitted = "EXISTS (SELECT 1 FROM report_requests WHERE id = ? AND status = 'submitted' AND revision = ? AND case_revision = ?)";
       return [
         ...plan.statements,
+        ...(evidence ? [db.prepare(`INSERT INTO planner_vision_scopes (request_id, request_revision, case_id, case_revision, evidence_json, created_at)
+          SELECT ?, ?, ?, ?, ?, ? WHERE ${guard} AND ${submitted}`)
+          .bind(request.id, plan.rev, caseId, row.revision, JSON.stringify(evidence), now, ...args, request.id, plan.rev, row.revision)] : []),
         db.prepare(`UPDATE planner_cases SET phase = 'diagnostic_requested' WHERE id = ? AND phase IN ('exploring', 'planning', 'paused', 'diagnostic_requested') AND ${guard} AND ${submitted}`).bind(caseId, ...args, request.id, plan.rev, row.revision),
         db.prepare(`INSERT INTO planner_events (id, case_id, revision, at, actor, kind, summary) SELECT ?, ?, ?, ?, 'owner', 'diagnostic_submitted', ? WHERE ${guard} AND ${submitted}`)
           .bind(newId('evt'), caseId, revision, now, `Diagnostic information submitted for review (request revision ${plan.rev}, case revision ${row.revision})`, ...args, request.id, plan.rev, row.revision),
@@ -152,6 +165,12 @@ export async function submitDiagnostic(db, { config, notify }, account, caseId, 
   if (after.status !== 'submitted' || after.revision !== plan.rev || after.case_revision !== row.revision) throw new HttpError(409, 'request_changed_retry');
   await notify?.();
   return { submitted: true, already: false, request: await getRequest(db, request.id, account.accountId), case_revision: row.revision, revision };
+}
+
+async function evidenceForScope(db, caseId, taskIds) {
+  const all = await evidenceRecords(db, caseId);
+  const sources = new Set(all.filter(r => r.kind === 'media' && taskIds.includes(r.data.task_ref)).map(r => r.id));
+  return all.filter(r => sources.has(r.id) || sources.has(r.data.media_ref) || sources.has(r.data.inputs?.media_ref));
 }
 
 // The analyst's review of a case-linked request, recorded on the case: a request for more information becomes an open

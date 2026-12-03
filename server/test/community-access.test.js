@@ -92,12 +92,12 @@ test('missing schema grants no access before activation; optional admin migratio
   assert.equal((await gift(ctx,user)).status,'invited'); assert.equal((await me(ctx,user)).active,false);
   ctx.config.internalAccessEmails=[EMAIL]; assert.equal((await me(ctx,user)).source,'internal'); ctx.config.internalAccessEmails=[];
   const schema=(body,headers={'x-admin-token':ctx.config.adminToken})=>ctx.call('POST','/v1/admin/schema/community-access',{body,headers});
-  assert.equal((await schema({operation:'schema-0012'},{})).status,401);
-  assert.equal((await schema({operation:'schema-0012',sql:'DROP TABLE accounts'})).status,400);
-  assert.equal((await (await schema({operation:'schema-0012',dry_run:true})).json()).objects[0].status,'planned');
-  assert.equal((await (await schema({operation:'schema-0012'})).json()).objects[0].status,'created');
-  assert.equal((await (await schema({operation:'schema-0012'})).json()).objects[0].status,'existed');
-  const sql=readFileSync(new URL('../migrations/0012_community_access.sql',import.meta.url),'utf8').replace(/^--.*$/gm,'').replace(/\s+/g,' ').trim().replace(/;$/,'');
+  assert.equal((await schema({operation:'schema-0013'},{})).status,401);
+  assert.equal((await schema({operation:'schema-0013',sql:'DROP TABLE accounts'})).status,400);
+  assert.equal((await (await schema({operation:'schema-0013',dry_run:true})).json()).objects[0].status,'planned');
+  assert.equal((await (await schema({operation:'schema-0013'})).json()).objects[0].status,'created');
+  assert.equal((await (await schema({operation:'schema-0013'})).json()).objects[0].status,'existed');
+  const sql=readFileSync(new URL('../migrations/0013_community_access.sql',import.meta.url),'utf8').replace(/^--.*$/gm,'').replace(/\s+/g,' ').trim().replace(/;$/,'');
   assert.equal(sql,COMMUNITY_SCHEMA_SQL);
 });
 

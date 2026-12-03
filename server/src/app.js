@@ -54,6 +54,8 @@ import { OfferInputError, compareOffers, findOffers, getOffer, offerChanges, off
 import { plannerRoutes } from './planner/routes.js';
 import { hasActivePlanner, grantedCaseIds } from './planner/service.js';
 import { runPlannerSchema, validPlannerSchemaRequest } from './planner/schema.js';
+import { visionRoutes } from './planner/vision/routes.js';
+import { runVisionSchema, validVisionSchemaRequest } from './planner/vision/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
 
@@ -654,6 +656,14 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    ['POST', /^\/v1\/admin\/schema\/planner-vision$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2000);
+      if (!validVisionSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const receipt = await runVisionSchema(db, { dryRun: body.dry_run === true, now });
+      return privateJson(receipt.ok ? 200 : 500, receipt);
+    }],
+
     // Schema-only operation for the planning assistant (3 Dec 2026, server/src/planner/assistant/schema.js): the hardcoded
     // statements of migration 0011, on the import's authentication. The body is exactly { "operation": "schema-0011" }
     // with an optional boolean "dry_run"; anything else is refused. A dry run only reads.
@@ -874,6 +884,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
     ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
+    ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
