@@ -216,6 +216,6 @@ export function reportChapters(scope, content) {
   ], true);
 
   if(content.report_sections?.length)chapters.splice(1,0,{step:0,title:'Detailed assessment',items:content.report_sections.map(section=>[section.heading,section.body]),fresh:true});
-  chapter(1,'Sources and evidence',[...(content.sources??[]).flatMap(source=>[[`${source.id} · ${source.title}`,source.checked_at],sources([source.url])]),...(content.claims??[]).map(claim=>[`${claim.source_id} · ${claim.statement}`,`${claim.evidence_type}\n${claim.quote}`])],true);
+  chapter(1,'Sources and evidence',[...(content.sources??[]).flatMap(source=>[[`${source.id} · ${source.title}`,source.checked_at],sources([source.url])]),...(content.claims??[]).map(claim=>({raw:true,label:`${claim.source_id} · ${claim.statement}`,text:`${scope.answers?.report_language==='es'?({vendor_claim:'Declaración del fabricante',research:'Investigación',observed:'Evidencia observada'}[claim.evidence_type]??claim.evidence_type):claim.evidence_type}\n${claim.quote}`}))],true);
   return { edition, decision: decisions[content.recommendation], chapters };
 }
