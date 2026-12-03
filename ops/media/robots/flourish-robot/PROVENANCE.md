@@ -26,3 +26,7 @@ Not published from here: `ops/` is excluded from the site. Image batch 6, scope 
 - **PNG:** `assets/robots/flourish-robot/flourish-robot-full-body.png`, 1539 × 5988 px, sha256 `40284a003fda4f14f954cbb1ea04fb93faa074c7178a9e374608245b65ef2986` (= Codex's prepared.png).
 - **WebP:** `assets/robots/flourish-robot/flourish-robot-full-body.webp`, sha256 `6033cb1c330b09e01813cbffb76a684d55aeee8c706fd041c2ace9a6aee2d3ea`.
 - **Display:** the robot page shows it with `object-fit: contain` at its own proportions, with alt text and credit.
+
+## Catalogue name confirmed, 3 Dec 2026
+
+Record 129 is now named Flourish 1, following the maker’s first launch announcement of 29 September 2026: https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html . The image remains the unchanged maker-homepage image reviewed above. This name confirmation does not re-audit its technical specifications or establish a new image capture date.

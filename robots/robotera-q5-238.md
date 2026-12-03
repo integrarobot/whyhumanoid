@@ -10,7 +10,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2025 (Q5 public launch, announced in ROBOTERA maker release of 30 June 2025)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 

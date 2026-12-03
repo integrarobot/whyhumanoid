@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-03T17:34:54.706Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-03T17:34:54.706Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-03T19:28:12.905975+00:00 (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-03T19:28:12.905975+00:00",
   "record_count": 253,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T17:34:54.706Z",
-    "import_run": "workbook export of 2026-12-03T17:34:54.706Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-03T19:28:12.905975+00:00",
+    "import_run": "workbook export of 2026-12-03T19:28:12.905975+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -2720,7 +2720,15 @@
       },
       {
         "id": 129,
+        "field": "Robot"
+      },
+      {
+        "id": 129,
         "field": "Release"
+      },
+      {
+        "id": 129,
+        "field": "Model checked"
       },
       {
         "id": 129,
@@ -3398,12 +3406,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "546263cb24853f8c15979648348b0d267dd0c5afa0de79b71e6482d3fb8da8bc",
-      "bytes": 564693
+      "sha256": "1fee19dd27fbe452ac02a157395e5b41bd62e7ad99fce089ca7a761f034658e0",
+      "bytes": 574098
     },
     "humanoids-catalogue.csv": {
-      "sha256": "a089a3d647b333f0f04c6a70f3e0dd26e54c408a930f25a7d7b17c02481642eb",
-      "bytes": 382882
+      "sha256": "c9bf6065be0ba30711dce483b78deb1b68e3753729557d572fb79669a75b8d2c",
+      "bytes": 392263
     }
   }
 }

@@ -4,6 +4,7 @@
 // Each integration has one real command: subscriber, no subscription, revoked key.
 import test from 'node:test';
 import './test-evidence-ui.mjs';
+import './test-community.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
@@ -146,4 +147,24 @@ test('MCP over HTTP with the official client: subscriber, visitor, then the same
   const revoked = await cli(['rows', 'deployments'], key);
   assert.equal(revoked.code, 1);
   assert.match(revoked.err, /refused \(unknown, revoked or expired\)/);
+});
+
+test('CLI: community gift has full data with no Stripe subscription and loses paid fields exactly at expiry', async () => {
+  const email='community-cli@example.com';
+  ctx.config.communityAccessEmails=[email];
+  const member=await signIn(ctx,email);
+  const activated=await ctx.call('POST','/v1/community/activate',{token:member.session,headers:{origin:'https://whyhumanoid.com'},body:{}});
+  assert.equal(activated.status,200);
+  const gift=await activated.json();
+  const made=await ctx.call('POST','/v1/api-keys',{token:member.session,body:{label:'community-fixture'}});
+  assert.equal(made.status,201);
+  const giftKey=(await made.json()).api_key;
+  const full=await cli(['rows','deployments','--limit','1'],giftKey);
+  assert.equal(full.code,0,full.err);assert.ok('task_description' in JSON.parse(full.out).rows[0]);
+  const account=JSON.parse((await cli(['account'],giftKey)).out);
+  assert.equal(account.access.source,'community');assert.equal(account.access.auto_renews,false);
+  ctx.setNow(gift.expires_at);
+  const expired=JSON.parse((await cli(['account'],giftKey)).out);assert.equal(expired.access.active,false);
+  const after=await cli(['rows','deployments','--limit','1'],giftKey);
+  assert.notEqual(after.code,0);assert.match(after.err,/needs an active data subscription/);
 });

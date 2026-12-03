@@ -16,7 +16,7 @@ Pre-delivery: the deposit buys a queue place, not a delivered unit. Kitting and 
 - **Runtime (hours)**: 2-4 (manufacturer estimate, mixed use)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: Reservations open (deposit page live, accessed 2026-11-19). Estimated delivery Spring 2027, US addresses only: manufacturer estimate, not a confirmed date
+- **Unveiled**: 2026-09-22 (Origin first public robot announcement by HIRO Industries)
 - **Platform and mobility**: Stationary dual-arm platform for human-scale workstations, with a 1-DoF lift; no legs and no mobile base stated. Not a bipedal humanoid
 - **Degrees of freedom and grippers**: 17 DoF: 14 arm (7 joints per arm) + 2 gripper + 1 lift; parallel grippers
 - **Sensors and compute**: 3 RGB-D cameras (head and wrist views); compute not disclosed

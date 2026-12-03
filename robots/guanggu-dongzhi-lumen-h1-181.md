@@ -16,7 +16,7 @@ Lumen S1 not reviewed
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2025 (Lumen H1 first public launch at the third China International Supply Chain Expo)
 - **Platform and mobility**: Bipedal; Humanoid with legs (6 DoF per leg) for reception, guidance, retail; max slope 5°, 20 mm obstacles
 - **Degrees of freedom and grippers**: 40 active: arms 7×2, legs 6×2, head 2, dexterous hands 6×2
 - **Sensors and compute**: Not verified
