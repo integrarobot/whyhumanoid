@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261204-0810-planner-prueba-sintetica-completa",
+  "tarea": "Probar vídeo, dos simulaciones y llegada de evidencias y resultados al piloto del Planner.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T08:10:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Vídeo sintético analizado: tres observaciones revisadas y cuatro ejecuciones físicas de G1/H2 guardadas.",
+    "Piloto existente actualizado con referencias, resultados y dos acciones, conservando su estado de borrador."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Comparación",
+      "url": "https://whyhumanoid.com/app/#planner/case_1Kw-C0C45J52T2Vr/physics"
+    },
+    {
+      "etiqueta": "Piloto",
+      "url": "https://whyhumanoid.com/app/#planner/case_1Kw-C0C45J52T2Vr/pilot"
+    }
+  ],
+  "despliegue": [
+    "No aplica: prueba del producto existente en producción, sin despliegue nuevo."
+  ],
+  "verificaciones": [
+    "21 comprobaciones correctas, incluida persistencia tras recarga y lectura por el conector; una llamada real de análisis visual y cuatro ejecuciones MuJoCo 4.0.1. El fallo H2 se conserva."
+  ],
+  "pendientes": [
+    "Para un piloto industrial: modelar AMR y carga de 30 kg, calibrar el recorrido e investigar el criterio del controlador H2."
+  ],
+  "siguiente_accion": "Revisar el piloto guardado; su aprobación y ejecución física siguen pendientes."
+}
