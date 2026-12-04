@@ -17,11 +17,23 @@ function entry(section){
   if(section.record==='action')properties.depends_on_key=nullable({type:'string'});
   return object(properties);
 }
-export function releaseOutputSchema(){
+export function releaseOutputSchema({evidence}={}){
   const properties={};
   for(const section of RELEASE_SECTIONS){
     const base=section.kind==='list'?{type:'array',items:entry(section)}:section.kind==='group'?entry(section):scalar({...section,required:true});
     properties[section.id]=section.required?base:nullable(base);
+  }
+  // Constrained decoding excludes discovery-only URLs; validation remains authoritative.
+  if(evidence?.length){
+    const urls=[...new Set(evidence.map(source=>source.url))],ids=[...new Set(evidence.map(source=>source.source_id))];
+    for(const section of ['alternatives','providers']){
+      const fields=properties[section]?.items?.properties;
+      if(fields?.source_urls)fields.source_urls.items.enum=urls;
+      if(fields?.purchase_url)fields.purchase_url.enum=[...urls,null];
+    }
+    properties.sources.items.properties.url.enum=urls;
+    properties.sources.items.properties.id.enum=ids;
+    properties.claims.items.properties.source_id.enum=ids;
   }
   return object(properties);
 }
