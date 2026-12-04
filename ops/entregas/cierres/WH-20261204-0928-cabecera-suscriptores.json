@@ -8,7 +8,8 @@
   "ejecuta": "Codex",
   "cambios": [
     "La marca y las once categorías ocupan la fila superior, con el botón Categories en pantallas estrechas.",
-    "Planner, Reports y los controles de sesión ocupan la segunda fila, alineados a la derecha bajo la línea gris. Tras verificar la sesión, la web muestra Your account y Sign out."
+    "Planner, Reports y los controles de sesión ocupan la segunda fila, alineados a la derecha bajo la línea gris. Tras verificar la sesión, la web muestra Your account y Sign out.",
+    "Las siete fichas del radar de News incorporadas durante la publicación se regeneraron con la nueva cabecera y conservan sus textos y enlaces."
   ],
   "urls": [
     {
@@ -35,7 +36,8 @@
   "verificaciones": [
     "Portada, Planner, Reports, Research, guía de Planner y aplicación abiertas en producción a 320, 390, 768 y 1440 píxeles. La segunda fila queda debajo de la línea y alineada a la derecha.",
     "744 comprobaciones móviles locales, con navegación de categorías, primer acceso y teclado.",
-    "El cierre de sesión en páginas públicas se comprobó con una sesión ficticia, incluido el reintento tras un error."
+    "El cierre de sesión en páginas públicas se comprobó con una sesión ficticia, incluido el reintento tras un error.",
+    "El generador confirmó que las fichas del radar y todas las páginas públicas coinciden con la versión esperada."
   ],
   "pendientes": [],
   "siguiente_accion": "Ninguna."
