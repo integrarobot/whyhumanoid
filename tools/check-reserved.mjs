@@ -46,6 +46,8 @@ const publicText = [
   // Reviewed, ready News is independently public and appears in company histories. A shared place name
   // (for example British Columbia in an older Amazon item) is not disclosure of a paid deployment field.
   + '\n' + newsInventory(readStore(root)).map((item) => item.text).join('\n');
+// Search attributes render public labels in lowercase. Case changes do not make a public value private.
+const publicTextFolded = publicText.toLowerCase();
 const published = [...files('robots/'), ...files('humanoids/'), ...files('companies/'), ...files('deployments/'), ...files('components/'), ...files('subscribe/'), ...files('method/'), 'data/pages.json', 'sitemap.xml', 'index.html', 'app/index.html', '404.html']
   .map((f) => readFileSync(new URL(f, root), 'utf8')).join('\n');
 const variants = (v) => [v, v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')];
@@ -62,7 +64,7 @@ for (const { id, rows } of SETS) {
       if (WORDY.test(f) && v.split(/\s+/).length < 3) continue; // two-word values are generic
       if (!/\s/.test(v) && !/^https?:\/\//.test(v)) continue; // one word ("warehouse", "pilot") is vocabulary, not an item's detail
       checked += 1;
-      if (publicText.includes(v)) continue;
+      if (publicTextFolded.includes(v.toLowerCase())) continue;
       if (variants(v).some((x) => published.includes(x))) leaks.set(`${id}.${f}`, (leaks.get(`${id}.${f}`) ?? 0) + 1);
     }
   }
