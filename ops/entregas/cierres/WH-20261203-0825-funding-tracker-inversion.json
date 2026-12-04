@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261203-0825-funding-tracker-inversion",
+  "tarea": "Publicar el Humanoid Funding Tracker en Investment con 34 eventos revisados de diez fabricantes",
+  "origen": "Javier, encargo del 2026-12-03 transmitido por Codex, con la matriz de fuentes revisada por Codex",
+  "fecha": "2026-12-03T08:25:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; matriz de fuentes, revisión y verificación independiente por codex/gpt-6",
+  "cambios": [
+    "Sección pública /investment/#funding-history con enlace «Funding history (34)» en la navegación de la página; la referencia de financiación anterior (#funding), el comparador y la exposición documentada no cambian.",
+    "Datos data/investment/funding-events.json (versión 1, revisados el 2026-12-03): 10 emisores, 34 eventos y 32 documentos primarios, con IDs estables, moneda original sin conversión, importes desconocidos nulos, base de fecha explícita, hitos, valoración solo como contexto y claves de agrupación por tramo. Validador tools/funding-tracker.mjs en check-public y CI; importador tools/funding-import.mjs (JSON o CSV, idempotente, con --dry-run y --accept-change) y entrada revisada en ops/funding/2026-12-03-reviewed-input.json; contrato en ops/investment/funding-tracker.md.",
+    "Solo cuenta el capital primario cerrado e incremental: cada tramo de caja verificado una vez, sin actualizaciones acumuladas. 17 eventos contados en 15 trimestres por moneda: USD 2.764.100.000, EUR 210.000.000 y CAD 75.500.000, nunca sumados entre monedas; la OPV de Unitree, el SAFE de Agility (fechado 2026-07, sin día), el de-SPAC, compromisos, techos, deuda, la contribución pública del SIF y las reexpresiones quedan visibles y fuera de la serie.",
+    "Tabla legible sin JavaScript, de más reciente a más antiguo, con ancla por evento; con JavaScript, filtros por fabricante, tipo y estado, orden por fecha y desglose de cada barra en sus eventos. Solo GitHub Pages: sin Worker, D1, API, MCP, paywall ni cambios en el libro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR471",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/471"
+    },
+    {
+      "etiqueta": "Funding history",
+      "url": "https://whyhumanoid.com/investment/#funding-history"
+    }
+  ],
+  "despliegue": [
+    "PR471 head ed606bd4355f53047f4a9d23110453378a67be69, CI requerida 47055198816 correcta; fusión normal e7abb749276819a5df6ba6bc091129b8d8f36c47; Pages 47056782726 y CI de main 47056784381 correctas al primer intento. Solo GitHub Pages: sin despliegue de Worker, migración ni importación."
+  ],
+  "verificaciones": [
+    "Pruebas locales en el head aceptado: test-funding-tracker 23/23 (totales trimestrales exactos por moneda en datos y página, 17 contados, regla de tramos y texto «Public contribution»), verify-funding-tracker 134/134, build-pages, build-site, check-public y check-csp correctos; en el head anterior f06cf1c3 (mismos datos), pruebas de Investment 32/32 y build-app --check correcto.",
+    "Revisión independiente de Codex: 34 registros y 32 enlaces cotejados con la matriz, 15 totales por moneda y trimestre, 14/14 comprobaciones de navegador con los datos reales, 134/134 del verificador en macOS y 14 rutas enlazadas de modelos, empresas y News válidas.",
+    "Producción: whyhumanoid.com sirve funding-tracker.js, funding-tracker.css y funding-events.json idénticos byte a byte a main; /investment/ muestra 34 filas, el enlace de navegación, la regla de tramos y la sección #funding anterior; verify-funding-tracker --base https://whyhumanoid.com 134/134."
+  ],
+  "pendientes": [
+    "Ninguno."
+  ],
+  "siguiente_accion": "Ampliar el tracker solo con nuevas filas revisadas importadas con tools/funding-import.mjs."
+}
