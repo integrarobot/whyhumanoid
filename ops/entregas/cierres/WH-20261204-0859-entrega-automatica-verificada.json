@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261204-0859-entrega-automatica-verificada",
+  "tarea": "Generar y entregar una muestra privada de diagnóstico y Planner mediante el flujo automático.",
+  "origen": "Javier, encargo directo del 2026-12-04.",
+  "fecha": "2026-12-04T08:59:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "PDF privado de 29 páginas y 27 elementos nativos entregados automáticamente al buzón propio del solicitante mediante Stripe TEST, sin cargo real.",
+    "Corregido el motor general: referencias restringidas a fuentes recuperadas, borradores conservados, reparación aislada de citas y auditoría ajustada al diagnóstico y a las puertas del Planner.",
+    "Publicada la corrección sobre main integrado, conservando marca, navegación, funciones, variables y secretos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Corrección de referencias",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/594"
+    },
+    {
+      "etiqueta": "Continuidad, citas y alcance de auditoría",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/595"
+    },
+    {
+      "etiqueta": "Servicio de informes",
+      "url": "https://whyhumanoid.com/reports/"
+    }
+  ],
+  "despliegue": [
+    "Producción: versión 9b439dd1-be11-4bb8-841b-f3d2abac0492, main 8f660881f83ceaf2fa5264cc5094b2bc087ad446; runtime, secretos y variables preservados. Proxy y API preparados.",
+    "TEST integrado: versión 8b1b08c9-9c30-440e-8da8-dabb4f6cd22c. Módulos del motor idénticos al candidato congelado durante la ejecución completa."
+  ],
+  "verificaciones": [
+    "597 pruebas de servidor y CI del candidato 47287290699 y main 47289457377 correctos.",
+    "Primer intento agotado conservado como fallo; segundo recorrido completo con código congelado, 13 llamadas y entrega en 25 min 46 s desde pago simulado.",
+    "Adjunto recibido idéntico al PDF emitido; revisadas las 29 páginas y 14 extractos; lectura posterior conserva los 27 elementos sin ediciones ni progreso y sin errores de navegador.",
+    "Sin mensajes a terceros, compra real ni edición manual del contenido entregado. Los datos del caso y recibos privados quedan fuera del repositorio."
+  ],
+  "pendientes": [
+    "Mejora de presentación posterior: algunas etiquetas en inglés y referencias act:/prep: sin leyenda; la muestra exacta permanece preservada."
+  ],
+  "siguiente_accion": "Javier evalúa la muestra recibida; las mejoras generales de legibilidad se tramitan por separado."
+}
