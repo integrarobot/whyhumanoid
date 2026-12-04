@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261204-0713-ficha-informe-diversificacion",
+  "tarea": "Publicar la nueva ficha del informe de diversificación y comprobarla en móvil y escritorio",
+  "origen": "Javier",
+  "fecha": "2026-12-04T07:13:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "La ficha de diversificación en Suscripción explica capacidades transferibles, oportunidades priorizadas, requisitos, posibles interlocutores y validación antes de invertir.",
+    "Se incluye un ejemplo ilustrativo de mecanizado y la experiencia agregada de más de 30 informes para proveedores de automoción sin identificar clientes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública",
+      "url": "https://whyhumanoid.com/subscribe/#report-component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Publicación en el repositorio",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/589"
+    },
+    {
+      "etiqueta": "Comprobaciones del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47277453952"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47279374298"
+    }
+  ],
+  "despliegue": [
+    "PR 589 fusionado con comprobaciones correctas en 589a948b7582c7cbd82c52a1350b42b67439d650.",
+    "GitHub Pages publicó el cambio correctamente en la ejecución 47279374298.",
+    "Ficha abierta y comprobada en producción a las 07:12 de Madrid del 4 de diciembre de 2026."
+  ],
+  "verificaciones": [
+    "Página pública con HTTP 200 a 320, 390 y 1440 píxeles. Texto y botón dentro de la ficha. Una columna en móvil y dos en escritorio.",
+    "Cuatro apartados, ejemplo y cifra agregada visibles. La ficha carece de nombres de clientes.",
+    "Revisión visual de las capturas de móvil y escritorio."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna."
+}
