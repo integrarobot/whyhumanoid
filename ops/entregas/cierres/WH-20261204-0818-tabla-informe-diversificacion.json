@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261204-0818-tabla-informe-diversificacion",
+  "tarea": "Hacer más visual la ficha del informe de diversificación con una tabla e iconos",
+  "origen": "Javier",
+  "fecha": "2026-12-04T08:18:05+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "La ficha de Reports presenta las cuatro decisiones del informe en una tabla de dos columnas con iconos del catálogo. La tabla aparece abierta al visitar la ficha.",
+    "El desplegable de Suscripción muestra la misma tabla. El ejemplo de mecanizado se destaca debajo y la cifra de más de 30 informes para proveedores de automoción se conserva sin nombres de clientes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública",
+      "url": "https://whyhumanoid.com/reports/#report-component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Ficha desde Suscripción",
+      "url": "https://whyhumanoid.com/subscribe/#report-component-manufacturing-study"
+    },
+    {
+      "etiqueta": "Cambio de la ficha",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/596"
+    },
+    {
+      "etiqueta": "Comprobaciones del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47286173304"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47287796951"
+    }
+  ],
+  "despliegue": [
+    "PR 596 fusionado con comprobaciones correctas en 09c34e2e632d18e3d2f7dbc8228dcc08011cdb33.",
+    "GitHub Pages publicó el diseño correctamente en la ejecución 47287796951."
+  ],
+  "verificaciones": [
+    "Reports y Suscripción abiertos en producción a 320, 390, 768 y 1440 píxeles.",
+    "Cuatro filas y cuatro iconos, tabla sin desplazamiento horizontal, enlace directo y botón de solicitud comprobados.",
+    "La ficha de Suscripción abre la misma tabla en su desplegable. La ficha de Reports la muestra al abrir el enlace."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna."
+}
