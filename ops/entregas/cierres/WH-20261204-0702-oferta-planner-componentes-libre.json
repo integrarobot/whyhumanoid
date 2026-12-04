@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261204-0702-oferta-planner-componentes-libre",
+  "tarea": "Corregir la oferta: Components libre y Planner incluido en la suscripción.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T07:02:51+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Oferta y avisos corregidos en portada, suscripción, Deployments, Components, app y agentes.",
+    "Nombre y descripción de Stripe actualizados; precios, contratos y permisos conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta",
+      "url": "https://whyhumanoid.com/#paths"
+    },
+    {
+      "etiqueta": "Suscripción",
+      "url": "https://whyhumanoid.com/subscribe/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/588"
+    }
+  ],
+  "despliegue": [
+    "PR588 y Pages publicados; TEST y producción comprobados. Worker de producción 4e0f0c57-2be4-406e-b0d7-d6a78f183bb5."
+  ],
+  "verificaciones": [
+    "591 pruebas de servidor y 22 de navegador; 18 controles en TEST y 20 en producción correctos. Stripe releído con cambios limitados a nombre y descripción."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Recargar la página para ver el texto actualizado."
+}
