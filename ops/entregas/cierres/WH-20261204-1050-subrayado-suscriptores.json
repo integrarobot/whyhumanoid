@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261204-1050-subrayado-suscriptores",
+  "tarea": "Destacar con un subrayado amarillo los enlaces de la fila de suscriptores",
+  "origen": "Javier",
+  "fecha": "2026-12-04T10:50:07+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Planner, Reports y los controles de cuenta llevan un subrayado amarillo continuo de dos píxeles en la web y la aplicación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Cambio publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/607"
+    },
+    {
+      "etiqueta": "Comprobaciones del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47307616246"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47309909725"
+    }
+  ],
+  "despliegue": [
+    "PR 607 fusionado con comprobaciones correctas en dfc9f8c3eaae523901a91d756030c4bf8e0f461e.",
+    "GitHub Pages publicó la versión nueva en la ejecución 47309909725."
+  ],
+  "verificaciones": [
+    "Portada, Planner, una ficha de News y la aplicación comprobados en producción a 320, 390, 768 y 1440 píxeles. En total se verificaron 56 estilos de enlace, incluidos los correspondientes a una sesión simulada.",
+    "Comparación exacta de las páginas generadas. Sus 3493 cambios de HTML público se limitan a sustituir la versión de caché de la hoja de estilos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna."
+}
