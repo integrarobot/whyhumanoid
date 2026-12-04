@@ -82,7 +82,12 @@
     $('acc-anon').hidden = Boolean(me) || Boolean(state.pendingLogin);
     $('acc-user').hidden = !me;
     $('who').hidden = !me;
+    $('nav-signin').hidden = Boolean(me || state.pendingLogin);
     $('signout').hidden = !me;
+    if (planner) $('nav-planner').setAttribute('aria-current', 'page');
+    else $('nav-planner').removeAttribute('aria-current');
+    if (reports && !planner) $('nav-reports').setAttribute('aria-current', 'page');
+    else $('nav-reports').removeAttribute('aria-current');
     if (!me) return;
     $('who').textContent = me.email;
     const a = me.access || {};
@@ -3548,6 +3553,10 @@
     else notice('This sign-in link has already been used or has expired. Request a new one above.', true);
     await refresh();
     if (['reports', 'order', 'request'].includes(parseHash()?.view)) scrollToReport();
+  });
+  $('nav-signin').addEventListener('click', () => {
+    scrollToReport();
+    $('email').focus({ preventScroll: true });
   });
   $('signout').addEventListener('click', () => signOut());
   $('db-index').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (!a) return; e.preventDefault(); setHash(a.dataset.id, true); show(a.dataset.id); });

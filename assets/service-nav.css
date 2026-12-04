@@ -1,0 +1,12 @@
+html{scroll-padding-top:calc(var(--site-header-height,112px) + 16px)}
+.subscriber-bar{border-top:1px solid var(--line);padding-inline:max(var(--gut,var(--page-gutter)),env(safe-area-inset-left,0px)) max(var(--gut,var(--page-gutter)),env(safe-area-inset-right,0px))}
+header nav.service-nav{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:0 6px;font:600 13px var(--f-sans,sans-serif);letter-spacing:normal;text-transform:none}
+.hud nav.service-nav{max-width:1300px;margin-inline:auto}
+header nav.service-nav :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:var(--bone);white-space:nowrap;text-decoration:none}
+header nav.service-nav button{border:0;background:none;font:inherit;cursor:pointer}
+header nav.service-nav [hidden]{display:none}
+header nav.service-nav .session-link{margin-left:4px}
+header nav.service-nav :is(a,button):hover,header nav.service-nav [aria-current=page]{color:var(--amber-hi,var(--amber))}
+header nav.service-nav :is(a,button):focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+header nav.service-nav button:disabled{opacity:.55;cursor:default}
+.session-status{flex:1 0 100%;padding-bottom:8px;text-align:right;color:var(--bone-2)}

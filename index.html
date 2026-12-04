@@ -97,8 +97,8 @@ button{cursor:pointer}
 /* HUD */
 .hud{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
   background:linear-gradient(to bottom, color-mix(in srgb, var(--ink-0) 96%, transparent), color-mix(in srgb, var(--ink-0) 86%, transparent));
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.hud .wrap{height:var(--hud-h);display:flex;align-items:center;justify-content:space-between;gap:20px}
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hud .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.01em;white-space:nowrap}
 .brand .sq{width:9px;height:9px;background:var(--amber);display:inline-block}
 .brand .sub{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3);font-weight:400}
@@ -513,8 +513,7 @@ html.dlg-open{overflow:hidden}
 @media (max-width:680px){
   /* Brand and the four section links do not fit on one line: the links get their own full-width row. */
   html{scroll-padding-top:calc(var(--hud-h) + 44px + 16px)}
-  .hud .wrap{height:auto;flex-wrap:wrap;column-gap:20px;row-gap:0}
-  .brand{min-height:var(--hud-h)}
+  .hud .wrap{flex-wrap:wrap;column-gap:20px;row-gap:0}
   .hud-nav{flex:1 1 100%;flex-wrap:wrap;justify-content:space-between;gap:0 6px;border-top:1px solid var(--line)}
   .hud-nav.cats{flex-wrap:nowrap;justify-content:flex-start;gap:0 14px}
   .hud-nav a{padding-inline:0}
@@ -557,7 +556,7 @@ html.dlg-open{overflow:hidden}
 .hud.cats-compact .hud-nav.cats a:focus-visible,.hud-nav.cats a:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
 html.cats-compact{scroll-padding-top:calc(var(--hud-h) + 16px)}
 /* In menu mode the brand and the Categories button share one row on every phone. */
-.hud.cats-compact .wrap{flex-wrap:nowrap;column-gap:12px;position:relative}
+.hud.cats-compact .wrap{flex-wrap:nowrap;column-gap:12px}
 .hud.cats-compact .cat-toggle{flex:none}
 @media (max-width:420px){.cat-toggle{padding:0 11px;gap:7px}.cat-toggle .n{display:none}}
 @media (max-width:360px){.brand{gap:8px}}
@@ -578,22 +577,28 @@ html.cats-compact{scroll-padding-top:calc(var(--hud-h) + 16px)}
 .preview-note a{color:var(--amber);font-weight:600}
 </style>
 
-<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}html{scroll-padding-top:calc(var(--site-header-height,112px) + 16px)}.brand-services{display:flex;flex-direction:column;align-items:flex-start;flex:0 0 auto;gap:2px;min-width:0}.brand-services .brand{min-height:32px}.brand-services nav.service-nav{display:flex;flex-wrap:nowrap;gap:0;overflow:visible;margin:0;padding:0;border:0;font:600 12px var(--f-sans,sans-serif);letter-spacing:.02em;text-transform:none}.brand-services nav.service-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:var(--bone);text-decoration:none;border:1px solid var(--line-2);background:var(--ink-1);white-space:nowrap}.brand-services nav.service-nav a+a{border-left:0}.brand-services nav.service-nav a:hover,.brand-services nav.service-nav a[aria-current=page]{color:var(--amber-hi,var(--amber));background:var(--amber-3,rgba(230,177,70,.08));border-bottom-color:var(--amber)}.brand-services nav.service-nav a:focus-visible{outline:2px solid var(--amber);outline-offset:-3px}.hud .wrap{height:auto;min-height:56px;padding-block:8px}.hud .brand-services .brand{min-height:32px}.top .brand-services{margin-right:auto}.top.cats-compact.cats-open nav.cats{max-height:calc(100dvh - var(--site-header-height,112px))}@media(max-width:400px){.top{column-gap:8px;padding-inline:16px}.top .cat-toggle{padding-inline:8px;gap:5px;font-size:11px}.top .brand{gap:8px}.hud.cats-compact .wrap{column-gap:10px}.brand-services nav.service-nav a{padding-inline:13px}}@media(max-width:360px){.top.cats-compact.cats-open #cat-menu.cats a,.hud.cats-compact.cats-open #cat-menu.cats a{min-height:44px}}</style>
-<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f35222dcf499" defer></script>
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=9b554fc37eda">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://whyhumanoid.com/#website","name":"Why Humanoid?","url":"https://whyhumanoid.com/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://whyhumanoid.com/#integrarobot","name":"Integrarobot","url":"https://integrarobot.com","founder":{"@type":"Person","name":"Javier Martín"},"brand":{"@type":"Brand","name":"Why Humanoid?","logo":"https://whyhumanoid.com/assets/whyhumanoid-icon-256.png"}}}</script>
 </head>
 <body>
 <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span>
 
-<header class="hud page">
-  <div class="wrap">
-    <div class="brand-services"><a class="brand" href="#top" aria-label="Why Humanoid?, home"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><nav class="service-nav" aria-label="Services"><a href="/planner/">Planner</a><a href="/reports/">Reports</a></nav></div>
+<header class="hud">
+  <div class="page"><div class="wrap">
+    <a class="brand" href="#top" aria-label="Why Humanoid?, home"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a>
     <button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="n">11</span><span class="chev" aria-hidden="true"></span></button>
     <nav class="hud-nav cats" id="cat-menu" aria-label="Categories">
       <a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a>
     </nav>
     <div class="hud-r"><span><b id="clock" class="tn">--:--:--</b> UTC</span><span class="age" id="age">Humanoid records checked up to 3 Dec 2026</span></div>
-  </div>
+  </div></div>
+  <!-- subscriber-bar:start --><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div><!-- subscriber-bar:end -->
 </header>
 
 <main class="page" id="top">

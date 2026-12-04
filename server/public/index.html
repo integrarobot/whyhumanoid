@@ -35,13 +35,13 @@ body{margin:0;background:var(--ink-0);color:var(--bone);font:16px/1.55 var(--f-s
 a{color:var(--amber)}
 [hidden]{display:none!important}
 .lbl{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--bone-3);font-weight:400}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:10px var(--gut);min-height:56px;background:color-mix(in srgb, var(--ink-0) 94%, transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--ink-0) 94%, transparent);backdrop-filter:blur(6px)}
+body>header .app-brand-row{display:flex;align-items:center;min-height:56px;padding:8px var(--gut)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--bone);font-weight:600;letter-spacing:.01em;white-space:nowrap}
 .brand .sq{width:9px;height:9px;background:var(--amber)}
 .brand .sub{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--amber);font-weight:400}
 /* Narrow phones: the subtitle wraps under the name instead of pushing the page sideways. */
 @media (max-width:400px){.brand{flex-wrap:wrap;white-space:normal;row-gap:2px;min-width:0}.brand .sub{flex-basis:100%;padding-left:19px}}
-.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;background:var(--amber);color:var(--ink-0);border:1px solid var(--amber);font:600 14px var(--f-sans);cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--bone-2);border-color:var(--line-2);font:400 var(--fs-label) var(--f-mono);letter-spacing:var(--track-label);text-transform:uppercase}
 .btn.ghost:hover,.btn.ghost:focus-visible{color:var(--amber);border-color:var(--amber-2)}
@@ -232,8 +232,13 @@ html.dlg-open{overflow:hidden}
 .q-progress{font-family:var(--f-mono);font-size:var(--fs-label)}
 .req{color:var(--amber)}
 code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;background:var(--ink-0);border:1px solid var(--line-2)}
-.acct{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-@media (max-width:520px){.q-in{flex-direction:column}.q-in .q-unknown{width:100%}.acct .btn{flex:1 1 auto}}
+.acct{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 6px;padding:0 var(--gut);border-top:1px solid var(--line)}
+.acct :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border:0;background:none;color:var(--bone);font:600 13px var(--f-sans);text-decoration:none;cursor:pointer}
+.acct :is(a,button):hover,.acct [aria-current=page]{color:var(--amber)}
+.acct :is(a,button):focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.acct button:disabled{opacity:.55;cursor:default}
+.acct .lbl{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:520px){.q-in{flex-direction:column}.q-in .q-unknown{width:100%}}
 /* Deployment Planner (2 Dec 2026): tabs, lists, board, timeline, record editor and print view. */
 .pl-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line)}
 .pl-tabs a{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--bone-2);font-size:13.5px;border-bottom:2px solid transparent}
@@ -398,13 +403,14 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
 </head>
 <body>
 <header>
-  <a class="brand" href="https://whyhumanoid.com/"><span class="sq"></span>Why Humanoid? </a>
-  <nav class="acct" aria-label="Account">
-    <a class="btn ghost" href="#planner">Your Planner</a>
-    <a class="btn ghost" href="#reports">Your reports</a>
-    <a class="btn ghost" href="#keys">Agent access</a>
+  <div class="app-brand-row"><a class="brand" href="https://whyhumanoid.com/"><span class="sq"></span>Why Humanoid? </a></div>
+  <nav class="acct subscriber-bar" aria-label="Subscriber area">
+    <a id="nav-planner" href="#planner">Planner</a>
+    <a id="nav-reports" href="#reports">Reports</a>
+    <a href="#keys">Agent access</a>
     <span id="who" class="lbl" hidden></span>
-    <button id="signout" class="btn ghost" type="button" hidden>Sign out</button>
+    <button id="nav-signin" type="button" hidden>Sign in</button>
+    <button id="signout" type="button" hidden>Sign out</button>
   </nav>
 </header>
 <main>
