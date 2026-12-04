@@ -281,7 +281,7 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-04T12:29:00Z",
+   "snapshot": "2026-12-04T13:05:00.000Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
    "entries_total": 149,
@@ -317,13 +317,13 @@
     "entries": 146,
     "excluded": [
      {
-      "sheet_row": 90,
+      "sheet_row": 92,
       "list": "software",
       "name": "SOFTWARE FOR UNITREE",
       "reason": "section heading: the rows below it are grouped as \"Software for Unitree\""
      },
      {
-      "sheet_row": 91,
+      "sheet_row": 93,
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
@@ -343,7 +343,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 107,
+      "sheet_row": 109,
       "list": "software",
       "name": "PyRoki",
       "group": "Software for Unitree",
@@ -355,7 +355,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 124,
+      "sheet_row": 126,
       "list": "software",
       "name": "Latent",
       "group": "Software for Unitree",
@@ -401,7 +401,7 @@
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
-        "sheet_row": 94,
+        "sheet_row": 96,
         "list": "software",
         "name": "DreamDojo (NVIDIA)",
         "url": "https://dreamdojo-world.github.io/"
@@ -479,7 +479,7 @@
         "url": "https://arxiv.org/abs/2511.04679"
        },
        {
-        "sheet_row": 112,
+        "sheet_row": 114,
         "list": "software",
         "name": "GentleHumanoid",
         "url": "https://gentle-humanoid.axell.top/"
