@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261204-1426-catalogue-newsletter-published",
+  "tarea": "Publicar y comprobar los cambios del catálogo en web y API",
+  "origen": "Javier",
+  "fecha": "2026-12-04T14:26:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Publicadas las empresas sanitarias, Asylon, SimScale, DroneIQ y el informe de a16z; corregida la clasificación de Software."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Asylon",
+      "url": "https://whyhumanoid.com/companies/asylon-robotics/"
+    },
+    {
+      "etiqueta": "SimScale y DroneIQ",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "Informe a16z",
+      "url": "https://whyhumanoid.com/reports/a16z-infinite-hands-healthcare-robotics-2026/"
+    }
+  ],
+  "despliegue": [
+    "PR 619 y corrección PR 620; CI y Pages correctos. Tres importaciones de producción terminadas sin eliminaciones."
+  ],
+  "verificaciones": [
+    "24 comprobaciones de pantalla; paridad de 149 filas de Software, 566 de Other Robots, 64 de Integrators y 290 de Deployments; datasets e informe íntegros por MCP."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta publicación."
+}
