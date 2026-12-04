@@ -1,5 +1,6 @@
 import { PROGRAMS_PATH, readPublicProgrammes } from './deployments/programs-public.js';
 import { filterProgrammes } from './deployments/programs.js';
+import { DEPLOYMENT_DATA_PILOT, DEPLOYMENT_DATA_PILOT_ATLAS } from './deployments/data-pilot.js';
 // MCP server (Model Context Protocol, 25 Nov 2026) on the same Worker as the HTTP API, built with the official SDK
 // (@modelcontextprotocol/sdk, Streamable HTTP transport for web-standard runtimes, stateless, JSON responses).
 // Same credentials (an agent API key or a session as a Bearer token), same entitlement check, same public/paid field
@@ -33,7 +34,7 @@ import { registerIntakeTools } from './planner/intake/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 
-// Published snapshots of the categories that are not database tables (free, public files of the site).
+// Published public snapshots that are not database tables.
 export const ATLASES = Object.freeze({
   datasets: { title: 'Robot Learning Data Atlas', path: '/data/datasets/atlas.json' },
   benchmarks: { title: 'Robotics Evaluation Atlas', path: '/data/benchmarks/atlas.json' },
@@ -44,6 +45,7 @@ export const ATLASES = Object.freeze({
   'other-robots': { title: 'Other Robots atlas (structured models, cases and providers)', path: OTHER_ROBOTS_PATH },
   software: { title: 'Reviewed robot software and model profiles', path: SOFTWARE_PATH },
   'deployment-programs': { title: 'Reviewed deployment programmes and progress markers', path: PROGRAMS_PATH },
+  [DEPLOYMENT_DATA_PILOT_ATLAS.id]: DEPLOYMENT_DATA_PILOT_ATLAS,
   manufacturing: { title: 'Manufacturing capacity, reported output and targets', path: MANUFACTURING_PATH },
   'commercial-offers': { title: 'Commercial offers atlas (purchase, rental, RaaS and robot-delivered services)', path: OFFERS_PATH },
 });
@@ -155,7 +157,8 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
 
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
-    description: 'A published snapshot: deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.',
+    description: 'Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. ' +
+      'A published snapshot: deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`), program: z.string().max(80).optional().describe('deployment-programs only: exact program filter; omit for all reviewed programmes'), family: z.string().max(80).optional().describe('deployment-programs only: exact family filter; omit for all reviewed programmes'), phase: z.string().max(80).optional().describe('deployment-programs only: exact phase filter; omit for all reviewed programmes'), profile: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80).optional().describe('software only: exact profile id, e.g. helix-02, openvla, v-jepa-2; omit for all reviewed profiles') },
   }, async ({ name, profile, program, family, phase }) => {
     if ([program,family,phase].some(v=>v!==undefined) && name!=='deployment-programs') return { ...text({ error: 'unsupported_atlas_parameters' }), isError: true };
@@ -165,6 +168,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       try { return text(filterProgrammes(snapshot,{program,family,phase})); } catch { return { ...text({ error:'unsupported_atlas_parameters' }), isError:true }; }
     }
     if (profile !== undefined && name !== 'software') return { ...text({ error: 'unsupported_atlas_parameters' }), isError: true };
+    if (name === DEPLOYMENT_DATA_PILOT_ATLAS.id) return text(DEPLOYMENT_DATA_PILOT);
     if (name === 'software') {
       try { return text(await readPublicSoftware(fetchPublic, { profile })); }
       catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }

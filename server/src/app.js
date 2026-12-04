@@ -1,4 +1,5 @@
 import { PROGRAMS_API_PATH, readPublicProgrammes } from './deployments/programs-public.js';
+import { DEPLOYMENT_DATA_PILOT, DEPLOYMENT_DATA_PILOT_ATLAS } from './deployments/data-pilot.js';
 import { filterProgrammes } from './deployments/programs.js';
 import { activateCommunity, communityState } from './community/access.js';
 import { runCommunitySchema, validCommunitySchemaRequest } from './community/schema.js';
@@ -197,7 +198,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
     ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
@@ -219,6 +220,11 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       let result;
       try { result = filterProgrammes(snapshot, Object.fromEntries(pairs)); } catch { throw new HttpError(400, 'unsupported_atlas_parameters'); }
       return json(200, result, { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    }],
+    ['GET', /^\/v1\/atlases\/deployment-data-pilot$/, async (request, now, _match, url) => {
+      if (request.headers.has('authorization')) await requireAuth(request, now);
+      if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
+      return json(200, DEPLOYMENT_DATA_PILOT, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
     ['GET', /^\/v1\/atlases\/manufacturing$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);

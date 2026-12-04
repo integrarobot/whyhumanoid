@@ -150,6 +150,10 @@ Each profile keeps version scope, requirements, access, licence scope, attribute
 
 Read the same reviewed programme grouping as the Deployments matrix with \`GET /v1/atlases/deployment-programs\`, MCP \`get_atlas\` with \`name=deployment-programs\`, or CLI \`atlas deployment-programs\`. Optional filters: \`program\`, \`family\`, \`phase\`. Progress markers reference public evidence record IDs; resolve them with \`get_rows\` in Deployments for dates, source links and attribution. Marker dates are source publication dates, not assumed operating starts. Programmes may contain an operating site, planned sites and closed earlier generations together; counts overlap and do not estimate market conversion. Full case details and histories keep their subscription permissions.
 
+## Deployment data pilot
+
+Read the [six public cases](${site}/deployments/#deployment-data) with MCP \`get_atlas\` and \`{"name":"deployment-data-pilot"}\`, or at \`${api}/v1/atlases/deployment-data-pilot\`. Each case includes \`evidence_status\`, \`what_is_documented\`, \`what_remains_open\` and attributed \`sources\`. The response also includes the review date and links to the web cards. It returns all six cases and works without an API key.
+
 ## Manufacturing capacity and production
 
 Read the same public source as the company profiles at \`${api}/v1/atlases/manufacturing\`, or MCP \`get_atlas\` with \`{"name":"manufacturing"}\`. The snapshot has \`version\`, \`exported_at\` and \`claims\`. It is returned in full without query filters or pagination; use \`company_id\` and \`company_path\` for exact company matching. CLI: \`node whyhumanoid.mjs atlas manufacturing\`.

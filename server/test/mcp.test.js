@@ -81,8 +81,37 @@ test('MCP: published atlases (Reports included) come from the public site files'
   ctx.publicFiles.set('/data/simulators/atlas.json', JSON.stringify(simulatorAtlas));
   assert.deepEqual(parse(await client.callTool({ name: 'get_atlas', arguments: { name: 'simulators' } })), simulatorAtlas);
   const cats = parse(await client.callTool({ name: 'list_categories', arguments: {} }));
-  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'simulators', 'reports', 'integrators', 'evolution', 'other-robots', 'software', 'deployment-programs', 'manufacturing', 'commercial-offers']);
+  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'simulators', 'reports', 'integrators', 'evolution', 'other-robots', 'software', 'deployment-programs', 'deployment-data-pilot', 'manufacturing', 'commercial-offers']);
   await client.close();
+});
+
+test('Deployment data pilot: visitors discover and read the same six sourced cases through MCP and HTTP', async () => {
+  const ctx = await setup();
+  const response = await ctx.call('GET', '/v1/atlases/deployment-data-pilot');
+  assert.equal(response.status, 200);
+  const snapshot = await response.json();
+  const discovery = await (await ctx.call('GET', '/v1/atlases')).json();
+  assert.ok(discovery.atlases.some(({ id, path, access }) => id === 'deployment-data-pilot' && path === '/v1/atlases/deployment-data-pilot' && access === 'public'));
+  assert.equal((await ctx.call('GET', '/v1/atlases/deployment-data-pilot?profile=helix-02')).status, 400);
+  const client = await connect(ctx, null);
+  try {
+    const tool = (await client.listTools()).tools.find(({ name }) => name === 'get_atlas');
+    assert.ok(tool.inputSchema.properties.name.enum.includes('deployment-data-pilot'));
+    const result = await client.callTool({ name: 'get_atlas', arguments: { name: 'deployment-data-pilot' } });
+    assert.ok(!result.isError);
+    assert.deepEqual(parse(result), snapshot);
+    assert.deepEqual(snapshot.cases.map(({ id }) => id), ['mecka', 'xdof', 'tesla', 'mind-rivian', 'xpeng', 'bmw-figure']);
+    for (const entry of snapshot.cases) {
+      assert.ok(entry.evidence_status && entry.what_is_documented && entry.what_remains_open, entry.id);
+      assert.ok(entry.sources.length && entry.sources.every(({ label, url }) => label && new URL(url).protocol === 'https:'), entry.id);
+      assert.equal(entry.source_page, `https://whyhumanoid.com/deployments/#data-pilot-${entry.id}`);
+    }
+    assert.equal(snapshot.cases.find(({ id }) => id === 'xpeng').evidence_status, 'Store training planned');
+    assert.equal(snapshot.cases.find(({ id }) => id === 'bmw-figure').evidence_status, 'Work in production reported by BMW');
+    const invalid = await client.callTool({ name: 'get_atlas', arguments: { name: 'deployment-data-pilot', program: 'test' } });
+    assert.equal(invalid.isError, true);
+    assert.equal(parse(invalid).error, 'unsupported_atlas_parameters');
+  } finally { await client.close(); }
 });
 
 test('fair use: an API key is limited to 60 requests a minute (429 with Retry-After), on the API and MCP alike', async () => {
