@@ -6,7 +6,7 @@ import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
-import { plannerServiceBody, reportsServiceBody } from './services-view.mjs';
+import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -1485,7 +1485,7 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="data"><h2>Planner: work with the data and tools</h2><p>The annual subscription combines complete Deployments, the full Deployment Planner and authenticated catalogue access for your agents. Components and all other public categories remain free.</p><p><a href="/planner/">What Planner includes, price and account access →</a></p></section>
 <section id="access"><h2>Use it yourself or through your agents</h2><p>One account for the website, API, MCP and command-line tool. No additional agent fee within fair-use limits. Permissions for private projects are chosen separately and can be revoked.</p><p><a href="/planner/#agents">Agent access and private project permissions →</a></p></section>
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
-<section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
+<section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
   return page({ title: 'Planner subscription and Reports · Why Humanoid?', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n` });
 }

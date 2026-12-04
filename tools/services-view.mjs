@@ -6,6 +6,18 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const action = (href, label, secondary = false) => `<a class="svc-button${secondary ? ' secondary' : ''}" href="${href}">${label}</a>`;
 const faq = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`;
 
+export function diversificationReportDetails() {
+  return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
+<ul class="op-list" aria-label="What the report covers">
+<li><strong>Where you could enter.</strong> A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.</li>
+<li><strong>What you would need to prove.</strong> Gaps in tolerances, testing, tooling or qualification, plus cost and volume scenarios where your data supports them.</li>
+<li><strong>Who you could approach.</strong> Potential buyers or partners, such as robot makers, subsystem suppliers and integrators, where the evidence supports a fit.</li>
+<li><strong>What to do first.</strong> A plan to validate the strongest opportunity through buyer conversations, a prototype or a test, with criteria for deciding whether to invest.</li>
+</ul>
+<p><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
+<p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>`;
+}
+
 export function plannerServiceBody() {
   return `<article class="svc-page">
 <header class="svc-hero">
@@ -32,7 +44,7 @@ export function plannerServiceBody() {
 }
 
 export function reportsServiceBody({ samples, legacyHashes }) {
-  const cards = REPORT_SERVICES.map(s => `<article class="svc-report" id="report-${s.id}"><p class="kicker">${s.id === 'humanoid-adoption-assessment' ? 'Robot deployment' : 'Industrial opportunity'}</p><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p class="svc-report-price">${REPORT_PRICE.display} <span>one-off · no subscription required</span></p><ul>${s.delivery ? '<li>Private PDF and populated Planner from the same case</li><li>Business, technical or mixed audience</li><li>AI assessment and accepted scope before payment</li>' : '<li>Private company-specific PDF</li><li>Capabilities, opportunities and qualification gaps</li><li>Company questionnaire and review before payment</li>'}</ul><p>PDF due within 24 hours of confirmed payment.</p>${REPORTS_LIVE_OPEN ? action(`/app/#reports?service=${s.id}`, 'Start your request') : '<p>Not available to order yet.</p>'}</article>`).join('');
+  const cards = REPORT_SERVICES.map(s => `<article class="svc-report" id="report-${s.id}"><p class="kicker">${s.id === 'humanoid-adoption-assessment' ? 'Robot deployment' : 'Industrial opportunity'}</p><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p><p class="svc-report-price">${REPORT_PRICE.display} <span>one-off · no subscription required</span></p><ul>${s.delivery ? '<li>Private PDF and populated Planner from the same case</li><li>Business, technical or mixed audience</li><li>AI assessment and accepted scope before payment</li>' : '<li>Private company-specific PDF</li><li>Capabilities, opportunities and qualification gaps</li><li>Company questionnaire and review before payment</li>'}</ul><p>PDF due within 24 hours of confirmed payment.</p>${s.id === 'component-manufacturing-study' ? `<details class="svc-report-details"><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}${REPORTS_LIVE_OPEN ? action(`/app/#reports?service=${s.id}`, 'Start your request') : '<p>Not available to order yet.</p>'}</article>`).join('');
   return `<article class="svc-page">
 <header class="svc-hero"><div><p class="kicker">Reports · Research prepared for your company</p><h1>Your question.<br>Our analysis.</h1><p class="lede">Tell us what your company needs to decide. We research the options, check the sources and turn the findings into a report with practical next steps.</p><p>You provide the context. We prepare the analysis, with the evidence, assumptions and gaps made clear.</p><div class="svc-actions">${action('#report-options', 'Choose your report')}${action('/app/#reports', 'Open your reports', true)}</div><p class="svc-small">Already started a request or ordered a report? Sign in to continue or view your delivery.</p></div><aside class="svc-price"><p class="kicker">Company reports</p><p class="svc-amount">${REPORT_PRICE.display}</p><p>Per report · one-off payment</p><ul><li>Company-specific scope</li><li>Source-linked conclusions</li><li>Actions and questions to validate</li></ul><p class="svc-small">No subscription required. Read the scope and payment conditions for the report you choose before ordering.</p><a href="#process">How the service works ↓</a></aside></header>
 <nav class="svc-jump" aria-label="Reports page"><a href="#report-options">Choose a report</a><a href="#deliverables">What you receive</a><a href="#process">How it works</a><a href="#report-questions">Questions</a></nav>
