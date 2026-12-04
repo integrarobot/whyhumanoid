@@ -12,7 +12,8 @@ test('pages.css holds the frame: 1380 px wide, 16 to 40 px gutter, used by main 
   const css = read('assets/pages.css');
   assert.match(css, /:root\{--page-max:1380px;--page-gutter:clamp\(16px,4vw,40px\)\}/);
   assert.match(css, /main\{max-width:var\(--page-max\);margin:0 auto;padding:24px var\(--page-gutter\) 48px\}/);
-  assert.match(css, /\.top\{[^}]*padding:12px var\(--page-gutter\)/);
+  assert.match(css, /\.top \.site-primary\{[^}]*padding:12px var\(--page-gutter\)/);
+  assert.match(read('assets/service-nav.css'), /\.subscriber-bar\{[^}]*padding-inline:max\(var\(--gut,var\(--page-gutter\)\)/);
 });
 
 test('no other stylesheet sets the width of main', () => {
