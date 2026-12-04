@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261204-1723-piloto-datos-despliegue",
+  "tarea": "Publicar seis casos sobre datos de despliegue y llevar al Planner las preguntas para evaluar un piloto",
+  "origen": "Javier",
+  "fecha": "2026-12-04T17:23:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Deployments publica seis ejemplos con fuentes y límites, y enlaces a los casos existentes de XPENG y BMW.",
+    "El Atlas de Datasets enlaza con el piloto y explica qué señales aportan las distintas formas de captura.",
+    "En Pilot and decisions se pueden guardar y responder preguntas de acceso, reutilización y medición en el expediente del proyecto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/#deployment-data"
+    },
+    {
+      "etiqueta": "Datasets",
+      "url": "https://whyhumanoid.com/datasets/#deployment-data-origins"
+    },
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "PR 626",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/626"
+    },
+    {
+      "etiqueta": "CI aprobada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47371811388"
+    },
+    {
+      "etiqueta": "Publicación de Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47374848087"
+    }
+  ],
+  "despliegue": [
+    "PR 626 fusionada en 68ab69630c8f1001ae17b030b06f0e005ccf8a42, CI 47371811388 y Pages 47374848087 correctas. Versión pública del Planner 67de94853c02."
+  ],
+  "verificaciones": [
+    "Veinte comprobaciones en producción confirmaron las seis fichas, sus fuentes, las rutas de XPENG y BMW, la navegación cruzada y el JavaScript del Planner idéntico al de la versión probada.",
+    "922 comprobaciones de navegador del Planner y 113 pruebas de servidor con datos ficticios. El flujo guardó las tres preguntas y recuperó una respuesta tras recargar, con un segundo proyecto intacto.",
+    "El bloque y la navegación entre secciones funcionan a 320 y 1280 píxeles con scripts desactivados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El piloto está disponible para comparar ofertas y acordar qué se medirá en una prueba de campo."
+}
