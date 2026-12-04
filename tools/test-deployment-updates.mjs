@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { DEPLOYMENT_HEADERS } from '../server/src/deployments/records.js';
+import { DEPLOYMENT_DATA_PILOT } from '../server/src/deployments/data-pilot.js';
 import { UPDATES_TAB, UPDATE_HEADERS } from '../server/src/deployments/updates.js';
 import { DEPLOYMENT_UPDATES_PUBLIC, DEPLOYMENTS_PUBLIC } from '../server/src/access/fields.js';
 import { publicCases } from '../server/src/public/cases.js';
@@ -55,9 +56,12 @@ test('field data pilot: six sourced examples and reciprocal public links', () =>
   assert.ok(deployments.querySelector('.dc-jump a[href="#deployment-data"]'));
   const examples = [...block.querySelectorAll('article')];
   assert.deepEqual(examples.map(({ id }) => id), ['data-pilot-mecka', 'data-pilot-xdof', 'data-pilot-tesla', 'data-pilot-mind-rivian', 'data-pilot-xpeng', 'data-pilot-bmw-figure']);
-  for (const example of examples) {
-    assert.ok(example.querySelector('a[href^="https://"]'));
-    assert.equal(example.querySelectorAll('dd').length, 2);
+  for (const entry of DEPLOYMENT_DATA_PILOT.cases) {
+    const example = deployments.getElementById(new URL(entry.source_page).hash.slice(1));
+    assert.equal(example.querySelector('h3').textContent, entry.name);
+    assert.equal(example.querySelector('.meta').textContent, entry.evidence_status);
+    assert.deepEqual([...example.querySelectorAll('dd')].map((node) => node.textContent), [entry.what_is_documented, entry.what_remains_open]);
+    assert.deepEqual([...example.querySelectorAll('a[href^="https://"]')].map((a) => ({ label: a.textContent, url: a.getAttribute('href') })), entry.sources);
   }
   for (const link of block.querySelectorAll('article a[href^="/deployments/"]')) {
     assert.ok(documentAt(link.getAttribute('href').slice(1) + 'index.html').querySelector('h1'));
