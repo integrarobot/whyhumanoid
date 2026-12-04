@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261204-0928-cabecera-suscriptores",
+  "tarea": "Recuperar el menú de categorías y situar los servicios y la cuenta debajo de la línea gris",
+  "origen": "Javier",
+  "fecha": "2026-12-04T09:28:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "La marca y las once categorías ocupan la fila superior, con el botón Categories en pantallas estrechas.",
+    "Planner, Reports y los controles de sesión ocupan la segunda fila, alineados a la derecha bajo la línea gris. Tras verificar la sesión, la web muestra Your account y Sign out.",
+    "Las siete fichas del radar de News incorporadas durante la publicación se regeneraron con la nueva cabecera y conservan sus textos y enlaces."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Cambio publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/600"
+    },
+    {
+      "etiqueta": "Comprobaciones del cambio",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47295301200"
+    },
+    {
+      "etiqueta": "Despliegue público",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47297557562"
+    }
+  ],
+  "despliegue": [
+    "PR 600 fusionado con comprobaciones correctas en 14147a30eb01303a0795ab4974bedc2c2b3b95f0.",
+    "GitHub Pages publicó la cabecera correctamente en la ejecución 47297557562."
+  ],
+  "verificaciones": [
+    "Portada, Planner, Reports, Research, guía de Planner y aplicación abiertas en producción a 320, 390, 768 y 1440 píxeles. La segunda fila queda debajo de la línea y alineada a la derecha.",
+    "744 comprobaciones móviles locales, con navegación de categorías, primer acceso y teclado.",
+    "El cierre de sesión en páginas públicas se comprobó con una sesión ficticia, incluido el reintento tras un error.",
+    "El generador confirmó que las fichas del radar y todas las páginas públicas coinciden con la versión esperada."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna."
+}
