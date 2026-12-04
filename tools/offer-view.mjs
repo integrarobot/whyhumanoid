@@ -15,6 +15,11 @@ import { SUPPORT_EMAIL } from '../server/src/support.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const OFFER_PRICE = PLAN.display; // 'US$100 per year'
+// Shared by the home-page card and the category/subscription offer blocks.
+export const SUBSCRIPTION_NOTE = 'Access to research, data and planning tools. It does not include a personalised recommendation.';
+export const subscriptionBenefitsHtml = () => `<li>Complete <a href="/deployments/">Deployments</a>: every case with its sites, tasks, timeline, metrics, claims and evidence.</li>
+<li>The <a href="/deployment-planner/">Deployment Planner</a>: plan tasks, review video evidence, compare options and prepare your pilot.</li>
+<li>The same catalogue access for your agents, at no extra cost: the <a href="/agents/">API, an MCP server and a command-line tool</a>, within fair-use limits.</li>`;
 export const subscriptionAction = () => (LIVE_SALES_OPEN
   ? '<a class="op-btn" href="/app/#subscribe">Subscribe for US$100 a year</a>'
   : '<span class="op-soon">New subscriptions open soon</span> <a class="op-link" href="/subscribe/">What the subscription includes</a>');
@@ -31,11 +36,9 @@ export function offerHtml({ focus = null, heading = 'Two ways to go further', le
 <h3 class="op-t" id="${esc(id)}-a">Deployments, your Planner and your agents.</h3>
 <p class="op-price"><b>US$100</b> per year <span>billed annually${showTrialNote ? ' · no free trial' : ''}</span></p>
 <ul class="op-list">
-<li>Complete <a href="/deployments/">Deployments</a>: every case with its sites, tasks, timeline, metrics, claims and evidence.</li>
-<li>The <a href="/deployment-planner/">Deployment Planner</a>: plan tasks, compare options and follow your deployment.</li>
-<li>The same access for your agents, at no extra cost: the <a href="/agents/">API, an MCP server and a command-line tool</a>, within fair-use limits.</li>
+${subscriptionBenefitsHtml()}
 </ul>
-<p class="op-note">Access to research and data. It does not include a personalised recommendation.</p>
+<p class="op-note">${SUBSCRIPTION_NOTE}</p>
 <p class="op-act">${subscriptionAction()}</p>
 </article>
 <article class="op op-reports" aria-labelledby="${esc(id)}-b">

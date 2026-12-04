@@ -31,7 +31,7 @@
       "apiBaseUrl": "https://whyhumanoid-premium.javier-198.workers.dev",
       "datasetDirectory": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets",
       "cliDownload": "https://whyhumanoid.com/agents/whyhumanoid.mjs",
-      "publicAccess": "Public access needs no account or key. The free catalogue is available in full. Deployments and Components expose only their public summaries and sources to visitors. An active data subscription and an API key provide the complete records.",
+      "publicAccess": "Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission.",
       "toolsListMethod": "tools/list",
       "tools": [
         {

@@ -71,12 +71,12 @@
     $('#q-rows').textContent = `Why ${N} records?`;
     $('#a-rows').textContent = `The catalogue counts ${N} identified robot models. Entries whose scope is uncertain are listed separately on the Humanoids page. Source records, software and duplicate identities are not additional robot models.`;
     const note = $('#preview-note');
-    note.textContent = `The complete catalogue is free: all ${N} records, with search and filters. The subscription adds complete Deployments and complete Components, with search and agent API keys over them, for ${DATA.access.price}${DATA.access.checkout_open ? '' : '; new subscriptions are temporarily unavailable'}. `;
+    note.textContent = `The complete catalogue is free: all ${N} records, with search and filters. Components is also free in full. The subscription adds complete Deployments, the Deployment Planner and authenticated catalogue access for your agents, for ${DATA.access.price}${DATA.access.checkout_open ? '' : '; new subscriptions are temporarily unavailable'}. `;
     if (DATA.access.url) {
       const link = document.createElement('a');
       link.href = DATA.access.url;
       link.rel = 'noopener';
-      link.textContent = 'Subscribe: Deployments and Components';
+      link.textContent = 'Subscribe: Deployments and Planner';
       note.append(link);
     }
   } else {

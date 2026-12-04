@@ -244,7 +244,7 @@ function approaches(cm, companyPath) {
     const more = n.by_principle[p.key] - pub.length;
     return `<li class="ap" data-principle="${p.key}"><h3>${esc(p.label)} <span class="cn">${n.by_principle[p.key]} of ${touch}</span></h3>
 <dl><dt>What it gives</dt><dd>${esc(p.gives)}</dd><dt>What to watch</dt><dd>${esc(p.limits)}</dd></dl>
-<p class="ap-p">${pub.map((r) => `<a href="${W.pathOf(r.component_id)}">${esc(r.name)}</a>`).join(', ') || '<span class="na">No public passport</span>'}${more > 0 ? ` <span class="locked" data-more="${more}">+ ${more} with the subscription</span>` : ''}</p></li>`;
+<p class="ap-p">${pub.map((r) => `<a href="${W.pathOf(r.component_id)}">${esc(r.name)}</a>`).join(', ') || '<span class="na">No public passport</span>'}${more > 0 ? ` <span class="locked" data-more="${more}">+ ${more} public product details not yet available</span>` : ''}</p></li>`;
   }).join('');
   return `<section class="atlas-sec" id="approaches" aria-labelledby="ap-h">
 <div class="sec-h"><h2 id="ap-h">Touch sensing: how each approach senses</h2>
@@ -288,10 +288,10 @@ ${adv(sel('f-ros', 'ROS', 'Any', Object.entries(W.ROS_LABEL).map(([k, l]) => opt
 ${adv(sel('f-licence', 'Licence', 'Any licence', Object.entries(W.LICENCE_LABEL).map(([k, l]) => opt(k, l)).join('')))}
 <button type="button" class="clear-f" id="f-clear">Clear</button>
 </div>
-<p class="fstat" id="f-stat" role="status" aria-live="polite">${cm.products.length} public products${locked > 0 ? `; ${locked} more with the subscription` : ''}.</p>
+<p class="fstat" id="f-stat" role="status" aria-live="polite">${cm.products.length} public products${locked > 0 ? `; ${locked} public product details not yet available` : ''}.</p>
 <ul class="pcs" id="pcs">${cards}</ul>
 <p class="empty" id="pcs-empty" hidden>No product matches every filter. Clear a filter to see more.</p>
-${locked > 0 ? `<div class="pc-lock" id="pc-lock"><p><b>${locked} more products</b> with full passports, specifications and sources are in the complete Components category.</p><p><a class="btn" href="/subscribe/">See the subscription</a> <a href="/app/">Sign in</a></p></div>` : ''}
+${locked > 0 ? `<div class="pc-lock" id="pc-lock"><p><b>${locked} public product details</b> are not currently available. Components is free in full and does not require an account.</p></div>` : ''}
 </section>`;
 }
 

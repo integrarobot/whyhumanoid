@@ -211,7 +211,7 @@
     var app = (DATA.access && DATA.access.app_url) || 'https://whyhumanoid.com/app/';
     // The paywall notice sits below the table, outside its horizontal scroll, so it always has the panel's width.
     var price = (DATA.access && DATA.access.price) || 'US$100 per year';
-    var moreHtml = meta.public === 'summary' ? '<p><b>Every field</b> of these ' + meta.entries_total + ' entries comes with the data subscription (Deployments and Components, ' + esc(price) + ', billed annually).</p><a class="db-buy" href="/subscribe/">See the subscription</a>'
+    var moreHtml = meta.public === 'summary' ? '<p><b>Every field</b> of these ' + meta.entries_total + ' entries comes with the subscription (complete Deployments, the Deployment Planner and authenticated agent access, ' + esc(price) + ', billed annually). Components is free in full.</p><a class="db-buy" href="/subscribe/">See the subscription</a>'
       : meta.public === 'none' ? '<p><b>' + meta.entries_total + ' entries</b> of ' + esc(meta.title) + ' are detail of Deployments and come with the data subscription (' + esc(price) + ').</p><a class="db-buy" href="/subscribe/">See the subscription</a>'
       : locked ? '<p><b>' + locked + (locked === 1 ? ' more entry</b> of ' : ' more entries</b> of ') + esc(meta.title) + ', with every field, ' + (locked === 1 ? 'comes' : 'come') + ' with the data subscription (' + esc(price) + ').</p><a class="db-buy" href="/subscribe/">See the subscription</a>' : '';
     panel.innerHTML =
