@@ -103,3 +103,34 @@ test('a corrected execution resumes a failed job once without resetting paid wor
 
 // The repair loop needs the precise failing record, especially when discovery URLs are not retrieved evidence.
 test('unsupported catalogue URLs identify the provider field and exact rejected URL for automatic repair',()=>{const c=structuredClone(content);c.providers=[{name:'Discovery lead',role:'integration',confidence:'low',rationale:'Catalogue discovery lead only; country and capability unverified.',source_urls:['https://unretrieved.example.org/lead']}];assert.throws(()=>checkGenerated(c,evidence),error=>error.message==='unsupported_source_url'&&error.problems[0].field==='providers[0].source_urls'&&error.problems[0].unsupported_urls[0]==='https://unretrieved.example.org/lead');});
+
+
+test('draft decoding allows only retrieved routes and evidence identifiers',()=>{
+ const schema=releaseOutputSchema({evidence});
+ for(const name of ['alternatives','providers'])assert.deepEqual(schema.properties[name].items.properties.source_urls.items.enum,evidence.map(s=>s.url));
+ assert.deepEqual(schema.properties.alternatives.items.properties.purchase_url.enum,[...evidence.map(s=>s.url),null]);
+ assert.deepEqual(schema.properties.sources.items.properties.id.enum,['S1','S2']);
+ assert.deepEqual(schema.properties.claims.items.properties.source_id.enum,['S1','S2']);
+ assert.equal(releaseOutputSchema().properties.alternatives.items.properties.purchase_url.enum,undefined);
+});
+test('quote repair identifies the exact offending claim and cumulative source budget',()=>{
+ const c=structuredClone(content);c.claims=Array.from({length:4},()=>({...c.claims[0]}));
+ assert.throws(()=>checkGenerated(c,evidence),e=>e.message==='source_quote_limit'&&e.problems[0].field==='claims[3].quote'&&e.problems[0].source_id==='S1'&&e.problems[0].total_quoted_words===32&&e.problems[0].max_total_words===25);
+ c.claims=[{...content.claims[0],quote:'The Example robot is a research platform.'}];
+ assert.throws(()=>checkGenerated(c,evidence),e=>e.message==='unsupported_claim_quote'&&e.problems[0].field==='claims[0].quote'&&e.problems[0].rejected_quote===c.claims[0].quote);
+});
+test('the same paid job receives actionable quote repair feedback and then delivers without budget reset',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+ const research={...mockAnswer('Research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
+ const bad=structuredClone(content);bad.claims[0].quote='The Example robot is a research platform.';
+ const provider=createScriptedProvider((input,call)=>{
+  if(call===1)return research;if(call===2)return mockAnswer(bad);
+  if(call===3){const brief=JSON.parse(input.input);assert.equal(brief.previous_errors[0].field,'claims[0].quote');assert.equal(brief.previous_errors[0].problem,'must_be_verbatim_from_retrieved_source');assert.equal(input.text.format.schema.properties.claims.items.properties.source_id.enum[0],'S1');return mockAnswer(content);}
+  return mockAnswer({pass:true,problems:[]});
+ });
+ const fetchResearch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
+ for(let i=0;i<7;i++){await process(ctx,provider,{fetchResearch});ctx.setNow(ctx.now()+60);}
+ assert.equal((await ctx.db.prepare('SELECT status FROM report_orders WHERE id=?').bind(order).first()).status,'delivered');
+ const j=await ctx.db.prepare("SELECT calls FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();assert.equal(j.calls,4);
+ assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n,1);
+});
