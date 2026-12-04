@@ -6,6 +6,103 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-04-humanoid-robots/01": {
+      "content_sha256": "54c81377334866a2a7cd1a6cefbe66836ef67cec0e5658ec3cdd157050d64c62",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "platform_used",
+          "note": "Mitsubishi Estate is testing two AGIBOT models, A3 Ultra and G2, so the one company relationship has no single robot selected."
+        }
+      ],
+      "unmatched_names": [
+        "Mitsubishi Estate",
+        "Tokyo Marunouchi Innovation Platform (TMIP)",
+        "INSOL-HIGH (J-HRTI)",
+        "Fuyo General Lease"
+      ]
+    },
+    "roundup-2026-12-04-humanoid-robots/02": {
+      "content_sha256": "e3d9f7a85daf3bd541c093d668cf08cf17946c15bb2eb236e61ae85d9f77f94f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lg",
+          "company_path": "/companies/lg/",
+          "relation": "subject",
+          "robot": 136,
+          "note": "The CLOiD family is named. The factory unit is not identified as the planned bipedal version."
+        }
+      ]
+    },
+    "roundup-2026-12-04-humanoid-robots/03": {
+      "content_sha256": "f749637f143fe2fc2a21f604cee627fdf5111d6e903d9102af2c9fee67614a11",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject"
+        },
+        {
+          "company": "org_agility_robotics",
+          "company_path": "/companies/agility-robotics/",
+          "relation": "participant",
+          "note": "NVIDIA identifies Agility as integrating the chip and Halos in Digit; no exact Digit generation is assigned."
+        }
+      ],
+      "unmatched_names": [
+        "TÜV Rheinland"
+      ]
+    },
+    "roundup-2026-12-04-humanoid-robots/04": {
+      "content_sha256": "3ca682d5f81cf09c6d367d4278e1fc9640f4b41612ea3a69e4bd83649b170760",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "not_company_specific"
+    },
+    "roundup-2026-12-04-humanoid-robots/05": {
+      "content_sha256": "50f2bcbffa33a57c1ca532682519259665b7891808d4fb72af895f0c6af44573",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lg",
+          "company_path": "/companies/lg/",
+          "relation": "participant",
+          "note": "LG co-opened the training data facility with the South Korean industry ministry."
+        }
+      ]
+    },
+    "roundup-2026-12-04-humanoid-robots/06": {
+      "content_sha256": "a5e899a4b65c52334097234a6ee531a375bf34de75fc787a8a01bac8c854b64a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "subject",
+          "note": "The Walker S3 is named in the source but no exact catalogue entry is available."
+        }
+      ]
+    },
+    "roundup-2026-12-04-humanoid-robots/07": {
+      "content_sha256": "84864f5d2736b6a5e66c4587e5efba0200620f7e9b1f1b7c7b9a75b33152dec0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "not_company_specific"
+    },
     "roundup-2026-12-03-why-humanoid-daily/01": {
       "content_sha256": "a081386638b1897eaf01f0644a0580bdb089123642f8ffb6b7f5261727419346",
       "reviewer": "Codex",

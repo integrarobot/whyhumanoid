@@ -1,0 +1,49 @@
+{
+  "id": "roundup-2026-12-04-humanoid-robots",
+  "title": "Humanoid robot news, 28 November–4 December 2026",
+  "publication": "Integrarobot",
+  "published_on": "2026-12-04",
+  "language": "en",
+  "review": {
+    "status": "reviewed",
+    "by": "Codex",
+    "evidence": "Checked the seven items against the Spanish radar and the linked source material, including reporting dates, source attribution and the distinction between plans, trials and measured research."
+  },
+  "items": [
+    {
+      "position": 1,
+      "headline": "Mitsubishi Estate trials two AGIBOT humanoids for cargo handling",
+      "body_markdown": "**2 December.** Mitsubishi Estate and TMIP disclosed a trial that began on 16 November at Mitsubishi Estate’s Tokyo headquarters, with support from INSOL-HIGH (J-HRTI) and Fuyo General Lease. They are using a bipedal A3 Ultra and a wheeled G2 to assess tasks such as carrying items and pushing carts around people. The trial is scheduled to run through late February 2027. Tests at logistics facilities are planned for later, and results have yet to be published.\n\n[Mitsubishi Estate](https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot) · [J-HRTI](https://j-hrti.com/pr-20261202/)"
+    },
+    {
+      "position": 2,
+      "headline": "NVIDIA details LG’s CLOiD factory trial as LG sets a date for its bipedal reveal",
+      "body_markdown": "**1 December.** NVIDIA said LG used CLOiD to handle and assemble parts at its Tennessee washing-machine plant. LG had described an initial proof of concept in real production processes in Clarksville in November. The sources give no duration, throughput or evidence of continued use. Separately, LG said it would unveil the bipedal CLOiD in Las Vegas on 5 January 2027. That version has not been identified as the one used in the factory.\n\n[NVIDIA](https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/) · [LG · Clarksville](https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-tennessee-plant-surpasses-10-million-units-in-laundry-appliance-production/) · [LG · CES 2027](https://www.lg.com/us/newsroom/corporate/lg-electronics-to-showcase-lifes-good-where-physical-ai-moves-life-forward-at-ces-2027)"
+    },
+    {
+      "position": 3,
+      "headline": "NVIDIA reports functional safety certification for the IGX Thor chip",
+      "body_markdown": "**1 December.** NVIDIA announced that TÜV Rheinland certified the IGX Thor chip for conformity with IEC 61508. NVIDIA points to Agility Robotics as an example of a company integrating the chip and Halos into Digit’s human-detection system. The announced certification covers the chip. Conformity of the complete robot is assessed separately.\n\n[NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Accelerates-US-Leadership-With-Infrastructure-Across-Energy-Robotics-Healthcare-and-Quantum-Research/default.aspx)"
+    },
+    {
+      "position": 4,
+      "headline": "China announces export controls on certain legged robots and components",
+      "body_markdown": "**30 November.** China’s Ministry of Commerce and customs authority published export controls taking effect on 29 December. They cover specified legged robots, components and technologies described in the notice. The notice exempts one- and two-legged robots that cannot be assembled into controlled equipment in the specified category. Applicability to a given model depends on how it is classified under the notice.\n\n[China Ministry of Commerce](https://www.mofcom.gov.cn/zcfb/dwmygl/art/2026/art_4eb550b2111c437ba73954be696bd8f9.html) · [Official clarification](https://cms.exportcontrol.mofcom.gov.cn/article/gndt/202612/1340.html)"
+    },
+    {
+      "position": 5,
+      "headline": "South Korea and LG open a shared robot training data centre",
+      "body_markdown": "**3 December.** The industry ministry and LG opened the centre in Seoul. It aims to collect 60,000 hours of motion data by 2030 across processes in nine industries and make the data available to participants in the M.AX alliance. The strategy calls for standardising and reusing data to train and improve robots, including humanoids. The figure is a programme target.\n\n[South Korean Ministry of Trade, Industry and Resources](https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/cb11c78910955de3c6508ea12a697921#page=1)"
+    },
+    {
+      "position": 6,
+      "headline": "UBTECH introduces the industrial Walker S3",
+      "body_markdown": "**29 November.** UBTECH introduced a new generation of its industrial biped. According to company figures reported by Humanoids Daily, it stands 1.74 m tall, weighs 59.3 kg and can swap batteries in about 30 seconds. These are announced specifications. Shift-level performance at customer sites remains undisclosed.\n\n[UBTECH announcement](https://www.youtube.com/watch?v=OLpTkDL8pqE) · [Humanoids Daily](https://www.humanoidsdaily.com/news/ubtech-unveils-walker-s3-industrial-humanoid)"
+    },
+    {
+      "position": 7,
+      "headline": "EMR speeds up motion retargeting for humanoids and robot hands",
+      "body_markdown": "**2 December.** In a preprint, the authors describe a method for adapting human movements to robots with different joints and proportions. They report computation 8 to 600 times faster than contact-aware baselines on a single CPU thread. The comparison covers six datasets, two humanoids and two robot hands. It measures motion retargeting for robot training. A robot’s performance on a real task is a separate measure.\n\n[Preprint](https://arxiv.org/abs/2612.03948) · [EMR project](https://rcl-robotics.github.io/emr-project/)"
+    }
+  ]
+}

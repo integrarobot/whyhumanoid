@@ -683,7 +683,13 @@ test('a dated, sourced correction is shown outside the unchanged item text (Skil
 // Codex review, 1 Dec 2026: the feed grows without editing a count in the tests; a new item needs its headline.
 test('a new News item can be added without changing any count; a newsletter item without a headline is refused', () => {
   const store = readStore(root);
-  const today = '2026-12-04';
+  const latestDate = [...store.roundups.values()]
+    .map((roundup) => roundup.published_on)
+    .sort()
+    .at(-1) ?? '2026-12-01';
+  const nextDate = new Date(`${latestDate}T00:00:00Z`);
+  nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+  const today = nextDate.toISOString().slice(0, 10);
   const id = `roundup-${today}-humanoid-robots`;
   const roundup = { id, title: 'Humanoid robots radar', publication: 'Integrarobot', published_on: today, language: 'en', review: { status: 'reviewed', by: 'Synthetic reviewer', evidence: 'SYNTHETIC FIXTURE' }, items: [{ position: 1, headline: 'Synthetic maker pilots a humanoid at a test plant', body_markdown: 'SYNTHETIC FIXTURE: a maker [reports](https://example.com/pilot) a pilot.' }] };
   const grown = { ...store, roundups: new Map([...store.roundups, [id, roundup]]) };
