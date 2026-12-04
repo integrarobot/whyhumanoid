@@ -4,7 +4,7 @@ layout: null
 ---
 # Why Humanoid? agent setup
 
-Public access needs no account or key. The free catalogue is available in full. Deployments and Components expose only their public summaries and sources to visitors. An active data subscription and an API key provide the complete records. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## MCP
 

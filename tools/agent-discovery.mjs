@@ -19,7 +19,7 @@ const searchableTags = {
   robotPlatform: 'platform:bipedal',
 };
 
-const publicAccess = 'Public access needs no account or key. The free catalogue is available in full. Deployments and Components expose only their public summaries and sources to visitors. An active data subscription and an API key provide the complete records.';
+const publicAccess = 'Public access needs no account or key. The free catalogue, including Components, is available in full. Deployments exposes its public summaries and sources to visitors. An active subscription and an API key provide complete Deployments. The subscription also includes the private Deployment Planner; agent access to a private case requires its own permission.';
 const evidence = 'Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.';
 const payloadNote = `Humanoid row responses include verification.by_row_id keyed by the unchanged row id. Read metrics.${payloadField} for sustained bilateral payload; Pending_Audit and not_disclosed are not zero. Do not parse the legacy Payload/carry (kg) string into this metric. Apply client-side thresholds only to this exact metric with its evidence tier, freshness and conditions; compare only matching reviewed comparison_group values. Peak, single-arm and unclassified payload remain separate. The server has no numeric payload filter.`;
 const tagNote = 'Use comma-separated IDs from earlier search facets in tags. The hq: prefix filters company country, site: filters deployment country, and platform: filters robot mobility. Only records with the corresponding tags can match.';

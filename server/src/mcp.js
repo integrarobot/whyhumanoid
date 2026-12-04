@@ -82,7 +82,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
     {
       instructions:
         'Why Humanoid? research catalogue of humanoid robots, deployments, components, integrators, software, datasets, benchmarks, investment, other robots and reports. ' +
-        `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: free categories in full, Deployments and Components at their public fields'}. ` +
+        `This connection reads ${entitled ? `the full catalogue (${fullReason})` : 'the public catalogue: free categories including Components in full, and Deployments at its public fields'}. ` +
         'Records are claims as recorded from public sources. Humanoid row responses include attribute-scoped verification metadata and comparison caveats. Pending_Audit is not verified; never infer an entire robot is verified from one attribute. ' +
         `Explicitly granted private Planner tools may prepare drafts, transfer user-authorised project media and request report review within their stated scopes; they never authorise payment. Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay} a day per API key. Support: ${SUPPORT_EMAIL}.`,
       maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,

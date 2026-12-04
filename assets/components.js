@@ -63,7 +63,7 @@
       var qi = $('#f-q'); if (qi && qi.value !== state.q) qi.value = state.q; if (qi) qi.classList.toggle('on', Boolean(state.q));
       var any = state.q || F.some(function (k) { return state[k]; });
       var locked = data.total - products.length;
-      $('#f-stat').textContent = (any ? shown + ' of ' + products.length : products.length) + (full ? ' products (complete category)' : ' public products') + (any ? ' match' : '') + (!full && locked > 0 ? '; ' + locked + ' more with the subscription' : '') + '.';
+      $('#f-stat').textContent = (any ? shown + ' of ' + products.length : products.length) + (full ? ' products (complete category)' : ' public products') + (any ? ' match' : '') + (!full && locked > 0 ? '; ' + locked + ' public product details not yet available' : '') + '.';
       $('#pcs-empty').hidden = shown > 0;
     }
 

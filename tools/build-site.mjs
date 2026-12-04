@@ -40,6 +40,7 @@ import { homeTasks } from './other-robots-view.mjs';
 import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
+import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE } from './offer-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -318,8 +319,8 @@ export function renderCategories(data) {
       <div class="paths">
         <article class="path p-data"><p class="lbl hi">Full data access</p><h3>Use the evidence to make your own decisions.</h3>
           <p class="pp"><b>US$100</b> per year · billed annually · no free trial</p>
-          <ul><li>Complete Deployments: every case with its sites, tasks, timeline, metrics, claims and evidence.</li><li>Complete Components: full technical passports, side-by-side comparison and technical filters.</li><li>Detailed search across both, and the existing API keys for agents.</li></ul>
-          <p class="pn">Access to research and data. It does not include a personalised recommendation.</p>
+          <ul>${subscriptionBenefitsHtml()}</ul>
+          <p class="pn">${SUBSCRIPTION_NOTE}</p>
           <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/app/#subscribe">Subscribe for US$100 a year</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/subscribe/">What the subscription includes</a></p></article>
         <article class="path p-rep"><p class="lbl hi">Custom company reports</p><h3>Our expertise, applied to your company’s decisions.</h3>
           <p class="pp"><b>US$1,000</b> per report · one-off payment · no subscription needed</p>

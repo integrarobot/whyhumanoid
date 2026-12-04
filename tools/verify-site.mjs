@@ -225,6 +225,7 @@ expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' &
   expect(Boolean(paths) && paths.compareDocumentPosition(document.getElementById('categories')) & 4, 'two paths block is not before the categories');
   const data = paths?.querySelector('.p-data')?.textContent ?? '', rep = paths?.querySelector('.p-rep')?.textContent ?? '';
   expect(/US\$100/.test(data) && /billed annually/.test(data) && /no free trial/.test(data) && /not include a personalised recommendation/.test(data), 'data path: price, billing or scope missing');
+  expect(data.includes('Deployment Planner') && !data.includes('Complete Components') && Boolean(paths?.querySelector('.p-data a[href="/deployment-planner/"]')), 'data path: subscription must offer the Planner rather than free Components');
   // Reports: the exact wording before payment always; an order link only once live report sales are open.
   expect(/US\$1,000/.test(rep) && rep.includes(BEFORE_PAYMENT) && /Robot integration diagnostic/.test(rep) && /Industrial diversification report/.test(rep), 'reports path: price, names or the wording before payment missing');
   const orderLinks = [...(paths?.querySelectorAll('.p-rep a') ?? [])].filter((a) => /checkout|order|app\/#/.test(a.getAttribute('href'))).map((a) => a.getAttribute('href'));
