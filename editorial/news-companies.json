@@ -103,6 +103,155 @@
       "reviewed_on": "2026-12-04",
       "disposition": "not_company_specific"
     },
+    "roundup-2026-12-04-why-humanoid-daily/01": {
+      "content_sha256": "1cb5409d20709fcbc06ad3fc76bca3483510f85e754c92910d533c13fe71a0ee",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_sunday",
+          "company_path": "/companies/sunday/",
+          "relation": "subject",
+          "robot": 120,
+          "note": "The cited sunday.ai report identifies Memo. The reviewed Memo maker is Sunday; do not infer a second relationship to the separate Sunday Robotics catalogue entry."
+        }
+      ]
+    },
+    "roundup-2026-12-04-why-humanoid-daily/02": {
+      "content_sha256": "c4e7e433a0fc45cbeb1aae4d611d86a4e27915157ae784d861eb9ad73c0a564f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_fauna",
+          "company_path": "/companies/fauna/",
+          "relation": "subject",
+          "robot": 103
+        }
+      ],
+      "note": "Isaac Lab is the training framework, not the Weave robot named Isaac. NVIDIA is a passing framework reference."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/03": {
+      "content_sha256": "4c46ad0b4332868cd37a0d19fa3275a335df2b75b7dc2ed04b3f306226139e70",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Massachusetts Institute of Technology (MIT)",
+        "Carnegie Mellon University"
+      ],
+      "note": "Named research organisations have no canonical company match in the current public model."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/04": {
+      "content_sha256": "52a1fbeef68d7d9bd06913fb1e3a611875a3baae60d0335243708c6d407c8c9b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138,
+          "note": "Third-party SOLE research uses the explicitly named Unitree G1."
+        }
+      ],
+      "unmatched_names": [
+        "General Robotics",
+        "National University of Singapore"
+      ]
+    },
+    "roundup-2026-12-04-why-humanoid-daily/05": {
+      "content_sha256": "29b4eccf787e7021e53b18552901353cb5da57b2b10548e59a6f053cebe75b94",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Flexion"
+      ],
+      "note": "Flexion is named in the linked primary announcement but has no company profile in the current public model."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/06": {
+      "content_sha256": "171a334dafad6a3307a613d2aa986f950ae854cca10b05d88b7417e288d4a64e",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "participant",
+          "note": "The reviewed story explicitly names NVIDIA as a participant in the SimScale research, alongside UT Austin."
+        }
+      ],
+      "unmatched_names": [
+        "University of Texas at Austin"
+      ],
+      "note": "SimScale here is the research project, not the unrelated simulation software company."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/07": {
+      "content_sha256": "98a1c87a10e334d82185dbc708eb8257ad62f9fb95f84309c99e757e62f8e78d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Rhem Labs"
+      ],
+      "note": "Rhosie maker Rhem Labs has no company profile in the current public model; YC is the publication platform."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/08": {
+      "content_sha256": "94bf6671e696e02f4e5646512a8920262529f7af7af4d75aad37857a25f0c80a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_noetix",
+          "company_path": "/companies/noetix/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Boomy is named; no exact Boomy catalogue model is available. Do not equate it with the older Bumi entry or select a generation."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/09": {
+      "content_sha256": "057c0078cfccb5cc017c6e103b30f987068db25e7015efa9da6deb04ca0630fb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Andreessen Horowitz (a16z)"
+      ],
+      "note": "This essay is an investment thesis. The named author organisation has no company profile in the current public model."
+    },
+    "roundup-2026-12-04-why-humanoid-daily/10": {
+      "content_sha256": "ef8307132236639433aab19e30415793586d1cc8d354ab10d01807b51b02dacb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-04",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "int_asylonrobotics.com",
+          "company_path": "/companies/asylon-robotics/",
+          "relation": "subject",
+          "note": "Asylon is the named contract recipient and integration provider."
+        },
+        {
+          "company": "org_agility_robotics",
+          "company_path": "/companies/agility-robotics/",
+          "relation": "participant",
+          "note": "Agility supplies the named Digit platform. The generation is not specified; the catalogue Digit 5 in development is not selected."
+        },
+        {
+          "company": "org_us_air_force",
+          "company_path": "/companies/us-air-force/",
+          "relation": "participant",
+          "note": "The U.S. Air Force is the named contract authority."
+        }
+      ],
+      "note": "Digit is Agility’s platform, not the distinct Digit Robotics company. No robot generation or current operational deployment is inferred."
+    },
     "roundup-2026-12-03-why-humanoid-daily/01": {
       "content_sha256": "a081386638b1897eaf01f0644a0580bdb089123642f8ffb6b7f5261727419346",
       "reviewer": "Codex",
