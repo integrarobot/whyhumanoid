@@ -27,13 +27,13 @@ const cases = [
     sources: [['Mind Robotics · programme description', 'https://www.mindrobotics.com/']],
   },
   {
-    id: 'xpeng', name: 'XPENG · IRON retail', status: 'Store training planned', deployment: 'dep_xpeng_iron_stores_plan_2027',
+    id: 'xpeng', name: 'XPENG · IRON retail', status: 'Store training planned', caseSlug: 'xpeng-iron-stores-plan-2027',
     evidence: 'XPENG describes an internal Robot Data Factory and schedules IRON’s store-assistant training for Q1 2027.',
     gap: 'The actual start of store training, which data go into subsequent releases and how the store task improves.',
     sources: [['XPENG · 25 Nov 2026', 'https://www.xpeng.com/news/01a212b0d830a1e838d68a02a2110174']],
   },
   {
-    id: 'bmw-figure', name: 'BMW · Figure 02', status: 'Work in production reported by BMW', deployment: 'dep_figure_bmw_spartanburg_2025',
+    id: 'bmw-figure', name: 'BMW · Figure 02', status: 'Work in production reported by BMW', caseSlug: 'figure-bmw-spartanburg-2025',
     evidence: 'BMW reports about 1,250 operating hours at Spartanburg in a 2025 pilot that handled sheet metal parts for welding.',
     gap: 'Which 2025 pilot data were used to train which model version, the reuse terms and any improvement attributable to those data.',
     sources: [['BMW · 27 Feb 2026', 'https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-']],
@@ -41,8 +41,8 @@ const cases = [
 ];
 
 export function renderDeploymentDataPilot(deployments) {
-  const cards = cases.map(({ id, name, status, evidence, gap, sources, deployment }) => {
-    const related = deployment && deployments.find((record) => record.id === deployment);
+  const cards = cases.map(({ id, name, status, evidence, gap, sources, caseSlug }) => {
+    const related = caseSlug && deployments.find((record) => record.slug === caseSlug);
     const links = sources.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`);
     if (related) links.push(`<a href="${esc(casePath(related))}" aria-label="Deployment case for ${esc(name)}">Deployment case</a>`);
     return `<article id="data-pilot-${id}">
