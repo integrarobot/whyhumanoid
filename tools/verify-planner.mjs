@@ -98,6 +98,32 @@ const go = async (page, hash) => { await page.evaluate((h) => { location.hash = 
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 try {
+  // Use a separate fixture so these additional records do not change the main case's recent history.
+  {
+    const owner = await deliveredCase(ctx, 'pilot-data@example.com', FIXTURES.agriculture, { sendWebhook, T0, operatorSignIn });
+    const page = await signedIn('pilot-data@example.com', { width: 320, height: 850 });
+    const secondBefore = await apiCase(B);
+    await go(page, `#planner/${owner.caseId}/pilot`);
+    const dataQuestions = page.locator('#pl-pilot-data');
+    check(await dataQuestions.locator('[data-pilot-question]').count() === 3 && await overflow(page) <= 1, 'pilot data: three questions fit at 320px');
+    check(!(await apiCase(owner.caseId, owner.session)).items.some((item) => item.data.asked_by?.startsWith('Pilot data:')), 'pilot data: viewing the prompts creates no records');
+    for (const key of ['access', 'reuse', 'improvement']) {
+      await dataQuestions.locator(`[data-pilot-question="${key}"]`).click();
+      await dataQuestions.locator(`[data-pilot-question="${key}"]`).waitFor({ state: 'detached' });
+    }
+    await page.reload();
+    const editAccess = dataQuestions.getByRole('button', { name: 'Edit access and export question' });
+    await editAccess.click();
+    const savedAnswer = page.waitForResponse((response) => response.request().method() === 'POST' && response.url().includes(`/v1/planner/cases/${owner.caseId}/items/`) && response.status() === 200);
+    await page.locator('dialog.pl-dlg [name="answer"]').fill('The customer can export intervention logs as CSV.');
+    await savedAnswer;
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    const privatePrompts = (await apiCase(owner.caseId, owner.session)).items.filter((item) => item.kind === 'question' && item.data.asked_by?.startsWith('Pilot data:'));
+    check(privatePrompts.length === 3 && privatePrompts.some((item) => item.data.answer === 'The customer can export intervention logs as CSV.'), 'pilot data: all questions and the answer survive via the ordinary records API');
+    check((await apiCase(B)).case.revision === secondBefore.case.revision, 'pilot data: another project stays unchanged');
+    await page.context().close();
+  }
   const page = await signedIn('owner@example.com', { width: 1280, height: 900 });
   await go(page, '#planner');
   check((await page.locator('.pl-cases > li').count()) === 2, 'the case list shows both cases');
@@ -133,28 +159,6 @@ try {
   check(await page.evaluate(() => document.activeElement?.classList.contains('pl-title') && /Keyboard added action/.test(document.activeElement.textContent)), 'Escape returns focus to the record');
   const saved = (await apiCase(A.caseId)).items.find((i) => i.data.title === 'Keyboard added action');
   check(saved?.data.details === 'Details typed with the keyboard.', 'the dialog edit is stored');
-  // The field-data prompts are private, editable question records, created only when explicitly saved.
-  const secondBefore = await apiCase(B);
-  await page.setViewportSize({ width: 320, height: 850 });
-  await go(page, `#planner/${A.caseId}/pilot`);
-  const dataQuestions = page.locator('#pl-pilot-data');
-  check(await dataQuestions.locator('[data-pilot-question]').count() === 3 && await overflow(page) <= 1, 'pilot data: three questions fit at 320px');
-  check(!(await apiCase(A.caseId)).items.some((item) => item.data.asked_by?.startsWith('Pilot data:')), 'pilot data: viewing the prompts creates no records');
-  for (const key of ['access', 'reuse', 'improvement']) {
-    await dataQuestions.locator(`[data-pilot-question="${key}"]`).click();
-    await dataQuestions.locator(`[data-pilot-question="${key}"]`).waitFor({ state: 'detached' });
-  }
-  await page.reload();
-  const editAccess = dataQuestions.getByRole('button', { name: 'Edit access and export question' });
-  await editAccess.click();
-  await page.locator('dialog.pl-dlg [name="answer"]').fill('The customer can export intervention logs as CSV.');
-  await page.waitForFunction(() => /saved/.test(document.getElementById('pl-dlg-save')?.textContent || ''));
-  await page.keyboard.press('Escape');
-  await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
-  const privatePrompts = (await apiCase(A.caseId)).items.filter((item) => item.kind === 'question' && item.data.asked_by?.startsWith('Pilot data:'));
-  check(privatePrompts.length === 3 && privatePrompts.some((item) => item.data.answer === 'The customer can export intervention logs as CSV.'), 'pilot data: all questions and the answer survive via the ordinary records API');
-  check((await apiCase(B)).case.revision === secondBefore.case.revision, 'pilot data: another project stays unchanged');
-  await page.setViewportSize({ width: 1280, height: 900 });
   // A slow refresh after the editor closes never erases what the user starts typing meanwhile.
   await go(page, `#planner/${A.caseId}/plan`);
   let releaseGet;
