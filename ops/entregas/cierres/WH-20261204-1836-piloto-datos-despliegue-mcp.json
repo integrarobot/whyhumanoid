@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261204-1836-piloto-datos-despliegue-mcp",
+  "tarea": "Publicar por MCP los seis casos del piloto con sus fuentes y lo que queda por demostrar",
+  "origen": "Javier",
+  "fecha": "2026-12-04T18:36:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "El atlas deployment-data-pilot se descubre en list_categories y se consulta con get_atlas sin clave.",
+    "Los seis resultados incluyen estado de evidencia, hechos documentados, preguntas abiertas, fuentes y enlaces a las fichas públicas.",
+    "Deployments, HTTP y MCP comparten los mismos datos revisados. La guía y el manifiesto anuncian la consulta."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Guía para agentes",
+      "url": "https://whyhumanoid.com/agents/#deployment-data-pilot"
+    },
+    {
+      "etiqueta": "Respuesta pública HTTP",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/deployment-data-pilot"
+    },
+    {
+      "etiqueta": "Casos de Deployments",
+      "url": "https://whyhumanoid.com/deployments/#deployment-data"
+    },
+    {
+      "etiqueta": "PR 628",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/628"
+    },
+    {
+      "etiqueta": "CI aprobada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47384397805"
+    },
+    {
+      "etiqueta": "Publicación de Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47387383234"
+    }
+  ],
+  "despliegue": [
+    "PR 628 fusionada en 6a55ae9fb6c801ee74a4159f9478e325ec4a0f98 tras CI 47384397805 y Pages 47387383234 correctas.",
+    "El mismo paquete se activó al 100 % en TEST 0f9fcaba-86fb-4d1d-afe9-2f03ac8fcbfb y producción f42c58e5-0a2c-41f9-ba9a-fef2942c61a2, con sus ajustes de compatibilidad y vinculaciones conservados."
+  ],
+  "verificaciones": [
+    "25 pruebas locales incluidas las comprobaciones con el cliente real, la relación con las fichas web y el contrato de acceso.",
+    "Ocho controles en TEST y once en producción. El cliente oficial MCP sin clave recuperó exactamente los seis casos, sus fuentes y las preguntas abiertas; la respuesta HTTP coincide.",
+    "En producción, el manifiesto coincide con tools/list, la guía explica la consulta y los seis enlaces tienen su ancla en el sitio. El acceso completo a Deployments mantiene sus permisos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El piloto está disponible para consultas públicas de agentes mediante get_atlas."
+}
