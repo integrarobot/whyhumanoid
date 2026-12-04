@@ -180,7 +180,7 @@ test('attachment names cannot forge a future file into the frozen reviewer scope
  await f.client.close();
 });
 
-test('native ChatGPT file inputs persist real photo/video bytes and freeze them in a report request',async()=>{
+test('native ChatGPT CDN and pinned Azure file inputs persist photo/video bytes and freeze them in a report request',async()=>{
  let downloads=0;
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTioAAAAASUVORK5CYII=','base64');
  const video=Buffer.concat([Buffer.from([26,69,223,163]),Buffer.alloc(40000,42)]);
@@ -193,7 +193,8 @@ test('native ChatGPT file inputs persist real photo/video bytes and freeze them 
  const task=(await getCase(f.ctx,f.o)).body.items.find(i=>i.kind==='task').id;
  let revision=f.o.revision;
  for(const [index,bytes] of [png,video].entries()){
-  const args={operation_id:'native_file_'+index,task_ref:task,source_note:'User-authorised synthetic attachment',revision,file:{download_url:'https://files.oaiusercontent.com/'+(index?'video':'photo')+'?sig=private-test',file_id:'file-native-'+index,...(index?{file_name:'scene.webm',mime_type:'video/webm'}:{})}};
+  const origin=index?'https://oaisdmntprdenmarkeast.blob.core.windows.net':'https://files.oaiusercontent.com';
+  const args={operation_id:'native_file_'+index,task_ref:task,source_note:'User-authorised synthetic attachment',revision,file:{download_url:origin+'/'+(index?'video':'photo')+'?sig=private-test',file_id:'file-native-'+index,...(index?{file_name:'scene.webm',mime_type:'video/webm'}:{})}};
   const saved=await tool(f,'attach_chatgpt_project_file',args);revision=saved.revision;
   const response=await f.ctx.call('GET',base(f.o.caseId,'media/'+saved.media_id),{token:f.o.session});
   assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(bytes));
@@ -218,6 +219,7 @@ test('native file import rejects unsafe fetches, redirects, oversized streams an
  const args={case_id:f.o.caseId,revision:f.o.revision,operation_id:'unsafe_host_file',task_ref:task,source_note:'Synthetic file',file:{download_url:'https://files.oaiusercontent.com/photo',file_id:'file-native'}};
  const invoke=async a=>parse(await f.client.callTool({name:'attach_chatgpt_project_file',arguments:a}));
  for(const url of ['http://files.oaiusercontent.com/a','https://files.oaiusercontent.com.evil.invalid/a','https://127.0.0.1/a','https://files.oaiusercontent.com@private.invalid/a','https://user:pass@files.oaiusercontent.com/a','https://files.oaiusercontent.com:444/a'])assert.equal((await invoke({...args,file:{...args.file,download_url:url}})).error,'unsupported_file_host');
+ for(const url of ['http://oaisdmntprdenmarkeast.blob.core.windows.net/a','https://oaisdmntprdenmarkeast.blob.core.windows.net.evil.invalid/a','https://oaisdmntprattacker.blob.core.windows.net/a','https://other.blob.core.windows.net/a','https://child.oaisdmntprdenmarkeast.blob.core.windows.net/a','https://user:pass@oaisdmntprdenmarkeast.blob.core.windows.net/a','https://oaisdmntprdenmarkeast.blob.core.windows.net:444/a','https://oaisdmntprdenmarkeast.blob.core.windows.net/a#fragment'])assert.equal((await invoke({...args,file:{...args.file,download_url:url}})).error,'unsupported_file_host');
  for(const [url,source] of [
   ['https://chatgpt.com/backend-api/estuary/content?id=secret-file&sig=secret-signature',{reason:'hostname',scheme:'https',hostname:'chatgpt.com'}],
   ['https://secret-user:secret-password@files.openai.com/private/secret-file?sig=secret-signature',{reason:'credentials',scheme:'https',hostname:'files.openai.com'}],
@@ -232,6 +234,7 @@ test('native file import rejects unsafe fetches, redirects, oversized streams an
  assert.equal((await invoke({...args,task_ref:'itm_other'})).error,'unknown_task');assert.equal(downloads,0);
  assert.equal((await invoke({...args,revision:args.revision+1})).error,'revision_conflict');assert.equal(downloads,0);
  assert.equal((await invoke(args)).error,'file_download_failed');assert.equal(downloads,1,'redirect is not followed');
+ assert.equal((await invoke({...args,file:{...args.file,download_url:'https://oaisdmntprdenmarkeast.blob.core.windows.net/photo'}})).error,'file_download_failed');assert.equal(downloads,2,'a trusted Azure origin cannot redirect to another destination');
  for(const next of ['declared','stream']){mode=next;assert.equal((await invoke(args)).error,'media_too_large');}
  mode='html';assert.equal((await invoke(args)).error,'unsupported_media_content');
  assert.equal((await f.ctx.db.prepare('SELECT COUNT(*) AS n FROM planner_media').first()).n,0);
