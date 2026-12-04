@@ -47,6 +47,8 @@ The canonical model reports `agent_intake_enabled`. The internal assistant recei
 
 These checks establish software behaviour on synthetic data. They do not establish that every ChatGPT/Claude host can transfer a chat attachment, that the internal assistant sees original image bytes, or that a robot can perform a task.
 
+Native file source diagnostics: `unsupported_file_host` includes `file_source` with a rejection reason, scheme and hostname only. It never echoes user information, signed paths, query strings or the file id. No rejected source is fetched or reserves media quota. Use this diagnostic to identify a real host contract mismatch before changing the file-service allowlist; a passing local-file bridge does not prove that attachments from a ChatGPT conversation use the same source.
+
 ## First publication, 4 December 2026
 
 PR 561 was incorporated into PR 553, preserving its history through `357d7b3e1` and the combined source `90a6f336`. Combined CI 47219339211 and intake CI 47219105060 passed. The coordinator installed the shared Worker with new features off; this delivery applied only `schema-0015` through the main import workflow. TEST runs 47222387744 / 47222596553 / 47222909787 and production runs 47223100925 / 47223241623 / 47223477937 reported seven planned, seven created and seven existing tables. The repeat skips an empty D1 batch, which D1 rejects. No workbook was read.

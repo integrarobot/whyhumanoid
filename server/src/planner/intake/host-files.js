@@ -5,8 +5,11 @@ import { INTAKE_LIMITS, intakeAccess, beginMedia, finishMedia } from './service.
 const fail=(code,status=422)=>{throw new HttpError(status,code);};
 // Only the host's file service. User URLs, redirects and credentials never reach this fetch.
 function fileUrl(value){
-  let u;try{u=new URL(value);}catch{fail('unsupported_file_host');}
-  if(u.protocol!=='https:'||u.username||u.password||u.hash||u.port||!(u.hostname==='oaiusercontent.com'||u.hostname.endsWith('.oaiusercontent.com')||u.hostname==='files.openai.com'))fail('unsupported_file_host');
+  // Report only the source origin shape, never a signed path/query or user information.
+  // This lets a host integration diagnose an unsupported native file source safely.
+  let u;try{u=new URL(value);}catch{const e=new HttpError(422,'unsupported_file_host');e.body={file_source:{reason:'invalid_url',scheme:null,hostname:null}};throw e;}
+  const reason=u.protocol!=='https:'?'unsupported_protocol':u.username||u.password?'credentials':u.hash?'fragment':u.port?'port':!(u.hostname==='oaiusercontent.com'||u.hostname.endsWith('.oaiusercontent.com')||u.hostname==='files.openai.com')?'hostname':null;
+  if(reason){const e=new HttpError(422,'unsupported_file_host');e.body={file_source:{reason,scheme:u.protocol.slice(0,-1).slice(0,32),hostname:u.hostname.slice(0,253)||null}};throw e;}
   return u.href;
 }
 function mediaType(b){

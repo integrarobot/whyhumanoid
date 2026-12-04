@@ -218,6 +218,16 @@ test('native file import rejects unsafe fetches, redirects, oversized streams an
  const args={case_id:f.o.caseId,revision:f.o.revision,operation_id:'unsafe_host_file',task_ref:task,source_note:'Synthetic file',file:{download_url:'https://files.oaiusercontent.com/photo',file_id:'file-native'}};
  const invoke=async a=>parse(await f.client.callTool({name:'attach_chatgpt_project_file',arguments:a}));
  for(const url of ['http://files.oaiusercontent.com/a','https://files.oaiusercontent.com.evil.invalid/a','https://127.0.0.1/a','https://files.oaiusercontent.com@private.invalid/a','https://user:pass@files.oaiusercontent.com/a','https://files.oaiusercontent.com:444/a'])assert.equal((await invoke({...args,file:{...args.file,download_url:url}})).error,'unsupported_file_host');
+ for(const [url,source] of [
+  ['https://chatgpt.com/backend-api/estuary/content?id=secret-file&sig=secret-signature',{reason:'hostname',scheme:'https',hostname:'chatgpt.com'}],
+  ['https://secret-user:secret-password@files.openai.com/private/secret-file?sig=secret-signature',{reason:'credentials',scheme:'https',hostname:'files.openai.com'}],
+  ['sandbox:/mnt/data/secret-file.webp',{reason:'unsupported_protocol',scheme:'sandbox',hostname:null}],
+  ['secret-file-is-not-a-url',{reason:'invalid_url',scheme:null,hostname:null}]
+ ]){
+  const rejected=await invoke({...args,file:{...args.file,download_url:url}});
+  assert.equal(rejected.error,'unsupported_file_host');assert.deepEqual(rejected.file_source,source);
+  assert.equal(JSON.stringify(rejected).includes('secret-'),false,'diagnostics never reveal signed paths, queries, file IDs or credentials');
+ }
  assert.equal(downloads,0);
  assert.equal((await invoke({...args,task_ref:'itm_other'})).error,'unknown_task');assert.equal(downloads,0);
  assert.equal((await invoke({...args,revision:args.revision+1})).error,'revision_conflict');assert.equal(downloads,0);
