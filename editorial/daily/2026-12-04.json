@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "source_digest": "074ce17d995513a40c5126db7ee26d30885a71ff283f5445e18fa705e13d3f41",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-04",
+    "edition_id": "wh-daily-2026-12-04",
+    "subject": "Memo reaches 20 homes, and Flexion reports physical-robot results",
+    "preheader": "Sunday defines its 99.8% autonomy claim; Fauna opens Sprout training code; Rhosie and Boomy outline future deliveries.",
+    "review": {
+      "reviewed_at": "2026-12-04T12:15:48+00:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Friday’s briefing covers home-robot trials, tools for learning new skills, healthcare robotics, a contracted aircraft-inspection programme, and product beta and crowdfunding plans. Source dates and evidence levels remain explicit.",
+    "glance": [
+      "At home: Sunday reports 121 folding missions in 20 homes and defines its 99.8% autonomy measure.",
+      "Robot learning: Sprout, Workspace Models, SOLE, Flexion and SimScale; plus a16z on healthcare robotics.",
+      "Inspection and products: Asylon plans Digit aircraft inspections; Rhosie and Boomy target future deliveries."
+    ],
+    "lead": {
+      "id": "daily-2026-12-04-01",
+      "title": "Sunday reports laundry trials in 20 homes and expands Memo’s beta",
+      "summary": "In its December 3 report, Sunday says Memo worked in 20 homes over several weeks, handling 1,860 garments across 121 folding missions. The company defines its 99.8% autonomy figure as the share of task time without teleoperator control; the remaining 0.2% involved remote intervention. That is a time-based measure, not a task-success rate. Sunday says the same ACT-2 model ran without home-specific post-training and reports no hardware failures during the beta. Applications are open for the expanded programme. These are manufacturer-reported pilot results; an independent audit and total task hours were not provided.",
+      "sources": [
+        "https://www.sunday.ai/blog/beta",
+        "https://www.sunday.ai/beta-program",
+        "https://x.com/sundayrobotics/status/2128551148751851613"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-04-02",
+        "title": "Fauna opens the code used to teach Sprout to walk",
+        "summary": "Fauna Robotics released fauna-lab on December 2 with training code, simulation environments and Sprout models in USD, URDF and MJCF formats. Built on Isaac Lab 3.0, it includes standard walking and compliant walking tasks, with example policies. The latter rewards yielding to external forces while walking. The code uses Apache 2.0; models and example policies use CC BY 4.0. The repository warns that a policy which walks well in simulation can still fall or drive joints hard on the physical robot.",
+        "sources": [
+          "https://faunarobotics.com/news/introducing-fauna-lab",
+          "https://github.com/Fauna-Robotics/fauna-lab"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-04-03",
+        "title": "MIT and Carnegie Mellon move robot memory work into training",
+        "summary": "MIT’s December 1 report describes Workspace Models, which use vision-language models during training to teach a smaller memory module what to retain from past observations. At inference, that module and a control policy act without VLM reasoning in the loop. MIT reports about 92% success in cube pick-and-put-away tests spanning simulation and a physical arm, roughly 25 percentage points above its next-best comparator. The paper predates the news article; these are laboratory evaluation results.",
+        "sources": [
+          "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
+          "https://arxiv.org/abs/2609.20820"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-04-04",
+        "title": "SOLE teaches a Unitree G1 to predict stable footholds",
+        "summary": "General Robotics and the National University of Singapore explained SOLE on December 3. Simulated foot-and-ankle drops provide stability labels that help train perception and a walking policy. The December 1 paper reports 95% success across 34 simulated terrain types, versus 89% for a heights-only variant; success means walking 3.5 metres without falling. Separate physical G1 trials include three successful moving-escalator ascents in three attempts and two descents in three. The simulation benchmark and small hardware sample measure different conditions.",
+        "sources": [
+          "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step",
+          "https://arxiv.org/html/2612.01397v1"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-04-05",
+        "title": "Flexion launches Reflect v1.5 with its FUSE training pipeline",
+        "summary": "Flexion’s December 3 launch pairs Reflect v1.5 with FUSE, a pipeline for reconstructing tasks, generating variations and training robot skills through reinforcement learning in simulation. The company reports 98% aggregate success across 800 physical trials: 100 each for eight selected skills, including door opening, rough-terrain walking and insertion. These are in-house results for the tested tasks and conditions. Its 2026 tally of 91 skills comprises 51 new skills and 40 ports to other robots.",
+        "sources": [
+          "https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-04-06",
+        "title": "SimScale scales simulated demonstrations into real-robot manipulation",
+        "summary": "UT Austin and NVIDIA present SimScale, an agentic framework that creates procedural object generators and expands one human demonstration in simulation per task into many training trajectories. The November 30 paper reports more than 5,000 physical-robot trials across three bimanual manipulation tasks and two policy architectures. With 160 assets and 16,000 trajectories per task, reported average task scores exceed 96% on all three tasks. Some tasks award partial credit, so these scores are not full-task success rates. The results concern the tested tasks and objects; SimScale is a research project, distinct from the engineering-simulation company of the same name.",
+        "sources": [
+          "https://simscale-agentic.github.io/",
+          "https://arxiv.org/html/2611.41502v1",
+          "https://github.com/ARISE-Initiative/simscale"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-04-07",
+        "title": "Rhem Labs opens applications for a Rhosie care-robot beta",
+        "summary": "Rhem Labs is recruiting families for a care robot intended for older adults and people with disabilities or complex care needs. Its YC launch describes voice-directed monitoring, fall detection and medication delivery, with a commitment against in-home teleoperation. Selected families are offered twelve free months from installation, with deliveries planned from Q3 2027. These are company claims and future plans. The launch does not establish independent performance, certification or current household operation.",
+        "sources": [
+          "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-04-08",
+        "title": "Noetix offers Boomy Standard and EDU through Kickstarter",
+        "summary": "Noetix’s campaign FAQ lists Super Early Bird prices of US$3,599 for Boomy Standard and US$5,999 for EDU, with shipping charged separately. Both support Scratch, Python, C++ and ROS 2. EDU adds a Jetson Orin NX, RGB-D vision and access to low-level control; the FAQ says there is no official Standard-to-EDU hardware upgrade. Noetix plans to begin shipping in January 2027. These are announced crowdfunding terms and a delivery target; receipt by backers has not been established.",
+        "sources": [
+          "https://www.kickstarter.com/projects/noetixrobotics/noetix-boomy-your-first-programmable-humanoid-robot",
+          "https://www.kickstarter.com/projects/noetixrobotics/noetix-boomy-your-first-programmable-humanoid-robot/faqs"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-04-09",
+        "title": "a16z examines healthcare robotics under supervised autonomy",
+        "summary": "In its December 3 essay Infinite Hands, a16z argues that robotics could expand access to scarce clinical skills. The authors distinguish procedure-specific automation from bounded tasks shared across surgeries, such as suturing, and identify clinical data, regulation and hospital integration as barriers. They cite ultrasound, blood drawing and surgical robotics as examples. This is an investment thesis about supervised autonomy, not evidence that general-purpose autonomous surgery is available. The regulatory clearances and research previews mentioned in the essay have their own earlier dates.",
+        "sources": [
+          "https://www.a16z.news/p/infinite-hands-healthcares-robotics"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-04-10",
+        "title": "Asylon wins an Air Force contract to integrate Digit into aircraft inspections",
+        "summary": "Asylon and Agility announced an 18-month, multi-million-dollar U.S. Air Force SBIR Direct-to-Phase II contract awarded to Asylon. The plan is to integrate Digit into DroneIQ alongside Guardian aerial systems and DroneDog ground robots at Warner Robins Air Logistics Complex in Georgia. Targets include up to 50% shorter task times and one operator supervising five or more robots. Those are programme goals; the announcement does not establish that Digit is already inspecting aircraft. Agility's reported 65,000-plus operating hours describe Digit across industrial facilities, not this new inspection programme.",
+        "sources": [
+          "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections"
+        ],
+        "topic": "deployments"
+      }
+    ]
+  }
+}
