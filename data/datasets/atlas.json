@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-11-26T06:38:00.000Z",
-  "built_at": "2026-11-26T06:42:37.794Z"
+  "exported_at": "2026-12-04T12:28:10.000Z",
+  "built_at": "2026-12-04T12:28:26.507Z"
  },
  "vocabulary": {
   "lanes": [
@@ -334,25 +334,25 @@
   ]
  },
  "counts": {
-  "resources": 37,
+  "resources": 38,
   "resources_outside_atlas": 0,
-  "corpora": 21,
-  "resources_with_quantities": 22,
+  "corpora": 22,
+  "resources_with_quantities": 23,
   "resources_awaiting_quantities": 15,
-  "quantities": 63,
+  "quantities": 66,
   "quantities_withheld": 0,
   "quantities_without_value": 0,
-  "scale_groups": 26,
+  "scale_groups": 27,
   "by_lane": {
    "robot": 10,
    "human": 13,
-   "synthetic": 8,
+   "synthetic": 9,
    "assets": 1,
    "mixed": 2,
    "other": 3
   },
   "by_class": {
-   "corpus": 21,
+   "corpus": 22,
    "synthetic_data_resource": 1,
    "aggregate": 3,
    "collection": 5,
@@ -2506,6 +2506,65 @@
    "related_benchmarks": [],
    "quantities": 0,
    "evaluation": false
+  },
+  {
+   "name": "SimScale Datasets",
+   "url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "description": "Synthetic YAM bimanual manipulation corpus for three tasks. Publisher reports 56,908 episodes, 401.07 hours and 1,200 object instances across simscale_source and human_source baselines; both branches are generated in simulation.",
+   "data_origin": "simulation",
+   "resource_class": "corpus",
+   "embodiment": "YAM dual-arm robot",
+   "capture_method": "Human teleoperation in simulation or agent-generated source demos, augmented with DexMimicGen and visual domain randomization",
+   "data_format": "LeRobot v2.0: Parquet and video, 30 fps; HDF5 source/annotated demos; USD objects",
+   "access_status": "download_instructions",
+   "license_note": "MIT for dataset; HDRIs and materials retain third-party original licences.",
+   "version_scope": "HF revision cf30d459550ad0ae999dd77175da7c8c45fc5766, card observed 2026-12-04",
+   "key_takeaway": "Generated simulation trajectories and procedural assets; released-data totals differ from the paper’s experimental subset.",
+   "limitations": "Some evaluation scores award partial credit. Released data generated with Isaac Lab2; current code uses Isaac Lab3. Card total401.07h is source-reported; rounded row values sum to401.08h. HF automated size/format tags were not used as corpus counts.",
+   "review_status": "Primary card and public file listing checked; corpus not downloaded or independently counted",
+   "checked_at": "2026-12-04",
+   "source_url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "source_locator": "Dataset card: Tasks, statistics, LeRobot Format, License",
+   "public_date": "2026-11-30",
+   "public_date_precision": "day",
+   "public_date_meaning": "associated_paper_first_arxiv_submission",
+   "public_date_source_url": "https://arxiv.org/abs/2611.41502",
+   "public_date_locator": "Submission history [v1]",
+   "public_date_checked_at": "2026-12-04",
+   "public_date_note": "Paper date, not established dataset release date; current corpus totals are not backdated.",
+   "id": "ds-simscale",
+   "lane": "synthetic",
+   "modalities": [
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "joint_state",
+     "partial": false
+    },
+    {
+     "key": "action",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "policy learning",
+    "bimanual",
+    "manipulation",
+    "generalization",
+    "simulation"
+   ],
+   "body_families": [
+    "dual_arm"
+   ],
+   "licence_stated": false,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 3,
+   "evaluation": false
   }
  ],
  "quantities": [
@@ -4080,6 +4139,81 @@
    "checked_at": "2026-11-25",
    "id": "dm-axis-skills-atlas-1",
    "value": 11199,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-simscale",
+   "data_version": "HF card cf30d459550ad0ae999dd77175da7c8c45fc5766",
+   "metric": "trajectories",
+   "unit": "trajectories",
+   "qualifier": "reported",
+   "scope": "Full released corpus; three tasks, simscale_source and human_source",
+   "data_origin": "simulation",
+   "release_status": "reported_release",
+   "comparison_group": "synthetic_robot_trajectories",
+   "display_status": "source_reported",
+   "evidence_status": "Primary source transcribed; not independently counted",
+   "overlap_note": "All branches are simulated; human_source means teleoperation in simulation, not physical robot recordings.",
+   "limitations": "Do not sum subset experimental figures or mistake partial-credit policy scores for dataset success rates. Card total hours retained as reported.",
+   "source_url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "source_locator": "Dataset card, statistics total row",
+   "source_date": null,
+   "date_meaning": "Publication date of this exact dataset version not established",
+   "checked_at": "2026-12-04",
+   "id": "dm-simscale-1",
+   "value": 56908,
+   "scale": true,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-simscale",
+   "data_version": "HF card cf30d459550ad0ae999dd77175da7c8c45fc5766",
+   "metric": "duration_hours",
+   "unit": "hours",
+   "qualifier": "reported",
+   "scope": "Full released corpus; three tasks, simscale_source and human_source",
+   "data_origin": "simulation",
+   "release_status": "reported_release",
+   "comparison_group": "synthetic_robot_hours",
+   "display_status": "source_reported",
+   "evidence_status": "Primary source transcribed; not independently counted",
+   "overlap_note": "All branches are simulated; human_source means teleoperation in simulation, not physical robot recordings.",
+   "limitations": "Do not sum subset experimental figures or mistake partial-credit policy scores for dataset success rates. Card total hours retained as reported.",
+   "source_url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "source_locator": "Dataset card, statistics total row",
+   "source_date": null,
+   "date_meaning": "Publication date of this exact dataset version not established",
+   "checked_at": "2026-12-04",
+   "id": "dm-simscale-2",
+   "value": 401.07,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-simscale",
+   "data_version": "HF card cf30d459550ad0ae999dd77175da7c8c45fc5766",
+   "metric": "object_instances",
+   "unit": "object instances",
+   "qualifier": "reported",
+   "scope": "Full released corpus; three tasks, simscale_source and human_source",
+   "data_origin": "simulation",
+   "release_status": "reported_release",
+   "comparison_group": "simulation_object_instances",
+   "display_status": "source_reported",
+   "evidence_status": "Primary source transcribed; not independently counted",
+   "overlap_note": "All branches are simulated; human_source means teleoperation in simulation, not physical robot recordings.",
+   "limitations": "Do not sum subset experimental figures or mistake partial-credit policy scores for dataset success rates. Card total hours retained as reported.",
+   "source_url": "https://huggingface.co/datasets/simscale-agentic/simscale-datasets",
+   "source_locator": "Dataset card, statistics total row",
+   "source_date": null,
+   "date_meaning": "Publication date of this exact dataset version not established",
+   "checked_at": "2026-12-04",
+   "id": "dm-simscale-3",
+   "value": 1200,
    "scale": false,
    "part": false,
    "set_apart": null

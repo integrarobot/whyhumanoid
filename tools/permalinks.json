@@ -6293,6 +6293,22 @@
       "organization_ids": [
         "org_stretch_commercial_customer_cohort"
       ]
+    },
+    "int_asylonrobotics.com": {
+      "slugs": [
+        "asylon-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_us_air_force": {
+      "slugs": [
+        "us-air-force"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_us_air_force"
+      ]
     }
   },
   "other_robots": {
@@ -8003,6 +8019,21 @@
     ],
     "other_robot|mecalux.es/almacenes-automaticos/amr-robots-moviles-autonomos": [
       "mecalux"
+    ],
+    "other_robot|thinksurgical.com": [
+      "think-surgical"
+    ],
+    "other_robot|vitalrobotics.ai": [
+      "vital-robotics"
+    ],
+    "other_robot|linkedin.com/company/faction-imaging-inc": [
+      "faction-imaging"
+    ],
+    "other_robot|alephsurgical.com": [
+      "aleph-surgical"
+    ],
+    "other_robot|asylonrobotics.com": [
+      "asylon-robotics"
     ]
   },
   "reports": {
@@ -8047,6 +8078,9 @@
     ],
     "rpt_mckinsey_2026_physical-ai-breaking-out": [
       "mckinsey-physical-ai-breaking-out-of-the-box-2026"
+    ],
+    "rpt_a16z_2026_infinite-hands": [
+      "a16z-infinite-hands-healthcare-robotics-2026"
     ]
   },
   "deployments": {
@@ -8556,6 +8590,9 @@
     ],
     "dep_bd_stretch_commercial_customer_network_2026": [
       "bd-stretch-commercial-customer-network-2026"
+    ],
+    "dep_agility_digit_asylon_robins_afb": [
+      "agility-digit-asylon-robins-afb"
     ]
   },
   "software": [

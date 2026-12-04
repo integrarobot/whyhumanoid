@@ -3,8 +3,8 @@
  "question": "What do the reports agree on, where do they diverge, and what assumptions drive the numbers?",
  "note": "Findings from the Reports tab of the Why Humanoid? workbook, reviewed one claim at a time. Checked findings were compared with the public original on the page given; only those are drawn. A figure repeated in several reports is one original estimate. Ranges across publishers show dispersion, not uncertainty. Reports are summarised and linked, never rehosted.",
  "snapshot": {
-  "exported_at": "2026-12-03T08:45:18.540Z",
-  "built_at": "2026-12-03T08:45:18.540Z",
+  "exported_at": "2026-12-04T12:28:10.000Z",
+  "built_at": "2026-12-04T12:29:27.382Z",
   "checked_on": "2026-11-24"
  },
  "vocabulary": {
@@ -128,16 +128,16 @@
   }
  },
  "counts": {
-  "reports": 14,
-  "reports_checked": 12,
+  "reports": 15,
+  "reports_checked": 13,
   "reports_unreachable": 2,
-  "findings": 191,
-  "findings_checked": 156,
+  "findings": 194,
+  "findings_checked": 159,
   "findings_pending": 18,
   "findings_unreachable": 16,
   "findings_withheld": 1,
   "numeric_checked": 116,
-  "original_estimates": 186,
+  "original_estimates": 189,
   "repeated_estimates": 4
  },
  "reports": [
@@ -567,6 +567,38 @@
     "note": null,
     "checked_on": "2026-12-03"
    }
+  },
+  {
+   "id": "RPT-015",
+   "slug": "a16z-infinite-hands-healthcare-robotics-2026",
+   "page_id": "rpt_a16z_2026_infinite-hands",
+   "title": "Infinite Hands: Healthcare’s Robotics Moment",
+   "short": "a16z · Healthcare robotics",
+   "publisher": "a16z",
+   "authors": "Eva Steinman, Daisy Wolf and Oliver Hsu",
+   "published": "2026-12-03",
+   "published_note": null,
+   "format": "Investor essay; web article",
+   "url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+   "host_note": null,
+   "access": "public",
+   "restrictions": null,
+   "scope": "Supervised clinical and surgical robotics; an investor thesis, not a systematic review or quantitative forecast.",
+   "sheet_row": 16,
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "authors",
+     "publisher",
+     "date",
+     "scope",
+     "original source"
+    ],
+    "locator": "Article header and supervised-autonomy discussion",
+    "note": null,
+    "checked_on": "2026-12-04"
+   }
   }
  ],
  "coverage": [
@@ -736,6 +768,18 @@
     "investment": "quantitative",
     "risks": "qualitative",
     "regions": "quantitative"
+   }
+  },
+  {
+   "report": "RPT-015",
+   "themes": {
+    "market": "not_covered",
+    "work": "qualitative",
+    "costs": "not_covered",
+    "adoption": "not_extracted",
+    "investment": "not_extracted",
+    "risks": "qualitative",
+    "regions": "not_covered"
    }
   }
  ],
@@ -10714,6 +10758,162 @@
    "origin": "own:mckinsey-infrastructure",
    "appears_in": [
     "RPT-014"
+   ]
+  },
+  {
+   "id": "a16z-specialist-capacity",
+   "report": "RPT-015",
+   "theme": "work",
+   "metric": "augmentation",
+   "kind": "qualitative",
+   "statement": "Supervised automation could extend scarce specialist capacity; author thesis.",
+   "value": null,
+   "min": null,
+   "max": null,
+   "qualifier": null,
+   "unit": null,
+   "currency": null,
+   "geography": null,
+   "scope": "Clinical and surgical robotics; qualitative investor thesis",
+   "denominator": null,
+   "reference_year": null,
+   "target_year": null,
+   "scenario": null,
+   "stage": null,
+   "sample": null,
+   "assumptions": null,
+   "limits": null,
+   "attribution": "a16z; Eva Steinman, Daisy Wolf and Oliver Hsu",
+   "estimate": null,
+   "locator": "Healthcare economics, data and regulatory moats, and supervised-autonomy sections",
+   "constraint": null,
+   "constraints_also": null,
+   "parts": null,
+   "parts_total": null,
+   "parts_check": null,
+   "points": null,
+   "history": null,
+   "check": {
+    "status": "verified",
+    "phrase": "specialist",
+    "checked_on": "2026-12-04"
+   },
+   "cell": {
+    "row": 16,
+    "column": "J",
+    "header": "Labor impact (jobs, tasks, labor shortage)",
+    "excerpt": "Supervised automation could extend scarce specialist capacity; author thesis."
+   },
+   "source_url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+   "numeric": false,
+   "origin": "own:a16z-specialist-capacity",
+   "appears_in": [
+    "RPT-015"
+   ]
+  },
+  {
+   "id": "a16z-clinical-bottlenecks",
+   "report": "RPT-015",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "Clinical data, regulatory evidence and hospital integration.",
+   "value": null,
+   "min": null,
+   "max": null,
+   "qualifier": null,
+   "unit": null,
+   "currency": null,
+   "geography": null,
+   "scope": "Clinical and surgical robotics; qualitative investor thesis",
+   "denominator": null,
+   "reference_year": null,
+   "target_year": null,
+   "scenario": null,
+   "stage": null,
+   "sample": null,
+   "assumptions": null,
+   "limits": null,
+   "attribution": "a16z; Eva Steinman, Daisy Wolf and Oliver Hsu",
+   "estimate": null,
+   "locator": "Healthcare economics, data and regulatory moats, and supervised-autonomy sections",
+   "constraint": "data",
+   "constraints_also": [
+    "safety_regulation",
+    "integration"
+   ],
+   "parts": null,
+   "parts_total": null,
+   "parts_check": null,
+   "points": null,
+   "history": null,
+   "check": {
+    "status": "verified",
+    "phrase": "regulatory",
+    "checked_on": "2026-12-04"
+   },
+   "cell": {
+    "row": 16,
+    "column": "N",
+    "header": "Key bottlenecks / risks",
+    "excerpt": "Clinical data, regulatory evidence and hospital integration."
+   },
+   "source_url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+   "numeric": false,
+   "origin": "own:a16z-clinical-bottlenecks",
+   "appears_in": [
+    "RPT-015"
+   ]
+  },
+  {
+   "id": "a16z-supervised-robotics",
+   "report": "RPT-015",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "Supervised robotics could expand specialist capacity; investment opinion, not established future outcome.",
+   "value": null,
+   "min": null,
+   "max": null,
+   "qualifier": null,
+   "unit": null,
+   "currency": null,
+   "geography": null,
+   "scope": "Clinical and surgical robotics; qualitative investor thesis",
+   "denominator": null,
+   "reference_year": null,
+   "target_year": null,
+   "scenario": null,
+   "stage": null,
+   "sample": null,
+   "assumptions": null,
+   "limits": null,
+   "attribution": "a16z; Eva Steinman, Daisy Wolf and Oliver Hsu",
+   "estimate": null,
+   "locator": "Healthcare economics, data and regulatory moats, and supervised-autonomy sections",
+   "constraint": null,
+   "constraints_also": null,
+   "parts": null,
+   "parts_total": null,
+   "parts_check": null,
+   "points": null,
+   "history": null,
+   "check": {
+    "status": "verified",
+    "phrase": "supervised autonomy",
+    "checked_on": "2026-12-04"
+   },
+   "cell": {
+    "row": 16,
+    "column": "P",
+    "header": "Headline conclusion",
+    "excerpt": "Supervised robotics could expand specialist capacity; investment opinion, not established future outcome."
+   },
+   "source_url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+   "numeric": false,
+   "origin": "own:a16z-supervised-robotics",
+   "appears_in": [
+    "RPT-015"
    ]
   }
  ]

@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-04T11:09:40.348Z",
+   "snapshot": "2026-12-04T12:29:00Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 289,
-   "source_rows_total": 289,
-   "preview_entries": 289,
-   "preview_source_rows": 289,
+   "entries_total": 290,
+   "source_rows_total": 290,
+   "preview_entries": 290,
+   "preview_source_rows": 290,
    "fields": [
     "record_id",
     "organization_id",
@@ -86,13 +86,13 @@
   },
   {
    "id": "integrators",
-   "snapshot": "2026-12-04T12:13:55.703Z",
+   "snapshot": "2026-12-04T12:29:00Z",
    "title": "Integrators",
    "description": "Humanoid integrators and service providers: roles, services, platforms, territory, named projects and the evidence behind each claim.",
-   "entries_total": 63,
-   "source_rows_total": 63,
-   "preview_entries": 63,
-   "preview_source_rows": 63,
+   "entries_total": 64,
+   "source_rows_total": 64,
+   "preview_entries": 64,
+   "preview_source_rows": 64,
    "fields": [
     "name",
     "url",
@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-03T20:34:09.270Z",
+   "snapshot": "2026-12-04T12:29:00Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 147,
-   "canonical_entries": 144,
+   "entries_total": 149,
+   "canonical_entries": 146,
    "memberships": 3,
-   "source_rows_total": 127,
-   "preview_entries": 147,
-   "preview_source_rows": 127,
+   "source_rows_total": 129,
+   "preview_entries": 149,
+   "preview_source_rows": 129,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 127,
+    "software": 129,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 152,
-    "rows": 147,
-    "entries": 144,
+    "source_entries": 154,
+    "rows": 149,
+    "entries": 146,
     "excluded": [
      {
       "sheet_row": 90,
@@ -656,12 +656,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-03T09:50:53.000Z",
+   "snapshot": "2026-12-04T12:29:00Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 561,
+   "entries_total": 566,
    "source_rows_total": 488,
-   "preview_entries": 561,
+   "preview_entries": 566,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -677,14 +677,15 @@
    ],
    "access": "free",
    "category": "other-robots",
+   "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 73
+    "other_robot": 78
    },
    "reconciliation": {
-    "source_entries": 561,
-    "rows": 561,
-    "entries": 561,
+    "source_entries": 566,
+    "rows": 566,
+    "entries": 566,
     "excluded": [],
     "merged": [],
     "memberships": [],
@@ -708,8 +709,7 @@
       "reason": "same name, different addresses: kept as separate entries"
      }
     ]
-   },
-   "public": "all"
+   }
   },
   {
    "id": "data-space",
