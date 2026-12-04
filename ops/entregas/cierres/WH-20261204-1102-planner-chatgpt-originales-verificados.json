@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261204-1102-planner-chatgpt-originales-verificados",
+  "tarea": "Corregir la transferencia desde ChatGPT y comprobar dos fotos y un vídeo en el Planner sin formulario web.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T11:02:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Corregido el rechazo del origen nativo de ChatGPT mediante admisión de la cuenta Azure exacta observada; conservadas las restricciones de descarga.",
+    "Dos fotografías WebP y un vídeo WebM transferidos desde la conversación real de ChatGPT y guardados como tres originales nuevos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Corrección PR 609",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/609"
+    }
+  ],
+  "despliegue": [
+    "PR 609, commit 6dd85713c083, integrado con ambos CI correctos. TEST fd759030-11a1-4a32-bf36-c260d9e2457f y producción edd85065-2afc-47b8-8495-522500c20c63: archivos revisados, ajustes activos y runtime conservados, seis comprobaciones remotas por entorno."
+  ],
+  "verificaciones": [
+    "597 pruebas de servidor pasan, incluidas las regresiones de cuentas no autorizadas, destinos parecidos y redirecciones.",
+    "Prueba real de ChatGPT 3/3: archivos de 87636, 62266 y 201869 bytes; lectura independiente y SHA-256 contra los tres originales locales, tarea correcta y revisión final 22.",
+    "Conservados los seis archivos anteriores, los registros de planificación y la solicitud existente con su alcance congelado; ningún pedido ni pago."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "El recorrido solicitado está verificado. Los usuarios pueden aportar estos formatos nativamente desde el host de ChatGPT probado; los nuevos orígenes regionales requieren revisión antes de admitirse.",
+  "corrige": "WH-20261204-0916-planner-chatgpt-transferencia-pendiente"
+}
