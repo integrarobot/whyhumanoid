@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261204-0918-radar-humanoides-4-diciembre",
+  "tarea": "Entregar y publicar el radar de robots humanoides de Integrarobot del 28 de noviembre al 4 de diciembre de 2026",
+  "origen": "Tarea programada de Integrarobot",
+  "fecha": "2026-12-04T09:18:34+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Siete noticias entregadas por correo en español y publicadas en inglés en el mismo orden y con las mismas fuentes.",
+    "Cinco fichas de empresa actualizadas junto con el índice News y su archivo anual.",
+    "Tres evidencias verificadas en dos pruebas ya identificadas, Mitsubishi Estate en Tokio y LG en Tennessee."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Radar en News",
+      "url": "https://whyhumanoid.com/news/#roundup-2026-12-04-humanoid-robots"
+    },
+    {
+      "etiqueta": "Archivo anual",
+      "url": "https://whyhumanoid.com/news/2026/#roundup-2026-12-04-humanoid-robots"
+    },
+    {
+      "etiqueta": "PR editorial",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/603"
+    },
+    {
+      "etiqueta": "Publicación en GitHub Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47296023779"
+    }
+  ],
+  "despliegue": [
+    "PR 603 fusionado como ef84e19431228cb3b961364840097c69ff337e2b tras aprobar la ejecución CI 47294187433.",
+    "Pages 47296023779 publicó el commit descendiente fba0c277c4ae6553bc97d4638b90fe3d06d5a11d. Se comprobó que la publicación incluía la edición."
+  ],
+  "verificaciones": [
+    "51 pruebas editoriales y de empresas correctas, regeneración reproducible y control de datos públicos en verde.",
+    "Comparadas las siete páginas públicas con el paquete guardado, incluidos cuerpos y fuentes. Confirmado el mismo orden en News y su archivo anual, los enlaces recíprocos de las cinco fichas y los recuentos del directorio.",
+    "Confirmado el envío del informe en español mediante Gmail. Releídas las tres evidencias y verificado su formato en la hoja maestra."
+  ],
+  "pendientes": [
+    "Resultados de los ensayos en instalaciones logísticas de Mitsubishi Estate y métricas de la prueba de LG en Clarksville."
+  ],
+  "siguiente_accion": "Seguir la evolución de las dos pruebas en las próximas ediciones."
+}
