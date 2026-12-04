@@ -12,14 +12,22 @@ const read = f => readFileSync(new URL(f, root), 'utf8');
 const doc = f => new JSDOM(read(f)).window.document;
 
 test('service entrances stay distinct from the ordered catalogue, including the subscriber app', () => {
-  for (const [file, current] of [['index.html', null], ['planner/index.html', '/planner/'], ['reports/index.html', '/reports/'], ['research/index.html', null], ['app/index.html', null]]) {
+  for (const [file, current] of [['index.html', null], ['planner/index.html', '/planner/'], ['reports/index.html', '/reports/'], ['research/index.html', null]]) {
     const d = doc(file), nav = d.querySelector('header .service-nav');
-    assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [['Planner', '/planner/'], ['Reports', '/reports/']], file);
+    assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [['Planner', '/planner/'], ['Reports', '/reports/'], ['Sign in', '/app/']], file);
     assert.equal(nav.querySelector('[aria-current]')?.getAttribute('href') ?? null, current, file);
-    assert.ok(nav.closest('.brand-services').querySelector('.brand'), file);
-    if (file !== 'app/index.html') assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), CATEGORIES.map(c => c.path), file);
+    const bar = nav.closest('.subscriber-bar');
+    assert.ok(bar.previousElementSibling.contains(d.querySelector('header .brand')), file);
+    assert.ok(bar.previousElementSibling.contains(d.getElementById('cat-menu')), file);
+    assert.ok(nav.querySelector('.session-exit').hidden, file);
+    assert.deepEqual([...d.querySelectorAll('#cat-menu a')].map(a => a.getAttribute('href')), CATEGORIES.map(c => c.path), file);
     d.defaultView.close();
   }
+  const app = doc('app/index.html'), appNav = app.querySelector('header nav.subscriber-bar');
+  assert.deepEqual([...appNav.querySelectorAll('a')].map(a => a.getAttribute('href')), ['#planner', '#reports', '#keys']);
+  assert.ok(appNav.querySelector('#signout'));
+  assert.ok(appNav.querySelector('#nav-signin'));
+  app.defaultView.close();
   const matrix = publicMatrix();
   assert.deepEqual(matrix.subscription.unlocks, ['deployments', 'planner', 'agents']);
   assert.deepEqual(matrix.categories.find(c => c.id === 'reports'), { id: 'reports', label: 'Research', path: '/research/', access: 'free', datasets: [], service: null, gap: CATEGORIES.find(c => c.id === 'reports').gap });
@@ -57,8 +65,8 @@ test('published prices and service-specific entry links retain their existing co
   planner.defaultView.close(); reports.defaultView.close();
 });
 
-test('rebuilding shared branding keeps one service menu and one external navigation script', () => {
-  const raw = read('server/public/index.html'), once = applyBrand(raw, { app: true }), twice = applyBrand(once, { app: true });
+test('rebuilding the home page branding keeps one service menu and one external navigation script', () => {
+  const once = applyBrand(read('index.html')), twice = applyBrand(once);
   assert.equal(twice, once);
   const d = new JSDOM(twice).window.document;
   assert.equal(d.querySelectorAll('.service-nav').length, 1);

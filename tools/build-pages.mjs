@@ -428,7 +428,7 @@ ${BRAND_HEAD}
 <link rel="stylesheet" href="/assets/pages.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
-<header class="top"><div class="brand-services"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a>${renderServiceNav(serviceForPath(path))}</div><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></header>
+<header class="top"><div class="site-primary"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></div>${renderServiceNav(serviceForPath(path))}</header>
 <main${wide ? ' class="wide"' : ''}>
 ${body}
 </main>${tail}

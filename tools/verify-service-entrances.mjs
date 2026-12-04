@@ -6,6 +6,8 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { publicMatrix } from '../server/src/access/matrix.js';
+import { publicDatasetList } from '../server/src/datasets.js';
+import { PLAN } from '../server/src/pricing.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const arg = (key, fallback) => { const i = process.argv.indexOf(key); return i < 0 ? fallback : process.argv[i + 1]; };
@@ -16,8 +18,9 @@ if (!base) {
     const url = new URL(req.url, 'http://localhost');
     if (!['GET', 'HEAD'].includes(req.method)) { writes.push(req.method + ' ' + url.pathname); res.writeHead(405); res.end(); return; }
     if (url.pathname.startsWith('/v1/')) {
-      res.writeHead(url.pathname === '/v1/access' ? 200 : 401, { 'content-type': 'application/json' });
-      res.end(JSON.stringify(url.pathname === '/v1/access' ? publicMatrix() : { error: 'sign_in_required' })); return;
+      const body = { '/v1/access': publicMatrix, '/v1/datasets': () => ({ datasets: publicDatasetList() }), '/v1/billing/plan': () => ({ plan: { price: PLAN.display } }) }[url.pathname];
+      res.writeHead(body ? 200 : 401, { 'content-type': 'application/json' });
+      res.end(JSON.stringify(body ? body() : { error: 'sign_in_required' })); return;
     }
     const file = resolve(root, '.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
@@ -37,18 +40,29 @@ try {
     for (const path of ['/', '/planner/', '/reports/', '/research/', '/deployment-planner/', '/app/']) {
       const response = await page.goto(base + path, { waitUntil: 'domcontentloaded' }); assert.equal(response.status(), 200);
       await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(100);
-      check(await page.locator('header .service-nav').isVisible(), `${width} ${path}: services remain visible`);
+      check(await page.locator('header .subscriber-bar').isVisible(), `${width} ${path}: services remain visible`);
       if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) {
         console.log(JSON.stringify({ width, path, overflow: await page.evaluate(() => [...document.querySelectorAll('body *')].map(e => ({ tag: e.tagName, cls: e.className, left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right })).filter(e => e.left < -1 || e.right > innerWidth + 1).slice(0, 15)) }));
         await page.screenshot({path:join(out,'overflow.png'),fullPage:true});
       }
       check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width} ${path}: no horizontal overflow`);
-      const positions = await page.locator('header .brand-services').evaluate(el => ({ brand: el.querySelector('.brand').getBoundingClientRect().bottom, services: el.querySelector('.service-nav').getBoundingClientRect().top }));
-      check(positions.services >= positions.brand - 1, `${width} ${path}: services below the brand`);
+      const placement = await page.locator('header .subscriber-bar').evaluate(bar => {
+        const primary = bar.previousElementSibling;
+        const nav = bar.matches('nav') ? bar : bar.querySelector('nav');
+        const [first, ...others] = [...nav.children].filter(el => !el.hidden);
+        const last = others.at(-1);
+        return {
+          below: bar.getBoundingClientRect().top >= primary.getBoundingClientRect().bottom - 1,
+          divided: parseFloat(getComputedStyle(bar).borderTopWidth) > 0,
+          right: last.getBoundingClientRect().right >= nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight) - 1,
+          fits: first.getBoundingClientRect().left >= 0,
+        };
+      });
+      check(Object.values(placement).every(Boolean), `${width} ${path}: subscriber controls below the divider and right-aligned`);
       const button = page.locator('#cat-toggle');
       if (await button.isVisible()) {
         await button.click(); check(await page.locator('#cat-menu').isVisible(), `${width} ${path}: catalogue menu opens`);
-        check(await page.locator('header .service-nav').isVisible(), `${width} ${path}: services stay visible with catalogue open`);
+        check(await page.locator('header .subscriber-bar').isVisible(), `${width} ${path}: services stay visible with catalogue open`);
         await page.keyboard.press('Escape'); check(await button.getAttribute('aria-expanded') === 'false', `${width} ${path}: Escape closes catalogue`);
       }
       if ([390, 1440].includes(width) && ['/planner/', '/reports/'].includes(path)) await page.screenshot({ path: join(out, `${path.slice(1, -1)}-${width}.png`), fullPage: true });
@@ -66,6 +80,32 @@ try {
   check(true, 'Existing shared finding URLs retain their Research destination');
   await page.goto(base + '/reports/#process'); check(page.url().endsWith('/reports/#process'), 'New report-service anchors stay on the service page');
   check(writes.length === 0, 'Browsing and entry links make no business writes');
+  await page.goto(base + '/app/#planner');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  check(await page.locator('#email').evaluate(el => el === document.activeElement), 'App sign-in focuses the existing email form');
+  if (server) {
+    // Intercept the whole session journey. The real logout endpoint is never called by this check.
+    let signedIn = true, failLogout = true, logoutAttempts = 0;
+    await page.evaluate(() => { document.cookie = '__Host-wh_signed_in=1; Path=/; Secure; SameSite=Lax'; });
+    assert.match(await page.evaluate(() => document.cookie), /__Host-wh_signed_in=1/);
+    await page.route('**/v1/me', route => route.fulfill({ status: signedIn ? 200 : 401, json: {} }));
+    await page.route('**/v1/auth/logout', route => {
+      assert.equal(route.request().method(), 'POST');
+      logoutAttempts += 1;
+      if (!failLogout) signedIn = false;
+      return route.fulfill({ status: failLogout ? 503 : 200, json: {} });
+    });
+    await page.goto(base + '/research/');
+    await page.locator('header').getByRole('link', { name: 'Your account', exact: true }).waitFor();
+    const signOut = page.getByRole('button', { name: 'Sign out', exact: true });
+    await signOut.click();
+    await page.getByText('Sign-out could not be completed. Try again.').waitFor();
+    check(await signOut.isEnabled(), 'Failed public sign-out stays signed in and can be retried');
+    failLogout = false;
+    await Promise.all([page.waitForEvent('load'), signOut.click()]);
+    await page.locator('header').getByRole('link', { name: 'Sign in', exact: true }).waitFor();
+    check(!(await signOut.isVisible()) && logoutAttempts === 2, 'Public sign-out revokes the session and restores Sign in');
+  }
   check(errors.length === 0, 'No browser script errors');
   writeFileSync(join(out, 'result.json'), JSON.stringify({ success: true, base, checks, errors, writes }, null, 2));
   console.log(JSON.stringify({ success: true, checks: checks.length, out }));
