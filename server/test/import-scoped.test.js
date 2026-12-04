@@ -96,7 +96,7 @@ test('an unchanged tab rewrites no row and no search document', async () => {
 });
 
 test('only reviewed dataset scopes can be imported; a bad tab or bad config changes nothing', async () => {
-  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'other-robots', 'deployment-updates']);
+  assert.deepEqual(SCOPED_DATASETS, ['deployments', 'entities', 'evidence-links', 'stocks', 'humanoids', 'integrators', 'hardware', 'component-software', 'benchmarks', 'benchmark-results', 'component-classification', 'component-robot-relations', 'software', 'other-robots', 'deployment-updates', 'datasets', 'dataset-metrics']);
   assert.deepEqual(GRAPH_DATASETS, ['deployments', 'entities', 'evidence-links']);
   const db = createTestDb();
   await runImport(db, base(), T0, { relationsConfig: config });
@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
+  assert.match(wf, /options: \[all, datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -1097,4 +1097,70 @@ test('Other Robots scoped import preserves Components absent from the source and
   const retry = await runScopedImport(db, source, T0 + 120, { datasets: ['other-robots'] });
   assert.equal(retry.ok, true, retry.error);
   assert.deepEqual(retry.changes['other-robots'], { added: 0, changed: 0, removed: 0, unchanged: dry.changes['other-robots'].unchanged + 1 });
+});
+
+// Datasets must be imported with their metrics, with all unrelated state preserved.
+const dataScope = ['datasets', 'dataset-metrics'];
+const dataTabs = (values) => Object.fromEntries(dataScope.map((id) => {
+  const s = DATASETS_BY_ID.get(id); return [s.tab, values[s.tab]];
+}));
+const dataEdited = () => {
+  const values = benchmarkBase();
+  editAtlasRow(values, 'datasets', 'dataset_id', 'ds-example-2', { name: 'Revised synthetic dataset' });
+  const ds = DATASETS_BY_ID.get('datasets'), ms = DATASETS_BY_ID.get('dataset-metrics');
+  const append = (spec, changes) => values[spec.tab].push(values[spec.tab].filter((r) => r.length).at(-1).map((v, i) => changes[spec.fields[i]] ?? v));
+  append(ds, { dataset_id: 'ds-example-13', name: 'Added synthetic dataset', related_benchmark_ids: '' });
+  append(ms, { metric_id: 'dm-example-13', dataset_id: 'ds-example-13' });
+  return values;
+};
+const outsideData = (db) => Promise.all([
+  table(db, "SELECT * FROM premium_rows WHERE dataset NOT IN ('datasets','dataset-metrics') ORDER BY dataset,row_id"),
+  table(db, "SELECT * FROM search_docs WHERE dataset NOT IN ('datasets','dataset-metrics') ORDER BY scope,dataset,row_id"),
+  table(db, 'SELECT * FROM identity_registry ORDER BY namespace,natural_key'),
+  graphs(db),
+]);
+test('Datasets scope matches the full import, preserves unrelated rows and search, and is idempotent', async () => {
+  const db = createTestDb(), full = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const before = await outsideData(db);
+  const result = await runScopedImport(db, dataTabs(dataEdited()), T0 + 60, { datasets: dataScope });
+  assert.equal(result.ok, true, result.error);
+  assert.deepEqual(result.changes.datasets, { added: 1, changed: 1, removed: 0, unchanged: 11 });
+  assert.deepEqual(result.changes['dataset-metrics'], { added: 1, changed: 0, removed: 0, unchanged: 12 });
+  assert.deepEqual(await outsideData(db), before);
+  assert.equal((await runImport(full, dataEdited(), T0 + 60, { relationsConfig: config })).ok, true);
+  for (const id of dataScope) {
+    assert.deepEqual(await rowsState(db, id), await rowsState(full, id));
+    assert.deepEqual(await docsState(db, id), await docsState(full, id));
+  }
+  const repeat = await runScopedImport(db, dataTabs(dataEdited()), T0 + 120, { datasets: dataScope });
+  assert.equal(repeat.ok, true, repeat.error);
+  assert.equal(repeat.search.upserted, 0);
+  assert.equal(repeat.search.deleted, 0);
+});
+test('Datasets dry run changes no table and partial scopes are rejected before writes', async () => {
+  const db = createTestDb();
+  await runImport(db, benchmarkBase(), T0, { relationsConfig: config });
+  const before = await allTables(db);
+  const result = await runScopedImport(db, dataTabs(dataEdited()), T0 + 60, { datasets: dataScope, dryRun: true });
+  assert.equal(result.ok, true, result.error);
+  assert.ok(result.estimated_rows_written > 0 && result.estimated_rows_written < 300);
+  for (const id of dataScope) assert.equal((await runScopedImport(db, {}, T0 + 60, { datasets: [id] })).error, 'invalid_scope');
+  assert.deepEqual(await allTables(db), before);
+});
+test('Datasets scope rejects orphan metrics and invalid or one-way benchmark links', async () => {
+  const db = createTestDb();
+  await runImport(db, benchmarkBase(), T0, { relationsConfig: config });
+  const before = await allTables(db);
+  for (const [dataset, field, id, changes] of [
+    ['dataset-metrics', 'metric_id', 'dm-example-1', { dataset_id: 'ds-absent' }],
+    ['datasets', 'dataset_id', 'ds-example-1', { related_benchmark_ids: '' }],
+    ['datasets', 'dataset_id', 'ds-example-2', { related_benchmark_ids: 'bm-absent' }],
+  ]) {
+    const values = dataEdited(); editAtlasRow(values, dataset, field, id, changes);
+    const result = await runScopedImport(db, dataTabs(values), T0 + 60, { datasets: dataScope, dryRun: true });
+    assert.equal(result.ok, false);
+    assert.match(result.error, /Datasets:|Benchmarks:/);
+    assert.deepEqual(await allTables(db), before);
+  }
 });
