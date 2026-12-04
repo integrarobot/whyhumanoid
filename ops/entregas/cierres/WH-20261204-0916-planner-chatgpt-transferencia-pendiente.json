@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261204-0916-planner-chatgpt-transferencia-pendiente",
+  "tarea": "Corregir y probar fotos y vídeo desde ChatGPT al Planner sin formulario web.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T09:16:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Diagnóstico seguro publicado; dos fotos y un vídeo guardados y verificados por el conector nativo de Codex, sin formulario web."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Corrección de diagnóstico PR 601",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/601"
+    }
+  ],
+  "despliegue": [
+    "PR 601, commit ab9776fd6605, CI verde antes de activar. TEST b6c0b1a1-f8b2-413a-8ae5-3e35c9aa4862 y producción d5b52b66-756d-4d75-8237-60fdcd8985d8: seis comprobaciones remotas por entorno; archivos revisados y ajustes activos conservados. La integración se adelantó por error al fin de CI; la activación esperó su resultado correcto."
+  ],
+  "verificaciones": [
+    "597 pruebas de servidor y 113 del Planner pasan; originales verificados por tamaño y SHA-256, solicitud existente y ausencia de pedido intactas. La llamada de Codex no acredita el recorrido desde ChatGPT."
+  ],
+  "pendientes": [
+    "Identificar y corregir el contrato real de archivos de ChatGPT y comprobar allí las dos fotos y el vídeo. El mensaje en segundo plano no inicia una respuesta y Chrome no permite control en segundo plano."
+  ],
+  "siguiente_accion": "Javier indica cuándo puede ceder Chrome; Codex repite la transferencia, corrige la causa y verifica los originales desde ChatGPT."
+}
