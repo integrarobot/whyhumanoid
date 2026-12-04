@@ -1,17 +1,17 @@
 {
  "version": 1,
- "snapshot": "2026-12-04T11:09:40.348Z",
+ "snapshot": "2026-12-04T12:29:00Z",
  "totals": {
-  "records": 289,
-  "deployments": 169,
-  "organisations": 116
+  "records": 290,
+  "deployments": 170,
+  "organisations": 117
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
    "pilot": 127,
-   "ann": 54,
+   "ann": 55,
    "unc": 77
   },
   "by_sector": [
@@ -97,7 +97,7 @@
    },
    {
     "key": "other",
-    "records": 28
+    "records": 29
    }
   ],
   "by_country": [
@@ -107,7 +107,7 @@
    },
    {
     "key": "United States",
-    "records": 65
+    "records": 66
    },
    {
     "key": "Germany",
@@ -169,7 +169,7 @@
    },
    {
     "key": "2026",
-    "records": 177
+    "records": 178
    },
    {
     "key": "other",
@@ -5599,6 +5599,39 @@
    "status": {
     "op": 0,
     "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_us_air_force",
+    "name": "U.S. Air Force"
+   },
+   "maker": {
+    "company": "org_agility_robotics",
+    "name": "Agility Robotics"
+   },
+   "robot_recorded": "Agility Robotics Digit",
+   "robot": 6,
+   "level": "family",
+   "sector": "aerospace_defense",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
     "ann": 2,
     "unc": 0
    },
@@ -6148,7 +6181,7 @@
    "name": "Agility Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 17
+    "maker": 18
    },
    "countries": [],
    "robots": [
@@ -6162,14 +6195,15 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 17,
+    "records": 18,
     "status": {
      "op": 4,
      "pilot": 2,
-     "ann": 6,
+     "ann": 7,
      "unc": 5
     },
     "sectors": [
+     "aerospace_defense",
      "automotive_manufacturing",
      "ecommerce_logistics",
      "logistics",
@@ -6289,6 +6323,24 @@
       "years": [
        2025,
        2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "U.S. Air Force",
+      "company": "org_us_air_force",
+      "robot_recorded": "Agility Robotics Digit",
+      "robot": 6,
+      "level": "family",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
       ],
       "records": 1
      }
@@ -21693,6 +21745,73 @@
     "source_url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
     "publication_date": "2026-12-02"
    }
+  },
+  {
+   "id": "org_us_air_force",
+   "slug": "us-air-force",
+   "name": "U.S. Air Force",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "United States"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_us_air_force"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "aerospace_defense"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Agility Robotics",
+      "company": "org_agility_robotics",
+      "robot_recorded": "Agility Robotics Digit",
+      "robot": 6,
+      "level": "family",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "U.S. Air Force",
+    "robot_recorded": "Agility Robotics Digit",
+    "country": "United States",
+    "status": "ann",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Agility Robotics and Asylon Robotics",
+    "source_url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+    "publication_date": "2026-12-03"
+   }
   }
  ],
  "robots": {
@@ -21745,14 +21864,15 @@
    }
   },
   "6": {
-   "records": 17,
+   "records": 18,
    "status": {
     "op": 4,
     "pilot": 2,
-    "ann": 6,
+    "ann": 7,
     "unc": 5
    },
    "sectors": [
+    "aerospace_defense",
     "automotive_manufacturing",
     "ecommerce_logistics",
     "logistics",
@@ -21872,6 +21992,24 @@
      "years": [
       2025,
       2025
+     ],
+     "records": 1
+    },
+    {
+     "name": "U.S. Air Force",
+     "company": "org_us_air_force",
+     "robot_recorded": "Agility Robotics Digit",
+     "robot": 6,
+     "level": "family",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 1,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
      ],
      "records": 1
     }

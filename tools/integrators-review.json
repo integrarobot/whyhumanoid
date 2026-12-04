@@ -302,6 +302,10 @@
     "int_pal_robotics": {
       "group": "offering",
       "basis": "Manufacturer offering and partner-documented research-platform delivery"
+    },
+    "int_asylon_robotics": {
+      "group": "partnership",
+      "basis": "announced 18-month SBIR Direct-to-Phase II award to Asylon"
     }
   },
   "project_types": {

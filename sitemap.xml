@@ -423,6 +423,7 @@
   <url><loc>https://whyhumanoid.com/companies/astera-labs/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/astribot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/asus/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/asylon-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ati-industrial-automation/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ats/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/audi/</loc></url>
@@ -979,6 +980,7 @@
   <url><loc>https://whyhumanoid.com/companies/tuesday-labs/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/twolabs/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/txt-e-solutions/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/us-air-force/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ubtech/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/uc-berkeley/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ugo/</loc></url>
@@ -1191,10 +1193,15 @@
   <url><loc>https://whyhumanoid.com/other-robots/popi/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/mecalux/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/super-mav/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/think-surgical/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/el-a3/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/vital-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/forrc-robot-car/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/faction-imaging/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/mini-arm/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/aleph-surgical/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/panther-robot-arm/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/asylon-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/project-quiver/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/jetbot/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/kmids-gfm-self-driving-car-wro-2025/</loc></url>
@@ -1612,6 +1619,7 @@
   <url><loc>https://whyhumanoid.com/reports/goldman-sachs-humanoid-robot-ai-accelerant-2024/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/playground-robot-frontier-accelerating-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/mckinsey-physical-ai-breaking-out-of-the-box-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/a16z-infinite-hands-healthcare-robotics-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-002/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-003/</loc></url>
@@ -1859,6 +1867,7 @@
   <url><loc>https://whyhumanoid.com/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/lg-cloid-clarksville-laundry-poc/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/bd-stretch-commercial-customer-network-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/agility-digit-asylon-robins-afb/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/agility/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/</loc></url>

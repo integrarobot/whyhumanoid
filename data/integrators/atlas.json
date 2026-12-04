@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-04T12:13:55.703Z",
+ "snapshot": "2026-12-04T12:29:00Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 63
+  "rows": 64
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 58,
+   "count": 59,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -73,7 +73,8 @@
     "int_isoftstone",
     "int_huawei_cloud",
     "int_motion1",
-    "int_pal_robotics"
+    "int_pal_robotics",
+    "int_asylon_robotics"
    ]
   },
   {
@@ -120,7 +121,7 @@
    "status": "humanoid",
    "label": "Partnership announced",
    "explanation": "An integration or service partnership or agreement announced by the provider, the manufacturer or both. No named end-customer completion.",
-   "count": 6
+   "count": 7
   },
   {
    "id": "technical",
@@ -159,8 +160,8 @@
   }
  ],
  "counts": {
-  "providers": 63,
-  "humanoid": 58,
+  "providers": 64,
+  "humanoid": 59,
   "projects": 8,
   "linked_projects": 22,
   "capabilities": 84,
@@ -252,7 +253,7 @@
    {
     "id": "r-usa",
     "label": "United States (named)",
-    "count": 9
+    "count": 10
    },
    {
     "id": "r-china",
@@ -327,7 +328,7 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 48
+    "count": 49
    },
    {
     "id": "software",
@@ -352,7 +353,7 @@
    {
     "id": "operations",
     "label": "Operations and pilots",
-    "count": 7
+    "count": 8
    }
   ],
   "services": [
@@ -369,12 +370,12 @@
    {
     "id": "integration",
     "label": "Integration and commissioning",
-    "count": 43
+    "count": 44
    },
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 31
+    "count": 32
    },
    {
     "id": "teleoperation",
@@ -399,7 +400,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 27
+    "count": 28
    },
    {
     "id": "operations",
@@ -436,7 +437,7 @@
    {
     "id": "agility",
     "label": "Agility Robotics Digit",
-    "count": 4
+    "count": 5
    },
    {
     "id": "ubtech",
@@ -523,12 +524,12 @@
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 35
+    "count": 36
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 27
+    "count": 28
    },
    {
     "id": "research",
@@ -553,7 +554,7 @@
    {
     "id": "inspection",
     "label": "Inspection, infrastructure and security",
-    "count": 6
+    "count": 7
    },
    {
     "id": "airports",
@@ -665,7 +666,7 @@
    {
     "id": "united-states",
     "label": "United States",
-    "count": 9
+    "count": 10
    },
    {
     "id": "canada",
@@ -728,61 +729,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 56,
+   "established": 57,
    "unknown": 7
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 53,
+   "established": 54,
    "unknown": 10
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 59,
+   "established": 60,
    "unknown": 4
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 37,
+   "established": 38,
    "unknown": 26
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 43,
+   "established": 44,
    "unknown": 20
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 23,
+   "established": 24,
    "unknown": 40
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 40,
+   "established": 41,
    "unknown": 23
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 62,
+   "established": 63,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
    "established": 7,
-   "unknown": 56
+   "unknown": 57
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 48,
+   "established": 49,
    "unknown": 15
   }
  ],
@@ -10906,6 +10907,93 @@
     ],
     "software": null,
     "makers": []
+   }
+  },
+  {
+   "id": "int_asylon_robotics",
+   "sheet_row": 64,
+   "name": "Asylon Robotics",
+   "display_name": "Asylon Robotics",
+   "url": "https://asylonrobotics.com/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "announced 18-month SBIR Direct-to-Phase II award to Asylon",
+   "tags": {
+    "roles": [
+     "integration",
+     "operations"
+    ],
+    "services": [
+     "integration",
+     "software",
+     "support"
+    ],
+    "platforms": [
+     "agility"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics",
+     "inspection"
+    ],
+    "territories": [
+     "united-states"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [
+     "r-usa"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Asylon Robotics",
+    "url": "https://asylonrobotics.com/",
+    "description": "Asylon integrates aerial, ground and planned humanoid teams for security and inspection using DroneIQ and human operations support. The Digit aircraft-inspection project at Robins is contracted and planned.",
+    "provider_id": "int_asylon_robotics",
+    "canonical_name": "Asylon Robotics",
+    "roles": "Robotic systems integrator; managed security and inspection operator",
+    "evidenced_location": "Norristown, Pennsylvania, United States; project at Robins Air Force Base, Georgia",
+    "service_coverage": "United States projects documented; other territories and site-specific support terms require confirmation",
+    "humanoid_platforms": "Agility Robotics Digit; version and unit count not disclosed",
+    "services": "Aerial/ground integration; DroneIQ orchestration; inspection application development; human monitoring and support",
+    "sectors": "Security; critical infrastructure; logistics; manufacturing; government and defence",
+    "humanoid_claim_status": "Humanoid integration contracted, not yet established as operational",
+    "evidence_stage": "E3: announced 18-month SBIR Direct-to-Phase II award to Asylon",
+    "humanoid_project": "Planned multi-robot aircraft inspections at Warner Robins Air Logistics Complex, Robins Air Force Base",
+    "software_stack": "DroneIQ; Guardian aerial systems; DroneDog ground systems; planned agentic AI fleet manager",
+    "teleoperation_and_data": "24/7 human operational support; existing RSOC remote oversight; Digit intervention rate not disclosed",
+    "support": "Managed monitoring and operational support; contract-specific SLA not disclosed",
+    "delivery_model": "Robotics-as-a-Service advertised for security; Air Force SBIR development contract for the Digit project",
+    "pricing": "Not disclosed; multi-million-dollar prime award is not a robot sale price",
+    "source_urls": "https://asylonrobotics.com/solutions/\nhttps://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+    "source_dates": "Joint release 2026-12-03; solutions page undated",
+    "reviewed_at": "2026-12-04",
+    "verification": "Joint manufacturer/integrator announcement and official solutions pages; no independent operational validation of Digit at Robins",
+    "limitations": "No Digit deployment start, unit count, autonomy denominator, measured aircraft-inspection result or price disclosed. Up to 50% shorter tasks and one operator for five or more robots are goals. Global mission/patrol totals are not Digit results.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit contracted Digit integration into a named customer inspection programme; aerial/ground systems and human support documented separately."
+   },
+   "unknown": [
+    "pricing"
+   ],
+   "sources": [
+    "https://asylonrobotics.com/solutions/",
+    "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "Agility Robotics"
+    ]
    }
   }
  ],

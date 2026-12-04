@@ -903,9 +903,9 @@
      "label": "",
      "long": "Q4 2026 (to 2026-12-04)",
      "t": "2026-12-04",
-     "value": 159,
+     "value": 160,
      "segments": {
-      "ann": 40,
+      "ann": 41,
       "unc": 26,
       "pilot": 74,
       "op": 19
@@ -925,24 +925,24 @@
     }
    },
    "final": {
-    "cases": 159,
+    "cases": 160,
     "segments": {
-     "ann": 40,
+     "ann": 41,
      "unc": 26,
      "pilot": 74,
      "op": 19
     },
     "all_records_now": {
-     "ann": 40,
+     "ann": 41,
      "unc": 32,
      "pilot": 77,
      "op": 20
     }
    },
-   "summary": "By 2026-12-04, 159 of 169 cases have a dated source: 19 in operation, 74 pilot or trial, 26 unconfirmed, 40 announced.",
+   "summary": "By 2026-12-04, 160 of 170 cases have a dated source: 19 in operation, 74 pilot or trial, 26 unconfirmed, 41 announced.",
    "coverage": {
-    "included": 159,
-    "total": 169,
+    "included": 160,
+    "total": 170,
     "unit": "cases",
     "excluded": [
      {
@@ -950,14 +950,14 @@
       "count": 10
      },
      {
-      "reason": "Records without a publication date (of 289)",
+      "reason": "Records without a publication date (of 290)",
       "count": 28
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 12 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 19 in operation, 74 pilot or trial, 26 unconfirmed, 40 announced among the 159 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 12 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 19 in operation, 74 pilot or trial, 26 unconfirmed, 41 announced among the 160 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "159 of 169 cases placed in time; 10 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "160 of 170 cases placed in time; 10 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
      "label": "Deployments public summaries, snapshot 2026-12-04",
@@ -1115,8 +1115,8 @@
       "19",
       "74",
       "26",
-      "40",
-      "159"
+      "41",
+      "160"
      ]
     ]
    }
@@ -1528,7 +1528,7 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "14 dated projects, partnerships and test results from 12 of 63 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "14 dated projects, partnerships and test results from 12 of 64 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
@@ -1750,12 +1750,12 @@
    "summary": "14 dated events from 2024 to 2026-11-17: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 2 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 12,
-    "total": 63,
+    "total": 64,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 51
+      "count": 52
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1865,7 +1865,7 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "12 of 63 providers have dated evidence; 51 have none on their reviewed pages.",
+   "status_note": "12 of 64 providers have dated evidence; 52 have none on their reviewed pages.",
    "sources": [
     {
      "label": "Integrators atlas, snapshot 2026-12-04",
@@ -1973,13 +1973,13 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Associated papers of robot learning data resources",
-   "subtitle": "28 of 37 resources by the first arXiv submission of their associated paper: a partial chronology of publications, not of dataset releases or volume.",
+   "subtitle": "29 of 38 resources by the first arXiv submission of their associated paper: a partial chronology of publications, not of dataset releases or volume.",
    "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions.",
    "unit": "papers",
    "precision": "day",
    "domain": {
     "start": "2021-01-01",
-    "end": "2026-11-25"
+    "end": "2026-12-04"
    },
    "rows": [
     {
@@ -2455,23 +2455,39 @@
      "href": "https://arxiv.org/abs/2611.21938",
      "external": true,
      "t": "2026-11-16"
+    },
+    {
+     "id": "ds-simscale",
+     "label": "SimScale Datasets",
+     "row": "synthetic",
+     "date": "2026-11-30",
+     "precision": "day",
+     "x": "2026-11-30",
+     "reveal": "2026-11-30",
+     "note": "arXiv 2611.41502. Paper date, not established dataset release date; current corpus totals are not backdated.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-04",
+     "from": "master",
+     "href": "https://arxiv.org/abs/2611.41502",
+     "external": true,
+     "t": "2026-11-30"
     }
    ],
    "final": {
-    "papers": 28,
+    "papers": 29,
     "by_row": {
      "robot": 8,
      "human": 9,
-     "synthetic": 7,
+     "synthetic": 8,
      "assets": 1,
      "mixed": 2,
      "other": 1
     }
    },
-   "summary": "28 associated papers from 2021 to 2026: 8 robot-recorded, 9 human observation and motion, 7 synthetic, simulated and retargeted, 1 environment assets, 2 mixed origins, 1 origin not established or not applicable. Collections overlap: their sizes are never added.",
+   "summary": "29 associated papers from 2021 to 2026: 8 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 2 mixed origins, 1 origin not established or not applicable. Collections overlap: their sizes are never added.",
    "coverage": {
-    "included": 28,
-    "total": 37,
+    "included": 29,
+    "total": 38,
     "unit": "resources",
     "excluded": [
      {
@@ -2482,14 +2498,14 @@
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 28 of 37 resources dated; 9 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 29 of 38 resources dated; 9 undated. Release and availability dates are not established.",
    "sources": [
     {
-     "label": "arXiv submission histories, checked 2026-11-25",
+     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04",
      "url": "https://arxiv.org/"
     },
     {
-     "label": "Robot Learning Data Atlas, snapshot 2026-11-26",
+     "label": "Robot Learning Data Atlas, snapshot 2026-12-04",
      "url": "/data/datasets/atlas.json"
     }
    ],
@@ -2668,6 +2684,12 @@
       "HubEgo-100K",
       "Human observation and motion",
       "arXiv 2611.21938. Not a dataset availability or collection date; current quantities are not backdated."
+     ],
+     [
+      "2026-11-30",
+      "SimScale Datasets",
+      "Synthetic, simulated and retargeted",
+      "arXiv 2611.41502. Paper date, not established dataset release date; current corpus totals are not backdated."
      ]
     ]
    }

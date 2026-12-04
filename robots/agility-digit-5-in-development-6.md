@@ -57,6 +57,7 @@ certifications/CE still planned
 - [GXO Logistics](https://whyhumanoid.com/deployments/agility-digit-gxo-lebanon-2027/)
 - [Mercado Libre](https://whyhumanoid.com/deployments/agility-digit-mercadolibre-sanantonio/)
 - [AGCO](https://whyhumanoid.com/deployments/agility-digit-agco-hesston/)
+- [U.S. Air Force](https://whyhumanoid.com/deployments/agility-digit-asylon-robins-afb/)
 
 ## Sources and checks
 

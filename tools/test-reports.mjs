@@ -34,7 +34,7 @@ test('the committed snapshot is the build of the committed mapping and passes th
   assert.deepEqual(problemsOf(mapping), []);
   const rebuilt = buildAtlas({ rows: reportRows(masterFrom(mapping)), mapping, exportedAt: atlas.snapshot.exported_at, builtAt: atlas.snapshot.built_at });
   assert.deepEqual(rebuilt.findings, atlas.findings);
-  assert.equal(atlas.reports.length, 14);
+  assert.equal(atlas.reports.length, 15);
   assert.equal(atlas.counts.findings, atlas.findings.length);
   assert.equal(atlas.counts.findings_checked, atlas.findings.filter((f) => f.check.status === 'verified').length);
 });
@@ -265,3 +265,11 @@ test('values are shown as stated: units, qualifiers and ranges, never converted'
   assert.equal(W.valueText(byId.get('pham-unicorns')), 'Chinese humanoid unicorns: 9 of 13; Western humanoid unicorns: 1 of 7');
   for (const k of Object.keys(METRICS)) assert.ok(atlas.vocabulary.metrics[k], k);
 });
+
+ test("a16z healthcare essay remains a qualitative thesis, separate from dated clinical authorizations", () => {
+  const report = atlas.reports.find(r => r.id === "RPT-015");
+  assert.equal(report.published, "2026-12-03");
+  const findings = atlas.findings.filter(f => f.report === "RPT-015");
+  assert.equal(findings.length, 3);
+  for (const f of findings) { assert.equal(f.kind, "qualitative"); assert.ok(f.value == null); assert.ok(f.target_year == null); }
+ });
