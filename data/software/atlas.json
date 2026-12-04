@@ -1,7 +1,7 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
  "snapshot": "2026-12-04T12:29:00Z",
- "directory_snapshot": "2026-12-04T12:29:00Z",
+ "directory_snapshot": "2026-12-04T13:05:00.000Z",
  "reviewed_at": "2026-11-30",
  "counts": {
   "memberships": 149,
@@ -3838,6 +3838,56 @@
    "no_task": false
   },
   {
+   "key": null,
+   "list": "software",
+   "name": "SimScale (UT Austin / NVIDIA)",
+   "url": "https://simscale-agentic.github.io/",
+   "description": "Research framework for agentic procedural asset and demonstration generation from one human demonstration in simulation per task. The released simulation infrastructure uses Isaac Lab 3.0 / Isaac Sim 6.2 with YAM arms; the released trajectories were generated with Isaac Lab 2, so replay can differ. The paper evaluates three bimanual tasks in 5,000+ physical trials; scores may include partial credit. MIT-licensed code and a separately documented synthetic dataset. Distinct from the commercial engineering-simulation company SimScale. Sources: project, arXiv:2611.41502 and ARISE-Initiative/simscale README; checked 2026-12-04.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e107",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "DroneIQ (Asylon Robotics)",
+   "url": "https://asylonrobotics.com/solutions/",
+   "description": "Command-and-control software for Guardian aerial and DroneDog ground robots, with RSOC human oversight, autonomous workflows, reporting and integration with security infrastructure. Asylon’s December 3, 2026 Air Force contract plans Digit integration and an agentic fleet manager; one operator overseeing five or more robots and up to 50% shorter task times are targets, not measured outcomes. Public source code, pricing and independent performance were not established. Sources: Asylon solutions page and joint release; checked 2026-12-04.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e108",
+   "no_task": true
+  },
+  {
    "key": "swe_10e4731a8f7ade27",
    "list": "software",
    "name": "AHEADance",
@@ -3865,7 +3915,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e107",
+   "identity": "e109",
    "no_task": false
   },
   {
@@ -3896,7 +3946,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e108",
+   "identity": "e110",
    "no_task": false
   },
   {
@@ -3927,7 +3977,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e109",
+   "identity": "e111",
    "no_task": false
   },
   {
@@ -3958,7 +4008,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e110",
+   "identity": "e112",
    "no_task": false
   },
   {
@@ -4011,7 +4061,7 @@
      ]
     }
    ],
-   "identity": "e111",
+   "identity": "e113",
    "no_task": false
   },
   {
@@ -4043,7 +4093,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e112",
+   "identity": "e114",
    "no_task": false
   },
   {
@@ -4074,7 +4124,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e113",
+   "identity": "e115",
    "no_task": false
   },
   {
@@ -4106,7 +4156,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e114",
+   "identity": "e116",
    "no_task": false
   },
   {
@@ -4137,7 +4187,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e117",
    "no_task": false
   },
   {
@@ -4169,7 +4219,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e118",
    "no_task": false
   },
   {
@@ -4200,7 +4250,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e119",
    "no_task": false
   },
   {
@@ -4232,7 +4282,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e120",
    "no_task": false
   },
   {
@@ -4264,7 +4314,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e119",
+   "identity": "e121",
    "no_task": false
   },
   {
@@ -4295,7 +4345,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4326,7 +4376,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4355,7 +4405,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e124",
    "no_task": true
   },
   {
@@ -4387,7 +4437,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4419,7 +4469,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4451,7 +4501,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4483,7 +4533,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4514,7 +4564,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4545,7 +4595,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e130",
    "no_task": false
   },
   {
@@ -4576,7 +4626,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4607,7 +4657,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4638,7 +4688,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4670,7 +4720,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e134",
    "no_task": false
   },
   {
@@ -4702,7 +4752,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e135",
    "no_task": false
   },
   {
@@ -4734,7 +4784,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e136",
    "no_task": false
   },
   {
@@ -4765,7 +4815,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e137",
    "no_task": false
   },
   {
@@ -4797,7 +4847,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e136",
+   "identity": "e138",
    "no_task": false
   },
   {
@@ -4829,7 +4879,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e137",
+   "identity": "e139",
    "no_task": false
   },
   {
@@ -4861,7 +4911,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e138",
+   "identity": "e140",
    "no_task": false
   },
   {
@@ -4893,7 +4943,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e139",
+   "identity": "e141",
    "no_task": false
   },
   {
@@ -4924,7 +4974,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e140",
+   "identity": "e142",
    "no_task": false
   },
   {
@@ -4955,7 +5005,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e141",
+   "identity": "e143",
    "no_task": false
   },
   {
@@ -4996,7 +5046,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e142",
+   "identity": "e144",
    "no_task": false
   },
   {
@@ -5039,7 +5089,7 @@
      ]
     }
    ],
-   "identity": "e143",
+   "identity": "e145",
    "no_task": false
   },
   {
@@ -5078,7 +5128,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e144",
+   "identity": "e146",
    "no_task": false
   },
   {
@@ -5113,7 +5163,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e145",
+   "identity": "e147",
    "no_task": false
   },
   {
@@ -5150,58 +5200,8 @@
     "application"
    ],
    "robots": [],
-   "identity": "e146",
-   "no_task": false
-  },
-  {
-   "key": null,
-   "list": "software",
-   "name": "SimScale (UT Austin / NVIDIA)",
-   "url": "https://simscale-agentic.github.io/",
-   "description": "Research framework for agentic procedural asset and demonstration generation from one human demonstration in simulation per task. The released simulation infrastructure uses Isaac Lab 3.0 / Isaac Sim 6.2 with YAM arms; the released trajectories were generated with Isaac Lab 2, so replay can differ. The paper evaluates three bimanual tasks in 5,000+ physical trials; scores may include partial credit. MIT-licensed code and a separately documented synthetic dataset. Distinct from the commercial engineering-simulation company SimScale. Sources: project, arXiv:2611.41502 and ARISE-Initiative/simscale README; checked 2026-12-04.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": false,
-   "task_ids": [],
-   "resource_type": null,
-   "basis": null,
-   "classified_at": null,
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
-   "identity": "e147",
-   "no_task": true
-  },
-  {
-   "key": null,
-   "list": "software",
-   "name": "DroneIQ (Asylon Robotics)",
-   "url": "https://asylonrobotics.com/solutions/",
-   "description": "Command-and-control software for Guardian aerial and DroneDog ground robots, with RSOC human oversight, autonomous workflows, reporting and integration with security infrastructure. Asylon’s December 3, 2026 Air Force contract plans Digit integration and an agentic fleet manager; one operator overseeing five or more robots and up to 50% shorter task times are targets, not measured outcomes. Public source code, pricing and independent performance were not established. Sources: Asylon solutions page and joint release; checked 2026-12-04.",
-   "group": "Software for Unitree",
-   "canonical": true,
-   "also_listed_as": [],
-   "other_names": [],
-   "other_descriptions": [],
-   "other_groups": [],
-   "classified": false,
-   "task_ids": [],
-   "resource_type": null,
-   "basis": null,
-   "classified_at": null,
-   "profile": null,
-   "profile_type": null,
-   "profile_task_ids": [],
-   "access_tags": [],
-   "robots": [],
    "identity": "e148",
-   "no_task": true
+   "no_task": false
   }
  ],
  "profiles": [
