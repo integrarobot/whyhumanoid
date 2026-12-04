@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261204-1533-conciliacion-maestro-simscale",
+  "tarea": "Conciliar el maestro completo y sincronizar las novedades pendientes en web y API/MCP",
+  "origen": "Automatización diaria actualizar-novedades-de-why-humanoid, con reutilización de la auditoría semanal del mismo día.",
+  "fecha": "2026-12-04T15:33:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "SimScale y sus tres métricas incorporados a API/MCP y búsqueda: 38 datasets y 66 medidas.",
+    "Añadido un ámbito atómico de importación Datasets y Dataset Metrics para sincronizar esas tablas sin reimportar el catálogo completo.",
+    "Importador revisado publicado en TEST y producción; no se modifica el maestro ni se repiten las importaciones ya completadas esta mañana."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Implementación publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/624"
+    },
+    {
+      "etiqueta": "Datos públicos",
+      "url": "https://whyhumanoid.com/datasets/"
+    },
+    {
+      "etiqueta": "Importación real",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47354554979"
+    }
+  ],
+  "despliegue": [
+    "PR 624 fusionada en 896a9e7cbc7fb13050264ebaa81c71888291ce03. CI 47351014231 y Pages 47353721956 correctas.",
+    "Worker TEST 106967a0-5010-4dc4-b0b9-6c144d10b804 y producción 05eeda75-5d92-4db9-aac0-aa161d8e79d9 sanos; variables existentes conservadas.",
+    "Simulación de producción 47354287902 y única importación real 47354554979 correctas. Cuota y cola comprobadas inmediatamente antes: 150 escrituras estimadas, sin bajas ni advertencias."
+  ],
+  "verificaciones": [
+    "42 pestañas activas y sus cabeceras nativas revisadas; cuatro archivos ocultos excluidos. 35 archivos públicos iguales a main y nueve contratos auxiliares correctos.",
+    "17 tablas API contrastadas, 104.605 campos comunes antes de importar. Benchmark Results reutilizado solo tras comprobar la misma instantánea inmutable y primera página actual exacta.",
+    "Relectura independiente de 2.498 campos de Datasets y Dataset Metrics, cero diferencias con el maestro. Los 37 datasets y 63 medidas anteriores conservan todos sus campos e identificadores.",
+    "SimScale encontrado por identidad en búsqueda de Datasets. Atlas MCP idéntico al público. Los 77 componentes permanecen exactos, incluido PX-6AX.",
+    "38 pruebas del importador correctas: aislamiento, equivalencia, idempotencia, ausencia de escrituras en simulación y rechazo de referencias inválidas.",
+    "Límite observado: la simulación de TEST fue rechazada por la federación existente de Google antes de leer el maestro. No se cambian permisos; simulación y ejecución de producción correctas.",
+    "CUA no pudo iniciar su runtime; no se activa ninguna aplicación ni se acciona Claude. Se usa el flujo Git ya autorizado."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar la revisión diaria del maestro completo y reutilizar el nuevo ámbito Datasets cuando corresponda."
+}

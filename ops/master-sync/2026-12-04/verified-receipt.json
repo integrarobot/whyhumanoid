@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-04",
+  "status": "completed",
+  "scope": "Full active-master reconciliation; Datasets API/MCP catch-up",
+  "audit": {
+    "active_tabs": 42,
+    "hidden_archives_excluded": 4,
+    "headers_rechecked": 42,
+    "public_files_exact_with_main": 35,
+    "api_tables": 17,
+    "common_api_fields_before": 104605,
+    "auxiliary_contract_checks": 9,
+    "source_unchanged_during_execution": true,
+    "source_last_modified_utc": "2026-12-04T13:03:33.394Z",
+    "source_written": false,
+    "benchmark_raw_export_exact_with_published": true,
+    "benchmark_native_display_rounding_differences": 162,
+    "reused_benchmark_snapshot": "2026-12-03T14:50:11.000Z"
+  },
+  "implementation": {
+    "pr": 624,
+    "head": "1ce53b5e340691b1042a65b8218de85a24417ced",
+    "ci": 47351014231,
+    "ci_success": true,
+    "merge": "896a9e7cbc7fb13050264ebaa81c71888291ce03",
+    "pages": 47353721956,
+    "pages_success": true,
+    "focused_tests_passed": 38,
+    "test_worker_version": "106967a0-5010-4dc4-b0b9-6c144d10b804",
+    "production_worker_version": "05eeda75-5d92-4db9-aac0-aa161d8e79d9",
+    "kept_existing_vars": true,
+    "health_http": 200
+  },
+  "import": {
+    "dry_run": 47354287902,
+    "real_run": 47354554979,
+    "executed_once": true,
+    "scope": [
+      "datasets",
+      "dataset-metrics"
+    ],
+    "snapshot": "2026-12-04T14:30:14.000Z",
+    "added_dataset": "ds-simscale",
+    "added_metrics": [
+      "dm-simscale-1",
+      "dm-simscale-2",
+      "dm-simscale-3"
+    ],
+    "changed_prior_records": 0,
+    "removed": 0,
+    "estimated_rows_written": 150,
+    "quota_written_before": 10051,
+    "import_queue_empty_before": true,
+    "warnings": 0
+  },
+  "verification": {
+    "datasets": 38,
+    "dataset_metrics": 66,
+    "fields_compared_after": 2498,
+    "differences_after": 0,
+    "prior_datasets_including_ids_identical": 37,
+    "prior_metrics_including_ids_identical": 63,
+    "dataset_search_verified": true,
+    "mcp_atlas_exact_with_public_snapshot": true,
+    "components_identical": 77,
+    "px6ax_preserved": true
+  },
+  "limitations": [
+    "The TEST import dry-run stopped before reading the workbook: existing Google federation rejected that environment. No permissions were changed. TEST Worker compiled, deployed and passed health; production simulation and import both passed.",
+    "Existing CUA runtime could not start; no Claude UI actions or shared keyboard used. Existing authorized Git publication flow used.",
+    "Volatile GOOGLEFINANCE quotes and display rounding did not trigger editorial imports. The published PX-6AX remains preserved outside this import scope."
+  ],
+  "pending_content": [],
+  "evidence_location": "Canonical private project outputs/master-sync-2026-12-04; source exports excluded from Git"
+}
