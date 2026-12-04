@@ -1250,7 +1250,9 @@
         50,
         136
       ],
-      "organization_ids": []
+      "organization_ids": [
+        "org_lg_electronics"
+      ]
     },
     "mfr_limx": {
       "slugs": [
@@ -6273,6 +6275,15 @@
       "organization_ids": [
         "org_zalando"
       ]
+    },
+    "org_mitsubishi_estate": {
+      "slugs": [
+        "mitsubishi-estate"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_mitsubishi_estate"
+      ]
     }
   },
   "other_robots": {
@@ -8527,6 +8538,12 @@
     ],
     "dep_galbot_nepstar_danling_2026": [
       "galbot-nepstar-danling-2026"
+    ],
+    "dep_mitsubishi_estate_tokyo_agibot_hq_cargo_poc": [
+      "mitsubishi-estate-tokyo-agibot-hq-cargo-poc"
+    ],
+    "dep_lg_cloid_clarksville_laundry_poc": [
+      "lg-cloid-clarksville-laundry-poc"
     ]
   },
   "software": [

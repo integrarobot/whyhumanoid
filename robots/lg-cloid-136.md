@@ -46,6 +46,10 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 - [LinkedIn](<https://www.linkedin.com/company/lg-electronics/>)
 - [YouTube](<https://www.youtube.com/@LGGlobal>)
 
+## Public deployment cases
+
+- [LG Electronics](https://whyhumanoid.com/deployments/lg-cloid-clarksville-laundry-poc/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-11-18
