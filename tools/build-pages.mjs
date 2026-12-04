@@ -4,6 +4,7 @@ import { readProgrammes } from './deployment-programs.mjs';
 import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
+import { categoryIcon } from './icons.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
@@ -757,14 +758,20 @@ function palletisingReportSamples() {
 </div>`;
 }
 function diversificationReportDetails() {
+  const rows = [
+    ['components', 'Where you could enter', 'A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.'],
+    ['benchmarks', 'What you would need to prove', 'Gaps in tolerances, testing, tooling or qualification, plus cost and volume scenarios where your data supports them.'],
+    ['integrators', 'Who you could approach', 'Potential buyers or partners, such as robot makers, subsystem suppliers and integrators, where the evidence supports a fit.'],
+    ['investment', 'What to do first', 'A plan to validate the strongest opportunity through buyer conversations, a prototype or a test, with criteria for deciding whether to invest.'],
+  ];
   return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
-<ul class="op-list" aria-label="What the report covers">
-<li><strong>Where you could enter.</strong> A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.</li>
-<li><strong>What you would need to prove.</strong> Gaps in tolerances, testing, tooling or qualification, plus cost and volume scenarios where your data supports them.</li>
-<li><strong>Who you could approach.</strong> Potential buyers or partners, such as robot makers, subsystem suppliers and integrators, where the evidence supports a fit.</li>
-<li><strong>What to do first.</strong> A plan to validate the strongest opportunity through buyer conversations, a prototype or a test, with criteria for deciding whether to invest.</li>
-</ul>
-<p><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
+<table class="report-contents" aria-label="What the diversification report covers">
+<thead><tr><th scope="col">Decision</th><th scope="col">What you receive</th></tr></thead>
+<tbody>
+${rows.map(([icon, decision, deliverable]) => `<tr><th scope="row"><span class="report-decision">${categoryIcon(icon, { size: 23 })}<span>${esc(decision)}</span></span></th><td>${esc(deliverable)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+<p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
 <p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>`;
 }
 function serviceHtml(id, { showDetails = false } = {}) {
