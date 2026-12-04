@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261204-0804-planner-reports-research",
+  "tarea": "Publicar Planner y Reports como entradas comerciales y renombrar Research",
+  "origen": "Javier: doble menú, páginas comerciales y acceso a los servicios, 4 de diciembre de 2026",
+  "fecha": "2026-12-04T08:04:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Menú Planner y Reports bajo el logo, con páginas de contratación y entrada al servicio.",
+    "Planner agrupa datos, herramienta y agentes; Reports ofrece la preparación del análisis.",
+    "Research conserva los estudios gratuitos, fichas y enlaces compartidos; precios y derechos se mantienen."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/planner/"
+    },
+    {
+      "etiqueta": "Reports",
+      "url": "https://whyhumanoid.com/reports/"
+    },
+    {
+      "etiqueta": "Research",
+      "url": "https://whyhumanoid.com/research/"
+    },
+    {
+      "etiqueta": "Publicación revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/593"
+    }
+  ],
+  "despliegue": [
+    "PR593 integrado en fd292816aebdb8aab1f27b6b326ef7fbd5e1215a; CI del candidato y Pages correctos.",
+    "TEST aislado d2e10160-b342-45a8-b8d6-474c82a1a457; producción d21a02d1-4503-4b5c-99fa-82ba909bf9c2, comprobados en ese orden."
+  ],
+  "verificaciones": [
+    "TEST y producción: 124 controles de navegador y 8 de acceso por entorno.",
+    "594 pruebas del servidor y 744 controles móviles; privacidad, enlaces, precios y acceso comprobados.",
+    "Datos de clientes privados; ejemplos ficticios. Sin compras, correos ni llamadas a modelos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Los servicios ya se pueden contratar y usar desde las nuevas páginas."
+}
