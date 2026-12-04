@@ -17,6 +17,7 @@ const read = (p) => readFileSync(new URL(p, here), 'utf8');
 // The legacy API-host dashboard has no static asset server; its shared navigation uses the public site.
 const dashboardHtml = applyBrand(read('../public/index.html'), { app: true })
   .replaceAll('src="/assets/', 'src="https://whyhumanoid.com/assets/')
+  .replaceAll('href="/assets/', 'href="https://whyhumanoid.com/assets/')
   .replaceAll('href="/planner/', 'href="https://whyhumanoid.com/planner/')
   .replaceAll('href="/reports/', 'href="https://whyhumanoid.com/reports/');
 writeFileSync(
