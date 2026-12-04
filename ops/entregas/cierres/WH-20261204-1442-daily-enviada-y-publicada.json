@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261204-1442-daily-enviada-y-publicada",
+  "tarea": "Comprobar el envío de Why Humanoid? Daily del 4 de diciembre y publicar la edición real en News con archivo anterior",
+  "origen": "Codex, tarea programada comprobar-why-humanoid-daily; autorización permanente de Javier para envío y publicación diarios",
+  "fecha": "2026-12-04T14:42:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Acreditadas las diez noticias de la revisión 2 como enviadas por el proveedor; la entrega individual no está acreditada.",
+    "Publicada la proyección exacta del correo congelado arriba de News y en su dirección permanente.",
+    "Archivadas las doce noticias de la edición anterior y conservadas las 824 noticias anteriores y sus enlaces.",
+    "Revisadas las asociaciones de las diez historias con empresas; sin modificar catálogo, suscriptores, Worker o D1."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición pública",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-04/"
+    },
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/622"
+    },
+    {
+      "etiqueta": "CI del head revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47344185150"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47345875938"
+    }
+  ],
+  "despliegue": [
+    "PR622; head b4d0b9388da403ef7db2e9acab18c4e82deac0bf, fusión 7da0cd504a3bab79e99eef858d1fe64650d68b95, CI47344185150 y Pages47345875938 correctos. Verificación pública independiente el 4 de diciembre a las 14:41 Europe/Madrid."
+  ],
+  "verificaciones": [
+    "Recibo de status sent con fecha, digest, campaña, audiencia e integridad coincidentes; puente de estado con diez noticias sent.",
+    "63 pruebas locales de editorial, Daily web, empresas y CSP correctas; guardias públicas, CSP y ambos generadores correctos.",
+    "Cuatro comprobaciones de navegador a 390 y 1440px con y sin JavaScript: textos y fuentes completos, fecha, portada y archivo sin duplicación ni desbordamiento.",
+    "824 noticias anteriores y 23 direcciones permanentes conservadas; no se reenvió ningún correo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener la preparación laborable a las 13:00 y la comprobación y publicación a las 14:15 Europe/Madrid. No inferir entrega individual del estado sent."
+}
