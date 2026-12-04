@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-04T08:02:10.641Z",
+ "snapshot": "2026-12-04T11:09:40.348Z",
  "totals": {
-  "records": 278,
-  "deployments": 168,
-  "organisations": 115
+  "records": 289,
+  "deployments": 169,
+  "organisations": 116
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 119,
-   "ann": 53,
-   "unc": 75
+   "pilot": 127,
+   "ann": 54,
+   "unc": 77
   },
   "by_sector": [
    {
@@ -21,7 +21,7 @@
    },
    {
     "key": "logistics",
-    "records": 39
+    "records": 41
    },
    {
     "key": "manufacturing",
@@ -45,6 +45,10 @@
    },
    {
     "key": "consumer_electronics_manufacturing",
+    "records": 9
+   },
+   {
+    "key": "domestic_services",
     "records": 9
    },
    {
@@ -99,7 +103,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 96
+    "records": 97
    },
    {
     "key": "United States",
@@ -111,7 +115,7 @@
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 12
+    "records": 14
    },
    {
     "key": "South Korea",
@@ -143,7 +147,7 @@
    },
    {
     "key": "other",
-    "records": 46
+    "records": 54
    }
   ],
   "by_year": [
@@ -161,11 +165,11 @@
    },
    {
     "key": "2025",
-    "records": 54
+    "records": 55
    },
    {
     "key": "2026",
-    "records": 167
+    "records": 177
    },
    {
     "key": "other",
@@ -1891,11 +1895,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 2,
     "ann": 0,
     "unc": 0
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_jcet",
     "name": "JCET Group"
@@ -2551,11 +2555,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 2,
+    "pilot": 9,
     "ann": 0,
     "unc": 0
    },
-   "records": 2,
+   "records": 9,
    "organisation": {
     "company": "org_sunday_founding_family_beta_households",
     "name": "Not disclosed (Sunday Founding Family beta households)"
@@ -3697,6 +3701,37 @@
    ],
    "country_notes": [],
    "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_stretch_commercial_customer_cohort",
+    "name": "Commercial Stretch customers (aggregate cohort)"
+   },
+   "maker": {
+    "company": "mfr_boston_dynamics",
+    "name": "Boston Dynamics"
+   },
+   "robot_recorded": "Boston Dynamics Stretch",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [],
+   "country_notes": [],
+   "country_multiple": true,
    "years": [
     2026,
     2026
@@ -4976,10 +5011,10 @@
    "status": {
     "op": 0,
     "pilot": 0,
-    "ann": 1,
+    "ann": 2,
     "unc": 0
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_hd_hyundai",
     "name": "HD Hyundai"
@@ -5808,7 +5843,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 21
+    "maker": 22
    },
    "countries": [],
    "robots": [
@@ -5823,10 +5858,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 21,
+    "records": 22,
     "status": {
      "op": 1,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 2,
      "unc": 11
     },
@@ -5906,6 +5941,24 @@
       "records": 2
      },
      {
+      "name": "JCET Group",
+      "company": "org_jcet",
+      "robot_recorded": "AGIBOT Genie G2",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
       "name": "Chimelong Group",
       "company": "org_chimelong",
       "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
@@ -5954,24 +6007,6 @@
        "unc": 0
       },
       "years": null,
-      "records": 1
-     },
-     {
-      "name": "JCET Group",
-      "company": "org_jcet",
-      "robot_recorded": "AGIBOT Genie G2",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 1,
-       "ann": 0,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
       "records": 1
      },
      {
@@ -6536,7 +6571,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 16
+    "maker": 18
    },
    "countries": [],
    "robots": [
@@ -6545,15 +6580,16 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 16,
+    "records": 18,
     "status": {
      "op": 5,
      "pilot": 1,
      "ann": 4,
-     "unc": 6
+     "unc": 8
     },
     "sectors": [
      "automotive_manufacturing",
+     "logistics",
      "semiconductor_manufacturing"
     ],
     "site_countries": [
@@ -6583,6 +6619,24 @@
        2026
       ],
       "records": 13
+     },
+     {
+      "name": "Commercial Stretch customers (aggregate cohort)",
+      "company": "org_stretch_commercial_customer_cohort",
+      "robot_recorded": "Boston Dynamics Stretch",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "Hyundai Motor Group",
@@ -8496,7 +8550,7 @@
    "name": "Persona AI",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 3
+    "maker": 4
    },
    "countries": [],
    "robots": [
@@ -8505,11 +8559,11 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 3,
+    "records": 4,
     "status": {
      "op": 0,
      "pilot": 1,
-     "ann": 2,
+     "ann": 3,
      "unc": 0
     },
     "sectors": [
@@ -8529,6 +8583,24 @@
       "name": "HD Hyundai",
       "company": "org_hd_hyundai",
       "robot_recorded": "Persona AI",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
+     },
+     {
+      "name": "HD Hyundai",
+      "company": "org_hd_hyundai",
+      "robot_recorded": "Persona AI Welding humanoid (model not disclosed)",
       "robot": null,
       "level": null,
       "status": {
@@ -13049,17 +13121,17 @@
    "name": "Sunday Robotics",
    "identity": "name_as_recorded",
    "roles": {
-    "maker": 2
+    "maker": 9
    },
    "countries": [],
    "robots": [],
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 2,
+    "records": 9,
     "status": {
      "op": 0,
-     "pilot": 2,
+     "pilot": 9,
      "ann": 0,
      "unc": 0
     },
@@ -13080,7 +13152,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 9,
        "ann": 0,
        "unc": 0
       },
@@ -13088,7 +13160,7 @@
        2026,
        2026
       ],
-      "records": 2
+      "records": 9
      }
     ]
    },
@@ -15405,7 +15477,7 @@
    "name": "HD Hyundai",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "South Korea"
@@ -15417,11 +15489,11 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
      "pilot": 0,
-     "ann": 1,
+     "ann": 2,
      "unc": 0
     },
     "sectors": [
@@ -15450,18 +15522,36 @@
        2025
       ],
       "records": 1
+     },
+     {
+      "name": "Persona AI",
+      "company": "mfr_persona_inc",
+      "robot_recorded": "Persona AI Welding humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2025
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "HD Hyundai",
-    "robot_recorded": "Persona AI",
+    "robot_recorded": "Persona AI Welding humanoid (model not disclosed)",
     "country": "South Korea (partner country; deployment site not confirmed)",
     "status": "ann",
-    "verification_status": "vendor_reported",
-    "source_publisher": "Persona AI",
-    "source_url": "https://www.prnewswire.co.uk/news-releases/persona-ai-raises-27m-oversubscribed-pre-seed-to-deliver-the-future-of-humanoid-robotics-302455384.html",
-    "publication_date": "2025-05-14"
+    "verification_status": "customer_confirmed",
+    "source_publisher": "HD Hyundai",
+    "source_url": "https://esg.hd.com/en/news/944",
+    "publication_date": "2025-05-08"
    }
   },
   {
@@ -19617,7 +19707,7 @@
    "name": "JCET Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -19629,10 +19719,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -19655,7 +19745,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 1,
+       "pilot": 2,
        "ann": 0,
        "unc": 0
       },
@@ -19663,7 +19753,7 @@
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -19673,9 +19763,9 @@
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Securities Daily, republished by Eastmoney",
-    "source_url": "https://finance.eastmoney.com/a/202611243938690461.html",
-    "publication_date": "2026-11-24"
+    "source_publisher": "Shanghai Municipal Government portal; source: Lin-gang Special Area Administration",
+    "source_url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261204/59dfaad1c4ae4ed3b96f3bea62738847.html",
+    "publication_date": "2026-12-04"
    }
   },
   {
@@ -20393,7 +20483,7 @@
    "name": "Not disclosed (Sunday Founding Family beta households)",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 9
    },
    "countries": [],
    "robots": [],
@@ -20403,10 +20493,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 9,
     "status": {
      "op": 0,
-     "pilot": 2,
+     "pilot": 9,
      "ann": 0,
      "unc": 0
     },
@@ -20427,7 +20517,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 2,
+       "pilot": 9,
        "ann": 0,
        "unc": 0
       },
@@ -20435,7 +20525,7 @@
        2026,
        2026
       ],
-      "records": 2
+      "records": 9
      }
     ]
    },
@@ -21536,6 +21626,71 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "Mitsubishi Estate",
     "source_url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
+    "publication_date": "2026-12-02"
+   }
+  },
+  {
+   "id": "org_stretch_commercial_customer_cohort",
+   "slug": "stretch-commercial-customer-cohort",
+   "name": "Commercial Stretch customers (aggregate cohort)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Multiple"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_stretch_commercial_customer_cohort"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 2
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Boston Dynamics",
+      "company": "mfr_boston_dynamics",
+      "robot_recorded": "Boston Dynamics Stretch",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Commercial Stretch customers (aggregate cohort)",
+    "robot_recorded": "Boston Dynamics Stretch",
+    "country": "Multiple",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Boston Dynamics",
+    "source_url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
     "publication_date": "2026-12-02"
    }
   }

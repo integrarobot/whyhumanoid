@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-04T08:02:10.641Z",
+   "snapshot": "2026-12-04T11:09:40.348Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 278,
-   "source_rows_total": 278,
-   "preview_entries": 278,
-   "preview_source_rows": 278,
+   "entries_total": 289,
+   "source_rows_total": 289,
+   "preview_entries": 289,
+   "preview_source_rows": 289,
    "fields": [
     "record_id",
     "organization_id",

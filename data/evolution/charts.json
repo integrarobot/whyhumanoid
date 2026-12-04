@@ -903,10 +903,10 @@
      "label": "",
      "long": "Q4 2026 (to 2026-12-04)",
      "t": "2026-12-04",
-     "value": 158,
+     "value": 159,
      "segments": {
       "ann": 40,
-      "unc": 25,
+      "unc": 26,
       "pilot": 74,
       "op": 19
      },
@@ -925,24 +925,24 @@
     }
    },
    "final": {
-    "cases": 158,
+    "cases": 159,
     "segments": {
      "ann": 40,
-     "unc": 25,
+     "unc": 26,
      "pilot": 74,
      "op": 19
     },
     "all_records_now": {
      "ann": 40,
-     "unc": 31,
+     "unc": 32,
      "pilot": 77,
      "op": 20
     }
    },
-   "summary": "By 2026-12-04, 158 of 168 cases have a dated source: 19 in operation, 74 pilot or trial, 25 unconfirmed, 40 announced.",
+   "summary": "By 2026-12-04, 159 of 169 cases have a dated source: 19 in operation, 74 pilot or trial, 26 unconfirmed, 40 announced.",
    "coverage": {
-    "included": 158,
-    "total": 168,
+    "included": 159,
+    "total": 169,
     "unit": "cases",
     "excluded": [
      {
@@ -950,14 +950,14 @@
       "count": 10
      },
      {
-      "reason": "Records without a publication date (of 278)",
+      "reason": "Records without a publication date (of 289)",
       "count": 28
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 12 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 19 in operation, 74 pilot or trial, 25 unconfirmed, 40 announced among the 158 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 12 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 19 in operation, 74 pilot or trial, 26 unconfirmed, 40 announced among the 159 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "158 of 168 cases placed in time; 10 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "159 of 169 cases placed in time; 10 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
      "label": "Deployments public summaries, snapshot 2026-12-04",
@@ -1114,9 +1114,9 @@
       "Q4 2026 (to 2026-12-04)",
       "19",
       "74",
-      "25",
+      "26",
       "40",
-      "158"
+      "159"
      ]
     ]
    }

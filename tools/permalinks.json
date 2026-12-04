@@ -6284,6 +6284,15 @@
       "organization_ids": [
         "org_mitsubishi_estate"
       ]
+    },
+    "org_stretch_commercial_customer_cohort": {
+      "slugs": [
+        "stretch-commercial-customer-cohort"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_stretch_commercial_customer_cohort"
+      ]
     }
   },
   "other_robots": {
@@ -8544,6 +8553,9 @@
     ],
     "dep_lg_cloid_clarksville_laundry_poc": [
       "lg-cloid-clarksville-laundry-poc"
+    ],
+    "dep_bd_stretch_commercial_customer_network_2026": [
+      "bd-stretch-commercial-customer-network-2026"
     ]
   },
   "software": [
