@@ -28,5 +28,5 @@
 .report-samples li+li{margin-top:8px}
 .report-options .service .key{font-size:14px;color:var(--bone-2)}
 .report-options .service .cta{margin-top:auto;padding-top:12px}
-#reports{scroll-margin-top:100px}
+#reports,.report-options .service{scroll-margin-top:100px}
 @media(max-width:760px){.op-grid,.report-options{grid-template-columns:minmax(0,1fr)}.op-act .op-btn{width:100%}}
