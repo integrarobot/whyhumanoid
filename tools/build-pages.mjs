@@ -1468,13 +1468,14 @@ ${renderReportPage(REPORTS_ATLAS, r)}
 }
 
 const servicesHead = () => `<link rel="stylesheet" href="/assets/services.css?v=${assetVersion('assets/services.css')}">\n`;
+const diversificationReportHead = () => `<link rel="stylesheet" href="/assets/diversification-report.css?v=${assetVersion('assets/diversification-report.css')}">\n`;
 function plannerServicePage() {
   return page({ title: 'Planner · Data, planning tools and agent access · Why Humanoid?', description: 'Research robotics and build your own deployment plan. Complete Deployments, a private Planner and access for your agents in one US$100 annual subscription.', path: '/planner/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Planner']])}${plannerServiceBody()}`, head: servicesHead() });
 }
 function reportsServicePage() {
   const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
   const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
-  return page({ title: 'Reports · Company-specific robotics research · Why Humanoid?', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+  return page({ title: 'Reports · Company-specific robotics research · Why Humanoid?', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
 }
 
 function subscribePage(model) {
@@ -1487,7 +1488,7 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 <section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
 <section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Planner subscription and Reports · Why Humanoid?', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n` });
+  return page({ title: 'Planner subscription and Reports · Why Humanoid?', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
