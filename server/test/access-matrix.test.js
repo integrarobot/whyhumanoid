@@ -23,7 +23,7 @@ test('the confirmed categories, in order, each at its own address and mapped to 
     ['Humanoids', '/humanoids/'], ['Deployments', '/deployments/'], ['Components', '/components/'],
     ['Integrators', '/integrators/'], ['Software', '/software/'], ['Simulators', '/simulators/'], ['Datasets', '/datasets/'],
     ['Benchmarks', '/benchmarks/'], ['Investment', '/investment/'], ['Other Robots', '/other-robots/'],
-    ['Reports', '/reports/'],
+    ['Research', '/research/'],
   ]);
   const reports = CATEGORIES.find((c) => c.id === 'reports');
   assert.equal(reports.access, 'free');

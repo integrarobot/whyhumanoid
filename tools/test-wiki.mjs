@@ -20,7 +20,7 @@ const REVIEWED_SHA = 'fe9030f6440885cc06fa8f58626ba49bd9a4cdb2fcdd53fc8c9c410dab
 const FIRST_SHA = 'b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832';
 const FIRST_SLUGS = ['actuator', 'rotary-actuator', 'linear-actuator', 'mechanical-transmission', 'gear-ratio', 'strain-wave-gearing', 'planetary-gearbox', 'planetary-roller-screw', 'cycloidal-drive', 'backdrivability'];
 const NEW_SLUGS = ['humanoid-robot', 'degrees-of-freedom', 'end-effector', 'computer-vision', 'inertial-measurement-unit', 'lidar', 'slam', 'bipedal-locomotion', 'center-of-mass', 'support-polygon', 'physical-ai', 'teleoperation', 'imitation-learning', 'reinforcement-learning', 'sim-to-real-transfer', 'domain-randomization', 'vision-language-action-model', 'world-model'];
-const CATEGORY_ORDER = ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Simulators', 'Datasets', 'Benchmarks', 'Investment', 'Other Robots', 'Reports'];
+const CATEGORY_ORDER = ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Simulators', 'Datasets', 'Benchmarks', 'Investment', 'Other Robots', 'Research'];
 const clone = () => JSON.parse(JSON.stringify(model));
 const LINK = /\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/g;
 

@@ -118,6 +118,8 @@ jobs:
         working-directory: tools
         timeout-minutes: 10
         run: npx --no-install playwright install --only-shell chromium
+      - name: Planner and Reports entrances, Research routes and responsive service navigation
+        run: node --no-warnings --test tools/test-service-entrances.mjs && node tools/verify-service-entrances.mjs
       - name: Private supplier requests, quotation scope and requirement tests (fictional local browser flow)
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)

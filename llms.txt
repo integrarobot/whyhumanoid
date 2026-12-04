@@ -27,7 +27,7 @@ Public access needs no account or key. The free catalogue, including Components,
 - [Benchmarks](https://whyhumanoid.com/benchmarks/): Robotics evaluations, reported results and the evidence behind them.
 - [Investment](https://whyhumanoid.com/investment/): Listed companies with robotics exposure and recorded humanoid-maker funding.
 - [Other Robots](https://whyhumanoid.com/other-robots/): Service, industrial and educational robots beyond humanoids.
-- [Reports](https://whyhumanoid.com/reports/): Research findings, differences and assumptions across published reports.
+- [Research](https://whyhumanoid.com/research/): Research findings, differences and assumptions across published reports.
 
 ## Additional public collections
 

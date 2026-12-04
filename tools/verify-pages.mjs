@@ -93,7 +93,7 @@ for (const c of CATEGORIES) {
     if (d.querySelector('meta[name=robots]')) fail(`${c.path}: category page marked noindex`);
     // Benchmarks is the Robotics Evaluation Atlas (23 Nov 2026): its h1 is the atlas title and its kicker names the category.
     // Other Robots (1 Dec 2026): once its reviewed atlas is published, the task-led landing carries the section's line.
-    const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
+    const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
     if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
     if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
     const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
@@ -116,7 +116,7 @@ if (doc('/humanoids/').querySelectorAll('tbody tr:not(.evo-tbl tr)').length !== 
 // Reports (Research Conclusions Atlas, 24 Nov 2026): the existing analysis stays at /reports/deployment-records/; every
 // report has its page with a link to its public original and every finding's passport; every finding has a row in the
 // table; every chart draws only checked findings, one mark per original estimate, and its table holds the same marks.
-const reportsDoc = doc('/reports/');
+const reportsDoc = doc('/research/');
 const ratlas = JSON.parse(read('data/reports/atlas.json'));
 if (!reportsDoc.querySelector('a[href="/reports/deployment-records/"]')) fail('/reports/: no link to the deployment records analysis');
 if (reportsDoc.querySelectorAll('.rp-ft tbody tr').length !== ratlas.findings.length) fail('/reports/: the findings table does not list every finding');
@@ -140,7 +140,7 @@ for (const fig of reportsDoc.querySelectorAll('figure.rp-fig')) {
 }
 if (!reportsDoc.querySelector('#theme-market') || reportsDoc.querySelectorAll('.rp-theme').length !== ratlas.vocabulary.themes.length) fail('/reports/: a theme workspace is missing');
 if (!doc('/reports/anthropic-what-work-can-robots-do-2026/').querySelector('h1')) fail('/reports/anthropic-what-work-can-robots-do-2026/: the existing address no longer has its page');
-if (doc('/reports/deployment-records/').querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== '/reports/') fail('/reports/deployment-records/: not shown under Reports');
+if (doc('/reports/deployment-records/').querySelector('nav.cats a[aria-current="page"]')?.getAttribute('href') !== '/research/') fail('/reports/deployment-records/: not shown under Reports');
 for (const [f, html] of files) if (/docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\//.test(html)) fail(`${f}: links a private Google file`);
 // Every legacy Other Robots entry stays listed: on the category page until the atlas is published, then in its archive.
 {
@@ -325,7 +325,7 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
     if (!/not facts verified/.test(pd.body.textContent)) fail(`/deployments/${slug}/: no caveat`);
   }
   const offer = d.getElementById('offer');
-  if (!offer || !/US\$100/.test(offer.textContent) || !offer.textContent.includes(BEFORE_PAYMENT) || !(REPORTS_LIVE_OPEN ? offer.querySelector('a[href="/app/#reports"]') : /Not available to order yet/.test(offer.textContent))) fail('/deployments/: the two paths are missing or do not match the report sales state');
+  if (!offer || !/US\$100/.test(offer.textContent) || !offer.textContent.includes(BEFORE_PAYMENT) || !(REPORTS_LIVE_OPEN ? offer.querySelector('a[href="/reports/"]') : /Not available to order yet/.test(offer.textContent))) fail('/deployments/: the two paths are missing or do not match the report sales state');
   if (!d.querySelector('script[src^="/assets/deployments.js?v="]')) fail('/deployments/: filter script missing');
   if (/No task description in the sheet|No metric in the sheet/.test(d.body.textContent)) fail('/deployments/: a paid field is shown as missing');
   const sub = doc('/subscribe/');

@@ -4,8 +4,9 @@ import { readProgrammes } from './deployment-programs.mjs';
 import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
-import { categoryIcon } from './icons.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
+import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
+import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
 // Permanent public pages (Javier, 17 Nov 2026): one static page per catalogue robot (/robots/<slug>/) and one per
 // public company (/companies/<slug>/), with the main content in the HTML itself, readable without JavaScript.
@@ -110,7 +111,7 @@ if (!readFileSync(new URL('assets/pages.css', root), 'utf8').includes(FOOTER_CSS
 const assetVersion = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
 // blog and news: the editorial sections (tools/editorial-view.mjs), outside the ten categories; newsletter holds the
 // redirects of the Blog's former addresses.
-const GENERATED_DIRS = ['community', 'robots', 'companies', 'reports', 'method', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
+const GENERATED_DIRS = ['community', 'robots', 'companies', 'reports', 'method', 'planner', 'subscribe', 'blog', 'newsletter', 'news', 'wiki', 'offers', ...CATEGORIES.map((c) => c.path.slice(1, -1))];
 
 // ---------- helpers ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -427,13 +428,13 @@ ${BRAND_HEAD}
 <link rel="stylesheet" href="/assets/pages.css?v=${CSS_VERSION}">
 ${head}</head>
 <body>
-<header class="top"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></header>
+<header class="top"><div class="brand-services"><a class="brand" href="/">${renderBrandMark()}Why Humanoid?</a>${renderServiceNav(serviceForPath(path))}</div><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories">${nav(section)}</nav></header>
 <main${wide ? ' class="wide"' : ''}>
 ${body}
 </main>${tail}
 <script src="/assets/nav.js?v=${assetVersion('assets/nav.js')}" defer></script>
 ${section ? "<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>" : ''}
-<footer class="foot">${renderSiteFooterNav()}<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/subscribe/">Subscription and reports</a><a href="/app/">Subscriber app</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<footer class="foot">${renderSiteFooterNav()}<nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
 ${ANALYTICS}
 </body>
 </html>
@@ -710,7 +711,7 @@ function redirectPage(to, label) {
   return page({ title: `Moved: ${label} · Why Humanoid?`, description: `The page for ${label} has moved.`, path: to, body, noindex: true, refresh: to });
 }
 function gonePage(path, kind) {
-  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/reports/', 'reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : kind === 'safety page' ? ['/deployments/', 'deployment cases'] : kind === 'commercial offer' ? ['/offers/', 'commercial offers'] : ['/companies/', 'companies'];
+  const index = kind === 'robot' ? ['/humanoids/', 'humanoid robots'] : kind === 'other robot' ? ['/other-robots/', 'other robots'] : kind === 'report' ? ['/research/', 'research reports'] : kind === 'deployment case' ? ['/deployments/', 'deployment cases'] : kind === 'software profile' ? ['/software/', 'Software entries'] : kind === 'wiki article' ? ['/wiki/', 'Wiki articles'] : kind === 'benchmark profile' ? ['/benchmarks/', 'benchmarks'] : kind === 'safety page' ? ['/deployments/', 'deployment cases'] : kind === 'commercial offer' ? ['/offers/', 'commercial offers'] : ['/companies/', 'companies'];
   const body = `<h1>No longer in the public catalogue</h1><p class="lede">This ${kind} page is no longer published. See all <a href="${index[0]}">${index[1]}</a>.</p>`;
   return page({ title: `Not in the public catalogue · Why Humanoid?`, description: `This ${kind} is no longer in the public catalogue.`, path, body, noindex: true });
 }
@@ -757,30 +758,12 @@ function palletisingReportSamples() {
 </ul>
 </div>`;
 }
-function diversificationReportDetails() {
-  const rows = [
-    ['components', 'Where you could enter', 'A ranked shortlist based on technical fit, evidence of demand, access to buyers and the effort to adapt.'],
-    ['benchmarks', 'What you would need to prove', 'Gaps in tolerances, testing, tooling or qualification, plus cost and volume scenarios where your data supports them.'],
-    ['integrators', 'Who you could approach', 'Potential buyers or partners, such as robot makers, subsystem suppliers and integrators, where the evidence supports a fit.'],
-    ['investment', 'What to do first', 'A plan to validate the strongest opportunity through buyer conversations, a prototype or a test, with criteria for deciding whether to invest.'],
-  ];
-  return `<p>Find out where your company could supply the robotics industry. We match your processes, materials, equipment and quality systems to the requirements of specific robot components, subsystems and manufacturing services.</p>
-<table class="report-contents" aria-label="What the diversification report covers">
-<thead><tr><th scope="col">Decision</th><th scope="col">What you receive</th></tr></thead>
-<tbody>
-${rows.map(([icon, decision, deliverable]) => `<tr><th scope="row"><span class="report-decision">${categoryIcon(icon, { size: 23 })}<span>${esc(decision)}</span></span></th><td>${esc(deliverable)}</td></tr>`).join('\n')}
-</tbody>
-</table>
-<p class="report-example"><strong>Example.</strong> A precision machining supplier could prototype robot joint housings. The report would identify the tolerances, inspection requirements and order volumes to confirm before investing in dedicated tooling.</p>
-<p><strong>We have prepared more than 30 diversification reports for automotive suppliers.</strong></p>`;
-}
-function serviceHtml(id, { showDetails = false } = {}) {
+function serviceHtml(id, { showSamples = false } = {}) {
   const sv = SERVICES.find((x) => x.id === id);
   if (!sv) return '';
-  const description = showDetails && sv.id === 'component-manufacturing-study' ? diversificationReportDetails() : `<p>${esc(sv.summary)}</p>`;
   const planner = sv.delivery ? `<p>${esc(sv.delivery)} <a href="/deployment-planner/">How the Deployment Planner works</a>. Start by describing your context and tasks there, free.</p><div class="report-method"><p><b>Same AGENTE method as the Planner.</b> We apply all six stages to your case and deliver the findings in your report and populated plan.</p>${renderAgenteOverview()}</div>` : '';
-  const samples = showDetails && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : '';
-  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3>${description}${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
+  const samples = showSamples && sv.id === 'humanoid-adoption-assessment' ? palletisingReportSamples() : '';
+  return `<aside class="service" id="report-${esc(sv.id)}" aria-label="Custom company report"><p class="kicker">Custom company report${REPORTS_LIVE_OPEN ? '' : ' · not available to order yet'}</p><h3>${esc(sv.name)}</h3><p>${esc(sv.summary)}</p>${planner}${samples}<p class="key"><b>${esc(BEFORE_PAYMENT)}</b> ${sv.delivery ? '' : esc(REPORT_LIMITS)}</p>${REPORTS_LIVE_OPEN ? `<p class="cta"><a href="/app/#reports${sv.delivery ? `?service=${esc(sv.id)}` : ''}">Order this report →</a></p>` : '<p class="key">Not available to order yet: ordering opens once the payment and questionnaire flow has been tested end to end.</p>'}</aside>`;
 }
 function categoryHead(c, model, extra = '') {
   return `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
@@ -1469,7 +1452,7 @@ function reportsCategory(model) {
 <article class="entity atlas-page">
 ${renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
   return catPage(c, model, body, `Research Conclusions Atlas: what ${n.reports} research reports on humanoid robots agree on, where they diverge and which assumptions drive their numbers. ${n.findings} findings, ${n.findings_checked} checked against the originals. Free.`, {
-    title: 'Research Conclusions Atlas: what humanoid robot reports agree on and where they diverge · Why Humanoid?',
+    title: 'Research · Reports, evidence and comparisons · Why Humanoid?',
     head: reportsHead(),
     tail: reportsTail(),
     wide: true,
@@ -1477,45 +1460,35 @@ ${renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.indexOf(c) + 1, total: C
 }
 function externalReportPage(r) {
   const fs = REPORTS_ATLAS.findings.filter((f) => f.report === r.id);
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/reports/', 'Reports'], [null, r.title]])}
+  const body = `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, r.title]])}
 <article class="entity rp-page">
 ${renderReportPage(REPORTS_ATLAS, r)}
 </article>`;
   return page({ title: `${r.title} (${r.publisher}, ${String(r.published).slice(0, 4)}): findings · Why Humanoid?`, description: clip(`${r.title}, by ${r.publisher}: scope, access and ${fs.length} findings, each with its page in the original, units, years and check. ${r.scope}`), path: reportPath(r), body, type: 'article', section: 'reports', head: reportsHead(), tail: reportsTail() });
 }
 
+const servicesHead = () => `<link rel="stylesheet" href="/assets/services.css?v=${assetVersion('assets/services.css')}">\n`;
+const diversificationReportHead = () => `<link rel="stylesheet" href="/assets/diversification-report.css?v=${assetVersion('assets/diversification-report.css')}">\n`;
+function plannerServicePage() {
+  return page({ title: 'Planner · Data, planning tools and agent access · Why Humanoid?', description: 'Research robotics and build your own deployment plan. Complete Deployments, a private Planner and access for your agents in one US$100 annual subscription.', path: '/planner/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Planner']])}${plannerServiceBody()}`, head: servicesHead() });
+}
+function reportsServicePage() {
+  const atlas = renderReportsAtlas(REPORTS_ATLAS, { index: CATEGORIES.length, total: CATEGORIES.length, badge: '' });
+  const legacyHashes = [...new Set([...atlas.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]))];
+  return page({ title: 'Reports · Company-specific robotics research · Why Humanoid?', description: 'Commission a robot integration diagnostic or industrial diversification report. Source-linked analysis and practical next steps. US$1,000, no subscription required.', path: '/reports/', body: `${crumbs([['/', 'Why Humanoid?'], [null, 'Reports']])}${reportsServiceBody({ samples: palletisingReportSamples(), legacyHashes })}`, head: servicesHead() + diversificationReportHead(), tail: `<script src="/assets/service-pages.js?v=${assetVersion('assets/service-pages.js')}" defer></script>` });
+}
+
 function subscribePage(model) {
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Subscription and reports']])}
-<article class="entity">
-<p class="kicker">Subscription and custom reports</p>
-<h1>Plan what it takes to put a robot to work.</h1>
-<p class="lede">Use AGENTE to compare deployment options, estimate the full cost and define what your pilot must prove.</p>
-<section id="agente" aria-labelledby="agente-h"><h2 id="agente-h">One case, from evidence to decision</h2>
-<p>Start a private Deployment Planner case with the process, its requirements and links to photos and short videos. Choose a business or technical report for the readers who will make the decision. Your integration diagnostic delivers the report and the populated Planner from the same case.</p>
-<p class="cta"><a href="/app/#planner">Start a deployment plan →</a> · <a href="/deployments/#agente">Explore the AGENTE method</a></p></section>
-${offerHtml({ heading: 'Two ways to go further', id: 'offer', showTrialNote: false })}
-<section id="data"><h2>What the subscription includes</h2>${kv([
-    ['Price', `${esc(price())}, billed annually. Taxes are not added at checkout: the charge is the price shown.`],
-    ['Deployments', `All ${model.cases.length} cases in detail: where the robot works, the commercial relationship where documented, the task and workflow, integration, the timeline and every source claim, reported results with their conditions, how the evidence connects, confidence and open questions.`],
-    ['Deployment Planner', 'A private workspace to plan tasks, compare options and follow your deployment while your subscription is active. Access obtained through a delivered diagnostic report is preserved.'],
-    ['Everything else', 'The other categories stay free for everyone, in full.'],
-    ['What it is not', 'Research and data, not a personalised recommendation. Missing information stays missing. Custom reports are not included.'],
-  ])}</section>
-<section id="access"><h2>Four ways to use it</h2><p>The same subscription and the same account work everywhere. There is no extra charge for agents.</p>${kv([
-    ['On the web', '<a href="/app/">The app</a>: browse, search and compare, with every field.'],
-    ['HTTP API', 'Your agents call the same API as the app, with an API key from your account. <a href="/agents/#api">Setup</a>'],
-    ['MCP', 'An MCP server for AI assistants and agent frameworks that support remote MCP servers. <a href="/agents/#mcp">Setup</a>'],
-    ['Command line', 'A single-file tool for scripts and terminals (Node.js). <a href="/agents/#cli">Setup</a>'],
-  ])}<p>Fair use: ${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay.toLocaleString('en-GB')} a day per API key. Up to five active keys per account; revoke any of them at any time.</p></section>
-<section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription renews each year at its own price until you cancel. Cancel at any time from your account, in the Stripe billing portal, and keep access until the end of the paid year. Subscriptions bought earlier keep their contract, currency and renewal price.</p>
-${LIVE_SALES_OPEN ? '<p class="cta"><a href="/app/#subscribe">Sign in and subscribe →</a></p>' : '<p class="note"><b>New subscriptions open soon.</b> Existing subscribers keep full access and manage their subscription in the <a href="/app/">app</a>.</p>'}</section>
-<section id="reports"><h2>Custom company reports</h2><p>A report answers one question for one company, with our analysis and judgement, drawing on the research behind Why Humanoid?. It is a one-off payment, separate from the subscription: you do not need a subscription to order one, and a report does not include one.</p>
-<div class="report-options">${SERVICES.map((sv) => serviceHtml(sv.id, { showDetails: true })).join('')}</div>
-<h3>How it works</h3><ol><li>For integration, start with the Deployment Planner and submit your case for review. For diversification, complete the private company questionnaire. Estimates and "Unknown" are fine. Submitting is free.</li><li>We review the information and ask for anything missing before accepting payment.</li><li>Once the information is approved, we email a private payment link for your US$1,000 report. No subscription is required.</li><li>Your PDF is due within 24 hours of confirmed payment. The integration report and its populated Planner are available from the same case.</li></ol><p><a href="/app/#planner">Start the AGENTE deployment plan</a> · <a href="/app/#reports?service=component-manufacturing-study">Start the industrial diversification questionnaire</a></p>
-<p>Questions before or after ordering: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>. How we handle your answers: <a href="/privacy/">privacy</a>.</p></section>
-<section><h2>Free for everyone</h2><p>${CATEGORIES.filter((c) => c.access === 'free').map((c) => `<a href="${c.path}">${esc(c.label)}</a>`).join(', ')} in full; every <a href="/deployments/">Deployments case</a> with its public summary and sources; a page for every robot, company, case and product.</p></section>
+  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Planner subscription and Reports']])}
+<article class="entity"><p class="kicker">Choose how you want to work</p><h1>Planner subscription and Reports</h1>
+<p class="lede">Use our data and planning tools to do the work yourself, or ask us to prepare the analysis for your company.</p>
+${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTrialNote: false })}
+<section id="data"><h2>Planner: work with the data and tools</h2><p>The annual subscription combines complete Deployments, the full Deployment Planner and authenticated catalogue access for your agents. Components and all other public categories remain free.</p><p><a href="/planner/">What Planner includes, price and account access →</a></p></section>
+<section id="access"><h2>Use it yourself or through your agents</h2><p>One account for the website, API, MCP and command-line tool. No additional agent fee within fair-use limits. Permissions for private projects are chosen separately and can be revoked.</p><p><a href="/planner/#agents">Agent access and private project permissions →</a></p></section>
+<section id="cancel"><h2>Renewal and cancellation</h2><p>The subscription is billed annually, with no free trial. Cancel renewal at any time and retain access until the end of the paid year. Existing subscribers retain their contract and currency.</p><p><a href="/planner/#questions">Subscription questions →</a></p></section>
+<section id="reports"><h2>Reports: we prepare the analysis</h2><p>Company-specific research, as a separate one-off purchase. No subscription is required. Review the report's scope and conditions before payment.</p>${SERVICES.map(s => `<div id="report-${s.id}"><h3>${esc(s.name)}</h3><p>${esc(s.summary)}</p>${s.id === 'component-manufacturing-study' ? `<details><summary>What the diversification report covers</summary>${diversificationReportDetails()}</details>` : ''}<p><a href="/reports/#report-${s.id}">View this report and start your request →</a></p></div>`).join('')}<p><a href="/reports/">Deliverables, examples, prices and report account access →</a></p></section>
 </article>`;
-  return page({ title: 'Subscription and custom reports · Why Humanoid?', description: `One subscription, ${price()} billed annually: the full catalogue for you and your agents (web, API, MCP, command line). Custom company reports: US$1,000 each, one-off, no subscription needed.`, path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n` });
+  return page({ title: 'Planner subscription and Reports · Why Humanoid?', description: 'Choose Planner with complete Deployments and agent access for US$100 a year, or company-specific Reports for US$1,000 each as a one-off service.', path: '/subscribe/', body, head: `<link rel="stylesheet" href="/assets/subscribe.css?v=${assetVersion('assets/subscribe.css')}">\n${diversificationReportHead()}` });
 }
 
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
@@ -1532,7 +1505,7 @@ function agentsPage() {
 ${kv([['Fair use', `${USAGE_LIMITS.perMinute} requests a minute and ${USAGE_LIMITS.perDay.toLocaleString('en-GB')} a day per key. Over the limit, requests get HTTP 429 with a Retry-After header; nothing is charged.`], ['What agents can read', 'The published catalogue: every category, and with a subscription every field of Deployments. Not accounts, orders, custom reports or internal tables.'], ['Help', `<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>`]])}</section>
 <section id="api"><h2>HTTP API</h2><p>JSON over HTTPS at <code>${esc(API_ORIGIN)}</code>. Send the key as a Bearer token.</p>
 ${code(`# Tables and what your access reads from each\ncurl ${API_ORIGIN}/v1/datasets\n\n# Search across categories\ncurl "${API_ORIGIN}/v1/search?q=pallet&category=deployments" -H "Authorization: Bearer YOUR_API_KEY"\n\n# Rows of one table (every field with a subscription)\ncurl "${API_ORIGIN}/v1/datasets/deployments?limit=25&offset=0" -H "Authorization: Bearer YOUR_API_KEY"\n\n# Without a key: the public rows of Deployments\ncurl ${API_ORIGIN}/v1/datasets/deployments/preview`)}
-<p>Published atlases (Datasets, Benchmarks, Simulators, Reports, Integrators, Other Robots and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
+<p>Published atlases (Datasets, Benchmarks, Simulators, Research, Integrators, Other Robots and the evolution charts) are public JSON files on this site, for example <code>https://whyhumanoid.com/data/reports/atlas.json</code>.</p></section>
 <section id="deployment-programmes-api"><h2>Deployment programme progress</h2><p>The <a href="/deployments/#programmes">programme matrix</a>, <code>GET /v1/atlases/deployment-programs</code> and MCP <code>get_atlas</code> with <code>name=deployment-programs</code> use the same reviewed grouping. Filter with program, family and phase. Resolve public evidence IDs with Deployments get_rows for source links and attribution. A closed case may coexist with a new pilot; planned expansion is not operating capacity. Full case details keep their subscription permissions.</p></section><section id="software-profiles"><h2>Reviewed software and model profiles</h2><p>Read the same reviewed profiles as the <a href="/software/#profiles">Software pages</a>: <code>GET /v1/atlases/software</code>, or MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;software&quot;,&quot;profile&quot;:&quot;helix-02&quot;}</code>. Other pilot IDs are <code>openvla</code> and <code>v-jepa-2</code>. Omit <code>profile</code> for all reviewed profiles; HTTP accepts <code>?profile=openvla</code>.</p><p>Profiles retain version, requirements, access and licence scope, attributed facts, robot relationships, sources and review date. The result has <code>snapshot</code>, <code>total</code> (all reviewed profiles) and <code>profiles</code>; an unknown valid ID returns an empty list. A demonstration does not establish deployment reliability. Robot evidence for V-JEPA 2 applies to its action-conditioned 2-AC variant. The basic Software directory remains available through <code>get_rows</code>. Invalid or unavailable profile data returns <code>atlas_unavailable</code>; refresh tools/list or reconnect clients with an older schema.</p></section>
 <section id="manufacturing"><h2>Manufacturing capacity and production</h2><p>Read the same dated claims as the <a href="/companies/#manufacturing-coverage">company profiles</a>: <code>GET /v1/atlases/manufacturing</code>, or MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;manufacturing&quot;}</code>. The full snapshot includes <code>version</code>, <code>exported_at</code> and <code>claims</code>, without filters or pagination.</p><p>Match companies by <code>company_id</code> and <code>company_path</code>. Each claim keeps its metric, value, qualifier, original unit, period, factory and model scope, source, dates and limitations. <code>capacity</code> is stated capability; <code>production_total</code>, <code>production_period</code> and <code>production_rate</code> report production. <code>shipments_period</code> reports deliveries. <code>capacity_target</code>, <code>production_target</code>, <code>shipments_target</code> and <code>cycle_time_target</code> are plans, never achieved output. Cycle time is a stated cadence, not sustained production.</p><p>These are attributed source claims, not independently audited results. Never annualise rates, sum capacities or assign a mixed factory's capacity to one model. Missing quantities remain null and undated sources stay explicit. <code>unverified_claim</code> remains unsubstantiated; an identity record is not a manufacturing quantity. Invalid or unavailable source content returns <code>atlas_unavailable</code>. Reconnect an existing MCP client to refresh its tool schema.</p></section>
 <section id="other-robots"><h2>Structured Other Robots</h2><p>Read the models, cases, providers, links, families and workflows with their sources and limitations. The same public snapshot serves the website, <code>GET /v1/atlases/other-robots</code> and MCP <code>get_atlas</code> with <code>{&quot;name&quot;:&quot;other-robots&quot;}</code>. Its version, export date, counts and content hash travel with the data.</p><p>The full snapshot is returned without search filters or pagination. The legacy <code>other-robots</code> table stays separate. A family-only case does not establish an exact model, and a conceptual workflow is not a deployment. An unavailable or invalid snapshot returns <code>atlas_unavailable</code>; reconnect an existing MCP client to refresh its schema.</p></section>
@@ -1677,7 +1650,7 @@ function bars(rows, label) {
 function reportPage(model) {
   const a = model.aggregates;
   const other = (k, what) => (k === 'other' ? `Other (${what} with fewer than ${a.min_cell} records, or not recorded)` : k);
-  const body = `${crumbs([['/', 'Why Humanoid?'], ['/reports/', 'Reports'], [null, 'Deployment records']])}
+  const body = `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, 'Deployment records']])}
 <article class="entity">
 <p class="kicker">Report · snapshot ${esc(String(model.projSnapshot).slice(0, 10))}</p>
 <h1>Robot deployment records</h1>
@@ -1736,7 +1709,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -1828,7 +1801,9 @@ export function buildPages(registry = readRegistry()) {
   { const etfPages = etfPagesFor(model); for (const path of etfArchivePaths()) files.set(`${path.slice(1)}index.html`, etfPages.get(path)()); }
   files.set('other-robots/index.html', otherRobotsCategory(model));
   for (const [f, html] of otherRobotsAtlasPages(model)) files.set(f, html);
-  files.set('reports/index.html', reportsCategory(model));
+  files.set('research/index.html', reportsCategory(model));
+  files.set('reports/index.html', reportsServicePage());
+  files.set('planner/index.html', plannerServicePage());
   for (const r of REPORTS) files.set(`${reportPath(r).slice(1)}index.html`, externalReportPage(r));
   files.set('subscribe/index.html', subscribePage(model));
   files.set('agents/index.html', agentsPage());
@@ -1844,7 +1819,7 @@ export function buildPages(registry = readRegistry()) {
   files.set('robots/index.html', redirectPage('/humanoids/', 'the humanoid robots'));
   files.set('companies/index.html', companiesIndex(model));
   files.set('reports/deployment-records/index.html', reportPage(model));
-  files.set('reports/verification/index.html', page({ title: 'Verification coverage baseline: November 2026 · Why Humanoid?', description: 'The first 25-model source review under Why Humanoid? Verification Standard v1.0, with per-attribute evidence coverage, source links and open questions.', path: '/reports/verification/', type: 'article', head: verificationHead(), body: `${crumbs([['/', 'Why Humanoid?'], ['/reports/', 'Reports'], [null, 'Verification coverage']])}<article class="entity"><h1>Verification coverage <em>November 2026</em></h1><p class="lede">An initial primary-source review of 25 selected humanoid models. This baseline makes the evidence gaps visible; it does not certify their performance.</p><p><a href="/method/#verification-standard">Read Verification Standard v1.0</a></p>${renderVerificationReport(read('data/verification/report-quarterly.json'), read('data/verification/audit-cohort.json'), VERIFICATION_ARCHIVES)}</article>` }));
+  files.set('reports/verification/index.html', page({ title: 'Verification coverage baseline: November 2026 · Why Humanoid?', description: 'The first 25-model source review under Why Humanoid? Verification Standard v1.0, with per-attribute evidence coverage, source links and open questions.', path: '/reports/verification/', type: 'article', head: verificationHead(), body: `${crumbs([['/', 'Why Humanoid?'], ['/research/', 'Research'], [null, 'Verification coverage']])}<article class="entity"><h1>Verification coverage <em>November 2026</em></h1><p class="lede">An initial primary-source review of 25 selected humanoid models. This baseline makes the evidence gaps visible; it does not certify their performance.</p><p><a href="/method/#verification-standard">Read Verification Standard v1.0</a></p>${renderVerificationReport(read('data/verification/report-quarterly.json'), read('data/verification/audit-cohort.json'), VERIFICATION_ARCHIVES)}</article>` }));
   files.set('method/index.html', methodPage(model));
   files.set('sitemap.xml', sitemap(model));
   files.set('404.html', notFound());
