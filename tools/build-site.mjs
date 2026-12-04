@@ -317,16 +317,16 @@ export function renderCategories(data) {
     <section class="paths-sec" id="paths" aria-labelledby="paths-h">
       <div class="cats-head"><h2 class="h2" id="paths-h">Two ways to <em>go further</em></h2><p class="lbl">Every category stays free to browse</p></div>
       <div class="paths">
-        <article class="path p-data"><p class="lbl hi">Full data access</p><h3>Use the evidence to make your own decisions.</h3>
+        <article class="path p-data"><p class="lbl hi">Planner · Do it yourself</p><h3>Your research, your plan, your agents.</h3>
           <p class="pp"><b>US$100</b> per year · billed annually · no free trial</p>
           <ul>${subscriptionBenefitsHtml()}</ul>
           <p class="pn">${SUBSCRIPTION_NOTE}</p>
-          <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/app/#subscribe">Subscribe for US$100 a year</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/subscribe/">What the subscription includes</a></p></article>
-        <article class="path p-rep"><p class="lbl hi">Custom company reports</p><h3>Our expertise, applied to your company’s decisions.</h3>
+          <p class="pa">${CHECKOUT_OPEN ? '<a class="btn primary" href="/planner/">Explore Planner</a>' : '<span class="soon">New subscriptions open soon</span>'} <a href="/planner/">What the subscription includes</a></p></article>
+        <article class="path p-rep"><p class="lbl hi">Reports · Let us do the research</p><h3>Your question, our analysis.</h3>
           <p class="pp"><b>US$1,000</b> per report · one-off payment · no subscription needed</p>
           <ul>${reportsList}</ul>
           <p class="pn">${escHtml(BEFORE_PAYMENT)} Not included in the subscription.</p>
-          <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/app/#reports">Request a report</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/subscribe/#reports">How reports work</a></p></article>
+          <p class="pa">${REPORTS_LIVE_OPEN ? '<a class="btn primary" href="/reports/">Explore Reports</a>' : '<span class="soon">Not available to order yet</span>'} <a href="/reports/#process">How reports work</a></p></article>
       </div>
     </section>
 ${renderExploreByTask()}

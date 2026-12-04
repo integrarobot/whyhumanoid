@@ -445,8 +445,8 @@ export function renderReportsAtlas(atlas, c) {
   const m = reportsModel(atlas);
   const n = atlas.counts;
   return `<header class="atlas-head rp-head">
-<p class="kicker">Category ${c.index} of ${c.total} · Reports${c.badge ?? ''}</p>
-<h1>Research Conclusions Atlas</h1>
+<p class="kicker">Category ${c.index} of ${c.total} · Research${c.badge ?? ''}</p>
+<h1>Research</h1>
 <p class="lede">${esc(atlas.question)}</p>
 <p class="ask">${n.reports} research reports on humanoid robots and physical AI, read claim by claim: what they forecast, where they agree, where they part, and which assumptions and definitions move the numbers.</p>
 <dl class="atlas-counts rp-counts">
@@ -496,7 +496,7 @@ ${head ? `<p class="rp-headline">${badge(head)} ${esc(head.statement)}</p>` : ''
     ['Original', `<a href="${esc(r.url)}" rel="noopener noreferrer">${esc(host(r.url))} ↗</a>`],
     ['Check', check],
   ])}</section>
-<section><h2>Coverage</h2><p>What this report says about each of the atlas’s seven questions. <a href="/reports/#coverage">Compare with the other reports</a>.</p>${covRow}</section>
+<section><h2>Coverage</h2><p>What this report says about each of the atlas’s seven questions. <a href="/research/#coverage">Compare with the other reports</a>.</p>${covRow}</section>
 <section><h2>Findings <span class="dim">(${fs.length}: ${fs.filter(verified).length} checked)</span></h2><p>Each finding as the report states it, with its passport. Figures cited from another publisher name the original estimator.</p></section>
 ${groups}
 <section><h2>Sources</h2><ul class="sources"><li><a href="${esc(r.url)}" rel="noopener noreferrer">${esc(r.url)}</a></li></ul></section>

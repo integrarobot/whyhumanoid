@@ -18,13 +18,13 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg('--base', 'http://localhost:8790').replace(/\/$/, '');
 const SHOTS = arg('--shots', null);
-const CATS = ['/humanoids/', '/deployments/', '/components/', '/integrators/', '/software/', '/simulators/', '/datasets/', '/benchmarks/', '/investment/', '/other-robots/', '/reports/'];
+const CATS = ['/humanoids/', '/deployments/', '/components/', '/integrators/', '/software/', '/simulators/', '/datasets/', '/benchmarks/', '/investment/', '/other-robots/', '/research/'];
 const VIEWPORTS = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], [1366, 900], [1600, 900]];
 // Each sample page with the h1 that proves it is the real page (not a 404 or a redirect stub).
 const PAGES = [
   ['/humanoids/', /^Humanoids$/], ['/deployments/', /^Deployments$/], ['/components/', /^Components$/], ['/integrators/', /^Integrators$/],
   ['/software/', /^Software$/], ['/simulators/', /^Robotics simulation lab$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Robotics Evaluation Atlas$/], ['/investment/', /^Investment$/],
-  ['/other-robots/', /^Other Robots$/], ['/reports/', /^Research Conclusions Atlas$/],
+  ['/other-robots/', /^Other Robots\. Automate today\. Build towards humanoids\.$/], ['/research/', /^Research$/],
   ['/humanoids/1x-neo-home-robot-1/', /NEO/], ['/companies/agility-robotics/', /^Agility Robotics$/], ['/deployments/agility-digit-gxo-spanx/', /GXO Logistics/],
   ['/components/cmp-tac-001/', /^DIGIT/], ['/method/', /^Why Humanoid\? Verification Standard v1\.0$/], ['/subscribe/', /subscription/i],
 ];
@@ -156,13 +156,13 @@ for (const [w, h] of [[390, 844], [1366, 900]]) {
     check(/Deployments/.test(await p.textContent('h1')), `${w}: menu -> Deployments`);
     await p.goBack({ waitUntil: 'networkidle' });
     check(new URL(p.url()).pathname === '/' && await p.evaluate(() => document.getElementById('cat-toggle').getAttribute('aria-expanded')) === 'false', `${w}: Back returns home with the menu closed`);
-    // The generated header: menu -> Reports -> Back.
+    // The generated header: menu -> Research -> Back.
     await p.goto(`${BASE}/method/`, { waitUntil: 'load' });
     await p.tap('header.top #cat-toggle');
-    await p.tap('header.top #cat-menu a[href="/reports/"]');
-    await p.waitForURL(/\/reports\/$/);
+    await p.tap('header.top #cat-menu a[href="/research/"]');
+    await p.waitForURL(/\/research\/$/);
     await p.goBack({ waitUntil: 'load' });
-    check(new URL(p.url()).pathname === '/method/', `${w}: generated header menu -> Reports -> Back to Method`);
+    check(new URL(p.url()).pathname === '/method/', `${w}: generated header menu -> Research -> Back to Method`);
     await p.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   }
   // Local search.

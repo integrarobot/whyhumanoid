@@ -225,11 +225,11 @@ expect(document.querySelector('#cta-h')?.getAttribute('href') === '#humanoids' &
   expect(Boolean(paths) && paths.compareDocumentPosition(document.getElementById('categories')) & 4, 'two paths block is not before the categories');
   const data = paths?.querySelector('.p-data')?.textContent ?? '', rep = paths?.querySelector('.p-rep')?.textContent ?? '';
   expect(/US\$100/.test(data) && /billed annually/.test(data) && /no free trial/.test(data) && /not include a personalised recommendation/.test(data), 'data path: price, billing or scope missing');
-  expect(data.includes('Deployment Planner') && !data.includes('Complete Components') && Boolean(paths?.querySelector('.p-data a[href="/deployment-planner/"]')), 'data path: subscription must offer the Planner rather than free Components');
+  expect(data.includes('Deployment Planner') && !data.includes('Complete Components') && Boolean(paths?.querySelector('.p-data a[href="/planner/"]')), 'data path: subscription must offer the Planner rather than free Components');
   // Reports: the exact wording before payment always; an order link only once live report sales are open.
   expect(/US\$1,000/.test(rep) && rep.includes(BEFORE_PAYMENT) && /Robot integration diagnostic/.test(rep) && /Industrial diversification report/.test(rep), 'reports path: price, names or the wording before payment missing');
   const orderLinks = [...(paths?.querySelectorAll('.p-rep a') ?? [])].filter((a) => /checkout|order|app\/#/.test(a.getAttribute('href'))).map((a) => a.getAttribute('href'));
-  expect(REPORTS_LIVE_OPEN ? JSON.stringify(orderLinks) === JSON.stringify(['/app/#reports']) : !orderLinks.length && /Not available to order yet/.test(rep), `reports path: order link ${JSON.stringify(orderLinks)} does not match the sales state`);
+  expect(REPORTS_LIVE_OPEN ? Boolean(paths?.querySelector('.p-rep a[href="/reports/"]')) : !orderLinks.length && /Not available to order yet/.test(rep), `reports path: order link ${JSON.stringify(orderLinks)} does not match the sales state`);
   expect(!/€/.test(document.body.textContent), 'a euro price is still on the page');
 }
 expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements still on the page');
@@ -240,7 +240,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   const cases = publicCases(publicRows);
   const depPage = new JSDOM(readFileSync(new URL('deployments/index.html', root), 'utf8'));
   expect(!document.getElementById('cuerpos') && !document.getElementById('bc'), 'retired height and mass chart still in the hero');
-  expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Reports', 'evolution carousel missing from the hero or out of order');
+  expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Research', 'evolution carousel missing from the hero or out of order');
   expect(document.querySelectorAll('.hero #evo-car .evo-slide').length === 7 && document.querySelectorAll('.hero #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
   expect(document.querySelector('#adoption .dv-grid')?.outerHTML === depPage.window.document.querySelector('#adoption .dv-grid')?.outerHTML, 'home and deployment adoption charts differ');
   for (const stage of ['op', 'pilot', 'unc', 'ann']) {
