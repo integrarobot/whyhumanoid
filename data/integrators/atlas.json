@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-03T17:15:00Z",
+ "snapshot": "2026-12-04T12:13:55.703Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -10618,7 +10618,7 @@
     "roles": "Humanoid system integrator; managed RaaS operator; field deployment and fleet support",
     "evidenced_location": "Brussels, Belgium (provider headquarters)",
     "service_coverage": "Benelux rollout focus stated by provider; Belgium is a documented pilot country only; service coverage is not confirmed for individual countries or sites.",
-    "humanoid_platforms": "AGIBOT G2 documented by Motion at deSter; Galbot S1 referenced from a stage demonstration; deployment of other advertised models is not established by the reviewed sources.",
+    "humanoid_platforms": "Customer-site pilot reported: AGIBOT G2 documented by Motion at deSter for initial training.\nPhysical demo: Galbot S1 referenced from a corroborated palletising demonstration in Helsinki, 19 November 2026.\nDeployment claims: Galbot S1 and Galaxea R1 Pro referenced in Motion1's own deployment statements (no confirmed customer site for either).",
     "services": "Task assessment; robot selection; task training; IT integration; safety assessment; operated fleet service; maintenance; leasing and insurance coordination",
     "sectors": "Manufacturing; warehouse and logistics",
     "humanoid_claim_status": "Explicit third-party humanoid integration and operation offering",
@@ -10629,11 +10629,11 @@
     "support": "Remote monitoring, maintenance and on-site support advertised; SLA and exclusions undisclosed",
     "delivery_model": "Managed RaaS with one monthly fee covering robot lease, software, insurance and maintenance; work scope is assessed per site",
     "pricing": "Monthly billing disclosed; amount, minimum term and contractual service levels undisclosed",
-    "source_urls": "https://motion.one/en\nhttps://motion.one/en/blog/motion-raises-2m-europe\nhttps://motion.one/en/blog/motion-os-platform-humanoid-deployment\nhttps://be.linkedin.com/company/motion-1-robotics\nhttps://www.extantia.com/stories/putting-humanoids-to-work-on-europes-factory-floors-why-we-invested-in-motion1",
-    "source_dates": "2026-08-27 funding and pilot announcement; 2026-11-21 Motion OS; current provider website and company update checked 2026-12-03",
-    "reviewed_at": "2026-12-03",
-    "verification": "Provider offer and pilot claims checked against primary sources. Extantia is an investor and repeats the August count. Customer confirmation and sustained production are unverified.",
-    "limitations": "Plant, dates and results of deSter routine operation are not disclosed. The five-pilot total cannot be reconciled site by site. Pilot lines and demonstrations do not establish production conversion.",
+    "source_urls": "https://motion.one/en\nhttps://motion.one/en/blog/motion-raises-2m-europe\nhttps://motion.one/en/blog/motion-os-platform-humanoid-deployment\nhttps://be.linkedin.com/company/motion-1-robotics\nhttps://www.extantia.com/stories/putting-humanoids-to-work-on-europes-factory-floors-why-we-invested-in-motion1\nhttps://kineticblocks.com/newsletter/industrial-renaissance-summit-slush\nhttps://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+    "source_dates": "2026-08-27 funding and pilot announcement; 2026-11-19 Galbot S1 demonstration; 2026-11-21 Motion OS; 2026-11-30 deSter pilot post. Website and deployment claims reviewed 2026-12-04.",
+    "reviewed_at": "2026-12-04",
+    "verification": "Website listings only in reviewed sources: UBTECH Cruzr S2, Unitree G1-D, Hexagon AEON, Humanoid HMND 01, Apptronik Apollo 2 and Boston Dynamics Atlas, all referenced without a documented Motion1 trial or deployment.\nAn event attendee corroborates the Galbot S1 demonstration. Motion1 reports the AGIBOT G2 pilot at deSter and claims deployments of Galbot S1 and Galaxea R1 Pro. Extantia is an investor and repeats the August pilot count. OEM agreements and model-specific Motion OS compatibility remain unverified.",
+    "limitations": "Plant, dates and results of deSter routine operation are not disclosed. The five-pilot total cannot be reconciled site by site. Pilot lines and demonstrations do not establish production conversion. The announced Galbot S1 shipment to a Belgian warehouse remains unconfirmed. Commercial availability, OEM support and sustained production are unverified for the listed platforms.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Explicit humanoid integration, managed RaaS, and training on a named customer line"
    },
@@ -10643,7 +10643,9 @@
     "https://motion.one/en/blog/motion-raises-2m-europe",
     "https://motion.one/en/blog/motion-os-platform-humanoid-deployment",
     "https://be.linkedin.com/company/motion-1-robotics",
-    "https://www.extantia.com/stories/putting-humanoids-to-work-on-europes-factory-floors-why-we-invested-in-motion1"
+    "https://www.extantia.com/stories/putting-humanoids-to-work-on-europes-factory-floors-why-we-invested-in-motion1",
+    "https://kineticblocks.com/newsletter/industrial-renaissance-summit-slush",
+    "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6"
    ],
    "projects": [
     "proj_motion1_belgian_pilot_cohort",
