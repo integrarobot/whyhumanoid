@@ -165,6 +165,11 @@ function origins(atlas) {
   return `<section class="atlas-sec" id="origins" aria-labelledby="origins-h">
 <div class="sec-h"><h2 id="origins-h">Origins and uses</h2>
 <p>Each resource sits in the lane of its recorded data origin. The shape marks what kind of resource it is. Use the filters to highlight resources by modality, body family or learning use; a dashed outline means the modality covers only a subset.</p></div>
+<div id="deployment-data-origins" class="lane-h">
+<h3>Data collected while robots work</h3>
+<p>Workplace records can tie a robot’s actions to failed attempts, interventions and accepted results. Human video records how people do the work. An instrumented gripper can add motion and gripper state, teleoperation records commanded actions on a specific robot, and simulation lets researchers vary conditions under a model.</p>
+<p><a href="https://www.xdof.ai/blog/abc-130k">Explore ABC-130K, an open teleoperation dataset</a> · <a href="/deployments/#deployment-data">See six examples of data collection and model updates</a></p>
+</div>
 <ul class="gl-legend" aria-label="Resource kinds">${legend}</ul>
 <div class="land ds-land">
 <div class="lanes">${lanes}</div>

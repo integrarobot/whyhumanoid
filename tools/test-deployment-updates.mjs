@@ -48,6 +48,26 @@ const RUN = 'imp_fixtureRun01';
 const state = (withheld = [], cases = [], run = RUN) => ({ import_run: run, at: AT, withheld_update_ids: withheld, under_review_deployment_ids: cases });
 const REVIEW = { ...emptyReviewState(), states: [state()] };
 
+test('field data pilot: six sourced examples and reciprocal public links', () => {
+  const documentAt = (path) => new JSDOM(readFileSync(new URL(path, root), 'utf8')).window.document;
+  const deployments = documentAt('deployments/index.html');
+  const block = deployments.querySelector('#deployment-data');
+  assert.ok(deployments.querySelector('.dc-jump a[href="#deployment-data"]'));
+  const examples = [...block.querySelectorAll('article')];
+  assert.deepEqual(examples.map(({ id }) => id), ['data-pilot-mecka', 'data-pilot-xdof', 'data-pilot-tesla', 'data-pilot-mind-rivian', 'data-pilot-xpeng', 'data-pilot-bmw-figure']);
+  for (const example of examples) {
+    assert.ok(example.querySelector('a[href^="https://"]'));
+    assert.equal(example.querySelectorAll('dd').length, 2);
+  }
+  for (const link of block.querySelectorAll('article a[href^="/deployments/"]')) {
+    assert.ok(documentAt(link.getAttribute('href').slice(1) + 'index.html').querySelector('h1'));
+  }
+  assert.equal(block.querySelectorAll('article a[href^="/deployments/"]').length, 2);
+  assert.ok(block.querySelector('a[href="/app/#planner"]'));
+  assert.ok(block.querySelector('a[href="/datasets/#deployment-data-origins"]'));
+  assert.ok(documentAt('datasets/index.html').querySelector('#deployment-data-origins a[href="/deployments/#deployment-data"]'));
+});
+
 test('snapshot: public projection of reviewed rows only, reproducible, receipts from the ledger only', () => {
   const snap = updatesFromExport(exportOf(), { exportedAt: AT, receipts: emptyReceipts(), reviewLedger: REVIEW, published });
   assert.equal(snap.counts.updates, 4, 'the draft is left out');

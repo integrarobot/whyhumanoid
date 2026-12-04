@@ -1,0 +1,16 @@
+.field-data { margin: 3rem 0; scroll-margin-top: 110px; }
+.field-data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.field-data-grid article {
+  min-width: 0;
+  border: 1px solid #444;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.field-data-grid h3 { margin: 0; }
+.field-data-grid dt { font-weight: 600; margin-top: .7rem; }
+.field-data-grid dd { margin: .25rem 0 0; }

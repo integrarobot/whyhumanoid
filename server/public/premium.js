@@ -3030,10 +3030,27 @@
     return `<h3>Actions</h3>${plAddForm('action', 'New action', '<label><span class="lbl">Due (optional)</span><input name="due" type="date"></label>')}<div class="pl-viewbar" role="group" aria-label="View">${views}</div>${filters}<p class="lbl" role="status">${actions.length} of ${plItems('action').length} actions shown</p>${content}` +
       `<h3>Milestones</h3>${plAddForm('milestone', 'New milestone', '<label><span class="lbl">Date (optional)</span><input name="due" type="date"></label>')}${ms.length ? `<ul class="pl-list">${ms.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus('milestone', i.status))}${i.due_on ? ' · ' + esc(plFmtDate(i.due_on)) : ''}</span></li>`).join('')}</ul>` : '<p class="db-empty">No milestones yet.</p>'}`;
   }
+  const PILOT_DATA_QUESTIONS = {
+    access: ['Access and export', 'Which robot logs, failed attempts and human corrections can our team access during the pilot? In what format can we export them, and what can we take with us if we change providers?'],
+    reuse: ['Training and reuse', 'Who can use raw records and derived data for training, evaluation or other customers? What approvals, retention limits and deletion terms apply, and what rights do we keep over task-specific improvements?'],
+    improvement: ['Measuring improvement', 'Which model version will use the pilot data, and how will we compare it with a baseline on the same task? For a repeatable task, agree the acceptance rule, sample size and interventions per 100 accepted cycles under comparable conditions.'],
+  };
+  const plPilotQuestionSource = (key) => 'Pilot data: ' + PILOT_DATA_QUESTIONS[key][0];
+  const plPilotQuestion = (key) => plItems('question').find((item) => item.data.asked_by === plPilotQuestionSource(key) || item.data.question === PILOT_DATA_QUESTIONS[key][1]);
+  function plPilotDataHtml() {
+    const questions = Object.entries(PILOT_DATA_QUESTIONS).map(([key, [title, prompt]]) => {
+      const saved = plPilotQuestion(key);
+      const button = saved
+        ? `<button type="button" class="btn ghost" data-edit="${esc(saved.id)}" aria-label="Edit ${esc(title.toLowerCase())} question">${saved.data.answer ? 'Open answer' : 'Add answer'}</button>`
+        : PL.view.case.archived ? '' : `<button type="button" class="btn ghost" data-pilot-question="${key}" aria-label="Save ${esc(title.toLowerCase())} question">Save to project</button>`;
+      return `<li><strong>${esc(title)}</strong><p>${esc(saved?.data.question ?? prompt)}</p>${button}</li>`;
+    }).join('');
+    return `<section id="pl-pilot-data" class="panel" aria-labelledby="pl-pilot-data-title"><h3 id="pl-pilot-data-title">Pilot data and model improvements</h3><p>Use these questions to compare offers and record what your team agrees with the provider. Saved questions belong to this project.</p><ul class="pl-list">${questions}</ul><p><a href="/deployments/#deployment-data">See the deployment evidence</a></p></section>`;
+  }
   function plPilotHtml() {
     const p = plItems('pilot')[0];
     const pilot = p ? `<form id="pl-pilot" class="pl-form panel" novalidate><p class="lbl">${esc(PL_ORIGIN[p.origin])}</p>${plFormHtml('pilot', p)}</form>` : '<p>No pilot yet.</p><button type="button" class="btn" id="pl-pilot-new">Define a pilot</button>';
-    return `<h3>Pilot</h3>${pilot}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
+    return `<h3>Pilot</h3>${pilot}${plPilotDataHtml()}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
   }
   function plHistoryHtml() {
     const v = PL.view, open = v.planner.active;
@@ -3198,6 +3215,23 @@
       const form = $('pl-pilot');
       if (form) { const p = plItems('pilot')[0]; plWireForm(form, () => plLater('item:' + p.id, caseId, `/items/${p.id}`, plCollect(form, 'pilot', p))); }
       $('pl-pilot-new')?.addEventListener('click', async () => { const it = await plAdd(caseId, 'pilot', {}); if (it && plActive(caseId)) plRenderTab(); });
+      const buttons = [...panel.querySelectorAll('[data-pilot-question]')];
+      for (const button of buttons) button.addEventListener('click', async () => {
+        if (!plActive(caseId)) return;
+        for (const other of buttons) other.disabled = true;
+        await plCase(caseId).queue;
+        if (!plActive(caseId) || parseHash()?.tab !== 'pilot') return;
+        const key = button.dataset.pilotQuestion;
+        const saved = plPilotQuestion(key);
+        const result = saved ? null : await plSend(caseId, '/items', {
+          kind: 'question', data: { question: PILOT_DATA_QUESTIONS[key][1], asked_by: plPilotQuestionSource(key) },
+        }, { key: `pilot-question:${key}` });
+        for (const other of buttons) other.disabled = false;
+        const item = saved ?? result?.data.item;
+        if (!item || !plActive(caseId) || parseHash()?.tab !== 'pilot') return;
+        await plRenderTab();
+        panel.querySelector(`#pl-pilot-data [data-edit="${item.id}"]`)?.focus();
+      });
     }
     if (tab === 'history') {
       const out = $('pl-rel-out');
