@@ -35,7 +35,9 @@ test('the published history: the 1 Dec 2026 cut and the 2 Dec 2026 two-fund arch
   assert.equal(FROZEN.schema1.sha256, '2a32b6a6a3d8352c09996d80fe0a7a6e42c3af273a348d32a02242b623de94ab');
   assert.deepEqual(immutabilityProblems().problems, []);
   const h = readHistory();
-  assert.deepEqual(h.map((c) => c.as_of), ['2026-12-01']);
+  assert.deepEqual(h.map((c) => c.as_of), ['2026-12-01', '2026-12-02']);
+  assert.equal(h[1].sha256, sha256(read('data/investment/etf-overlap/2026-12-02.json')));
+  assert.equal(h[1].sha256, '67af07d3825f4347f5507f3936071134abd721c0a135c9745177302d5c30c5ef');
   assert.equal(readActiveEtf2().x.as_of, h.at(-1).as_of, 'the newest listed cut is the active view');
 });
 
@@ -239,7 +241,7 @@ test('the builder writes through the same rules: no rewrite of a published date,
 });
 
 test('immutability against a base: a changed, moved or removed cut, a changed archive or a backdated entry fails', () => {
-  const files = new Map([['data/investment/etf-overlap.json', read('data/investment/etf-overlap.json')], ['data/investment/etf-overlap/index.json', read('data/investment/etf-overlap/index.json')], ['data/investment/etf-overlap/2026-12-01.json', read('data/investment/etf-overlap/2026-12-01.json')]]);
+  const files = new Map([['data/investment/etf-overlap.json', read('data/investment/etf-overlap.json')], ['data/investment/etf-overlap/index.json', read('data/investment/etf-overlap/index.json')], ['data/investment/etf-overlap/2026-12-01.json', read('data/investment/etf-overlap/2026-12-01.json')], ['data/investment/etf-overlap/2026-12-02.json', read('data/investment/etf-overlap/2026-12-02.json')]]);
   const base = (m) => (path) => (m.has(path) ? m.get(path) : null);
   assert.deepEqual(immutabilityProblems({ base: 'fake', readBase: base(files) }).problems, []);
   const edited = new Map(files);
@@ -250,7 +252,8 @@ test('immutability against a base: a changed, moved or removed cut, a changed ar
   assert.match(immutabilityProblems({ base: 'fake', readBase: base(archive) }).problems.join('\n'), /etf-overlap\.json differs from fake/);
   const later = new Map(files);
   later.set('data/investment/etf-overlap/index.json', `${JSON.stringify({ schema_version: 1, snapshots: [...JSON.parse(files.get('data/investment/etf-overlap/index.json')).snapshots, { as_of: '2026-12-08', file: '2026-12-08.json', sha256: 'a'.repeat(64) }] }, null, 2)}\n`);
-  assert.match(immutabilityProblems({ base: 'fake', readBase: base(later) }).problems.join('\n'), /entry 2 \(2026-12-08\) of fake was changed, moved or removed/);
+  const n = JSON.parse(files.get('data/investment/etf-overlap/index.json')).snapshots.length + 1;
+  assert.match(immutabilityProblems({ base: 'fake', readBase: base(later) }).problems.join('\n'), new RegExp(`entry ${n} \\(2026-12-08\\) of fake was changed, moved or removed`));
 });
 
 test('change between consecutive cuts: exact u per pair and per fund role, with the securities that entered or left', () => {
