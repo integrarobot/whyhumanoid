@@ -176,7 +176,7 @@ export function renderHomeAdoption(cases, companies, snapshot) {
   return renderAdoptionSummary(cases, { home: true, snapshot, table });
 }
 
-export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', offersPath = null }) {
+export function renderDeploymentsCategory({ cases, records, organisations, links, offer, head, snapshot, safety = '', whatChanged = '', programmes = '', dataPilot = '', offersPath = null }) {
   const byStatus = statusCounts(cases.filter((c) => c.status.dated));
   const operation = deploymentOperationCases(cases, snapshot);
   const sectors = sectorCounts(cases);
@@ -187,9 +187,9 @@ export function renderDeploymentsCategory({ cases, records, organisations, links
   return `${head}
 <p class="lede-2">We bring together <b>${records} evidence records</b> covering <b>${cases.length} deployment cases</b> at ${organisations ?? 'many'} organisations. Several evidence records may describe the same case, from an announcement to a trial or operational use. Each case shows its current status: the one stated by its most recent dated report.</p>
 <p class="caveat">These cases offer a view of adoption; they do not cover the whole market. Reports are claims as their sources state them, not facts we have verified. Robot numbers are rarely disclosed, so we do not estimate a total fleet. Open a case for its public summary and sources, or <a href="/subscribe/">subscribe</a> to explore the full task, site, timeline and reported results. Definitions: <a href="/method/#deployments">method</a>.</p>
-<nav class="views dc-jump" aria-label="On this page">${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
+<nav class="views dc-jump" aria-label="On this page">${programmes ? '<a href="#programmes">Programme matrix</a>' : ''}${dataPilot ? '<a href="#deployment-data">Data collection and model updates</a>' : ''}${whatChanged ? '<a href="#what-changed">What changed</a>' : ''}<a href="#cases">Browse all ${cases.length} cases</a><a href="#agente">The AGENTE framework</a>${safety ? '<a href="#safety">Safety and standards</a>' : ''}<a href="#economics">Economics and ROI calculator</a><a href="#adoption">Adoption at a glance</a><a href="#offer">Subscription and reports</a></nav>
 ${programmes}
-${offer}
+${dataPilot ? `${dataPilot}\n` : ''}${offer}
 ${renderAdoptionSummary(cases)}
 ${renderHomeDeploymentOperation(operation)}
 ${renderOperationCaseLists(operation)}

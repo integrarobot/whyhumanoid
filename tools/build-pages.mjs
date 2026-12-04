@@ -41,6 +41,7 @@ import { componentsModel, renderComponentsCategory, renderProductPage, robotComp
 import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
+import { renderDeploymentDataPilot } from './deployment-data-pilot-view.mjs';
 import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
@@ -967,10 +968,11 @@ function deploymentsCategory(model) {
     head: categoryHead(c, model), offer: offerHtml({ heading: 'Go further with Deployments', id: 'offer' }), safety: renderSafetySection(safetySnapshot()),
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
+    dataPilot: renderDeploymentDataPilot(model.cases),
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
-    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
+    title: 'Deployments: every robot deployment case, with status and sources · Why Humanoid?', head: `<link rel="stylesheet" href="/assets/deployment-programs.css?v=${assetVersion('assets/deployment-programs.css')}">${deploymentsHead()}<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n<link rel="stylesheet" href="/assets/deployment-data-pilot.css?v=${assetVersion('assets/deployment-data-pilot.css')}">\n<link rel="stylesheet" href="/assets/agente.css?v=${assetVersion('assets/agente.css')}">\n${safetySnapshot() ? safetyHead() : ''}${economicsHead()}${historySnapshot() ? historyHead() : ''}`, tail: `<script src="/assets/deployment-programs.js?v=${assetVersion('assets/deployment-programs.js')}" defer></script>${deploymentsTail()}${economicsTail()}${historySnapshot() ? historyTail() : ''}`,
   });
 }
 function casePages(model) {
