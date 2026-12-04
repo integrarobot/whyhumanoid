@@ -26,7 +26,7 @@ test('Goldman Sachs finds its report first and its checked findings, with canoni
   const body = await get('q=Goldman+Sachs');
   assert.equal(body.scope, 'preview');
   const top = body.results[0];
-  assert.deepEqual([top.category, top.category_title, top.id, top.link], ['reports', 'Reports', GS.id, `/reports/${GS.slug}/`]);
+  assert.deepEqual([top.category, top.category_title, top.id, top.link], ['reports', 'Research', GS.id, `/reports/${GS.slug}/`]);
   assert.equal(top.title, GS.title);
   assert.match(top.subtitle, /^Goldman Sachs Equity Research · 2024-01-08/);
   const findings = body.results.filter((r) => r.category === 'reports' && r.id !== GS.id);

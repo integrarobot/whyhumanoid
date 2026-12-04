@@ -376,7 +376,7 @@ function homeMetrics() {
     ['investment', 'Listed companies', counts.investment, '/investment/'],
     ['integrators', 'Integrators', counts.integrators, '/integrators/'],
     ['benchmarks', 'Benchmarks', counts.benchmarks, '/benchmarks/'],
-    ['reports', 'External research reports', counts.reports, '/reports/'],
+    ['reports', 'External research reports', counts.reports, '/research/'],
     ['visits', 'Website visits (30 days)', visitSnapshot.visits],
     ['subscribers', 'Paid subscribers', PAID_SUBSCRIBERS],
     ['completed-reports', 'Client reports completed', COMPLETED_REPORTS],

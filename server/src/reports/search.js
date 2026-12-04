@@ -11,7 +11,7 @@
 import atlas from '../../../data/reports/atlas.json' with { type: 'json' };
 import { norm } from '../search/normalize.js';
 
-export const REPORTS_CATEGORY = Object.freeze({ id: 'reports', title: 'Reports' });
+export const REPORTS_CATEGORY = Object.freeze({ id: 'reports', title: 'Research' });
 
 const themeLabel = new Map((atlas.vocabulary?.themes ?? []).map((t) => [t.key, t.label]));
 const kindLabel = atlas.vocabulary?.kinds ?? {};

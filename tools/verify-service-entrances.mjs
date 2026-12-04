@@ -62,6 +62,8 @@ try {
   check(page.url().endsWith('/app/#reports'), 'Reports enters the existing report account');
   await page.goto(base + '/reports/#theme-market'); await page.waitForURL('**/research/#theme-market');
   check(true, 'Existing research-index anchors retain their destination');
+  await page.goto(base + '/reports/?f=ms-china-ambiguous'); await page.waitForURL('**/research/?f=ms-china-ambiguous');
+  check(true, 'Existing shared finding URLs retain their Research destination');
   await page.goto(base + '/reports/#process'); check(page.url().endsWith('/reports/#process'), 'New report-service anchors stay on the service page');
   check(writes.length === 0, 'Browsing and entry links make no business writes');
   check(errors.length === 0, 'No browser script errors');
