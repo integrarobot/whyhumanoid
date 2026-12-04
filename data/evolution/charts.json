@@ -3548,8 +3548,8 @@
   },
   {
    "id": "reports",
-   "label": "Reports",
-   "path": "/reports/",
+   "label": "Research",
+   "path": "/research/",
    "type": "scatter",
    "title": "Annual humanoid shipments, as each report published them",
    "subtitle": "9 original estimates from 3 publishers, revealed in order of publication. Past-year estimates and forecasts drawn apart; points never joined.",

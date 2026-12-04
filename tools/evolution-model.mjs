@@ -482,7 +482,7 @@ function reports(atlas, review) {
   const xs = points.map((p) => p.x);
   const repDates = points.map((p) => p.reveal).sort();
   return {
-    id: 'reports', label: 'Reports', path: '/reports/', type: 'scatter',
+    id: 'reports', label: 'Research', path: '/research/', type: 'scatter',
     title: 'Annual humanoid shipments, as each report published them',
     subtitle: `${points.length} original estimates from ${series.length} publishers, revealed in order of publication. Past-year estimates and forecasts drawn apart; points never joined.`,
     meaning: r.meaning, unit: 'units per year (log scale)', precision: 'month',

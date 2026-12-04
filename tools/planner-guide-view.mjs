@@ -14,7 +14,9 @@ const plannerSteps = {
 export function renderPlannerGuide({ price, beforePayment, pdfVersion }) {
   return `<article class="entity planner-guide">
 <header class="planner-hero">
+<p class="kicker">Planner guide and fictional demo</p>
 <h1>Deployment Planner</h1>
+<p><a href="/planner/">Planner subscription and account access →</a></p>
 <p class="lede">Decide what to automate, what it will take to deploy and what the first pilot must prove.</p>
 <p>A private workspace for anyone leading a robot deployment, from the operator or site team to an integrator running a client project. Start with one task and take it through to a plan with costs, owners and acceptance criteria.</p>
 <p class="planner-actions"><a class="planner-primary" href="/app/#planner">Start a case for free</a><a href="#planner-example">Try the palletising demo</a><a href="${DEMO_PDF_PATH}?v=${pdfVersion}">Sample Custom Report (PDF)</a></p>
@@ -37,11 +39,11 @@ ${renderAgenteOverview(plannerSteps)}
 <h2>Start free and open the plan when you need it</h2>
 <div class="planner-access">
 <div><h3>Free private case</h3><p>Sign in by email and add context, tasks, requirements and evidence. Keep unknowns open and return when you have more information. You can write in English or Spanish.</p></div>
-<div><h3>Full planning workspace</h3><p>With the <a href="/subscribe/#data">data subscription</a> at ${price}, manage options, economics, actions and milestones in list, board or timeline views. Record pilot progress and decisions, and export your plan.</p></div>
+<div><h3>Full planning workspace</h3><p>With the <a href="/planner/#included">data subscription</a> at ${price}, manage options, economics, actions and milestones in list, board or timeline views. Record pilot progress and decisions, and export your plan.</p></div>
 </div>
 <aside class="planner-report">
 <h3>Custom Report and populated Planner</h3>
-<p>Request a <a href="/subscribe/#report-humanoid-adoption-assessment">Robot integration diagnostic</a> from the same case. Choose a business, technical or mixed audience. You receive a private PDF with priorities, alternatives, preparation, economics and a first pilot proposal. The same release opens and populates your Planner, which you can continue to edit while keeping the issued report and its scope on record.</p>
+<p>Request a <a href="/reports/#report-humanoid-adoption-assessment">Robot integration diagnostic</a> from the same case. Choose a business, technical or mixed audience. You receive a private PDF with priorities, alternatives, preparation, economics and a first pilot proposal. The same release opens and populates your Planner, which you can continue to edit while keeping the issued report and its scope on record.</p>
 <p>${beforePayment}</p>
 </aside>
 </section>

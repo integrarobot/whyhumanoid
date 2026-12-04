@@ -66,7 +66,7 @@ for (const need of ['/', '/method/', '/agents/', '/subscribe/', 'https://integra
 check(Boolean(await page.$('#contact')), 'about: the legacy #contact section remains reachable');
 const text = await page.textContent('main');
 check(!/\$|US\$|USD|€|\d{2,}/.test(text), `about: no prices or counts (${(text.match(/\$|US\$|USD|€|\d{2,}/) || [''])[0]})`);
-for (const word of ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Datasets', 'Benchmarks', 'Investment', 'Other robots', 'Reports']) check(text.includes(word), `about: covers ${word}`);
+for (const word of ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Software', 'Datasets', 'Benchmarks', 'Investment', 'Other robots', 'Research']) check(text.includes(word), `about: covers ${word}`);
 await page.click('nav.crumbs a[href="/"]');
 await page.waitForURL(`${BASE}/`);
 check(true, 'about: the breadcrumb returns home');

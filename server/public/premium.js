@@ -147,7 +147,7 @@
     }).join('') +
       // Reports (27 Nov 2026) is a free category that is not a table: it is browsed and searched here through the
       // global search, which indexes the reviewed public atlas, and read in full on its public pages.
-      `<div class="grp"><span class="lbl">Research</span><a href="#search?category=reports"${state.current === 'reports' ? ' aria-current="true"' : ''}>Reports: search reports and findings</a><a href="https://whyhumanoid.com/reports/" target="_blank" rel="noopener noreferrer">Research Conclusions Atlas ↗</a></div>`;
+      `<div class="grp"><span class="lbl">Research</span><a href="#search?category=reports"${state.current === 'reports' ? ' aria-current="true"' : ''}>Research: search reports and findings</a><a href="https://whyhumanoid.com/research/" target="_blank" rel="noopener noreferrer">Research Conclusions Atlas ↗</a></div>`;
   }
 
   // Rows: every row for a subscriber (paged API); otherwise the public rows (free tabs in full, Deployments and

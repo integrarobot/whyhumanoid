@@ -85,7 +85,7 @@ export const CATEGORIES = Object.freeze([
   {
     // Not imported into the backend: the Reports tab of the workbook plus a reviewed mapping of findings, published as the
     // Research Conclusions Atlas (data/reports/atlas.json, tools/export-reports.mjs), and Why Humanoid?'s own analyses.
-    id: 'reports', label: 'Reports', path: '/reports/', access: 'free', datasets: [], source: 'data/reports/atlas.json',
+    id: 'reports', label: 'Research', path: '/research/', access: 'free', datasets: [], source: 'data/reports/atlas.json',
     summary: 'What research reports on humanoid robots agree on, where they diverge, and which assumptions drive their numbers.',
     gap: 'Findings are checked claim by claim against each original. Some are still pending, and two originals could not be reached for review; those findings are listed but not drawn.',
   },

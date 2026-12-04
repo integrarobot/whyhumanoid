@@ -17,7 +17,7 @@ const src = evolutionSources();
 const chart = (id) => doc.charts.find((c) => c.id === id);
 
 test('seven charts, in the required order, rotating every 10 seconds, up to date', () => {
-  assert.deepEqual(doc.charts.map((c) => c.label), ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Datasets', 'Benchmarks', 'Reports']);
+  assert.deepEqual(doc.charts.map((c) => c.label), ['Humanoids', 'Deployments', 'Components', 'Integrators', 'Datasets', 'Benchmarks', 'Research']);
   assert.equal(doc.rotation_seconds, 10);
   assert.deepEqual(JSON.parse(JSON.stringify(buildEvolution(src))), doc);
 });
@@ -212,7 +212,7 @@ test('no paid or non-public field in the chart data or the pages', () => {
   }
   for (const id of new Set(src.deployments.rows.map((r) => r.deployment_id))) assert.ok(!text.includes(id), 'deployment id published');
   assert.doesNotMatch(text, /docs\.google|drive\.google|spreadsheets/i);
-  for (const p of ['index.html', 'humanoids/index.html', 'deployments/index.html', 'components/index.html', 'integrators/index.html', 'datasets/index.html', 'benchmarks/index.html', 'reports/index.html']) {
+  for (const p of ['index.html', 'humanoids/index.html', 'deployments/index.html', 'components/index.html', 'integrators/index.html', 'datasets/index.html', 'benchmarks/index.html', 'research/index.html']) {
     const html = read(p);
     assert.equal((html.match(/class="evo-chart /g) ?? []).length, p === 'index.html' ? 7 : p === 'benchmarks/index.html' ? 2 : 1, p);
   }
@@ -221,7 +221,7 @@ test('no paid or non-public field in the chart data or the pages', () => {
 test('every chart has a real date range and every page renders it (no NaN or undefined dates)', () => {
   const doc = JSON.parse(read('data/evolution/charts.json'));
   for (const c of doc.charts) for (const k of ['start', 'end']) assert.match(String(c.domain[k]), /^\d{4}-\d{2}-\d{2}$/, `${c.id} domain.${k}`);
-  for (const p of ['index.html', 'humanoids/index.html', 'deployments/index.html', 'components/index.html', 'integrators/index.html', 'datasets/index.html', 'benchmarks/index.html', 'reports/index.html']) {
+  for (const p of ['index.html', 'humanoids/index.html', 'deployments/index.html', 'components/index.html', 'integrators/index.html', 'datasets/index.html', 'benchmarks/index.html', 'research/index.html']) {
     const html = read(p);
     assert.doesNotMatch(html, /data-t[01]="NaN"|data-map="[^"]*NaN|aria-valuetext="[^"]*undefined|<b>0 undefined/, p);
   }

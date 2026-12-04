@@ -201,7 +201,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // or touch with a shareable address, Escape returns focus, a coverage cell filters the table, a shared address
   // reopens the passport, and every report page answers with its passports.
   {
-    await page.goto(`${BASE}/reports/`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}/research/`, { waitUntil: 'networkidle' });
     const rs = await page.evaluate(() => ({ rows: document.querySelectorAll('.rp-ft tbody tr').length, filters: !document.getElementById('rp-filters').hidden, themes: document.querySelectorAll('.rp-theme').length, marks: document.querySelectorAll('svg.rp-svg a.mk').length, overflow: document.documentElement.scrollWidth - window.innerWidth }));
     check(rs.rows === REPORTS.findings.length && rs.filters && rs.themes === REPORTS.vocabulary.themes.length && rs.marks > 20 && rs.overflow <= 1, `${label} reports: ${REPORTS.findings.length} findings, ${REPORTS.vocabulary.themes.length} themes, charts drawn, filters on, no horizontal scroll (${JSON.stringify(rs)})`);
     const mark = page.locator('#chart-shipments a.mk[data-f="bofa-ship-2035"]');
@@ -215,7 +215,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
     await page.click('.rp-cov a[data-report="RPT-006"][data-theme="work"]');
     const fl = await page.evaluate(() => ({ shown: [...document.querySelectorAll('.rp-ft tbody tr')].filter((tr) => !tr.hidden).map((tr) => tr.dataset.report + '/' + tr.dataset.theme), url: location.search }));
     check(fl.shown.length === REPORTS.findings.filter((f) => f.report === 'RPT-006' && f.theme === 'work').length && fl.shown.every((x) => x === 'RPT-006/work') && /report=RPT-006/.test(fl.url), `${label} reports: a coverage cell filters the table to its report and theme (${fl.shown.length} rows)`);
-    await page.goto(`${BASE}/reports/?f=ms-china-ambiguous`, { waitUntil: 'networkidle' });
+    await page.goto(`${BASE}/research/?f=ms-china-ambiguous`, { waitUntil: 'networkidle' });
     await page.waitForSelector('#rp-panel:not([hidden]) .fp');
     check(/Withheld/.test(await page.textContent('#rp-panel')), `${label} reports: a shared address reopens a passport; the ambiguous figure says it is withheld`);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${label}_reports_passport.png` });
@@ -261,7 +261,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // The hero's featured chart (24 Nov 2026): the seven evolution charts in rotation (tools/verify-evolution.mjs tests
   // the rotation itself); the adoption explorer below keeps its filters and case panel.
   check(await page.isVisible('.hero #evo-car .evo-slide.on .evo-chart'), `${label} home: evolution carousel in the hero`);
-  check((await page.$$eval('.hero #evo-car [role="tab"]', (xs) => xs.map((x) => x.textContent))).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Reports', `${label} home: the seven evolution charts in order`);
+  check((await page.$$eval('.hero #evo-car [role="tab"]', (xs) => xs.map((x) => x.textContent))).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Research', `${label} home: the seven evolution charts in order`);
   check(!(await page.$('.hero .adopt-hero')), `${label} home: the static adoption figure is gone from the hero`);
   const auto = await page.$('#adoption .adopt-filters button[data-fam="automotive"]');
   if (auto) {
