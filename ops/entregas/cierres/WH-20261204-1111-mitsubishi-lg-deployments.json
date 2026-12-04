@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261204-1111-mitsubishi-lg-deployments",
+  "tarea": "Sincronizar Mitsubishi Estate y LG CLOiD desde el maestro y verificar Deployments en web y API",
+  "origen": "Javier",
+  "fecha": "2026-12-04T11:11:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas tres evidencias de dos pruebas: Mitsubishi Estate en Tokio y LG CLOiD en Clarksville. LG queda enlazada a su ficha de empresa existente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Mitsubishi Estate en Deployments",
+      "url": "https://whyhumanoid.com/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/"
+    },
+    {
+      "etiqueta": "LG CLOiD en Deployments",
+      "url": "https://whyhumanoid.com/deployments/lg-cloid-clarksville-laundry-poc/"
+    },
+    {
+      "etiqueta": "API pública de Deployments",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/610"
+    }
+  ],
+  "despliegue": [
+    "CI 47311211810 y Pages 47313146533 completadas correctamente. Importación de producción 47313304479 completada correctamente."
+  ],
+  "verificaciones": [
+    "Web y API coinciden en los 278 registros públicos. Ambas fichas están en el índice, conservan sus fuentes y figuran como pruebas. La búsqueda devuelve una evidencia para Mitsubishi Estate y dos para LG. Las 275 evidencias anteriores se conservaron."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la sincronización comprobada."
+}
