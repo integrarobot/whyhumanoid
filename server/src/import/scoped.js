@@ -27,6 +27,7 @@ import { publicProjection } from '../public/projection.js';
 import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
+import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { updateProblems } from '../deployments/updates.js';
 import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
@@ -43,6 +44,9 @@ export const COMPONENT_DATASETS = ['hardware', 'component-software'];
 // The evaluation catalogue and its observations are one import scope: validating a replacement against an old half
 // could accept a snapshot that never existed in the workbook. Datasets is read from D1 only to validate both-way links.
 export const BENCHMARK_DATASETS = ['benchmarks', 'benchmark-results'];
+// The learning-data catalogue and its measurements are replaced together. Links are checked against the
+// currently served benchmarks, without importing unrelated workbook changes or Components.
+export const DATA_ATLAS_DATASETS = ['datasets', 'dataset-metrics'];
 // Since 30 Nov 2026 the two optional tabs next to Components (server/src/components/links.js): the mechanical
 // classification and the component-robot relations. Each replaces only its own rows, checked against the Components
 // catalogue (D1, or the incoming rows when Components is in the same import) and the reviewed Humanoids catalogue.
@@ -59,7 +63,7 @@ export const DIRECTORY_DATASETS = ['software', 'other-robots'];
 // are validated against the Deployments rows D1 serves. The revisions of those rows are stored (the baseline on the
 // first run) and each new reviewed product update gets its publication receipt, in the same batch.
 export const HISTORY_DATASETS = ['deployment-updates'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS, ...DATA_ATLAS_DATASETS];
 // Tabs a scoped import reads besides the tabs it replaces: the Deployments tab, for the record hashes only.
 export const extraReadTabs = (datasets) => (datasets?.includes('deployment-updates') ? ['Deployments'] : []);
 const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
@@ -80,6 +84,7 @@ export function validScopedDatasets(datasets, componentIds = null, benchmarkIds 
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
     && (!datasets.some((id) => HISTORY_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
+    && (!datasets.some((id) => DATA_ATLAS_DATASETS.includes(id)) || DATA_ATLAS_DATASETS.every((id) => datasets.includes(id)))
     && validComponentIds(datasets, componentIds)
     && validBenchmarkIds(datasets, componentIds, benchmarkIds);
 }
@@ -216,9 +221,16 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   // 1b. Evaluation Atlas: use the full import's cross-table validation before planning any row/search writes. Only the
   // two incoming tabs are replaced. Dataset links are checked against the currently served D1 catalogue, so a scoped
   // import cannot publish a dangling or one-way link by reading unrelated workbook changes that it will not import.
-  if (ids.some((id) => BENCHMARK_DATASETS.includes(id))) {
+  if (ids.some((id) => BENCHMARK_DATASETS.includes(id) || DATA_ATLAS_DATASETS.includes(id))) {
     const problems = atlasProblems(await customer('benchmarks'), await customer('benchmark-results'), await customer('datasets'));
     if (problems.length) return fail(`Benchmarks: ${first(problems)}`);
+  }
+
+  if (ids.some((id) => DATA_ATLAS_DATASETS.includes(id))) {
+    const problems = dataAtlasProblems(await customer('datasets'), await customer('dataset-metrics'), {
+      benchmarkIds: (await customer('benchmarks')).map((b) => b.benchmark_id),
+    });
+    if (problems.length) return fail(`Datasets: ${first(problems)}`);
   }
 
   // 1c. Components: the product table and the related software are validated together, as in the full import

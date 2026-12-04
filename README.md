@@ -75,6 +75,8 @@ See `ops/software-profiles.md` for the public contract and publication sequence.
 The API and MCP serve the Software directory from D1: publish it with the import workflow's `software` scope, or
 `software-benchmarks` when the Benchmarks tabs change in the same batch (dry run first), never a full import while
 Components is published by id.
+`datasets` imports Datasets and Dataset Metrics as one scope, with a dry run first. It validates metric foreign keys, parent resources and both directions of benchmark links against D1, while preserving all unrelated rows, search documents and Components. Both tabs are required; neither may be imported alone. Deploy the Worker that accepts this scope before running the workflow.
+
 Both `benchmarks` and `software-benchmarks` accept an optional `benchmark_ids` input (1 to 50 distinct ids): only
 those benchmarks and their results are taken from the workbook, and every other benchmark and result stays as D1 holds
 it, so one reviewed batch can be published while another one is still being reviewed in the same tabs.
