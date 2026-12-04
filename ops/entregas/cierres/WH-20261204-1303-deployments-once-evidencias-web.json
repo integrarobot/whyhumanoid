@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261204-1303-deployments-once-evidencias-web",
+  "tarea": "Sincronizar las once evidencias nuevas y comprobar la web de Why Humanoid?.",
+  "origen": "Javier",
+  "fecha": "2026-12-04T13:03:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Once evidencias publicadas en cuatro casos; 289 evidencias y 169 casos. Conservadas las 278 filas públicas anteriores y actualizadas dos notas privadas.",
+    "Ajustado el control de datos reservados para reconocer nombres ya públicos sin distinguir mayúsculas; prueba de fuga sintética superada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Publicación PR 614",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/614"
+    }
+  ],
+  "despliegue": [
+    "PR 614 fusionado en 56a29fe6c856; CI 47327772204 y Pages 47329757244 correctos. Importación acotada 47330123219, HTTP 200, cero avisos y cero bajas."
+  ],
+  "verificaciones": [
+    "289 filas, 47 columnas y 11.635 valores no vacíos: auditoría de importación sin diferencias. Web, API y MCP: 289 filas y 5.202 celdas públicas coincidentes.",
+    "Cuatro páginas a 390, 768 y 1440 px, con y sin JavaScript: 24 comprobaciones correctas; fuentes y buscador comprobados.",
+    "Relaciones: 109 registros a modelo, 30 a familia, 138 solo a fabricante y 12 sin fabricante resuelto; 277 organizaciones enlazadas y 12 sin resolver. Sin cambio de criterio de atribución."
+  ],
+  "pendientes": [
+    "La aplicación completa se comprobó localmente. No se verificó una sesión real de suscriptor en producción."
+  ],
+  "siguiente_accion": "Codex mantiene el seguimiento semanal existente; este lote queda publicado y comprobado."
+}
