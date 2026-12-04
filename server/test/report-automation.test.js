@@ -125,12 +125,44 @@ test('the same paid job receives actionable quote repair feedback and then deliv
  const bad=structuredClone(content);bad.claims[0].quote='The Example robot is a research platform.';
  const provider=createScriptedProvider((input,call)=>{
   if(call===1)return research;if(call===2)return mockAnswer(bad);
-  if(call===3){const brief=JSON.parse(input.input);assert.equal(brief.previous_errors[0].field,'claims[0].quote');assert.equal(brief.previous_errors[0].problem,'must_be_verbatim_from_retrieved_source');assert.equal(input.text.format.schema.properties.claims.items.properties.source_id.enum[0],'S1');return mockAnswer(content);}
+  if(call===3){const brief=JSON.parse(input.input);assert.equal(brief.claims[0].index,0);assert.equal(brief.claims[0].statement,bad.claims[0].statement);assert.equal(brief.errors[0].field,'claims[0].quote');assert.deepEqual(input.text.format.schema.required,['claim_0']);assert.equal(input.max_output_tokens,2500);return mockAnswer({claim_0:content.claims[0].quote});}
   return mockAnswer({pass:true,problems:[]});
  });
  const fetchResearch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
  for(let i=0;i<7;i++){await process(ctx,provider,{fetchResearch});ctx.setNow(ctx.now()+60);}
  assert.equal((await ctx.db.prepare('SELECT status FROM report_orders WHERE id=?').bind(order).first()).status,'delivered');
  const j=await ctx.db.prepare("SELECT calls FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();assert.equal(j.calls,4);
+ const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);assert.deepEqual(issued.actions,checkGenerated(content,evidence).actions);assert.equal(issued.summary,content.summary);
  assert.equal((await ctx.db.prepare('SELECT COUNT(*) AS n FROM report_orders').first()).n,1);
+});
+
+
+test('provider repair points to the exact record and keeps catalogue-only leads out of sourced records',()=>{
+ const c=structuredClone(content);c.providers=[{name:'Catalogue lead',role:'integration',confidence:'low',rationale:'Discovery only',source_urls:[]}];
+ assert.throws(()=>checkGenerated(c,evidence),e=>e.message==='provider_source_required'&&e.problems[0].field==='providers[0].source_urls'&&e.problems[0].title==='Catalogue lead'&&e.problems[0].repair.includes('catalogue-only'));
+});
+test('exhausted repair limits never call the provider or reset the paid job',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+ await process(ctx,createScriptedProvider(()=>{throw Error('Initial upstream outage');}));
+ const provider=createScriptedProvider(()=>{throw Error('Must never run after the cap');});
+ const j=await ctx.db.prepare("SELECT id FROM report_automation_jobs WHERE kind='report' AND order_id=?").bind(order).first();
+ await ctx.db.prepare('UPDATE report_automation_jobs SET calls=?,next_attempt_at=? WHERE id=?').bind(ctx.config.reportAutomation.maxCalls,ctx.now(),j.id).run();
+ await process(ctx,provider);let row=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE id=?').bind(j.id).first();assert.equal(row.last_error,'automation_budget_exhausted');assert.equal(row.calls,ctx.config.reportAutomation.maxCalls);assert.equal(provider.calls.length,0);
+ ctx.setNow(row.next_attempt_at);await ctx.db.prepare('UPDATE report_automation_jobs SET calls=0,reserved_tokens=? WHERE id=?').bind(ctx.config.reportAutomation.maxReservedTokens,j.id).run();
+ await process(ctx,provider);row=await ctx.db.prepare('SELECT * FROM report_automation_jobs WHERE id=?').bind(j.id).first();assert.equal(row.last_error,'automation_budget_exhausted');assert.equal(row.reserved_tokens,ctx.config.reportAutomation.maxReservedTokens);assert.equal(provider.calls.length,0);
+ const paid=await ctx.db.prepare('SELECT status,paid_at,due_at FROM report_orders WHERE id=?').bind(order).first();assert.equal(paid.status,'awaiting_report');assert.equal(paid.due_at,T0+86400);assert.ok(paid.paid_at);
+});
+
+test('quote-budget repair handles every claim for the offending source and preserves the report',async()=>{
+ const ctx=await setup(),o=await start(ctx);await process(ctx,createScriptedProvider(()=>mockAnswer(assessment)));const order=await pay(ctx,o);
+ const research={...mockAnswer('Research'),output:[{type:'message',content:[{type:'output_text',text:'Research',annotations:evidence.map(s=>({type:'url_citation',url:s.url,title:s.title}))}]}]};
+ const bad=structuredClone(content);bad.claims=Array.from({length:4},()=>({...content.claims[0]}));
+ const provider=createScriptedProvider((input,call)=>{
+  if(call===1)return research;if(call===2)return mockAnswer(bad);
+  if(call===3){const brief=JSON.parse(input.input);assert.deepEqual(brief.claims.map(c=>c.index),[0,1,2,3]);assert.equal(brief.sources.length,1);assert.equal(brief.sources[0].source_id,'S1');assert.equal(brief.errors[0].total_quoted_words,32);return mockAnswer(Object.fromEntries(brief.claims.map(c=>['claim_'+c.index,'The Example robot is a programmable'])));}
+  return mockAnswer({pass:true,problems:[]});
+ });
+ const fetchResearch=async(url)=>url.startsWith('https://cloudflare-dns.com/')?Response.json({Answer:[{type:1,data:'93.184.216.34'}]}):new Response(body,{headers:{'content-type':'text/html'}});
+ for(let i=0;i<7;i++){await process(ctx,provider,{fetchResearch});ctx.setNow(ctx.now()+60);}
+ const issued=JSON.parse((await ctx.db.prepare('SELECT content_json FROM planner_releases WHERE order_id=?').bind(order).first()).content_json);assert.equal(issued.claims.length,4);assert.ok(issued.claims.every(c=>c.statement===content.claims[0].statement&&c.source_id==='S1'));assert.equal(issued.summary,content.summary);assert.deepEqual(issued.actions,checkGenerated(content,evidence).actions);assert.equal(provider.calls.length,4);
 });
