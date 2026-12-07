@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-07T05:33:00Z",
+ "snapshot": "2026-12-07T05:56:00Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 64
+  "rows": 66
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 59,
+   "count": 61,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -74,7 +74,9 @@
     "int_huawei_cloud",
     "int_motion1",
     "int_pal_robotics",
-    "int_asylon_robotics"
+    "int_asylon_robotics",
+    "int_ctag",
+    "int_nort3d"
    ]
   },
   {
@@ -114,28 +116,28 @@
    "status": "humanoid",
    "label": "Named project, provider-reported",
    "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources.",
-   "count": 14
+   "count": 15
   },
   {
    "id": "partnership",
    "status": "humanoid",
    "label": "Partnership announced",
    "explanation": "An integration or service partnership or agreement announced by the provider, the manufacturer or both. No named end-customer completion.",
-   "count": 7
+   "count": 8
   },
   {
    "id": "technical",
    "status": "humanoid",
    "label": "Published technical or research work",
    "explanation": "Published documentation, code, lab engineering or a university-confirmed collaboration. Not a customer deployment.",
-   "count": 5
+   "count": 6
   },
   {
    "id": "offering",
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 22
+   "count": 21
   },
   {
    "id": "simulation",
@@ -160,11 +162,11 @@
   }
  ],
  "counts": {
-  "providers": 64,
-  "humanoid": 59,
+  "providers": 66,
+  "humanoid": 61,
   "projects": 8,
-  "linked_projects": 23,
-  "capabilities": 84,
+  "linked_projects": 25,
+  "capabilities": 88,
   "tasks": [
    {
     "id": "part_handling",
@@ -224,7 +226,7 @@
    {
     "id": "events",
     "label": "Events and performances",
-    "count": 1
+    "count": 2
    }
   ],
   "delivery": [
@@ -241,14 +243,14 @@
    {
     "id": "specialist",
     "label": "Specialist",
-    "count": 9
+    "count": 11
    }
   ],
   "regions": [
    {
     "id": "r-europe",
     "label": "Europe (a European country or Europe named)",
-    "count": 26
+    "count": 28
    },
    {
     "id": "r-usa",
@@ -290,18 +292,18 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 31,
+  "named_projects": 33,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
     "id": "announced",
     "label": "Announced",
-    "count": 1
+    "count": 2
    },
    {
     "id": "demonstration",
     "label": "Demonstration",
-    "count": 5
+    "count": 6
    },
    {
     "id": "trial",
@@ -338,7 +340,7 @@
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 17
+    "count": 18
    },
    {
     "id": "training",
@@ -360,7 +362,7 @@
    {
     "id": "assessment",
     "label": "Assessment and selection",
-    "count": 22
+    "count": 23
    },
    {
     "id": "design",
@@ -375,7 +377,7 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 31
+    "count": 33
    },
    {
     "id": "teleoperation",
@@ -385,12 +387,12 @@
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 25
+    "count": 27
    },
    {
     "id": "safety",
     "label": "Safety integration or assessment",
-    "count": 4
+    "count": 5
    },
    {
     "id": "training",
@@ -517,24 +519,24 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 16
+    "count": 18
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 35
+    "count": 37
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 28
+    "count": 30
    },
    {
     "id": "research",
     "label": "Research and education",
-    "count": 29
+    "count": 31
    },
    {
     "id": "retail",
@@ -566,7 +568,7 @@
    {
     "id": "spain",
     "label": "Spain",
-    "count": 10
+    "count": 12
    },
    {
     "id": "portugal",
@@ -729,61 +731,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 57,
+   "established": 59,
    "unknown": 7
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 54,
+   "established": 56,
    "unknown": 10
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 60,
+   "established": 62,
    "unknown": 4
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 39,
-   "unknown": 25
+   "established": 42,
+   "unknown": 24
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 44,
+   "established": 46,
    "unknown": 20
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 24,
-   "unknown": 40
+   "established": 25,
+   "unknown": 41
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 41,
+   "established": 43,
    "unknown": 23
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 63,
+   "established": 65,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
    "established": 7,
-   "unknown": 57
+   "unknown": 59
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 50,
+   "established": 52,
    "unknown": 14
   }
  ],
@@ -1525,13 +1527,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-07T05:33:00.000Z",
+  "exported_at": "2026-12-07T05:56:00.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
-  "capabilities": 84,
-  "projects": 23,
+  "capabilities": 88,
+  "projects": 25,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -5893,8 +5895,8 @@
    "display_name": "HUMATRIX",
    "url": "https://www.humatrix.tech/en/",
    "status": "humanoid",
-   "group": "offering",
-   "basis": "Commercial offering; named customer integration not established",
+   "group": "provider_project",
+   "basis": "Provider-reported public demonstration with UBTECH; named customer integration not established",
    "tags": {
     "roles": [
      "distribution",
@@ -5921,7 +5923,9 @@
      "spain",
      "portugal"
     ],
-    "tasks": [],
+    "tasks": [
+     "events"
+    ],
     "tasks_planned": [],
     "tasks_offered": [],
     "delivery": [],
@@ -5941,40 +5945,42 @@
    "fields": {
     "name": "HUMATRIX",
     "url": "https://www.humatrix.tech/en/",
-    "description": "HUMATRIX offers UBTECH assessment, pilots, integration and local support in Portugal and Spain.",
+    "description": "HUMATRIX offers UBTECH assessment, pilots, integration and local support in Portugal and Spain. It reports demonstrating Walker C1 and U1 PRO with UBTECH at Web Summit 2026 in Lisbon.",
     "provider_id": "int_humatrix",
     "canonical_name": "HUMATRIX",
     "roles": "System integrator; distribution; training; support",
     "evidenced_location": "Portugal and Spain, stated market",
     "service_coverage": "Portugal; Spain",
-    "humanoid_platforms": "UBTECH Walker S2; Cruzr S2 (wheeled); Walker Tienkung",
+    "humanoid_platforms": "UBTECH Walker S2; Cruzr S2 (wheeled); Walker Tienkung; Walker C1 and U1 PRO demonstrated at Web Summit 2026 (not evidence of industrial delivery)",
     "services": "Feasibility; pilots; integration; operator training",
     "sectors": "Industry; logistics; services; education; research",
     "humanoid_claim_status": "Explicit humanoid work or commercial offering",
-    "evidence_stage": "Commercial offering; named customer integration not established",
-    "humanoid_project": "Not established in reviewed sources",
+    "evidence_stage": "Provider-reported public demonstration with UBTECH; named customer integration not established",
+    "humanoid_project": "Web Summit 2026, Lisbon: Walker C1 and U1 PRO shown at the 9 November opening and exhibition stand; not regular operation.",
     "software_stack": "APIs, data and application development offered",
     "teleoperation_and_data": "Not established in reviewed sources",
     "support": "Local commercial/technical and after-sales support offered",
     "delivery_model": "Project scope and terms require a supplier proposal",
     "pricing": "Humanoid integration project price not published",
-    "source_urls": "https://www.humatrix.tech/en/",
-    "source_dates": "Undated unless a dated project source is identified",
-    "reviewed_at": "2026-12-01",
-    "verification": "Primary provider or project-party sources reviewed; performance is not independently audited",
-    "limitations": "UBTECH videos show manufacturer work, not HUMATRIX customer projects.",
+    "source_urls": "https://www.humatrix.tech/en/\nhttps://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/",
+    "source_dates": "Web Summit account published 2026-11-18; opening demonstration 2026-11-09; service page undated",
+    "reviewed_at": "2026-12-07",
+    "verification": "HUMATRIX event account reviewed; demonstration attributed to the provider. No independent task-performance or autonomy validation.",
+    "limitations": "Web Summit is an event demonstration, not a customer production deployment. General UBTECH factory videos do not establish HUMATRIX integration work. Units, autonomy, interventions and operating results are undisclosed.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Explicit humanoid scope; assess task, site coverage, delivery role and evidence before recommendation"
    },
    "unknown": [
-    "humanoid_project",
     "teleoperation_and_data",
     "pricing"
    ],
    "sources": [
-    "https://www.humatrix.tech/en/"
+    "https://www.humatrix.tech/en/",
+    "https://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/"
    ],
-   "projects": [],
+   "projects": [
+    "proj_humatrix_web_summit_2026"
+   ],
    "capabilities": [
     {
      "id": "cap_humatrix_services",
@@ -6013,6 +6019,37 @@
       "training",
       "support"
      ]
+    },
+    {
+     "id": "cap_humatrix_web_summit_2026",
+     "provider_id": "int_humatrix",
+     "service": "Public humanoid demonstration",
+     "task": "Event interaction and robot presentation",
+     "tasks": [
+      "events"
+     ],
+     "platform": "Walker C1; U1 PRO",
+     "service_territory": "Lisbon, Portugal: this event only",
+     "delivery": "Joint event demonstration with UBTECH",
+     "delivery_kind": null,
+     "interfaces": "Not disclosed",
+     "support": "Not disclosed",
+     "evidence_stage": "provider_documented",
+     "statement": "HUMATRIX reports showing Walker C1 and U1 PRO with UBTECH at the Web Summit opening and exhibition stand.",
+     "source": {
+      "url": "https://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/",
+      "locator": "Do palco ao expositor; Imagens do Web Summit 2026"
+     },
+     "checked_at": "2026-12-07",
+     "limitations": "Demonstration only; not production deployment, industrial task validation or autonomous service reliability.",
+     "delivery_kind_basis": null,
+     "project_id": "proj_humatrix_web_summit_2026",
+     "task_status": "documented",
+     "territories": [
+      "portugal"
+     ],
+     "platforms": [],
+     "services": []
     }
    ],
    "links": {
@@ -9062,6 +9099,7 @@
     "https://www.ubtrobot.com/cn/humanoid/solutions/industry"
    ],
    "projects": [
+    "proj_humatrix_web_summit_2026",
     "proj_ubtech_foxconn_zhengzhou",
     "proj_ubtech_sany"
    ],
@@ -10992,6 +11030,299 @@
      "Agility Robotics"
     ]
    }
+  },
+  {
+   "id": "int_ctag",
+   "sheet_row": 65,
+   "name": "CTAG",
+   "display_name": "CTAG",
+   "url": "https://ctag.com/en/",
+   "status": "humanoid",
+   "group": "technical",
+   "basis": "Published humanoid laboratory and experimental engineering; HUBE R&D collaboration announced",
+   "tags": {
+    "roles": [],
+    "services": [
+     "assessment",
+     "software",
+     "pilots",
+     "safety"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics",
+     "research"
+    ],
+    "territories": [
+     "spain"
+    ],
+    "tasks": [],
+    "tasks_planned": [
+     "part_handling",
+     "picking",
+     "assembly",
+     "research_education"
+    ],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [
+     "specialist"
+    ],
+    "capability_territories": [
+     "spain"
+    ],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "CTAG",
+    "url": "https://ctag.com/en/",
+    "description": "CTAG operates HAARO, a humanoid and advanced robotics laboratory for training, simulation, testing, validation and customer adaptations. It participates in the announced HUBE internal-logistics R&D project.",
+    "provider_id": "int_ctag",
+    "canonical_name": "CTAG (Automotive Technology Centre of Galicia)",
+    "roles": "Research and technology centre; humanoid application development; testing and validation specialist",
+    "evidenced_location": "O Porriño, Pontevedra, Spain",
+    "service_coverage": "HAARO facility in O Porriño, Spain. Off-site delivery and support territory require project-specific confirmation.",
+    "humanoid_platforms": "Humanoid platforms; exact manufacturers, models and versions not disclosed in the reviewed HAARO and HUBE sources",
+    "services": "Test-before-invest; digital-twin simulation; robot training; experimental validation; safety and interoperability assessment; customer adaptations",
+    "sectors": "Industrial manufacturing; automotive; internal logistics; robotics research",
+    "humanoid_claim_status": "Explicit humanoid research, validation and customer-adaptation offering",
+    "evidence_stage": "Published humanoid laboratory and experimental engineering; HUBE R&D collaboration announced",
+    "humanoid_project": "HAARO humanoid testing facility; HUBE with BENTELER Automotive Vigo and Nort3D, with experimental internal-logistics validation planned",
+    "software_stack": "Digital twins, synthetic data and AI training infrastructure; software products and exact interfaces not disclosed",
+    "teleoperation_and_data": "Teleoperation, data rights and intervention rates not disclosed",
+    "support": "Project-specific engineering and laboratory collaboration; field maintenance and response SLA not disclosed",
+    "delivery_model": "Research and testing services; collaborative application development; scope requires a proposal",
+    "pricing": "Not disclosed; project quotation required",
+    "source_urls": "https://ctag.com/en/solutions-and-services/advanced-manufacturing/haaro-lab-humanoids-and-advanced-robotics/\nhttps://ctag.com/ctag-impulsa-haaro-su-nuevo-laboratorio-de-humanoides-y-robotica-avanzada/\nhttps://nort3d.com/hube-ii2026/\nhttps://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/",
+    "source_dates": "HAARO announcement 2026-05-28; HUBE supported by Industria Innova 2026, exact source and experimental start dates not established",
+    "reviewed_at": "2026-12-07",
+    "verification": "CTAG documents HAARO facilities and research capabilities. HUBE participation is confirmed by project partner Nort3D; objectives are not measured results.",
+    "limitations": "No named customer production deployment, robot version, unit count, throughput, autonomy or acceptance result established. Laboratory safety assessment is not product certification or a deployment guarantee.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit humanoid training, testing, validation and customer-adaptation work; specialist role rather than confirmed turnkey production integrator"
+   },
+   "unknown": [
+    "pricing"
+   ],
+   "sources": [
+    "https://ctag.com/en/solutions-and-services/advanced-manufacturing/haaro-lab-humanoids-and-advanced-robotics/",
+    "https://ctag.com/ctag-impulsa-haaro-su-nuevo-laboratorio-de-humanoides-y-robotica-avanzada/",
+    "https://nort3d.com/hube-ii2026/",
+    "https://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/"
+   ],
+   "projects": [
+    "proj_hube_benteler_ctag_nort3d"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_ctag_haaro",
+     "provider_id": "int_ctag",
+     "service": "Humanoid training, testing and validation",
+     "task": "Train and validate humanoid skills in representative industrial layouts",
+     "tasks": [],
+     "platform": "Exact models not disclosed",
+     "service_territory": "HAARO facility, O Porriño, Spain",
+     "delivery": "Laboratory specialist; customer adaptations and collaborative R&D",
+     "delivery_kind": "specialist",
+     "interfaces": "Digital twins and synthetic training scenarios; exact APIs not disclosed",
+     "support": "Project-specific collaboration; field support SLA not disclosed",
+     "evidence_stage": "provider_documented",
+     "statement": "CTAG documents HAARO as a testing and experimentation facility for humanoid training, simulation, validation, customer adaptations and safety/interoperability evaluation.",
+     "source": {
+      "url": "https://ctag.com/en/solutions-and-services/advanced-manufacturing/haaro-lab-humanoids-and-advanced-robotics/",
+      "locator": "Humanoids applied to industry; AI Infrastructure; Spaces for experimentation; Technology under development"
+     },
+     "checked_at": "2026-12-07",
+     "limitations": "Provider description; no independently audited result, certified safety claim or production deployment established.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": null,
+     "task_status": "documented",
+     "territories": [
+      "spain"
+     ],
+     "platforms": [],
+     "services": [
+      "software",
+      "pilots",
+      "safety"
+     ]
+    },
+    {
+     "id": "cap_ctag_hube",
+     "provider_id": "int_ctag",
+     "service": "HUBE research and experimental integration",
+     "task": "Research internal-logistics manipulation, process feeding and interaction with mobile automation",
+     "tasks": [
+      "part_handling",
+      "research_education"
+     ],
+     "platform": "Exact models not disclosed",
+     "service_territory": "Spain: HUBE research consortium",
+     "delivery": "Technology research, integration and evaluation specialist",
+     "delivery_kind": "specialist",
+     "interfaces": "Exact robot and enterprise interfaces not disclosed",
+     "support": "Not disclosed",
+     "evidence_stage": "partner_documented",
+     "statement": "Nort3D identifies CTAG as the HUBE partner for research, technological integration and evaluation; experimental validation is a project objective.",
+     "source": {
+      "url": "https://nort3d.com/hube-ii2026/",
+      "locator": "Colaboración tecnológica: CTAG; Objetivos del proyecto"
+     },
+     "checked_at": "2026-12-07",
+     "limitations": "Announced R&D project; does not establish completed robot validation or operation at a customer factory.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_hube_benteler_ctag_nort3d",
+     "task_status": "planned",
+     "territories": [
+      "spain"
+     ],
+     "platforms": [],
+     "services": [
+      "integration",
+      "pilots"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
+  },
+  {
+   "id": "int_nort3d",
+   "sheet_row": 66,
+   "name": "Nort3D",
+   "display_name": "Nort3D",
+   "url": "https://nort3d.com/",
+   "status": "humanoid",
+   "group": "partnership",
+   "basis": "Announced HUBE R&D partnership; WP2 customization lead, not a completed deployment",
+   "tags": {
+    "roles": [
+     "engineering"
+    ],
+    "services": [
+     "software",
+     "pilots"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics",
+     "research"
+    ],
+    "territories": [
+     "spain"
+    ],
+    "tasks": [],
+    "tasks_planned": [
+     "part_handling",
+     "picking",
+     "assembly"
+    ],
+    "tasks_offered": [],
+    "delivery": [
+     "specialist"
+    ],
+    "delivery_documented": [],
+    "capability_territories": [
+     "spain"
+    ],
+    "capability_platforms": [],
+    "regions": [
+     "r-europe"
+    ],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "Nort3D",
+    "url": "https://nort3d.com/",
+    "description": "Nort3D leads HUBE WP2 for mechanical customization of humanoid logistics solutions, including grippers, interfaces, 3D digitization and functional prototyping. This is collaborative R&D, with validation planned.",
+    "provider_id": "int_nort3d",
+    "canonical_name": "Nort3D (Ingeniería y Fabricación del Norte S.L.)",
+    "roles": "Mechanical engineering specialist; 3D digitization; additive manufacturing; humanoid customization",
+    "evidenced_location": "Nigrán, Pontevedra, Spain",
+    "service_coverage": "Spain: participation in HUBE with BENTELER Automotive Vigo and CTAG. General humanoid field-service coverage requires confirmation.",
+    "humanoid_platforms": "HUBE humanoid solutions; exact platform and version not disclosed",
+    "services": "Gripper development; mechanical interfaces; 3D capture and modelling; process adaptation; functional prototypes; dimensional evaluation",
+    "sectors": "Automotive; industrial internal logistics; robotics R&D",
+    "humanoid_claim_status": "Explicit humanoid engineering role in the HUBE R&D project",
+    "evidence_stage": "Announced HUBE R&D partnership; WP2 customization lead, not a completed deployment",
+    "humanoid_project": "HUBE internal-logistics research led by BENTELER Automotive Vigo, with CTAG and Nort3D; experimental integration and validation planned",
+    "software_stack": "3D engineering and modelling; project-specific robotics software and control interfaces not disclosed",
+    "teleoperation_and_data": "Not disclosed in reviewed project sources",
+    "support": "Project engineering and prototyping contribution; humanoid field maintenance and SLA not disclosed",
+    "delivery_model": "Specialist partner for mechanical adaptation, not confirmed full-system deployment lead",
+    "pricing": "Not disclosed; no complete humanoid integration price established",
+    "source_urls": "https://nort3d.com/hube-ii2026/\nhttps://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/",
+    "source_dates": "Industria Innova 2026 project; exact publication and experimental validation dates not disclosed",
+    "reviewed_at": "2026-12-07",
+    "verification": "Primary project-participant account. BENTELER leads the project; Nort3D leads WP2; CTAG contributes research, technology integration and evaluation.",
+    "limitations": "No robot model, customer-site acceptance, autonomous operating result, unit count, throughput or ROI disclosed. The kickoff at CTAG is not evidence of deployment at BENTELER.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit project-specific humanoid gripper/interface engineering and customization; distinguish specialist from system integration lead"
+   },
+   "unknown": [
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://nort3d.com/hube-ii2026/",
+    "https://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/"
+   ],
+   "projects": [
+    "proj_hube_benteler_ctag_nort3d"
+   ],
+   "capabilities": [
+    {
+     "id": "cap_nort3d_hube_wp2",
+     "provider_id": "int_nort3d",
+     "service": "HUBE WP2 mechanical customization",
+     "task": "Develop grippers, mechanical interfaces and auxiliary elements for internal logistics",
+     "tasks": [],
+     "platform": "Exact models not disclosed",
+     "service_territory": "Spain: HUBE research consortium",
+     "delivery": "Mechanical engineering and prototyping specialist",
+     "delivery_kind": "specialist",
+     "interfaces": "Mechanical interfaces; 3D capture and modelling",
+     "support": "Project-specific R&D participation",
+     "evidence_stage": "provider_documented",
+     "statement": "Nort3D states it leads HUBE WP2 for mechanical customization, grippers, 3D digitization, prototyping and participation in experimental integration tests.",
+     "source": {
+      "url": "https://nort3d.com/hube-ii2026/",
+      "locator": "Desarrollo tecnológico: personalización robótica; Colaboración tecnológica: Nort3D"
+     },
+     "checked_at": "2026-12-07",
+     "limitations": "Planned R&D contributions; no finished humanoid component, published specification or measured deployment result established.",
+     "delivery_kind_basis": "Read from the source’s words",
+     "project_id": "proj_hube_benteler_ctag_nort3d",
+     "task_status": "planned",
+     "territories": [
+      "spain"
+     ],
+     "platforms": [],
+     "services": [
+      "integration"
+     ]
+    }
+   ],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
+   }
   }
  ],
  "projects": [
@@ -11755,6 +12086,153 @@
       "provider_id": "int_topstar",
       "capability_id": "cap_topstar_huawei_topstar_solution",
       "evidence_stage": "partner_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_hube_benteler_ctag_nort3d",
+   "name": "HUBE internal-logistics humanoid R&D",
+   "type": "linked",
+   "type_label": "Announced",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_ctag",
+     "role": "Research, technology integration and evaluation specialist"
+    },
+    {
+     "id": "int_nort3d",
+     "role": "WP2 mechanical customization, digitization and prototyping specialist"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_hube_benteler_ctag_nort3d",
+    "name": "HUBE internal-logistics humanoid R&D",
+    "customer": "BENTELER Automotive Vigo (project leader and industrial partner)",
+    "site": "Kickoff at CTAG, O Porriño; experimental and customer sites not specified",
+    "country": "Spain",
+    "platforms": "Humanoid solutions; exact robot and version undisclosed",
+    "task": "Develop and experimentally validate internal-logistics manipulation, assembly feeding, cart unloading and material replenishment",
+    "tasks": [
+     "part_handling",
+     "picking",
+     "assembly"
+    ],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_ctag",
+      "role": "Research, technology integration and evaluation specialist",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     },
+     {
+      "provider_id": "int_nort3d",
+      "role": "WP2 mechanical customization, digitization and prototyping specialist",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Industria Innova 2026 programme; kickoff reported; exact start and validation dates undisclosed",
+    "results": "Kickoff and partner roles reported by Nort3D. No completed trial, acceptance or measured operational result reported.",
+    "conditions": "Collaborative R&D; planned representative logistics scenarios and interaction with autonomous mobile vehicles",
+    "sources": [
+     {
+      "url": "https://nort3d.com/hube-ii2026/",
+      "locator": "HUBE-II2026: objectives, WP2 and technological collaboration; kickoff article: planned use cases"
+     },
+     {
+      "url": "https://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/",
+      "locator": "HUBE-II2026: objectives, WP2 and technological collaboration; kickoff article: planned use cases"
+     }
+    ],
+    "checked_at": "2026-12-07",
+    "limitations": "The kickoff does not establish a robot model, installed units or operation at BENTELER. BENTELER leads the project; HUMATRIX is not named as a participant in these sources.",
+    "unknown": [
+     "site",
+     "platforms",
+     "dates"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_ctag",
+      "capability_id": "cap_ctag_hube",
+      "evidence_stage": "partner_documented"
+     },
+     {
+      "provider_id": "int_nort3d",
+      "capability_id": "cap_nort3d_hube_wp2",
+      "evidence_stage": "provider_documented"
+     }
+    ]
+   }
+  },
+  {
+   "id": "proj_humatrix_web_summit_2026",
+   "name": "HUMATRIX and UBTECH Web Summit 2026 demonstration",
+   "type": "linked",
+   "type_label": "Demonstration",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_humatrix",
+     "role": "Joint public demonstration and visitor presentation"
+    },
+    {
+     "id": "int_ubtech",
+     "role": "OEM and joint public demonstration participant"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_humatrix_web_summit_2026",
+    "name": "HUMATRIX and UBTECH Web Summit 2026 demonstration",
+    "customer": "Public event; no end-customer deployment",
+    "site": "MEO Arena opening and Web Summit exhibition stand, Lisbon",
+    "country": "Portugal",
+    "platforms": "Walker C1; U1 PRO",
+    "task": "Public robot presentation and interaction",
+    "tasks": [],
+    "stage": "demonstration",
+    "participants": [
+     {
+      "provider_id": "int_humatrix",
+      "role": "Joint public demonstration and visitor presentation",
+      "kind": null,
+      "kind_basis": null
+     },
+     {
+      "provider_id": "int_ubtech",
+      "role": "OEM and joint public demonstration participant",
+      "kind": "oem",
+      "kind_basis": "Project role names no kind; the provider’s Roles cell states OEM-led delivery"
+     }
+    ],
+    "dates": "Opening 2026-11-09; provider account published 2026-11-18",
+    "results": "Provider documents the two models at the opening and stand, including a U1 PRO interview; no operating metric adopted",
+    "conditions": "Event environment; exact autonomy, supervision and intervention conditions undisclosed",
+    "sources": [
+     {
+      "url": "https://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/",
+      "locator": "Do palco ao expositor; Imagens do Web Summit 2026"
+     }
+    ],
+    "checked_at": "2026-12-07",
+    "limitations": "Not regular operation, industrial acceptance or evidence that general UBTECH customer projects were delivered by HUMATRIX.",
+    "unknown": [
+     "conditions"
+    ],
+    "reported": [
+     {
+      "provider_id": "int_humatrix",
+      "capability_id": "cap_humatrix_web_summit_2026",
+      "evidence_stage": "provider_documented"
      }
     ]
    }

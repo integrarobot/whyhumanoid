@@ -168,8 +168,8 @@
       "basis": "Customer-documented initial sorting tests; operating pilot planned"
     },
     "int_humatrix": {
-      "group": "offering",
-      "basis": "Commercial offering; named customer integration not established"
+      "group": "provider_project",
+      "basis": "Provider-reported public demonstration with UBTECH; named customer integration not established"
     },
     "int_schmidtfactories": {
       "group": "offering",
@@ -306,6 +306,14 @@
     "int_asylon_robotics": {
       "group": "partnership",
       "basis": "announced 18-month SBIR Direct-to-Phase II award to Asylon"
+    },
+    "int_ctag": {
+      "group": "technical",
+      "basis": "Published humanoid laboratory and experimental engineering; HUBE R&D collaboration announced"
+    },
+    "int_nort3d": {
+      "group": "partnership",
+      "basis": "Announced HUBE R&D partnership; WP2 customization lead, not a completed deployment"
     }
   },
   "project_types": {

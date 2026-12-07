@@ -1528,7 +1528,7 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "14 dated projects, partnerships and test results from 12 of 64 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "16 dated projects, partnerships and test results from 14 of 66 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
@@ -1660,6 +1660,19 @@
      "t": "2026-04-30"
     },
     {
+     "id": "ctag-haaro-launch",
+     "label": "CTAG HAARO humanoid testing and validation laboratory announcement",
+     "row": "provider",
+     "date": "2026-05-28",
+     "precision": "day",
+     "x": "2026-05-28",
+     "reveal": "2026-05-28",
+     "note": "CTAG",
+     "href": "/integrators/#projects",
+     "hollow": false,
+     "t": "2026-05-28"
+    },
+    {
      "id": "asahi-kasei",
      "label": "GMO AI & Robotics: Asahi Kasei carrier-transport case (trial February 2026)",
      "row": "provider",
@@ -1736,21 +1749,34 @@
      "href": "/integrators/#project-novares-sesena",
      "hollow": false,
      "t": "2026-11-17"
+    },
+    {
+     "id": "humatrix-web-summit-2026",
+     "label": "HUMATRIX reports its UBTECH Web Summit demonstration (not production operation)",
+     "row": "provider",
+     "date": "2026-11-18",
+     "precision": "day",
+     "x": "2026-11-18",
+     "reveal": "2026-11-18",
+     "note": "HUMATRIX",
+     "href": "/integrators/#project-proj_humatrix_web_summit_2026",
+     "hollow": false,
+     "t": "2026-11-18"
     }
    ],
    "final": {
-    "events": 14,
+    "events": 16,
     "by_row": {
      "corroborated": 5,
      "announcement": 5,
-     "provider": 2,
+     "provider": 4,
      "simulation": 2
     }
    },
-   "summary": "14 dated events from 2024 to 2026-11-17: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 2 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
+   "summary": "16 dated events from 2024 to 2026-11-18: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 4 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
-    "included": 12,
-    "total": 64,
+    "included": 14,
+    "total": 66,
     "unit": "providers",
     "excluded": [
      {
@@ -1799,6 +1825,10 @@
      },
      {
       "reason": "Named project without a dated source: Topstar and Huawei CloudRobo handling solution",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: HUBE internal-logistics humanoid R&D",
       "count": 1
      },
      {
@@ -1869,7 +1899,7 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "12 of 64 providers have dated evidence; 52 have none on their reviewed pages.",
+   "status_note": "14 of 66 providers have dated evidence; 52 have none on their reviewed pages.",
    "sources": [
     {
      "label": "Integrators atlas, snapshot 2026-12-07",
@@ -1933,6 +1963,12 @@
       "Corroborated by a customer, partner or university"
      ],
      [
+      "2026-05-28",
+      "CTAG HAARO humanoid testing and validation laboratory announcement",
+      "CTAG",
+      "Reported by the provider only"
+     ],
+     [
       "2026-07-01",
       "GMO AI & Robotics: Asahi Kasei carrier-transport case (trial February 2026)",
       "GMO AI & Robotics Corporation",
@@ -1967,6 +2003,12 @@
       "Novares Seseña proof of concept (Innov8 and Bleu Robotics, counted once)",
       "Innov8 Robotics and Bleu Robotics",
       "Corroborated by a customer, partner or university"
+     ],
+     [
+      "2026-11-18",
+      "HUMATRIX reports its UBTECH Web Summit demonstration (not production operation)",
+      "HUMATRIX",
+      "Reported by the provider only"
      ]
     ]
    }

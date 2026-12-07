@@ -6309,6 +6309,20 @@
       "organization_ids": [
         "org_us_air_force"
       ]
+    },
+    "int_ctag.com": {
+      "slugs": [
+        "ctag"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_nort3d.com": {
+      "slugs": [
+        "nort3d"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

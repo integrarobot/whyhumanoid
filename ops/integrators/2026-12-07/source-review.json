@@ -1,0 +1,50 @@
+{
+  "reviewed_at": "2026-12-07",
+  "scope": "Two provider additions, one provider update, four capability statements and two project dossiers. Existing provider identities and project history are preserved.",
+  "admitted": [
+    {
+      "provider_id": "int_humatrix",
+      "decision": "Update the existing provider; add a public demonstration dossier and capability statement.",
+      "source": "https://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/",
+      "published_at": "2026-11-18",
+      "locator": "Do palco ao expositor; Imagens do Web Summit 2026",
+      "finding": "The provider reports a joint UBTECH demonstration of Walker C1 and U1 PRO at the Web Summit opening on 9 November and the Lisbon exhibition stand.",
+      "limits": "Provider-reported event demonstration. No regular customer operation, industrial acceptance, unit count or measured autonomy result established. The two robot models already exist in the robot catalogue."
+    },
+    {
+      "provider_id": "int_ctag",
+      "decision": "Add a humanoid research, adaptation, training and validation specialist; do not describe it as a proven turnkey production integrator.",
+      "sources": [
+        "https://ctag.com/en/solutions-and-services/advanced-manufacturing/haaro-lab-humanoids-and-advanced-robotics/",
+        "https://ctag.com/ctag-impulsa-haaro-su-nuevo-laboratorio-de-humanoides-y-robotica-avanzada/",
+        "https://nort3d.com/hube-ii2026/"
+      ],
+      "dated_milestone": "HAARO announcement, 2026-05-28",
+      "locator": "HAARO: facilities, AI infrastructure, experimentation and technology under development; HUBE: CTAG role",
+      "finding": "HAARO supports humanoid training, digital-twin simulation, experiments, safety/interoperability evaluation and customer adaptations. Nort3D identifies CTAG as a HUBE research, integration and evaluation partner.",
+      "limits": "Exact robot models, operating performance and field support territory remain undisclosed. Laboratory safety assessment is not certification or a deployment guarantee."
+    },
+    {
+      "provider_id": "int_nort3d",
+      "decision": "Add a project-specific mechanical engineering and customization specialist.",
+      "sources": [
+        "https://nort3d.com/hube-ii2026/",
+        "https://nort3d.com/hube-robotica-humanoide-aplicada-a-entornos-industriales-reales/"
+      ],
+      "locator": "HUBE WP2; grippers, mechanical interfaces, 3D digitization, prototyping; technological collaboration",
+      "finding": "Nort3D leads HUBE WP2. BENTELER Automotive Vigo leads the overall project; CTAG and Nort3D have distinct specialist roles.",
+      "limits": "Announced R&D contributions, with experimental validation planned. No specific finished component, robot model, customer-site acceptance, autonomous operating result or ROI established. Do not assign the project to HUMATRIX."
+    }
+  ],
+  "project_counting": "One Web Summit demonstration and one shared HUBE project. HUBE is announced; the kickoff at CTAG is not a deployment at BENTELER. No production deployment added.",
+  "deferred_or_excluded": [
+    {"item": "Jornadas da Inovação, 9-11 December 2026", "reason": "Future event programme; not evidence that the planned demonstrations occurred or that a factory installation exists."},
+    {"item": "PRIME", "reason": "Programme acronym alone does not identify a source-backed catalogue product or robot case."},
+    {"item": "TACTIX", "source": "https://ctag.com/tactix-tecnologias-avanzadas-para-la-cognicion-la-simulacion-tactica-y-el-entrenamiento-adaptativo/", "reason": "XR and haptic human-training R&D; no released robot simulator, dataset or humanoid deployment established by the reviewed material."},
+    {"item": "ROBO-KNOT", "source": "https://cordis.europa.eu/project/id/101216484", "reason": "Robotics knowledge-transfer and researcher-mobility programme; not a robot model, released software or deployment by itself."},
+    {"item": "INSIGHT", "source": "https://ctag.com/en/ctag-is-promoting-the-cross-sectoral-application-of-artificial-intelligence-in-industry/", "reason": "Talent-ecosystem and knowledge-transfer initiative; no specific robot-system addition established."},
+    {"item": "CLEVER/PREI-ISAF and PAT.Tech II", "reason": "Industrial capability and knowledge-transfer programmes; the event programme does not establish a catalogue product or deployment."}
+  ],
+  "native_readback": {"planned_cells": 153, "matched": 153, "new_provider_rows": 2, "new_capabilities": 4, "new_project_dossiers": 2},
+  "concurrency": "A separately edited DART record was preserved in the master and excluded from this publication package. This review changes only HUMATRIX, CTAG and Nort3D and their linked dossiers."
+}
