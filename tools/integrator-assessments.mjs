@@ -21,6 +21,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { PUBLIC_TEXT_RULES } from '../server/src/public/text.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -174,6 +175,7 @@ function textProblems(where, v, { min = 1, max = 900 } = {}) {
   if (/[—<>]/.test(v)) out.push(`${where}: uses a forbidden character (long dash or markup)`);
   if (/\bcrucial\b/i.test(v)) out.push(`${where}: forbidden word`);
   if (/https?:\/\//i.test(v)) out.push(`${where}: URLs belong to cited records, not review text`);
+  for (const [label, rule] of PUBLIC_TEXT_RULES) if (rule.test(v)) out.push(`${where}: internal editorial wording (${label}): ${v.match(rule)[0]}`);
   return out;
 }
 function forbiddenKeys(v, where, out) {

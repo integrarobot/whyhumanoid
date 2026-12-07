@@ -95,7 +95,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "1xDynamics reports no installed robots, tasks, operating hours, availability, interventions, failures or output for any Unitree, AGIBOT or EngineAI unit it has supplied."
+       "reason": "In the reviewed records, 1xDynamics reports no installed robots, tasks, operating hours, availability, interventions, failures or output for any Unitree, AGIBOT or EngineAI unit it has supplied."
       }
      ],
      "next_question": "Can 1xDynamics show operating hours, interventions and failures for any robot it has set up for a customer?"
@@ -137,7 +137,7 @@
         "response_restoration",
         "system_interfaces"
        ],
-       "reason": "1xDynamics states no response or restoration times and names no interfaces to customer systems."
+       "reason": "In the reviewed records, 1xDynamics states no response or restoration times and names no interfaces to customer systems."
       },
       {
        "subs": [
@@ -185,7 +185,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "1xDynamics publishes no integration price; terms require a supplier proposal. Robot sourcing from AGIBOT and EngineAI is subject to availability. No quote, recurring charges, acceptance or warranty terms are in the reviewed sources.",
+     "summary": "In the reviewed records, 1xDynamics publishes no integration price; terms require a supplier proposal. Robot sourcing from AGIBOT and EngineAI is subject to availability. No quote, recurring charges, acceptance or warranty terms are in the reviewed sources.",
      "evidence": [
       {
        "src": "catalogue",
@@ -206,7 +206,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "1xDynamics discloses no price for robots, setup, adaptation or training, no support charges, and no acceptance, warranty or payback evidence."
+       "reason": "In the reviewed records, 1xDynamics discloses no price for robots, setup, adaptation or training, no support charges, and no acceptance, warranty or payback evidence."
       }
      ],
      "next_question": "Can 1xDynamics give a dated quote covering robot, setup, adaptation, training and first-year support, with warranty and acceptance terms?"
@@ -1152,7 +1152,7 @@
       },
       {
        "sub": "reuse_adaptation",
-       "note": "PIA reports that the robot at Siemens was programmed individually, which indicates task-specific work rather than reuse.",
+       "note": "PIA reports that the robot at Siemens was programmed individually; reuse for another task is not reported.",
        "remaining": "What, if anything, was reused between sites is unknown.",
        "refs": [
         1
@@ -1180,7 +1180,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "AGIBOT publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, robot price, recurring charges, acceptance or warranty terms are disclosed for Longcheer or the PIA projects.",
+     "summary": "In the reviewed records, AGIBOT publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, robot price, recurring charges, acceptance or warranty terms are disclosed for Longcheer or the PIA projects.",
      "evidence": [
       {
        "src": "catalogue",
@@ -1201,7 +1201,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "AGIBOT discloses no G2 price, integration fee, software charges, acceptance criteria, warranty or customer payback; Longcheer's recap gives no economic result."
+       "reason": "In the reviewed records, AGIBOT discloses no G2 price, integration fee, software charges, acceptance criteria, warranty or customer payback; Longcheer's recap gives no economic result."
       }
      ],
      "next_question": "What would AGIBOT quote for eight G2 robots on a testing line, with integration, software, warranty and the acceptance test that triggers payment?"
@@ -1375,8 +1375,9 @@
    }
   },
   "int_agility_robotics": {
-   "source_sha256": "253cd6de77e6fe1f716b8f48e9cb89560b4ab9f620ad41c5fbbff6f963e0ed04",
+   "source_sha256": "4902df29ba9c690a1f1c0ea316cbe990bf5fb67bc023446b8728c66d30848fb4",
    "considered": [
+    "cap_agility_reported_cumulative_hours",
     "cap_agility_robotics_gxo_agility_flowery_branch",
     "cap_agility_robotics_services",
     "proj_gxo_agility_flowery_branch"
@@ -1446,7 +1447,7 @@
       },
       {
        "sub": "paid_status",
-       "note": "The customer describes a commercial Robots-as-a-Service agreement, which indicates paid use. Payment amounts and invoices are not disclosed.",
+       "note": "The customer describes a commercial Robots-as-a-Service agreement. Payment amounts and invoices are not disclosed.",
        "remaining": "Rates, invoices and whether all units are billed are not disclosed.",
        "refs": [
         0,
@@ -1491,7 +1492,7 @@
     },
     "fleet_performance": {
      "coverage": "limited",
-     "summary": "The sources describe one customer workflow, tote transfer between existing automation at Flowery Branch, but report no availability, intervention, failure or throughput figure. The project record states that no new throughput figure is introduced.",
+     "summary": "A joint Asylon and Agility announcement reports more than 65,000 accumulated hours of Digit operation in industrial facilities, without defining the robots, period, versions or exclusions covered. The customer describes one workflow, tote transfer between existing automation at Flowery Branch; no availability, intervention, failure or throughput figure is reported in the reviewed records, and the project record introduces no new throughput figure.",
      "evidence": [
       {
        "src": "project",
@@ -1508,6 +1509,14 @@
        "excerpt": "no new throughput figure introduced here",
        "attribution": "catalogue",
        "claim": "boundary"
+      },
+      {
+       "src": "capability",
+       "id": "cap_agility_reported_cumulative_hours",
+       "field": "statement",
+       "excerpt": "reports more than 65,000 accumulated hours of Digit operation in industrial facilities",
+       "attribution": "joint",
+       "claim": "reported_activity"
       }
      ],
      "addressed": [
@@ -1518,21 +1527,28 @@
        "refs": [
         0
        ]
+      },
+      {
+       "sub": "cohort_exposure",
+       "note": "More than 65,000 accumulated hours of Digit operation in industrial facilities, in a joint Asylon and Agility statement. It is producer-reported and not audited; it is not necessarily the GXO site exposure and is not a result of the Robins project Asylon plans.",
+       "remaining": "The covered robots, period, Digit versions, sites and exclusions are not defined. The hours are not an availability denominator and are not divided by units or converted to uptime here.",
+       "refs": [
+        2
+       ]
       }
      ],
      "unresolved": [
       {
        "subs": [
-        "cohort_exposure",
         "availability_interventions",
         "failures_mtbf",
         "output_quality",
         "worst_site"
        ],
-       "reason": "No fleet size, robot-hours, availability denominator, intervention rate, failure definition or output against a manual baseline is reported for Digit at GXO or elsewhere."
+       "reason": "No availability with its denominator, intervention or failure counts, failure definition, MTBF or output against a manual baseline is reported in the reviewed records, for the fleet behind the cumulative hours or for the GXO site."
       }
      ],
-     "next_question": "Can Agility share robot-hours, availability with its denominator, interventions per shift and accepted totes per shift for the Flowery Branch cohort, with exclusions stated?"
+     "next_question": "For the more than 65,000 reported hours, which robots, period, Digit versions and sites are covered, what was excluded, and what availability, interventions and failures were recorded, including for the Flowery Branch cohort?"
     },
     "operations_integration": {
      "coverage": "limited",
@@ -1647,7 +1663,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "No commissioning time, engineering hours, reused interfaces or second-site cost is reported for any Digit installation."
+       "reason": "No commissioning time, engineering hours, reused interfaces or second-site cost is reported in the reviewed records for any Digit installation."
       }
      ],
      "next_question": "When the announced 2027 sites go live, how long did commissioning take compared with Flowery Branch, and what was reused?"
@@ -1880,7 +1896,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Amerevo reports no humanoid fleet or performance data. The catalogue found no specific humanoid platform or project, and its service, cleaning and AMR robots are a different robot class.",
+     "summary": "In the reviewed records, Amerevo reports no humanoid fleet or performance data. The catalogue found no specific humanoid platform or project, and its service, cleaning and AMR robots are a different robot class.",
      "evidence": [
       {
        "src": "catalogue",
@@ -2012,7 +2028,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Amerevo reports no humanoid site, so comparable installations, reused interfaces, second-site cost and the limiting bottleneck cannot be described."
+       "reason": "In the reviewed records, Amerevo reports no humanoid site, so comparable installations, reused interfaces, second-site cost and the limiting bottleneck cannot be described."
       }
      ],
      "next_question": "How many engineering days does Amerevo's installation and commissioning take for a robot at a new site, and has it ever done this for a humanoid?"
@@ -2557,7 +2573,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Apptronik discloses no RaaS rate, minimum term, integration fee, acceptance criteria, warranty or any payback measured in the GXO pilot."
+       "reason": "In the reviewed records, Apptronik discloses no RaaS rate, minimum term, integration fee, acceptance criteria, warranty or any payback measured in the GXO pilot."
       }
      ],
      "next_question": "Under the proposed RaaS framework, what is the rate per Apollo and period, the minimum commitment, and what acceptance test triggers payment?"
@@ -2592,7 +2608,7 @@
         "retention_portability",
         "measured_learning"
        ],
-       "reason": "Apptronik states no terms on customer data ownership or training use, remote access, retention or export, and reports no measured improvement of Apollo between versions or sites."
+       "reason": "In the reviewed records, Apptronik states no terms on customer data ownership or training use, remote access, retention or export, and reports no measured improvement of Apollo between versions or sites."
       }
      ],
      "next_question": "What data does Apollo record in a customer warehouse, may Apptronik use it to train models, and can the customer export or delete it?"
@@ -3439,7 +3455,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Beep publishes no humanoid subscription rate, integration fee, total cost, acceptance or exit conditions for a pilot, or customer payback."
+       "reason": "In the reviewed records, Beep publishes no humanoid subscription rate, integration fee, total cost, acceptance or exit conditions for a pilot, or customer payback."
       }
      ],
      "next_question": "What is Beep's monthly rate for a humanoid on a three-month pilot and on a 36-month term, and what does it include?"
@@ -3523,7 +3539,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "Beep names no accountable team, no reference, no field-service staffing and no documented failure response."
+       "reason": "In the reviewed records, Beep names no accountable team, no reference, no field-service staffing and no documented failure response."
       }
      ],
      "next_question": "Who at Beep would be your accountable contact and on-site technician, and which subscriber, humanoid or not, can describe a fault Beep resolved?"
@@ -3807,14 +3823,14 @@
         "system_interfaces",
         "remaining_labour"
        ],
-       "reason": "Bleu states no response or restoration terms, no maintenance, no operator training or exception handling, no plant system interfaces and no estimate of remaining staff; these sat with the integrator or are unreported."
+       "reason": "In the reviewed records, Bleu states no response or restoration terms, no maintenance, no operator training or exception handling, no plant system interfaces and no estimate of remaining staff; these sat with the integrator or are unreported."
       }
      ],
      "next_question": "If Bleu's policy starts failing on your line, who retrains it, how quickly, and is that covered by a maintenance contract?"
     },
     "repeatable_delivery": {
      "coverage": "limited",
-     "summary": "Bleu's technical note says the Seseña packing policy was learned from 12 teleoperated demonstrations, about 6 minutes of data. That indicates low data effort for one task, but a second site or task showing that it repeats is not reported.",
+     "summary": "Bleu's technical note says the Seseña packing policy was learned from 12 teleoperated demonstrations, about 6 minutes of data. That is the data effort reported for one task; a second site or task showing that it repeats is not reported.",
      "evidence": [
       {
        "src": "catalogue",
@@ -3851,7 +3867,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Bleu reports no second site or task, no reuse of the trained policy and no second-site cost."
+       "reason": "In the reviewed records, Bleu reports no second site or task, no reuse of the trained policy and no second-site cost."
       }
      ],
      "next_question": "How many demonstrations and on-site days did Bleu need for a second task or plant, and could the Seseña policy be reused?"
@@ -3887,7 +3903,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Bleu publishes no quote, software licence fee, recurring charge, acceptance criteria, warranty or payback, and the split of costs with the integrator is unknown."
+       "reason": "In the reviewed records, Bleu publishes no quote, software licence fee, recurring charge, acceptance criteria, warranty or payback, and the split of costs with the integrator is unknown."
       }
      ],
      "next_question": "How does Bleu license its learning software, per robot or per task, and what does it charge separately from the integrator?"
@@ -4016,7 +4032,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "Bleu names no accountable delivery people, team size or continuity, and no documented response to failures in the trial."
+       "reason": "In the reviewed records, Bleu names no accountable delivery people, team size or continuity, and no documented response to failures in the trial."
       }
      ],
      "next_question": "Which Bleu engineers were on site at Seseña, and how did they respond when a grasp failed?"
@@ -4127,14 +4143,14 @@
         "customer_reference",
         "provider_role"
        ],
-       "reason": "Bravo names no humanoid customer, site, paid unit, operating period, renewal, reference or its role in a delivered project."
+       "reason": "In the reviewed records, Bravo names no humanoid customer, site, paid unit, operating period, renewal, reference or its role in a delivered project."
       }
      ],
      "next_question": "Can Bravo Robots name a customer where it integrated a Unitree or UBTECH humanoid into a working process, and since when it has operated?"
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Bravo reports no humanoid throughput, uptime or production-scale evidence for the Unitree and UBTECH robots it offers.",
+     "summary": "In the reviewed records, Bravo reports no humanoid throughput, uptime or production-scale evidence for the Unitree and UBTECH robots it offers.",
      "evidence": [
       {
        "src": "catalogue",
@@ -4221,7 +4237,7 @@
        "subs": [
         "response_restoration"
        ],
-       "reason": "Bravo states no response or restoration time or on-call coverage."
+       "reason": "In the reviewed records, Bravo states no response or restoration time or on-call coverage."
       },
       {
        "subs": [
@@ -4279,7 +4295,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Bravo reports no humanoid installation, so comparable sites, second-site cost and the limiting bottleneck cannot be described."
+       "reason": "In the reviewed records, Bravo reports no humanoid installation, so comparable sites, second-site cost and the limiting bottleneck cannot be described."
       }
      ],
      "next_question": "Which ROS 2 skills developed by Bravo for one customer could be reused at your site, and how much engineering time would that save?"
@@ -4665,7 +4681,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "Bumerania publishes no humanoid integration price and no delivery or contracting model in the reviewed sources. Nothing indicates a quote, recurring charges, acceptance or warranty terms for humanoid work.",
+     "summary": "Bumerania publishes no humanoid integration price and no delivery or contracting model in the reviewed sources. A quote, recurring charges, acceptance or warranty terms for humanoid work are not in the reviewed records.",
      "evidence": [
       {
        "src": "catalogue",
@@ -4887,14 +4903,14 @@
         "customer_reference",
         "provider_role"
        ],
-       "reason": "CA3 names no customer, site, paid pilot, operating period, renewal, reference or role in a humanoid project; its public tests are its own simulations."
+       "reason": "In the reviewed records, CA3 names no customer, site, paid pilot, operating period, renewal, reference or role in a humanoid project; its public tests are its own simulations."
       }
      ],
      "next_question": "Has CA3 run a paid pilot with any robot customer, and on which physical robot and task?"
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "CA3 reports no physical humanoid results. Its single-seed simulated arm and home-learning tests measure learning governance in simulation, not robot availability, failures or output in operation, so they are not fleet evidence.",
+     "summary": "In the reviewed records, CA3 reports no physical humanoid results. Its single-seed simulated arm and home-learning tests measure learning governance in simulation, not robot availability, failures or output in operation, so they are not fleet evidence.",
      "evidence": [
       {
        "src": "catalogue",
@@ -5191,7 +5207,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "CA3 reports no physical robot deployment, customer-process expertise, reference, staffing information or documented failure response."
+       "reason": "In the reviewed records, CA3 reports no physical robot deployment, customer-process expertise, reference, staffing information or documented failure response."
       }
      ],
      "next_question": "Which legal entity would contract a CA3 pilot, and who would be accountable for it?"
@@ -5801,7 +5817,7 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "CosmicBrain names no customer, data centre, robot unit, paid pilot, operating period, move to production or reference."
+       "reason": "In the reviewed records, CosmicBrain names no customer, data centre, robot unit, paid pilot, operating period, move to production or reference."
       }
      ],
      "next_question": "Has CosmicBrain run a paid supervised pilot in a real data centre, and did the customer continue after acceptance review?"
@@ -5913,7 +5929,7 @@
         "spares_maintenance",
         "training_exceptions"
        ],
-       "reason": "CosmicBrain states no response or restoration times, spares or maintenance arrangements, or training and exception procedures beyond the pilot."
+       "reason": "In the reviewed records, CosmicBrain states no response or restoration times, spares or maintenance arrangements, or training and exception procedures beyond the pilot."
       }
      ],
      "next_question": "Which work-order or asset system would CosmicBrain's evidence records feed at your data centre, and who supports the robot after the pilot?"
@@ -5949,7 +5965,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "CosmicBrain reports no qualified sites, reused maps or routes, adaptations or second-site cost."
+       "reason": "In the reviewed records, CosmicBrain reports no qualified sites, reused maps or routes, adaptations or second-site cost."
       }
      ],
      "next_question": "How long does CosmicBrain's site qualification take for one data hall, and what is reused for the next?"
@@ -5992,7 +6008,7 @@
         "recurring_charges",
         "payback"
        ],
-       "reason": "CosmicBrain publishes no pilot price, production pricing, recurring fees or payback."
+       "reason": "In the reviewed records, CosmicBrain publishes no pilot price, production pricing, recurring fees or payback."
       },
       {
        "subs": [
@@ -6033,7 +6049,7 @@
         "retention_portability",
         "measured_learning"
        ],
-       "reason": "CosmicBrain describes no security or remote-access controls for data-centre imagery, no retention or export terms and no measured improvement."
+       "reason": "In the reviewed records, CosmicBrain describes no security or remote-access controls for data-centre imagery, no retention or export terms and no measured improvement."
       }
      ],
      "next_question": "Where are images of your racks stored during a CosmicBrain pilot, who can access them remotely, and are they deleted afterwards?"
@@ -6078,7 +6094,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "CosmicBrain names no team members, no physical humanoid deployment, no reference, no staffing and no documented failure response."
+       "reason": "In the reviewed records, CosmicBrain names no team members, no physical humanoid deployment, no reference, no staffing and no documented failure response."
       }
      ],
      "next_question": "Who at CosmicBrain would be on site during your pilot, and which robots, humanoid or not, have they run in a live data hall or similar site?"
@@ -6661,7 +6677,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "DART reports no humanoid cohort, robot-hours, availability, interventions, failures or measured output for the Wallia G1 or any other humanoid."
+       "reason": "In the reviewed records, DART reports no humanoid cohort, robot-hours, availability, interventions, failures or measured output for the Wallia G1 or any other humanoid."
       }
      ],
      "next_question": "How many hours did the Wallia G1 run with Anima, and how many requests failed or needed staff help?"
@@ -6712,7 +6728,7 @@
         "training_exceptions",
         "real_input_tests"
        ],
-       "reason": "DART states no response or restoration time, no exception handling for misunderstood requests and no tests with a customer's real environment beyond the event."
+       "reason": "In the reviewed records, DART states no response or restoration time, no exception handling for misunderstood requests and no tests with a customer's real environment beyond the event."
       },
       {
        "subs": [
@@ -6821,7 +6837,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "DART publishes no total humanoid project cost, acceptance criteria, warranty split with Unitree or payback."
+       "reason": "In the reviewed records, DART publishes no total humanoid project cost, acceptance criteria, warranty split with Unitree or payback."
       }
      ],
      "next_question": "What would DART's lease cost per month for a G1 with Anima, what is the minimum term, and what does the insurance cover?"
@@ -7246,7 +7262,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "DOBOT documents only a trade-show demonstration; a humanoid installation whose commissioning time, reuse or cost could be compared is not documented, and cobot setup times do not transfer."
+       "reason": "DOBOT documents only a trade-show demonstration; a humanoid installation whose commissioning time, reuse or cost could be compared is not documented, and cobot setup times are not evidence of humanoid setup time."
       }
      ],
      "next_question": "Has DOBOT commissioned ATOM-W at any customer site, and how long did it take from delivery to accepted operation?"
@@ -8134,7 +8150,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "Figure publishes no price; the catalogue records that project scope and terms require a supplier proposal. No rate, contracting mode, acceptance terms, warranty or payback for the BMW work is in the reviewed sources.",
+     "summary": "In the reviewed records, Figure publishes no price; the catalogue records that project scope and terms require a supplier proposal. No rate, contracting mode, acceptance terms, warranty or payback for the BMW work is in the reviewed sources.",
      "evidence": [
       {
        "src": "catalogue",
@@ -8468,7 +8484,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "Galbot reports no robot count, operating hours, uptime, interventions or failures for the pharmacy or the capsule network."
+       "reason": "In the reviewed records, Galbot reports no robot count, operating hours, uptime, interventions or failures for the pharmacy or the capsule network."
       },
       {
        "subs": [
@@ -8577,7 +8593,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Galbot reports no commissioning time, engineering effort or cost for opening an additional capsule or store installation."
+       "reason": "In the reviewed records, Galbot reports no commissioning time, engineering effort or cost for opening an additional capsule or store installation."
       },
       {
        "subs": [
@@ -8590,7 +8606,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "Galbot publishes no price; project scope and terms require a supplier proposal. Service terms and economic results for the pharmacy remain open in the catalogue record.",
+     "summary": "In the reviewed records, Galbot publishes no price; project scope and terms require a supplier proposal. Service terms and economic results for the pharmacy remain open in the catalogue record.",
      "evidence": [
       {
        "src": "catalogue",
@@ -8611,7 +8627,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Galbot discloses no quote, contracting mode, service fees, acceptance or warranty terms, and no economic result for the Laobaixing pharmacy or the capsule network."
+       "reason": "In the reviewed records, Galbot discloses no quote, contracting mode, service fees, acceptance or warranty terms, and no economic result for the Laobaixing pharmacy or the capsule network."
       }
      ],
      "next_question": "Does Galbot sell, lease or operate its retail robots for a fee, and what does a pharmacy pay per month including maintenance?"
@@ -8695,7 +8711,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "Galbot names no delivery or support roles, no customer reference, no staffing information and no documented failure response."
+       "reason": "In the reviewed records, Galbot names no delivery or support roles, no customer reference, no staffing information and no documented failure response."
       }
      ],
      "next_question": "Who at Galbot is responsible for a store installation after go-live, and can you speak to the pharmacy operator in Shanghai?"
@@ -8814,7 +8830,7 @@
         "paid_status",
         "operating_period"
        ],
-       "reason": "Generation Robots names no humanoid integration customer, site, unit count, paid engineering contract or operating period."
+       "reason": "In the reviewed records, Generation Robots names no humanoid integration customer, site, unit count, paid engineering contract or operating period."
       },
       {
        "subs": [
@@ -8850,7 +8866,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Generation Robots reports no humanoid workload, robot-hours, availability, interventions, failures or output."
+       "reason": "In the reviewed records, Generation Robots reports no humanoid workload, robot-hours, availability, interventions, failures or output."
       }
      ],
      "next_question": "Has GR Lab run a G1 on a defined task for a customer, and what availability and success rate did it record?"
@@ -8908,7 +8924,7 @@
         "spares_maintenance",
         "training_exceptions"
        ],
-       "reason": "Generation Robots publishes no spares, maintenance, travel, training or exception-handling terms for humanoids."
+       "reason": "In the reviewed records, Generation Robots publishes no spares, maintenance, travel, training or exception-handling terms for humanoids."
       },
       {
        "subs": [
@@ -8987,7 +9003,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Generation Robots publishes no integration, engineering or support cost, recurring fee, acceptance criteria, humanoid warranty terms or payback."
+       "reason": "In the reviewed records, Generation Robots publishes no integration, engineering or support cost, recurring fee, acceptance criteria, humanoid warranty terms or payback."
       }
      ],
      "next_question": "How does GR Lab price a humanoid integration project, and what acceptance test and warranty would cover the engineering work?"
@@ -9296,7 +9312,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "GMO AIR reports no trial duration in hours, robot count, availability, intervention rate or failures for the Asahi Kasei trial or the JAL programme."
+       "reason": "In the reviewed records, GMO AIR reports no trial duration in hours, robot count, availability, intervention rate or failures for the Asahi Kasei trial or the JAL programme."
       },
       {
        "subs": [
@@ -9385,7 +9401,7 @@
         "response_restoration",
         "remaining_labour"
        ],
-       "reason": "GMO AIR states no response or restoration times, and the staff Asahi Kasei or JAL kept alongside the robot, or any teleoperation, is not described."
+       "reason": "In the reviewed records, GMO AIR states no response or restoration times, and the staff Asahi Kasei or JAL kept alongside the robot, or any teleoperation, is not described."
       }
      ],
      "next_question": "Who restores a GMO AIR humanoid on site when it stops, GMO AIR or TechShare, within what time, and how many customer staff stay on the task?"
@@ -9438,7 +9454,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "GMO AIR reports no commissioning time, engineering hours, reused motion programs, site adaptations or cost of repeating the Asahi Kasei task elsewhere."
+       "reason": "In the reviewed records, GMO AIR reports no commissioning time, engineering hours, reused motion programs, site adaptations or cost of repeating the Asahi Kasei task elsewhere."
       }
      ],
      "next_question": "How long did GMO AIR take to tune the G1 for the Asahi Kasei task, and which parts of that work would carry over to a second site?"
@@ -9489,7 +9505,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "GMO AIR publishes no installation, tuning, maintenance or downtime cost, no acceptance or warranty terms and no payback for the Asahi Kasei or JAL work."
+       "reason": "In the reviewed records, GMO AIR publishes no installation, tuning, maintenance or downtime cost, no acceptance or warranty terms and no payback for the Asahi Kasei or JAL work."
       }
      ],
      "next_question": "What is GMO AIR's dispatch rate per robot and period, what minimum term applies, and who pays when the dispatched robot is down?"
@@ -9613,7 +9629,7 @@
         "accountable_roles",
         "staffing_continuity"
        ],
-       "reason": "GMO AIR names no accountable delivery or support roles and reports no team size or continuity for its humanoid work."
+       "reason": "In the reviewed records, GMO AIR names no accountable delivery or support roles and reports no team size or continuity for its humanoid work."
       },
       {
        "subs": [
@@ -9756,7 +9772,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "HRS publishes no humanoid installation, so fleet exposure, availability, intervention, failure and output data are not established for the AGIBOT G2 or X2 robots it offers. Other platforms are only evaluated, not integrations.",
+     "summary": "In the reviewed records, HRS publishes no humanoid installation, so fleet exposure, availability, intervention, failure and output data are not established for the AGIBOT G2 or X2 robots it offers. Other platforms are only evaluated, not integrations.",
      "evidence": [
       {
        "src": "catalogue",
@@ -9907,7 +9923,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "HRS publishes no total cost including integration and support, no acceptance or warranty terms, and no customer payback."
+       "reason": "In the reviewed records, HRS publishes no total cost including integration and support, no acceptance or warranty terms, and no customer payback."
       }
      ],
      "next_question": "What does an HRS capability trial cost, what is the RaaS rate and minimum term afterwards, and what acceptance test gates payment?"
@@ -10645,7 +10661,7 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "HUMATRIX names no humanoid customer in Portugal or Spain, so paid work, operating months, renewals and references are unknown."
+       "reason": "In the reviewed records, HUMATRIX names no humanoid customer in Portugal or Spain, so paid work, operating months, renewals and references are unknown."
       },
       {
        "subs": [
@@ -10704,7 +10720,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "HUMATRIX discloses no unit count, hours, autonomy level, interventions, failures or output for the event or any customer use."
+       "reason": "In the reviewed records, HUMATRIX discloses no unit count, hours, autonomy level, interventions, failures or output for the event or any customer use."
       }
      ],
      "next_question": "Has HUMATRIX run a Walker S2 or other UBTECH model on a customer task long enough to report availability and interventions?"
@@ -10777,7 +10793,7 @@
        "subs": [
         "response_restoration"
        ],
-       "reason": "HUMATRIX states no response or restoration times or on-call coverage."
+       "reason": "In the reviewed records, HUMATRIX states no response or restoration times or on-call coverage."
       },
       {
        "subs": [
@@ -10812,7 +10828,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "HUMATRIX reports no customer site, commissioning time, engineering hours, reused interfaces or repeat-site cost."
+       "reason": "In the reviewed records, HUMATRIX reports no customer site, commissioning time, engineering hours, reused interfaces or repeat-site cost."
       }
      ],
      "next_question": "How many engineering days would HUMATRIX need to commission a Walker S2 pilot, and what has it reused from earlier work?"
@@ -10856,7 +10872,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "HUMATRIX publishes no robot, feasibility, pilot, integration or support cost, recurring fee, acceptance criteria, warranty or payback."
+       "reason": "In the reviewed records, HUMATRIX publishes no robot, feasibility, pilot, integration or support cost, recurring fee, acceptance criteria, warranty or payback."
       }
      ],
      "next_question": "What would HUMATRIX quote for a feasibility study and a pilot with one UBTECH robot, and what warranty would cover the robot?"
@@ -10934,7 +10950,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "HUMATRIX names no customer reference and reports no team size, continuity or documented failure responses."
+       "reason": "In the reviewed records, HUMATRIX names no customer reference and reports no team size, continuity or documented failure responses."
       },
       {
        "subs": [
@@ -11338,7 +11354,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Innov8 reports no commissioning time, engineering hours, reused interfaces, adaptations between Lens and Seseña, second-site cost or target bottleneck."
+       "reason": "In the reviewed records, Innov8 reports no commissioning time, engineering hours, reused interfaces, adaptations between Lens and Seseña, second-site cost or target bottleneck."
       }
      ],
      "next_question": "How many engineering days did Innov8 spend commissioning the Novares cell, and what would change and cost for a second identical cell?"
@@ -11382,7 +11398,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Innov8 publishes no robot, integration, training or support cost, no recurring fee or software licence (including Bleu's), no acceptance or warranty terms and no payback."
+       "reason": "In the reviewed records, Innov8 publishes no robot, integration, training or support cost, no recurring fee or software licence (including Bleu's), no acceptance or warranty terms and no payback."
       }
      ],
      "next_question": "What would Innov8 quote for a Novares-type cell, split into robot, Bleu software licence, integration and annual support, and which acceptance test applies?"
@@ -11731,7 +11747,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "IntBot reports no robot count, operating hours, uptime, staff interventions or failure definition for Oto at the Otonomus Hotel or any other property."
+       "reason": "In the reviewed records, IntBot reports no robot count, operating hours, uptime, staff interventions or failure definition for Oto at the Otonomus Hotel or any other property."
       },
       {
        "subs": [
@@ -11838,7 +11854,7 @@
         "reuse_adaptation",
         "bottleneck"
        ],
-       "reason": "IntBot reports no onboarding time, venue-knowledge preparation effort, reused configuration or adaptation needed between hotels."
+       "reason": "In the reviewed records, IntBot reports no onboarding time, venue-knowledge preparation effort, reused configuration or adaptation needed between hotels."
       },
       {
        "subs": [
@@ -12106,7 +12122,7 @@
         "customer_reference",
         "provider_role"
        ],
-       "reason": "Intec names no humanoid customer, paid humanoid unit, operating period, renewal, reference or its role in a delivered humanoid project."
+       "reason": "In the reviewed records, Intec names no humanoid customer, paid humanoid unit, operating period, renewal, reference or its role in a delivered humanoid project."
       }
      ],
      "next_question": "Has Intec delivered a PUDU D9 or D7 to a paying customer, and for how long has it been in use?"
@@ -12143,7 +12159,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Intec reports no robot-hours, workload, availability, intervention, failure or output figures for the D9, D7 or FlashBot Arm."
+       "reason": "In the reviewed records, Intec reports no robot-hours, workload, availability, intervention, failure or output figures for the D9, D7 or FlashBot Arm."
       }
      ],
      "next_question": "Can Intec show robot-hours and availability for any D7 or D9 it has deployed, with the period and exclusions stated?"
@@ -12233,7 +12249,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "Intec reports no test of a humanoid with a customer's real inputs and no estimate of the staff the customer keeps."
+       "reason": "In the reviewed records, Intec reports no test of a humanoid with a customer's real inputs and no estimate of the staff the customer keeps."
       }
      ],
      "next_question": "What humanoid-specific response and restoration times would Intec commit to in writing, and what would the customer's staff still do?"
@@ -12439,7 +12455,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "Intec reports no humanoid reference, staffing continuity or documented failure response."
+       "reason": "In the reviewed records, Intec reports no humanoid reference, staffing continuity or documented failure response."
       }
      ],
      "next_question": "Which Intec engineers would commission a semi-humanoid at your site, and which of its installed robots, humanoid or not, can you visit?"
@@ -13073,7 +13089,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "Leju reports no robot count, robot-hours, uptime, operator supervision or failures for KUAVO at FAW Hongqi or elsewhere."
+       "reason": "In the reviewed records, Leju reports no robot count, robot-hours, uptime, operator supervision or failures for KUAVO at FAW Hongqi or elsewhere."
       },
       {
        "subs": [
@@ -13131,7 +13147,7 @@
         "spares_maintenance",
         "training_exceptions"
        ],
-       "reason": "Leju states no response or restoration time, spares, maintenance or training for a KUAVO installation."
+       "reason": "In the reviewed records, Leju states no response or restoration time, spares, maintenance or training for a KUAVO installation."
       },
       {
        "subs": [
@@ -13165,7 +13181,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Leju reports no production installation, commissioning time, engineering effort or cost for any factory, so sites cannot be compared."
+       "reason": "In the reviewed records, Leju reports no production installation, commissioning time, engineering effort or cost for any factory, so sites cannot be compared."
       },
       {
        "subs": [
@@ -13178,7 +13194,7 @@
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "Leju publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, recurring charges, acceptance or warranty terms appear in its sources.",
+     "summary": "In the reviewed records, Leju publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, recurring charges, acceptance or warranty terms appear in its sources.",
      "evidence": [
       {
        "src": "catalogue",
@@ -13199,7 +13215,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Leju discloses no KUAVO price, integration fee, service charges, acceptance criteria, warranty or any economic result from the FAW Hongqi demonstration."
+       "reason": "In the reviewed records, Leju discloses no KUAVO price, integration fee, service charges, acceptance criteria, warranty or any economic result from the FAW Hongqi demonstration."
       }
      ],
      "next_question": "What would Leju quote for a KUAVO 5 depalletising cell, including integration, training, warranty and annual service?"
@@ -13431,7 +13447,7 @@
         "operating_period",
         "expansion_renewal"
        ],
-       "reason": "MERA gives no operating months for any customer installation and no renewed licence or repeat order."
+       "reason": "In the reviewed records, MERA gives no operating months for any customer installation and no renewed licence or repeat order."
       },
       {
        "subs": [
@@ -13491,7 +13507,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "MERA reports no fleet size, event hours, availability, operator takeovers, failures or conversation quality measurements."
+       "reason": "In the reviewed records, MERA reports no fleet size, event hours, availability, operator takeovers, failures or conversation quality measurements."
       }
      ],
      "next_question": "Across MERA's events and customer robots, how many hours have run, and how often did a robot fail or need a restart?"
@@ -13543,7 +13559,7 @@
         "system_interfaces",
         "real_input_tests"
        ],
-       "reason": "MERA publishes no response or restoration times, no spares or maintenance arrangement, no connection to customer business systems and no tests in customer venues."
+       "reason": "In the reviewed records, MERA publishes no response or restoration times, no spares or maintenance arrangement, no connection to customer business systems and no tests in customer venues."
       }
      ],
      "next_question": "Who operates the robot during your opening hours under a MERA offer, and how fast is a faulty unit replaced?"
@@ -13587,7 +13603,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "MERA reports no comparable sites, setup time, engineering hours or second-site cost."
+       "reason": "In the reviewed records, MERA reports no comparable sites, setup time, engineering hours or second-site cost."
       }
      ],
      "next_question": "How many days does MERA need to set up persona and knowledge for a new venue, and what is reused from earlier customers?"
@@ -13646,7 +13662,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "MERA publishes no total cost including an operator, no acceptance criteria, no warranty and no payback."
+       "reason": "In the reviewed records, MERA publishes no total cost including an operator, no acceptance criteria, no warranty and no payback."
       }
      ],
      "next_question": "What is MERA's annual MERA OS licence and support price per robot, and what is included if the robot fails?"
@@ -13681,7 +13697,7 @@
         "retention_portability",
         "measured_learning"
        ],
-       "reason": "MERA describes no security or remote-access controls, no retention or export terms and no measured improvement of MERA OS."
+       "reason": "In the reviewed records, MERA describes no security or remote-access controls, no retention or export terms and no measured improvement of MERA OS."
       }
      ],
      "next_question": "What visitor voice and camera data does MERA OS store, where, for how long, and may MERA use it for training?"
@@ -13742,7 +13758,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "MERA names no accountable delivery people, no reference customer, no staffing plan and no documented response to a failure."
+       "reason": "In the reviewed records, MERA names no accountable delivery people, no reference customer, no staffing plan and no documented response to a failure."
       }
      ],
      "next_question": "Who at MERA would operate and support the robot at your site, and how have they handled a breakdown during an event?"
@@ -13971,7 +13987,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "MineTechnology reports no robot-hours, availability denominator, intervention rate, failure definition, task success or comparison with human guides for TXISTU."
+       "reason": "In the reviewed records, MineTechnology reports no robot-hours, availability denominator, intervention rate, failure definition, task success or comparison with human guides for TXISTU."
       }
      ],
      "next_question": "How many hours did TXISTU run in the physical checks, with how many guidance tasks attempted and completed, and how many human interventions?"
@@ -14045,7 +14061,7 @@
         "response_restoration",
         "spares_maintenance"
        ],
-       "reason": "MineTechnology publishes no support contract, response or restoration time, spares or maintenance arrangement for TXISTU."
+       "reason": "In the reviewed records, MineTechnology publishes no support contract, response or restoration time, spares or maintenance arrangement for TXISTU."
       },
       {
        "subs": [
@@ -14286,7 +14302,7 @@
     },
     "continuity_exit": {
      "coverage": "stated_only",
-     "summary": "TXISTU depends on a Unitree G1 and its SDK, and on cloud AI services with a local fallback; MineTechnology publishes no contractual support. Version support, handover of code and models, and exit terms are not described.",
+     "summary": "TXISTU depends on a Unitree G1 and its SDK, and on cloud AI services with a local fallback; In the reviewed records, MineTechnology publishes no contractual support. Version support, handover of code and models, and exit terms are not described.",
      "evidence": [
       {
        "src": "project",
@@ -14545,7 +14561,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Motion1 reports no robot-hours, availability, intervention rate at deSter or the pilots, failure definition, output per shift or worst-site result for any platform it operates."
+       "reason": "In the reviewed records, Motion1 reports no robot-hours, availability, intervention rate at deSter or the pilots, failure definition, output per shift or worst-site result for any platform it operates."
       }
      ],
      "next_question": "For the deSter AGIBOT G2, what are robot-hours, interventions per shift and forks or cycles accepted per shift since training began?"
@@ -14674,7 +14690,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Motion1 reports no commissioning time, engineering hours or cost for deSter or any pilot, and no bottleneck it is working to reduce."
+       "reason": "In the reviewed records, Motion1 reports no commissioning time, engineering hours or cost for deSter or any pilot, and no bottleneck it is working to reduce."
       },
       {
        "subs": [
@@ -15152,7 +15168,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "MYBOTSHOP reports no tests with a customer's real inputs and no estimate of operator time a G1 application needs."
+       "reason": "In the reviewed records, MYBOTSHOP reports no tests with a customer's real inputs and no estimate of operator time a G1 application needs."
       }
      ],
      "next_question": "What is MYBOTSHOP's RMA turnaround for a G1, and is there any on-site support in your country?"
@@ -15232,7 +15248,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "MYBOTSHOP publishes no total integration cost, support subscription, acceptance criteria, warranty terms or payback."
+       "reason": "In the reviewed records, MYBOTSHOP publishes no total integration cost, support subscription, acceptance criteria, warranty terms or payback."
       }
      ],
      "next_question": "What does MYBOTSHOP charge for a configured G1 including QRE G1, and which support and warranty terms come with it?"
@@ -15469,7 +15485,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Nort3D reports no humanoid operating results. HUBE plans experimental integration and validation; no robot model, customer-site acceptance, autonomous operating result, unit count or throughput is disclosed.",
+     "summary": "In the reviewed records, Nort3D reports no humanoid operating results. HUBE plans experimental integration and validation; no robot model, customer-site acceptance, autonomous operating result, unit count or throughput is disclosed.",
      "evidence": [
       {
        "src": "catalogue",
@@ -15627,7 +15643,7 @@
     },
     "data_learning": {
      "coverage": "unknown",
-     "summary": "Nort3D works on mechanical engineering, 3D capture and modelling. Its sources do not disclose teleoperation or data arrangements, and learning or robot data are outside its stated role.",
+     "summary": "Nort3D's stated work, mechanical engineering, 3D capture and modelling, is itself data work. Its sources do not disclose teleoperation or data arrangements, and its responsibility for robot data or learning is not established in the reviewed records.",
      "evidence": [
       {
        "src": "catalogue",
@@ -15647,10 +15663,10 @@
         "retention_portability",
         "measured_learning"
        ],
-       "reason": "Ownership of 3D scans and designs of the buyer's parts, data security, retention and export are not described for Nort3D, and no learning is claimed."
+       "reason": "Ownership and delivery of the 3D scans and design files made from the buyer's parts, data security, retention and export are not described for Nort3D; its responsibility for robot data or learning is not established in the reviewed records."
       }
      ],
-     "next_question": "Who would own the 3D scans and gripper designs Nort3D makes from your parts, and could you use them with another supplier?"
+     "next_question": "Who would own the 3D scans and design files Nort3D makes from your parts, in which formats would they be delivered, and could you use them with another supplier?"
     },
     "team_domain": {
      "coverage": "stated_only",
@@ -15922,7 +15938,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "PAL publishes no response or restoration time, no test with a customer's real inputs and no account of remaining operator work for TIAGo Pro."
+       "reason": "In the reviewed records, PAL publishes no response or restoration time, no test with a customer's real inputs and no account of remaining operator work for TIAGo Pro."
       }
      ],
      "next_question": "What response and restoration time would PAL commit to for a TIAGo Pro at your site, and is on-site support included?"
@@ -16359,7 +16375,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "PIA reports no robot-hours, availability, intervention rate, recovery time or failure definition for either trial."
+       "reason": "In the reviewed records, PIA reports no robot-hours, availability, intervention rate, recovery time or failure definition for either trial."
       },
       {
        "subs": [
@@ -16440,7 +16456,7 @@
         "response_restoration",
         "spares_maintenance"
        ],
-       "reason": "PIA publishes no humanoid support terms, response or restoration times, spares or maintenance arrangements."
+       "reason": "In the reviewed records, PIA publishes no humanoid support terms, response or restoration times, spares or maintenance arrangements."
       },
       {
        "subs": [
@@ -16524,7 +16540,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "PIA reports no commissioning time, engineering hours, cost of the second trial or the bottleneck that must improve for repeat deliveries."
+       "reason": "In the reviewed records, PIA reports no commissioning time, engineering hours, cost of the second trial or the bottleneck that must improve for repeat deliveries."
       }
      ],
      "next_question": "How many engineering hours did PIA spend at Joyson Safety and at Amberg, and what from the first trial was reused in the second?"
@@ -16568,7 +16584,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "PIA publishes no integration or hardware cost, support charges, acceptance criteria, warranty or payback for the Amberg or Joyson Safety work."
+       "reason": "In the reviewed records, PIA publishes no integration or hardware cost, support charges, acceptance criteria, warranty or payback for the Amberg or Joyson Safety work."
       }
      ],
      "next_question": "For a production version of the Amberg cell, what would PIA quote for integration, hardware and support, and what acceptance test would it sign?"
@@ -16804,7 +16820,7 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "Probot names no customer, site, delivered G1 unit count, operating period, follow-on order or reference customer."
+       "reason": "In the reviewed records, Probot names no customer, site, delivered G1 unit count, operating period, follow-on order or reference customer."
       }
      ],
      "next_question": "Which Finnish customers have paid Probot for a G1 pilot or integration, and did any move beyond the proof of concept?"
@@ -16909,7 +16925,7 @@
         "system_interfaces",
         "remaining_labour"
        ],
-       "reason": "Probot describes no spares or maintenance arrangement for the G1, no interfaces to customer systems and no estimate of the staff a customer keeps."
+       "reason": "In the reviewed records, Probot describes no spares or maintenance arrangement for the G1, no interfaces to customer systems and no estimate of the staff a customer keeps."
       }
      ],
      "next_question": "After a Probot G1 deployment, who repairs the robot, how fast, and with spares held where?"
@@ -16989,7 +17005,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Probot publishes no total project cost, recurring support fees, acceptance criteria, warranty or payback."
+       "reason": "In the reviewed records, Probot publishes no total project cost, recurring support fees, acceptance criteria, warranty or payback."
       }
      ],
      "next_question": "What would Probot charge, in euros and with validity date, for a G1 proof of concept and for the step to integration?"
@@ -17075,7 +17091,7 @@
         "references",
         "failure_responses"
        ],
-       "reason": "Probot names no accountable delivery roles, no reference customer and no documented response to a G1 failure."
+       "reason": "In the reviewed records, Probot names no accountable delivery roles, no reference customer and no documented response to a G1 failure."
       },
       {
        "subs": [
@@ -17367,7 +17383,7 @@
         "response_restoration",
         "spares_maintenance"
        ],
-       "reason": "Reflex states no response or restoration times, on-site cover, spares or maintenance for robots at a customer site."
+       "reason": "In the reviewed records, Reflex states no response or restoration times, on-site cover, spares or maintenance for robots at a customer site."
       },
       {
        "subs": [
@@ -17403,7 +17419,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Reflex reports no second site, and neither commissioning time nor engineering effort for the GXO pilot is published."
+       "reason": "In the reviewed records, Reflex reports no second site, and neither commissioning time nor engineering effort for the GXO pilot is published."
       }
      ],
      "next_question": "How many days did it take to put the robot into service at the GXO site, and what would have to be redone at a second warehouse?"
@@ -17447,7 +17463,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Reflex discloses no RaaS rate, whether remote supervision is included or charged separately, minimums, acceptance criteria, warranty or any measured saving."
+       "reason": "In the reviewed records, Reflex discloses no RaaS rate, whether remote supervision is included or charged separately, minimums, acceptance criteria, warranty or any measured saving."
       }
      ],
      "next_question": "What is the RaaS rate per robot, is remote supervision included, and who bears the cost of downtime and failed picks?"
@@ -17657,14 +17673,14 @@
         "customer_reference",
         "provider_role"
        ],
-       "reason": "Reply names no humanoid customer, site, paid unit, operating period, renewal, reference or role in a customer project."
+       "reason": "In the reviewed records, Reply names no humanoid customer, site, paid unit, operating period, renewal, reference or role in a customer project."
       }
      ],
      "next_question": "Has Reply delivered its Area42 humanoid stack to a named customer, and is that robot operating in paid use today?"
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Reply reports no quantitative reliability for its humanoid work. Unitree H1 and Atlas are referenced as target or example platforms, and a mention of Atlas is not an operational installation.",
+     "summary": "In the reviewed records, Reply reports no quantitative reliability for its humanoid work. Unitree H1 and Atlas are referenced as target or example platforms, and a mention of Atlas is not an operational installation.",
      "evidence": [
       {
        "src": "catalogue",
@@ -17752,7 +17768,7 @@
         "response_restoration",
         "spares_maintenance"
        ],
-       "reason": "Reply publishes no support terms, response or restoration times, spares or maintenance arrangement."
+       "reason": "In the reviewed records, Reply publishes no support terms, response or restoration times, spares or maintenance arrangement."
       },
       {
        "subs": [
@@ -17804,7 +17820,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Reply reports no site installation, commissioning time, second-site cost or bottleneck for its humanoid stack."
+       "reason": "In the reviewed records, Reply reports no site installation, commissioning time, second-site cost or bottleneck for its humanoid stack."
       }
      ],
      "next_question": "How much of Reply's ROS 2 stack would carry over unchanged to your humanoid model, and how many engineering weeks would adaptation take?"
@@ -18043,7 +18059,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "RH Bots publishes no humanoid performance data. Its homepage focuses on cleaning products, whose prices and performance are not humanoid figures, and brand distribution alone does not establish humanoid work.",
+     "summary": "In the reviewed records, RH Bots publishes no humanoid performance data. Its homepage focuses on cleaning products, whose prices and performance are not humanoid figures, and brand distribution alone does not establish humanoid work.",
      "evidence": [
       {
        "src": "catalogue",
@@ -18305,7 +18321,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "RH Bots reports no humanoid deployment, reference, staffing continuity or documented failure response."
+       "reason": "In the reviewed records, RH Bots reports no humanoid deployment, reference, staffing continuity or documented failure response."
       }
      ],
      "next_question": "Which RH Bots staff would support a humanoid, which cleaning-robot installations have they maintained, and what humanoid experience do they have?"
@@ -18450,7 +18466,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Ricoh publishes no uptime, service level or customer fleet count for the Digit units it supports. As the service partner it could hold such data, but none is in the reviewed sources.",
+     "summary": "No uptime, service level or customer fleet count for the Digit units Ricoh supports is reported in the reviewed sources.",
      "evidence": [
       {
        "src": "catalogue",
@@ -18785,7 +18801,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Robo Inc. reports no humanoid fleet data; several of its configurations remain conceptual or in development, and its group delivery totals are not humanoid fleet exposure.",
+     "summary": "In the reviewed records, Robo Inc. reports no humanoid fleet data; several of its configurations remain conceptual or in development, and its group delivery totals are not humanoid fleet exposure.",
      "evidence": [
       {
        "src": "catalogue",
@@ -18866,7 +18882,7 @@
         "spares_maintenance",
         "remaining_labour"
        ],
-       "reason": "Robo Inc. states no response or restoration times, spares or maintenance terms, or the customer staff still needed after deployment."
+       "reason": "In the reviewed records, Robo Inc. states no response or restoration times, spares or maintenance terms, or the customer staff still needed after deployment."
       },
       {
        "subs": [
@@ -18900,7 +18916,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Robo Inc. reports no humanoid sites, commissioning durations, reused engineering, second-site costs or bottlenecks."
+       "reason": "In the reviewed records, Robo Inc. reports no humanoid sites, commissioning durations, reused engineering, second-site costs or bottlenecks."
       }
      ],
      "next_question": "Which parts of a Robo Inc. humanoid integration are standard across sites, and how long does a repeat installation take?"
@@ -18951,7 +18967,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Robo Inc. publishes no total cost including engineering and service, no acceptance or warranty terms and no customer payback."
+       "reason": "In the reviewed records, Robo Inc. publishes no total cost including engineering and service, no acceptance or warranty terms and no customer payback."
       }
      ],
      "next_question": "For your task, what would Robo Inc. charge as a project versus monthly RaaS, and what warranty and acceptance terms apply?"
@@ -19037,7 +19053,7 @@
         "references",
         "failure_responses"
        ],
-       "reason": "Robo Inc. names no accountable humanoid team, no reference and no documented failure response."
+       "reason": "In the reviewed records, Robo Inc. names no accountable humanoid team, no reference and no documented failure response."
       },
       {
        "subs": [
@@ -19337,7 +19353,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "ROBONEX publishes no hardware, configuration or supervision cost, no acceptance or warranty terms and no measured customer benefit."
+       "reason": "In the reviewed records, ROBONEX publishes no hardware, configuration or supervision cost, no acceptance or warranty terms and no measured customer benefit."
       }
      ],
      "next_question": "What would a ROBONEX pilot cost including hardware, configuration and supervision, and what result must it reach before you commit?"
@@ -19410,7 +19426,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "ROBONEX names no accountable team, physical humanoid deployment, customer reference, staffing plan or documented failure response."
+       "reason": "In the reviewed records, ROBONEX names no accountable team, physical humanoid deployment, customer reference, staffing plan or documented failure response."
       }
      ],
      "next_question": "Who at ROBONEX has run a physical robot at a reception desk, and what went wrong there?"
@@ -19606,7 +19622,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "ROBOTERA reports no robot count, robot-hours, uptime, intervention rate or failures across the 11 hubs."
+       "reason": "In the reviewed records, ROBOTERA reports no robot count, robot-hours, uptime, intervention rate or failures across the 11 hubs."
       },
       {
        "subs": [
@@ -19681,7 +19697,7 @@
         "spares_maintenance",
         "training_exceptions"
        ],
-       "reason": "ROBOTERA states no response or restoration times, on-call cover, spares, maintenance or staff training across the 11 hubs."
+       "reason": "In the reviewed records, ROBOTERA states no response or restoration times, on-call cover, spares, maintenance or staff training across the 11 hubs."
       },
       {
        "subs": [
@@ -19732,14 +19748,14 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "ROBOTERA gives no commissioning time per hub, engineering hours, reused interfaces or sorting-line adaptation cost from the first hub to the eleventh."
+       "reason": "In the reviewed records, ROBOTERA gives no commissioning time per hub, engineering hours, reused interfaces or sorting-line adaptation cost from the first hub to the eleventh."
       }
      ],
      "next_question": "How long did the first China Post hub take to commission compared with the latest one, and what line adaptations were needed each time?"
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "ROBOTERA publishes no price; project scope and terms require a supplier proposal. The contracting mode with China Post, recurring charges, acceptance and warranty terms are not disclosed.",
+     "summary": "In the reviewed records, ROBOTERA publishes no price; project scope and terms require a supplier proposal. The contracting mode with China Post, recurring charges, acceptance and warranty terms are not disclosed.",
      "evidence": [
       {
        "src": "catalogue",
@@ -19760,7 +19776,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "ROBOTERA discloses no quote, purchase or service model, sorting-line adaptation cost, acceptance criteria, warranty or any saving reported for China Post."
+       "reason": "In the reviewed records, ROBOTERA discloses no quote, purchase or service model, sorting-line adaptation cost, acceptance criteria, warranty or any saving reported for China Post."
       }
      ],
      "next_question": "How does China Post pay for ROBOTERA's robots (purchase, lease or per parcel), and what does a hub cost including line adaptation?"
@@ -19972,14 +19988,14 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "RobotHaus names no humanoid customer, site, unit, paid engagement, operating period, follow-on work or reference."
+       "reason": "In the reviewed records, RobotHaus names no humanoid customer, site, unit, paid engagement, operating period, follow-on work or reference."
       }
      ],
      "next_question": "Has RobotHaus integrated a Unitree humanoid for a paying customer in Australia or New Zealand, and is it still running?"
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "RobotHaus reports no humanoid in operation; its general robot examples do not establish humanoid production experience, so humanoid performance data is not established in the reviewed records.",
+     "summary": "In the reviewed records, RobotHaus reports no humanoid in operation; its general robot examples do not establish humanoid production experience, so humanoid performance data is not established.",
      "evidence": [
       {
        "src": "catalogue",
@@ -20090,7 +20106,7 @@
        "subs": [
         "real_input_tests"
        ],
-       "reason": "RobotHaus reports no humanoid test with a customer's real items, routes or environment."
+       "reason": "In the reviewed records, RobotHaus reports no humanoid test with a customer's real items, routes or environment."
       }
      ],
      "next_question": "What response and restoration times would RobotHaus put in a contract for a Unitree humanoid, and where are the spares stocked?"
@@ -20169,7 +20185,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "RobotHaus publishes no total project cost, acceptance criteria, warranty or payback for humanoid work."
+       "reason": "In the reviewed records, RobotHaus publishes no total project cost, acceptance criteria, warranty or payback for humanoid work."
       },
       {
        "subs": [
@@ -20271,7 +20287,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "RobotHaus names no accountable people, humanoid deployment or reference, and gives no team base or documented failure response."
+       "reason": "In the reviewed records, RobotHaus names no accountable people, humanoid deployment or reference, and gives no team base or documented failure response."
       }
      ],
      "next_question": "Which RobotHaus engineers would work on your project, which industrial integrations can they name with a reference, and have they worked hands-on with a Unitree humanoid?"
@@ -20422,14 +20438,14 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "RobotLAB names no humanoid customer, site, unit count, operating period, repeat purchase or reference for any of the listed platforms."
+       "reason": "In the reviewed records, RobotLAB names no humanoid customer, site, unit count, operating period, repeat purchase or reference for any of the listed platforms."
       }
      ],
      "next_question": "Which customers has RobotLAB deployed a Unitree G1 or H2 with outside education, and are they still using it?"
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "RobotLAB reports no performance for any humanoid it sells. The catalogue warns that its educational NAO track record does not stand for Unitree industrial autonomy.",
+     "summary": "In the reviewed records, RobotLAB reports no performance for any humanoid it sells. The catalogue warns that its educational NAO track record does not stand for Unitree industrial autonomy.",
      "evidence": [
       {
        "src": "catalogue",
@@ -20511,7 +20527,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "RobotLAB describes no interfaces to customer systems, no tests with real customer inputs and no estimate of the staff a humanoid application still needs."
+       "reason": "In the reviewed records, RobotLAB describes no interfaces to customer systems, no tests with real customer inputs and no estimate of the staff a humanoid application still needs."
       }
      ],
      "next_question": "If a RobotLAB G1 fails, how long until a loaner arrives and the repaired unit returns?"
@@ -20598,7 +20614,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "RobotLAB publishes no total cost including installation and support, no acceptance criteria, no warranty terms for humanoids and no payback."
+       "reason": "In the reviewed records, RobotLAB publishes no total cost including installation and support, no acceptance criteria, no warranty terms for humanoids and no payback."
       }
      ],
      "next_question": "Beyond the robot price, what would RobotLAB charge for site survey, installation, training and a year of support for a G1?"
@@ -21031,7 +21047,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Robotnik publishes no platform price, engineering cost, support charges, acceptance or warranty terms, or payback for an outdoor application."
+       "reason": "In the reviewed records, Robotnik publishes no platform price, engineering cost, support charges, acceptance or warranty terms, or payback for an outdoor application."
       }
      ],
      "next_question": "What would Robotnik quote for a configured RB-VOGUI+ with arm and tooling, engineering and first-year support, and what warranty applies outdoors?"
@@ -21646,7 +21662,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "Ruway reports no availability, intervention or failure data for its Unitree R1, G1 or H2 robots; quadruped security and remote-operation claims on its site are not attributed to humanoids.",
+     "summary": "In the reviewed records, Ruway reports no availability, intervention or failure data for its Unitree R1, G1 or H2 robots; quadruped security and remote-operation claims on its site are not attributed to humanoids.",
      "evidence": [
       {
        "src": "catalogue",
@@ -21668,7 +21684,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Ruway gives no humanoid fleet size, event hours, availability, operator interventions, failures, interaction quality or worst-event account."
+       "reason": "In the reviewed records, Ruway gives no humanoid fleet size, event hours, availability, operator interventions, failures, interaction quality or worst-event account."
       }
      ],
      "next_question": "Over its operated humanoid events, how often did a Ruway robot stop, fall or need operator takeover, and over how many hours?"
@@ -21735,7 +21751,7 @@
         "spares_maintenance",
         "real_input_tests"
        ],
-       "reason": "Ruway states no response or restoration time outside events, no spares or maintenance terms and no tests in the customer's real setting."
+       "reason": "In the reviewed records, Ruway states no response or restoration time outside events, no spares or maintenance terms and no tests in the customer's real setting."
       }
      ],
      "next_question": "For a permanent Ruway installation rather than an event, who supports the robot day to day and how quickly are faults fixed?"
@@ -21753,7 +21769,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Ruway reports no setup time per event or installation, reused programming, cost of additional sites or delivery bottleneck."
+       "reason": "In the reviewed records, Ruway reports no setup time per event or installation, reused programming, cost of additional sites or delivery bottleneck."
       },
       {
        "subs": [
@@ -21803,7 +21819,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Ruway publishes no total cost for a permanent deployment, recurring charges, acceptance or warranty terms, or payback."
+       "reason": "In the reviewed records, Ruway publishes no total cost for a permanent deployment, recurring charges, acceptance or warranty terms, or payback."
       }
      ],
      "next_question": "Beyond the USD 2,900 event session, what would Ruway quote for a permanent integration on your task, including operator time?"
@@ -21883,7 +21899,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "Ruway names no accountable people or legal entity location, no completed deployment, no reference, no operator staffing levels and no documented failure response."
+       "reason": "In the reviewed records, Ruway names no accountable people or legal entity location, no completed deployment, no reference, no operator staffing levels and no documented failure response."
       }
      ],
      "next_question": "Which Ruway entity would contract with you, where is it based, and who are the operators who would run your robots?"
@@ -22025,7 +22041,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "SAPHAI reports no humanoid workload, robot-hours, availability, interventions, failures or output from any PoC."
+       "reason": "In the reviewed records, SAPHAI reports no humanoid workload, robot-hours, availability, interventions, failures or output from any PoC."
       }
      ],
      "next_question": "What task did SAPHAI's most recent humanoid PoC perform, and what success rate and interventions did it record over how many hours?"
@@ -22083,7 +22099,7 @@
         "response_restoration",
         "spares_maintenance"
        ],
-       "reason": "SAPHAI publishes no humanoid maintenance SLA, response or restoration times, spares or travel terms."
+       "reason": "In the reviewed records, SAPHAI publishes no humanoid maintenance SLA, response or restoration times, spares or travel terms."
       },
       {
        "subs": [
@@ -22097,7 +22113,7 @@
     },
     "repeatable_delivery": {
      "coverage": "unknown",
-     "summary": "SAPHAI reports no completed humanoid project, so repeatability across sites cannot be assessed. General AI and perception capability does not show a specific autonomous G1 task that could be repeated.",
+     "summary": "In the reviewed records, SAPHAI reports no completed humanoid project, so repeatability across sites cannot be assessed. General AI and perception capability does not show a specific autonomous G1 task that could be repeated.",
      "evidence": [
       {
        "src": "catalogue",
@@ -22162,7 +22178,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "SAPHAI publishes no PoC or integration cost, support fees, acceptance criteria, warranty or payback for humanoid work."
+       "reason": "In the reviewed records, SAPHAI publishes no PoC or integration cost, support fees, acceptance criteria, warranty or payback for humanoid work."
       }
      ],
      "next_question": "What would SAPHAI quote for a G1 plus a tailored PoC on a defined task, and what warranty and acceptance test would it include?"
@@ -22298,7 +22314,7 @@
         "handover_exit",
         "future_services"
        ],
-       "reason": "SAPHAI states no service territory or capacity, support period, spares route, handover terms or priced follow-on services."
+       "reason": "In the reviewed records, SAPHAI states no service territory or capacity, support period, spares route, handover terms or priced follow-on services."
       }
      ],
      "next_question": "Can SAPHAI show written confirmation of its Unitree reseller status, and how would spares and repairs be handled over the robot's life?"
@@ -22500,7 +22516,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Schaeffler publishes no robot, engineering, digital-twin or support cost, no acceptance or warranty terms and no customer payback for humanoid integration."
+       "reason": "In the reviewed records, Schaeffler publishes no robot, engineering, digital-twin or support cost, no acceptance or warranty terms and no customer payback for humanoid integration."
       }
      ],
      "next_question": "What would a Schaeffler Special Machinery proposal cover for your task, including the robot, engineering, acceptance tests and warranty?"
@@ -22733,7 +22749,7 @@
     },
     "operations_integration": {
      "coverage": "stated_only",
-     "summary": "SchmidtFactories lists commissioning and operator training among its services. It publishes no support, response or restoration terms, no interfaces to plant systems and no account of tests with customer parts.",
+     "summary": "SchmidtFactories lists commissioning and operator training among its services. In the reviewed records, It publishes no support, response or restoration terms, no interfaces to plant systems and no account of tests with customer parts.",
      "evidence": [
       {
        "src": "capability",
@@ -23107,7 +23123,7 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "Synergy Tech names no customer site, number of units sold, operating months, repeat order or customer reference for its Unitree humanoids."
+       "reason": "In the reviewed records, Synergy Tech names no customer site, number of units sold, operating months, repeat order or customer reference for its Unitree humanoids."
       }
      ],
      "next_question": "How many Unitree humanoids has Synergy Tech sold and supported for paying customers outside research, and can one of them act as a reference?"
@@ -23144,7 +23160,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Synergy Tech reports no robot-hours, configuration under a workload, availability, interventions, failures or output for any R1, G1 or G1 EDU it has supplied."
+       "reason": "In the reviewed records, Synergy Tech reports no robot-hours, configuration under a workload, availability, interventions, failures or output for any R1, G1 or G1 EDU it has supplied."
       }
      ],
      "next_question": "Does Synergy Tech track warranty claims, failures or repair turnaround across the Unitree humanoids it has sold, and can it share them?"
@@ -23196,7 +23212,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "Synergy Tech describes no training, exception handling, integration with customer systems, tests with customer inputs or remaining customer labour."
+       "reason": "In the reviewed records, Synergy Tech describes no training, exception handling, integration with customer systems, tests with customer inputs or remaining customer labour."
       }
      ],
      "next_question": "When a G1 sold by Synergy Tech fails, who repairs it, where, and how many days does restoration typically take?"
@@ -23507,7 +23523,7 @@
         "expansion_renewal",
         "customer_reference"
        ],
-       "reason": "TechShare names no humanoid customer, so paid work, operating months, renewals and references are not available."
+       "reason": "In the reviewed records, TechShare names no humanoid customer, so paid work, operating months, renewals and references are not available."
       },
       {
        "subs": [
@@ -23542,7 +23558,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "TechShare reports no humanoid robot-hours, workload, availability, interventions, failures or output from any customer setting."
+       "reason": "In the reviewed records, TechShare reports no humanoid robot-hours, workload, availability, interventions, failures or output from any customer setting."
       }
      ],
      "next_question": "Has TechShare measured availability or interventions for any G1 it supports in a customer task, and over how many hours?"
@@ -23615,7 +23631,7 @@
        "subs": [
         "response_restoration"
        ],
-       "reason": "TechShare states no response or restoration time and no on-call hours for humanoid support."
+       "reason": "In the reviewed records, TechShare states no response or restoration time and no on-call hours for humanoid support."
       },
       {
        "subs": [
@@ -23650,7 +23666,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "TechShare reports no customer installation, engineering hours, reused interfaces or repeat-site cost for a humanoid."
+       "reason": "In the reviewed records, TechShare reports no customer installation, engineering hours, reused interfaces or repeat-site cost for a humanoid."
       }
      ],
      "next_question": "For a PoC TechShare has delivered, how many engineering days were needed and what tooling was reused from earlier projects?"
@@ -23694,7 +23710,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "TechShare publishes no development, repair or support pricing, no recurring charges and no acceptance, warranty or payback information for humanoid work."
+       "reason": "In the reviewed records, TechShare publishes no development, repair or support pricing, no recurring charges and no acceptance, warranty or payback information for humanoid work."
       }
      ],
      "next_question": "What does TechShare charge for a G1 PoC and for annual repair and support, and what warranty applies to a robot it supplies?"
@@ -24020,7 +24036,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Tekio reports no robot-hours, availability, interventions, failures, task output or worst-case site; one supervised event provides none of these."
+       "reason": "In the reviewed records, Tekio reports no robot-hours, availability, interventions, failures, task output or worst-case site; one supervised event provides none of these."
       }
      ],
      "next_question": "Has Tekio run AGIBOT robots on a productive task for weeks at a site, and what availability and interventions per shift did it record?"
@@ -24106,7 +24122,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Tekio reports no commissioning time, reuse of programs between jobs, second-site cost or bottleneck for any humanoid installation."
+       "reason": "In the reviewed records, Tekio reports no commissioning time, reuse of programs between jobs, second-site cost or bottleneck for any humanoid installation."
       },
       {
        "subs": [
@@ -24156,7 +24172,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Tekio publishes no robot plus integration total, support fees, acceptance or warranty terms, or customer payback."
+       "reason": "In the reviewed records, Tekio publishes no robot plus integration total, support fees, acceptance or warranty terms, or customer payback."
       }
      ],
      "next_question": "What would Tekio quote for robot, programming, training and first-year support on your task, and what acceptance test triggers payment?"
@@ -24614,7 +24630,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Terra reports no commissioning time, engineering hours, cost of the second site or target bottleneck for ID Logistics."
+       "reason": "In the reviewed records, Terra reports no commissioning time, engineering hours, cost of the second site or target bottleneck for ID Logistics."
       },
       {
        "subs": [
@@ -24664,7 +24680,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Terra publishes no robot, programming or support cost, recurring fee, acceptance criteria, warranty or payback for sorting work."
+       "reason": "In the reviewed records, Terra publishes no robot, programming or support cost, recurring fee, acceptance criteria, warranty or payback for sorting work."
       }
      ],
      "next_question": "What would Terra quote for a six-month sorting pilot with two robots, and what acceptance criteria would decide whether it continues?"
@@ -24898,7 +24914,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Toborlife reports no cohort, configuration in use, operator hours, availability, failures, task output or worst-case site for its G1 teleoperation systems."
+       "reason": "In the reviewed records, Toborlife reports no cohort, configuration in use, operator hours, availability, failures, task output or worst-case site for its G1 teleoperation systems."
       }
      ],
      "next_question": "Across Toborlife's installed teleoperation systems, how many operating hours, hardware failures and calibration issues have been recorded?"
@@ -24941,7 +24957,7 @@
         "system_interfaces",
         "real_input_tests"
        ],
-       "reason": "Toborlife states no spares or maintenance terms, no interfaces to customer business systems and no tests on a customer's real task."
+       "reason": "In the reviewed records, Toborlife states no spares or maintenance terms, no interfaces to customer business systems and no tests on a customer's real task."
       },
       {
        "subs": [
@@ -24974,7 +24990,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Toborlife reports no customer sites, setup and calibration time, cost of a further installation or delivery bottleneck."
+       "reason": "In the reviewed records, Toborlife reports no customer sites, setup and calibration time, cost of a further installation or delivery bottleneck."
       },
       {
        "subs": [
@@ -25032,7 +25048,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Toborlife publishes no integration quotation, support or software subscription charges, acceptance or warranty terms, or customer payback."
+       "reason": "In the reviewed records, Toborlife publishes no integration quotation, support or software subscription charges, acceptance or warranty terms, or customer payback."
       }
      ],
      "next_question": "Beyond the USD 9,990 kit, what would Toborlife charge for the robot, custom software, calibration and a year of engineering support?"
@@ -25108,7 +25124,7 @@
         "references",
         "failure_responses"
        ],
-       "reason": "Toborlife names no accountable engineers, no customer deployment, no reference and no documented response to a failure."
+       "reason": "In the reviewed records, Toborlife names no accountable engineers, no customer deployment, no reference and no documented response to a failure."
       },
       {
        "subs": [
@@ -25257,7 +25273,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Tompkins reports no Digit cohort, workflow, availability denominator, intervention or failure data, or output against a manual baseline."
+       "reason": "In the reviewed records, Tompkins reports no Digit cohort, workflow, availability denominator, intervention or failure data, or output against a manual baseline."
       }
      ],
      "next_question": "Can Tompkins share any measured Digit run, with robot-hours, interventions and accepted output, from a customer warehouse?"
@@ -25310,7 +25326,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "Tompkins states no response or restoration times, spares or maintenance arrangements, training, exception handling, real-input tests or remaining customer labour for Digit."
+       "reason": "In the reviewed records, Tompkins states no response or restoration times, spares or maintenance arrangements, training, exception handling, real-input tests or remaining customer labour for Digit."
       }
      ],
      "next_question": "Which warehouse systems would Tompkins connect Digit to, and who restores service when it stops?"
@@ -25382,7 +25398,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Tompkins publishes no integration price, robot cost, recurring fees, acceptance terms, warranty or payback for a Digit project."
+       "reason": "In the reviewed records, Tompkins publishes no integration price, robot cost, recurring fees, acceptance terms, warranty or payback for a Digit project."
       }
      ],
      "next_question": "Would Tompkins give a dated, scoped quote for a Digit project that separates robot, integration and support charges?"
@@ -25416,7 +25432,7 @@
     },
     "team_domain": {
      "coverage": "stated_only",
-     "summary": "Tompkins describes warehouse automation design and supply-chain integration across warehousing, ecommerce and retail. It names no humanoid deployment team, completed Digit project or reference customer.",
+     "summary": "Tompkins describes warehouse automation design and supply-chain integration across warehousing, ecommerce and retail. In the reviewed records, It names no humanoid deployment team, completed Digit project or reference customer.",
      "evidence": [
       {
        "src": "catalogue",
@@ -25717,14 +25733,14 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Topstar reports no humanoid installation, commissioning time, engineering effort or cost for any site, first or second."
+       "reason": "In the reviewed records, Topstar reports no humanoid installation, commissioning time, engineering effort or cost for any site, first or second."
       }
      ],
      "next_question": "How many engineering days would Topstar need to commission the bin-handling solution in your plant, based on which earlier installation?"
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "Topstar publishes no humanoid integration price; scope and terms require a supplier proposal. Cloud software charges, acceptance and warranty terms are not in the reviewed sources.",
+     "summary": "In the reviewed records, Topstar publishes no humanoid integration price; scope and terms require a supplier proposal. Cloud software charges, acceptance and warranty terms are not in the reviewed sources.",
      "evidence": [
       {
        "src": "catalogue",
@@ -26060,7 +26076,7 @@
         "availability_interventions",
         "failures_mtbf"
        ],
-       "reason": "UBTECH reports no robot count, robot-hours, uptime, interventions or failure definition at SANY, Foxconn or the training sites."
+       "reason": "In the reviewed records, UBTECH reports no robot count, robot-hours, uptime, interventions or failure definition at SANY, Foxconn or the training sites."
       },
       {
        "subs": [
@@ -26145,7 +26161,7 @@
         "spares_maintenance",
         "training_exceptions"
        ],
-       "reason": "UBTECH states no response or restoration time, spares, maintenance or operator training for its factory deployments."
+       "reason": "In the reviewed records, UBTECH states no response or restoration time, spares, maintenance or operator training for its factory deployments."
       },
       {
        "subs": [
@@ -26195,14 +26211,14 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "UBTECH reports no commissioning time, engineering hours, reused software or cost for either site, so what gets easier at the next installation cannot be assessed."
+       "reason": "In the reviewed records, UBTECH reports no commissioning time, engineering hours, reused software or cost for either site, so what gets easier at the next installation cannot be assessed."
       }
      ],
      "next_question": "What did UBTECH reuse from the SANY deployment at Foxconn, and how many engineering weeks did each take to commission?"
     },
     "economics_contract": {
      "coverage": "unknown",
-     "summary": "UBTECH publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, recurring charges, acceptance or warranty terms for SANY or Foxconn are disclosed.",
+     "summary": "In the reviewed records, UBTECH publishes no humanoid integration price; project scope and terms require a supplier proposal. No contracting mode, recurring charges, acceptance or warranty terms for SANY or Foxconn are disclosed.",
      "evidence": [
       {
        "src": "catalogue",
@@ -26473,7 +26489,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Vandri gives no humanoid-only cohort, hours, configuration and workload, availability, interventions, failures, interaction quality or worst-site account."
+       "reason": "In the reviewed records, Vandri gives no humanoid-only cohort, hours, configuration and workload, availability, interventions, failures, interaction quality or worst-site account."
       }
      ],
      "next_question": "Can Vandri split its interaction totals by robot type and give humanoid-only hours, availability and staff interventions?"
@@ -26540,7 +26556,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "Vandri states no response or restoration time, no test with a customer's real visitors or environment, and no account of staff still needed beside the robot."
+       "reason": "In the reviewed records, Vandri states no response or restoration time, no test with a customer's real visitors or environment, and no account of staff still needed beside the robot."
       }
      ],
      "next_question": "When a Vandri-operated humanoid fails in a public space, who restores it, how quickly, and who covers its task meanwhile?"
@@ -26612,7 +26628,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Vandri publishes no robot, integration, software, operation or maintenance cost, no acceptance or warranty terms and no customer payback."
+       "reason": "In the reviewed records, Vandri publishes no robot, integration, software, operation or maintenance cost, no acceptance or warranty terms and no customer payback."
       }
      ],
      "next_question": "In a Vandri proposal, what are the one-off and monthly charges for robot, ARCHTYP software, operation and maintenance?"
@@ -26695,7 +26711,7 @@
         "references",
         "failure_responses"
        ],
-       "reason": "Vandri names no accountable people, no reference and no documented failure response."
+       "reason": "In the reviewed records, Vandri names no accountable people, no reference and no documented failure response."
       },
       {
        "subs": [
@@ -26822,7 +26838,7 @@
     },
     "fleet_performance": {
      "coverage": "unknown",
-     "summary": "VH Robotics reports no performance data for its configured Unitree robots; AI persona customisation is not evidence that the robots perform physical manipulation tasks.",
+     "summary": "In the reviewed records, VH Robotics reports no performance data for its configured Unitree robots; AI persona customisation is not evidence that the robots perform physical manipulation tasks.",
      "evidence": [
       {
        "src": "catalogue",
@@ -26889,7 +26905,7 @@
         "real_input_tests",
         "remaining_labour"
        ],
-       "reason": "VH Robotics states no spares or repair terms, no connection to customer systems, no tests in the customer's real setting and no account of staff needed beside the robot."
+       "reason": "In the reviewed records, VH Robotics states no spares or repair terms, no connection to customer systems, no tests in the customer's real setting and no account of staff needed beside the robot."
       },
       {
        "subs": [
@@ -26923,7 +26939,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "VH Robotics reports no sites, setup times, reused AI identity configurations, cost of further deployments or bottlenecks."
+       "reason": "In the reviewed records, VH Robotics reports no sites, setup times, reused AI identity configurations, cost of further deployments or bottlenecks."
       }
      ],
      "next_question": "How long does VH Robotics take to build a custom AI identity for a new customer, and how much is reused from earlier ones?"
@@ -26967,7 +26983,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "VH Robotics publishes no robot, AI customisation, rental or support charges, no acceptance or warranty terms and no customer payback."
+       "reason": "In the reviewed records, VH Robotics publishes no robot, AI customisation, rental or support charges, no acceptance or warranty terms and no customer payback."
       }
      ],
      "next_question": "What would VH Robotics charge for a G1 with a custom AI identity, bought versus rented, and what warranty applies?"
@@ -27040,7 +27056,7 @@
         "staffing_continuity",
         "failure_responses"
        ],
-       "reason": "VH Robotics names no accountable people, no completed deployment, no reference, no team size and no documented failure response."
+       "reason": "In the reviewed records, VH Robotics names no accountable people, no completed deployment, no reference, no team size and no documented failure response."
       }
      ],
      "next_question": "Who at VH Robotics would develop and support your configuration, and can a past customer describe how a problem was handled?"
@@ -27274,7 +27290,7 @@
     },
     "economics_contract": {
      "coverage": "stated_only",
-     "summary": "WiredWorkers publishes no humanoid integration price; project scope and terms require a supplier proposal. Acceptance is listed as a service, but acceptance criteria, warranty, recurring charges and payback are not described.",
+     "summary": "In the reviewed records, WiredWorkers publishes no humanoid integration price; project scope and terms require a supplier proposal. Acceptance is listed as a service, but acceptance criteria, warranty, recurring charges and payback are not described.",
      "evidence": [
       {
        "src": "catalogue",
@@ -27655,7 +27671,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "X Square reports no unit count, robot-hours, availability denominator, intervention rate, failure definition or parcels per shift against a manual baseline for Wuhan or any other site."
+       "reason": "In the reviewed records, X Square reports no unit count, robot-hours, availability denominator, intervention rate, failure definition or parcels per shift against a manual baseline for Wuhan or any other site."
       }
      ],
      "next_question": "What parcels per hour, intervention rate and downtime has the Wuhan Quanta X1 Pro cohort recorded, over which period and with which exclusions?"
@@ -27765,7 +27781,7 @@
     },
     "economics_contract": {
      "coverage": "stated_only",
-     "summary": "X Square publishes no humanoid integration price; scope and terms are set in a supplier proposal. The commercial basis of the Wuhan application is not described.",
+     "summary": "In the reviewed records, X Square publishes no humanoid integration price; scope and terms are set in a supplier proposal. The commercial basis of the Wuhan application is not described.",
      "evidence": [
       {
        "src": "catalogue",
@@ -28037,7 +28053,7 @@
         "output_quality",
         "worst_site"
        ],
-       "reason": "Zion reports no installed Digit cohort, workload, availability denominator, intervention rate, failure definition or output against a manual baseline."
+       "reason": "In the reviewed records, Zion reports no installed Digit cohort, workload, availability denominator, intervention rate, failure definition or output against a manual baseline."
       }
      ],
      "next_question": "Can Zion show robot-hours, availability with its denominator and interventions per shift for any Digit installation it has commissioned?"
@@ -28117,7 +28133,7 @@
         "second_site_cost",
         "bottleneck"
        ],
-       "reason": "Zion reports no comparable Digit sites, commissioning time, engineering hours, reused interfaces or second-site cost."
+       "reason": "In the reviewed records, Zion reports no comparable Digit sites, commissioning time, engineering hours, reused interfaces or second-site cost."
       }
      ],
      "next_question": "Has Zion commissioned Digit in a real putwall or replenishment workflow, and how long did commissioning take?"
@@ -28161,7 +28177,7 @@
         "acceptance_warranty",
         "payback"
        ],
-       "reason": "Zion publishes no integration cost, RaaS rate, minimum term, acceptance criteria, warranty or payback for any Digit project."
+       "reason": "In the reviewed records, Zion publishes no integration cost, RaaS rate, minimum term, acceptance criteria, warranty or payback for any Digit project."
       }
      ],
      "next_question": "For a scoped Digit workflow, what would Zion quote under the RaaS and the purchase options, and what acceptance test would apply?"

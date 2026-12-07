@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-07T08:19:04.871Z",
+ "exported_at": "2026-12-07T08:31:58.185Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,7 +14,7 @@
   }
  },
  "counts": {
-  "capabilities": 92,
+  "capabilities": 93,
   "projects": 25,
   "providers_with_capabilities": 63,
   "providers_in_projects": 23
@@ -282,6 +282,27 @@
    },
    "checked_at": "2026-12-01",
    "limitations": "Task counts, output units and robot-hours have different denominators. A live-line validation window is not proof of indefinite unattended production."
+  },
+  {
+   "id": "cap_agility_reported_cumulative_hours",
+   "provider_id": "int_agility_robotics",
+   "service": "Reported cumulative operating exposure",
+   "task": "Industrial operation; aggregate statement",
+   "tasks": [],
+   "platform": "Digit; versions and cohort not specified",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "OEM-led industrial operation",
+   "delivery_kind": "oem",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "The joint Asylon and Agility announcement reports more than 65,000 accumulated hours of Digit operation in industrial facilities. It does not define the covered robot cohort, period, versions, exclusions or failure and intervention rates.",
+   "source": {
+    "url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+    "locator": "3 December 2026, joint announcement; About Agility Robotics"
+   },
+   "checked_at": "2026-12-07",
+   "limitations": "Producer-reported cumulative exposure, not independently audited. It is not an availability denominator, MTBF, per-site exposure, paid-customer count or measured result of Asylon's planned Robins project."
   },
   {
    "id": "cap_agility_robotics_gxo_agility_flowery_branch",

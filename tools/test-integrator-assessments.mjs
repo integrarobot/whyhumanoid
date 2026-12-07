@@ -157,8 +157,9 @@ test('repeated placeholder summaries and URLs or long dashes in text fail', () =
   review.providers[ids[1]].criteria.data_learning.summary = review.providers[ids[0]].criteria.data_learning.summary;
   review.providers[ids[2]].criteria.team_domain.next_question = 'See https://example.com for details?';
   review.providers[ids[3]].criteria.team_domain.summary += ' — note';
+  review.providers[ids[4]].criteria.team_domain.summary += ' Cobot times do not transfer.';
   const p = validateReview(review, src);
-  has(p, /repeats .* verbatim/); has(p, /URLs belong to cited records/); has(p, /forbidden character/);
+  has(p, /repeats .* verbatim/); has(p, /URLs belong to cited records/); has(p, /forbidden character/); has(p, /internal editorial wording/);
 });
 
 test('public file schema: exact keys, https sources, alphabetical order', () => {
