@@ -4281,7 +4281,8 @@
   }
 
   // Keep the report destination when the email link opens another tab in this browser.
-  // Only local report routes are accepted, and the hint expires with the sign-in link.
+  // Only local report routes are accepted, and the hint expires with the sign-in link. WH-EVAL3: also the typed
+  // acceptance-trial returns, #planner/acceptance/<result> and #planner/<case>/acceptance?result=<result>, exactly.
   function rememberReportDestination() {
     try {
       if (['reports', 'order', 'request', 'planner', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
@@ -4292,7 +4293,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?|planner\/acceptance\/res-[a-z0-9-]{1,200}|planner\/case_[A-Za-z0-9_-]{6,64}\/acceptance\?result=res-[a-z0-9-]{1,200})$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }

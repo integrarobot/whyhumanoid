@@ -182,6 +182,55 @@ try {
     check((await page.locator('[data-pat]').count()) === 0, `${w}: drafts are removed`);
     await context.close();
   }
+
+  // A visitor who is not signed in follows the Atlas link, asks for a sign-in email and opens it in a new tab: the
+  // confirmation returns to the same result's case chooser, then the case's acceptance tab with the result prefilled.
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    const w = `anonymous ${viewport.width}`;
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`${w}: ${e.message}`));
+    await page.goto(`${base}/#planner/acceptance/${SET_A}`);
+    await idle(page);
+    check(/plan an acceptance trial from the published result res-set-bottle/.test(await page.textContent('#db-panel')), `${w}: the Atlas link asks a visitor to sign in`);
+    const sent = ctx.mailer.outbox.length;
+    await page.fill('#email', 'trials@example.com');
+    const [answer] = await Promise.all([page.waitForResponse((r) => r.url().endsWith('/v1/auth/magic-link')), page.click('#signin-form button[type=submit]')]);
+    check(answer.status() === 202 && ctx.mailer.outbox.length === sent + 1, `${w}: the sign-in email is sent (${answer.status()})`);
+    const link = /(\S*#login=\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
+    const tab = await context.newPage();
+    tab.on('pageerror', (e) => errors.push(`${w} tab: ${e.message}`));
+    await tab.goto(link);
+    await tab.waitForSelector('#confirm-login-btn', { state: 'visible' });
+    check(new URL(tab.url()).hash === `#planner/acceptance/${SET_A}`, `${w}: the email tab returns to the chosen result (${new URL(tab.url()).hash})`);
+    await tab.click('#confirm-login-btn');
+    await tab.waitForFunction(() => document.getElementById('who') && !document.getElementById('who').hidden);
+    await idle(tab);
+    check(/Plan an acceptance trial from res-set-bottle/.test(await tab.textContent('#db-title')), `${w}: after confirmation the case chooser for the result opens`);
+    check(await tab.evaluate(() => localStorage.getItem('wh_report_login_return') === null), `${w}: the return destination is used once`);
+    await tab.click(`#db-panel a[href="#planner/${o.caseId}/acceptance?result=${SET_A}"]`);
+    await idle(tab);
+    check((await tab.inputValue('#pat-new input[name=result]')) === SET_A, `${w}: the result is prefilled in the chosen case`);
+    await tab.selectOption('#pat-new select[name=task]', o.tasks[0].id);
+    await tab.click('#pat-new button[type=submit]');
+    await tab.waitForSelector('[data-pat]');
+    const list = await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}/acceptance-trials`, { token: o.session })).json();
+    const made = list.trials.find((t) => t.task_item_id === o.tasks[0].id);
+    check(made?.evidence?.reference?.result_id === SET_A, `${w}: the draft is created from the selected result`);
+    if (made) { const d = await ctx.call('POST', `/v1/planner/cases/${o.caseId}/acceptance-trials/${made.id}/delete`, { token: o.session, body: { revision: list.revision ?? (await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session })).json()).case.revision } }); check(d.status === 200, `${w}: the synthetic draft is removed (${d.status})`); }
+    // An expired or altered destination is ignored: the confirmation lands on the default view.
+    for (const [label, saved] of [['expired', { hash: `#planner/acceptance/${SET_A}`, expires: Date.now() - 1000 }], ['altered', { hash: `#planner/${o.caseId}/acceptance?result=${SET_A}&next=https://example.com/`, expires: Date.now() + 60000 }]]) {
+      await tab.evaluate((v) => localStorage.setItem('wh_report_login_return', JSON.stringify(v)), saved);
+      await app(new Request(`${base}/v1/auth/magic-link`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: JSON.stringify({ email: 'trials@example.com' }) }));
+      const again = /(\S*#login=\S+)/.exec(ctx.mailer.outbox.at(-1).text)[1];
+      const t2 = await context.newPage();
+      await t2.goto(again);
+      await t2.waitForSelector('#confirm-login-btn', { state: 'visible' });
+      check(!new URL(t2.url()).hash.includes('acceptance'), `${w}: an ${label} return destination is not followed (${new URL(t2.url()).hash})`);
+      await t2.close();
+    }
+    await context.close();
+  }
 } finally {
   await browser.close();
   server.close();

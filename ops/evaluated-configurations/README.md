@@ -108,8 +108,12 @@ additive, dry run first, TEST before production); without the table the routes a
   field and the frozen evidence and task context only, as recorded; it does not compute current statuses and says so.
 - App: the Planner tab "Acceptance trials" (`#planner/<case>/acceptance`); the public link from each configured result
   is `/app/#planner/acceptance/<result_id>` (only the public id; nothing private in any URL), which chooses a case.
-- Tests: `server/test/planner-acceptance.test.js`; browser: `node tools/verify-acceptance.mjs` (set `WH_CHROMIUM` to
-  a Chromium binary when Playwright's own is absent).
+  A visitor who is not signed in keeps that destination across the sign-in email opened in another tab: the same
+  one-time, 15-minute local hint as Reports and OAuth, accepting exactly `#planner/acceptance/<result_id>` and
+  `#planner/<case>/acceptance?result=<result_id>`; any other parameter, shape or expired hint lands on the default view.
+- Tests: `server/test/planner-acceptance.test.js`; `tools/verify-premium-app.mjs` (accepted and refused sign-in returns);
+  browser: `node tools/verify-acceptance.mjs`, including a visitor's Atlas link, sign-in email in a new tab, chooser,
+  case and draft (set `WH_CHROMIUM` to a Chromium binary when Playwright's own is absent).
 
 ## 3. Evidence events in Watchlists
 
