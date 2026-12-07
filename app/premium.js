@@ -2532,7 +2532,7 @@
     const saved = v.saved_comparison_id;
     const stored = saved ? (pdItem(v.task.id)?.evidence_comparisons || []).find((c) => c.id === saved) : null;
     const scope = v.operational_scope;
-    const scopeHtml = scope?.steps ? `<h4>Operational scope of the case</h4><ul>${scope.steps.map((s) => `<li><b>${esc(s.label)}</b>: ${esc(s.status_label)}${s.entries.map((e) => `<br><span class="lbl">${esc(e.responsibility_label)} · ${esc(e.attribution_label)}</span> ${esc(e.statement)}${e.conditions ? ` <span class="lbl">Conditions:</span> ${esc(e.conditions)}` : ''} <span class="lbl">Limitations:</span> ${esc(e.limitations)} <a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> (${esc(e.source_locator)})`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(scope.note)}</p>` : `<p class="notice">${esc(scope?.note || '')} <a href="#subscribe">See the subscription</a></p>`;
+    const scopeHtml = scope?.steps ? `<h4>Operational scope of the case</h4><ul>${scope.steps.map((s) => `<li><b>${esc(s.label)}</b>: ${esc(s.status_label)}${s.entries.map((e) => `<br><span class="lbl">${esc(e.responsibility_label)} · ${esc(e.attribution_label)}</span> ${esc(e.statement)}${e.conditions ? ` <span class="lbl">Conditions:</span> ${esc(e.conditions)}` : ''} <span class="lbl">Limitations:</span> ${esc(e.limitations)} ${pdScopeSource(e.source_url)} (${esc(e.source_locator)})`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(scope.note)}</p>` : `<p class="notice">${esc(scope?.note || '')} <a href="#subscribe">See the subscription</a></p>`;
     const dims = v.dimensions.map((x) => {
       const ev = x.evidence;
       const canAssess = !['robot', 'operational_status'].includes(x.id) && (x.state === 'to_review' || x.state.startsWith('assessed_'));
@@ -2596,6 +2596,9 @@
   const pdStore = (v) => { try { if (v) sessionStorage.setItem(PD_RETURN, v); else sessionStorage.removeItem(PD_RETURN); } catch { /* storage unavailable: the link still works after sign-in */ } };
   const pdStored = () => { try { return sessionStorage.getItem(PD_RETURN); } catch { return null; } };
 
+  // The cited source of a Deployment Scope row, in both the Deployments case view and the Planner comparison. A source
+  // served only over plain HTTP (a genuine legacy public page) is labelled as such; the label never implies a check.
+  function pdScopeSource(u) { return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${/^http:/i.test(String(u || '')) ? 'Source (HTTP)' : 'Source'}</a>`; }
   // Deployments case view: the operational scope (subscribers) and the link into the Planner comparison.
   async function pdCaseScopeHtml(depId) {
     const r = await api(`/v1/deployments/${encodeURIComponent(depId)}/scope`, { auth: full() });
@@ -2603,7 +2606,7 @@
     if (r.status !== 200) return link;
     const v = r.data;
     if (v.access !== 'subscriber') return `<h3>Operational scope</h3><p>${esc(v.note)}</p>${relLock()}${link}`;
-    return `<h3>Operational scope</h3>${v.reviewed ? '' : '<p class="lbl">No reviewed scope rows for this case yet: every step is not documented.</p>'}<ul class="dep">${v.steps.map((s) => `<li class="claim"><div class="claim-h"><span class="task">${esc(s.label)}</span> <span class="lbl">${esc(s.status_label)}</span></div>${s.entries.map((e) => `<p class="facts"><b>${esc(e.responsibility_label)}</b> · ${esc(e.attribution_label)} · reviewed ${esc(e.reviewed_on)}</p><p>${esc(e.statement)}</p>${e.conditions ? `<p><span class="lbl">Conditions</span> ${esc(e.conditions)}</p>` : ''}<p><span class="lbl">Limitations</span> ${esc(e.limitations)}</p><p class="lbl"><a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> · ${esc(e.source_locator)} · records ${esc(e.record_ids.join(', '))}</p>`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(v.note)}</p>${link}`;
+    return `<h3>Operational scope</h3>${v.reviewed ? '' : '<p class="lbl">No reviewed scope rows for this case yet: every step is not documented.</p>'}<ul class="dep">${v.steps.map((s) => `<li class="claim"><div class="claim-h"><span class="task">${esc(s.label)}</span> <span class="lbl">${esc(s.status_label)}</span></div>${s.entries.map((e) => `<p class="facts"><b>${esc(e.responsibility_label)}</b> · ${esc(e.attribution_label)} · reviewed ${esc(e.reviewed_on)}</p><p>${esc(e.statement)}</p>${e.conditions ? `<p><span class="lbl">Conditions</span> ${esc(e.conditions)}</p>` : ''}<p><span class="lbl">Limitations</span> ${esc(e.limitations)}</p><p class="lbl">${pdScopeSource(e.source_url)} · ${esc(e.source_locator)} · records ${esc(e.record_ids.join(', '))}</p>`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(v.note)}</p>${link}`;
   }
 
   // ---- Private supplier requests, quotation scope and requirement tests -------------------------------------------
