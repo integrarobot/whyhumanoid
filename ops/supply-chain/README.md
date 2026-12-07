@@ -35,13 +35,24 @@ Another authorised task added seven compute products to the native Components ta
 
 The material write therefore moves to A113:AS122 (insert at zero-based index 112), with the same IDs and values as the accepted plan and only the first column renumbered 113 to 122. `material-write-plan.json` on PR 637 stays as the accepted historical plan; Codex's write receipt is the authority for the rows actually written. The private export used for checkpoint 2 predates these rows; the final ID-scoped export and the import are taken from a fresh native read after the receipt, never from the earlier export. Counts stay computed from the published rows (with the seven compute products published by their own task, the native total would be 122).
 
-## Next step that needs Codex
+## Checkpoint 3: materials, six-block design and Software heading (continuation branch)
 
-1. Deploy the Worker from merged PR 637 (the Components validators run in the Worker import).
-2. Write the ten native material rows from the committed plan and return the write receipt.
-3. Review the continuation PR (cohort data and six-block design).
+Codex receipts (7 Dec 2026): PR 637 merged at 7a3902ef; compatible Worker live in TEST and production; ten native material rows written at A113:AS122 and reread 450/450; the 38 hardware additions (28 + 10) imported to production by ID (dry run 47765184919, apply 47765402532) and verified through the API and the MCP, 115 products, the 77 earlier rows unchanged.
 
-## Pending on the continuation branch
+- Materials: CMP-MAT-001 to CMP-MAT-009 and CMP-THM-001 added by ID from the native master read at 06:36 UTC (`export-database --only hardware --add-ids`, `export-components --add-ids`): 115 public products. Reviewed makers: Toray, Hexcel, Mitsubishi Chemical, 3M, DuPont, BASF and Covestro (both "product family"), ATI (distinct from ATI Industrial Automation), ArcelorMittal and Evonik, each with its official homepage. Family entries stay families; no grade is invented and no fibre and laminate figures are compared.
+- Components page: "The hardware stack, by function" replaces the counts strip and the family list. Six blocks (Perception & feedback; Hands & manipulation; Motion & transmission; Compute; Energy & power; Materials & thermal interfaces), each with an outline icon, purpose, a total that opens the catalogue filtered to the block (`?grp=`), family chips with their counts (`?fam=`) and sourced maker examples linking product passports (`tools/components-supply-examples.json`, validated at build time). Every vocabulary family belongs to exactly one block (build-time assertion); a block without rows would read "Not yet catalogued". Totals today: 40, 16, 21, 11, 17 and 10, sum 115. The catalogue has a visible "Function" filter for `grp`. Links to AI & software, Simulators, Humanoids, Other robots, Deployments and Integrators. No demo badge, 77/105 selector or "Researched addition" markers. Static and readable without JavaScript; external CSS and JS only (CSP 0 problems).
+- The compute block is labelled "Compute" (not "Onboard compute"), so data-centre products published by their own task (PR 640) are never implied to be fitted on a robot.
+- Software: Codex added the native heading "Robotics research and industrial software" at row 136. The importer only treats reviewed headings as section rows, so the heading is added to `sectionHeadings` in `server/src/datasets.js` (the Worker needs this list before a Software import). Regenerated from the 06:45 native master with the separate task's 22 NVIDIA resources held out: only `_row` and `group` of our four rows change; the 149 earlier rows are identical.
+- Import workflow: new scope `software-other-robots` (Software and Other Robots directories only), with tests.
+- Fix: source addresses containing `&` were cut at `&amp` in passports (`linkify` in `assets/components-core.js`), with a test.
+- Browser (headless, local build): 320, 390, 768 and 1440 px, with and without JavaScript: no horizontal overflow, six blocks, totals 115, family chips and examples link correctly, keyboard order block total, family chips, examples, visible focus.
 
-- Six-block Components design (Perception & feedback; Hands & manipulation; Motion & transmission; Onboard compute; Energy & power; Materials & thermal interfaces), counts computed from data.
-- After the receipt: the ten materials by ID, bounded production imports (Components by ID, Software, Other Robots), web, API and MCP verification of all 50 records, screenshots and the delivery record.
+## Concurrent work kept out
+
+- CMP-CMU-012 to CMP-CMU-018 and the 22 NVIDIA Software resources, plus sim_physx, belong to PR 640. This branch does not publish them; when PR 640 lands first, this branch merges main and keeps both cohorts (final Components total 122).
+
+## Next steps
+
+1. Codex reviews this head; CI green; merge; Pages.
+2. Worker with the new Software heading (Codex), then the Software and Other Robots directory import (Codex owns imports), reusing PR 640's Software snapshot if it lands first.
+3. Web, API and MCP verification of all 50 records and PX-6AX; the delivery record.

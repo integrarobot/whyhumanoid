@@ -339,6 +339,7 @@ function catalogue(cm, companyPath) {
 <p>One product, model or version per entry; the manufacturer or laboratory is an attribute, and a part is never a whole robot. The family comes from each record's reviewed class. The touch filters use explicit rules over each record's own words: "mentions shear" means the measured quantities mention it, not that it is calibrated.</p></div>
 <div class="cx-filters" id="cx-filters" hidden>
 <label class="fsel fsearch"><span class="fl">Search</span><input type="search" id="f-q" placeholder="Name, maker, principle, quantity" autocomplete="off"></label>
+${sel('f-grp', 'Function', 'Any function', SUPPLY_BLOCKS.map((b) => [b, Object.keys(b.families).reduce((a, k) => a + (famCounts(cm)[k] ?? 0), 0)]).filter(([, n]) => n).map(([b, n]) => opt(b.key, `${b.label} (${n})`)).join(''))}
 ${sel('f-fam', 'Family', 'Any family', W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).map((k) => opt(k, `${W.FAMILIES[k].plural} (${famCounts(cm)[k]})`)).join(''))}
 ${sel('f-class', 'Availability', 'Any availability', W.CLASS_ORDER.filter((k) => k !== 'software').map((k) => opt(k, W.CLASS_LABEL[k])).join(''))}
 ${sel('f-principle', 'Touch sensing approach', 'Any approach', W.PRINCIPLES.filter((p) => p.key !== 'simulation').map((p) => opt(p.key, p.label)).join(''))}
