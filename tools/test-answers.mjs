@@ -344,3 +344,9 @@ test('Public data guard: the answers projection rejects unexpected or paid keys,
   assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /not an https link without credentials/);
   assert.match(answersPublicProblems(pub, { publicIds, paidKeys, expected: text.replace('"version": 1', '"version": 2'), text }).join(), /differs from the build/);
 });
+
+test('Discovery: the homepage footer links to the Answers hub (tools/build-site.mjs), beside the unchanged shared links', () => {
+  const home = readFileSync(new URL('index.html', root), 'utf8');
+  const help = home.match(/<!-- footer-help:start -->([\s\S]*?)<!-- footer-help:end -->/)?.[1] ?? '';
+  assert.match(help, /<nav class="site-foot" aria-label="Site">(?:(?!<\/nav>).)*<\/nav><nav class="site-foot" aria-label="More"><a href="\/answers\/">Answers<\/a><\/nav>/);
+});
