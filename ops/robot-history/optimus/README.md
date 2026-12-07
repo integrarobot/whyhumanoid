@@ -2,22 +2,16 @@
 
 Branch `claude/stoic-maxwell-432hsy-optimus-history`. The page keeps its identity: `/humanoids/tesla-optimus-gen-2-86/`, catalogue record 86, `hum_1duoLD2yt48taF5T`. The history covers the Tesla Bot / Optimus programme, and says so on every row.
 
-## For Codex: rows to write
+## Source receipt
 
-[`rows.json`](rows.json) holds 30 rows in the exact header order of [`../master-contract.md`](../master-contract.md):
+[`rows.json`](rows.json) holds the 30 rows of the native tab `Robot History`, exactly as read from the workbook export of 2026-12-07 07:33:19 UTC (content freeze after Codex checked the eleven Tesla watch pages), in the header order of [`../master-contract.md`](../master-contract.md).
 
-- 28 rows `published` and 2 rows `draft`;
-- 30 distinct sources;
-- every cell is final text.
-
-The two contract checks pass on these rows with no problem:
-
-- `readRobotHistory`;
-- `robotHistoryProblems`, against the published page path.
-
-Please write them as the native tab `Robot History`, reread them exactly, and tell me the export time. I then export, build and test from the real workbook.
-
-The two `draft` rows are `optimus-2024-05-05-trying-to-be-useful` and `optimus-2025-12-02-lab-record`. Their post, author and date are verified, but nobody has reviewed their footage. Switch either to `published` only after reviewing that footage. If it shows a specific task, its summary can then say more.
+- All 30 rows are `published`: 25 linked to an original source and 5 still pending (editorial-only or awaiting a content check).
+- 33 sources.
+- Codex reviewed the footage of the two former drafts (`optimus-2024-05-05-trying-to-be-useful` and `optimus-2025-12-02-lab-record`) and published them; row 23 (pilot line) now cites the Tesla post of 2025-11-06.
+- `data/robots/history.json` is exported from that same read with `--exported-at 2026-12-07T07:33:19Z`, and `--check --from <that export>` matches it.
+- The eleven original Tesla uploads carry `published_at` as the platform-local calendar day of their watch page, with the full timestamp and time zone in the locator. The piano-actuator upload (`dliVT8cKOsc`) was published on 2022-10-28, so its event keeps the stable id `optimus-2022-10-20-piano-actuator` but is dated 2022-10-28; the test date is not established by the upload, and the dossier's 20 October date is kept apart.
+- The kung fu post (`x.com/Tesla_Optimus/status/1974340712260120734`) has its author and date confirmed; no capability is added from it until its footage is inspected.
 
 ## Dates: three kinds, kept apart
 
@@ -25,17 +19,8 @@ The two `draft` rows are `optimus-2024-05-05-trying-to-be-useful` and `optimus-2
   - It is at day precision only where an original source or an official event date establishes it.
   - The two events with only the editorial source are at month precision: April 2025 production line and July 2025 popcorn.
 - `published_at` of each source is filled only where an upload date or a post date was checked.
-  - These are:
-    - Sort & Stretch;
-    - Gen 2;
-    - Work it;
-    - Poptimus;
-    - red carpet;
-    - the X posts;
-    - the IR updates;
-    - the patent;
-    - Master Plan.
-  - Otherwise it is `null`. The earlier Tesla uploads only had their channel confirmed through oEmbed. Their watch-page dates can be added.
+  - These are every Tesla upload (its watch page, as the platform-local calendar day, with the full timestamp in the locator), the X posts, the IR updates, the patent and Master Plan.
+  - Otherwise it is `null`, as for the two shareholder-meeting videos.
 - `ARTICLE_UPDATE_DATE` is the Integrarobot dossier date, kept as given. For example, the Tesla Bot event is 2021-08-19 and the article date is 2021-08-20.
 
 ## The 21 dossier sections, reconciled
@@ -44,7 +29,7 @@ The two `draft` rows are `optimus-2024-05-05-trying-to-be-useful` and `optimus-2
 |---|---|---|
 | 2021-08-20 Tesla Bot | `optimus-2021-08-19-tesla-bot-announced` | AI Day 2021 (event 2021-08-19) |
 | 2022-10-01 AI Day 2022 | `optimus-2022-09-30-first-prototypes` | AI Day 2022 (event 2022-09-30) |
-| 2022-10-20 piano | `optimus-2022-10-20-piano-actuator` | Tesla video |
+| 2022-10-20 piano | `optimus-2022-10-20-piano-actuator` | Tesla upload 2022-10-28 (stable id kept; test date not established) |
 | 2023-01-21 actuators team | `optimus-2023-01-21-actuators-team` | Tesla video |
 | 2023-05-16 | `optimus-2023-05-16-walking-and-learning` | Tesla video |
 | 2023-09-25 | `optimus-2023-09-24-sort-and-stretch` | Tesla upload 2023-09-24 |
@@ -71,9 +56,9 @@ These events are not dossier sections:
 | Event id | Status |
 |---|---|
 | `optimus-2024-01-15-shirt-folding` | Published. Musk states that the folding was not autonomous. |
-| `optimus-2024-05-05-trying-to-be-useful` | Draft |
+| `optimus-2024-05-05-trying-to-be-useful` | Published after Codex reviewed the footage |
 | `optimus-2025-09-07-poptimus` | Published |
-| `optimus-2025-12-02-lab-record` | Draft |
+| `optimus-2025-12-02-lab-record` | Published after Codex reviewed the footage |
 | Q4 2025, Q1, Q2 and Q3 2026 investor updates | Published |
 | `optimus-2026-12-03-shareholder-meeting` | Published. Its content is still pending review. |
 
@@ -88,17 +73,15 @@ None of these blocks publication. Each is shown as such on the page.
   - the Q4 2024 call;
   - the 2025 shareholder meeting;
   - the 2026 shareholder meeting.
-- Watch-page `published_at` for the Tesla uploads that only had oEmbed channel checks.
-- Search-index leads, not opened from this session (its network blocks x.com and youtube.com):
-  - the Tesla post of 2025-11-06 on the pilot line (`x.com/Tesla/status/1986558797947580555`);
-  - the original kung fu clip (`x.com/Tesla_Optimus/status/1974340712260120734`).
+- The original kung fu clip (`x.com/Tesla_Optimus/status/1974340712260120734`): author and date confirmed by Codex; footage not yet inspected, so no capability is added.
+- The Tesla post of 2025-11-06 on the pilot line (`x.com/Tesla/status/1986558797947580555`) was verified by Codex and is now cited on row 23.
 
 ## State
 
-- [x] Humanoids row 88 is static, for record 86 only, from the export of 2026-12-07 07:10 UTC. The other rows and the live formula valuations are not refreshed.
-  - The row will be refreshed again after Codex's latest amendments to the hand, autonomy, buyer-check and source cells, and to F88.
-- [x] Contract, validator and reviewed rows.
-- [ ] Exporter, page section, JSON and Markdown, tests, browser checks.
-- [ ] Codex writes the tab; export from the real workbook; PR ready; CI; merge; Pages; public checks.
+- [x] Humanoids row 88 is static, for record 86 only (13 public fields), from the export of 2026-12-07 07:26:01 UTC, including Codex's amendments to F88 and the hand, autonomy, buyer-check and source cells. The other rows and the live formula valuations are not refreshed.
+- [x] Contract, validator and reviewed rows; identity checked against `tools/robot-identities.json`.
+- [x] Exporter, page section, JSON and Markdown, tests (15) and browser checks (88/88 at 320, 390 and 1440 px, keyboard, touch and no-JS).
+- [x] Codex wrote the tab; export from the real workbook.
+- [ ] PR ready; CI; merge; Pages; public checks.
 - [ ] Codex runs the scoped import (the `stocks-humanoids` scope imports the whole Humanoids tab: Codex decides) and checks the API and MCP.
 - [ ] Delivery record.

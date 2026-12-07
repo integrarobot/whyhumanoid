@@ -102,6 +102,8 @@ jobs:
         run: node --no-warnings tools/export-robot-links.mjs --check
       - name: Robot Hardware Facts snapshot (strict optional tab, robot and version scope, part and relation links, provenance)
         run: node --no-warnings tools/export-robot-hardware.mjs --check
+      - name: Robot History snapshot is valid against the published pages
+        run: node --no-warnings tools/export-robot-history.mjs --check
       - name: Deployment case history (optional Deployment Updates tab; public projection only, append-only receipts; absent until its first reviewed export)
         run: node --no-warnings tools/export-deployment-updates.mjs --check
       - name: Other Robots atlas (six optional tabs, strict JSON cells, vocabularies, references, sources; valid before its first export) and the icon-led task, family and category navigation
@@ -112,7 +114,7 @@ jobs:
         run: node tools/build-pages.mjs --check && node tools/export-public.mjs --check && node --no-warnings --test tools/test-deployment-titles.mjs
       - name: Headless render of the page; sitemap lastmod policy and JSON-LD (test-seo-metadata)
         working-directory: tools
-        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
+        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-robot-history.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
       - name: API tests
         working-directory: server
         run: npm ci && npm test

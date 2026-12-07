@@ -48,6 +48,7 @@ The export fails on any problem, naming the row and the field.
 - Text has no markup.
 - The robot path is a published humanoid page.
 - One robot id has one path and one scope, and two robots never share a path.
+- `ROBOT_ID` and `ROBOT_PATH` must both match the reviewed catalogue identity in `tools/robot-identities.json`. That file maps each page to its catalogue id and is checked against `data/humanoids-catalogue.json` and `tools/permalinks.json`: the legacy record must exist and be published at exactly that path. A path without a reviewed identity fails, and so does a well-formed id that is not the page's id, even when it is the only robot in the tab.
 
 ### Dates
 

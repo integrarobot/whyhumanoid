@@ -131,7 +131,8 @@ export function readRobotHistory(values) {
   return { rows, problems: [] };
 }
 
-// All problems of the rows, each naming its sheet row and field. refs.robotPaths: the published humanoid page paths.
+// All problems of the rows, each naming its sheet row and field. refs.robotPaths: the published humanoid page paths;
+// refs.robotIdentities: the reviewed catalogue id of each page path (Map).
 export function robotHistoryProblems(rows, refs = {}) {
   const problems = [];
   const seen = new Set();
@@ -148,6 +149,13 @@ export function robotHistoryProblems(rows, refs = {}) {
     if (!ROBOT_ID.test(r.ROBOT_ID)) p('ROBOT_ID must be a catalogue id hum_ followed by 16 letters or digits');
     if (!ROBOT_PATH.test(r.ROBOT_PATH)) p('ROBOT_PATH must be a /humanoids/<slug>/ page');
     else if (refs.robotPaths && !refs.robotPaths.has(r.ROBOT_PATH)) p(`ROBOT_PATH ${r.ROBOT_PATH} is not a published humanoid page`);
+    // The catalogue identity of the page (Codex review, 7 Dec 2026): a syntactically valid id must be the one the catalogue
+    // serves for that page, not merely the only id in the tab. refs.robotIdentities: page path -> catalogue id.
+    if (refs.robotIdentities && ROBOT_PATH.test(r.ROBOT_PATH) && ROBOT_ID.test(r.ROBOT_ID)) {
+      const expected = refs.robotIdentities.get(r.ROBOT_PATH);
+      if (!expected) p(`ROBOT_PATH ${r.ROBOT_PATH} has no reviewed catalogue identity (tools/robot-identities.json)`);
+      else if (expected !== r.ROBOT_ID) p(`ROBOT_ID ${r.ROBOT_ID} is not the catalogue id of ${r.ROBOT_PATH} (${expected})`);
+    }
     if (robotPath.has(r.ROBOT_ID) && robotPath.get(r.ROBOT_ID) !== r.ROBOT_PATH) p(`ROBOT_ID ${r.ROBOT_ID} names two pages (${robotPath.get(r.ROBOT_ID)} and ${r.ROBOT_PATH})`);
     robotPath.set(r.ROBOT_ID, robotPath.get(r.ROBOT_ID) ?? r.ROBOT_PATH);
     for (const [id, path] of robotPath) if (id !== r.ROBOT_ID && path === r.ROBOT_PATH) p(`ROBOT_PATH ${r.ROBOT_PATH} belongs to ${id}, not ${r.ROBOT_ID}`);

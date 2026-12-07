@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Optimus Gen 2 by Tesla: specifications and sources · Why Humanoid?</title>
-<meta name="description" content="Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and…">
+<meta name="description" content="Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal humanoid. Tesla’s Dec 2023 Gen 2 video claims 30% faster walking, improved balance, foot…">
 <link rel="canonical" href="https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/">
 <meta property="og:title" content="Optimus Gen 2 by Tesla: specifications and sources · Why Humanoid?">
-<meta property="og:description" content="Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and…">
+<meta property="og:description" content="Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal humanoid. Tesla’s Dec 2023 Gen 2 video claims 30% faster walking, improved balance, foot…">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -30,6 +30,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=7e3abdd8b5">
 <link rel="alternate" type="text/markdown" href="/robots/tesla-optimus-gen-2-86.md">
+<link rel="alternate" type="application/json" href="/humanoids/tesla-optimus-gen-2-86/history.json" title="Development history">
+<link rel="stylesheet" href="/assets/robot-history.css?v=2e32d31a4d">
 <link rel="stylesheet" href="/assets/verification.css?v=373556f2c0">
 <link rel="stylesheet" href="/assets/robot-routes.css?v=6a6f349906">
 <link rel="stylesheet" href="/assets/robot-hardware.css?v=40159e7852">
@@ -46,10 +48,10 @@
 <article class="entity robot-profile">
 <div class="robot-head"><div class="robot-head-text"><p class="kicker">Humanoid robot · catalogue record 86</p>
 <h1 class="robot-title">Optimus Gen 2 <em>by <a href="/companies/tesla/">Tesla</a></em></h1>
-<p class="lede">Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and foot force/torque sensors; 30% faster walk vs prior gen (Dec 2023); obstacle/person avoidance via onboard nets; max speed ~8 km/h (2021 design target). Recorded height 173 cm and weight 57 kg.</p></div>
+<p class="lede">Optimus Gen 2 is a humanoid robot by Tesla (USA). Platform: Bipedal humanoid. Tesla’s Dec 2023 Gen 2 video claims 30% faster walking, improved balance, foot force/torque sensing and articulated toes. Oct-Dec 2024 videos show navigation, stairs and uneven-ground walking/recovery in selected conditions. The 8 km/h number is the 2021 concept target; no absolute Gen 2 walking speed established here..</p></div>
 <figure class="robot-figure"><picture><source type="image/webp" srcset="/assets/robots/tesla-optimus-gen-2/optimus-gen-2-full-body.webp"><img src="/assets/robots/tesla-optimus-gen-2/optimus-gen-2-full-body.png" width="396" height="1174" alt="Optimus Gen 2 by Tesla, full body, three-quarter view, standing" decoding="async" fetchpriority="high"></picture><figcaption>Image: Tesla</figcaption></figure></div>
-
-<section><h2>Key facts</h2><dl class="kv"><dt>Height (cm)</dt><dd>173</dd><dt>Weight (kg)</dt><dd>57</dd><dt>Payload / carry claim (conditions unclassified)</dt><dd>20.4 (2021 concept, 45 lb; not restated on Integrarobot dossier); 11 kg battery tray demonstrated (Oct 2024)</dd><dt>Runtime claim (conditions unclassified)</dt><dd>Not disclosed</dd><dt>Walking speed (km/h)</dt><dd>8 (max speed, 2021 design target)</dd><dt>Running speed (km/h)</dt><dd>Not published</dd><dt>Unveiled</dt><dd>2023-12-13 (Optimus Gen 2 public introduction)</dd><dt>Platform and mobility</dt><dd>Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and foot force/torque sensors; 30% faster walk vs prior gen (Dec 2023); obstacle/person avoidance via onboard nets; max speed ~8 km/h (2021 design target)</dd><dt>Degrees of freedom and grippers</dt><dd>Neck 2 DoF (Dec 2023). Gen 2 hands (Dec 2023): 11 DoF, tactile sensing on all fingers. Later Optimus hand (Musk Jan 2025; patent Apr 2026): 22 DoF biomimetic, tendon-driven, actuators in the forearm, 25 actuators per arm (50 for both hands). Whole-body DoF not published.</dd><dt>Sensors and compute</dt><dd>Eight cameras and the same Autopilot computer as Tesla vehicles (2021 announcement); joint position encoders; force/torque sensors in the feet; tactile sensing in all fingers; actuators with integrated electronics (Dec 2023); rear camera used to dock at the charger</dd><dt>Battery and charging</dt><dd>Tesla-designed battery pack (AI Day 2022). Can locate the nearest charging station and dock autonomously using only the rear camera (Oct 2024). Capacity, voltage and runtime not published.</dd><dt>Software</dt><dd>Tesla end-to-end neural nets on the vehicle Autopilot/FSD computer; onboard real-time inference; training from human demonstrations; multi-robot shared environment understanding</dd><dt>Voice</dt><dd>Not disclosed</dd><dt>Clothed</dt><dd>No</dd><dt>Autonomy and supervision</dt><dd>Autonomous general-purpose humanoid (balance, navigation, perception). End-to-end onboard nets; autonomous error correction; learns tasks from human demonstrations; can fetch and hand over items on request. Tested in Tesla factories and offices (Nov 2025). Still in development; not a finished consumer product.</dd></dl><p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
+<p class="note"><b>Before comparing:</b> Separate the 2021 concept, 2022 prototypes, December 2023 Gen 2, later hand development and Gen 3 plans. The prior 173 cm/57 kg headline values were concept targets, not verified Gen 2 measurements. Relative speed/mass changes do not determine new absolute values. An 11 kg tray is a demonstrated load, not rated sustained payload; an actuator lifting a half-ton piano is not robot payload. Future cost, price, capacity, output, revenue and delivery statements are dated projections; planned line capacity is not production. A patent application is not a delivered feature: 25 actuators per arm is not substantiated by the checked application. Musk’s 2024-01-15 clarification identifies shirt folding as non-autonomous; Kovac’s 2024-11-28 clarification identifies the newer-hand lab clip as teleoperated, with 22 hand DoF plus 3 wrist/forearm DoF. That sum is not 25 actuators. Public-event interaction does not establish autonomy. The article’s embedded folding clip is from TechCrunch and the investor-summary clip from Robots Humanoides. Q3 2026 establishes Tesla-reported Fremont Early Ramp, not verified fleet reliability or external shipments.</p>
+<section><h2>Key facts</h2><dl class="kv"><dt>Height (cm)</dt><dd>Not established for Gen 2 in checked sources; 173 cm was the 2021 concept target</dd><dt>Weight (kg)</dt><dd>Not established for Gen 2 in checked sources; 57 kg was the 2021 concept target; Tesla claimed a 10 kg reduction in Dec 2023 without a new absolute mass</dd><dt>Payload / carry claim (conditions unclassified)</dt><dd>20.4 (2021 concept, 45 lb; not restated on Integrarobot dossier); 11 kg battery tray demonstrated (Oct 2024)</dd><dt>Runtime claim (conditions unclassified)</dt><dd>Not disclosed</dd><dt>Walking speed (km/h)</dt><dd>8 (max speed, 2021 design target)</dd><dt>Running speed (km/h)</dt><dd>Not published</dd><dt>Unveiled</dt><dd>2023-12-13 (Optimus Gen 2 public introduction)</dd><dt>Platform and mobility</dt><dd>Bipedal humanoid. Tesla’s Dec 2023 Gen 2 video claims 30% faster walking, improved balance, foot force/torque sensing and articulated toes. Oct-Dec 2024 videos show navigation, stairs and uneven-ground walking/recovery in selected conditions. The 8 km/h number is the 2021 concept target; no absolute Gen 2 walking speed established here.</dd><dt>Degrees of freedom and grippers</dt><dd>Gen 2, Dec 2023: 2-DoF actuated neck; 11-DoF hands with tactile sensing on all fingers. Milan Kovac, 2024-11-28: later prototype has 22 DoF in the hand plus 3 in wrist/forearm; he identifies the real-time demonstration as teleoperated. These are degrees of freedom, not a count of 25 actuators, and not the standard Dec 2023 configuration. WO2026080687A1 (published 2026-04-16) documents cable routing through the wrist; its checked text does not substantiate 25 actuators per arm. Whole-body DoF is not established for Gen 2 by these checked sources.</dd><dt>Sensors and compute</dt><dd>2021 concept: eight cameras and Tesla vehicle-derived inference computer, not confirmed as the final Gen 2 camera count. Gen 2 video, Dec 2023: Tesla-designed actuators/sensors, integrated actuator electronics, foot force/torque and finger tactile sensing. Oct 2024: visual navigation, mapping and rear-camera-assisted docking demonstrations. Current compute model and full sensor bill of materials are not established.</dd><dt>Battery and charging</dt><dd>Tesla-designed battery pack shown for the 2022 programme prototype. October 2024 video shows rear-camera-assisted docking at a charging station. Capacity, voltage, charge time and rated-load runtime for the December 2023 Gen 2 configuration are not established in the checked material; no shift-duration claim.</dd><dt>Software</dt><dd>Tesla describes end-to-end video-to-control neural networks, trained from human demonstrations, and onboard inference. September 2023 sorting and October 2024 navigation/shared mapping are task-specific manufacturer demonstrations; no general autonomous-work benchmark is established.</dd><dt>Voice</dt><dd>Not disclosed</dd><dt>Clothed</dt><dd>No</dd><dt>Autonomy and supervision</dt><dd>Tesla is developing a general-purpose humanoid. Manufacturer videos describe task-specific autonomous sorting, navigation and docking; selected demonstrations do not establish autonomous performance for every task or interaction. Recruitment, public shows, patents and choreography do not prove unattended productive operation. Human assistance, intervention rate and sustained deployment performance are not quantified by the checked material. Primary limitations: Musk, 2024-01-15, explicitly said shirt folding was not autonomous. Kovac, 2024-11-28, explicitly described the newer-hand lab demonstration as teleoperated and real-time.</dd></dl><p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 <section class="verification" id="verification"><p class="kicker">Verification standard v1.0.0</p><h2>History and evidence</h2>
 <p>Verification belongs to each attribute and its stated conditions. 0 structured attributes have evidence recorded below. A source check of one attribute does not verify the whole robot.</p>
 <p><b>Industrial readiness:</b> Pending audit; no HRL assigned. </p>
@@ -59,7 +61,363 @@
 <details><summary>Structured specifications and verification (0 with values)</summary><div class="verification-scroll" role="region" aria-label="Per-attribute evidence table, scrolls sideways" tabindex="0"><table class="verification-metrics"><thead><tr><th scope="col">Attribute</th><th scope="col">Value</th><th scope="col">Evidence</th><th scope="col">Conditions, source and review</th></tr></thead><tbody><tr><th scope="row">Sustained bilateral payload</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Peak bilateral payload</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Single-arm payload</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Unclassified payload claim</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Payload test conditions</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Idle or light-duty runtime</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Runtime under rated load</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Unclassified runtime claim</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Charging time</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Battery swap mechanism</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Battery swap time</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Task autonomy level</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Task success rate</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Number of trials</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Task environment</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Mean time between interventions</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Speed relative to a human</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr><tr><th scope="row">Source video speed multiplier</th><td><span class="na">Not disclosed</span></td><td><span class="verification-tier vt-pending">Pending audit</span><span class="verification-freshness" data-reviewed-at="" data-evidence-tier="Pending_Audit"></span></td><td>Conditions not disclosed<br><span class="dim">Source reviewed: Not recorded</span></td></tr></tbody></table></div></details>
 <details><summary>Recorded change history (0)</summary><p>No attribute change events have been recorded under this standard. This is not evidence that the specifications have never changed.</p></details>
 <p><a href="/method/?entity=%2Fhumanoids%2Ftesla-optimus-gen-2-86%2F#corrections">Submit a correction or new evidence for this robot →</a></p></section>
-<section><h2>Market</h2><dl class="kv"><dt>Price and availability</dt><dd>No list price. Tesla/Musk targets: production cost &lt;$20,000 at &gt;1 million units/year (Jan 2025); long-term cost $20,000–$30,000 (Oct 2024). Selling price to be set by demand. Pilot line running at Fremont (Nov 2025). Internal Tesla use first; start of deliveries to outside companies estimated 2H 2026 (Jan 2025, rough). Gen 3 production line described as larger and due in 2026.</dd><dt>B2B clients</dt><dd>Not disclosed</dd></dl></section>
+<section class="rh" id="history" aria-labelledby="history-h">
+<h2 id="history-h">Development history</h2>
+<p class="rh-intro">Tesla Bot / Optimus programme, 2021 to 2026. This page’s model is Optimus Gen 2 (introduced 13 December 2023); concepts, prototypes, later hands and Gen 3 plans are labelled and do not describe Gen 2. 30 milestones in date order: 25 linked to an original source and 5 still relying on an editorial record or awaiting a content check, labelled on each card. 5 are plans or targets, not results. Manufacturer footage and statements are not independent tests.</p>
+<nav class="rh-years" aria-label="Jump to a year"><ol><li><a href="#history-2021">2021</a></li><li><a href="#history-2022">2022</a></li><li><a href="#history-2023">2023</a></li><li><a href="#history-2024">2024</a></li><li><a href="#history-2025">2025</a></li><li><a href="#history-2026">2026</a></li></ol></nav>
+<div class="rh-rail" role="region" aria-label="Development history, scroll sideways" tabindex="0">
+<ol class="rh-track">
+<li class="rh-year" id="history-2021"><h3 class="rh-y">2021</h3><ol class="rh-evs">
+<li class="rh-ev rh-statement" id="history-optimus-2021-08-19-tesla-bot-announced">
+<p class="rh-date"><time datetime="2021-08-19">19 August 2021</time></p>
+<h4 class="rh-title">Tesla Bot announced</h4>
+<p class="rh-tags"><span class="rh-gen">Tesla Bot concept</span> <span class="rh-kind">Concept</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla presents a humanoid programme for repetitive or hazardous work, built on its vehicle AI, sensors, batteries and actuators. A person in a suit stands in for the robot.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A concept, not a working robot. The 173 cm, 57 kg and 8 km/h figures are concept targets, not measured Gen 2 specifications.</p>
+<p class="rh-dates">Event: 19 August 2021<br>Integrarobot dossier entry: 20 August 2021<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=j0z4FweCy4M" rel="noopener" target="_blank">Tesla AI Day 2021</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 19 August 2021</span><br><span class="rh-loc">Event held 2021-08-19. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2021-08-19T20:31:40-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+</ol></li>
+<li class="rh-year" id="history-2022"><h3 class="rh-y">2022</h3><ol class="rh-evs">
+<li class="rh-ev rh-shown" id="history-optimus-2022-09-30-first-prototypes">
+<p class="rh-date"><time datetime="2022-09-30">30 September 2022</time></p>
+<h4 class="rh-title">First physical prototypes</h4>
+<p class="rh-tags"><span class="rh-gen">Bumblebee and an integrated development prototype</span> <span class="rh-kind">Prototype</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Bumblebee, a development robot with semi-commercial actuators, walks on stage. Tesla also shows a more integrated prototype with Tesla-designed actuators, battery pack and control system.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">The integrated prototype does not walk during the presentation. Musk’s estimate of less than $20,000 is a historical ambition, not a price.</p>
+<p class="rh-dates">Event: 30 September 2022<br>Integrarobot dossier entry: 1 October 2022<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=ODSJsviD_SU" rel="noopener" target="_blank">Tesla AI Day 2022</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 30 September 2022</span><br><span class="rh-loc">Event held 2022-09-30. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2022-09-30T22:17:48-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2022-10-20-piano-actuator">
+<p class="rh-date"><time datetime="2022-10-28">28 October 2022</time></p>
+<h4 class="rh-title">Piano-lifting actuator video</h4>
+<p class="rh-tags"><span class="rh-gen">Leg actuator test</span> <span class="rh-kind">Component demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla publishes its leg-actuator demonstration lifting a half-ton piano.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A component test is not a robot payload rating. The confirmed YouTube publication is October 28; the dossier’s October 20 update is retained separately and does not establish when the underlying test was performed.</p>
+<p class="rh-dates">Event: 28 October 2022<br>Integrarobot dossier entry: 20 October 2022<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=dliVT8cKOsc" rel="noopener" target="_blank">Tesla Bot&#39;s Leg Actuator Lifting a Half-Ton Piano</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 28 October 2022</span><br><span class="rh-loc">Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2022-10-28T16:08:23-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+</ol></li>
+<li class="rh-year" id="history-2023"><h3 class="rh-y">2023</h3><ol class="rh-evs">
+<li class="rh-ev rh-statement" id="history-optimus-2023-01-21-actuators-team">
+<p class="rh-date"><time datetime="2023-01-21">21 January 2023</time></p>
+<h4 class="rh-title">Inside the actuators team</h4>
+<p class="rh-tags"><span class="rh-gen">Tesla Bot development</span> <span class="rh-kind">Engineering team</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla introduces the design, actuator and manufacturing engineers behind its humanoid.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Recruitment and development material; no new robot capability is shown.</p>
+<p class="rh-dates">Event: 21 January 2023<br>Integrarobot dossier entry: 21 January 2023<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=1xChD-gv_pc" rel="noopener" target="_blank">Tesla Bot | Actuators Team</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 21 January 2023</span><br><span class="rh-loc">Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2023-01-21T11:13:01-08:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2023-05-16-walking-and-learning">
+<p class="rh-date"><time datetime="2023-05-16">16 May 2023</time></p>
+<h4 class="rh-title">Walking and learning from people</h4>
+<p class="rh-tags"><span class="rh-gen">Tesla-made development robots</span> <span class="rh-kind">Demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla shows several robots walking, leg torque control, environment discovery and memorisation, and manipulation trained from human demonstrations.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Selected manufacturer footage: no success rate, fleet availability or unattended operation is reported.</p>
+<p class="rh-dates">Event: 16 May 2023<br>Integrarobot dossier entry: 16 May 2023<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=XiQkeWOFwmk" rel="noopener" target="_blank">Tesla Bot Update</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 16 May 2023</span><br><span class="rh-loc">Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2023-05-16T13:58:32-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2023-09-24-sort-and-stretch">
+<p class="rh-date"><time datetime="2023-09-24">24 September 2023</time></p>
+<h4 class="rh-title">Sort and stretch</h4>
+<p class="rh-tags"><span class="rh-gen">Pre-Gen 2 development robot</span> <span class="rh-kind">Demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla describes end-to-end neural networks from video to control, and shows self-calibration of the limbs, sorting objects by colour, correcting its own errors and yoga poses.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Autonomy is shown for selected tasks; it does not establish general-purpose unsupervised work.</p>
+<p class="rh-dates">Event: 24 September 2023<br>Integrarobot dossier entry: 25 September 2023<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=D2vj0WcvH5c" rel="noopener" target="_blank">Tesla Bot Update | Sort &amp; Stretch</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 24 September 2023</span><br><span class="rh-loc">Original upload 2023-09-24. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2023-09-24T17:30:15-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2023-12-13-gen-2">
+<p class="rh-date"><time datetime="2023-12-13">13 December 2023</time></p>
+<h4 class="rh-title">Optimus Gen 2 introduced</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus Gen 2</span> <span class="rh-kind">New generation</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla presents Gen 2: Tesla-designed actuators with integrated electronics, a 2-degree-of-freedom neck, walking 30% faster, 10 kg lighter, foot force and torque sensing with articulated toes, and 11-degree-of-freedom hands with tactile sensing on every finger.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">The speed and mass changes are relative: no new absolute speed or mass is disclosed. Handling a delicate object on video is not a reliability test.</p>
+<p class="rh-dates">Event: 13 December 2023<br>Integrarobot dossier entry: 14 December 2023<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=cpraXaw7dyc" rel="noopener" target="_blank">Optimus - Gen 2 | Tesla</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 13 December 2023</span><br><span class="rh-loc">Original upload 2023-12-13. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2023-12-13T15:51:25-08:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+</ol></li>
+<li class="rh-year" id="history-2024"><h3 class="rh-y">2024</h3><ol class="rh-evs">
+<li class="rh-ev rh-shown" id="history-optimus-2024-01-15-shirt-folding">
+<p class="rh-date"><time datetime="2024-01-15">15 January 2024</time></p>
+<h4 class="rh-title">Shirt folding, not autonomous</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot (version not stated)</span> <span class="rh-kind">Demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Musk shares a clip of Optimus folding a shirt and clarifies that the robot is not doing it autonomously. He expects it to do so fully autonomously, in any environment, in future.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Not an autonomous demonstration, by Musk’s own account; the future autonomy is a prediction. The folding clip embedded in the dossier in January 2025 is a TechCrunch upload, not a Tesla one.</p>
+<p class="rh-dates">Event: 15 January 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/elonmusk/status/1746970616060580326" rel="noopener" target="_blank">Elon Musk on the shirt-folding clip</a> <span class="rh-dim">Elon Musk (@elonmusk) · Executive statement · published 15 January 2024</span><br><span class="rh-loc">Post text, author and date retrieved with X oEmbed; states the folding was not autonomous</span></li><li><a href="https://www.youtube.com/watch?v=CAD895Nk7xA" rel="noopener" target="_blank">Tesla Optimus Bot Folding Clothes | TechCrunch</a> <span class="rh-dim">TechCrunch (YouTube channel) · Third-party video (secondary) · publication date not checked</span><br><span class="rh-loc">Embedded in the dossier section of 2025-01-29; oEmbed channel TechCrunch, not a Tesla upload</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2024-05-05-trying-to-be-useful">
+<p class="rh-date"><time datetime="2024-05-05">5 May 2024</time></p>
+<h4 class="rh-title">Battery-cell sorting and factory testing</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot (version not stated)</span> <span class="rh-kind">Demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla’s footage shows a robot sorting cylindrical battery cells at a workstation, a person moving cells, a factory test and walking. The captions describe an end-to-end network and task-specific autonomous operation.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Selected manufacturer footage, with both 1x and 20x speed labels. It does not establish a success rate, intervention frequency, shift availability or general-purpose autonomy.</p>
+<p class="rh-dates">Event: 5 May 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/Tesla_Optimus/status/1787027808436330505" rel="noopener" target="_blank">Tesla Optimus: trying to be useful lately</a> <span class="rh-dim">Tesla Optimus (@Tesla_Optimus) · Official post · published 5 May 2024</span><br><span class="rh-loc">Original 87.303-second platform video inspected at 0.5, 10, 20, 35, 55 and 80 seconds; sorting, factory test and walking; on-screen AUTONOMOUS 1X and 20X labels.</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2024-10-10-we-robot">
+<p class="rh-date"><time datetime="2024-10-10">10 October 2024</time></p>
+<h4 class="rh-title">We, Robot</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Public appearance</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Optimus robots walk among guests and serve drinks at Tesla’s We, Robot event. Musk describes possible home uses and a long-term cost of $20,000 to $30,000.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A public event does not establish how each interaction was controlled. The cost figure is a long-term prediction, not a price.</p>
+<p class="rh-dates">Event: 10 October 2024<br>Integrarobot dossier entry: 11 October 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=6v6dbxPlsXs" rel="noopener" target="_blank">We, Robot | Tesla Cybercab Unveil</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 10 October 2024</span><br><span class="rh-loc">Event held 2024-10-10. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2024-10-10T21:27:43-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2024-10-18-navigation-and-charging">
+<p class="rh-date"><time datetime="2024-10-18">18 October 2024</time></p>
+<h4 class="rh-title">Navigation, carrying and charging</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robots</span> <span class="rh-kind">Demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla shows obstacle avoidance with onboard neural networks, a shared map between robots, carrying an 11 kg battery tray, walking on stairs, handing items over on request and docking to a charger with the rear camera.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">The tray is a demonstrated load, not a rated payload. No task success rate, full-shift runtime or general stair capability is established.</p>
+<p class="rh-dates">Event: 18 October 2024<br>Integrarobot dossier entry: 18 October 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=DrNcXgoFv20" rel="noopener" target="_blank">Optimus Navigating Around | Tesla</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 18 October 2024</span><br><span class="rh-loc">Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2024-10-18T10:47:35-07:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2024-11-28-new-hand">
+<p class="rh-date"><time datetime="2024-11-28">28 November 2024</time></p>
+<h4 class="rh-title">New hand catches a ball (teleoperated)</h4>
+<p class="rh-tags"><span class="rh-gen">Later hand prototype</span> <span class="rh-kind">Component demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Milan Kovac describes a new hand with 22 degrees of freedom plus 3 in the wrist and forearm, and says the ball-catching lab clip is teleoperated in real time. Tesla uploads the clip the next day.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Teleoperated catching is not autonomous catching. 25 counts degrees of freedom, not actuators or motors. This hand is not the standard December 2023 Gen 2 hand.</p>
+<p class="rh-dates">Event: 28 November 2024<br>Integrarobot dossier entry: 29 November 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/_milankovac_/status/1862167219649818816" rel="noopener" target="_blank">Milan Kovac on the new Optimus hand</a> <span class="rh-dim">Milan Kovac (@_milankovac_) · Executive statement · published 28 November 2024</span><br><span class="rh-loc">Post text, author and date retrieved with X oEmbed; 22 degrees of freedom in the hand plus 3 in the wrist and forearm; the lab clip is teleoperated in real time</span></li><li><a href="https://www.youtube.com/watch?v=pqIbLwIm_Qk" rel="noopener" target="_blank">Optimus catching ball with new hand</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 29 November 2024</span><br><span class="rh-loc">Tesla upload of the clip first posted by Milan Kovac on 2024-11-28. Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2024-11-29T10:26:56-08:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2024-12-10-learning-to-stumble">
+<p class="rh-date"><time datetime="2024-12-10">10 December 2024</time></p>
+<h4 class="rh-title">Learning to stumble</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot</span> <span class="rh-kind">Locomotion demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla publishes footage of walking on uneven ground and recovering from slips.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Selected footage does not establish a terrain envelope or a fall rate.</p>
+<p class="rh-dates">Event: 10 December 2024<br>Integrarobot dossier entry: 10 December 2024<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=C6JAuSgn3M8" rel="noopener" target="_blank">Optimus learning to stumble</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 10 December 2024</span><br><span class="rh-loc">Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance; original YouTube watch-page publication timestamp verified 2026-12-07: 2024-12-10T11:04:30-08:00 (platform timezone retained; performance not independently measured)</span></li></ul>
+</details>
+</li>
+</ol></li>
+<li class="rh-year" id="history-2025"><h3 class="rh-y">2025</h3><ol class="rh-evs">
+<li class="rh-ev rh-plan rh-pending" id="history-optimus-2025-01-09-ces-roadmap">
+<p class="rh-date"><time datetime="2025-01-09">9 January 2025</time></p>
+<h4 class="rh-title">Production roadmap for 2025 to 2027</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Target or projection</span> <span class="rh-ev-class" title="Plan, target or projection (not an achieved result)">Plan or target</span></p>
+<p class="rh-sum">In a CES interview on X, as recorded by the dossier, Musk describes a 22-degree-of-freedom hand and targets of several thousand units in 2025, 50,000 to 100,000 in 2026 and 500,000 to 1 million in 2027.</p>
+<p class="rh-status"><b>Check status:</b> Recorded by the editorial dossier; original not yet replayed.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Executive projections, not production results. The interview was not replayed here; the hand count matches Kovac’s November 2024 post.</p>
+<p class="rh-dates">Event: 9 January 2025<br>Integrarobot dossier entry: 9 January 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/Live/status/1877200335443304685" rel="noopener" target="_blank">Elon Musk at CES 2025, via X Live</a> <span class="rh-dim">X Live · Executive statement · published 9 January 2025</span><br><span class="rh-loc">Post time 2025-01-09 03:46 UTC (evening of 8 January in Las Vegas); the statements were not independently replayed</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-plan rh-pending" id="history-optimus-2025-01-29-internal-use-and-cost">
+<p class="rh-date"><time datetime="2025-01-29">29 January 2025</time></p>
+<h4 class="rh-title">Internal use first, cost at scale</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Target or projection</span> <span class="rh-ev-class" title="Plan, target or projection (not an achieved result)">Plan or target</span></p>
+<p class="rh-sum">On the Q4 2024 results call, as recorded by the dossier, Musk prioritises use inside Tesla, expects several thousand robots in 2025 against an internal plan of about 10,000, gives a rough estimate of deliveries to other companies in the second half of 2026, and a cost below $20,000 once output passes a million a year.</p>
+<p class="rh-status"><b>Check status:</b> Recorded by the editorial dossier; original not yet replayed.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Price is not manufacturing cost. Production, revenue and compute forecasts are not results; piano playing and needle threading are aspirations. The two clips embedded in this dossier section are third-party uploads.</p>
+<p class="rh-dates">Event: 29 January 2025<br>Integrarobot dossier entry: 29 January 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://ir.tesla.com/press-release/tesla-releases-fourth-quarter-and-full-year-2024-financial-results" rel="noopener" target="_blank">Tesla releases fourth quarter and full year 2024 financial results</a> <span class="rh-dim">Tesla Investor Relations · Official event or call · published 29 January 2025</span><br><span class="rh-loc">Results release and call of 2025-01-29; the numerical remarks are transcribed by the dossier and were not independently replayed</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li><li><a href="https://www.youtube.com/watch?v=CAD895Nk7xA" rel="noopener" target="_blank">Tesla Optimus Bot Folding Clothes | TechCrunch</a> <span class="rh-dim">TechCrunch (YouTube channel) · Third-party video (secondary) · publication date not checked</span><br><span class="rh-loc">Embedded in the dossier section of 2025-01-29; oEmbed channel TechCrunch, not a Tesla upload</span></li><li><a href="https://www.youtube.com/watch?v=2v921SLTvYc" rel="noopener" target="_blank">Optimus y Cybercab comparten corazón, ojos y cerebro</a> <span class="rh-dim">Robots Humanoides (YouTube channel) · Third-party video (secondary) · publication date not checked</span><br><span class="rh-loc">Embedded in the dossier section of 2025-01-29; oEmbed channel Robots Humanoides, not a Tesla upload</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-plan rh-pending" id="history-optimus-2025-04-production-line">
+<p class="rh-date"><time datetime="2025-04">April 2025</time></p>
+<h4 class="rh-title">Production line footage and ramp ambition</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Target or projection</span> <span class="rh-ev-class" title="Plan, target or projection (not an achieved result)">Plan or target</span></p>
+<p class="rh-sum">The dossier records footage of the current Optimus production line and Musk’s expectation of thousands of robots working in Tesla factories by the end of 2025, and a million a year by 2029 or 2030.</p>
+<p class="rh-status"><b>Check status:</b> Editorial source only; original not yet found.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Editorial source only: the original footage and statement are not yet linked. A factory video and a ramp target do not establish actual output.</p>
+<p class="rh-dates">Event: April 2025 (month only)<br>Integrarobot dossier entry: 22 April 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2025-04-09-work-it">
+<p class="rh-date"><time datetime="2025-04-09">9 April 2025</time></p>
+<h4 class="rh-title">A more natural walk</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot</span> <span class="rh-kind">Locomotion demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla posts “Work it”, footage of a smoother, more human-like gait.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Upload metadata verified; the gait is shown in selected footage, with no speed, terrain range or reliability measure.</p>
+<p class="rh-dates">Event: 9 April 2025<br>Integrarobot dossier entry: 11 April 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=8NdBCAv6jUw" rel="noopener" target="_blank">Work it</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 9 April 2025</span><br><span class="rh-loc">Watch-page publishDate 2025-04-09 (US Pacific); oEmbed channel Tesla; metadata does not independently validate performance</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown rh-pending" id="history-optimus-2025-07-popcorn">
+<p class="rh-date"><time datetime="2025-07">July 2025</time></p>
+<h4 class="rh-title">Serving popcorn at a Tesla event</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Public appearance</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">The dossier records Optimus serving popcorn to guests at a Tesla event.</p>
+<p class="rh-status"><b>Check status:</b> Editorial source only; original not yet found.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Editorial source only: the original is not yet linked. No autonomy or operating time is measured. Tesla’s later “Poptimus” video of September 2025 is a separate event.</p>
+<p class="rh-dates">Event: July 2025 (month only)<br>Integrarobot dossier entry: 21 July 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2025-09-01-master-plan">
+<p class="rh-date"><time datetime="2025-09-01">1 September 2025</time></p>
+<h4 class="rh-title">Optimus in Master Plan Part IV</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Strategy</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla places humanoid robots and physical-world autonomy at the centre of its strategy to expand productive capacity and give people more time.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A corporate strategy does not establish that the broad labour applications already operate.</p>
+<p class="rh-dates">Event: 1 September 2025<br>Integrarobot dossier entry: 1 September 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.tesla.com/master-plan-part-4" rel="noopener" target="_blank">Tesla Master Plan Part IV</a> <span class="rh-dim">Tesla · Official strategy document · published 1 September 2025</span><br><span class="rh-loc">Optimus and autonomy sections; indexed text read, direct archive returned 403</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2025-09-07-poptimus">
+<p class="rh-date"><time datetime="2025-09-07">7 September 2025</time></p>
+<h4 class="rh-title">“Poptimus” at the Tesla Diner</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Public appearance</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla posts a video of Optimus serving popcorn at the Tesla Diner.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Upload metadata verified. A separate, later video, not the July 2025 event. How the robot was controlled is not established.</p>
+<p class="rh-dates">Event: 7 September 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=7RxAS8Fujeo" rel="noopener" target="_blank">Poptimus at Tesla Diner</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 7 September 2025</span><br><span class="rh-loc">Watch-page publishDate 2025-09-07 (US Pacific); oEmbed channel Tesla; a separate, later video, not the July 2025 event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2025-10-06-red-carpet">
+<p class="rh-date"><time datetime="2025-10-06">6 October 2025</time></p>
+<h4 class="rh-title">Red carpet debut</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot</span> <span class="rh-kind">Public appearance</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla posts Optimus’ red-carpet debut at the Tron: Ares premiere. The dossier also records a martial-arts (kung fu) demonstration.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Choreography and public appearances do not establish autonomous handling of arbitrary situations. The kung fu clip’s original is not linked here.</p>
+<p class="rh-dates">Event: 6 October 2025<br>Integrarobot dossier entry: 7 October 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=0jHCsY8MnmQ" rel="noopener" target="_blank">Optimus&#39; red carpet debut</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · published 6 October 2025</span><br><span class="rh-loc">Watch-page publishDate 2025-10-06 (US Pacific); oEmbed channel Tesla; metadata does not independently validate performance</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2025-11-06-pilot-line">
+<p class="rh-date"><time datetime="2025-11-06">6 November 2025</time></p>
+<h4 class="rh-title">Pilot line running, Gen 3 line planned</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme; future Gen 3</span> <span class="rh-kind">Manufacturing statement</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla states that its Optimus pilot line is running in Fremont, a much larger Gen 3 line is planned for 2026, robots are tested in its factories and offices, and its goal is $20,000 manufacturing cost per robot at scale.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Tesla’s own statement establishes its pilot-line and testing claims and future scale/cost goals. It does not disclose verified production totals, reliability or external commercial deliveries. The pilot line is distinct from the later mass-production line.</p>
+<p class="rh-dates">Event: 6 November 2025<br>Integrarobot dossier entry: 6 November 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=VGPlvmMjPtE" rel="noopener" target="_blank">2025 Annual Shareholder Meeting | Tesla</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · publication date not checked</span><br><span class="rh-loc">Meeting held 2025-11-06; official channel and date confirmed; the pilot-line and cost remarks recorded by the dossier still need a clip timestamp</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li><li><a href="https://x.com/Tesla/status/1986558797947580555" rel="noopener" target="_blank">Tesla: pilot line operating in Fremont</a> <span class="rh-dim">Tesla (@Tesla) · Official post · published 6 November 2025</span><br><span class="rh-loc">Original platform oEmbed text, author and date verified: pilot line running, larger Gen 3 line planned for 2026, factory/office tests and $20k COGS goal at scale.</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-shown" id="history-optimus-2025-12-02-lab-record">
+<p class="rh-date"><time datetime="2025-12-02">2 December 2025</time></p>
+<h4 class="rh-title">Running in the laboratory</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus development robot (version not stated)</span> <span class="rh-kind">Locomotion demonstration</span> <span class="rh-ev-class" title="Shown by the source (selected footage, not a measured result)">Shown</span></p>
+<p class="rh-sum">Tesla’s 4.335-second clip shows a robot running across a laboratory. The account describes the update as a new personal record.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A short manufacturer demonstration, not a measured running-speed or reliability benchmark. No numerical speed, distance, operating duration or assistance protocol is established.</p>
+<p class="rh-dates">Event: 2 December 2025<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/Tesla_Optimus/status/1995973133770350924" rel="noopener" target="_blank">Tesla Optimus: new personal record in the lab</a> <span class="rh-dim">Tesla Optimus (@Tesla_Optimus) · Official post · published 2 December 2025</span><br><span class="rh-loc">Original 4.335-second platform video inspected at 0.1, 0.6, 1.1, 1.6, 2.1, 2.6, 3.1 and 3.8 seconds; running across laboratory.</span></li></ul>
+</details>
+</li>
+</ol></li>
+<li class="rh-year" id="history-2026"><h3 class="rh-y">2026</h3><ol class="rh-evs">
+<li class="rh-ev rh-plan" id="history-optimus-2026-01-28-gen-3-planned">
+<p class="rh-date"><time datetime="2026-01-28">28 January 2026</time></p>
+<h4 class="rh-title">Gen 3 planned for mass production</h4>
+<p class="rh-tags"><span class="rh-gen">Gen 3 (planned)</span> <span class="rh-kind">Official plan</span> <span class="rh-ev-class" title="Plan, target or projection (not an achieved result)">Plan or target</span></p>
+<p class="rh-sum">Tesla’s Q4 2025 update calls Gen 3 its first design meant for mass production, with its newest hand, a reveal planned for the first quarter and production starting before the end of 2026. It plans eventual capacity of a million robots a year.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A plan. The million a year is eventual planned capacity. The report neither confirms the reveal nor gives Gen 3 measurements.</p>
+<p class="rh-dates">Event: 28 January 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" rel="noopener" target="_blank">Tesla Q4 and FY 2025 Update</a> <span class="rh-dim">Tesla Investor Relations · Official investor update · published 28 January 2026</span><br><span class="rh-loc">p. 8, Robotics</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2026-03-25-recruiting">
+<p class="rh-date"><time datetime="2026-03-25">25 March 2026</time></p>
+<h4 class="rh-title">Recruiting for high-volume production</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Recruitment</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">The official Optimus account calls Optimus the biggest product ever, aims for a general-purpose humanoid doing useful work at scale and invites AI, engineering and manufacturing talent to help reach high-volume production.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A promotional and recruitment statement: not a technical measurement, an achieved result or a Gen 3 specification.</p>
+<p class="rh-dates">Event: 25 March 2026<br>Integrarobot dossier entry: 25 March 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://x.com/Tesla_Optimus/status/2036637443429183708" rel="noopener" target="_blank">Tesla Optimus: recruitment post</a> <span class="rh-dim">Tesla Optimus (@Tesla_Optimus) · Official post · published 25 March 2026</span><br><span class="rh-loc">Post text, author and date retrieved with X oEmbed</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2026-04-16-hand-patent">
+<p class="rh-date"><time datetime="2026-04-16">16 April 2026</time></p>
+<h4 class="rh-title">Cable-driven hand application published</h4>
+<p class="rh-tags"><span class="rh-gen">Tesla hand research</span> <span class="rh-kind">Patent application</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla’s published patent application describes a hand moved by cables from actuators in the forearm, with a cable routing mechanism through the wrist.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">A published application is not a granted patent or a deployed feature. Its checked text does not support 25 actuators per arm; the 25 in Kovac’s 2024 post counts degrees of freedom.</p>
+<p class="rh-dates">Event: 16 April 2026<br>Integrarobot dossier entry: 17 April 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://patents.google.com/patent/WO2026080687A1/en" rel="noopener" target="_blank">Mechanically actuated robotic hand, WO2026080687A1</a> <span class="rh-dim">Tesla, Inc. (applicant), via Google Patents · Published patent application · published 16 April 2026</span><br><span class="rh-loc">Paragraphs 0004-0009 and 0030-0049; no production configuration or 25-actuator count found</span></li><li><a href="https://x.com/_milankovac_/status/1862167219649818816" rel="noopener" target="_blank">Milan Kovac on the new Optimus hand</a> <span class="rh-dim">Milan Kovac (@_milankovac_) · Executive statement · published 28 November 2024</span><br><span class="rh-loc">Post text, author and date retrieved with X oEmbed; 22 degrees of freedom in the hand plus 3 in the wrist and forearm; the lab clip is teleoperated in real time</span></li><li><a href="https://www.integrarobot.com/p/tesla-optimus" rel="noopener" target="_blank">Integrarobot: Tesla Optimus</a> <span class="rh-dim">Integrarobot · Editorial dossier (editorial) · publication date not checked</span><br><span class="rh-loc">21 dated updates, 2021-2026; the date of an editorial update can differ from the original event</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-plan" id="history-optimus-2026-04-22-factory-plans">
+<p class="rh-date"><time datetime="2026-04-22">22 April 2026</time></p>
+<h4 class="rh-title">Factory plans for Fremont and Texas</h4>
+<p class="rh-tags"><span class="rh-gen">Production lines (not robot generations)</span> <span class="rh-kind">Official plan</span> <span class="rh-ev-class" title="Plan, target or projection (not an achieved result)">Plan or target</span></p>
+<p class="rh-sum">Tesla’s Q1 2026 update plans to replace the Model S and X lines in Fremont and to prepare Texas for a second line, designed for 1 million and 10 million robots a year respectively.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Designed capacity is not installed capacity or production. Line generations are not robot generations.</p>
+<p class="rh-dates">Event: 22 April 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf" rel="noopener" target="_blank">Tesla Q1 2026 Update</a> <span class="rh-dim">Tesla Investor Relations · Official investor update · published 22 April 2026</span><br><span class="rh-loc">p. 6, Robotics</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2026-07-22-lines-installing">
+<p class="rh-date"><time datetime="2026-07-22">22 July 2026</time></p>
+<h4 class="rh-title">Lines installing, first builds for training</h4>
+<p class="rh-tags"><span class="rh-gen">Production lines (not robot generations)</span> <span class="rh-kind">Manufacturing statement</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla’s Q2 2026 update says the Model S and X lines are decommissioned and the first Optimus production lines are being installed, with initial builds for training-data collection and development at Optimus Academy.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Fremont and Texas are listed as under construction. This does not establish deliveries to customers.</p>
+<p class="rh-dates">Event: 22 July 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf" rel="noopener" target="_blank">Tesla Q2 2026 Update</a> <span class="rh-dim">Tesla Investor Relations · Official investor update · published 22 July 2026</span><br><span class="rh-loc">p. 6, Robotics</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement" id="history-optimus-2026-10-21-fremont-early-ramp">
+<p class="rh-date"><time datetime="2026-10-21">21 October 2026</time></p>
+<h4 class="rh-title">First production-quality robots from Fremont</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus (version not stated)</span> <span class="rh-kind">Manufacturing statement</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla’s Q3 2026 update reports its first production-quality robots from the Fremont high-volume line. California is listed as early ramp and Texas as under construction.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">No unit count or annual rate is given. An early ramp is not mature mass production, general autonomy or confirmed external deliveries.</p>
+<p class="rh-dates">Event: 21 October 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf" rel="noopener" target="_blank">Tesla Q3 2026 Update</a> <span class="rh-dim">Tesla Investor Relations · Official investor update · published 21 October 2026</span><br><span class="rh-loc">p. 6, Robotics; p. 9, Outlook</span></li></ul>
+</details>
+</li>
+<li class="rh-ev rh-statement rh-pending" id="history-optimus-2026-12-03-shareholder-meeting">
+<p class="rh-date"><time datetime="2026-12-03">3 December 2026</time></p>
+<h4 class="rh-title">Annual shareholder meeting</h4>
+<p class="rh-tags"><span class="rh-gen">Optimus programme</span> <span class="rh-kind">Official event</span> <span class="rh-ev-class" title="Statement or disclosure">Statement</span></p>
+<p class="rh-sum">Tesla holds its 2026 annual shareholder meeting, with an executive keynote and questions.</p>
+<p class="rh-status"><b>Check status:</b> Official event confirmed; content not yet reviewed.</p>
+<details class="rh-more"><summary>Limits and sources</summary>
+<p class="rh-lim">Official event confirmed; its content has not been reviewed, so no new specification, date or promise is recorded from it.</p>
+<p class="rh-dates">Event: 3 December 2026<br>Checked 7 December 2026</p>
+<ul class="rh-srcs"><li><a href="https://www.youtube.com/watch?v=HuN0vGI3xok" rel="noopener" target="_blank">2026 Annual Shareholder Meeting | Tesla</a> <span class="rh-dim">Tesla (YouTube channel) · Official video · publication date not checked</span><br><span class="rh-loc">Meeting held 2026-12-03; official title, channel, date and chapters confirmed; automated captions unavailable, content not reviewed</span></li></ul>
+</details>
+</li>
+</ol></li>
+</ol>
+</div>
+<p class="rh-key"><b>Shown</b>: what a source shows, in selected footage, not a measured result. <b>Statement</b>: a disclosure, announcement or claim. <b>Plan or target</b>: an intention or projection, not an achieved result. Event dates are given at the precision a source establishes; the date of the Integrarobot dossier entry and each source’s own publication date are listed apart. The same events as data: <a href="/humanoids/tesla-optimus-gen-2-86/history.json">history.json</a>.</p>
+</section><section><h2>Market</h2><dl class="kv"><dt>Price and availability</dt><dd>No verified current retail price, order offer or external delivery terms in this review. Historical Musk estimates: $20,000-$30,000 long-term cost-to-buy ambition (Oct 2024); manufacturing cost below $20,000 conditional on million-unit annual scale and rough 2H 2026 external-delivery estimate (Jan 2025), not confirmed achievements. Tesla Q4 2025 update planned Gen 3 and eventual 1m/year line capacity; Q1 2026 added a 10m/year Texas design ambition. Q2 2026 described line installation and initial builds for Optimus Academy. Q3 2026 reports production-quality bots from Fremont, California Early Ramp and Texas Construction; no unit count or achieved annual production rate disclosed there.</dd><dt>B2B clients</dt><dd>Not disclosed</dd></dl></section>
 <section class="rt" id="routes" aria-labelledby="routes-h"><h2 id="routes-h">Maker and providers</h2>
 <p class="rt-intro">Routes from public sources, as reviewed. They are not an endorsement or a ranking; price, stock, delivery and support are confirmed with the maker or provider.</p>
 <div class="rt-grid">
@@ -72,7 +430,7 @@
 <p class="rt-note">No eligible commercial route is established for Optimus Gen 2 or its maker in the Integrators directory. This does not mean none exist. <a href="/integrators/">Browse the Integrators directory</a>.</p></div>
 </div>
 </section>
-<section><h2>Company</h2><dl class="kv"><dt>Maker</dt><dd><a href="/companies/tesla/">Tesla</a></dd><dt>Company country</dt><dd>USA</dd><dt>Listing</dt><dd>NASDAQ:TSLA</dd><dt>Valuation</dt><dd><span class="na">Amount recorded without currency or date: not shown</span></dd><dt>Rounds</dt><dd>Not verified</dd><dt>Investors</dt><dd>Not verified</dd><dt>Careers</dt><dd><a href="https://www.tesla.com/careers" rel="noopener noreferrer">https://www.tesla.com/careers</a></dd></dl><p class="links"><a href="https://www.tesla.com/AI" rel="noopener noreferrer">Website ↗</a> <a href="https://x.com/Tesla_Optimus" rel="noopener noreferrer">X ↗</a> <a href="https://www.linkedin.com/company/tesla-motors/" rel="noopener noreferrer">LinkedIn ↗</a> <a href="https://www.youtube.com/watch?v=fPeGPf7jvEQ" rel="noopener noreferrer">YouTube ↗</a></p></section>
+<section><h2>Company</h2><dl class="kv"><dt>Maker</dt><dd><a href="/companies/tesla/">Tesla</a></dd><dt>Company country</dt><dd>USA</dd><dt>Listing</dt><dd>NASDAQ:TSLA</dd><dt>Valuation</dt><dd><span class="na">Amount recorded without currency or date: not shown</span></dd><dt>Rounds</dt><dd>Not verified</dd><dt>Investors</dt><dd>Not verified</dd><dt>Careers</dt><dd><a href="https://www.tesla.com/careers" rel="noopener noreferrer">https://www.tesla.com/careers</a></dd></dl><p class="links"><a href="https://www.tesla.com/AI" rel="noopener noreferrer">Website ↗</a> <a href="https://x.com/Tesla_Optimus" rel="noopener noreferrer">X ↗</a> <a href="https://www.linkedin.com/company/tesla-motors/" rel="noopener noreferrer">LinkedIn ↗</a> <a href="https://www.youtube.com/watch?v=cpraXaw7dyc" rel="noopener noreferrer">YouTube ↗</a></p></section>
 <section><h2>Deployment records</h2><p>1 deployment record in the database names this robot or its model line. Status as recorded: 1 pilot or trial. Sectors: battery manufacturing. Deployment countries: United States. Years: 2024.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Organisation</th><th scope="col">Robot as recorded</th><th scope="col">Records</th><th scope="col">Status as recorded</th><th scope="col">Years</th></tr></thead><tbody><tr><td><a href="/companies/tesla/">Tesla</a></td><td>Tesla Optimus Gen 2<br><a href="/humanoids/tesla-optimus-gen-2-86/">Optimus Gen 2 by Tesla</a></td><td>1</td><td>1 pilot or trial</td><td>2024</td></tr></tbody></table></div><p class="key">Each deployment record is a claim from a named source, with its status as recorded: In operation, Pilot or trial, Announced (planned or agreed, not evidence of work) or Unconfirmed (claimed by a vendor or unresolved). Counting records is not independent verification. Every case is listed below with its public summary and sources; sites, task descriptions, timelines, metrics, claims and evidence relations come with the data subscription.</p></section>
 <section><h2>Selected evidence</h2><article class="dep"><header><p><b>Tesla</b> <span class="dim">· robot as recorded: Tesla Optimus Gen 2 · United States</span></p></header><ul><li><span class="st pilot">Pilot or trial</span><p class="facts">Reported by the vendor · <a href="https://digitalassets.tesla.com/tesla-contents/image/upload/IR/TSLA-Q2-2024-Update.pdf" rel="noopener noreferrer">Tesla ↗</a>, published 2024-07-23</p></li></ul></article>
@@ -95,7 +453,7 @@
 <p class="hw-empty">The internal hardware of this robot (actuators, motors, transmissions, encoders and bearings) is not documented in Why Humanoid? yet. That is a gap in our sources, not evidence about the robot. <a href="/components/">Browse Components</a> for actuators, reducers, encoders and sensors.</p>
 <p class="hw-anatomy">To see where such parts sit in a humanoid and how a geared joint fits together, open the <a href="/components/#anatomy">Anatomy of a humanoid</a>. Its internal parts are generic teaching drawings and do not show this robot's internals.</p>
 </section><p class="cta"><a href="https://whyhumanoid.com/app/#robot/86">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, US$100 per year →</a></p>
-<section><h2>Sources and checks</h2><dl class="kv"><dt>Last checked</dt><dd>2026-10-29</dd><dt>Checks recorded</dt><dd>Funding verification pending; Inherited specifications not revalidated</dd><dt>Model identity</dt><dd>Optimus Gen 2; reviewed 2026-11-19 from Integrarobot dossier (content updated 2026-04-17). No official Tesla datasheet there. Gen 3 production line said to arrive in 2026; Gen 1 is the 2022 prototype.</dd></dl><ul class="sources"><li><a href="https://archive.md/mEWsJ" rel="noopener noreferrer">https://archive.md/mEWsJ</a></li></ul></section>
+<section><h2>Sources and checks</h2><dl class="kv"><dt>Last checked</dt><dd>2026-10-29</dd><dt>Checks recorded</dt><dd>Funding verification pending; Inherited specifications not revalidated</dd><dt>Model identity</dt><dd>Optimus Gen 2, publicly introduced 2023-12-13. Programme history reviewed 2026-12-07 against the Integrarobot dossier, official Tesla videos, the April 2026 hand application and 2026 investor updates. Concept targets, later hands, Gen 3 plans and production-line generations remain distinct; no verified Gen 3 specification is assigned to Gen 2.</dd></dl><ul class="sources"><li><a href="https://archive.md/mEWsJ" rel="noopener noreferrer">https://archive.md/mEWsJ</a></li></ul></section>
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of 2026-12-03. Also on the <a href="/#r-tesla-optimus-gen-2-86">catalogue page</a>.</p>
 </article>
 </main>
