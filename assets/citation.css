@@ -1,0 +1,16 @@
+/* Copyable citations (tools/citation-view.mjs). Uses the page tokens of assets/pages.css; no page-width overflow. */
+.cite{border:1px solid var(--line-2);padding:14px 16px;margin:24px 0;max-width:100%;min-width:0}
+.cite h2,.cite h3{margin-top:0}
+.cite-about{font-size:var(--fs-meta);color:var(--bone-3);margin:0 0 10px;max-width:88ch}
+.cite-fmt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start;margin:0 0 10px;min-width:0}
+.cite-label{grid-column:1 / -1;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
+.cite-text{width:100%;min-width:0;max-width:100%;box-sizing:border-box;resize:vertical;background:var(--ink-1);color:var(--bone);border:1px solid var(--line-2);padding:8px 10px;font:13px/1.5 var(--f-mono);overflow-wrap:anywhere;word-break:break-word}
+.cite-text:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.cite-copy{font:600 var(--fs-small) var(--f-sans);color:var(--ink-0);background:var(--amber);border:1px solid var(--amber);padding:8px 12px;min-height:40px;min-width:44px;cursor:pointer;white-space:nowrap}
+.cite-copy:hover{background:var(--amber-hi)}
+.cite-copy:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+.cite-status{min-height:1.4em;margin:4px 0 0;font-size:var(--fs-small);color:var(--ok)}
+.cite-status.cite-fail{color:var(--warn)}
+.cite-compact{padding:10px 12px;margin:10px 0}
+details.cite-value > summary{cursor:pointer;font-size:var(--fs-small);color:var(--amber-hi)}
+@media (max-width:520px){.cite-fmt{grid-template-columns:minmax(0,1fr)}.cite-copy{justify-self:start}}
