@@ -71,6 +71,13 @@ MCP (`/mcp` with a session token or granted key; `/mcp/planner` with an OAuth co
 
 CLI: `node agents/whyhumanoid.mjs watchlists …` (see `agents/guide.txt`).
 
+Web app: **Watchlists** in the account navigation (`/app/#watchlists`, one list at `#watchlists/<id>`). Lists, onboarding, create and edit with pickers from the target lists (no typed ids), the new and history views with dates, sources, reasons and coverage, an explicit review button for the updates on screen, delete with confirmation, and per-key watchlist access (No access, Read only, Read and change) under Agent access. Source `server/public/` (generated `app/` with `node tools/build-app.mjs`).
+
+## Tests
+
+- `cd server && node --test test/watchlists.test.js` (in `npm test`): schema, grants, ownership, validation, matching, baseline, pagination, signed review tokens and cursors (forged, altered, cross-list, stale snapshot), filter edits, redaction, withholding, CSRF, MCP parity.
+- `node tools/verify-watchlists.mjs [--shots <dir>]` (real browser against a local server with synthetic data; `WH_CHROMIUM=<path>` to use an installed Chromium): create, edit by an agent through MCP, reload, new items, review, read-only and revoked grants, error and empty states, public-scope redaction, delete, keyboard focus, 320, 390 and 1280 px.
+
 ## Release
 
 1. PR, CI and Codex technical review.
