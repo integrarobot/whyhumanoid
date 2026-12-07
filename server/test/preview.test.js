@@ -30,7 +30,8 @@ test('free tabs are public in full; subscription tabs list every row at its publ
     if (!fields.length) {
       assert.equal(body.preview_rows, 'none', spec.id);
       assert.equal(body.rows.length, 0, spec.id);
-      assert.ok(body.total_rows > 0, spec.id);
+      // An optional paid tab (Deployment Scope) is absent from the base fixture: counted as zero, never listed.
+      assert.ok(spec.optional ? body.total_rows === 0 : body.total_rows > 0, spec.id);
       continue;
     }
     assert.equal(body.preview_rows, 'all', spec.id);

@@ -47,6 +47,7 @@ import { MUSE_CHALLENGE_TOKEN, museChallenge } from './muse-challenge.js';
 import { companyNews } from './news/yahoo.js';
 import { publicVerificationStandard, verificationForEntity, verificationForRows } from './verification/snapshot.js';
 import { evidenceContract, queryEvidence } from './evidence/service.js';
+import { parseScopeRow, scopeView } from './deployments/scope.js';
 import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
@@ -943,10 +944,23 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ['GET', /^\/v1\/ops\/mfa\/passkeys$/, async (request, now) => privateJson(200, { passkeys: await mfa.list(await operatorIdentity(request, now), now) })],
     ['POST', /^\/v1\/ops\/mfa\/passkeys\/([A-Za-z0-9_-]{16,512})\/remove$/, async (request, now, match) => privateJson(200, await mfa.remove(await operatorIdentity(request, now), match[1], now))],
 
+    // Operational scope of a Deployments case (WH-PD3-20261207, ops/deployments/scope-contract.md). Subscribers read the
+    // reviewed steps; everyone else learns only that the detail and the Planner comparison exist. Never cached publicly.
+    ['GET', /^\/v1\/deployments\/(dep_[a-z0-9_]{1,80})\/scope$/, async (request, now, match) => {
+      const exists = await db.prepare("SELECT 1 FROM premium_rows WHERE dataset = 'deployments' AND visibility = 'customer' AND json_extract(COALESCE(preview_data, data), '$.deployment_id') = ? LIMIT 1").bind(match[1]).first();
+      if (!exists) throw new HttpError(404, 'deployment_not_found');
+      const compare = `/app/#planner/compare/${match[1]}`;
+      if (!(await isEntitled(request, now))) return privateJson(200, { deployment_id: match[1], access: 'subscription_required', compare_path: compare, note: 'The operational scope of a case (which steps the sources attribute to the robot, to people or leave open) comes with the Deployments subscription. Comparing the case with your own project in Planner is free with public evidence.' });
+      const { results } = await db.prepare("SELECT data FROM premium_rows WHERE dataset = 'deployment-scope' AND visibility = 'customer' AND json_extract(data, '$.deployment_id') = ? ORDER BY position").bind(match[1]).all();
+      return privateJson(200, { ...scopeView(match[1], (results ?? []).map((r) => parseScopeRow(JSON.parse(r.data)))), access: 'subscriber', compare_path: compare });
+    }],
+
     // ---- Deployment Planner (2 Dec 2026, server/src/planner/): private cases, their records and history.
     ...oauthRoutes({db,config,requireSession}),
     ...intakeRoutes({ db, config, mailer, notify: flushOutbox, requireAuth, requireOperator }),
-    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator }),
+    // Paid Deployments evidence in a Planner comparison: the same access decision as every premium path; a Planner-only
+    // OAuth token never reads catalogue detail it was not granted.
+    ...plannerRoutes({ db, config, mailer, notify: flushOutbox, requireSession, requireAuth, requireOperator, deploymentsAccess: async (account, now) => (account.oauthScopes && !account.oauthScopes.includes('catalogue:read') ? false : (await accessFor(account, now)).active) }),
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
     ...procurementRoutes({ db, config, requireSession }),

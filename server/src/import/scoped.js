@@ -29,6 +29,7 @@ import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
 import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { updateProblems } from '../deployments/updates.js';
+import { parseScopeRow, scopeProblems } from '../deployments/scope.js';
 import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
@@ -63,7 +64,10 @@ export const DIRECTORY_DATASETS = ['software', 'other-robots'];
 // are validated against the Deployments rows D1 serves. The revisions of those rows are stored (the baseline on the
 // first run) and each new reviewed product update gets its publication receipt, in the same batch.
 export const HISTORY_DATASETS = ['deployment-updates'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS, ...DATA_ATLAS_DATASETS];
+// Since 7 Dec 2026 the optional Deployment Scope tab (ops/deployments/scope-contract.md), always alone: it replaces only
+// its own rows, validated against the Deployments rows D1 serves (records of the same case, a cited source).
+export const SCOPE_DATASETS = ['deployment-scope'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS, ...DATA_ATLAS_DATASETS, ...SCOPE_DATASETS];
 // Tabs a scoped import reads besides the tabs it replaces: the Deployments tab, for the record hashes only.
 export const extraReadTabs = (datasets) => (datasets?.includes('deployment-updates') ? ['Deployments'] : []);
 const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
@@ -82,6 +86,7 @@ const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags'
 export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null, humanoidIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
+    && (!datasets.some((id) => SCOPE_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => HISTORY_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
     && (!datasets.some((id) => DATA_ATLAS_DATASETS.includes(id)) || DATA_ATLAS_DATASETS.every((id) => datasets.includes(id)))
@@ -320,6 +325,15 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     const catalogue = validConfig(relationsConfig) ? relationsConfig.catalogue : (await loadConfig(db))?.config?.catalogue ?? null;
     const problems = linkProblems({ hardware: await customer('hardware'), software: await customer('component-software'), classification: await customer('component-classification'), relations: relationRows, catalogue });
     if (problems.length) return fail(`Components links: ${first(problems)}`);
+  }
+
+  // 1d2. Deployment Scope: every row against the Deployments records D1 serves (or the incoming ones).
+  if (ids.includes('deployment-scope') || ids.includes('deployments')) {
+    const all = imported.has('deployment-scope') ? imported.get('deployment-scope').rows.map((r) => r.data) : await customer('deployment-scope');
+    const problems = scopeProblems(all.map(parseScopeRow), await customer('deployments'), { exportedOn: new Date(now * 1000).toISOString().slice(0, 10) });
+    // A scope import fails on any problem; a Deployments import only warns (the scope rows stay as D1 holds them).
+    if (problems.length && ids.includes('deployment-scope')) return fail(`Deployment Scope: ${first(problems)}`);
+    if (problems.length) warnings.push(`deployment-scope (kept as D1 holds it): ${first(problems)}`);
   }
 
   // 1e. Deployment history. A Deployments import stores the revision of each incoming record and checks the milestones
