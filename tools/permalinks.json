@@ -6512,6 +6512,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_amd": {
+      "slugs": [
+        "amd"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8841,7 +8848,29 @@
     "/software/carbon-sanctuary-ai/",
     "/software/dactyl-openai/",
     "/software/fieldlink-trimble/",
-    "/software/thingworx-ptc/"
+    "/software/thingworx-ptc/",
+    "/software/cosmos-3/",
+    "/software/curobo/",
+    "/software/deepstream/",
+    "/software/enpire/",
+    "/software/halos-robotics/",
+    "/software/isaac-capture/",
+    "/software/isaac-healthcare/",
+    "/software/groot-2/",
+    "/software/groot-reference-humanoid/",
+    "/software/groot-dreams/",
+    "/software/groot-mimic/",
+    "/software/isaac-lab/",
+    "/software/isaac-lab-arena/",
+    "/software/isaac-manipulator/",
+    "/software/isaac-ros/",
+    "/software/jetpack/",
+    "/software/mega/",
+    "/software/metropolis/",
+    "/software/omniverse/",
+    "/software/omniverse-libraries/",
+    "/software/tensorrt/",
+    "/software/warp/"
   ],
   "wiki": [
     "/wiki/",

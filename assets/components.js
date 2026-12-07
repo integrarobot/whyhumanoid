@@ -20,7 +20,7 @@
     var params = new URLSearchParams(location.search);
     var save = function () { var q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     var setParam = function (k, v) { if (!v) params.delete(k); else params.set(k, v); save(); };
-    var F = ['fam', 'grp', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
+    var F = ['compute', 'fam', 'grp', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
     // grp: one of the page's functional blocks (7 Dec 2026), the families it groups as rendered by the generator.
     var groups = data.groups || {};
     // Mechanical facets travel with the public data: merged again into the complete rows a subscriber loads.
@@ -49,6 +49,7 @@
       $$('.pc').forEach(function (el) {
         var r = products.filter(function (x) { return x.component_id === el.getAttribute('data-id'); })[0];
         var ok = (!q || haystack(r).indexOf(q) >= 0)
+          && (!state.compute || el.getAttribute('data-compute') === state.compute)
           && (!state.fam || el.getAttribute('data-fam') === state.fam)
           && (!state.grp || (groups[state.grp] || []).indexOf(el.getAttribute('data-fam')) >= 0)
           && (!state['class'] || el.getAttribute('data-class') === state['class'])

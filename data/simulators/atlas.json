@@ -2047,6 +2047,69 @@
         "path": null
       },
       "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sim_physx",
+      "slug": "physx",
+      "name": "NVIDIA PhysX",
+      "type": "Physics engine and SDK",
+      "providers": [
+        "NVIDIA"
+      ],
+      "aliases": [
+        "PhysX SDK"
+      ],
+      "functioning": {
+        "text": "Provides rigid-body, articulation and multiphysics simulation primitives used in robot simulation applications.",
+        "sourceIds": [
+          "provider"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "The provider documents rigid bodies, joints, reduced-coordinate articulations and CPU/GPU simulation features.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "PhysX is an engine, not a complete robot-learning application. Rendering, controller, contact parameters and solver version must be identified. Newton is a separate engine, even when both are available in Isaac workflows.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Integrate the SDK or a compatible application and select a supported CPU/GPU backend and release. A realistic scene is not physical validation.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "The provider links public source; review the exact SDK, assets and dependent application terms separately.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "provider",
+          "title": "NVIDIA PhysX SDK official overview",
+          "url": "https://developer.nvidia.com/physx-sdk",
+          "locator": "Features, implementation and Newton distinction"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-07"
     }
   ],
   "resources": [

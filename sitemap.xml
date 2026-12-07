@@ -21,8 +21,30 @@
   <url><loc>https://whyhumanoid.com/software/inrobics-rehab-clinic/</loc></url>
   <url><loc>https://whyhumanoid.com/software/insaion/</loc></url>
   <url><loc>https://whyhumanoid.com/software/lerobot/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/cosmos-3/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/curobo/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/deepstream/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/enpire/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/halos-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-capture/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-healthcare/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/groot-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/groot/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/groot-reference-humanoid/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/groot-dreams/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/groot-mimic/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-lab/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-lab-arena/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-manipulator/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/isaac-ros/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/jetpack/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/mega/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/metropolis/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/omniverse/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/omniverse-libraries/</loc></url>
   <url><loc>https://whyhumanoid.com/software/osmo/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/tensorrt/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/warp/</loc></url>
   <url><loc>https://whyhumanoid.com/software/openvla/</loc></url>
   <url><loc>https://whyhumanoid.com/software/bitmetrics-pick-plus/</loc></url>
   <url><loc>https://whyhumanoid.com/software/protomotions/</loc></url>
@@ -101,6 +123,7 @@
   <url><loc>https://whyhumanoid.com/simulators/maniskill/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/unity-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/unreal-engine/</loc></url>
+  <url><loc>https://whyhumanoid.com/simulators/physx/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/native/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/uaibot/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/labs/bambot/</loc></url>
@@ -1738,6 +1761,13 @@
   <url><loc>https://whyhumanoid.com/components/cmp-pwr-010/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-pwr-011/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-pwr-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-013/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-014/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-015/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-016/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-cmu-018/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-cmu-005/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-cmu-006/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-cmu-007/</loc></url>

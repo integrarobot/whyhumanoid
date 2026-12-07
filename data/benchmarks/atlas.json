@@ -2,8 +2,8 @@
  "title": "Robotics Evaluation Atlas",
  "note": "Benchmarks catalogue and selected source-reported results from the Why Humanoid? master workbook. Results are transcribed from public sources and not independently replicated; selected results are not complete leaderboards; values use each source's native scale. Comparability groups are editorial aids, not proof of equal compute, data or statistical significance.",
  "snapshot": {
-  "exported_at": "2026-12-02T19:44:39.616Z",
-  "built_at": "2026-12-02T19:45:12.269Z"
+  "exported_at": "2026-12-07T06:31:05.291Z",
+  "built_at": "2026-12-07T06:35:20.086Z"
  },
  "vocabulary": {
   "capability_groups": [
@@ -107,16 +107,16 @@
   ]
  },
  "counts": {
-  "resources": 26,
+  "resources": 27,
   "resources_with_results": 26,
-  "resources_awaiting_results": 0,
+  "resources_awaiting_results": 1,
   "observations": 2717,
   "observations_withheld": 0,
   "observations_without_value": 0,
   "comparability_groups": 430,
   "models": 384,
   "by_capability": {
-   "manipulation": 20,
+   "manipulation": 21,
    "whole-body": 3,
    "navigation": 3,
    "reasoning": 8,
@@ -124,7 +124,7 @@
   },
   "by_setting": {
    "real": 3,
-   "sim": 11,
+   "sim": 12,
    "paired": 6,
    "observation": 6
   }
@@ -1365,6 +1365,53 @@
    "observations": 307,
    "models": 9,
    "groups": 31
+  },
+  {
+   "benchmark_id": "bm-nvidia-robolab-120",
+   "name": "NVIDIA RoboLab / RoboLab-120",
+   "url": "https://github.com/NVlabs/RoboLab",
+   "description": "Simulation benchmark platform for evaluating generalist robot policies, including the RoboLab-120 task suite.",
+   "category": "Generalist robot policy evaluation",
+   "evaluates": "Robot policies and their configured inference and control stack",
+   "environment": "Simulation (Isaac Sim)",
+   "embodiment": "Task-dependent robots supported by Isaac Lab",
+   "tasks": "RoboLab-120: pick-and-place, stacking, rearrangement and tool use; task predicates determine outcomes.",
+   "metrics": "Task outcomes and progress; report exact suite version, policy and rollout protocol.",
+   "protocol": "Use the documented Isaac Sim/Isaac Lab environment and matching assets; pin the task set and initial-state/evaluation settings.",
+   "leaderboard_url": "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+   "code_url": "https://github.com/NVlabs/RoboLab",
+   "source_url": "https://github.com/NVlabs/RoboLab",
+   "source_locator": "README: Key Features, installation stacks, recorded-episode reproduction",
+   "checked_at": "2026-12-07",
+   "review_status": "Official repository reviewed; results not independently replicated",
+   "limitations": "Simulation outcomes can change with simulator version and contacts. No physical deployment, safety approval or independent success rate is inferred.",
+   "key_finding": "Provides repeatable configured evaluation; report exact task, simulator and policy versions.",
+   "results_coverage": "No numerical result rows added in this review.",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "bm-nvidia-robolab-120",
+   "setting": "sim",
+   "capability_tags": [
+    "manipulation",
+    "generalization",
+    "long-horizon"
+   ],
+   "capabilities": [
+    "manipulation"
+   ],
+   "aspects": [
+    "generalization",
+    "long-horizon"
+   ],
+   "related_datasets": [],
+   "observations": 0,
+   "models": 0,
+   "groups": 0
   }
  ],
  "results": [

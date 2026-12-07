@@ -1127,7 +1127,7 @@
    "path": "/components/",
    "type": "lanes",
    "title": "When each tactile sensing product first appeared",
-   "subtitle": "17 of 20 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 95 products of other families are not placed.",
+   "subtitle": "17 of 20 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 102 products of other families are not placed.",
    "meaning": "First dated public appearance of the product or version as recorded: its paper, preprint or commercial launch. Not a sales or performance figure.",
    "unit": "products",
    "precision": "year",
@@ -1383,7 +1383,7 @@
    "summary": "17 products dated from 2009 to 2026: 11 optical or vision-based, 4 magnetic, 2 multimodal or not stated. No performance figures are compared: units and test conditions differ.",
    "coverage": {
     "included": 17,
-    "total": 115,
+    "total": 122,
     "unit": "products",
     "excluded": [
      {
@@ -1400,13 +1400,13 @@
      },
      {
       "reason": "Products of other component families (actuators, reducers, hands, sensors, compute, power and others): not placed in time; this chart covers touch sensing only",
-      "count": 95
+      "count": 102
      }
     ],
     "note": "Hollow mark: a complete robotic hand, not a standalone sensor."
    },
    "status": "partial",
-   "status_note": "17 of 115 products placed in time; 3 touch-sensing products cannot be dated from the recorded text and 95 products of other families are outside this chart.",
+   "status_note": "17 of 122 products placed in time; 3 touch-sensing products cannot be dated from the recorded text and 102 products of other families are outside this chart.",
    "sources": [
     {
      "label": "Components public product rows, snapshot 2026-11-26",
@@ -2023,7 +2023,7 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Associated papers of robot learning data resources",
-   "subtitle": "29 of 38 resources by the first arXiv submission of their associated paper: a partial chronology of publications, not of dataset releases or volume.",
+   "subtitle": "29 of 42 resources by the first arXiv submission of their associated paper: a partial chronology of publications, not of dataset releases or volume.",
    "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions.",
    "unit": "papers",
    "precision": "day",
@@ -2537,25 +2537,25 @@
    "summary": "29 associated papers from 2021 to 2026: 8 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 2 mixed origins, 1 origin not established or not applicable. Collections overlap: their sizes are never added.",
    "coverage": {
     "included": 29,
-    "total": 38,
+    "total": 42,
     "unit": "resources",
     "excluded": [
      {
       "reason": "Resources without a checked date yet",
-      "count": 9
+      "count": 13
      }
     ],
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 29 of 38 resources dated; 9 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 29 of 42 resources dated; 13 undated. Release and availability dates are not established.",
    "sources": [
     {
      "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04",
      "url": "https://arxiv.org/"
     },
     {
-     "label": "Robot Learning Data Atlas, snapshot 2026-12-04",
+     "label": "Robot Learning Data Atlas, snapshot 2026-12-07",
      "url": "/data/datasets/atlas.json"
     }
    ],
@@ -2750,7 +2750,7 @@
    "path": "/benchmarks/",
    "type": "lanes",
    "title": "Dated publications and announcements of robotics benchmarks",
-   "subtitle": "25 of 26 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
+   "subtitle": "25 of 27 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
    "meaning": "Each benchmark is placed at the date of its associated paper or official announcement, as the source states it: mostly the first arXiv submission (v1) of the paper; PAW by its official announcement; OpenEQA by the year of its CVPR 2024 publication (day not established). This need not be the benchmark's first public appearance (BEHAVIOR-1K had an earlier CoRL 2022 / PMLR 2023 paper), and it is never the date of a leaderboard result or of the current protocol version.",
    "unit": "benchmarks",
    "precision": "day",
@@ -3196,18 +3196,22 @@
    "summary": "25 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 11 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 14 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
    "coverage": {
     "included": 25,
-    "total": 26,
+    "total": 27,
     "unit": "benchmarks",
     "excluded": [
      {
       "reason": "SpatialBench: no checked date of a paper or announcement",
+      "count": 1
+     },
+     {
+      "reason": "NVIDIA RoboLab / RoboLab-120: no checked date of a paper or announcement",
       "count": 1
      }
     ],
     "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 3 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
    },
    "status": "partial",
-   "status_note": "25 of 26 benchmarks dated; not yet: SpatialBench.",
+   "status_note": "25 of 27 benchmarks dated; not yet: SpatialBench, NVIDIA RoboLab / RoboLab-120.",
    "sources": [
     {
      "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30",
@@ -3386,7 +3390,7 @@
     "precision": "day",
     "domain": {
      "start": "2025-01-01",
-     "end": "2026-12-02"
+     "end": "2026-12-07"
     },
     "panels": [
      {
@@ -3554,7 +3558,7 @@
       "url": "https://github.com/google-deepmind/physics-IQ-benchmark"
      },
      {
-      "label": "Robotics Evaluation Atlas, snapshot 2026-12-02",
+      "label": "Robotics Evaluation Atlas, snapshot 2026-12-07",
       "url": "/data/benchmarks/atlas.json"
      }
     ],

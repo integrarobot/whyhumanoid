@@ -268,7 +268,7 @@ export const DATASETS = [
     // Reviewed against the workbook on 25 Nov 2026 (rows 77-78 and 116-117 of the software column). On 7 Dec 2026 the
     // native heading row 136 "Robotics research and industrial software" (Codex, supply-chain map) closes the Unitree
     // block, so the resources below it no longer inherit "Software for Unitree". Matched without case.
-    sectionHeadings: ['SOFTWARE FOR UNITREE', 'SIMULATORS', 'ROBOTICS RESEARCH AND INDUSTRIAL SOFTWARE'],
+    sectionHeadings: ['SOFTWARE FOR UNITREE', 'SIMULATORS', 'Robotics research and industrial software'],
     repeatedHeaders: [{ name: 'SOFTWARE' }, { name: 'SIMULATOR' }],
     idPrefix: 'sw',
     naturalKey: directoryKey,
