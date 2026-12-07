@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private integrator decision worksheet",
+  "description": "Structural validation only. The shared decision core also validates evidence dates, scope, conditional proof and acceptance.",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "source",
+        "locator",
+        "observed_at",
+        "checked_at",
+        "claim",
+        "limitations"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "customer_reported",
+            "partner_reported",
+            "provider_reported",
+            "buyer_observed",
+            "contracted",
+            "hypothesis",
+            "not_documented"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "locator": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "checked_at": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "limitations": {
+          "type": "string",
+          "maxLength": 8000
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason",
+        "evidence",
+        "accepted_na"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "meets",
+            "partial",
+            "does_not_meet",
+            "unknown",
+            "conflicting",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 15,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "accepted_na": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "cutoff",
+    "scope",
+    "must_have",
+    "providers"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "accepted_output",
+        "site",
+        "volume",
+        "platform",
+        "delivery_role",
+        "commercial_mode",
+        "stage"
+      ],
+      "properties": {
+        "task": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "accepted_output": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "site": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "volume": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "delivery_role": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "commercial_mode": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "stage": {
+          "enum": [
+            "shortlist",
+            "pilot",
+            "rollout"
+          ]
+        }
+      }
+    },
+    "must_have": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "paid_repetition",
+          "fleet_performance",
+          "operations_integration",
+          "repeatable_delivery",
+          "economics_contract",
+          "data_learning",
+          "team_domain",
+          "continuity_exit"
+        ]
+      }
+    },
+    "providers": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "reviewed_scope",
+          "gates",
+          "criteria",
+          "rollout"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1
+          },
+          "reviewed_scope": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "gates": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scope_role",
+              "site_coverage",
+              "safety",
+              "incident_support",
+              "data_terms",
+              "commercial_scope",
+              "acceptance_exit"
+            ],
+            "properties": {
+              "scope_role": {
+                "$ref": "#/$defs/assessment"
+              },
+              "site_coverage": {
+                "$ref": "#/$defs/assessment"
+              },
+              "safety": {
+                "$ref": "#/$defs/assessment"
+              },
+              "incident_support": {
+                "$ref": "#/$defs/assessment"
+              },
+              "data_terms": {
+                "$ref": "#/$defs/assessment"
+              },
+              "commercial_scope": {
+                "$ref": "#/$defs/assessment"
+              },
+              "acceptance_exit": {
+                "$ref": "#/$defs/assessment"
+              }
+            }
+          },
+          "criteria": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "paid_repetition",
+              "fleet_performance",
+              "operations_integration",
+              "repeatable_delivery",
+              "economics_contract",
+              "data_learning",
+              "team_domain",
+              "continuity_exit"
+            ],
+            "properties": {
+              "paid_repetition": {
+                "$ref": "#/$defs/assessment"
+              },
+              "fleet_performance": {
+                "$ref": "#/$defs/assessment"
+              },
+              "operations_integration": {
+                "$ref": "#/$defs/assessment"
+              },
+              "repeatable_delivery": {
+                "$ref": "#/$defs/assessment"
+              },
+              "economics_contract": {
+                "$ref": "#/$defs/assessment"
+              },
+              "data_learning": {
+                "$ref": "#/$defs/assessment"
+              },
+              "team_domain": {
+                "$ref": "#/$defs/assessment"
+              },
+              "continuity_exit": {
+                "$ref": "#/$defs/assessment"
+              }
+            }
+          },
+          "rollout": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "accepted",
+              "scope",
+              "note",
+              "evidence"
+            ],
+            "properties": {
+              "accepted": {
+                "type": "boolean"
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 8000
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 15,
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
