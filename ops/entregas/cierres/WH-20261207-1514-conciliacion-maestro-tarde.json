@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261207-1514-conciliacion-maestro-tarde",
+  "tarea": "Conciliar el maestro completo y reutilizar las publicaciones del 7 de diciembre",
+  "origen": "Revisión diaria programada; comprobación silenciosa DONT_NOTIFY, con pendiente operativo ya notificado",
+  "fecha": "2026-12-07T15:14:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "Codex",
+  "cambios": [],
+  "urls": [
+    {
+      "etiqueta": "Catálogo público",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Lote de cadena de suministro publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/638"
+    },
+    {
+      "etiqueta": "Estado ya registrado de cobertura operativa pendiente",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/665"
+    }
+  ],
+  "despliegue": [
+    "No se despliega producto: las altas independientes ya están publicadas. Se reutilizan sus PR, importaciones y verificaciones; no se repiten escrituras, D1 o Worker."
+  ],
+  "verificaciones": [
+    "44 pestañas activas y sus 44 cabeceras nativas contrastadas; cuatro archivos ocultos excluidos. Libro completo descargado y comparado por registro y campo.",
+    "37 archivos públicos coinciden con main 05cd697987656e1e49b66379b1a4c06db59915d8; 17 tablas API/MCP y 107.158 campos comunes comprobados.",
+    "Once atlas MCP coinciden con sus proyecciones web, incluidos 42 perfiles de Software. Diez comprobadores auxiliares y dos reconstrucciones adicionales de fuente correctos.",
+    "Components conserva 122 productos, incluido PX-6AX; Software 175 pertenencias, Other Robots 572 entradas, Datasets 42 registros y Robot History 30 hitos.",
+    "Tres diferencias de valoración corresponden a GOOGLEFINANCE. Los 2.717 resultados de benchmark y sus celdas fuente son idénticos al corte verificado, con las 162 diferencias de redondeo ya documentadas.",
+    "Los cinco handoffs semanales siguen publicados. Cola de importación vacía. No se lee el RSS de la newsletter."
+  ],
+  "pendientes": [
+    "La cobertura operativa de 1.362 filas y 56 campos públicos de fuentes en 14 evidencias conserva el bloqueo de activación de producción ya comunicado en el cierre de su responsable. La revisión automática exige autorización explícita y su pregunta sigue pendiente; no se reintenta por otro flujo."
+  ],
+  "siguiente_accion": "Esperar la resolución de la solicitud existente de activación en el chat responsable; conservar la revisión diaria y no duplicar importaciones."
+}
