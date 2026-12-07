@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-04T12:28:10.000Z",
-  "built_at": "2026-12-04T12:28:26.507Z"
+  "exported_at": "2026-12-07T06:31:05.291Z",
+  "built_at": "2026-12-07T06:35:19.946Z"
  },
  "vocabulary": {
   "lanes": [
@@ -334,28 +334,28 @@
   ]
  },
  "counts": {
-  "resources": 38,
+  "resources": 42,
   "resources_outside_atlas": 0,
-  "corpora": 22,
+  "corpora": 23,
   "resources_with_quantities": 23,
-  "resources_awaiting_quantities": 15,
+  "resources_awaiting_quantities": 19,
   "quantities": 66,
   "quantities_withheld": 0,
   "quantities_without_value": 0,
   "scale_groups": 27,
   "by_lane": {
    "robot": 10,
-   "human": 13,
-   "synthetic": 9,
+   "human": 14,
+   "synthetic": 11,
    "assets": 1,
-   "mixed": 2,
+   "mixed": 3,
    "other": 3
   },
   "by_class": {
-   "corpus": 22,
-   "synthetic_data_resource": 1,
+   "corpus": 23,
+   "synthetic_data_resource": 3,
    "aggregate": 3,
-   "collection": 5,
+   "collection": 6,
    "evaluation_corpus": 1,
    "simulation_assets": 1,
    "model_data_resource": 1,
@@ -2564,6 +2564,232 @@
    "children": [],
    "related_benchmarks": [],
    "quantities": 3,
+   "evaluation": false
+  },
+  {
+   "name": "NVIDIA PhysicalAI Human-1M-100K",
+   "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+   "description": "Public Human-1M resource referenced by GR00T 2; human observations are not robot action trajectories.",
+   "data_origin": "human_capture",
+   "resource_class": "corpus",
+   "embodiment": "Human egocentric work observations",
+   "capture_method": "Human video and tracking",
+   "data_format": "See dataset card and download files",
+   "access_status": "partial_release",
+   "license_note": "CC BY 4.0, according to the dataset card.",
+   "version_scope": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+   "key_takeaway": "Public Human-1M resource referenced by GR00T 2; human observations are not robot action trajectories.",
+   "limitations": "The card includes a small preview and links to episode downloads. Viewer row counts are not corpus hours; do not equate the released subset with the full GR00T 2 training mixture.",
+   "review_status": "Primary-source card reviewed; not independently audited",
+   "checked_at": "2026-12-07",
+   "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+   "source_locator": "Dataset card: description, access, terms and limitations",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "ds-nvidia-human-1m-100k",
+   "lane": "human",
+   "modalities": [
+    {
+     "key": "human_video",
+     "partial": false
+    },
+    {
+     "key": "hand_pose",
+     "partial": false
+    },
+    {
+     "key": "camera_pose",
+     "partial": false
+    },
+    {
+     "key": "task_metadata",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "human-to-robot",
+    "visual pretraining",
+    "egocentric perception"
+   ],
+   "body_families": [
+    "human"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
+   "evaluation": false
+  },
+  {
+   "name": "NVIDIA PhysicalAI Robotics Manipulation Augmented",
+   "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Augmented",
+   "description": "Synthetic fixed-order three-cube stacking demonstrations; distinct from human observations and arbitrary manipulation tasks.",
+   "data_origin": "simulation",
+   "resource_class": "synthetic_data_resource",
+   "embodiment": "Single Franka Panda arm",
+   "capture_method": "Teleoperation seeds expanded by Isaac Lab Mimic, then visual augmentation with Cosmos Transfer1",
+   "data_format": "See dataset card and download files",
+   "access_status": "dataset_card",
+   "license_note": "See the dataset card License/Terms of Use; no licence is inferred from Isaac source code.",
+   "version_scope": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+   "key_takeaway": "Synthetic fixed-order three-cube stacking demonstrations; distinct from human observations and arbitrary manipulation tasks.",
+   "limitations": "The card describes 1,000 simulated demonstrations seeded by ten human demonstrations; no physical success or broad task coverage is inferred.",
+   "review_status": "Primary-source card reviewed; not independently audited",
+   "checked_at": "2026-12-07",
+   "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Augmented",
+   "source_locator": "Dataset card: description, access, terms and limitations",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "ds-nvidia-manipulation-augmented",
+   "lane": "synthetic",
+   "modalities": [
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "depth",
+     "partial": false
+    },
+    {
+     "key": "joint_state",
+     "partial": false
+    },
+    {
+     "key": "action",
+     "partial": false
+    },
+    {
+     "key": "object_pose",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "manipulation",
+    "policy learning",
+    "VLA"
+   ],
+   "body_families": [
+    "arm"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
+   "evaluation": false
+  },
+  {
+   "name": "NVIDIA PhysicalAI WorldModel Synthetic Embodied Robot Scenes",
+   "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+   "description": "Synthetic videos for world-model learning across collision, manipulation and humanoid motion.",
+   "data_origin": "simulation",
+   "resource_class": "synthetic_data_resource",
+   "embodiment": "Multiple robot embodiments: humanoids, arms, bimanual systems and mobile robots",
+   "capture_method": "USD-based robotic simulation and rendering",
+   "data_format": "See dataset card and download files",
+   "access_status": "dataset_card",
+   "license_note": "OpenMDW-1.1 terms listed by the dataset card.",
+   "version_scope": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+   "key_takeaway": "Synthetic videos for world-model learning across collision, manipulation and humanoid motion.",
+   "limitations": "Video plausibility and task coverage do not establish accurate physical contacts or deployable policies; source groups may overlap other resources.",
+   "review_status": "Primary-source card reviewed; not independently audited",
+   "checked_at": "2026-12-07",
+   "source_url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+   "source_locator": "Dataset card: description, access, terms and limitations",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "ds-nvidia-synthetic-embodied-scenes",
+   "lane": "synthetic",
+   "modalities": [
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "task_metadata",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "world models",
+    "physical understanding",
+    "visual pretraining"
+   ],
+   "body_families": [
+    "humanoid",
+    "dual_arm",
+    "multi"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
+   "evaluation": false
+  },
+  {
+   "name": "NVIDIA Physical AI collection",
+   "url": "https://huggingface.co/collections/nvidia/physical-ai",
+   "description": "Discovery collection covering robot, vehicle, human and synthetic resources; not one merged dataset.",
+   "data_origin": "mixed",
+   "resource_class": "collection",
+   "embodiment": "Multiple human, robot and vehicle resource families",
+   "capture_method": "Collection of separately described resources",
+   "data_format": "See dataset card and download files",
+   "access_status": "collection_link",
+   "license_note": "Every constituent dataset and model retains its own terms.",
+   "version_scope": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+   "key_takeaway": "Discovery collection covering robot, vehicle, human and synthetic resources; not one merged dataset.",
+   "limitations": "Do not sum collection contents or treat autonomous-driving datasets as humanoid training data without validating transfer and terms.",
+   "review_status": "Primary-source card reviewed; not independently audited",
+   "checked_at": "2026-12-07",
+   "source_url": "https://huggingface.co/collections/nvidia/physical-ai",
+   "source_locator": "Dataset card: description, access, terms and limitations",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "ds-nvidia-physical-ai-collection",
+   "lane": "mixed",
+   "modalities": [],
+   "modality_state": "unknown",
+   "learning_uses": [
+    "data discovery",
+    "world models",
+    "embodied learning"
+   ],
+   "body_families": [
+    "multi",
+    "human"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 0,
    "evaluation": false
   }
  ],

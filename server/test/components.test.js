@@ -158,18 +158,18 @@ test('ids are unique and well formed; groups come from the reviewed vocabulary; 
   assert.deepEqual(componentProblems([d()]), []);
 });
 
-test('the committed public data: 77 product ids (19 touch, 58 other families, including nine battery additions) and the software id, 188 references, counts that add up', () => {
+test('the committed public data: 84 product ids (19 touch and 65 other products) and the software id, 195 references, counts that add up', () => {
   const c = read('data/components/coverage.json');
   const want = Array.from({ length: 20 }, (_, i) => `CMP-TAC-${String(i + 1).padStart(3, '0')}`).filter((id) => id !== 'CMP-TAC-008');
   assert.deepEqual(c.ids.products.slice(0, 19), want, 'the 19 touch products keep their ids and order');
-  assert.equal(c.ids.products.length, 77);
+  assert.equal(c.ids.products.length, 84);
   for (const id of c.ids.products.slice(19)) assert.doesNotMatch(id, /^CMP-TAC-/, `${id}: a new family keeps its own prefix`);
   assert.deepEqual(c.ids.software, ['CMP-TAC-008'], 'TACTO is software, not a product');
-  assert.equal(c.counts.products, 77);
-  assert.equal(c.counts.references, 188, 'every reference entry of the products and TACTO is accounted for');
-  assert.deepEqual(c.counts.by_component_class, { tactile_sensor: 18, tactile_hand: 1, actuator: 5, reducer: 4, motion_controller: 1, dexterous_hand: 6, gripper: 6, force_torque_sensor: 3, vision_sensor: 9, compute_module: 4, encoder: 2, power_battery: 12, screw: 1, motor_drive: 3, bearing: 2 });
-  assert.deepEqual(c.counts.by_review, { partial: 18, pending: 1, checked: 58 });
-  assert.equal(Object.values(c.counts.by_class).reduce((a, b) => a + b, 0), 77);
+  assert.equal(c.counts.products, 84);
+  assert.equal(c.counts.references, 195, 'every reference entry of the products and TACTO is accounted for');
+  assert.deepEqual(c.counts.by_component_class, { tactile_sensor: 18, tactile_hand: 1, actuator: 5, reducer: 4, motion_controller: 1, dexterous_hand: 6, gripper: 6, force_torque_sensor: 3, vision_sensor: 9, compute_module: 11, encoder: 2, power_battery: 12, screw: 1, motor_drive: 3, bearing: 2 });
+  assert.deepEqual(c.counts.by_review, { partial: 18, pending: 1, checked: 65 });
+  assert.equal(Object.values(c.counts.by_class).reduce((a, b) => a + b, 0), 84);
   assert.deepEqual(Object.keys(c).sort(), ['counts', 'ids', 'note', 'snapshot', 'title']);
   const hw = read('data/preview/hardware.json').rows;
   assert.deepEqual(hw.map((r) => r.component_id), c.ids.products, 'every product is public at its public fields, in preserved publication order');
@@ -333,7 +333,7 @@ test('public pages: a public summary at every product address, the full passport
   assert.match(digit, /Component ID CMP-TAC-001 · snapshot 26 Nov 2026/, 'a preserved product keeps its earlier snapshot');
   assert.match(readFileSync(new URL('components/cmp-scr-001/index.html', root), 'utf8'), /Component ID CMP-SCR-001 · snapshot 30 Nov 2026/, 'the earlier ID-scoped addition keeps its own date');
   assert.match(readFileSync(new URL('components/cmp-drv-001/index.html', root), 'utf8'), /Component ID CMP-DRV-001 · snapshot 1 Dec 2026/, 'a newly added product must not predate its source export');
-  assert.match(readFileSync(new URL('components/index.html', root), 'utf8'), /Data as of 2 Dec 2026/, 'category coverage includes its most recent additions');
+  assert.match(readFileSync(new URL('components/index.html', root), 'utf8'), /Data as of 7 Dec 2026/, 'category coverage includes its most recent additions');
   assert.match(digit, /href="\/companies\/gelsight-inc\/"/);
   const company = readFileSync(new URL('companies/gelsight-inc/index.html', root), 'utf8');
   assert.match(company, /href="\/components\/cmp-tac-001\/"/);
