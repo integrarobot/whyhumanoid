@@ -110,7 +110,7 @@ test('ownership: another account never sees, edits, reviews or deletes a list, a
   const ctx = await world();
   const a = await signIn(ctx, 'a@example.com');
   const b = await subscriber(ctx, 'b@example.com', 2);
-  const made = await create(ctx, a.session, { name: 'Mine', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] });
+  const made = await create(ctx, a.session, { name: 'Mine', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] });
   assert.equal(made.status, 201);
   const id = made.body.watchlist.id;
   assert.deepEqual((await body(await ctx.call('GET', '/v1/watchlists', { token: b.session }))).body.watchlists, []);
@@ -168,10 +168,10 @@ test('deterministic matching: identities, AND/OR, one item per milestone with ev
   assert.deepEqual(ids(await hist({ name: 'or', criteria: [{ type: 'country', value: 'Japan' }, { type: 'country', value: 'Spain' }] })), ['du_b00000000001', 'du_b00000000002', 'du_c00000000001']);
   assert.deepEqual(ids(await hist({ name: 'and', match: 'all', criteria: [{ type: 'country', value: 'Japan' }, { type: 'robot', value: '101' }] })), []);
   assert.deepEqual(ids(await hist({ name: 'and2', match: 'all', criteria: [{ type: 'sector', value: 'logistics' }, { type: 'robot', value: '102' }] })), ['du_b00000000001', 'du_b00000000002']);
-  const dup = await hist({ name: 'dup', criteria: [{ type: 'deployment', value: 'dep_fx_beta' }, { type: 'country', value: 'japan' }, { type: 'deployment', value: 'dep_fx_beta' }] });
+  const dup = await hist({ name: 'dup', criteria: [{ type: 'deployment', value: 'dep_fxbeta' }, { type: 'country', value: 'japan' }, { type: 'deployment', value: 'dep_fxbeta' }] });
   assert.equal(dup.items.length, 2, 'two distinct milestones, each once');
   assert.deepEqual(dup.items[0].matched_because.map((r) => r.type), ['deployment', 'country']);
-  assert.equal(dup.items[0].case_url, 'https://whyhumanoid.com/deployments/fx-beta/');
+  assert.equal(dup.items[0].case_url, 'https://whyhumanoid.com/deployments/fxbeta/');
   assert.deepEqual(ids(await hist({ name: 'walker', criteria: [{ type: 'robot', value: '103' }] })), ['du_c00000000001']);
   // A record naming a model that is not in the catalogue links to its maker only, never to a robot model.
   const ctx2 = await setup();
@@ -186,7 +186,7 @@ test('deterministic matching: identities, AND/OR, one item per milestone with ev
 test('baseline: existing history is history, never new; empty since_review is honest; reads never review; history is browsable', async () => {
   const ctx = await world();
   const { session } = await signIn(ctx);
-  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   assert.equal(w.counts.since_review, 0);
   assert.equal(w.counts.matched, 2);
   assert.match(w.review.policy.baseline, /already published becomes history/);
@@ -216,7 +216,7 @@ test('new publications, pagination, review tokens and concurrent clients: nothin
   const { session } = await subscriber(ctx);
   const { key, id: keyId } = await keyFor(ctx, session);
   await ctx.call('POST', `/v1/watchlists/agents/${keyId}`, { token: session, body: { access: 'write' } });
-  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   await publish(ctx, [4, 5]);
   const p1 = (await changes(ctx, key, w.id, '?limit=1')).body;
   assert.deepEqual(p1.items.map((i) => [i.event_id, i.new_since_review]), [['du_a00000000004', true]]);
@@ -253,7 +253,7 @@ test('new publications, pagination, review tokens and concurrent clients: nothin
 test('review proofs are signed for one account, list, revision and page: forged, altered, cross-list and unissued tokens are refused', async () => {
   const ctx = await world();
   const { session, accountId } = await signIn(ctx);
-  const a = (await create(ctx, session, { name: 'A', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const a = (await create(ctx, session, { name: 'A', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   const b = (await create(ctx, session, { name: 'B', criteria: [{ type: 'company', value: companyId }] })).body.watchlist;
   await publish(ctx, [4, 5, 6]);
   const review = (id, token) => ctx.call('POST', `/v1/watchlists/${id}/review`, { token: session, body: { review_token: token } }).then(body);
@@ -269,7 +269,7 @@ test('review proofs are signed for one account, list, revision and page: forged,
     assert.equal(r.body.error, 'invalid_review_token');
   }
   await ctx.db.prepare("INSERT INTO watchlists (id, account_id, name, match_mode, criteria_json, revision, baseline_seq, reviewed_seq, reviewed_at, reviewed_by, created_at, updated_at, proof_key) VALUES ('wl_fxdirect01', ?, 'Direct', 'any', ?, 1, 0, 0, NULL, NULL, ?, ?, 'fx-proof-key')")
-    .bind(accountId, JSON.stringify([{ type: 'deployment', value: 'dep_fx_alpha', label: 'x' }]), ctx.now(), ctx.now()).run();
+    .bind(accountId, JSON.stringify([{ type: 'deployment', value: 'dep_fxalpha', label: 'x' }]), ctx.now(), ctx.now()).run();
   assert.equal((await review('wl_fxdirect01', `wr1.1.${max}`)).status, 400);
   assert.equal(await seqOf('wl_fxdirect01'), 0);
   // A genuine token of list A (same account, same revision) does not review list B.
@@ -293,7 +293,7 @@ test('review proofs are signed for one account, list, revision and page: forged,
   assert.equal(again.body.watchlist.counts.since_review, 2, 'off-page items stay unread');
   // A deleted and recreated list never accepts the old list's token.
   await ctx.call('DELETE', `/v1/watchlists/${b.id}`, { token: session });
-  const pb = (await create(ctx, session, { name: 'B2', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const pb = (await create(ctx, session, { name: 'B2', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   assert.equal((await review(pb.id, pa.review_token)).status, 400);
 });
 
@@ -338,7 +338,7 @@ test('cursors are signed and fully checked: malformed, altered, cross-list and s
 test('filter edits: the rule revision invalidates tokens and cursors, keeps the boundary; a rename changes nothing else', async () => {
   const ctx = await world();
   const { session } = await signIn(ctx);
-  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   await publish(ctx, [4, 5]);
   const page = (await changes(ctx, session, w.id, '?limit=1')).body;
   const renamed = await body(await ctx.call('PATCH', `/v1/watchlists/${w.id}`, { token: session, body: { name: 'Alpha renamed', revision: 1 } }));
@@ -346,7 +346,7 @@ test('filter edits: the rule revision invalidates tokens and cursors, keeps the 
   assert.equal(renamed.body.watchlist.name, 'Alpha renamed');
   const conflict = await ctx.call('PATCH', `/v1/watchlists/${w.id}`, { token: session, body: { name: 'x', revision: 7 } });
   assert.equal(conflict.status, 409);
-  const edited = await body(await ctx.call('PATCH', `/v1/watchlists/${w.id}`, { token: session, body: { criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }, { type: 'country', value: 'Japan' }] } }));
+  const edited = await body(await ctx.call('PATCH', `/v1/watchlists/${w.id}`, { token: session, body: { criteria: [{ type: 'deployment', value: 'dep_fxalpha' }, { type: 'country', value: 'Japan' }] } }));
   assert.equal(edited.body.watchlist.revision, 2);
   const stale = await ctx.call('POST', `/v1/watchlists/${w.id}/review`, { token: session, body: { review_token: page.review_token } });
   assert.equal(stale.status, 409);
@@ -386,8 +386,8 @@ test('redaction: public scope never carries a paid value; subscribers see summar
 test('review-held and withdrawn evidence leave the summary at once; corrections and closures are flagged; deletion is safe', async () => {
   const ctx = await world();
   const { session } = await signIn(ctx);
-  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
-  const other = (await create(ctx, session, { name: 'Beta', criteria: [{ type: 'deployment', value: 'dep_fx_beta' }] })).body.watchlist;
+  const w = (await create(ctx, session, { name: 'Alpha', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
+  const other = (await create(ctx, session, { name: 'Beta', criteria: [{ type: 'deployment', value: 'dep_fxbeta' }] })).body.watchlist;
   const before = await recordHash(depRow('fx_rec_a3'));
   advance(ctx);
   const corrected = workbook({ updates: null, over: { fx_rec_a3: { claim_text: 'Corrected synthetic claim', operational_status: 'paused' } } });
@@ -399,7 +399,7 @@ test('review-held and withdrawn evidence leave the summary at once; corrections 
   advance(ctx);
   const correction = [
     ...BASE.map((u) => (u.update_id === 'du_a00000000002' ? { ...u, review_state: 'withdrawn' } : u)),
-    upd({ update_id: 'du_a00000000009', deployment_id: 'dep_fx_alpha', change_types: J(['catalogue_correction', 'reported_pause_or_closure']), record_ids: J(['fx_rec_a3']), previous_record_ids: J(['fx_rec_a1', 'fx_rec_a2']), source_ids: J(['fx_src_a3']), source_publication_dates: J(['2025-01-10']), supersedes_update_id: 'du_a00000000002', correction_reason: 'The claim was corrected in the catalogue.', prior_revisions: J([{ record_id: 'fx_rec_a3', sha256: before }]), origin: 'product_update' }),
+    upd({ update_id: 'du_a00000000009', deployment_id: 'dep_fxalpha', change_types: J(['catalogue_correction', 'reported_pause_or_closure']), record_ids: J(['fx_rec_a3']), previous_record_ids: J(['fx_rec_a1', 'fx_rec_a2']), source_ids: J(['fx_src_a3']), source_publication_dates: J(['2025-01-10']), supersedes_update_id: 'du_a00000000002', correction_reason: 'The claim was corrected in the catalogue.', prior_revisions: J([{ record_id: 'fx_rec_a3', sha256: before }]), origin: 'product_update' }),
   ];
   const fixed = await runScopedImport(ctx.db, workbook({ updates: correction, over: { fx_rec_a3: { claim_text: 'Corrected synthetic claim', operational_status: 'paused' } } }), ctx.now(), { datasets: ['deployment-updates'] });
   assert.equal(fixed.ok, true, fixed.error);
@@ -464,7 +464,7 @@ test('MCP parity: web list read by an agent, edited by the agent, reviewed and d
   await client.close();
   await ctx.call('POST', `/v1/watchlists/agents/${keyId}`, { token: session, body: { access: 'write' } });
   // Web creates.
-  const w = (await create(ctx, session, { name: 'From the web', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const w = (await create(ctx, session, { name: 'From the web', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
   await publish(ctx, [4]);
   client = await mcp(ctx, key);
   try {
