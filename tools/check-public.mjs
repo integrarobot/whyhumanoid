@@ -4,6 +4,7 @@ import { programmeProblems, PROGRAMS_FILE } from '../server/src/deployments/prog
 // leak through Git, the published site or the free export. Run in CI on every pull request.
 
 import './check-public-text.mjs';
+const DECISION_METHOD_FILES = ['data/integrators/decision-framework.json', 'data/integrators/decision-worksheet.json', 'data/integrators/decision-worksheet.schema.json'];
 import { publication } from './publication.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -93,7 +94,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -241,6 +242,16 @@ for (const problem of dataSnapshotProblems(JSON.parse(read('data/datasets/atlas.
 // Rule 10b (Integrators linked evidence, 1 Dec 2026): the capability statements and project dossiers hold only their
 // allowlisted public fields (server/src/integrators/evidence.js), point to current providers, cite https sources without
 // credentials or private document hosts, and carry no contact details or workbook identifiers.
+// Integrator decision method (7 Dec 2026): three exact static method files, never project answers. The blank worksheet
+// must stay the empty, reproducibly generated workspace; the schema is checked against its generator in CI
+// (tools/integrator-decision.mjs --check) and the method carries no assessments.
+{
+  const { newWorksheet } = await import('../assets/integrator-decision-core.js');
+  const method = JSON.parse(read('data/integrators/decision-framework.json'));
+  const blank = JSON.parse(read('data/integrators/decision-worksheet.json'));
+  if (JSON.stringify(blank) !== JSON.stringify(newWorksheet(method, method.updated_at))) fail('data/integrators/decision-worksheet.json', 'not the empty generated worksheet');
+  if (blank.providers.length || blank.must_have.length || Object.entries(blank.scope).some(([k, v]) => k !== 'stage' && v !== '')) fail('data/integrators/decision-worksheet.json', 'holds project answers');
+}
 const { evidenceSnapshotProblems } = await import('../server/src/integrators/evidence.js');
 const integratorIds = JSON.parse(read('data/preview/integrators.json')).rows.map((r) => r.provider_id);
 for (const problem of evidenceSnapshotProblems(JSON.parse(read('data/integrators/evidence.json')), integratorIds)) fail('data/integrators/evidence.json', problem);

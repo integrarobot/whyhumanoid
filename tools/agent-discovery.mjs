@@ -24,6 +24,11 @@ const evidence = 'Catalogue entries report what their sources say. Check the ori
 const payloadNote = `Humanoid row responses include verification.by_row_id keyed by the unchanged row id. Read metrics.${payloadField} for sustained bilateral payload; Pending_Audit and not_disclosed are not zero. Do not parse the legacy Payload/carry (kg) string into this metric. Apply client-side thresholds only to this exact metric with its evidence tier, freshness and conditions; compare only matching reviewed comparison_group values. Peak, single-arm and unclassified payload remain separate. The server has no numeric payload filter.`;
 const tagNote = 'Use comma-separated IDs from earlier search facets in tags. The hq: prefix filters company country, site: filters deployment country, and platform: filters robot mobility. Only records with the corresponding tags can match.';
 
+const decisionGuide = site => `## Project-specific integrator decision matrix
+
+Read the [decision matrix](${site}/integrators/#decision-framework), [versioned method](${site}/data/integrators/decision-framework.json), [blank private worksheet](${site}/data/integrators/decision-worksheet.json) and [structural schema](${site}/data/integrators/decision-worksheet.schema.json). Keep project evidence privately. The [pure JavaScript rules](${site}/assets/integrator-decision-core.js) export parseWorksheet(text, framework), evaluateWorksheet(worksheet, framework), newProvider(framework, id, name) and scopeKey(worksheet). Capture source, locator, publication/observation date, checking date, attribution, conditions and limits. Source references are not independently verified. Record reviewed_scope=scopeKey(worksheet) after reviewing the actual scope and must-haves. Unknown/conflicting mandatory items require resolution; a failed requirement cannot be offset by other strengths. Passing gates permits a scoped pilot, not automatic procurement; rollout needs buyer-accepted results for the same scope. Static method files do not add an API endpoint or MCP tool. get_atlas(integrators) remains catalogue evidence. No global rating or invented supplier grades.
+`;
+
 function llms(site, api, mcp) {
   const summaries = {
     humanoids: 'Public robot specifications, manufacturers, market information and links to sources where recorded.',
@@ -70,6 +75,7 @@ ${publicAccess} ${evidence}
 
 ${entries(CATEGORIES.map((category) => ({ ...category, summary: summaries[category.id] ?? category.summary })))}
 
+${decisionGuide(site)}
 ## Additional public collections
 
 ${entries(additional)}
@@ -109,6 +115,7 @@ ${fence}
 
 [Discovery manifest](${site}/.well-known/mcp.json) · [Domain AI Catalog](${site}/.well-known/ai-catalog.json)
 
+${decisionGuide(site)}
 ## HTTP API
 
 Base URL: ${api}

@@ -66,6 +66,8 @@ jobs:
         run: node --no-warnings tools/export-component-links.mjs --check && node --no-warnings --test tools/test-component-links.mjs
       - name: Integrators atlas is the build of the public preview and the reviewed reading, which still matches every cell it cites
         run: node --no-warnings tools/export-integrator-evidence.mjs --check && node tools/export-integrators.mjs --check && node --no-warnings --test tools/test-integrators.mjs tools/test-integrator-evidence.mjs
+      - name: Integrator decision method and non-compensable rules
+        run: node --no-warnings tools/integrator-decision.mjs --check && node --no-warnings --test tools/test-integrator-decision.mjs
       - name: Software tab accepted in its legacy A:F and enriched A:W forms; enrichment block validated by exact identity; snapshot current
         run: node --no-warnings tools/export-software.mjs --check && node --no-warnings --test tools/test-software.mjs
       - name: Evolution charts are the build of the public snapshots and the reviewed dates, values match their sources
