@@ -41,10 +41,21 @@ Scoped import `deployment-scope`, alone, dry run first, then the real run, in TE
 
 ## Compatibility amendment, 7 December 2026
 
-Requested by Javier after the data review found a genuine legacy public source whose HTTP page works and whose HTTPS certificate is invalid. Contract version stays 1: headers, order, vocabularies, IDs, access and import are unchanged, and every row valid before stays valid with the same stored bytes.
+Requested by Javier after the data review found a genuine legacy public source whose HTTP page works and whose HTTPS certificate is invalid.
 
-- `source_url` accepts a public `http:` or `https:` address. It must still equal, character for character, the `source_url` of at least one cited record of the same case, so a scope row never introduces a source the catalogue does not already cite. The address is never rewritten to `https`, and nothing is fetched with TLS verification disabled.
-- Still rejected: any other scheme (`javascript:`, `data:`, `file:`, `ftp:`…), credentials in the address, Google Docs or Drive, malformed addresses, IPv6 literals, private, loopback, link-local, shared and reserved IPv4 ranges, single-label hosts and local suffixes (`localhost`, `.local`, `.internal`, `.lan`, `.home.arpa`…).
-- Readers: the subscriber Deployments case view and the Planner comparison label an HTTP source as **Source (HTTP)**, with the same escaping and `noopener noreferrer`. The label states the transport only; it is not a verification of the source or of its statement.
-- Out of scope: the Planner's own `work_scope` source links (entered by the user) still require HTTPS, and saved comparisons keep the catalogue records' original provenance.
-- Checks: `server/test/planner-pd3.test.js` (validator, synthetic rows) and `tools/test-deployment-scope-source.mjs` (rendered app, synthetic rows).
+Compatibility boundary:
+
+- Unchanged: contract version 1, the 13 headers and their order, every vocabulary, ID formats, access, import scope and storage. Existing reviewed rows whose `source_url` is a public HTTPS address keep their stored bytes and render exactly as before.
+- Widened: `source_url` may also be a public `http:` address. It must still equal, character for character, the `source_url` of at least one cited record of the same case, so a scope row never introduces a source the catalogue does not already cite. The address is never rewritten to `https`, and nothing is fetched with TLS verification disabled.
+- Tightened: source-host validation. The version 1 predicate accepted any `https:` host without credentials (except Google Docs and Drive), including local names, private addresses and IPv6 literals; such rows now stop the import. Rejected:
+  - any scheme other than `http:` and `https:` (`javascript:`, `data:`, `file:`, `ftp:`…), credentials in the address, Google Docs or Drive, malformed addresses and hosts with an empty label;
+  - IPv6 literals;
+  - these IPv4 ranges, and only these (`SCOPE_NON_PUBLIC_V4` in the validator): `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.0.0.0/24`, `192.0.2.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, `198.51.100.0/24`, `203.0.113.0/24`, `224.0.0.0/4`, `240.0.0.0/4`; IPv4 shorthand (for example `0x7f.1`) is normalised before the check;
+  - single-label hosts and the suffixes `localhost`, `local`, `internal`, `intranet`, `lan`, `home`, `corp`, `localdomain` and `home.arpa`.
+- A fully qualified name with the terminal DNS root dot (`example.org.`) is validated without that dot, so `localhost.` or `svc.internal.` are rejected while a public `legacy.example.org.` remains valid. Only the check strips the dot; the stored `source_url` keeps its original bytes. No DNS lookup is made.
+
+Readers: the subscriber Deployments case view and the Planner comparison label an HTTP source as **Source (HTTP)**, with the same escaping and `noopener noreferrer`. The label states the transport only; it is not a verification of the source or of its statement.
+
+Out of scope: the Planner's own `work_scope` source links (entered by the user) still require HTTPS, and saved comparisons keep the catalogue records' original provenance.
+
+Checks: `server/test/planner-pd3.test.js` (validator, synthetic rows) and `tools/test-deployment-scope-source.mjs` (rendered app, synthetic rows).

@@ -42,20 +42,30 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 // Compatibility amendment of 7 Dec 2026 (contract version 1, vocabulary unchanged): a genuine public source may be
 // served only over HTTP (a legacy page whose HTTPS certificate is invalid). Never rewritten to https and never fetched
 // with TLS checks disabled. The address must still equal the source_url of one cited record of the same case.
+// Non-public IPv4 ranges rejected as a source host (IANA special-purpose registry): 0.0.0.0/8 "this network",
+// 10.0.0.0/8, 100.64.0.0/10 shared, 127.0.0.0/8 loopback, 169.254.0.0/16 link-local, 172.16.0.0/12, 192.0.0.0/24
+// protocol assignments, 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 documentation, 192.168.0.0/16,
+// 198.18.0.0/15 benchmarking, 224.0.0.0/4 multicast and 240.0.0.0/4 reserved (with 255.255.255.255).
+export const SCOPE_NON_PUBLIC_V4 = Object.freeze(['0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24', '192.0.2.0/24', '192.168.0.0/16', '198.18.0.0/15', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '240.0.0.0/4']);
+const V4_RANGES = SCOPE_NON_PUBLIC_V4.map((c) => { const [ip, bits] = c.split('/'); const n = ip.split('.').reduce((a, x) => a * 256 + Number(x), 0); return [n, Number(bits)]; });
 const PRIVATE_V4 = (h) => {
   const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
   if (!m) return false;
-  const [a, b] = [Number(m[1]), Number(m[2])];
-  return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 198 && (b === 18 || b === 19)) || a >= 224;
+  const n = ((Number(m[1]) * 256 + Number(m[2])) * 256 + Number(m[3])) * 256 + Number(m[4]);
+  return V4_RANGES.some(([base, bits]) => Math.floor(n / 2 ** (32 - bits)) === Math.floor(base / 2 ** (32 - bits)));
 };
-// Public http or https address, no credentials, no Google Docs or Drive, no local, private or reserved host.
+// Public http or https address, no credentials, no Google Docs or Drive, no IPv6 literal, no non-public IPv4 range above,
+// no single-label host and no local suffix.
 export function scopeSourceUrlValid(v) {
   if (typeof v !== 'string' || v.trim() !== v || !/^https?:\/\//i.test(v)) return false;
   let u;
   try { u = new URL(v); } catch { return false; }
   if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password) return false;
-  const h = u.hostname.toLowerCase();
-  if (!h || /(^|\.)(docs|drive)\.google\.com$/.test(h)) return false;
+  // Validation only: the fully qualified form "host." (terminal DNS root dot) is checked as "host", so "localhost." or
+  // "svc.internal." cannot pass as multi-label public names. The stored source_url keeps its original bytes.
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!h || h.split('.').some((label) => !label)) return false;
+  if (/(^|\.)(docs|drive)\.google\.com$/.test(h)) return false;
   if (h.startsWith('[')) return false; // IPv6 literal: no public source needs one; covers ::1, fc00::/7, fe80::/10, mapped IPv4
   if (PRIVATE_V4(h)) return false;
   if (!h.includes('.') || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|home\.arpa)$/.test(h)) return false;

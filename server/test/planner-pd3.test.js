@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { T0, sendWebhook, setup, subscriptionEvent } from './helpers.js';
 import { ownerWithCase, write, getCase } from './planner-fixtures.js';
 import { testProtocol } from './planner-procurement-fixtures.js';
-import { parseScopeRow, scopeProblems, scopeView } from '../src/deployments/scope.js';
+import { SCOPE_NON_PUBLIC_V4, parseScopeRow, scopeProblems, scopeSourceUrlValid, scopeView } from '../src/deployments/scope.js';
 import { analyse, propose, breakdownTotal, derivedSupportAttribution } from '../src/planner/economics-analysis.js';
 import { cleanScope, scopeSummary } from '../src/planner/scope.js';
 import { robotState } from '../src/planner/applicability.js';
@@ -154,6 +154,34 @@ test('deployment scope source: public http or https, exactly one cited record of
     'http://intranet/x', 'http://printer.local/x', 'http://svc.internal/x', 'http://', 'http:/legacy.example.org/x', 'not a url']) {
     const recs = [{ record_id: 'rec_fxbad', deployment_id: 'dep_fxalpha', source_url: bad }];
     assert.match(check(bad, recs, ['rec_fxbad']).join(), /source_url must be a public http or https address without credentials/, bad);
+  }
+  // Terminal DNS root dot: validated as the name without it, so a local name cannot pass as fully qualified. A public
+  // fully qualified name stays valid and its bytes are kept as cited.
+  const only = (url) => check(url, [{ record_id: 'rec_fxdot', deployment_id: 'dep_fxalpha', source_url: url }], ['rec_fxdot']);
+  for (const scheme of ['http', 'https']) {
+    for (const host of ['localhost.', 'LOCALHOST.', 'host.internal.', 'printer.local.', 'svc.home.arpa.', 'intranet.', '127.0.0.1.', 'example.org..', '.example.org']) {
+      assert.match(only(`${scheme}://${host}/report`).join(), /source_url must be a public http or https address/, `${scheme}://${host}`);
+    }
+    const fqdn = `${scheme}://legacy.example.org./report`;
+    assert.deepEqual(only(fqdn), [], fqdn);
+    const stored = parseScopeRow(scopeRow({ ...base, source_url: fqdn }));
+    assert.equal(stored.source_url, fqdn, 'the original source bytes are kept');
+  }
+});
+
+test('deployment scope source: every documented non-public IPv4 range is rejected at both ends; neighbours stay public', () => {
+  const v4 = (n) => [24, 16, 8, 0].map((s) => Math.floor(n / 2 ** s) % 256).join('.');
+  const num = (ip) => ip.split('.').reduce((a, x) => a * 256 + Number(x), 0);
+  const ok = (ip) => scopeSourceUrlValid(`http://${ip}/report`);
+  assert.equal(SCOPE_NON_PUBLIC_V4.length, 14);
+  for (const cidr of SCOPE_NON_PUBLIC_V4) {
+    const [ip, bits] = cidr.split('/');
+    const first = num(ip), last = first + 2 ** (32 - Number(bits)) - 1;
+    assert.equal(ok(v4(first)), false, `${cidr} first`);
+    assert.equal(ok(v4(last)), false, `${cidr} last`);
+  }
+  for (const ip of ['1.1.1.1', '9.255.255.255', '11.0.0.0', '100.63.255.255', '100.128.0.0', '172.15.255.255', '172.32.0.0', '192.0.1.0', '192.0.3.0', '198.17.255.255', '198.20.0.0', '203.0.112.255', '223.255.255.255']) {
+    assert.equal(ok(ip), true, ip);
   }
 });
 
