@@ -606,6 +606,207 @@
     "role": "Developer",
     "url": "https://news.samsungsdi.com/global/articleView?seq=453"
    }
+  ],
+  "CMP-CMU-005": [
+   {
+    "name": "Qualcomm",
+    "role": "Manufacturer",
+    "url": "https://www.qualcomm.com/"
+   }
+  ],
+  "CMP-CMU-006": [
+   {
+    "name": "AMD",
+    "role": "Manufacturer",
+    "url": "https://www.amd.com/"
+   }
+  ],
+  "CMP-CMU-007": [
+   {
+    "name": "Intel",
+    "role": "Manufacturer",
+    "url": "https://www.intel.com/"
+   }
+  ],
+  "CMP-CMU-008": [
+   {
+    "name": "Ambarella",
+    "role": "Manufacturer",
+    "url": "https://www.ambarella.com/"
+   }
+  ],
+  "CMP-CMU-009": [
+   {
+    "name": "Hailo",
+    "role": "Manufacturer",
+    "url": "https://hailo.ai/"
+   }
+  ],
+  "CMP-CMU-010": [
+   {
+    "name": "NXP",
+    "role": "Manufacturer",
+    "url": "https://www.nxp.com/"
+   }
+  ],
+  "CMP-CTL-002": [
+   {
+    "name": "STMicroelectronics",
+    "role": "Manufacturer",
+    "url": "https://www.st.com/"
+   }
+  ],
+  "CMP-CMU-011": [
+   {
+    "name": "MediaTek",
+    "role": "Manufacturer",
+    "url": "https://www.mediatek.com/"
+   }
+  ],
+  "CMP-VIS-010": [
+   {
+    "name": "Sony Semiconductor Solutions",
+    "role": "Manufacturer",
+    "url": "https://www.sony-semicon.com/"
+   }
+  ],
+  "CMP-VIS-011": [
+   {
+    "name": "Samsung Semiconductor",
+    "role": "Manufacturer",
+    "url": "https://semiconductor.samsung.com/"
+   }
+  ],
+  "CMP-VIS-012": [
+   {
+    "name": "OMNIVISION",
+    "role": "Manufacturer",
+    "url": "https://www.ovt.com/"
+   }
+  ],
+  "CMP-VIS-013": [
+   {
+    "name": "Teledyne FLIR",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-VIS-014": [
+   {
+    "name": "Ouster",
+    "role": "Manufacturer",
+    "url": "https://ouster.com/"
+   }
+  ],
+  "CMP-VIS-015": [
+   {
+    "name": "SICK",
+    "role": "Manufacturer",
+    "url": "https://www.sick.com/"
+   }
+  ],
+  "CMP-TAC-021": [
+   {
+    "name": "Touchlab",
+    "role": "Manufacturer",
+    "url": "https://www.touchlab.io/"
+   }
+  ],
+  "CMP-ACT-006": [
+   {
+    "name": "Schaeffler",
+    "role": "Manufacturer (platform announced at CES 2026)",
+    "url": "https://www.schaeffler.com/"
+   }
+  ],
+  "CMP-DRV-004": [
+   {
+    "name": "Moog",
+    "role": "Manufacturer",
+    "url": "https://www.moog.com/"
+   }
+  ],
+  "CMP-RED-005": [
+   {
+    "name": "Nidec",
+    "role": "Manufacturer",
+    "url": "https://www.nidec.com/"
+   }
+  ],
+  "CMP-HND-007": [
+   {
+    "name": "SCHUNK",
+    "role": "Manufacturer",
+    "url": "https://schunk.com/"
+   }
+  ],
+  "CMP-HND-008": [
+   {
+    "name": "Inspire Robots",
+    "role": "Manufacturer",
+    "url": "https://en.inspire-robots.com/"
+   }
+  ],
+  "CMP-GRP-007": [
+   {
+    "name": "Festo",
+    "role": "Manufacturer",
+    "url": "https://www.festo.com/"
+   }
+  ],
+  "CMP-PWR-013": [
+   {
+    "name": "LG Energy Solution",
+    "role": "Manufacturer",
+    "url": "https://www.lgensol.com/"
+   }
+  ],
+  "CMP-PWR-014": [
+   {
+    "name": "Panasonic Energy",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-PWR-015": [
+   {
+    "name": "Murata",
+    "role": "Manufacturer",
+    "url": "https://www.murata.com/"
+   }
+  ],
+  "CMP-PWR-016": [
+   {
+    "name": "Analog Devices",
+    "role": "Manufacturer",
+    "url": "https://www.analog.com/"
+   }
+  ],
+  "CMP-CTL-003": [
+   {
+    "name": "TDK-Micronas",
+    "role": "Manufacturer",
+    "url": null
+   }
+  ],
+  "CMP-PWR-017": [
+   {
+    "name": "CATL",
+    "role": "Cell supplier (cell reference undisclosed)",
+    "url": "https://www.catl.com/"
+   }
+  ],
+  "CMP-VIS-016": [
+   {
+    "name": "MicroVision",
+    "role": "Current owner (acquired the Iris lidar business from Luminar; Form 10-Q)",
+    "url": "https://www.microvision.com/"
+   },
+   {
+    "name": "Luminar",
+    "role": "Original developer of Iris",
+    "url": null
+   }
   ]
  },
  "related": [

@@ -158,23 +158,27 @@ test('ids are unique and well formed; groups come from the reviewed vocabulary; 
   assert.deepEqual(componentProblems([d()]), []);
 });
 
-test('the committed public data: 77 product ids (19 touch, 58 other families, including nine battery additions) and the software id, 188 references, counts that add up', () => {
+test('the committed public data: product ids in preserved order (touch first, TACTO as software), counts computed from the rows', () => {
+  // Counts are derived from the published rows, never hardcoded (7 Dec 2026): ID-scoped additions grow the catalogue.
   const c = read('data/components/coverage.json');
   const want = Array.from({ length: 20 }, (_, i) => `CMP-TAC-${String(i + 1).padStart(3, '0')}`).filter((id) => id !== 'CMP-TAC-008');
-  assert.deepEqual(c.ids.products.slice(0, 19), want, 'the 19 touch products keep their ids and order');
-  assert.equal(c.ids.products.length, 77);
-  for (const id of c.ids.products.slice(19)) assert.doesNotMatch(id, /^CMP-TAC-/, `${id}: a new family keeps its own prefix`);
+  assert.deepEqual(c.ids.products.slice(0, 19), want, 'the 19 original touch products keep their ids and order');
+  assert.ok(c.ids.products.includes('CMP-TAC-005'), 'the preserved PX-6AX record stays published');
+  for (const id of c.ids.products.slice(19)) assert.doesNotMatch(id, /^CMP-TAC-0(0\d|1\d|20)$/, `${id}: a later addition never reuses an original touch id`);
+  assert.equal(new Set(c.ids.products).size, c.ids.products.length, 'no duplicated product id');
   assert.deepEqual(c.ids.software, ['CMP-TAC-008'], 'TACTO is software, not a product');
-  assert.equal(c.counts.products, 77);
-  assert.equal(c.counts.references, 188, 'every reference entry of the products and TACTO is accounted for');
-  assert.deepEqual(c.counts.by_component_class, { tactile_sensor: 18, tactile_hand: 1, actuator: 5, reducer: 4, motion_controller: 1, dexterous_hand: 6, gripper: 6, force_torque_sensor: 3, vision_sensor: 9, compute_module: 4, encoder: 2, power_battery: 12, screw: 1, motor_drive: 3, bearing: 2 });
-  assert.deepEqual(c.counts.by_review, { partial: 18, pending: 1, checked: 58 });
-  assert.equal(Object.values(c.counts.by_class).reduce((a, b) => a + b, 0), 77);
+  const rows = read('data/preview/hardware.json').rows;
+  const sw = read('data/preview/component-software.json').rows;
+  const tally = (f) => rows.reduce((o, r) => { const k = f(r); o[k] = (o[k] ?? 0) + 1; return o; }, {});
+  assert.equal(c.counts.products, rows.length);
+  assert.equal(c.counts.references, [...rows, ...sw].reduce((n, r) => n + W.parseSources(r.sources).length, 0), 'every reference entry of the products and TACTO is accounted for');
+  assert.deepEqual(c.counts.by_component_class, tally((r) => r.component_class));
+  assert.deepEqual(c.counts.by_review, tally((r) => W.reviewState(r)));
+  for (const k of ['by_class', 'by_component_class', 'by_review']) assert.equal(Object.values(c.counts[k]).reduce((a, b) => a + b, 0), rows.length, `${k} adds up to the products`);
   assert.deepEqual(Object.keys(c).sort(), ['counts', 'ids', 'note', 'snapshot', 'title']);
-  const hw = read('data/preview/hardware.json').rows;
+  const hw = rows;
   assert.deepEqual(hw.map((r) => r.component_id), c.ids.products, 'every product is public at its public fields, in preserved publication order');
   for (const r of hw) assert.ok(r.component_class && r.function, `${r.component_id}: class and function are public`);
-  const sw = read('data/preview/component-software.json').rows;
   for (const r of [...hw, ...sw]) {
     for (const f of COMPONENT_WITHHELD) assert.ok(!(f in r), `${r.component_id}: ${f} is withheld`);
     for (const k of ['sources', 'list_price', 'technical_specifications', 'limitations']) assert.ok(k in r, `${r.component_id}: full public ${k}`);
@@ -333,7 +337,9 @@ test('public pages: a public summary at every product address, the full passport
   assert.match(digit, /Component ID CMP-TAC-001 · snapshot 26 Nov 2026/, 'a preserved product keeps its earlier snapshot');
   assert.match(readFileSync(new URL('components/cmp-scr-001/index.html', root), 'utf8'), /Component ID CMP-SCR-001 · snapshot 30 Nov 2026/, 'the earlier ID-scoped addition keeps its own date');
   assert.match(readFileSync(new URL('components/cmp-drv-001/index.html', root), 'utf8'), /Component ID CMP-DRV-001 · snapshot 1 Dec 2026/, 'a newly added product must not predate its source export');
-  assert.match(readFileSync(new URL('components/index.html', root), 'utf8'), /Data as of 2 Dec 2026/, 'category coverage includes its most recent additions');
+  const latest = new Date([c.snapshot.exported_at, ...(c.snapshot.additions ?? []).map((a) => a.exported_at)].sort().at(-1));
+  const latestText = `${latest.getUTCDate()} ${latest.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${latest.getUTCFullYear()}`;
+  assert.ok(readFileSync(new URL('components/index.html', root), 'utf8').includes(`Data as of ${latestText}`), 'category coverage includes its most recent additions');
   assert.match(digit, /href="\/companies\/gelsight-inc\/"/);
   const company = readFileSync(new URL('companies/gelsight-inc/index.html', root), 'utf8');
   assert.match(company, /href="\/components\/cmp-tac-001\/"/);

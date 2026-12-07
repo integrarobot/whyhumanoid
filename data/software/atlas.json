@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-04T12:29:00Z",
- "directory_snapshot": "2026-12-04T13:05:00.000Z",
+ "snapshot": "2026-12-07T06:19:00Z",
+ "directory_snapshot": "2026-12-07T06:19:00Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 149,
-  "entries": 146,
-  "classified": 144,
+  "memberships": 153,
+  "entries": 150,
+  "classified": 148,
   "not_classified": 5,
-  "with_task": 110,
+  "with_task": 114,
   "without_task": 36,
   "type_unknown": 55,
-  "profiles": 16
+  "profiles": 20
  },
  "tasks": [
   {
@@ -24,25 +24,25 @@
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 61
+   "count": 62
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 62
+   "count": 64
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 21
+   "count": 22
   },
   {
    "id": "fleet-operations",
    "label": "Operate and inspect fleets",
    "definition": "Explicit fleet management, mission orchestration or fleet-data operations. OSMO workload orchestration is excluded from this task.",
-   "count": 8
+   "count": 10
   },
   {
    "id": "development",
@@ -60,7 +60,7 @@
  "types": [
   {
    "id": "model",
-   "count": 20,
+   "count": 21,
    "label": "Model"
   },
   {
@@ -85,7 +85,7 @@
   },
   {
    "id": "operations-platform",
-   "count": 9,
+   "count": 11,
    "label": "Operations platform"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "id": "research-project",
-   "count": 10,
+   "count": 11,
    "label": "Research project"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": "provider-system",
    "label": "Provider-controlled system",
-   "count": 1
+   "count": 4
   },
   {
    "id": "source-code",
@@ -148,7 +148,7 @@
   {
    "id": "application",
    "label": "Application download",
-   "count": 3
+   "count": 4
   },
   {
    "id": "hosted-service",
@@ -5202,9 +5202,369 @@
    "robots": [],
    "identity": "e148",
    "no_task": false
+  },
+  {
+   "key": "swe_89731dcd7759cd84",
+   "list": "software",
+   "name": "Dactyl (OpenAI; historical research)",
+   "url": "https://openai.com/index/learning-dexterity/",
+   "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "dactyl-openai",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e149",
+   "no_task": false
+  },
+  {
+   "key": "swe_ae6004c8a51ae0f7",
+   "list": "software",
+   "name": "Carbon (Sanctuary AI)",
+   "url": "https://sanctuary.ai/news/company-and-team-update/",
+   "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "carbon-sanctuary-ai",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e150",
+   "no_task": false
+  },
+  {
+   "key": "swe_e221c009dc87eff2",
+   "list": "software",
+   "name": "ThingWorx (PTC)",
+   "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+   "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "thingworx-ptc",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e151",
+   "no_task": false
+  },
+  {
+   "key": "swe_7229a82d2e411992",
+   "list": "software",
+   "name": "FieldLink (Trimble)",
+   "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+   "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "fieldlink-trimble",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "access_tags": [
+    "application"
+   ],
+   "robots": [],
+   "identity": "e152",
+   "no_task": false
   }
  ],
  "profiles": [
+  {
+   "id": "carbon-sanctuary-ai",
+   "name": "Carbon (Sanctuary AI)",
+   "provider": "Sanctuary AI",
+   "version_scope": "Provider-controlled Carbon system described in the cited company update; deployed software version undisclosed.",
+   "summary": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+   "resource_type_label": "model",
+   "filter_type": "model",
+   "task_ids": [
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Provider-controlled Carbon system described in the cited company update; deployed software version undisclosed.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://sanctuary.ai/news/company-and-team-update/",
+     "title": "Sanctuary AI primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_ae6004c8a51ae0f7",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "Carbon (Sanctuary AI)",
+    "url": "https://sanctuary.ai/news/company-and-team-update/",
+    "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "dactyl-openai",
+   "name": "Dactyl (OpenAI; historical research)",
+   "provider": "OpenAI",
+   "version_scope": "Research system from 2018, reviewed as historical evidence rather than a current commercial model.",
+   "summary": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+   "resource_type_label": "research project",
+   "filter_type": "research-project",
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Research system from 2018, reviewed as historical evidence rather than a current commercial model.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+      "kind": "research-demo",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://openai.com/index/learning-dexterity/",
+     "title": "OpenAI primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_89731dcd7759cd84",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "Dactyl (OpenAI; historical research)",
+    "url": "https://openai.com/index/learning-dexterity/",
+    "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "research-project",
+    "task_ids": [
+     "robot-learning",
+     "motion-control"
+    ]
+   }
+  },
   {
    "id": "eprosima-fast-dds",
    "name": "Fast DDS (eProsima)",
@@ -5326,6 +5686,115 @@
     "resource_type": "framework",
     "task_ids": [
      "development"
+    ]
+   }
+  },
+  {
+   "id": "fieldlink-trimble",
+   "name": "FieldLink (Trimble)",
+   "provider": "Trimble",
+   "version_scope": "2021 Spot/X7 integration announcement; the current product edition and compatibility were not tested.",
+   "summary": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+   "resource_type_label": "operations platform",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "application"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "2021 Spot/X7 integration announcement; the current product edition and compatibility were not tested.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+     "title": "Trimble primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_7229a82d2e411992",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "FieldLink (Trimble)",
+    "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+    "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "fleet-operations",
+     "data-collection"
     ]
    }
   },
@@ -7078,6 +7547,113 @@
     "resource_type": "framework",
     "task_ids": [
      "development"
+    ]
+   }
+  },
+  {
+   "id": "thingworx-ptc",
+   "name": "ThingWorx (PTC)",
+   "provider": "PTC",
+   "version_scope": "ThingWorx Service Apps guide: historical equipment-monitoring scope, not a current release compatibility review.",
+   "summary": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+   "resource_type_label": "operations platform",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "fleet-operations"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "ThingWorx Service Apps guide: historical equipment-monitoring scope, not a current release compatibility review.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+     "title": "PTC primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_e221c009dc87eff2",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "ThingWorx (PTC)",
+    "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+    "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "fleet-operations"
     ]
    }
   },

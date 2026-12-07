@@ -1,8 +1,8 @@
 # WH-20261207-SUPPLY-CHAIN-MAP: progress
 
-Branch `claude/stoic-maxwell-432hsy-supply-chain`, opened from `main` 6270d379c. The exact head is the PR head; this file is updated at each checkpoint.
+Compatibility: branch `claude/stoic-maxwell-432hsy-supply-chain` (PR 637, head f4e92c6957c20c3700e8d569e152cc326278b1a8, accepted by Codex). Continuation: branch `claude/stoic-maxwell-432hsy-supply-chain-publish`, based on that head; the exact head is the continuation PR head. This file is updated at each checkpoint.
 
-## Checkpoint 1: material / MAT and thermal_material / THM compatibility (this commit)
+## Checkpoint 1: material / MAT and thermal_material / THM compatibility (PR 637)
 
 - `server/src/components/catalogue.js`: two additive classes after `screw`, prefixes `MAT` and `THM`, no reviewed metrics. Raw materials, material families and thermal-interface materials, never structures, parts or robot qualifications.
 - `assets/components-core.js`: `FAMILIES.material` and `FAMILIES.thermal_material` (labels, plurals, notes, no comparison metrics), appended to `FAMILY_ORDER`. The class vocabulary test keeps server and client equal.
@@ -16,13 +16,26 @@ Local evidence on this head:
 - `server` `npm test`: 602 pass, 0 fail.
 - `tools/check-public.mjs`, `tools/check-csp.mjs` (0 problems), `tools/build-pages.mjs --check`: green. Anatomy and component-links tests: 15 pass.
 
+## Checkpoint 2: the 28/4/6/2 cohort from the native master (continuation branch)
+
+Private export of the native master downloaded on 7 Dec 2026 06:19 UTC (outside Git).
+
+- Components, ID-scoped addition of the 28 new IDs (CMP-CMU-005 to CMP-VIS-016, one cohort): `export-database --only hardware --add-ids` and `export-components --add-ids`. 105 public products, counted from the rows; CMP-TAC-005 / PX-6AX and the 77 earlier products unchanged. Reviewed makers in `tools/components-makers.json` (MicroVision as current owner of Iris with Luminar as its origin, per the record's Form 10-Q source; no subsidiary joined to a parent by domain).
+- Software: directory 149 to 153 and four profiles (dactyl-openai, carbon-sanctuary-ai, thingworx-ptc, fieldlink-trimble); nothing removed. `export-software --check --from` passes.
+- Other Robots (legacy list): 566 to 572 (Yaskawa MOTOMAN, ROKAE, ABB Robotics, FANUC, KUKA, RightHand Robotics); nothing removed or changed.
+- Simulators: 18 to 20 profiles (Unity Robotics / Simulation Pro, Unreal Engine); existing profiles unchanged.
+- Evolution: CMP-TAC-021 (Touchlab) has no recorded year, so it is declared excluded, never placed.
+- Server Components tests now compute counts from the published rows instead of fixed totals.
+
+A concurrent local master-sync job prepared the same cohort; it has no pushed branch or production import in the observed state. This branch does not overwrite it; before the import, main, open PRs and live surfaces are rechecked so no record is duplicated.
+
 ## Next step that needs Codex
 
-1. Review this compatibility head; after CI and merge, deploy the Worker (the Components validators run in the Worker import).
-2. After the deploy, write the ten native rows from the committed plan and return the write receipt.
+1. Deploy the Worker from merged PR 637 (the Components validators run in the Worker import).
+2. Write the ten native material rows from the committed plan and return the write receipt.
+3. Review the continuation PR (cohort data and six-block design).
 
-## Pending on this branch after checkpoint 1
+## Pending on the continuation branch
 
-- ID-scoped publication from the current native master: 28 Components (A78:AS105), 4 Software profiles, 6 Other Robots makers, 2 Simulators, maker metadata in `tools/components-makers.json`. CMP-TAC-005 / PX-6AX and the 77 existing components preserved.
 - Six-block Components design (Perception & feedback; Hands & manipulation; Motion & transmission; Onboard compute; Energy & power; Materials & thermal interfaces), counts computed from data.
-- After the receipt: the ten materials, bounded production import, web, API and MCP verification of all 50 records, screenshots and the delivery record.
+- After the receipt: the ten materials by ID, bounded production imports (Components by ID, Software, Other Robots), web, API and MCP verification of all 50 records, screenshots and the delivery record.

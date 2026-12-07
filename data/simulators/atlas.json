@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-02",
+  "reviewedAt": "2026-12-07",
   "simulators": [
     {
       "id": "sim_mujoco",
@@ -1925,6 +1925,128 @@
         "path": null
       },
       "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "sim_unity_robotics",
+      "slug": "unity-robotics",
+      "name": "Unity Robotics / Simulation Pro",
+      "type": "Robotics simulation engine and integration tools",
+      "providers": [
+        "Unity"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "Adds robot import, simulated sensors and ROS messaging workflows to Unity.",
+        "sourceIds": [
+          "provider"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "The official Robotics Hub describes URDF import, ROS 2 communication and simulated camera, lidar, IMU and joint data in Simulation Pro.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Unity is an engine with robotics packages. A rendered scene or an imported robot is not a validated physical model, trained controller or successful sim-to-real transfer.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Current Hub documentation specifies Unity 6.3 or newer and Simulation Pro; ROS setup is separate. Access and package terms need checking.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Commercial engine and package or asset licences must be reviewed separately. No open licence is inferred for the complete stack.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "provider",
+          "title": "Unity Robotics / Simulation Pro official documentation",
+          "url": "https://github.com/Unity-Technologies/Unity-Robotics-Hub",
+          "locator": "Robotics workflow, requirements and scope"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-07"
+    },
+    {
+      "id": "sim_unreal_engine",
+      "slug": "unreal-engine",
+      "name": "Unreal Engine for robotics simulation",
+      "type": "Robotics simulation engine and integration tools",
+      "providers": [
+        "Epic Games"
+      ],
+      "aliases": [],
+      "functioning": {
+        "text": "Provides rendering, physics and environment tooling used in robotics simulation platforms.",
+        "sourceIds": [
+          "provider"
+        ]
+      },
+      "capabilities": [
+        {
+          "text": "Epic describes articulated rigid-body physics and integrations used by platforms such as CARLA and HoloOcean.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Unreal Engine is not a turnkey robot-learning stack. Some workflows use another physics engine for contacts; rendering quality does not validate robot dynamics or transfer.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "text": "Requires an engine installation and a task-specific robotics integration. Engine version, physics backend, assets and commercial terms must be specified.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "licence": [
+        {
+          "text": "Commercial engine and package or asset licences must be reviewed separately. No open licence is inferred for the complete stack.",
+          "sourceIds": [
+            "provider"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "provider",
+          "title": "Unreal Engine for robotics simulation official documentation",
+          "url": "https://www.unrealengine.com/spotlights/ue5-is-becoming-the-platform-of-choice-for-robotics-simulation",
+          "locator": "Robotics workflow, requirements and scope"
+        }
+      ],
+      "availability": {
+        "mode": "Provider access",
+        "path": null
+      },
+      "reviewedAt": "2026-12-07"
     }
   ],
   "resources": [

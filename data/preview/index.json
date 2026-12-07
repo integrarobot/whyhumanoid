@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-04T13:05:00.000Z",
+   "snapshot": "2026-12-07T06:19:00Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 149,
-   "canonical_entries": 146,
+   "entries_total": 153,
+   "canonical_entries": 150,
    "memberships": 3,
-   "source_rows_total": 129,
-   "preview_entries": 149,
-   "preview_source_rows": 129,
+   "source_rows_total": 133,
+   "preview_entries": 153,
+   "preview_source_rows": 133,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 129,
+    "software": 133,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 154,
-    "rows": 149,
-    "entries": 146,
+    "source_entries": 158,
+    "rows": 153,
+    "entries": 150,
     "excluded": [
      {
       "sheet_row": 92,
@@ -495,10 +495,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 77,
-   "source_rows_total": 77,
-   "preview_entries": 77,
-   "preview_source_rows": 76,
+   "entries_total": 105,
+   "source_rows_total": 105,
+   "preview_entries": 105,
+   "preview_source_rows": 104,
    "fields": [
     "name",
     "group",
@@ -592,6 +592,39 @@
       "CMP-PWR-012"
      ],
      "snapshot": "2026-12-02T13:28:00Z"
+    },
+    {
+     "ids": [
+      "CMP-CMU-005",
+      "CMP-CMU-006",
+      "CMP-CMU-007",
+      "CMP-CMU-008",
+      "CMP-CMU-009",
+      "CMP-CMU-010",
+      "CMP-CTL-002",
+      "CMP-CMU-011",
+      "CMP-VIS-010",
+      "CMP-VIS-011",
+      "CMP-VIS-012",
+      "CMP-VIS-013",
+      "CMP-VIS-014",
+      "CMP-VIS-015",
+      "CMP-TAC-021",
+      "CMP-ACT-006",
+      "CMP-DRV-004",
+      "CMP-RED-005",
+      "CMP-HND-007",
+      "CMP-HND-008",
+      "CMP-GRP-007",
+      "CMP-PWR-013",
+      "CMP-PWR-014",
+      "CMP-PWR-015",
+      "CMP-PWR-016",
+      "CMP-CTL-003",
+      "CMP-PWR-017",
+      "CMP-VIS-016"
+     ],
+     "snapshot": "2026-12-07T06:19:00Z"
     }
    ],
    "public": "all"
@@ -656,12 +689,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-04T12:29:00Z",
+   "snapshot": "2026-12-07T06:19:00Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 566,
+   "entries_total": 572,
    "source_rows_total": 488,
-   "preview_entries": 566,
+   "preview_entries": 572,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -680,12 +713,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 78
+    "other_robot": 84
    },
    "reconciliation": {
-    "source_entries": 566,
-    "rows": 566,
-    "entries": 566,
+    "source_entries": 572,
+    "rows": 572,
+    "entries": 572,
     "excluded": [],
     "merged": [],
     "memberships": [],
