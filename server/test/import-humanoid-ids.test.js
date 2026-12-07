@@ -1,0 +1,234 @@
+// Id-selected Humanoids import (7 Dec 2026, Optimus history; server/src/import/scoped.js, validHumanoidIds). Synthetic
+// rows only. Only the selected catalogue rows come from the workbook, replaced in place; every other stored row, search
+// document, identity, graph and dataset stays exactly as D1 holds it, whatever else the workbook's Humanoids tab says.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { T0, createTestDb, fixtureWorkbook } from './helpers.js';
+import { DATASETS_BY_ID } from '../src/datasets.js';
+import { runImport } from '../src/import/run.js';
+import { runScopedImport, validScopedDatasets } from '../src/import/scoped.js';
+import { createApp } from '../src/app.js';
+import { importFromWorkbook } from '../src/worker.js';
+
+const spec = DATASETS_BY_ID.get('humanoids');
+const H = spec.headers;
+const FIELD = 'Height (cm)';
+const table = async (db, sql, ...args) => (await db.prepare(sql).bind(...args).all()).results;
+const humRows = (db) => table(db, "SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data, snapshot_id FROM premium_rows WHERE dataset = 'humanoids' ORDER BY position");
+const humDocs = (db) => table(db, "SELECT scope, row_id, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset = 'humanoids' ORDER BY scope, row_id");
+const registry = (db) => table(db, "SELECT namespace, natural_key, id, aliases, first_seen, last_seen FROM identity_registry WHERE namespace = 'humanoids' ORDER BY natural_key");
+const outside = async (db) => ({
+  rows: await table(db, "SELECT dataset, row_id, position, sheet_row, preview_rank, visibility, data, preview_data, snapshot_id FROM premium_rows WHERE dataset <> 'humanoids' ORDER BY dataset, row_id"),
+  docs: await table(db, "SELECT scope, dataset, row_id, position, title, subtitle, names, haystack, tags, link FROM search_docs WHERE dataset <> 'humanoids' ORDER BY scope, dataset, row_id"),
+  graphs: await table(db, 'SELECT * FROM relation_graphs ORDER BY scope'),
+  config: await table(db, 'SELECT * FROM relation_config'),
+  identities: await table(db, "SELECT * FROM identity_registry WHERE namespace <> 'humanoids' ORDER BY namespace, natural_key"),
+});
+const everything = async (db) => ({ rows: await humRows(db), docs: await humDocs(db), registry: await registry(db), outside: await outside(db), runs: await table(db, 'SELECT id, status FROM import_runs ORDER BY id') });
+const content = (r) => ({ row_id: r.row_id, position: r.position, sheet_row: r.sheet_row, preview_rank: r.preview_rank, visibility: r.visibility, data: r.data, preview_data: r.preview_data });
+
+// A served database, and the catalogue id of robot i (its page is its natural key).
+async function seeded() {
+  const db = createTestDb();
+  assert.equal((await runImport(db, fixtureWorkbook({ rowsPerTab: 12 }), T0)).ok, true);
+  const reg = await registry(db);
+  const idOf = (i) => reg.find((r) => r.natural_key === `web|example.com/robots/${i}`).id;
+  return { db, idOf };
+}
+// The workbook with edits: rows keyed by robot number, each a map of header to value; null deletes the row; 'new' adds one.
+function workbook(edits = {}) {
+  const values = fixtureWorkbook({ rowsPerTab: 12 });
+  let tab = values[spec.tab].map((r) => [...r]);
+  const numberOf = (r) => { const m = /^Example Robot (\d+)$/.exec(r[H.indexOf('Robot')] ?? ''); return m ? Number(m[1]) : null; };
+  tab = tab.flatMap((r) => {
+    const n = numberOf(r);
+    if (n === null || !(n in edits)) return [r];
+    if (edits[n] === null) return [];
+    return [r.map((v, i) => (H[i] in edits[n] ? edits[n][H[i]] : v))];
+  });
+  if (edits.new) tab.splice(2, 0, H.map((f) => ({ Lab: 'Example Labs 77', Robot: 'Example Robot 77', Web: 'https://example.com/robots/77' }[f] ?? `fx ${f} 77`)));
+  return { ...values, [spec.tab]: tab };
+}
+// The selected robot changes; around it the workbook also edits, deletes, inserts and duplicates other rows.
+const noisy = () => workbook({ 5: { [FIELD]: '173 (selected, reviewed)' }, 3: { [FIELD]: 'unselected change' }, 8: null, new: true });
+
+test('humanoid_ids: only the selected row is replaced in place; every unselected row, document, identity and dataset is kept byte for byte', async () => {
+  const { db, idOf } = await seeded();
+  const target = idOf(5);
+  const before = await everything(db);
+  const result = await runScopedImport(db, noisy(), T0 + 60, { datasets: ['humanoids'], humanoidIds: [target] });
+  assert.equal(result.ok, true, result.error);
+  assert.deepEqual(result.changes.humanoids, { added: 0, changed: 1, removed: 0, unchanged: before.rows.length - 1 });
+  assert.deepEqual(result.identities, { inserted: 0, updated: 1 });
+  assert.deepEqual(result.humanoid_ids, [target]);
+  assert.equal(result.humanoid_rows.length, 1);
+  assert.equal(result.humanoid_rows[0].id, target);
+  assert.ok(result.humanoid_rows[0].fields_changed.includes(FIELD), JSON.stringify(result.humanoid_rows));
+
+  const after = await everything(db);
+  assert.deepEqual(after.outside, before.outside, 'other datasets, their documents, graphs, relations config and identities untouched');
+  assert.equal(after.rows.length, before.rows.length, 'no row added (robot 77) or removed (robot 8)');
+  for (const [i, r] of before.rows.entries()) {
+    const a = after.rows[i];
+    assert.equal(a.row_id, r.row_id, 'order kept');
+    if (r.row_id === target) {
+      assert.deepEqual([a.position, a.preview_rank, a.visibility], [r.position, r.preview_rank, r.visibility], 'selected keeps its id, position and rank');
+      assert.equal(JSON.parse(a.data)[FIELD], '173 (selected, reviewed)');
+    } else {
+      assert.deepEqual(content(a), content(r), `${r.row_id} keeps its stored bytes (including robot 3's unselected edit not applied)`);
+    }
+  }
+  assert.deepEqual([...new Set(after.rows.map((r) => r.snapshot_id))], [new Date((T0 + 60) * 1000).toISOString()], 'one snapshot for the whole tab, as the evidence service requires');
+  const docsBefore = before.docs.filter((d) => d.row_id !== target);
+  assert.deepEqual(after.docs.filter((d) => d.row_id !== target), docsBefore, 'unselected search documents untouched');
+  assert.ok(after.docs.filter((d) => d.row_id === target).length === before.docs.filter((d) => d.row_id === target).length);
+  for (const [i, r] of before.registry.entries()) {
+    if (r.id === target) assert.deepEqual({ ...after.registry[i], last_seen: null }, { ...r, last_seen: null });
+    else assert.deepEqual(after.registry[i], r, `${r.natural_key}: registry untouched`);
+  }
+  assert.equal(after.registry.find((r) => r.id === target).last_seen, T0 + 60);
+  const [run] = await table(db, 'SELECT status, counts FROM import_runs ORDER BY started_at DESC LIMIT 1');
+  assert.equal(run.status, 'succeeded');
+});
+
+test('humanoid_ids: the dry run reports the same plan and writes nothing; an unchanged selection rewrites no row or document', async () => {
+  const { db, idOf } = await seeded();
+  const target = idOf(5);
+  const before = await everything(db);
+  const dry = await runScopedImport(db, noisy(), T0 + 60, { datasets: ['humanoids'], humanoidIds: [target], dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.equal(dry.dryRun, true);
+  assert.deepEqual(dry.changes.humanoids, { added: 0, changed: 1, removed: 0, unchanged: before.rows.length - 1 });
+  assert.deepEqual(dry.identities, { inserted: 0, updated: 1 });
+  assert.ok(dry.estimated_rows_written < 60, `estimate ${dry.estimated_rows_written}`);
+  assert.deepEqual(await everything(db), before, 'a dry run writes nothing, not even import_runs or last_seen');
+  const same = await runScopedImport(db, workbook({ 3: { [FIELD]: 'unselected change' } }), T0 + 60, { datasets: ['humanoids'], humanoidIds: [target] });
+  assert.equal(same.ok, true, same.error);
+  assert.deepEqual(same.changes.humanoids, { added: 0, changed: 0, removed: 0, unchanged: before.rows.length });
+  assert.deepEqual(same.search, { upserted: 0, deleted: 0, unchanged: 2 });
+  assert.deepEqual(same.humanoid_rows[0].fields_changed, []);
+});
+
+test('humanoid_ids: unknown, wrong-category, unserved, missing or ambiguous ids stop the import with zero writes', async () => {
+  const { db, idOf } = await seeded();
+  const target = idOf(5);
+  const [otherNs] = await table(db, "SELECT id FROM identity_registry WHERE namespace <> 'humanoids' AND id LIKE '%' LIMIT 1");
+  const [pending] = await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'humanoids' AND row_id LIKE 'pending%' LIMIT 1");
+  const before = await everything(db);
+  const cases = [
+    [noisy(), ['hum_AAAAAAAAAAAAAAAA'], /hum_AAAAAAAAAAAAAAAA is not a registered Humanoids id/],
+    [workbook({ 5: null }), [target], /is not in the workbook's Humanoids tab; an id-selected import never removes a row/],
+    [workbook({ 6: { Web: 'https://example.com/robots/5' } }), [target], /natural key repeats/],
+    [noisy(), [target, idOf(8)], /not in the workbook's Humanoids tab/],
+  ];
+  for (const [values, humanoidIds, message] of cases) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds });
+    assert.equal(r.ok, false, JSON.stringify(humanoidIds));
+    assert.match(r.error, message);
+  }
+  // A registered id that D1 no longer serves is never added back.
+  await db.prepare("DELETE FROM premium_rows WHERE dataset = 'humanoids' AND row_id = ?").bind(idOf(9)).run();
+  const unserved = await runScopedImport(db, noisy(), T0 + 60, { datasets: ['humanoids'], humanoidIds: [idOf(9)], dryRun: true });
+  assert.match(unserved.error, /is not served in Humanoids; an id-selected import never adds a row/);
+  await db.prepare("DELETE FROM import_runs WHERE status = 'failed'").run();
+  // Malformed or wrong-category ids are refused before any read.
+  for (const humanoidIds of [[], [''], ['hum_short'], [target, target], [otherNs?.id ?? 'int_fx1'], [pending?.row_id ?? 'pending_humanoids_r5'], ['CMP-RED-003'], 'hum_AAAAAAAAAAAAAAAA', [1], Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`)]) {
+    assert.equal(validScopedDatasets(['humanoids'], null, null, humanoidIds), false, JSON.stringify(humanoidIds));
+    assert.equal((await runScopedImport(db, noisy(), T0 + 60, { datasets: ['humanoids'], humanoidIds })).error, 'invalid_scope');
+  }
+  const kept = await everything(db);
+  assert.deepEqual(kept.outside, before.outside);
+  assert.deepEqual(kept.registry, before.registry, 'no identity written by a refused import');
+  assert.deepEqual(kept.rows, before.rows.filter((r) => r.row_id !== idOf(9)), 'only the test deletion above changed the rows');
+});
+
+test('humanoid_ids: only with the Humanoids tab alone; existing scopes and the route without ids are unchanged', async () => {
+  const id = 'hum_1duoLD2yt48taF5T';
+  assert.equal(validScopedDatasets(['humanoids'], null, null, [id]), true);
+  assert.equal(validScopedDatasets(['humanoids'], null, null, ['hum_a-b_cdefghijklmn']), true, 'base64url ids are catalogue ids');
+  assert.equal(validScopedDatasets(['stocks', 'humanoids'], null, null, [id]), false, 'never with another tab');
+  assert.equal(validScopedDatasets(['humanoids', 'software', 'other-robots', 'deployments', 'entities', 'evidence-links'], null, null, [id]), false);
+  assert.equal(validScopedDatasets(['hardware'], ['CMP-RED-003'], null, [id]), false);
+  assert.equal(validScopedDatasets(['humanoids'], ['CMP-RED-003'], null, [id]), false);
+  assert.equal(validScopedDatasets(['benchmarks', 'benchmark-results'], null, ['bm-a'], [id]), false);
+  for (const datasets of [['humanoids'], ['stocks', 'humanoids'], ['stocks', 'humanoids', 'integrators']]) {
+    assert.equal(validScopedDatasets(datasets), true, `${datasets} without ids: as before`);
+    assert.equal(validScopedDatasets(datasets, null, null, null), true);
+  }
+});
+
+test('humanoid_ids: the admin route validates the list, passes it on and the Worker refuses a bad selection before any read', async (t) => {
+  const db = createTestDb();
+  const calls = [];
+  const app = createApp({ db, config: { allowedOrigins: [], adminToken: 'admin-fixture' }, gateway: {}, mailer: {}, importNow: async (tk, r, scoped) => { calls.push(scoped); return { ok: true, warnings: [], scope: scoped?.datasets, changes: {}, snapshotId: 's', humanoid_rows: [{ id: 'hum_1duoLD2yt48taF5T', fields_changed: [FIELD] }] }; }, clock: () => T0, log: { error() {}, warn() {} } });
+  const post = (body) => app(new Request('https://api.test/v1/admin/import', { method: 'POST', headers: { 'x-admin-token': 'admin-fixture', 'content-type': 'application/json' }, body: JSON.stringify(body) }));
+  for (const [body, error] of [[{ humanoid_ids: ['hum_1duoLD2yt48taF5T'] }, 'humanoid_ids_require_scope'], [{ datasets: ['humanoids'], humanoid_ids: [] }, 'invalid_humanoid_ids'], [{ datasets: ['humanoids'], humanoid_ids: null }, 'invalid_humanoid_ids'], [{ datasets: ['humanoids'], humanoid_ids: 'hum_1duoLD2yt48taF5T' }, 'invalid_humanoid_ids'], [{ datasets: ['humanoids'], humanoid_ids: [''] }, 'invalid_humanoid_ids']]) {
+    const res = await post(body);
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal((await res.json()).error, error);
+  }
+  assert.deepEqual(calls, []);
+  const res = await post({ datasets: ['humanoids'], dry_run: true, humanoid_ids: ['hum_1duoLD2yt48taF5T'] });
+  assert.equal(res.status, 200);
+  assert.deepEqual(calls, [{ datasets: ['humanoids'], dryRun: true, componentIds: null, benchmarkIds: null, humanoidIds: ['hum_1duoLD2yt48taF5T'] }]);
+  const out = await res.json();
+  assert.deepEqual([out.humanoid_ids, out.humanoid_rows[0].fields_changed], [['hum_1duoLD2yt48taF5T'], [FIELD]]);
+  await post({ datasets: ['stocks', 'humanoids'], dry_run: true });
+  assert.ok(!('humanoidIds' in calls[1]), 'a scope without ids sends no selection');
+
+  const googleCalls = [];
+  t.mock.method(globalThis, 'fetch', async (url) => { googleCalls.push(String(url)); throw new Error('invalid selection reached Google Sheets'); });
+  const noDb = { prepare() { throw new Error('invalid selection accessed D1'); }, batch() { throw new Error('invalid selection wrote D1'); } };
+  for (const scoped of [{ datasets: ['humanoids'], humanoidIds: [] }, { datasets: ['stocks', 'humanoids'], humanoidIds: ['hum_1duoLD2yt48taF5T'] }, { datasets: ['humanoids'], humanoidIds: ['sw_1duoLD2yt48taF5T'] }]) {
+    const result = await importFromWorkbook({ WORKBOOK_ID: 'synthetic-workbook', DB: noDb }, T0, 'synthetic-access-token', null, { ...scoped, dryRun: true });
+    assert.deepEqual([result.ok, result.error], [false, 'invalid_scope']);
+  }
+  assert.deepEqual(googleCalls, []);
+});
+
+test('humanoid_ids: the workflow requires ids for humanoids-ids, refuses them elsewhere and never falls back to a full import', () => {
+  const lines = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8').split('\n');
+  const at = lines.indexOf('      - name: Relations config from this commit');
+  const runAt = lines.indexOf('        run: |', at);
+  const script = [];
+  for (const line of lines.slice(runAt + 1)) {
+    if (line.trim() && !line.startsWith('          ')) break;
+    script.push(line.slice(10));
+  }
+  const body = script.join('\n');
+  const run = (env) => {
+    const dir = mkdtempSync(join(tmpdir(), 'wf-'));
+    mkdirSync(join(dir, 'tools'));
+    writeFileSync(join(dir, 'tools', 'relations.mjs'), "console.log(JSON.stringify({ aliases: { makers: {}, robots: {} }, catalogue: [] }));\n");
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', body], { cwd: dir, env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+    const file = join(dir, 'relations-body.json');
+    const out = { status: res.status, stdout: res.stdout, body: existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null };
+    rmSync(dir, { recursive: true, force: true });
+    return out;
+  };
+  for (const dry of ['true', 'false']) {
+    const ok = run({ SCOPE: 'humanoids-ids', DRY_RUN: dry, HUMANOID_IDS: ' hum_1duoLD2yt48taF5T ' });
+    assert.equal(ok.status, 0, ok.stdout);
+    assert.deepEqual([ok.body.datasets, ok.body.dry_run, ok.body.humanoid_ids], [['humanoids'], dry === 'true', ['hum_1duoLD2yt48taF5T']]);
+    assert.ok(!('component_ids' in ok.body) && !('benchmark_ids' in ok.body));
+  }
+  for (const HUMANOID_IDS of ['', ' , ', 'hum_1duoLD2yt48taF5T,hum_1duoLD2yt48taF5T', 'hum_short', 'sw_1duoLD2yt48taF5T', 'hum_1duoLD2yt48taF5T;rm -rf /', Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`).join(',')]) {
+    const r = run({ SCOPE: 'humanoids-ids', DRY_RUN: 'true', HUMANOID_IDS });
+    assert.equal(r.status, 1, `"${HUMANOID_IDS}" must stop`);
+    assert.equal(r.body?.humanoid_ids, undefined);
+  }
+  for (const r of [run({ SCOPE: 'humanoids-ids', DRY_RUN: 'false' }), run({ SCOPE: 'humanoids-ids', DRY_RUN: 'false', HUMANOID_IDS: '' })]) {
+    assert.equal(r.status, 1, 'a missing selector never becomes an import of the whole tab');
+  }
+  for (const SCOPE of ['all', 'stocks-humanoids', 'stocks-humanoids-integrators', 'newsletter-catalogue', 'components']) {
+    assert.equal(run({ SCOPE, DRY_RUN: 'false', HUMANOID_IDS: 'hum_1duoLD2yt48taF5T' }).status, 1, `${SCOPE} refuses humanoid ids`);
+  }
+  const old = run({ SCOPE: 'stocks-humanoids', DRY_RUN: 'true' });
+  assert.equal(old.status, 0, old.stdout);
+  assert.ok(!('humanoid_ids' in old.body), 'stocks-humanoids is unchanged');
+  assert.equal(run({ SCOPE: 'humanoids', DRY_RUN: 'true' }).status, 1, 'there is still no whole-tab humanoids scope in the workflow');
+});

@@ -76,7 +76,8 @@ export const SOURCE_STATUSES = Object.freeze({
 export const STATUSES = Object.freeze({ published: 'Published', draft: 'Draft' });
 
 const EVENT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const ROBOT_ID = /^hum_[A-Za-z0-9]{16}$/;
+// Catalogue ids are newId("hum"): 12 random bytes in base64url, so 16 characters of letters, digits, "-" and "_".
+const ROBOT_ID = /^hum_[A-Za-z0-9_-]{16}$/;
 const ROBOT_PATH = /^\/humanoids\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/;
 const SOURCE_ID = /^[A-Za-z0-9_-]{2,40}$/;
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;

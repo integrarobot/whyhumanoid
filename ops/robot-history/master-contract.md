@@ -9,7 +9,7 @@ Reader and validator: `server/src/robots/history.js`. Public snapshot: `data/rob
 | # | Header | Content |
 |---|---|---|
 | 1 | `EVENT_ID` | Stable id, lowercase letters, digits and hyphens, unique in the tab (for example `optimus-2023-12-13-gen-2`). It never changes after publication. |
-| 2 | `ROBOT_ID` | Catalogue id of the robot, `hum_` + 16 letters or digits. |
+| 2 | `ROBOT_ID` | Catalogue id of the robot, `hum_` + 16 base64url characters (letters, digits, `-` or `_`). |
 | 3 | `ROBOT_PATH` | The robot's published page, `/humanoids/<slug>/`. One id has one path. |
 | 4 | `EVENT_DATE` | When it happened, at the precision a source establishes: `YYYY-MM-DD`, `YYYY-MM`, `YYYY-Qn` or `YYYY`. |
 | 5 | `DATE_PRECISION` | `day`, `month`, `quarter` or `year`, matching `EVENT_DATE`. |

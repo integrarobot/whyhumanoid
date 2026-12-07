@@ -30,7 +30,7 @@ export function identityProblems(file, { records, permalinks }) {
   const legacy = new Set(records.map((r) => String(r.id)));
   for (const [i, e] of (Array.isArray(file?.robots) ? file.robots : []).entries()) {
     const at = `${IDENTITIES_FILE} entry ${i + 1}`;
-    if (!/^hum_[A-Za-z0-9]{16}$/.test(e.robot_id ?? '')) { problems.push(`${at}: robot_id is not a catalogue id`); continue; }
+    if (!/^hum_[A-Za-z0-9_-]{16}$/.test(e.robot_id ?? '')) { problems.push(`${at}: robot_id is not a catalogue id`); continue; }
     if (!legacy.has(String(e.legacy_id))) { problems.push(`${at}: legacy record ${e.legacy_id} is not in the catalogue`); continue; }
     const page = `/humanoids/${(permalinks.robots[e.legacy_id] ?? [])[0]}/`;
     if (page !== e.robot_path) problems.push(`${at}: record ${e.legacy_id} is published at ${page}, not ${e.robot_path}`);

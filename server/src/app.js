@@ -644,7 +644,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         // A benchmark-scoped import names its benchmarks in "benchmark_ids" (server/src/import/scoped.js).
         if ('benchmark_ids' in body && !('datasets' in body)) throw new HttpError(400, 'benchmark_ids_require_scope');
         if ('benchmark_ids' in body && (!Array.isArray(body.benchmark_ids) || !body.benchmark_ids.length || body.benchmark_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_benchmark_ids');
-        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null } : null;
+        // An id-selected Humanoids import names its catalogue ids in "humanoid_ids" (server/src/import/scoped.js).
+        if ('humanoid_ids' in body && !('datasets' in body)) throw new HttpError(400, 'humanoid_ids_require_scope');
+        if ('humanoid_ids' in body && (!Array.isArray(body.humanoid_ids) || !body.humanoid_ids.length || body.humanoid_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_humanoid_ids');
+        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null, ...('humanoid_ids' in body ? { humanoidIds: body.humanoid_ids } : {}) } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
@@ -657,7 +660,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           // public), so the release PR can append data/deployments/update-receipts.json from this log.
           ...(result.runId ? { run_id: result.runId } : {}),
           ...(result.history ? { history: result.history, publications: result.publications ?? [] } : {}),
-          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
+          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), ...(scoped.humanoidIds ? { humanoid_ids: scoped.humanoidIds, humanoid_rows: result.humanoid_rows ?? null } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },
     ],

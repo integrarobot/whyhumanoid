@@ -83,5 +83,31 @@ None of these blocks publication. Each is shown as such on the page.
 - [x] Exporter, page section, JSON and Markdown, tests (15) and browser checks (88/88 at 320, 390 and 1440 px, keyboard, touch and no-JS).
 - [x] Codex wrote the tab; export from the real workbook.
 - [ ] PR ready; CI; merge; Pages; public checks.
-- [ ] Codex runs the scoped import (the `stocks-humanoids` scope imports the whole Humanoids tab: Codex decides) and checks the API and MCP.
+- [x] Id-selected Humanoids import (`humanoids-ids` with `humanoid_ids=hum_1duoLD2yt48taF5T`): code, workflow choice and tests in this PR. The broad `stocks-humanoids` scope is not used.
+- [ ] Worker with the importer change deployed to TEST, then `humanoids-ids` dry run and apply in TEST; then the same in production; API and MCP checks.
 - [ ] Delivery record.
+
+## Publication sequence
+
+The id-selected import adds one Worker release to the minimal sequence, because the Worker serving production today does not accept `humanoid_ids`.
+
+1. PR: CI green, merge. Pages publishes the static history section and record 86's static page; neither depends on D1.
+2. Worker from the merged `main`, deployed to TEST with its current bindings unchanged. `wrangler.toml` is not touched by this PR. Any other pending Worker change on `main` ships with it, so check that first.
+3. `Import private workbook`, target `test`, scope `humanoids-ids`, `humanoid_ids=hum_1duoLD2yt48taF5T`:
+   - first `dry_run`: expect `changes.humanoids` = 1 changed, 0 added, 0 removed, and `identities` = 0 inserted, 1 updated;
+   - `humanoid_rows[0].fields_changed` must list only the intended public fields;
+   - then apply.
+4. The same Worker version deployed to production, then the same dry run and apply.
+5. Check `GET /v1/datasets/humanoids` and MCP `get_rows` for Optimus: the 13 fields match the static page, every other row is unchanged, and the snapshot is one value for the whole tab.
+
+What the import does:
+
+- It reads only the Humanoids tab.
+- The selected id must already be registered and served, and its natural key (its Web page, `web|tesla.com/ai`) must appear exactly once in the tab.
+- The row is replaced in place, keeping its id, position, preview rank and order.
+- It never adds, removes or reallocates a row.
+- Unselected rows keep their stored bytes and their search documents.
+- The identity registry is written only for the selected row (aliases and last_seen).
+- Every row of the tab moves to the new snapshot id, as with every scoped import, because the evidence service refuses a mixed Humanoids snapshot.
+- Graphs, the public projection, company dossiers and other datasets are not touched.
+- A missing or malformed selector stops before any request. There is no whole-tab humanoids scope in the workflow.
