@@ -12,7 +12,7 @@ import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { pageLinks } from './build-pages.mjs';
+import { pageLinks, publicModel, companySearchProfiles } from './build-pages.mjs';
 import { FOOTER_CSS, renderSiteFooterNav } from './footer-view.mjs';
 import { applyBrand } from './brand-view.mjs';
 import { renderAgenteTemplate } from './agente-view.mjs';
@@ -60,13 +60,15 @@ export function buildApp() {
   // Public company pages the app may link to (ids and paths only, all public). A JSON block is data, not script.
   // The public field contract (server/src/access/fields.js), so the app shows visitors the same fields as the site even
   // while an older API still answers with more (it never adds a field).
-  const pages = JSON.stringify({ companies: pageLinks().companies, public_fields: PUBLIC_FIELDS }).replace(/</g, '\\u003c');
+  const model = publicModel();
+  const pages = JSON.stringify({ companies: pageLinks(model).companies, company_profiles: companySearchProfiles(model), public_fields: PUBLIC_FIELDS }).replace(/</g, '\\u003c');
+  const companyVersion = createHash('sha256').update(readFileSync(new URL('assets/company-search.js', root))).digest('hex').slice(0, 12);
   // The shared site footer (tools/footer-view.mjs), added here so server/public (and the Worker bundle) stay unchanged.
   const main = '</main>\n';
   if (!html.includes(main)) throw new Error('server/public/index.html: </main> not found');
   const footer = `</main>\n<footer class="site-footer"><style>${FOOTER_CSS}.site-footer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,40px) calc(20px + env(safe-area-inset-bottom,0px))}.site-footer .site-foot{margin:0}</style>${renderSiteFooterNav()}</footer>\n`;
   return {
-    'index.html': html.replace(anchor, head).replace(main, footer).replace(tag, `<script type="application/json" id="wh-pages">${pages}</script>\n${renderAgenteTemplate()}\n<script src="premium.js?v=${version}"></script>`),
+    'index.html': html.replace(anchor, head).replace(main, footer).replace(tag, `<script type="application/json" id="wh-pages">${pages}</script>\n${renderAgenteTemplate()}\n<script src="/assets/company-search.js?v=${companyVersion}"></script>\n<script src="premium.js?v=${version}"></script>`),
     'premium.js': js,
   };
 }
