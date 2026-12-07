@@ -39,7 +39,28 @@ const ID = /^dos_[0-9a-f]{12}$/;
 const DEP = /^dep_[a-z0-9_]+$/;
 const REC = /^rec_[a-z0-9_]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const httpsUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && !/(^|\.)(docs|drive)\.google\.com$/.test(u.hostname); } catch { return false; } };
+// Compatibility amendment of 7 Dec 2026 (contract version 1, vocabulary unchanged): a genuine public source may be
+// served only over HTTP (a legacy page whose HTTPS certificate is invalid). Never rewritten to https and never fetched
+// with TLS checks disabled. The address must still equal the source_url of one cited record of the same case.
+const PRIVATE_V4 = (h) => {
+  const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  const [a, b] = [Number(m[1]), Number(m[2])];
+  return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 198 && (b === 18 || b === 19)) || a >= 224;
+};
+// Public http or https address, no credentials, no Google Docs or Drive, no local, private or reserved host.
+export function scopeSourceUrlValid(v) {
+  if (typeof v !== 'string' || v.trim() !== v || !/^https?:\/\//i.test(v)) return false;
+  let u;
+  try { u = new URL(v); } catch { return false; }
+  if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password) return false;
+  const h = u.hostname.toLowerCase();
+  if (!h || /(^|\.)(docs|drive)\.google\.com$/.test(h)) return false;
+  if (h.startsWith('[')) return false; // IPv6 literal: no public source needs one; covers ::1, fc00::/7, fe80::/10, mapped IPv4
+  if (PRIVATE_V4(h)) return false;
+  if (!h.includes('.') || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|home\.arpa)$/.test(h)) return false;
+  return true;
+}
 const validDate = (s) => { if (typeof s !== 'string' || !DATE.test(s)) return false; const t = Date.parse(s + 'T00:00:00Z'); return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === s; };
 const text = (v, max) => typeof v === 'string' && v.trim() !== '' && v.length <= max && !/[<>\u0000-\u0008]/.test(v);
 const clean = (v) => (v === undefined || v === null ? '' : String(v).trim());
@@ -74,7 +95,7 @@ export function scopeProblems(rows, deployments, { exportedOn = null } = {}) {
     if (r.conditions && !text(r.conditions, 1000)) fail(i, 'conditions: at most 1000 characters, no markup');
     if (!text(r.limitations, 1000)) fail(i, 'limitations are required (at most 1000 characters, no markup)');
     if (!text(r.source_locator, 300)) fail(i, 'source_locator is required (at most 300 characters)');
-    if (!httpsUrl(r.source_url)) fail(i, 'source_url must be an https address without credentials');
+    if (!scopeSourceUrlValid(r.source_url)) fail(i, 'source_url must be a public http or https address without credentials');
     if (!Array.isArray(r.record_ids) || !r.record_ids.length || r.record_ids.length > 50 || r.record_ids.some((x) => typeof x !== 'string' || !REC.test(x)) || new Set(r.record_ids).size !== r.record_ids.length) fail(i, 'record_ids must be a JSON array of distinct rec_ identifiers, for example ["rec_a","rec_b"]');
     else {
       const recs = r.record_ids.map((x) => byRecord.get(x));

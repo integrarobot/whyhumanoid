@@ -135,6 +135,28 @@ test('deployment scope view: review is not completeness; differing statements st
   assert.equal(st.input, 'not_documented');
 });
 
+test('deployment scope source: public http or https, exactly one cited record of the same case; unsafe addresses rejected', () => {
+  const HTTP = 'http://legacy.example.org/report-2019.html';
+  const base = { scope_id: 'dos_0000000000a1', element: 'robot_subtask', responsibility: 'robot', statement: 'Fictional statement' };
+  const check = (source_url, recs = [{ ...REC1, deployment_id: 'dep_fxalpha' }, { record_id: 'rec_fxhttp1', deployment_id: 'dep_fxalpha', source_url: HTTP }, { record_id: 'rec_fxother', deployment_id: 'dep_fxbeta', source_url: 'http://other.example.org/x' }], ids = ['rec_fxhttp1']) =>
+    scopeProblems([parseScopeRow(scopeRow({ ...base, source_url, record_ids: JSON.stringify(ids) }))], recs, { exportedOn: '2026-12-07' });
+  // The legacy public source over plain HTTP is accepted, and HTTPS keeps working exactly as before.
+  assert.deepEqual(check(HTTP), []);
+  assert.deepEqual(check(REC1.source_url, undefined, ['rec_fxalpha1']), []);
+  // Never rewritten: the https form of an http record is not the cited source, and vice versa.
+  assert.match(check('https://legacy.example.org/report-2019.html').join(), /source_url must be the source_url of one of the cited records/);
+  // A record of another case does not lend its source.
+  assert.match(check('http://other.example.org/x', undefined, ['rec_fxhttp1', 'rec_fxother']).join(), /same deployment_id/);
+  // Unsafe or private addresses stop the import even when a cited record carries them.
+  for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'file:///etc/passwd', 'ftp://files.example.org/x', 'http://user:pw@legacy.example.org/x',
+    ['https://docs.google', '.com/document/d/x'].join(''), ['http://drive.google', '.com/file/d/x'].join(''), 'http://localhost/x', 'http://127.0.0.1/x', 'http://0x7f.1/x', 'http://10.1.2.3/x',
+    'http://172.16.0.9/x', 'http://192.168.1.1/x', 'http://169.254.169.254/latest', 'http://100.64.0.1/x', 'http://0.0.0.0/x', 'http://[::1]/x', 'http://[fd00::1]/x',
+    'http://intranet/x', 'http://printer.local/x', 'http://svc.internal/x', 'http://', 'http:/legacy.example.org/x', 'not a url']) {
+    const recs = [{ record_id: 'rec_fxbad', deployment_id: 'dep_fxalpha', source_url: bad }];
+    assert.match(check(bad, recs, ['rec_fxbad']).join(), /source_url must be a public http or https address without credentials/, bad);
+  }
+});
+
 test('robot comparison: exact model and version, never manufacturer or family', () => {
   const recs = [{ manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2' }];
   const opt = (configuration) => ({ id: 'itm_x', status: 'candidate', data: { title: 'Option', configuration, selection_scope: 'named_configuration' } });
