@@ -317,11 +317,23 @@ export async function confirmSuggestion(db, account, ctx, body, writeItem, now) 
   const data = body.type === 'question'
     ? { question: text, asked_by: source.slice(0, 200) }
     : { title: `Pilot test: ${d.label}`.slice(0, 200), level: body.level === 'preferred' ? 'preferred' : 'mandatory', source: source.slice(0, 200), provenance: 'other', unknowns: `Not established for this project: ${d.label.toLowerCase()}. The published case does not validate it.`, validation_questions: text, task_ref: task.id };
-  const created = await writeItem(db, account, ctx.caseId, null, { revision: ctx.expected, kind: body.type, data }, now, { config: ctx.config });
+  // One revision-guarded commit: the new record and its link in the comparison, or nothing at all. The task read above
+  // is the state at the expected revision; any other write since then changes the revision and the commit is refused.
+  const [taskData, taskManaged] = splitManaged(parse(task.row.data_json));
+  const created = await writeItem(db, account, ctx.caseId, null, { revision: ctx.expected, kind: body.type, data }, now, {
+    config: ctx.config,
+    internal: {
+      extra: (id) => {
+        const next = list.map((x) => (x.id !== c.id ? x : { ...x, assessments: { ...x.assessments, [d.id]: { ...(x.assessments?.[d.id] ?? { value: 'unknown', at: new Date(now * 1000).toISOString().slice(0, 10) }), created_items: [...(x.assessments?.[d.id]?.created_items ?? []), { id, kind: body.type }] } } }));
+        const json = JSON.stringify(withManaged(taskData, { ...(taskManaged ?? {}), evidence_comparisons: next }));
+        return {
+          events: [{ kind: 'task_comparison_updated', summary: `Task "${taskData.title}": ${body.type} created from the comparison with ${c.deployment_id}`, itemId: task.id }],
+          statements: ({ guard, args }) => [db.prepare(`UPDATE planner_items SET data_json = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`).bind(json, now, task.id, ctx.caseId, ...args)],
+        };
+      },
+    },
+  });
   if (created.saved === false) return created;
-  const fresh = (await loadItems(db, ctx.caseId, [task.id])).get(task.id);
-  const cur = splitManaged(parse(fresh.row.data_json))[1]?.evidence_comparisons ?? [];
-  const next = cur.map((x) => (x.id !== c.id ? x : { ...x, assessments: { ...x.assessments, [d.id]: { ...(x.assessments?.[d.id] ?? { value: 'unknown', at: new Date(now * 1000).toISOString().slice(0, 10) }), created_items: [...(x.assessments?.[d.id]?.created_items ?? []), { id: created.item.id, kind: body.type }] } } }));
-  const revision = await writeManaged(db, { ...ctx, expected: created.revision }, fresh, next, `${body.type} created from the comparison with ${c.deployment_id}`);
+  const revision = created.revision;
   return { saved: true, revision, item: created.item };
 }

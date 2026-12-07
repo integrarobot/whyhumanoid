@@ -4,7 +4,7 @@
 // Paid Deployments evidence is shown only to a reader with Deployments access, decided on every request.
 
 import { HttpError, privateJson, readJson } from '../http.js';
-import { splitManaged, withManaged } from './model.js';
+import { splitManaged } from './model.js';
 import { buildComparison, confirmSuggestion, deleteComparison, saveComparison } from './applicability.js';
 import { breakdownTotal, propose } from './economics-analysis.js';
 import { commit, entitlementOf, findCase, readableCase, writeItem } from './service.js';
@@ -161,15 +161,14 @@ export function pd3Routes({ db, config, requireSession, requireAuth, deployments
       const p = propose(sc.data.economics, sc.data.intervention ?? {}, await checkObservations(db, row.id, body.observations, sc));
       if (p.status !== 'ok') return privateJson(422, { saved: false, proposal: p });
       const title = `${sc.data.title} · update from pilot observations ${new Date(now * 1000).toISOString().slice(0, 10)}`.slice(0, 200);
-      const created = await writeItem(db, account, row.id, null, { revision: expected, kind: 'scenario', status: 'draft', data: { ...sc.data, title, economics: p.proposed.economics, intervention: p.proposed.intervention } }, now, { config });
-      if (created.saved === false) return privateJson(422, created);
+      // One revision-guarded commit: the draft, its managed provenance and the acceptance event, or nothing at all.
       const provenance = { derived_from: sc.id, derived_from_title: sc.data.title, derived_from_status: sc.status, accepted_at: now, mapping: p.mapping, rejected: p.rejected };
-      const fresh = await item(db, row.id, created.item.id, 'scenario');
-      const { revision } = await commit(db, {
-        caseId: row.id, accountId: account.accountId, expected: created.revision, now,
-        events: [{ kind: 'scenario_proposal_accepted', summary: `Scenario "${title}" created from "${sc.data.title}" with ${p.mapping.length} mapped observation${p.mapping.length === 1 ? '' : 's'}`, itemId: fresh.id }],
-        statements: ({ guard, args }) => [db.prepare(`UPDATE planner_items SET data_json = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`).bind(JSON.stringify(withManaged(fresh.data, { ...(fresh.managed ?? {}), provenance })), now, fresh.id, row.id, ...args)],
+      const created = await writeItem(db, account, row.id, null, { revision: expected, kind: 'scenario', status: 'draft', data: { ...sc.data, title, economics: p.proposed.economics, intervention: p.proposed.intervention } }, now, {
+        config,
+        internal: { managed: { provenance }, extra: (id) => ({ events: [{ kind: 'scenario_proposal_accepted', summary: `Scenario "${title}" created from "${sc.data.title}" with ${p.mapping.length} mapped observation${p.mapping.length === 1 ? '' : 's'}`, itemId: id }] }) },
       });
+      if (created.saved === false) return privateJson(422, created);
+      const fresh = created.item, revision = created.revision;
       return privateJson(201, { saved: true, revision, item_id: fresh.id, kept: sc.id, provenance });
     }],
   ];

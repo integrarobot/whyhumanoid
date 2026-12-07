@@ -462,3 +462,81 @@ test('applicability: the robot dimension shows the selected option\'s configurat
   assert.equal(robot(v).project.value, null, 'a class-only option names no configuration; its title is not used');
   assert.equal(robot(v).state, 'project_not_stated');
 });
+
+// A competing editor lands between the route's revision check and its commit. The derived record and its traceability
+// are one revision-guarded commit: on the conflict nothing of the operation persists; a retry creates it exactly once.
+test('atomicity: a proposal acceptance or a confirmed suggestion under a competing revision persists nothing; a retry creates one traceable record', async () => {
+  const ctx = await setup({ workbook: workbook() });
+  const sub = await ownerWithCase(ctx, 'pd3-atomic@example.com');
+  await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
+  const task = sub.tasks[0];
+  const realBatch = ctx.db.batch.bind(ctx.db);
+  let armed = null;
+  const bumpCase = () => ctx.db.prepare('UPDATE planner_cases SET revision = revision + 1 WHERE id = ?').bind(sub.caseId).runSync();
+  // 'before': another editor commits just before this operation's batch; 'after': just after it (the reported race shape).
+  ctx.db.batch = async (list) => {
+    const inserts = list.some((s) => /INSERT INTO planner_items/.test(s.sql));
+    if (inserts && armed === 'before') { armed = null; bumpCase(); }
+    const out = await realBatch(list);
+    if (inserts && armed === 'after') { armed = null; bumpCase(); }
+    return out;
+  };
+  const refresh = async () => { sub.revision = (await getCase(ctx, sub)).body.case.revision; };
+  const notApplied = { ...BREAKDOWN() }; delete notApplied.applied_value;
+  let r = await write(ctx, sub, '/items', { kind: 'scenario', status: 'reviewed', data: { title: 'Atomic (fictional)', task_ref: task.id, economics: scenarioFile(), intervention: { breakdown: notApplied, target: TARGET } } });
+  const sc = r.body.item;
+  const obs = [{ parameter: 'breakdown.int.events_per_100_accepted', value: 8, unit: 'events/100 accepted units', source: { kind: 'manual', label: 'Pilot tally (fictional)' } }];
+  const scenarios = async () => (await getCase(ctx, sub)).body.items.filter((i) => i.kind === 'scenario');
+  const events = async () => ctx.db.prepare('SELECT kind FROM planner_events WHERE case_id = ?').bind(sub.caseId).all().then((x) => x.results.map((e) => e.kind));
+  const countBefore = (await scenarios()).length, eventsBefore = (await events()).length;
+  armed = 'before';
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal/accept`, { observations: obs });
+  assert.equal(r.status, 409, JSON.stringify(r.body));
+  assert.equal(r.body.error, 'revision_conflict');
+  assert.equal((await scenarios()).length, countBefore, 'no draft persists after the conflict');
+  assert.equal((await events()).length, eventsBefore, 'no event persists after the conflict');
+  await refresh();
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal/accept`, { observations: obs });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  let all = await scenarios();
+  let made = all.filter((i) => i.id !== sc.id && i.kind === 'scenario' && i.id === r.body.item_id);
+  assert.equal(all.length, countBefore + 1, 'the retry creates exactly one draft');
+  assert.equal(made[0].status, 'draft');
+  assert.equal(made[0].provenance?.derived_from, sc.id);
+  assert.equal(r.body.revision, (await getCase(ctx, sub)).body.case.revision);
+  const ev = await events();
+  assert.ok(ev.includes('scenario_added') && ev.includes('scenario_proposal_accepted'));
+  // The reported shape: another editor commits right after this operation. The operation is already complete.
+  await refresh();
+  armed = 'after';
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal/accept`, { observations: obs });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  all = await scenarios();
+  assert.ok(all.filter((i) => i.id !== sc.id).every((i) => i.provenance?.derived_from === sc.id), 'no draft without provenance ever exists');
+  assert.equal(all.find((i) => i.id === sc.id).status, 'reviewed', 'the reviewed scenario is kept');
+
+  // A confirmed suggestion: the new question and its link in the comparison are one commit.
+  await refresh();
+  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, deployment_id: 'dep_fxalpha' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const cmp = r.body.comparison;
+  const questions = async () => (await getCase(ctx, sub)).body.items.filter((i) => i.kind === 'question');
+  const links = async () => ((await getCase(ctx, sub)).body.items.find((i) => i.id === task.id).evidence_comparisons[0].assessments?.material_input?.created_items ?? []);
+  const qBefore = (await questions()).length;
+  armed = 'before';
+  r = await write(ctx, sub, `/comparisons/${cmp.id}/suggestions`, { task_ref: task.id, dimension: 'material_input', type: 'question' });
+  assert.equal(r.status, 409, JSON.stringify(r.body));
+  assert.equal((await questions()).length, qBefore, 'no question persists after the conflict');
+  assert.equal((await links()).length, 0, 'no link persists after the conflict');
+  await refresh();
+  r = await write(ctx, sub, `/comparisons/${cmp.id}/suggestions`, { task_ref: task.id, dimension: 'material_input', type: 'question' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal((await questions()).length, qBefore + 1, 'the retry creates exactly one question');
+  assert.deepEqual((await links()).map((x) => x.id), [r.body.item.id], 'the question is linked in the comparison');
+  assert.equal(r.body.revision, (await getCase(ctx, sub)).body.case.revision);
+  // Generic writes still cannot set managed data on a new record.
+  await refresh();
+  r = await write(ctx, sub, '/items', { kind: 'scenario', data: { title: 'Forged (fictional)', task_ref: task.id, economics: scenarioFile(), _managed: { provenance: { derived_from: sc.id } } } });
+  assert.equal(r.status, 422);
+  ctx.db.batch = realBatch;
+});

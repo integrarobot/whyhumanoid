@@ -207,7 +207,10 @@ async function checkRefs(db, caseId, kind, data) {
 }
 
 // Creates or updates one record. body: { revision, kind (create), data, status, due_on, position }.
-export async function writeItem(db, account, caseId, itemId, body, now, { actor = 'owner', config = null } = {}) {
+// `internal` is a server-only option, never read from a request: on a create it may set managed data on the new record
+// and add statements and events (given the new id) to the SAME revision-guarded commit, so a derived record and its
+// traceability are written together or not at all. Generic owner and agent routes never pass it.
+export async function writeItem(db, account, caseId, itemId, body, now, { actor = 'owner', config = null, internal = null } = {}) {
   const row = await findCase(db, caseId, account.accountId);
   const expected = expectRevision(body);
   const existing = itemId ? await db.prepare('SELECT * FROM planner_items WHERE id = ? AND case_id = ? AND deleted_at IS NULL').bind(itemId, caseId).first() : null;
@@ -225,8 +228,9 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
     const refs = await checkRefs(db, caseId, kind, checked.data);
     if (itemId && checked.data.depends_on === itemId) refs.push({ field: 'depends_on', problem: 'self_reference' });
     if (refs.length) return { saved: false, problems: refs };
-    data = withManaged(checked.data, managed);
+    data = withManaged(checked.data, existing ? managed : internal?.managed ?? managed);
   }
+  if (internal && existing) throw new Error('internal writes create records only');
   const status = body.status === undefined ? existing?.status ?? spec.defaultStatus : body.status;
   if (!validStatus(kind, status)) throw new HttpError(400, 'invalid_status');
   let dueOn = existing?.due_on ?? null;
@@ -244,11 +248,12 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
     if (Number(count?.n ?? 0) >= MAX_ITEMS_PER_CASE) throw new HttpError(409, 'item_limit_reached');
     if (spec.single && await db.prepare('SELECT 1 FROM planner_items WHERE case_id = ? AND kind = ? AND deleted_at IS NULL').bind(caseId, kind).first()) throw new HttpError(409, `${kind}_exists`);
     const id = newId('itm');
+    const extra = internal?.extra ? internal.extra(id) : { statements: () => [], events: [] };
     const { revision } = await commit(db, {
       caseId, accountId: account.accountId, expected, now,
-      events: [{ actor, kind: `${kind}_added`, summary: `${spec.label} added: ${itemTitle(kind, data)}`, itemId: id }],
+      events: [{ actor, kind: `${kind}_added`, summary: `${spec.label} added: ${itemTitle(kind, data)}`, itemId: id }, ...(extra.events ?? [])],
       statements: ({ guard, args }) => [db.prepare(`INSERT INTO planner_items (id, case_id, kind, data_json, status, due_on, position, origin, created_at, updated_at)
-          SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`).bind(id, caseId, kind, json, status, dueOn, position ?? Number(count?.p ?? 0) + 1, actor === 'operator' ? 'operator' : 'owner', now, now, ...args)],
+          SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`).bind(id, caseId, kind, json, status, dueOn, position ?? Number(count?.p ?? 0) + 1, actor === 'operator' ? 'operator' : 'owner', now, now, ...args), ...(extra.statements ? extra.statements({ guard, args }) : [])],
     });
     return { saved: true, revision, item: await itemView(db, id) };
   }
