@@ -861,11 +861,11 @@
      "label": "2026",
      "long": "Q1 2026",
      "t": "2026-03-31",
-     "value": 70,
+     "value": 71,
      "segments": {
       "ann": 21,
       "unc": 11,
-      "pilot": 30,
+      "pilot": 31,
       "op": 8
      },
      "partial": false
@@ -950,7 +950,7 @@
       "count": 6
      },
      {
-      "reason": "Records without a publication date (of 290)",
+      "reason": "Records without a publication date (of 291)",
       "count": 14
      }
     ],
@@ -1089,10 +1089,10 @@
      [
       "Q1 2026",
       "8",
-      "30",
+      "31",
       "11",
       "21",
-      "70"
+      "71"
      ],
      [
       "Q2 2026",
