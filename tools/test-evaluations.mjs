@@ -374,3 +374,16 @@ test('CLI (Codex regression): both exporters execute their check from a path wit
     assert.notEqual(badAlias.status, 0);
   } finally { rmSync(base, { recursive: true, force: true }); }
 });
+
+test('master vocabularies (Codex regression): inherited Object.prototype names are not valid values', () => {
+  for (const bad of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+    const t1 = tabs(); t1.protocols[0].lineage_relation = bad;
+    assert.ok(configurationProblems(t1, atlas).some((p) => /LINEAGE_RELATION/.test(p)), `lineage ${bad}`);
+    const t2 = tabs(); t2.comparisons[0].isolation = bad;
+    assert.ok(configurationProblems(t2, atlas).some((p) => /ISOLATION/.test(p)), `isolation ${bad}`);
+    const t3 = tabs(); const m = JSON.parse(t3.protocols[0].measures); m[0].kind = bad; t3.protocols[0].measures = JSON.stringify(m);
+    assert.ok(configurationProblems(t3, atlas).some((p) => /kind must be/.test(p)), `measure kind ${bad}`);
+    const t4 = tabs(); const f = JSON.parse(t4.configurations[0].factors); const k = Object.keys(f)[0]; f[k] = { ...f[k], basis: bad }; t4.configurations[0].factors = JSON.stringify(f);
+    assert.ok(configurationProblems(t4, atlas).some((p) => /basis/.test(p)), `factor basis ${bad}`);
+  }
+});

@@ -122,7 +122,7 @@ function factorProblems(at, factors) {
     if (!f || typeof f !== 'object' || Array.isArray(f)) { problems.push(`${at}: factor ${k} is required (state not_established when the source does not say)`); continue; }
     const extra = Object.keys(f).filter((x) => !['value', 'basis', 'locator', 'missing_reason'].includes(x));
     if (extra.length) problems.push(`${at}: factor ${k} has unsupported fields ${extra.join(', ')}`);
-    if (!(f.basis in BASES)) problems.push(`${at}: factor ${k} basis must be one of ${Object.keys(BASES).join(', ')}`);
+    if (!Object.hasOwn(BASES, f.basis ?? "")) problems.push(`${at}: factor ${k} basis must be one of ${Object.keys(BASES).join(', ')}`);
     if (f.basis === 'source_stated') {
       if (typeof f.value !== 'string' || !f.value.trim() || f.value.length > 400 || MARKUP.test(f.value)) problems.push(`${at}: factor ${k} stated by the source needs a plain-text value of up to 400 characters`);
       if (typeof f.locator !== 'string' || !f.locator.trim()) problems.push(`${at}: factor ${k} stated by the source needs a locator`);
@@ -160,7 +160,7 @@ export function configurationProblems({ protocols, configurations, comparisons }
     if (live && !benchmarks.has(text(p.benchmark_id))) problems.push(`${at}: BENCHMARK_ID "${text(p.benchmark_id)}" is not in the published atlas`);
     if (!live && !ID.benchmark.test(text(p.benchmark_id))) problems.push(`${at}: BENCHMARK_ID must look like bm-<slug>`);
     for (const f of ['name', 'version', 'lineage_note', 'limitations']) if (!text(p[f]) || MARKUP.test(text(p[f]))) problems.push(`${at}: ${f.toUpperCase()} is required plain text`);
-    if (!(text(p.lineage_relation) in LINEAGE_RELATIONS)) problems.push(`${at}: LINEAGE_RELATION must be one of ${Object.keys(LINEAGE_RELATIONS).join(', ')}`);
+    if (!Object.hasOwn(LINEAGE_RELATIONS, text(p.lineage_relation))) problems.push(`${at}: LINEAGE_RELATION must be one of ${Object.keys(LINEAGE_RELATIONS).join(', ')}`);
     const parent = text(p.lineage_parent_id);
     if (['adaptation', 'revision'].includes(text(p.lineage_relation)) && !parent) problems.push(`${at}: an ${text(p.lineage_relation)} needs LINEAGE_PARENT_ID`);
     if (['original', 'independent'].includes(text(p.lineage_relation)) && parent) problems.push(`${at}: an ${text(p.lineage_relation)} protocol has no LINEAGE_PARENT_ID`);
@@ -183,7 +183,7 @@ export function configurationProblems({ protocols, configurations, comparisons }
         if (typeof m.metric !== 'string' || !m.metric.trim()) problems.push(`${at}: MEASURES[${i}].metric is required (the exact METRIC of its results)`);
         if (metrics.has(m.metric)) problems.push(`${at}: MEASURES lists metric "${m.metric}" twice`);
         metrics.add(m.metric);
-        if (!(m.kind in MEASURE_KINDS)) problems.push(`${at}: MEASURES[${i}].kind must be one of ${Object.keys(MEASURE_KINDS).join(', ')}`);
+        if (!Object.hasOwn(MEASURE_KINDS, m.kind ?? "")) problems.push(`${at}: MEASURES[${i}].kind must be one of ${Object.keys(MEASURE_KINDS).join(', ')}`);
         if (typeof m.unit !== 'string' || !m.unit.trim()) problems.push(`${at}: MEASURES[${i}].unit is required`);
         if (typeof m.denominator !== 'string' || !m.denominator.trim()) problems.push(`${at}: MEASURES[${i}].denominator is required ("Not stated" when the source does not give it)`);
       }
@@ -307,7 +307,7 @@ export function configurationProblems({ protocols, configurations, comparisons }
         if (!same(unknown.value, actual.unknown)) problems.push(`${at}: UNKNOWN_FACTORS ${JSON.stringify(unknown.value)} differ from the factors not established in the configurations ${JSON.stringify(actual.unknown)}`);
       }
     }
-    if (!(text(k.isolation) in ISOLATIONS)) problems.push(`${at}: ISOLATION must be one of ${Object.keys(ISOLATIONS).join(', ')}`);
+    if (!Object.hasOwn(ISOLATIONS, text(k.isolation))) problems.push(`${at}: ISOLATION must be one of ${Object.keys(ISOLATIONS).join(', ')}`);
     if (text(k.isolation) === 'single_factor_isolated' && (changed.value?.length !== 1 || unknown.value?.length)) problems.push(`${at}: single_factor_isolated needs exactly one changed factor and no unknown factor`);
     if (!text(k.summary) || text(k.summary).length > 600 || MARKUP.test(text(k.summary))) problems.push(`${at}: SUMMARY is required plain text of up to 600 characters`);
     if (!httpsUrl(text(k.source_url))) problems.push(`${at}: SOURCE_URL must be a public https link`);

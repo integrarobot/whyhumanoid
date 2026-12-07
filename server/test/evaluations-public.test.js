@@ -100,6 +100,8 @@ test('HTTP and a real MCP client return the same answers; discovery lists both a
 // an object carrying a sentinel in place of each scalar or list, and a sentinel object appended to each list. The
 // reader, HTTP and a real MCP client must all fail closed (503 / atlas_unavailable) without echoing the sentinel.
 const SENTINEL = 'SENTINEL-must-never-leak-7491451970';
+// Inherited Object.prototype names (Codex): own keys with these names must be refused like any other unknown key.
+const RESERVED = ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf', 'isPrototypeOf'];
 function mutations(doc) {
   const seen = new Set();
   const out = [];
@@ -111,6 +113,7 @@ function mutations(doc) {
       if (v.length) walk(v[0], [...path, 0], `${pattern}[]`);
     } else if (v && typeof v === 'object') {
       out.push({ name: `${pattern}.private_notes`, path, op: 'extra' });
+      for (const key of RESERVED) out.push({ name: `${pattern}.${key}`, path, op: 'extra', key });
       for (const [k, x] of Object.entries(v)) walk(x, [...path, k], `${pattern}.${/^(cfg|bp|bm|res|ccmp|be)[-_]|\|/.test(k) ? '<id>' : k}`);
     }
     if (path.length) out.push({ name: `${pattern} = {object}`, path, op: 'replace' });
@@ -118,11 +121,11 @@ function mutations(doc) {
   walk(doc, [], '$');
   return out;
 }
-function apply(doc, { path, op }) {
+function apply(doc, { path, op, key }) {
   const s = structuredClone(doc);
   const parent = path.slice(0, -1).reduce((o, k) => o[k], s);
   const target = path.reduce((o, k) => o[k], s);
-  if (op === 'extra') target.private_notes = SENTINEL;
+  if (op === 'extra') Object.defineProperty(target, key ?? 'private_notes', { value: key ? { private_notes: SENTINEL } : SENTINEL, enumerable: true, writable: true, configurable: true });
   else if (op === 'append') target.push({ private_notes: SENTINEL });
   else parent[path.at(-1)] = { private_notes: SENTINEL };
   return s;
@@ -164,6 +167,7 @@ test('typed public shape (Codex regression): every container and field class fai
     }
     const names = cases.flatMap((k) => mutations(k.doc).map((m) => m.name));
     for (const r of required) assert.ok(names.includes(r), `generated cases include ${r}`);
-    assert.ok(total > 150, `${total} mutations checked`);
+    assert.ok(total > 500, `${total} mutations checked`);
+    assert.ok(names.includes('$.snapshot.__proto__') && names.includes('$.milestones[].constructor'), 'reserved inherited names are covered');
   } finally { await c.close(); }
 });

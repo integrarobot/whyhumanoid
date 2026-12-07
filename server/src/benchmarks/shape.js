@@ -51,11 +51,13 @@ export function shapeProblems(value, spec, path = '$') {
     if (problems.length >= MAX_PROBLEMS) return;
     if (typeof s === 'string') {
       const nullable = s.endsWith('?');
-      const rule = RULES[nullable ? s.slice(0, -1) : s];
+      const name = nullable ? s.slice(0, -1) : s;
+      const rule = Object.hasOwn(RULES, name) ? RULES[name] : () => false;
       if (v === null && nullable) return;
       if (!rule(v)) bad(p, `expected ${s}`);
       return;
     }
+    if (!s || typeof s !== 'object') { bad(p, 'unsupported spec'); return; }
     if (s.nullable) { if (v === null) return; return walk(v, s.nullable, p); }
     if (s.equals !== undefined) { if (JSON.stringify(v) !== JSON.stringify(s.equals)) bad(p, 'differs from the published contract'); return; }
     if (s.enum) { if (v === null && s.nullOk) return; if (!s.enum.includes(v)) bad(p, `expected one of ${s.enum.join(', ')}`); return; }
@@ -68,7 +70,7 @@ export function shapeProblems(value, spec, path = '$') {
     if (s.map) {
       if (!v || typeof v !== 'object' || Array.isArray(v)) return bad(p, 'expected an object');
       for (const [k, x] of Object.entries(v)) {
-        if (!RULES[s.key](k)) bad(`${p}`, `unexpected key ${JSON.stringify(k).slice(0, 80)}`);
+        if (!Object.hasOwn(RULES, s.key) || !RULES[s.key](k)) bad(`${p}`, `unexpected key ${JSON.stringify(k).slice(0, 80)}`);
         else walk(x, s.map, `${p}.${k}`);
       }
       return;
@@ -76,9 +78,10 @@ export function shapeProblems(value, spec, path = '$') {
     if (s.obj) {
       if (!v || typeof v !== 'object' || Array.isArray(v)) return bad(p, 'expected an object');
       const optional = new Set(s.optional ?? []);
-      for (const k of Object.keys(v)) if (!(k in s.obj)) bad(p, `unexpected key ${JSON.stringify(k).slice(0, 80)}`);
+      // Own properties only on both sides: an inherited name (constructor, toString, __proto__...) is never allowed.
+      for (const k of Object.keys(v)) if (!Object.hasOwn(s.obj, k)) bad(p, `unexpected key ${JSON.stringify(k).slice(0, 80)}`);
       for (const [k, ks] of Object.entries(s.obj)) {
-        if (!(k in v)) { if (!optional.has(k)) bad(p, `missing ${k}`); continue; }
+        if (!Object.hasOwn(v, k)) { if (!optional.has(k)) bad(p, `missing ${k}`); continue; }
         walk(v[k], ks, `${p}.${k}`);
       }
       return;
