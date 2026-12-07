@@ -1534,7 +1534,7 @@
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-04"
+    "end": "2026-12-07"
    },
    "rows": [
     {
@@ -1774,6 +1774,10 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Wallia G1 Anima public demonstration",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: DOBOT ATOM-W parts-sorting demonstrator",
       "count": 1
      },
@@ -1868,7 +1872,7 @@
    "status_note": "12 of 64 providers have dated evidence; 52 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-04",
+     "label": "Integrators atlas, snapshot 2026-12-07",
      "url": "/data/integrators/atlas.json"
     }
    ],
