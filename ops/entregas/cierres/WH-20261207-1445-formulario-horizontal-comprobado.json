@@ -1,0 +1,27 @@
+{
+  "id": "WH-20261207-1445-formulario-horizontal-comprobado",
+  "tarea": "Comprobar el formulario horizontal a todo el ancho antes de las estadísticas de portada",
+  "origen": "Javier: no desplazar los gráficos con el alta",
+  "fecha": "2026-12-07T14:45:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "codex",
+  "cambios": [
+    "Comprobación fresca de la franja horizontal ya publicada, fuera del hero e inmediatamente antes de las estadísticas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: la disposición solicitada ya está publicada; no se repite el PR432 ni el cierre previo."
+  ],
+  "verificaciones": [
+    "1440 y 390px, con y sin JavaScript: ancho completo, gráficos por encima y cero desbordamientos.",
+    "Consentimiento obligatorio sin marcar; POST y respuesta202 interceptados; cero altas y correos reales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar esta distribución; Codex no modifica de nuevo producción."
+}
