@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-07T05:56:00Z",
+ "snapshot": "2026-12-07T05:54:37Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -1527,7 +1527,7 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-07T05:56:00.000Z",
+  "exported_at": "2026-12-07T05:54:37.000Z",
   "present": {
    "capabilities": true,
    "projects": true
