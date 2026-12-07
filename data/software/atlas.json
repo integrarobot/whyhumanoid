@@ -1,7 +1,7 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-07T06:31:05.291724+00:00",
- "directory_snapshot": "2026-12-07T06:34:14.878Z",
+ "snapshot": "2026-12-07T06:54:21.566Z",
+ "directory_snapshot": "2026-12-07T06:31:05.291724+00:00",
  "reviewed_at": "2026-11-30",
  "counts": {
   "memberships": 175,
@@ -5209,7 +5209,7 @@
    "name": "Dactyl (OpenAI; historical research)",
    "url": "https://openai.com/index/learning-dexterity/",
    "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5246,7 +5246,7 @@
    "name": "Carbon (Sanctuary AI)",
    "url": "https://sanctuary.ai/news/company-and-team-update/",
    "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5281,7 +5281,7 @@
    "name": "ThingWorx (PTC)",
    "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
    "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5316,7 +5316,7 @@
    "name": "FieldLink (Trimble)",
    "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
    "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5353,7 +5353,7 @@
    "name": "NVIDIA Isaac Lab",
    "url": "https://developer.nvidia.com/isaac/lab",
    "description": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends. A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5388,7 +5388,7 @@
    "name": "NVIDIA Isaac ROS",
    "url": "https://developer.nvidia.com/isaac/ros",
    "description": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms. ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5423,7 +5423,7 @@
    "name": "NVIDIA Isaac Manipulator",
    "url": "https://developer.nvidia.com/isaac",
    "description": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms. A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5458,7 +5458,7 @@
    "name": "NVIDIA Isaac Capture / Isaac Teleop",
    "url": "https://developer.nvidia.com/isaac/capture",
    "description": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording. Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5493,7 +5493,7 @@
    "name": "NVIDIA Isaac Lab-Arena",
    "url": "https://developer.nvidia.com/isaac/lab-arena",
    "description": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab. An evaluation framework is not a universal safety certificate or a physical deployment benchmark.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5528,7 +5528,7 @@
    "name": "NVIDIA Omniverse",
    "url": "https://www.nvidia.com/en-us/omniverse/",
    "description": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications. Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5563,7 +5563,7 @@
    "name": "NVIDIA Mega Omniverse Blueprint",
    "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
    "description": "Provides a reference architecture for testing robot fleets in industrial facility digital twins. Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5598,7 +5598,7 @@
    "name": "NVIDIA JetPack",
    "url": "https://developer.nvidia.com/embedded/jetpack",
    "description": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms. Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5633,7 +5633,7 @@
    "name": "NVIDIA cuRobo",
    "url": "https://github.com/NVlabs/curobo",
    "description": "Provides CUDA-accelerated robot motion generation and trajectory optimization. A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5668,7 +5668,7 @@
    "name": "NVIDIA Warp",
    "url": "https://github.com/NVIDIA/warp",
    "description": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools. Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5703,7 +5703,7 @@
    "name": "NVIDIA Halos for Robotics",
    "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
    "description": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics. A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5738,7 +5738,7 @@
    "name": "NVIDIA Isaac for Healthcare",
    "url": "https://developer.nvidia.com/isaac/healthcare",
    "description": "Provides domain-oriented simulation and learning workflows for healthcare robotics. Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5773,7 +5773,7 @@
    "name": "NVIDIA Metropolis",
    "url": "https://developer.nvidia.com/metropolis",
    "description": "Provides tools and models for visual AI applications in factories, warehouses and other spaces. Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5808,7 +5808,7 @@
    "name": "NVIDIA DeepStream SDK",
    "url": "https://developer.nvidia.com/deepstream-sdk",
    "description": "Provides accelerated streaming video analytics for vision AI applications. A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5843,7 +5843,7 @@
    "name": "NVIDIA TensorRT",
    "url": "https://developer.nvidia.com/tensorrt",
    "description": "Optimizes and runs supported neural-network inference on NVIDIA GPUs. Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5878,7 +5878,7 @@
    "name": "NVIDIA Isaac GR00T 2",
    "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
    "description": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5913,7 +5913,7 @@
    "name": "NVIDIA Cosmos 3",
    "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
    "description": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows. Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5948,7 +5948,7 @@
    "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
    "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
    "description": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows. The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5983,7 +5983,7 @@
    "name": "NVIDIA ENPIRE",
    "url": "https://research.nvidia.com/labs/gear/enpire/",
    "description": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement. The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -6018,7 +6018,7 @@
    "name": "NVIDIA Isaac GR00T-Mimic",
    "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
    "description": "Expands demonstrations into synthetic robot motion data using simulation workflows. Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -6053,7 +6053,7 @@
    "name": "NVIDIA Isaac GR00T-Dreams",
    "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
    "description": "Uses world-model-based generation to expand motion-training data for humanoid development. The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -6088,7 +6088,7 @@
    "name": "NVIDIA Isaac GR00T Reference Humanoid",
    "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
    "description": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design. NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -6219,7 +6219,7 @@
     "name": "Carbon (Sanctuary AI)",
     "url": "https://sanctuary.ai/news/company-and-team-update/",
     "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "model",
     "task_ids": [
      "motion-control"
@@ -6327,7 +6327,7 @@
     "name": "Dactyl (OpenAI; historical research)",
     "url": "https://openai.com/index/learning-dexterity/",
     "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "research-project",
     "task_ids": [
      "robot-learning",
@@ -6560,7 +6560,7 @@
     "name": "FieldLink (Trimble)",
     "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
     "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "operations-platform",
     "task_ids": [
      "fleet-operations",
@@ -7363,7 +7363,7 @@
     "name": "NVIDIA Cosmos 3",
     "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
     "description": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows. Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "model",
     "task_ids": [
      "robot-learning"
@@ -7470,7 +7470,7 @@
     "name": "NVIDIA cuRobo",
     "url": "https://github.com/NVlabs/curobo",
     "description": "Provides CUDA-accelerated robot motion generation and trajectory optimization. A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "motion-control"
@@ -7577,7 +7577,7 @@
     "name": "NVIDIA DeepStream SDK",
     "url": "https://developer.nvidia.com/deepstream-sdk",
     "description": "Provides accelerated streaming video analytics for vision AI applications. A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "development"
@@ -7684,7 +7684,7 @@
     "name": "NVIDIA ENPIRE",
     "url": "https://research.nvidia.com/labs/gear/enpire/",
     "description": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement. The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "research-project",
     "task_ids": [
      "robot-learning"
@@ -7791,7 +7791,7 @@
     "name": "NVIDIA Halos for Robotics",
     "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
     "description": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics. A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "evaluation-safety"
@@ -7898,7 +7898,7 @@
     "name": "NVIDIA Isaac Capture / Isaac Teleop",
     "url": "https://developer.nvidia.com/isaac/capture",
     "description": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording. Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "data-tool",
     "task_ids": [
      "data-collection"
@@ -8005,7 +8005,7 @@
     "name": "NVIDIA Isaac for Healthcare",
     "url": "https://developer.nvidia.com/isaac/healthcare",
     "description": "Provides domain-oriented simulation and learning workflows for healthcare robotics. Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "simulation"
@@ -8112,7 +8112,7 @@
     "name": "NVIDIA Isaac GR00T 2",
     "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
     "description": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "model",
     "task_ids": [
      "robot-learning"
@@ -8393,7 +8393,7 @@
     "name": "NVIDIA Isaac GR00T Reference Humanoid",
     "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
     "description": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design. NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "hardware-project",
     "task_ids": [
      "development"
@@ -8500,7 +8500,7 @@
     "name": "NVIDIA Isaac GR00T-Dreams",
     "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
     "description": "Uses world-model-based generation to expand motion-training data for humanoid development. The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "data-tool",
     "task_ids": [
      "data-collection"
@@ -8607,7 +8607,7 @@
     "name": "NVIDIA Isaac GR00T-Mimic",
     "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
     "description": "Expands demonstrations into synthetic robot motion data using simulation workflows. Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "data-tool",
     "task_ids": [
      "data-collection"
@@ -8714,7 +8714,7 @@
     "name": "NVIDIA Isaac Lab",
     "url": "https://developer.nvidia.com/isaac/lab",
     "description": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends. A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "robot-learning"
@@ -8821,7 +8821,7 @@
     "name": "NVIDIA Isaac Lab-Arena",
     "url": "https://developer.nvidia.com/isaac/lab-arena",
     "description": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab. An evaluation framework is not a universal safety certificate or a physical deployment benchmark.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "evaluation-safety"
@@ -8928,7 +8928,7 @@
     "name": "NVIDIA Isaac Manipulator",
     "url": "https://developer.nvidia.com/isaac",
     "description": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms. A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "motion-control"
@@ -9035,7 +9035,7 @@
     "name": "NVIDIA Isaac ROS",
     "url": "https://developer.nvidia.com/isaac/ros",
     "description": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms. ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "development"
@@ -9142,7 +9142,7 @@
     "name": "NVIDIA JetPack",
     "url": "https://developer.nvidia.com/embedded/jetpack",
     "description": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms. Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "development"
@@ -9249,7 +9249,7 @@
     "name": "NVIDIA Mega Omniverse Blueprint",
     "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
     "description": "Provides a reference architecture for testing robot fleets in industrial facility digital twins. Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "simulation"
@@ -9356,7 +9356,7 @@
     "name": "NVIDIA Metropolis",
     "url": "https://developer.nvidia.com/metropolis",
     "description": "Provides tools and models for visual AI applications in factories, warehouses and other spaces. Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "development"
@@ -9463,7 +9463,7 @@
     "name": "NVIDIA Omniverse",
     "url": "https://www.nvidia.com/en-us/omniverse/",
     "description": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications. Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "simulation"
@@ -9570,7 +9570,7 @@
     "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
     "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
     "description": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows. The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "simulation"
@@ -9837,7 +9837,7 @@
     "name": "NVIDIA TensorRT",
     "url": "https://developer.nvidia.com/tensorrt",
     "description": "Optimizes and runs supported neural-network inference on NVIDIA GPUs. Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "development"
@@ -9944,7 +9944,7 @@
     "name": "NVIDIA Warp",
     "url": "https://github.com/NVIDIA/warp",
     "description": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools. Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "framework",
     "task_ids": [
      "simulation"
@@ -10774,7 +10774,7 @@
     "name": "ThingWorx (PTC)",
     "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
     "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "operations-platform",
     "task_ids": [
      "fleet-operations"

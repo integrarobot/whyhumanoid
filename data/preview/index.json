@@ -281,7 +281,7 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-07T06:34:14.878Z",
+   "snapshot": "2026-12-07T06:31:05.291724+00:00",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
    "entries_total": 175,
@@ -312,7 +312,7 @@
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 180,
+    "source_entries": 181,
     "rows": 175,
     "entries": 172,
     "excluded": [
@@ -327,6 +327,12 @@
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
+     },
+     {
+      "sheet_row": 136,
+      "list": "software",
+      "name": "Robotics research and industrial software",
+      "reason": "section heading: the rows below it are grouped as \"Robotics research and industrial software\""
      }
     ],
     "merged": [
@@ -401,13 +407,13 @@
       "name": "NVIDIA Isaac GR00T-Dreams",
       "entries": [
        {
-        "sheet_row": 159,
+        "sheet_row": 160,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Mimic",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
        },
        {
-        "sheet_row": 160,
+        "sheet_row": 161,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Dreams",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
