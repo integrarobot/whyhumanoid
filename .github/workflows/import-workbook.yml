@@ -252,6 +252,23 @@ jobs:
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=whyhumanoid-premium-import" | jq -r .value)
           echo "::add-mask::$id_token"
           test -n "$id_token" && test "$id_token" != null || exit 1
+          # An id-selected Humanoids import first proves that the deployed Worker reads humanoid_ids: an earlier Worker
+          # would ignore the selector and plan the whole Humanoids tab. The probe is a dry run with an empty selector,
+          # which a reading Worker refuses (400 invalid_humanoid_ids) before touching anything; any other answer stops here.
+          if jq -e 'has("humanoid_ids")' relations-body.json > /dev/null; then
+            jq -c '.humanoid_ids = [] | .dry_run = true' relations-body.json > probe-body.json
+            probe=$(curl --silent --show-error --max-time 180 --output probe.json --write-out '%{http_code}' \
+              --header "Authorization: Bearer $id_token" \
+              --header "X-Google-Access-Token: $GOOGLE_ACCESS_TOKEN" \
+              --header "Content-Type: application/json" --data @probe-body.json \
+              --request POST "https://${worker}.javier-198.workers.dev/v1/admin/import")
+            perr=$(jq -r '.error // empty' probe.json 2>/dev/null || true)
+            rm -f probe.json probe-body.json
+            if [ "$probe" != 400 ] || [ "$perr" != invalid_humanoid_ids ]; then
+              echo "the ${worker} Worker does not read humanoid_ids (probe HTTP $probe ${perr}); deploy it first. Nothing was imported"; exit 1
+            fi
+            echo "the ${worker} Worker reads humanoid_ids (probe refused the empty selector)"
+          fi
           status=$(curl --silent --show-error --max-time 180 --output result.json --write-out '%{http_code}' \
             --header "Authorization: Bearer $id_token" \
             --header "X-Google-Access-Token: $GOOGLE_ACCESS_TOKEN" \

@@ -91,14 +91,19 @@ None of these blocks publication. Each is shown as such on the page.
 
 The id-selected import adds one Worker release to the minimal sequence, because the Worker serving production today does not accept `humanoid_ids`.
 
-1. PR: CI green, merge. Pages publishes the static history section and record 86's static page; neither depends on D1.
-2. Worker from the merged `main`, deployed to TEST with its current bindings unchanged. `wrangler.toml` is not touched by this PR. Any other pending Worker change on `main` ships with it, so check that first.
+Who does what: Claude owns the code, exact-head CI, the merge and Pages. Codex, after independently accepting the merged source, runs the guarded Worker release (snapshot of the active version, prepare, upload, activate, preserving runtime, assets and bindings) and the scoped import from its local, already established deployment workflow, then verifies independently. Nothing is activated or imported concurrently.
+
+1. PR: CI green on the exact head, merge. Pages publishes the static history section and record 86's static page; neither depends on D1.
+2. Worker from the merged `main`, deployed to TEST with its current bindings unchanged. `wrangler.toml` is not touched by this PR. Re-read the active versions first: any other pending Worker change on `main` ships with it.
 3. `Import private workbook`, target `test`, scope `humanoids-ids`, `humanoid_ids=hum_1duoLD2yt48taF5T`:
+   - the workflow first probes the Worker with a dry run and an empty selector; a Worker that does not answer `400 invalid_humanoid_ids` (one that would ignore the selector) stops the run before the real request;
    - first `dry_run`: expect `changes.humanoids` = 1 changed, 0 added, 0 removed, and `identities` = 0 inserted, 1 updated;
-   - `humanoid_rows[0].fields_changed` must list only the intended public fields;
+   - `humanoid_rows[0].fields_changed` must list only the 13 intended public fields; if normalisation yields more, stop and inspect;
    - then apply.
 4. The same Worker version deployed to production, then the same dry run and apply.
 5. Check `GET /v1/datasets/humanoids` and MCP `get_rows` for Optimus: the 13 fields match the static page, every other row is unchanged, and the snapshot is one value for the whole tab.
+
+The final evidence (merge commit, Pages run, Worker versions, dry-run and apply receipts, API and MCP readback) is recorded in the delivery closeout `WH-OPTIMUS-20261207`, written only after those receipts exist.
 
 What the import does:
 
@@ -110,4 +115,4 @@ What the import does:
 - The identity registry is written only for the selected row (aliases and last_seen).
 - Every row of the tab moves to the new snapshot id, as with every scoped import, because the evidence service refuses a mixed Humanoids snapshot.
 - Graphs, the public projection, company dossiers and other datasets are not touched.
-- A missing or malformed selector stops before any request. There is no whole-tab humanoids scope in the workflow.
+- A missing or malformed selector stops before any request, and a Worker that does not read the selector receives only the dry-run probe. There is no whole-tab humanoids scope in the workflow.

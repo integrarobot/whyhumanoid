@@ -38,7 +38,7 @@ test('isolated TEST schema requests contain only the fixed operation and the cho
 });
 test('a preview cannot target production, another schema, an import or selected workbook rows', () => {
   for (const extra of [{ TARGET: 'production' }, { OPERATION: 'import' }, { OPERATION: 'schema-0012' },
-    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }]) {
+    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }, { HUMANOID_IDS: 'hum_1duoLD2yt48taF5T' }]) {
     const r = run(prepare, extra);
     assert.notEqual(r.status, 0, JSON.stringify(extra));
     assert.equal(r.body, null, JSON.stringify(extra));

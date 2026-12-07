@@ -232,3 +232,47 @@ test('humanoid_ids: the workflow requires ids for humanoids-ids, refuses them el
   assert.ok(!('humanoid_ids' in old.body), 'stocks-humanoids is unchanged');
   assert.equal(run({ SCOPE: 'humanoids', DRY_RUN: 'true' }).status, 1, 'there is still no whole-tab humanoids scope in the workflow');
 });
+
+test('humanoid_ids: the import step sends nothing to a Worker that does not read the selector (probe first)', () => {
+  const lines = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8').split('\n');
+  const at = lines.indexOf('      - name: Import into Cloudflare D1');
+  const runAt = lines.indexOf('        run: |', at);
+  const script = [];
+  for (const line of lines.slice(runAt + 1)) {
+    if (line.trim() && !line.startsWith('          ')) break;
+    script.push(line.slice(10));
+  }
+  // A stub curl: the OIDC request gets a token; an import request is logged and answered as a Worker that reads
+  // humanoid_ids (new) or one that ignores it (old) would answer.
+  const curl = `#!/usr/bin/env bash
+out=; data=; url=
+while [ $# -gt 0 ]; do case "$1" in --output) out="$2"; shift 2;; --data) data="\${2#@}"; shift 2;; --header|--write-out|--max-time|--request) shift 2;; -*) shift;; *) url="$1"; shift;; esac; done
+if [ -z "$out" ]; then echo '{"value":"synthetic-oidc"}'; exit 0; fi
+printf '%s %s\\n' "$url" "$(cat "$data")" >> calls.log
+if [ "$STUB" = new ] && jq -e '.humanoid_ids == []' "$data" > /dev/null; then echo '{"ok":false,"error":"invalid_humanoid_ids"}' > "$out"; printf 400; exit 0; fi
+echo '{"ok":true,"dry_run":true}' > "$out"; printf 200
+`;
+  const run = (STUB, body) => {
+    const dir = mkdtempSync(join(tmpdir(), 'wf-import-'));
+    mkdirSync(join(dir, 'bin'));
+    writeFileSync(join(dir, 'bin', 'curl'), curl, { mode: 0o755 });
+    writeFileSync(join(dir, 'relations-body.json'), JSON.stringify(body));
+    const res = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script.join('\n')], { cwd: dir, encoding: 'utf8', env: {
+      PATH: `${join(dir, 'bin')}:${process.env.PATH}`, STUB, TARGET: 'test', OPERATION: 'import', GOOGLE_ACCESS_TOKEN: 'synthetic-google', PLANNER_PREVIEW: 'false', INTAKE_PREVIEW: 'false',
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'synthetic', ACTIONS_ID_TOKEN_REQUEST_URL: 'https://token.invalid/?x=1' } });
+    const calls = existsSync(join(dir, 'calls.log')) ? readFileSync(join(dir, 'calls.log'), 'utf8').trim().split('\n').map((l) => JSON.parse(l.slice(l.indexOf(' ') + 1))) : [];
+    rmSync(dir, { recursive: true, force: true });
+    return { status: res.status, stdout: res.stdout, calls };
+  };
+  const body = { datasets: ['humanoids'], dry_run: false, humanoid_ids: ['hum_1duoLD2yt48taF5T'] };
+  const fresh = run('new', body);
+  assert.equal(fresh.status, 0, fresh.stdout);
+  assert.deepEqual(fresh.calls, [{ ...body, humanoid_ids: [], dry_run: true }, body], 'probe (empty selector, dry run), then the request as asked');
+  const stale = run('old', body);
+  assert.equal(stale.status, 1);
+  assert.match(stale.stdout, /does not read humanoid_ids/);
+  assert.deepEqual(stale.calls, [{ ...body, humanoid_ids: [], dry_run: true }], 'an older Worker receives only the dry-run probe, never the apply');
+  const other = run('old', { datasets: ['stocks', 'humanoids'], dry_run: true });
+  assert.equal(other.status, 0, other.stdout);
+  assert.equal(other.calls.length, 1, 'other scopes send one request, without a probe');
+});
