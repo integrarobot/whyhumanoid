@@ -10,10 +10,11 @@
 //   node whyhumanoid.mjs rows deployments --limit 5
 //   node whyhumanoid.mjs atlas reports
 //   node whyhumanoid.mjs account
+//   node whyhumanoid.mjs watchlists list    # needs a key with a watchlist grant
 //
 // Output is JSON on stdout. Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const HELP = `Why Humanoid? CLI ${VERSION}
 
 Usage: node whyhumanoid.mjs <command> [options]
@@ -35,6 +36,14 @@ Commands
   offer-changes [--basis recorded|published] [--since YYYY-MM-DD]
                                    New offers, versions and withdrawals (public)
   account                          Your access and subscription state (needs a key)
+  watchlists list | targets <type> [--query text] | show <wl_id>
+             changes <wl_id> [--view since_review|history] [--from d] [--to d] [--limit n] [--cursor c]
+             create --name text --criteria type:value[,type:value] [--match any|all]
+             edit <wl_id> [--name text] [--criteria ...] [--match any|all] [--revision n]
+             review <wl_id> --token wr1... | delete <wl_id>
+                                   Your private watchlists (needs a key with a watchlist grant: read, or write
+                                   for create, edit, review and delete). Types: company, robot, deployment, sector,
+                                   task_category, country. Reading never marks changes reviewed.
 
 Options
   --api <url>     API origin (default https://whyhumanoid-premium.javier-198.workers.dev)
@@ -58,10 +67,12 @@ function parse(argv) {
   return { positional, opts };
 }
 
-async function call(base, path, key) {
-  const response = await fetch(new URL(path, base), { headers: key ? { authorization: `Bearer ${key}` } : {} });
+async function call(base, path, key, { method = 'GET', body: payload } = {}) {
+  const headers = { ...(key ? { authorization: `Bearer ${key}` } : {}), ...(payload !== undefined ? { 'content-type': 'application/json' } : {}) };
+  const response = await fetch(new URL(path, base), { method, headers, body: payload === undefined ? undefined : JSON.stringify(payload) });
   const body = await response.json().catch(() => ({}));
   if (response.status === 401) throw new Error('The API key was refused (unknown, revoked or expired). Create a new one at https://whyhumanoid.com/app/#keys');
+  if (response.status === 403 && /^watchlist_/.test(body.error ?? '')) throw new Error(`${body.detail ?? 'This key has no watchlist access.'} Manage it at https://whyhumanoid.com/app/#keys`);
   if (response.status === 403) throw new Error('This needs an active data subscription: https://whyhumanoid.com/subscribe/');
   if (response.status === 429) throw new Error(`Fair-use limit reached; try again in ${response.headers.get('retry-after') ?? 'a few'} seconds.`);
   if (!response.ok) throw new Error(`The API answered ${response.status} (${body.error ?? 'error'}${body.detail ? `: ${body.detail}` : ''}). Help: javier@integrarobot.com`);
@@ -127,6 +138,42 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
     } else {
       result = await call(api, `${command === 'offers' ? '/v1/offers' : '/v1/offers/changes'}${[...p].length ? `?${p}` : ''}`, key);
     }
+  } else if (command === 'watchlists') {
+    // Private watchlists (7 Dec 2026): the same routes as the web app; the key needs an explicit watchlist grant.
+    if (!key) throw new Error('watchlists needs an API key with a watchlist grant (WHYHUMANOID_API_KEY or --key)');
+    const [sub, id] = args;
+    const wl = (x) => { if (!/^wl_[A-Za-z0-9_-]{6,64}$/.test(x ?? '')) throw new Error(`watchlists ${sub} needs a watchlist id (wl_...)`); return x; };
+    const criteria = (raw) => String(raw ?? '').split(',').map((c) => c.trim()).filter(Boolean).map((c) => {
+      const i = c.indexOf(':');
+      if (i < 1) throw new Error('--criteria is type:value[,type:value], e.g. company:mfr_example,country:Japan');
+      return { type: c.slice(0, i), value: c.slice(i + 1) };
+    });
+    if (sub === 'list' || sub === undefined) result = await call(api, '/v1/watchlists', key);
+    else if (sub === 'targets') {
+      const p = new URLSearchParams({ type: id ?? '' });
+      if (opts.query) p.set('q', opts.query);
+      result = await call(api, `/v1/watchlists/targets?${p}`, key);
+    } else if (sub === 'show') result = await call(api, `/v1/watchlists/${wl(id)}`, key);
+    else if (sub === 'changes') {
+      const p = new URLSearchParams();
+      for (const k of ['view', 'from', 'to', 'limit', 'cursor']) if (opts[k] !== undefined) p.set(k, opts[k]);
+      result = await call(api, `/v1/watchlists/${wl(id)}/changes${[...p].length ? `?${p}` : ''}`, key);
+    } else if (sub === 'create') {
+      if (!opts.name || !opts.criteria) throw new Error('watchlists create needs --name and --criteria');
+      result = await call(api, '/v1/watchlists', key, { method: 'POST', body: { name: opts.name, criteria: criteria(opts.criteria), ...(opts.match ? { match: opts.match } : {}) } });
+    } else if (sub === 'edit') {
+      const b = {};
+      if (opts.name !== undefined) b.name = opts.name;
+      if (opts.match !== undefined) b.match = opts.match;
+      if (opts.criteria !== undefined) b.criteria = criteria(opts.criteria);
+      if (opts.revision !== undefined) b.revision = Number(opts.revision);
+      if (!Object.keys(b).length) throw new Error('watchlists edit needs --name, --criteria or --match');
+      result = await call(api, `/v1/watchlists/${wl(id)}`, key, { method: 'PATCH', body: b });
+    } else if (sub === 'review') {
+      if (!opts.token) throw new Error('watchlists review needs --token, the review_token of a since_review page you read');
+      result = await call(api, `/v1/watchlists/${wl(id)}/review`, key, { method: 'POST', body: { review_token: opts.token } });
+    } else if (sub === 'delete') result = await call(api, `/v1/watchlists/${wl(id)}`, key, { method: 'DELETE' });
+    else throw new Error('watchlists needs list, targets, show, changes, create, edit, review or delete');
   } else if (command === 'account') {
     if (!key) throw new Error('account needs an API key (WHYHUMANOID_API_KEY or --key)');
     result = await call(api, '/v1/me', key);

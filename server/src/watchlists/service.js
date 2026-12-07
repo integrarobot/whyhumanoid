@@ -9,12 +9,12 @@
 // Content: what an item shows follows the reader's catalogue access (accessOf), never the list.
 
 import { HttpError } from '../http.js';
-import { newId } from '../crypto.js';
+import { base64url, hmacSha256Hex, newId, randomToken } from '../crypto.js';
 import { loadHistoryModel } from '../deployments/service.js';
 import { readGraph } from '../relations/store.js';
 import {
-  COVERAGE, CRITERION_LABELS, LIMITS, MATCH_MODES, WatchInputError, buildTargets, decodeCursor, findTargets, followedWithoutHistory,
-  matchEntries, pageLimit, parseReviewToken, summarise, validCriteria, validMatch, validName, windowOf,
+  COVERAGE, CRITERION_LABELS, LIMITS, MATCH_MODES, WatchInputError, buildTargets, findTargets, followedWithoutHistory,
+  checkCursor, matchEntries, pageLimit, parseReviewToken, summarise, validCriteria, validMatch, validName, windowOf,
 } from './model.js';
 
 const missingTable = (e) => /no such table/i.test(String(e?.message ?? e));
@@ -106,6 +106,46 @@ function rowView(r) {
 }
 const asList = (r) => ({ ...r, match: r.match_mode, criteria: JSON.parse(r.criteria_json) });
 
+// ---- Signed review tokens and cursors --------------------------------------------------------------------------------
+// Each list has a private random proof_key (never returned, never logged, deleted with the list). Review tokens and page
+// cursors carry an HMAC over the account, the list, and their exact payload, so a client cannot make up an in-range
+// value, alter one, or reuse one issued for another list. No new secret is needed: the key lives in the list's own row.
+const SIG_LEN = 32;
+const sign = async (row, purpose, payload) => (await hmacSha256Hex(row.proof_key, `${purpose}|${row.account_id}|${row.id}|${payload}`)).slice(0, SIG_LEN);
+const sameText = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+};
+const b64json = (obj) => base64url(new TextEncoder().encode(JSON.stringify(obj)));
+const unb64json = (s) => {
+  try {
+    const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bin, (ch) => ch.charCodeAt(0))));
+  } catch { return undefined; }
+};
+async function signCursor(row, state) {
+  if (!state) return null;
+  const body = b64json(state);
+  return `${body}.${await sign(row, 'cursor', body)}`;
+}
+async function readCursor(row, raw, expect) {
+  if (raw === undefined || raw === null || raw === '') return null;
+  const bad = () => new WatchInputError('invalid_cursor', 'The cursor is not one this server issued for this list, view and window; start again without a cursor.');
+  const m = typeof raw === 'string' && raw.length <= 600 ? /^([A-Za-z0-9_-]{1,560})\.([0-9a-f]{32})$/.exec(raw) : null;
+  if (!m || !sameText(m[2], await sign(row, 'cursor', m[1]))) throw bad();
+  const state = unb64json(m[1]);
+  if (state === undefined) throw bad();
+  return checkCursor(state, expect);
+}
+const reviewPayload = (revision, seq) => `${revision}.${seq}`;
+async function signReview(row, seq) {
+  if (seq === null || seq === undefined) return null;
+  const payload = reviewPayload(Number(row.revision), seq);
+  return `wr2.${payload}.${await sign(row, 'review', payload)}`;
+}
+
 async function ownRows(db, accountId) {
   try {
     return (await db.prepare('SELECT * FROM watchlists WHERE account_id = ? ORDER BY created_at, id').bind(accountId).all()).results ?? [];
@@ -149,8 +189,8 @@ export async function createWatchlist(db, account, body, { scope, now }) {
   if (existing.length >= LIMITS.lists) throw Object.assign(new HttpError(409, 'watchlist_limit_reached'), { body: { detail: `An account keeps at most ${LIMITS.lists} watchlists.` } });
   const { maxSeq } = await syncLedger(db, ctx.model, now);
   const id = newId('wl');
-  await db.prepare('INSERT INTO watchlists (id, account_id, name, match_mode, criteria_json, revision, baseline_seq, reviewed_seq, reviewed_at, reviewed_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 1, ?, ?, NULL, NULL, ?, ?)')
-    .bind(id, account.accountId, name, match, JSON.stringify(criteria), maxSeq, maxSeq, now, now).run();
+  await db.prepare('INSERT INTO watchlists (id, account_id, name, match_mode, criteria_json, revision, baseline_seq, reviewed_seq, reviewed_at, reviewed_by, created_at, updated_at, proof_key) VALUES (?, ?, ?, ?, ?, 1, ?, ?, NULL, NULL, ?, ?, ?)')
+    .bind(id, account.accountId, name, match, JSON.stringify(criteria), maxSeq, maxSeq, now, now, randomToken('', 32)).run();
   return getWatchlist(db, account, id, { scope, now });
 }
 
@@ -198,13 +238,17 @@ export async function watchlistChanges(db, account, id, params, { scope, now }) 
     if (view === 'since_review' && (p.from || p.to)) throw new WatchInputError('invalid_window', 'from and to apply to the history view only; since_review lists every unread change');
     window = windowOf({ from: p.from, to: p.to }, today);
     limit = pageLimit(p.limit);
-    cursor = decodeCursor(p.cursor, { view, revision: Number(row.revision), window });
   } catch (e) { throw inputError(e); }
   const ctx = await loadContext(db, scope);
+  try {
+    cursor = await readCursor(row, p.cursor, { view, revision: Number(row.revision), window, snapshot: ctx.snapshot ?? null });
+  } catch (e) { throw inputError(e); }
   const { seqOf } = await syncLedger(db, ctx.model, now);
   const list = asList(row);
   const matched = matchEntries(ctx.model, list, ctx.targets);
-  const body = summarise({ matched, seqOf, watchlist: list, scope, view, window, limit, cursor, today });
+  const body = summarise({ matched, seqOf, watchlist: list, scope, view, window, limit, cursor, today, snapshot: ctx.snapshot ?? null });
+  body.next_cursor = await signCursor(row, body.next_cursor);
+  body.review_token = await signReview(row, body.review_token);
   return {
     watchlist: rowView(row),
     ...body,
@@ -219,6 +263,9 @@ export async function markReviewed(db, account, id, body, { now, scope }) {
   const row = await ownRow(db, account.accountId, id);
   let token;
   try { token = parseReviewToken(body?.review_token); } catch (e) { throw inputError(e); }
+  // Only a token this server signed for this account and list counts: a made-up, altered or other list's token is
+  // refused before anything else, whatever its numbers.
+  if (!sameText(token.sig, await sign(row, 'review', reviewPayload(token.revision, token.seq)))) throw inputError(new WatchInputError('invalid_review_token', 'review_token is not one this server issued for this watchlist'));
   if (token.revision !== Number(row.revision)) throw Object.assign(new HttpError(409, 'review_token_stale'), { body: { detail: 'The list criteria changed after this page was read. Read the since_review view again before marking it reviewed.', revision: Number(row.revision) } });
   const max = (await db.prepare('SELECT COALESCE(MAX(seq), 0) AS m FROM watch_event_ledger').first())?.m ?? 0;
   if (token.seq > Number(max)) throw inputError(new WatchInputError('invalid_review_token', 'review_token is not one this server issued'));

@@ -292,7 +292,7 @@ test('new publications, pagination, review tokens and concurrent clients: nothin
   assert.equal(replay.body.already_reviewed, true);
   assert.equal(replay.body.watchlist.counts.since_review, 2);
   // A forged token beyond the ledger is refused.
-  assert.equal((await ctx.call('POST', `/v1/watchlists/${w.id}/review`, { token: session, body: { review_token: 'wr1.1.99999' } })).status, 400);
+  assert.equal((await ctx.call('POST', `/v1/watchlists/${w.id}/review`, { token: session, body: { review_token: `wr2.1.99999.${'a'.repeat(32)}` } })).status, 400);
   const last = (await changes(ctx, session, w.id, '?limit=50')).body;
   await ctx.call('POST', `/v1/watchlists/${w.id}/review`, { token: session, body: { review_token: last.review_token } });
   assert.deepEqual((await changes(ctx, session, w.id)).body.items, []);
@@ -300,6 +300,91 @@ test('new publications, pagination, review tokens and concurrent clients: nothin
   const w2 = (await create(ctx, session, { name: 'Later', criteria: [{ type: 'company', value: companyId }] })).body.watchlist;
   assert.equal(w2.counts.since_review, 0, 'a new list starts at the current baseline');
   assert.equal(w2.counts.matched, 8);
+});
+
+test('review proofs are signed for one account, list, revision and page: forged, altered, cross-list and unissued tokens are refused', async () => {
+  const ctx = await world();
+  const { session, accountId } = await signIn(ctx);
+  const a = (await create(ctx, session, { name: 'A', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  const b = (await create(ctx, session, { name: 'B', criteria: [{ type: 'company', value: companyId }] })).body.watchlist;
+  await publish(ctx, [4, 5, 6]);
+  const review = (id, token) => ctx.call('POST', `/v1/watchlists/${id}/review`, { token: session, body: { review_token: token } }).then(body);
+  const seqOf = async (id) => Number((await ctx.db.prepare('SELECT reviewed_seq FROM watchlists WHERE id = ?').bind(id).first()).reviewed_seq);
+  await changes(ctx, session, b.id); // the ledger records new publications when they are first served
+  const before = await seqOf(b.id);
+  const max = Number((await ctx.db.prepare('SELECT MAX(seq) AS m FROM watch_event_ledger').first()).m);
+  assert.ok(max > before);
+  // Never-read, in-range values in every form: the old plain form, a made-up signature, and a list inserted directly.
+  for (const forged of [`wr1.1.${max}`, `wr2.1.${max}.${'0'.repeat(32)}`, `wr2.1.${max}.${'f'.repeat(32)}`]) {
+    const r = await review(b.id, forged);
+    assert.equal(r.status, 400, forged);
+    assert.equal(r.body.error, 'invalid_review_token');
+  }
+  await ctx.db.prepare("INSERT INTO watchlists (id, account_id, name, match_mode, criteria_json, revision, baseline_seq, reviewed_seq, reviewed_at, reviewed_by, created_at, updated_at, proof_key) VALUES ('wl_fxdirect01', ?, 'Direct', 'any', ?, 1, 0, 0, NULL, NULL, ?, ?, 'fx-proof-key')")
+    .bind(accountId, JSON.stringify([{ type: 'deployment', value: 'dep_fx_alpha', label: 'x' }]), ctx.now(), ctx.now()).run();
+  assert.equal((await review('wl_fxdirect01', `wr1.1.${max}`)).status, 400);
+  assert.equal(await seqOf('wl_fxdirect01'), 0);
+  // A genuine token of list A (same account, same revision) does not review list B.
+  const pa = (await changes(ctx, session, a.id, '?limit=1')).body;
+  assert.match(pa.review_token, /^wr2\.1\.\d+\.[0-9a-f]{32}$/);
+  const cross = await review(b.id, pa.review_token);
+  assert.equal(cross.status, 400);
+  assert.equal(await seqOf(b.id), before, 'nothing on list B moved');
+  // Altering the page cutoff or the revision of a genuine token breaks its signature.
+  const [, rev, seq, sig] = pa.review_token.split('.');
+  assert.equal((await review(a.id, `wr2.${rev}.${Number(seq) + 2}.${sig}`)).status, 400);
+  assert.equal((await review(a.id, `wr2.${Number(rev) + 1}.${seq}.${sig}`)).status, 400);
+  assert.equal(await seqOf(a.id), Number((await ctx.db.prepare('SELECT baseline_seq FROM watchlists WHERE id = ?').bind(a.id).first()).baseline_seq));
+  // The genuine token works, and retrying it is idempotent.
+  const ok = await review(a.id, pa.review_token);
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.reviewed, true);
+  const again = await review(a.id, pa.review_token);
+  assert.equal(again.status, 200);
+  assert.equal(again.body.already_reviewed, true);
+  assert.equal(again.body.watchlist.counts.since_review, 2, 'off-page items stay unread');
+  // A deleted and recreated list never accepts the old list's token.
+  await ctx.call('DELETE', `/v1/watchlists/${b.id}`, { token: session });
+  const pb = (await create(ctx, session, { name: 'B2', criteria: [{ type: 'deployment', value: 'dep_fx_alpha' }] })).body.watchlist;
+  assert.equal((await review(pb.id, pa.review_token)).status, 400);
+});
+
+test('cursors are signed and fully checked: malformed, altered, cross-list and stale-snapshot cursors are bounded refusals, never 500', async () => {
+  const ctx = await world();
+  const { session } = await signIn(ctx);
+  const a = (await create(ctx, session, { name: 'A', criteria: [{ type: 'company', value: companyId }] })).body.watchlist;
+  const b = (await create(ctx, session, { name: 'B', criteria: [{ type: 'company', value: companyId }] })).body.watchlist;
+  const page = (await changes(ctx, session, a.id, '?view=history&limit=1')).body;
+  assert.match(page.next_cursor, /^[A-Za-z0-9_-]+\.[0-9a-f]{32}$/);
+  assert.equal((await changes(ctx, session, a.id, `?view=history&limit=1&cursor=${page.next_cursor}`)).status, 200);
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const [payload, sig] = page.next_cursor.split('.');
+  const state = JSON.parse(Buffer.from(payload, 'base64url').toString());
+  const tries = [
+    b64({ v: 'history', r: 1, f: null, t: null, k: null }),
+    b64({ v: 'history', r: 1, f: null, t: null }),
+    `${b64({ v: 'history', r: 1, f: null, t: null, k: null })}.${sig}`,
+    `${b64({ ...state, k: null })}.${sig}`,
+    `${b64({ ...state, k: { ...state.k, id: 'du_zzzzzzzzzzzz' } })}.${sig}`,
+    `${payload}.${'0'.repeat(32)}`,
+    `${payload}x.${sig}`,
+    'not-a-cursor',
+    `${'A'.repeat(700)}`,
+  ];
+  for (const c of tries) {
+    const r = await changes(ctx, session, a.id, `?view=history&limit=1&cursor=${encodeURIComponent(c)}`);
+    assert.equal(r.status, 400, c);
+    assert.equal(r.body.error, 'invalid_cursor', c);
+  }
+  // Another list with the same revision and criteria cannot use A's cursor; nor can another view or window.
+  assert.equal((await changes(ctx, session, b.id, `?view=history&limit=1&cursor=${page.next_cursor}`)).status, 400);
+  assert.equal((await changes(ctx, session, a.id, `?view=history&from=2024&limit=1&cursor=${page.next_cursor}`)).status, 400);
+  assert.equal((await changes(ctx, session, a.id, `?limit=1&cursor=${page.next_cursor}`)).status, 400);
+  // A new import changes the published history: an earlier history cursor is refused rather than mixing snapshots.
+  await publish(ctx, [4]);
+  const moved = await changes(ctx, session, a.id, `?view=history&limit=1&cursor=${page.next_cursor}`);
+  assert.equal(moved.status, 409);
+  assert.equal(moved.body.error, 'snapshot_changed');
 });
 
 test('filter edits: the rule revision invalidates tokens and cursors, keeps the boundary; a rename changes nothing else', async () => {

@@ -92,6 +92,15 @@ curl -fsS 'https://whyhumanoid-premium.javier-198.workers.dev/v1/offers/changes?
 
 MCP: `find_offers`, `get_offer`, `compare_offers` and `offer_changes`, the same deterministic service; `get_atlas` with `{"name":"commercial-offers"}` returns the whole snapshot with its `content_sha256`. Parameters are strict: an unknown one is an error. `compare_offers` returns technical fit, commercial eligibility, validity at `as_of` and economics separately. `supplier_charges.subtotal` is what the provider bills, shown only when `charge_comparability` holds (task supplied and matching, complete charges, one currency and tax basis, known minimum commitments, same acceptance units, valid offers). What the customer keeps doing is listed in `customer_retained_costs` as not modelled, never zero; `total_customer_cost` is always `null` and `decision_comparability` always false in this version. There is no ranking and no winner. Tasks are reviewed task ids (`task_<slug>_v<n>`); different ids are different tasks. A connected client that cached its tool list before these tools existed must refresh it (reconnect or call tools/list); the server lists them for everyone.
 
+## Watchlists
+
+Private, account-owned lists that follow companies, catalogue robot models, Deployments cases, sectors, task categories and deployment countries (`match` any or all), with a source-linked summary of matching changes. Coverage: reviewed Deployments case history milestones only; other pages are not tracked yet. An API key has no watchlist access until the owner grants `read` or `write` under [API keys](https://whyhumanoid.com/app/#keys); OAuth connections ask for `watchlists:read` or `watchlists:write`. MCP tools: `list_watchlists`, `find_watch_targets`, `get_watchlist_changes`, and with write access `create_watchlist`, `update_watchlist`, `mark_watchlist_reviewed` and `delete_watchlist`. Reading never marks changes reviewed: review with the `review_token` of a `since_review` page, which covers that page and earlier ones only. Changes published before a list existed, and historical backfill, are history, never new.
+
+```sh
+curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' 'https://whyhumanoid-premium.javier-198.workers.dev/v1/watchlists'
+curl -fsS -H 'Authorization: Bearer YOUR_API_KEY' 'https://whyhumanoid-premium.javier-198.workers.dev/v1/watchlists/targets?type=company&q=agility'
+```
+
 ## Attribute verification
 
 The public `/v1/verification` endpoint describes Verification Standard v1.0. Add `?entity=<canonical-humanoid-slug>` for a robot's structured attributes and append-only history. Optional `valid_at=YYYY-MM-DD` and `known_at=YYYY-MM-DD` distinguish the specification period from the information recorded by that date. Unknown effective dates are not backdated. Each metric includes `verification_tier`, `verified_at`, `conditions` and `freshness`; the response adds `comparison_caveats`. The whole profile remains `Pending_Audit`. V1 records a manufacturer claim, V2 documents a scoped attribute, and V3/V4 require the independent evidence in [the standard](https://whyhumanoid.com/method/#verification-standard).
@@ -109,6 +118,6 @@ node whyhumanoid.mjs rows humanoids --query Atlas --limit 10
 
 ## Subscriber access
 
-Create an API key in [Agent access](https://whyhumanoid.com/app/#keys). Send it as `Authorization: Bearer YOUR_API_KEY` to the API or MCP server, or set `WHYHUMANOID_API_KEY` for the CLI. Rates are 60 requests per minute and 5,000 per day per key. Follow `Retry-After` if you receive HTTP 429. The MCP tools are read-only.
+Create an API key in [Agent access](https://whyhumanoid.com/app/#keys). Send it as `Authorization: Bearer YOUR_API_KEY` to the API or MCP server, or set `WHYHUMANOID_API_KEY` for the CLI. Rates are 60 requests per minute and 5,000 per day per key. Follow `Retry-After` if you receive HTTP 429. Catalogue tools are read-only; private Planner and watchlist tools appear only with the grants you give.
 
 [Catalogue index](https://whyhumanoid.com/llms.txt) · [Atlas in Markdown](https://whyhumanoid.com/robots/atlas.md) · [Method](https://whyhumanoid.com/method/) · [Terms](https://whyhumanoid.com/terms/)

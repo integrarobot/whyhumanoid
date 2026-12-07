@@ -278,28 +278,39 @@ export function inWindow(entry, w) {
   return null;
 }
 
-const enc = (obj) => btoa(JSON.stringify(obj)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const dec = (s) => {
-  if (typeof s !== 'string' || s.length > 600 || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
-  try { return JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; }
-};
-export const encodeCursor = enc;
-// A cursor belongs to one list revision, one view and one window; anything else is refused, so a page never mixes two
-// matching rules.
-export function decodeCursor(raw, { view, revision, window }) {
-  if (raw === undefined || raw === null || raw === '') return null;
-  const c = dec(raw);
-  if (!c || c.v !== view || (view === 'history' && (c.f !== window.from || c.t !== window.to))) fail('invalid_cursor', 'The cursor does not belong to this view and window; start again without a cursor.');
+// Cursors and review tokens are signed by the service with a private per-list key (service.js); the model only builds
+// and checks their payloads. A payload is accepted only with the exact shape issued here.
+const SEQ = (n) => Number.isSafeInteger(n) && n >= 0;
+const KEY_TEXT = (v, max) => typeof v === 'string' && v.length <= max;
+// cursor payload: { v, r, s } (since_review) or { v, r, f, t, n, k: { d, s, t, id } } (history; n is the snapshot).
+export function cursorState({ view, revision, seq, window, snapshot, key }) {
+  return view === 'since_review' ? { v: view, r: revision, s: seq } : { v: view, r: revision, f: window.from, t: window.to, n: snapshot ?? null, k: key };
+}
+const bad = () => fail('invalid_cursor', 'The cursor is not one this server issued for this list, view and window; start again without a cursor.');
+// c: the verified payload. Anything not exactly issued for this list, view, window and revision is refused, so a page
+// never mixes two matching rules or two catalogue snapshots.
+export function checkCursor(c, { view, revision, window, snapshot }) {
+  if (!c || typeof c !== 'object' || Array.isArray(c) || c.v !== view || !Number.isSafeInteger(c.r) || c.r < 1) bad();
+  const keys = Object.keys(c).sort().join(',');
+  if (view === 'since_review') {
+    if (keys !== 'r,s,v' || !SEQ(c.s)) bad();
+  } else {
+    if (keys !== 'f,k,n,r,t,v' || c.f !== window.from || c.t !== window.to || !(c.n === null || KEY_TEXT(c.n, 200))) bad();
+    const k = c.k;
+    if (!k || typeof k !== 'object' || Array.isArray(k) || Object.keys(k).sort().join(',') !== 'd,id,s,t' || (k.d !== 0 && k.d !== 1)
+      || !KEY_TEXT(k.s, 10) || !KEY_TEXT(k.t, 10) || !KEY_TEXT(k.id, 100) || !k.id) bad();
+  }
   if (c.r !== revision) fail('watchlist_changed', 'The watchlist criteria changed since this page; start again without a cursor.', 409);
+  if (view === 'history' && c.n !== (snapshot ?? null)) fail('snapshot_changed', 'The published Deployments history changed since this page; start again without a cursor.', 409);
   return c;
 }
 
-// Review tokens: "wr1.<revision>.<seq>". Issued only by a since_review page (the sequence of its last item).
-export const reviewToken = (revision, seq) => `wr1.${revision}.${seq}`;
+// Review token: "wr2.<revision>.<seq>.<signature>", issued only by a since_review page for the sequence of its last
+// item. parseReviewToken checks the form; the service checks the signature for this account, list and revision.
 export function parseReviewToken(raw) {
-  const m = /^wr1\.(\d{1,9})\.(\d{1,12})$/.exec(typeof raw === 'string' ? raw : '');
-  if (!m) fail('invalid_review_token', 'review_token is the value returned by a since_review page');
-  return { revision: Number(m[1]), seq: Number(m[2]) };
+  const m = /^wr2\.(\d{1,9})\.(\d{1,15})\.([0-9a-f]{32})$/.exec(typeof raw === 'string' ? raw : '');
+  if (!m || !SEQ(Number(m[2]))) fail('invalid_review_token', 'review_token is the value returned by a since_review page');
+  return { revision: Number(m[1]), seq: Number(m[2]), sig: m[3] };
 }
 
 export function pageLimit(raw) {
@@ -314,7 +325,7 @@ export function pageLimit(raw) {
 
 // matched: matchEntries output. seqOf: Map update_id -> ledger sequence (product updates only). watchlist: the stored
 // list ({ revision, reviewed_seq, ... }). Returns the response body without the watchlist header.
-export function summarise({ matched, seqOf, watchlist, scope, view, window, limit, cursor, today }) {
+export function summarise({ matched, seqOf, watchlist, scope, view, window, limit, cursor, today, snapshot }) {
   const reviewed = Number(watchlist.reviewed_seq ?? 0);
   const unread = matched.filter((m) => seqOf.has(m.entry.update_id) && seqOf.get(m.entry.update_id) > reviewed)
     .map((m) => ({ ...m, seq: seqOf.get(m.entry.update_id) }))
@@ -329,15 +340,15 @@ export function summarise({ matched, seqOf, watchlist, scope, view, window, limi
     const rest = unread.filter((m) => m.seq > after);
     const page = rest.slice(0, limit);
     items = page.map((m) => itemOf(m, { scope, seq: m.seq, reviewedSeq: reviewed }));
-    if (page.length) token = reviewToken(watchlist.revision, page.at(-1).seq);
-    if (rest.length > limit) next = encodeCursor({ v: view, r: watchlist.revision, s: page.at(-1).seq });
+    if (page.length) token = page.at(-1).seq;
+    if (rest.length > limit) next = cursorState({ view, revision: watchlist.revision, seq: page.at(-1).seq });
   } else {
     const inside = matched.map((m) => ({ ...m, w: inWindow(m.entry, window), k: histKey(m.entry) })).filter((m) => m.w).sort((a, b) => histCompare(a.k, b.k));
     total = inside.length;
     const rest = cursor ? inside.filter((m) => histCompare(m.k, cursor.k) > 0) : inside;
     const page = rest.slice(0, limit);
     items = page.map((m) => ({ ...itemOf(m, { scope, seq: seqOf.get(m.entry.update_id) ?? null, reviewedSeq: reviewed }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
-    if (rest.length > limit) next = encodeCursor({ v: view, r: watchlist.revision, f: window.from, t: window.to, k: page.at(-1).k });
+    if (rest.length > limit) next = cursorState({ view, revision: watchlist.revision, window, snapshot, key: page.at(-1).k });
   }
   const span = window.from || window.to ? `source dates ${window.from ?? 'from the earliest'} to ${window.to ?? today}` : `all source dates up to ${today}`;
   const empty = view === 'since_review'

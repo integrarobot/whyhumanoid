@@ -4,7 +4,8 @@
 --
 -- One list per row, owned by one account. criteria_json is the validated list of { type, value, label }. revision
 -- changes only when the criteria or the match mode change (a rename keeps it), so review tokens and page cursors of an
--- earlier rule are refused. reviewed_seq is the explicit review boundary: a position in watch_event_ledger.
+-- earlier rule are refused. reviewed_seq is the explicit review boundary: a position in watch_event_ledger. proof_key is
+-- the list's private random key that signs its review tokens and page cursors; it is never returned and dies with the list.
 CREATE TABLE IF NOT EXISTS watchlists (
   id TEXT PRIMARY KEY,
   account_id TEXT NOT NULL REFERENCES accounts(id),
@@ -17,7 +18,8 @@ CREATE TABLE IF NOT EXISTS watchlists (
   reviewed_at INTEGER,
   reviewed_by TEXT,
   created_at INTEGER NOT NULL,
-  updated_at INTEGER NOT NULL
+  updated_at INTEGER NOT NULL,
+  proof_key TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS watchlists_account ON watchlists (account_id, created_at);
