@@ -68,6 +68,8 @@ jobs:
         run: node --no-warnings tools/export-integrator-evidence.mjs --check && node tools/export-integrators.mjs --check && node --no-warnings --test tools/test-integrators.mjs tools/test-integrator-evidence.mjs
       - name: Integrator decision method and non-compensable rules
         run: node --no-warnings tools/integrator-decision.mjs --check && node --no-warnings --test tools/test-integrator-decision.mjs
+      - name: Integrator evidence review covers every provider and criterion, cites exact current excerpts, is not stale and has no scores
+        run: node --no-warnings tools/integrator-assessments.mjs --check && node --no-warnings --test tools/test-integrator-assessments.mjs
       - name: Software tab accepted in its legacy A:F and enriched A:W forms; enrichment block validated by exact identity; snapshot current
         run: node --no-warnings tools/export-software.mjs --check && node --no-warnings --test tools/test-software.mjs
       - name: Evolution charts are the build of the public snapshots and the reviewed dates, values match their sources

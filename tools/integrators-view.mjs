@@ -384,7 +384,7 @@ const PROFILE_BLOCKS = [
   ['Record', ['catalog_status', 'selection_basis', 'source_dates', 'reviewed_at', 'provider_id']],
 ];
 
-export function renderIntegratorProfile(p, atlas, { companyPath, casePath, robotPath, makerPath }) {
+export function renderIntegratorProfile(p, atlas, { companyPath, casePath, robotPath, makerPath, assessmentHtml = '' }) {
   const label = (f) => atlas.vocab.fields.find((x) => x.id === f)?.label ?? f;
   const g = atlas.groups.find((x) => x.id === p.group);
   const st = atlas.statuses.find((s) => s.id === p.status);
@@ -419,7 +419,7 @@ ${byService.map((sv) => `<h4>${esc(sv)}</h4><ul class="caps">${e.caps.filter((c)
 <p class="note">${p.status === 'humanoid' ? `${esc(st.note)} ` : ''}${esc(g?.explanation ?? '')}${p.status !== 'humanoid' ? ` ${esc(st.note)}` : ''} Evidence stage as recorded: “${esc(p.fields.evidence_stage)}”.</p>
 <p>${esc(p.fields.description)}</p>
 ${blocks}
-${[capHtml, projHtml, dossierBlock, sw].filter(Boolean).join('\n')}
+${[capHtml, projHtml, dossierBlock, assessmentHtml, sw].filter(Boolean).join('\n')}
 <h3>Sources for this profile</h3>
 <ul class="sources">${p.sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>
 <p class="key">Website: ${ext(p.url)}. Contact the provider through its public website. Values as recorded in the <a href="/integrators/">Integrators</a> category, reviewed ${esc(p.fields.reviewed_at)}; claims as stated by the sources, not independently verified. <a href="/integrators/#${esc(providerAnchor(p.id))}">Compare with other providers</a>.</p>

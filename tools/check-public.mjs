@@ -94,7 +94,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -251,6 +251,17 @@ for (const problem of dataSnapshotProblems(JSON.parse(read('data/datasets/atlas.
   const blank = JSON.parse(read('data/integrators/decision-worksheet.json'));
   if (JSON.stringify(blank) !== JSON.stringify(newWorksheet(method, method.updated_at))) fail('data/integrators/decision-worksheet.json', 'not the empty generated worksheet');
   if (blank.providers.length || blank.must_have.length || Object.entries(blank.scope).some(([k, v]) => k !== 'stage' && v !== '')) fail('data/integrators/decision-worksheet.json', 'holds project answers');
+}
+// Integrator evidence review (7 Dec 2026): exactly what the reviewed interpretation produces from the current public
+// corpus (tools/integrator-assessments.mjs, stale or unsupported excerpts fail), with the strict public shape.
+{
+  const ia = await import('./integrator-assessments.mjs');
+  const src = ia.loadSources();
+  const { problems, out } = ia.buildAssessments(JSON.parse(read(ia.REVIEW)), src);
+  for (const problem of problems) fail(ia.REVIEW, problem);
+  const committed = JSON.parse(read(ia.OUT));
+  if (out && JSON.stringify(out) !== JSON.stringify(committed)) fail(ia.OUT, 'not the export of the current review and sources');
+  for (const problem of ia.exportSchemaProblems(committed, src)) fail(ia.OUT, problem);
 }
 const { evidenceSnapshotProblems } = await import('../server/src/integrators/evidence.js');
 const integratorIds = JSON.parse(read('data/preview/integrators.json')).rows.map((r) => r.provider_id);
