@@ -52,6 +52,7 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
+import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
@@ -204,11 +205,34 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }
   }
 
+  async function evaluationRoute(request, now, run) {
+    if (request.headers.has('authorization')) await requireAuth(request, now);
+    try {
+      return json(200, await run(), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    } catch (e) {
+      if (e instanceof EvaluationInputError || e instanceof OfferInputError) return json(e.code === 'not_found' ? 404 : 400, { error: e.code, detail: e.detail ?? null });
+      throw e;
+    }
+  }
+
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, { id: 'evaluated-configurations', title: 'Benchmark protocols, evaluated configurations and source contrasts', access: 'public', path: CONFIGURATIONS_API_PATH, collections: ['protocols', 'configurations', 'comparisons', 'results'], parameters: ['benchmark', 'protocol', 'configuration', 'result'], compare: COMPARE_API_PATH }, { id: 'benchmark-evidence-events', title: 'Published changes to benchmark evidence', access: 'public', path: EVENTS_API_PATH, collections: ['milestones'], parameters: ['benchmark'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
+    // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the validated public snapshot, one optional filter; comparisons
+    // explain whether two results may be compared and never rank or attribute a cause the source does not isolate.
+    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => queryEvaluations(await readEvaluations(fetchPublic), singleParams(url)))],
+    ['GET', new RegExp(`^${COMPARE_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
+      const p = singleParams(url);
+      if (Object.keys(p).some((k) => !['a', 'b'].includes(k))) throw new EvaluationInputError('unsupported_parameter', 'use a and b (result ids)');
+      return compareEvaluations(await readEvaluations(fetchPublic), p.a, p.b);
+    })],
+    ['GET', new RegExp(`^${EVENTS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
+      const p = singleParams(url);
+      if (Object.keys(p).some((k) => k !== 'benchmark')) throw new EvaluationInputError('unsupported_parameter', 'use benchmark');
+      return queryEvents(await readEvidenceEvents(fetchPublic), p);
+    })],
     ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
       if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');

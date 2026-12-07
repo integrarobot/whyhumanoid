@@ -3,8 +3,8 @@
  "title": "Evaluated configurations",
  "note": "Protocol lineage, evaluated configurations and source-documented comparisons for selected benchmarks. Results are source-reported and not replicated by Why Humanoid?. Compare only within one protocol, comparability group and measure kind; a difference is described, not attributed to a factor unless the source isolates that factor; nothing here transfers to another robot, establishes industrial readiness or ranks models.",
  "snapshot": {
-  "exported_at": "2026-12-07T18:00:00.000Z",
-  "built_at": "2026-12-07T17:44:23.121Z",
+  "exported_at": "2026-12-07T19:00:00.000Z",
+  "built_at": "2026-12-07T17:48:58.536Z",
   "atlas_exported_at": "2026-12-07T06:31:05.291Z"
  },
  "vocabulary": {
@@ -208,9 +208,9 @@
    "saturation": null,
    "source_url": "https://robodojo-benchmark.com/leaderboard",
    "source_locator": "Official leaderboard; Overview; Simulation Benchmark; Real-world Benchmark",
-   "source_publication_date": "2026-11-29",
+   "source_publication_date": null,
    "checked_at": "2026-11-30",
-   "limitations": "Simulation and remote real-robot tracks are separate; scores are not interchangeable between them. Models with public integrity warnings are excluded from the atlas comparisons."
+   "limitations": "Simulation and remote real-robot tracks are separate; scores are not interchangeable between them. The leaderboard snapshot date is not a source publication or trial date. Preserve source integrity warnings and the scope of each observation."
   },
   {
    "id": "bp-robodojo-rc-tier1",
@@ -476,13 +476,13 @@
      "label": "Robot or embodiment",
      "basis": "source_stated",
      "value": "Two I2RT YAM arms (bimanual tabletop setup; not a humanoid)",
-     "locator": "Agent results; agent footnotes"
+     "locator": "Agent prompt: What is here, Arms"
     },
     "end_effectors": {
      "label": "Hands or grippers",
      "basis": "source_stated",
      "value": "Grippers",
-     "locator": "Agent results; agent footnotes"
+     "locator": "Agent prompt: You control rig, each with a gripper"
     },
     "sensors": {
      "label": "Sensors and views",
@@ -510,15 +510,15 @@
     },
     "tools_controller": {
      "label": "Tools and controller",
-     "basis": "not_established",
-     "value": null,
-     "missing_reason": "The control tools exposed to the agent are not itemised in the selected rows."
+     "basis": "source_stated",
+     "value": "Use the i2rt Python driver directly for arm and gripper commands; write and run code; Inspect Robots and existing run scripts are prohibited.",
+     "locator": "Agent prompt: Use the i2rt Python driver directly; Write and run whatever code you need"
     },
     "adaptation_practice": {
      "label": "Adaptation, training or practice",
-     "basis": "source_stated",
-     "value": "No task-specific fine-tuning described; independent attempts",
-     "locator": "Agent prompt; Caveats"
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The source does not establish training history or a complete adaptation protocol. The prompt allows coding during a trial; Caveats discuss future multiple trials within the same context."
     },
     "time_budget": {
      "label": "Time budget",
@@ -571,13 +571,13 @@
      "label": "Robot or embodiment",
      "basis": "source_stated",
      "value": "Two I2RT YAM arms (bimanual tabletop setup; not a humanoid)",
-     "locator": "Agent results; agent footnotes"
+     "locator": "Agent prompt: What is here, Arms"
     },
     "end_effectors": {
      "label": "Hands or grippers",
      "basis": "source_stated",
      "value": "Grippers",
-     "locator": "Agent results; agent footnotes"
+     "locator": "Agent prompt: You control rig, each with a gripper"
     },
     "sensors": {
      "label": "Sensors and views",
@@ -605,15 +605,15 @@
     },
     "tools_controller": {
      "label": "Tools and controller",
-     "basis": "not_established",
-     "value": null,
-     "missing_reason": "The control tools exposed to the agent are not itemised in the selected rows."
+     "basis": "source_stated",
+     "value": "Use the i2rt Python driver directly for arm and gripper commands; write and run code; Inspect Robots and existing run scripts are prohibited.",
+     "locator": "Agent prompt: Use the i2rt Python driver directly; Write and run whatever code you need"
     },
     "adaptation_practice": {
      "label": "Adaptation, training or practice",
-     "basis": "source_stated",
-     "value": "No task-specific fine-tuning described; independent attempts",
-     "locator": "Agent prompt; Caveats"
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The source does not establish training history or a complete adaptation protocol. The prompt allows coding during a trial; Caveats discuss future multiple trials within the same context."
     },
     "time_budget": {
      "label": "Time budget",
@@ -672,10 +672,12 @@
    ],
    "unknown_factors": [
     "robot_embodiment",
+    "end_effectors",
+    "sensors",
     "reasoning_settings",
+    "adaptation_practice",
     "time_budget",
-    "model_call_budget",
-    "adaptation_practice"
+    "model_call_budget"
    ],
    "isolation": "not_isolated",
    "isolation_label": "Several factors change; the source does not isolate one",

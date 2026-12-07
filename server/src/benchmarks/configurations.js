@@ -68,7 +68,13 @@ const ID = { protocol: /^bp-[a-z0-9]+(-[a-z0-9]+)*$/, configuration: /^cfg-[a-z0
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const PRIVATE_LINK = /docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\//i;
 const httpsUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && !PRIVATE_LINK.test(v) && !/\s/.test(v); } catch { return false; } };
-const validDate = (s) => typeof s === 'string' && DATE.test(s) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+// A calendar date that exists. Malformed or impossible dates (2026-99-99, 2026-02-30) are a validation problem, never a throw.
+export const validDate = (s) => {
+  if (typeof s !== 'string' || !DATE.test(s)) return false;
+  const t = Date.parse(`${s}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s;
+};
+const validMonth = (s) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
 const text = (v) => (v === null || v === undefined ? '' : String(v).trim());
 const orNull = (v) => text(v) || null;
 const MARKUP = /[<>]/;
@@ -234,7 +240,7 @@ export function configurationProblems({ protocols, configurations, comparisons }
     const rp = text(c.run_date_precision);
     if (rd) {
       if (!['day', 'month', 'year'].includes(rp)) problems.push(`${at}: RUN_DATE_PRECISION must be day, month or year`);
-      else if (!(rp === 'day' ? validDate(rd) : rp === 'month' ? /^\d{4}-\d{2}$/.test(rd) : /^\d{4}$/.test(rd))) problems.push(`${at}: RUN_DATE does not match its precision`);
+      else if (!(rp === 'day' ? validDate(rd) : rp === 'month' ? validMonth(rd) : /^\d{4}$/.test(rd))) problems.push(`${at}: RUN_DATE does not match its precision`);
     } else if (rp) problems.push(`${at}: RUN_DATE_PRECISION without RUN_DATE`);
     if (!rd && !text(c.run_date_note)) problems.push(`${at}: without RUN_DATE, RUN_DATE_NOTE must say the source does not state when the runs took place`);
     if (!httpsUrl(text(c.source_url))) problems.push(`${at}: SOURCE_URL must be a public https link`);
@@ -277,6 +283,17 @@ export function configurationProblems({ protocols, configurations, comparisons }
     const unknown = jsonCell(k.unknown_factors);
     if (!changed.ok || !Array.isArray(changed.value) || !changed.value.length || changed.value.some((f) => !FACTOR_KEYS.includes(f))) problems.push(`${at}: CHANGED_FACTORS must be a non-empty JSON list of factor keys`);
     if (!unknown.ok || !Array.isArray(unknown.value) || unknown.value.some((f) => !FACTOR_KEYS.includes(f))) problems.push(`${at}: UNKNOWN_FACTORS must be a JSON list of factor keys (empty list when none)`);
+    // The declared changed and unknown factors must be exactly what the compared configurations record: a reviewed row
+    // can never hide a missing condition or invent a change.
+    if (cfgs.ok && Array.isArray(cfgs.value) && cfgs.value.every((cid) => cIds.has(cid)) && Array.isArray(changed.value) && Array.isArray(unknown.value)) {
+      const fs = cfgs.value.map((cid) => jsonCell(cIds.get(cid).factors).value);
+      if (fs.every((f) => f && typeof f === 'object')) {
+        const actual = factorSets(fs);
+        const same = (x, y) => [...new Set(x)].sort().join(',') === [...new Set(y)].sort().join(',');
+        if (!same(changed.value, actual.changed)) problems.push(`${at}: CHANGED_FACTORS ${JSON.stringify(changed.value)} differ from the factors that actually differ between the configurations ${JSON.stringify(actual.changed)}`);
+        if (!same(unknown.value, actual.unknown)) problems.push(`${at}: UNKNOWN_FACTORS ${JSON.stringify(unknown.value)} differ from the factors not established in the configurations ${JSON.stringify(actual.unknown)}`);
+      }
+    }
     if (!(text(k.isolation) in ISOLATIONS)) problems.push(`${at}: ISOLATION must be one of ${Object.keys(ISOLATIONS).join(', ')}`);
     if (text(k.isolation) === 'single_factor_isolated' && (changed.value?.length !== 1 || unknown.value?.length)) problems.push(`${at}: single_factor_isolated needs exactly one changed factor and no unknown factor`);
     if (!text(k.summary) || text(k.summary).length > 600 || MARKUP.test(text(k.summary))) problems.push(`${at}: SUMMARY is required plain text of up to 600 characters`);
@@ -286,6 +303,18 @@ export function configurationProblems({ protocols, configurations, comparisons }
     if (!text(k.limitations)) problems.push(`${at}: LIMITATIONS is required`);
   }
   return problems;
+}
+
+// Factors that differ between stated values, and factors not established in at least one configuration.
+export function factorSets(factorObjects) {
+  const changed = [];
+  const unknown = [];
+  for (const k of FACTOR_KEYS) {
+    const fs = factorObjects.map((f) => f?.[k]);
+    if (fs.some((f) => !f || f.basis === 'not_established')) unknown.push(k);
+    else if (new Set(fs.map((f) => `${f.basis}|${f.value ?? ''}`)).size > 1) changed.push(k);
+  }
+  return { changed, unknown };
 }
 
 // ---- Public snapshot ---------------------------------------------------------------------------------------------------
@@ -455,7 +484,7 @@ export function compareResults(snapshot, aId, bId) {
     const isolated = documented.isolation === 'single_factor_isolated' && !unknown.length && differences.length === 1 && differences[0].factor === documented.changed_factors[0];
     return {
       status: isolated ? 'controlled_comparison' : 'source_contrast', status_label: isolated ? 'Controlled comparison documented by the source' : 'Source contrast, not a controlled comparison',
-      reasons: [documented.summary, `Changed: ${documented.changed_factors.map((k) => FACTOR_LABELS[k]).join(', ')}.`, documented.unknown_factors.length ? `Not established: ${documented.unknown_factors.map((k) => FACTOR_LABELS[k]).join(', ')}.` : 'No factor left unknown by the source.'],
+      reasons: [documented.summary, differences.length ? `Different: ${differences.map((d) => d.label).join(', ')}.` : 'No stated factor differs.', unknown.length ? `Not established for one or both configurations, so not known to be equal: ${unknown.map((k) => FACTOR_LABELS[k]).join(', ')}.` : 'Every factor is stated for both configurations.'],
       comparison_id: documented.id, isolation: documented.isolation, isolation_label: documented.isolation_label,
       differences, unknown_factors: unknown, observed_difference: differenceText,
       ...base,
