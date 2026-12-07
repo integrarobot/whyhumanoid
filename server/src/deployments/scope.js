@@ -39,7 +39,38 @@ const ID = /^dos_[0-9a-f]{12}$/;
 const DEP = /^dep_[a-z0-9_]+$/;
 const REC = /^rec_[a-z0-9_]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const httpsUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && !/(^|\.)(docs|drive)\.google\.com$/.test(u.hostname); } catch { return false; } };
+// Compatibility amendment of 7 Dec 2026 (contract version 1, vocabulary unchanged): a genuine public source may be
+// served only over HTTP (a legacy page whose HTTPS certificate is invalid). Never rewritten to https and never fetched
+// with TLS checks disabled. The address must still equal the source_url of one cited record of the same case.
+// Non-public IPv4 ranges rejected as a source host (IANA special-purpose registry): 0.0.0.0/8 "this network",
+// 10.0.0.0/8, 100.64.0.0/10 shared, 127.0.0.0/8 loopback, 169.254.0.0/16 link-local, 172.16.0.0/12, 192.0.0.0/24
+// protocol assignments, 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 documentation, 192.168.0.0/16,
+// 198.18.0.0/15 benchmarking, 224.0.0.0/4 multicast and 240.0.0.0/4 reserved (with 255.255.255.255).
+export const SCOPE_NON_PUBLIC_V4 = Object.freeze(['0.0.0.0/8', '10.0.0.0/8', '100.64.0.0/10', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.0.0.0/24', '192.0.2.0/24', '192.168.0.0/16', '198.18.0.0/15', '198.51.100.0/24', '203.0.113.0/24', '224.0.0.0/4', '240.0.0.0/4']);
+const V4_RANGES = SCOPE_NON_PUBLIC_V4.map((c) => { const [ip, bits] = c.split('/'); const n = ip.split('.').reduce((a, x) => a * 256 + Number(x), 0); return [n, Number(bits)]; });
+const PRIVATE_V4 = (h) => {
+  const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  const n = ((Number(m[1]) * 256 + Number(m[2])) * 256 + Number(m[3])) * 256 + Number(m[4]);
+  return V4_RANGES.some(([base, bits]) => Math.floor(n / 2 ** (32 - bits)) === Math.floor(base / 2 ** (32 - bits)));
+};
+// Public http or https address, no credentials, no Google Docs or Drive, no IPv6 literal, no non-public IPv4 range above,
+// no single-label host and no local suffix.
+export function scopeSourceUrlValid(v) {
+  if (typeof v !== 'string' || v.trim() !== v || !/^https?:\/\//i.test(v)) return false;
+  let u;
+  try { u = new URL(v); } catch { return false; }
+  if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password) return false;
+  // Validation only: the fully qualified form "host." (terminal DNS root dot) is checked as "host", so "localhost." or
+  // "svc.internal." cannot pass as multi-label public names. The stored source_url keeps its original bytes.
+  const h = u.hostname.toLowerCase().replace(/\.$/, '');
+  if (!h || h.split('.').some((label) => !label)) return false;
+  if (/(^|\.)(docs|drive)\.google\.com$/.test(h)) return false;
+  if (h.startsWith('[')) return false; // IPv6 literal: no public source needs one; covers ::1, fc00::/7, fe80::/10, mapped IPv4
+  if (PRIVATE_V4(h)) return false;
+  if (!h.includes('.') || /(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|home\.arpa)$/.test(h)) return false;
+  return true;
+}
 const validDate = (s) => { if (typeof s !== 'string' || !DATE.test(s)) return false; const t = Date.parse(s + 'T00:00:00Z'); return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === s; };
 const text = (v, max) => typeof v === 'string' && v.trim() !== '' && v.length <= max && !/[<>\u0000-\u0008]/.test(v);
 const clean = (v) => (v === undefined || v === null ? '' : String(v).trim());
@@ -74,7 +105,7 @@ export function scopeProblems(rows, deployments, { exportedOn = null } = {}) {
     if (r.conditions && !text(r.conditions, 1000)) fail(i, 'conditions: at most 1000 characters, no markup');
     if (!text(r.limitations, 1000)) fail(i, 'limitations are required (at most 1000 characters, no markup)');
     if (!text(r.source_locator, 300)) fail(i, 'source_locator is required (at most 300 characters)');
-    if (!httpsUrl(r.source_url)) fail(i, 'source_url must be an https address without credentials');
+    if (!scopeSourceUrlValid(r.source_url)) fail(i, 'source_url must be a public http or https address without credentials');
     if (!Array.isArray(r.record_ids) || !r.record_ids.length || r.record_ids.length > 50 || r.record_ids.some((x) => typeof x !== 'string' || !REC.test(x)) || new Set(r.record_ids).size !== r.record_ids.length) fail(i, 'record_ids must be a JSON array of distinct rec_ identifiers, for example ["rec_a","rec_b"]');
     else {
       const recs = r.record_ids.map((x) => byRecord.get(x));

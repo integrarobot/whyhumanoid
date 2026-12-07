@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { T0, sendWebhook, setup, subscriptionEvent } from './helpers.js';
 import { ownerWithCase, write, getCase } from './planner-fixtures.js';
 import { testProtocol } from './planner-procurement-fixtures.js';
-import { parseScopeRow, scopeProblems, scopeView } from '../src/deployments/scope.js';
+import { SCOPE_NON_PUBLIC_V4, parseScopeRow, scopeProblems, scopeSourceUrlValid, scopeView } from '../src/deployments/scope.js';
 import { analyse, propose, breakdownTotal, derivedSupportAttribution } from '../src/planner/economics-analysis.js';
 import { cleanScope, scopeSummary } from '../src/planner/scope.js';
 import { robotState } from '../src/planner/applicability.js';
@@ -133,6 +133,56 @@ test('deployment scope view: review is not completeness; differing statements st
   assert.equal(st.recovery, 'differing_statements');
   assert.equal(st.preparation, 'not_documented', 'a draft row never reaches a reader');
   assert.equal(st.input, 'not_documented');
+});
+
+test('deployment scope source: public http or https, exactly one cited record of the same case; unsafe addresses rejected', () => {
+  const HTTP = 'http://legacy.example.org/report-2019.html';
+  const base = { scope_id: 'dos_0000000000a1', element: 'robot_subtask', responsibility: 'robot', statement: 'Fictional statement' };
+  const check = (source_url, recs = [{ ...REC1, deployment_id: 'dep_fxalpha' }, { record_id: 'rec_fxhttp1', deployment_id: 'dep_fxalpha', source_url: HTTP }, { record_id: 'rec_fxother', deployment_id: 'dep_fxbeta', source_url: 'http://other.example.org/x' }], ids = ['rec_fxhttp1']) =>
+    scopeProblems([parseScopeRow(scopeRow({ ...base, source_url, record_ids: JSON.stringify(ids) }))], recs, { exportedOn: '2026-12-07' });
+  // The legacy public source over plain HTTP is accepted, and HTTPS keeps working exactly as before.
+  assert.deepEqual(check(HTTP), []);
+  assert.deepEqual(check(REC1.source_url, undefined, ['rec_fxalpha1']), []);
+  // Never rewritten: the https form of an http record is not the cited source, and vice versa.
+  assert.match(check('https://legacy.example.org/report-2019.html').join(), /source_url must be the source_url of one of the cited records/);
+  // A record of another case does not lend its source.
+  assert.match(check('http://other.example.org/x', undefined, ['rec_fxhttp1', 'rec_fxother']).join(), /same deployment_id/);
+  // Unsafe or private addresses stop the import even when a cited record carries them.
+  for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'file:///etc/passwd', 'ftp://files.example.org/x', 'http://user:pw@legacy.example.org/x',
+    ['https://docs.google', '.com/document/d/x'].join(''), ['http://drive.google', '.com/file/d/x'].join(''), 'http://localhost/x', 'http://127.0.0.1/x', 'http://0x7f.1/x', 'http://10.1.2.3/x',
+    'http://172.16.0.9/x', 'http://192.168.1.1/x', 'http://169.254.169.254/latest', 'http://100.64.0.1/x', 'http://0.0.0.0/x', 'http://[::1]/x', 'http://[fd00::1]/x',
+    'http://intranet/x', 'http://printer.local/x', 'http://svc.internal/x', 'http://', 'http:/legacy.example.org/x', 'not a url']) {
+    const recs = [{ record_id: 'rec_fxbad', deployment_id: 'dep_fxalpha', source_url: bad }];
+    assert.match(check(bad, recs, ['rec_fxbad']).join(), /source_url must be a public http or https address without credentials/, bad);
+  }
+  // Terminal DNS root dot: validated as the name without it, so a local name cannot pass as fully qualified. A public
+  // fully qualified name stays valid and its bytes are kept as cited.
+  const only = (url) => check(url, [{ record_id: 'rec_fxdot', deployment_id: 'dep_fxalpha', source_url: url }], ['rec_fxdot']);
+  for (const scheme of ['http', 'https']) {
+    for (const host of ['localhost.', 'LOCALHOST.', 'host.internal.', 'printer.local.', 'svc.home.arpa.', 'intranet.', '127.0.0.1.', 'example.org..', '.example.org']) {
+      assert.match(only(`${scheme}://${host}/report`).join(), /source_url must be a public http or https address/, `${scheme}://${host}`);
+    }
+    const fqdn = `${scheme}://legacy.example.org./report`;
+    assert.deepEqual(only(fqdn), [], fqdn);
+    const stored = parseScopeRow(scopeRow({ ...base, source_url: fqdn }));
+    assert.equal(stored.source_url, fqdn, 'the original source bytes are kept');
+  }
+});
+
+test('deployment scope source: every documented non-public IPv4 range is rejected at both ends; neighbours stay public', () => {
+  const v4 = (n) => [24, 16, 8, 0].map((s) => Math.floor(n / 2 ** s) % 256).join('.');
+  const num = (ip) => ip.split('.').reduce((a, x) => a * 256 + Number(x), 0);
+  const ok = (ip) => scopeSourceUrlValid(`http://${ip}/report`);
+  assert.equal(SCOPE_NON_PUBLIC_V4.length, 14);
+  for (const cidr of SCOPE_NON_PUBLIC_V4) {
+    const [ip, bits] = cidr.split('/');
+    const first = num(ip), last = first + 2 ** (32 - Number(bits)) - 1;
+    assert.equal(ok(v4(first)), false, `${cidr} first`);
+    assert.equal(ok(v4(last)), false, `${cidr} last`);
+  }
+  for (const ip of ['1.1.1.1', '9.255.255.255', '11.0.0.0', '100.63.255.255', '100.128.0.0', '172.15.255.255', '172.32.0.0', '192.0.1.0', '192.0.3.0', '198.17.255.255', '198.20.0.0', '203.0.112.255', '223.255.255.255']) {
+    assert.equal(ok(ip), true, ip);
+  }
 });
 
 test('robot comparison: exact model and version, never manufacturer or family', () => {
