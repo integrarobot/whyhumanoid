@@ -124,8 +124,8 @@
       "basis": "Integration offering and company demonstrator"
     },
     "int_dart": {
-      "group": "offering",
-      "basis": "no named humanoid customer deployment established"
+      "group": "provider_project",
+      "basis": "Provider-confirmed named humanoid event demonstration"
     },
     "int_robotlab": {
       "group": "offering",

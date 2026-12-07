@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-07T05:31:19Z",
+ "snapshot": "2026-12-07T05:54:37Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -116,7 +116,7 @@
    "status": "humanoid",
    "label": "Named project, provider-reported",
    "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources.",
-   "count": 14
+   "count": 15
   },
   {
    "id": "partnership",
@@ -137,7 +137,7 @@
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 22
+   "count": 21
   },
   {
    "id": "simulation",
@@ -165,7 +165,7 @@
   "providers": 66,
   "humanoid": 61,
   "projects": 8,
-  "linked_projects": 24,
+  "linked_projects": 25,
   "capabilities": 88,
   "tasks": [
    {
@@ -233,7 +233,7 @@
    {
     "id": "lead",
     "label": "Lead or system integration",
-    "count": 11
+    "count": 12
    },
    {
     "id": "oem",
@@ -292,7 +292,7 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 32,
+  "named_projects": 33,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
@@ -303,7 +303,7 @@
    {
     "id": "demonstration",
     "label": "Demonstration",
-    "count": 5
+    "count": 6
    },
    {
     "id": "trial",
@@ -362,7 +362,7 @@
    {
     "id": "assessment",
     "label": "Assessment and selection",
-    "count": 24
+    "count": 23
    },
    {
     "id": "design",
@@ -377,7 +377,7 @@
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 34
+    "count": 33
    },
    {
     "id": "teleoperation",
@@ -387,7 +387,7 @@
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 28
+    "count": 27
    },
    {
     "id": "safety",
@@ -397,7 +397,7 @@
    {
     "id": "training",
     "label": "Training of people",
-    "count": 19
+    "count": 18
    },
    {
     "id": "support",
@@ -526,7 +526,7 @@
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 38
+    "count": 37
    },
    {
     "id": "logistics",
@@ -536,7 +536,7 @@
    {
     "id": "research",
     "label": "Research and education",
-    "count": 32
+    "count": 31
    },
    {
     "id": "retail",
@@ -749,8 +749,8 @@
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 41,
-   "unknown": 25
+   "established": 42,
+   "unknown": 24
   },
   {
    "field": "software_stack",
@@ -785,8 +785,8 @@
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 51,
-   "unknown": 15
+   "established": 52,
+   "unknown": 14
   }
  ],
  "vocab": {
@@ -1527,13 +1527,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-07T05:32:20.000Z",
+  "exported_at": "2026-12-07T05:54:37.000Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
   "capabilities": 88,
-  "projects": 24,
+  "projects": 25,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -3559,8 +3559,8 @@
    "display_name": "DART Solutions",
    "url": "https://dartsolutions.tech/en/",
    "status": "humanoid",
-   "group": "offering",
-   "basis": "no named humanoid customer deployment established",
+   "group": "provider_project",
+   "basis": "Provider-confirmed named humanoid event demonstration",
    "tags": {
     "roles": [
      "distribution",
@@ -3569,12 +3569,8 @@
      "support"
     ],
     "services": [
-     "assessment",
      "integration",
-     "software",
      "teleoperation",
-     "pilots",
-     "training",
      "support"
     ],
     "platforms": [
@@ -3584,8 +3580,6 @@
      "unitree-r1"
     ],
     "sectors": [
-     "manufacturing",
-     "research",
      "events",
      "inspection"
     ],
@@ -3596,9 +3590,12 @@
     "tasks_planned": [],
     "tasks_offered": [],
     "delivery": [
+     "lead",
      "specialist"
     ],
-    "delivery_documented": [],
+    "delivery_documented": [
+     "lead"
+    ],
     "capability_territories": [
      "france"
     ],
@@ -3616,42 +3613,42 @@
    "fields": {
     "name": "DART Solutions",
     "url": "https://dartsolutions.tech/en/",
-    "description": "DART Solutions offers custom integration on Unitree G1, R1 and H2, including sensors, applications, commissioning, fleet supervision and maintenance. Its Anima product is advertised for conversational visitor reception.",
+    "description": "DART Solutions integrates Unitree humanoids and quadrupeds with application software, custom sensors, commissioning and maintenance. It reports an Anima voice-interaction demonstration on Wallia's G1 in Belgium. Two anonymous security-sector A2-W and Go2-W projects in France are in delivery, not yet in operation.",
     "provider_id": "int_dart",
     "canonical_name": "DART Solutions",
     "roles": "System integrator; distributor; fleet software; maintenance",
     "evidenced_location": "Marseille, France",
     "service_coverage": "France (explicit company scope)",
     "humanoid_platforms": "Unitree G1; R1; H2",
-    "services": "Requirements qualification; platform selection; sensor fitting; application development; PoC; commissioning; team training; fleet management; maintenance; DART Anima conversational reception",
-    "sectors": "Industrial and scientific projects; humanoid research/demonstrations/manipulation; wider inspection offering",
+    "services": "Anima voice interaction and voice-triggered limb movement; live-video operator cockpit; fleet supervision; remote updates; custom sensors; commissioning; maintenance",
+    "sectors": "Security; inspection; conversational event demonstrations",
     "humanoid_claim_status": "Explicit humanoid platforms in integration scope",
-    "evidence_stage": "Detailed integration offering; no named humanoid customer deployment established",
-    "humanoid_project": "Not established in reviewed sources",
-    "software_stack": "DART robot control and fleet platform; sensor access; mission planning; DART Anima conversational assistant",
-    "teleoperation_and_data": "Teleoperation and fleet supervision advertised; humanoid-specific module validation to confirm",
+    "evidence_stage": "Provider-confirmed named humanoid event demonstration; separate quadruped projects in delivery",
+    "humanoid_project": "Wallia G1 with Anima; public demonstration at DevDay, Mons, Belgium, 2026-12-03",
+    "software_stack": "DART Anima assistant; robot-control interface; live-video cockpit; fleet supervision and remote updates",
+    "teleoperation_and_data": "For Wallia's G1, DART says spoken requests trigger the corresponding limb movement, rather than automatic sequences or operator teleoperation. The separate quadruped projects use operator cockpits; their delivery is not evidence of operation.",
     "support": "Follow-up; software updates; maintenance; insurance package advertised",
     "delivery_model": "Project integration; optional hardware/software/maintenance/insurance lease",
     "pricing": "Humanoid integration project price not published in reviewed sources",
     "source_urls": "https://dartsolutions.tech/en/\nhttps://dartsolutions.tech/en/custom-robotics-integration/\nhttps://dartsolutions.tech/dart-anima/",
-    "source_dates": "Not stated on reviewed service pages",
-    "reviewed_at": "2026-12-03",
-    "verification": "Company integration and Anima material checked; field outcomes not independently verified.",
-    "limitations": "Anima capabilities are supplier claims. The published product page does not establish a sustained humanoid customer operation or independently measured autonomy. Published quadruped examples do not establish humanoid deployment.",
+    "source_dates": "Provider statement approved for publication in December 2026; public product pages undated",
+    "reviewed_at": "2026-12-07",
+    "verification": "DART supplied and approved the case descriptions for publication. The DevDay identity is cross-referenced to Wallia's announcement. Technical functions and project stages remain provider-reported.",
+    "limitations": "Wallia is an event demonstration, not evidence of continuous operation, autonomous locomotion or measured performance. The two French quadruped projects are in delivery, not in operation; clients and project dates remain confidential.",
     "catalog_status": "Humanoid-specific provider",
-    "selection_basis": "Technical selection: explicit humanoid platforms and defined commissioning/maintenance process"
+    "selection_basis": "Explicit humanoid platforms and a named G1 event demonstration; independent operating performance not established"
    },
    "unknown": [
-    "humanoid_project",
-    "pricing",
-    "source_dates"
+    "pricing"
    ],
    "sources": [
     "https://dartsolutions.tech/en/",
     "https://dartsolutions.tech/en/custom-robotics-integration/",
     "https://dartsolutions.tech/dart-anima/"
    ],
-   "projects": [],
+   "projects": [
+    "proj_dart_wallia_devday_g1"
+   ],
    "capabilities": [
     {
      "id": "cap_dart_services",
@@ -11668,6 +11665,58 @@
       "evidence_stage": "customer_documented"
      }
     ]
+   }
+  },
+  {
+   "id": "proj_dart_wallia_devday_g1",
+   "name": "Wallia G1 Anima public demonstration",
+   "type": "linked",
+   "type_label": "Demonstration",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_dart",
+     "role": "Design and deployment of Anima, client knowledge, voice/audio integration, supervision and remote updates"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_dart_wallia_devday_g1",
+    "name": "Wallia G1 Anima public demonstration",
+    "customer": "Wallia",
+    "site": "Palais des Congrès de Mons",
+    "country": "Belgium",
+    "platforms": "Unitree G1",
+    "task": "Public voice interaction; corresponding limb movements triggered by spoken requests",
+    "tasks": [],
+    "stage": "demonstration",
+    "participants": [
+     {
+      "provider_id": "int_dart",
+      "role": "Design and deployment of Anima, client knowledge, voice/audio integration, supervision and remote updates",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Public demonstration: 2026-12-03",
+    "results": "Provider confirms a public demonstration; no measured task success, reliability or operating hours supplied.",
+    "conditions": "DART says Anima interprets the visitor's spoken request and triggers the corresponding limb movement. It describes neither automatic sequences nor operator teleoperation for those movements.",
+    "sources": [
+     {
+      "url": "https://dartsolutions.tech/",
+      "locator": "DART Solutions: case statement supplied and approved for publication; original retained privately. Wallia: DevDay event announcement."
+     },
+     {
+      "url": "https://fr.linkedin.com/posts/walliabelgique_devday-transmutation-ia-activity-7533111259030794240-dGsc",
+      "locator": "DART Solutions: case statement supplied and approved for publication; original retained privately. Wallia: DevDay event announcement."
+     }
+    ],
+    "checked_at": "2026-12-07",
+    "limitations": "Provider-reported demonstration. This does not establish autonomous locomotion, general physical autonomy or continuous customer operation.",
+    "unknown": [],
+    "reported": []
    }
   },
   {
