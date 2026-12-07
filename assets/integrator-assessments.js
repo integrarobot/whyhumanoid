@@ -30,8 +30,42 @@
   }
   for (const el of Object.values(sel)) el.addEventListener('change', apply);
   $('ar-open').addEventListener('click', () => { for (const d of document.querySelectorAll('section.ar-provider:not([hidden]) details.ar-rec:not([hidden])')) d.open = true; });
-  // A link to a record (#p-…) opens it.
-  const openHash = () => { const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; const d = el?.closest('details.ar-rec') ?? (el?.matches?.('details.ar-rec') ? el : null); if (d) d.open = true; };
-  window.addEventListener('hashchange', openHash);
-  apply(); openHash();
+  // Same-page navigation: a link or direct fragment to a provider, record or cited excerpt reveals its target (clearing
+  // only the filters that hide it) and opens its record, on every click, including a click on the current fragment.
+  const targetOf = (hash) => {
+    if (!hash || hash.length < 2) return null;
+    let id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* keep the raw fragment */ }
+    const el = document.getElementById(id);
+    return el && el.closest('.integrator-review') ? el : null;
+  };
+  const hiddenNow = (el) => Boolean(el.closest('[hidden]'));
+  function reveal(el) {
+    const s = el.closest('section.ar-provider');
+    const d = el.closest('details.ar-rec');
+    if (s && hiddenNow(el)) {
+      if (sel.provider.value && sel.provider.value !== s.dataset.provider) sel.provider.value = '';
+      if (sel.group.value && sel.group.value !== s.dataset.group) sel.group.value = '';
+      if (d) {
+        if (sel.criterion.value && sel.criterion.value !== d.dataset.criterion) sel.criterion.value = '';
+        if (sel.coverage.value && sel.coverage.value !== d.dataset.coverage) sel.coverage.value = '';
+      }
+      apply();
+      if (hiddenNow(el)) { sel.criterion.value = ''; sel.coverage.value = ''; apply(); }
+    }
+    if (d) d.open = true;
+    return el;
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const el = targetOf(a.getAttribute('href'));
+    if (!el) return;
+    reveal(el);
+    // Same fragment: the browser fires no hashchange, so scroll explicitly.
+    if (a.getAttribute('href') === location.hash) { e.preventDefault(); el.scrollIntoView(); }
+  });
+  const openHash = (scroll) => { const el = targetOf(location.hash); if (el) { reveal(el); if (scroll) el.scrollIntoView(); } };
+  window.addEventListener('hashchange', () => openHash(false));
+  apply(); openHash(true);
 })();

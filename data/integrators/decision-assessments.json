@@ -2791,7 +2791,7 @@
     {
      "criterion": "paid_repetition",
      "coverage": "limited",
-     "summary": "GXO, the customer, reports one commercial Digit deployment at the SPANX facility in Flowery Branch, Georgia, under a multi-year Robots-as-a-Service agreement signed in 2024 and confirmed in a 2026 update. Agility's role is OEM-led robot, orchestration and deployment. The North Carolina and Tennessee sites are announced for 2027 and are not operating units.",
+     "summary": "GXO, the customer, reports one commercial Digit deployment at the SPANX facility in Flowery Branch, Georgia, under a multi-year Robots-as-a-Service agreement signed in 2024 and confirmed in a 2026 update. Agility's role is OEM-led robot, orchestration and deployment. The North Carolina and Tennessee sites are announced for 2027 and are not established as operating in the reviewed records.",
      "addressed": [
       {
        "sub": "customers_sites_units",
@@ -3240,7 +3240,7 @@
        "sub": "comparable_sites",
        "label": "Comparable sites",
        "basis": "stated",
-       "note": "Further GXO sites are announced for 2027; none is reported as operating.",
+       "note": "Further GXO sites are announced for 2027; none is established as operating in the reviewed records.",
        "remaining": "A second operating site is not established in the reviewed records, so comparability and effort are unknown.",
        "evidence": [
         0
@@ -5118,7 +5118,7 @@
        "sub": "customers_sites_units",
        "label": "Distinct customers, sites and units",
        "basis": "stated",
-       "note": "One named customer programme and site are planned (Air Force, Robins Air Force Base) with Digit; no unit count and no operating units.",
+       "note": "One named customer programme and site are planned (Air Force, Robins Air Force Base) with Digit; no unit count is given and operating units are not established in the reviewed records.",
        "remaining": "Unit count and whether Digit operates at Robins are unknown.",
        "evidence": [
         2,
@@ -6460,7 +6460,7 @@
     {
      "criterion": "team_domain",
      "coverage": "limited",
-     "summary": "Beep targets hospitality, logistics, manufacturing and retail with a fleet-operator model and cites typical setups and fleet counts that are not linked to humanoid customers. No named humanoid deployment, accountable team, customer reference or failure response is documented.",
+     "summary": "Beep targets hospitality, logistics, manufacturing and retail with a fleet-operator model and claims to hold and operate humanoids itself; the typical setups and fleet counts it cites are illustrations, not linked to named customers. In the reviewed records, no named humanoid deployment, accountable team, customer reference or failure response is documented.",
      "addressed": [
       {
        "sub": "process_expertise",
@@ -6476,9 +6476,10 @@
        "sub": "deployment_experience",
        "label": "Physical deployment experience",
        "basis": "reported",
-       "note": "Beep cites typical industry setups and fleet counts. They describe its general fleet operation, are not linked to named humanoid customers and are not independently checked.",
-       "remaining": "Named humanoid subscribers, sites and the staff who run them are unknown.",
+       "note": "Beep itself claims to hold and operate humanoids in a commercial fleet offering. The typical industry setups and fleet counts it cites are illustrations, not named deployments, and none of this is independently checked.",
+       "remaining": "Named humanoid subscribers, sites, the units actually operated and the staff who run them are unknown.",
        "evidence": [
+        2,
         1
        ]
       }
@@ -6524,6 +6525,23 @@
        "record_id": "int_beep_labs",
        "field": "limitations",
        "excerpt": "Typical industry setups and fleet counts",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-01",
+       "record_dates": "Undated unless a dated project source is identified",
+       "sources": [
+        {
+         "url": "https://fleet.beep.org/",
+         "locator": null
+        }
+       ]
+      },
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_beep_labs",
+       "field": "evidence_stage",
+       "excerpt": "humanoid inventory and operation claims by provider",
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "reported_activity",
