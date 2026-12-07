@@ -348,6 +348,29 @@
         "label": "Novares Seseña proof of concept (Innov8 and Bleu Robotics, counted once)",
         "excerpt": "Novares release: 2026-11-17",
         "evidence_excerpt": "Named industrial customer PoC"
+      },
+      {
+        "id": "ctag-haaro-launch",
+        "date": "2026-05-28",
+        "providers": [
+          "int_ctag"
+        ],
+        "row": "provider",
+        "label": "CTAG HAARO humanoid testing and validation laboratory announcement",
+        "excerpt": "HAARO announcement 2026-05-28",
+        "evidence_excerpt": "Published humanoid laboratory"
+      },
+      {
+        "id": "humatrix-web-summit-2026",
+        "date": "2026-11-18",
+        "providers": [
+          "int_humatrix"
+        ],
+        "project": "proj_humatrix_web_summit_2026",
+        "row": "provider",
+        "label": "HUMATRIX reports its UBTECH Web Summit demonstration (not production operation)",
+        "excerpt": "published 2026-11-18",
+        "evidence_excerpt": "Provider-reported public demonstration"
       }
     ],
     "not_counted": [
