@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261207-1518-company-key-facts",
+  "tarea": "Completar Key facts de NVIDIA y revisar que las demás empresas no muestren bloques vacíos",
+  "origen": "Javier, petición en este chat",
+  "fecha": "2026-12-07T15:18:42+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "El generador reutiliza datos públicos de Investment, Components, Integrators y Other Robots, conservando las salvedades; omite resúmenes o listas realmente vacíos.",
+    "NVIDIA muestra país, cotización, actividad, papel en robótica, plataformas y fuentes; mantiene el gráfico en la cabecera. Prueba de regresión para todas las empresas añadida a CI."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de NVIDIA",
+      "url": "https://whyhumanoid.com/companies/nvidia/"
+    },
+    {
+      "etiqueta": "Implementación publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/669"
+    }
+  ],
+  "despliegue": [
+    "PR669; head 54a6054120b41ff374c1d6001adc6af2d5d7a4e7, merge 26d27f761469b42f8bb6d8d52d1be97cde06a1fc. CI47833962075 correcto en el segundo intento, sin cambiar código; el primero agotó el tiempo de una prueba de Planner, también superada en local.",
+    "Pages47839648517 correcto para ese merge. Producción comprobada después del despliegue."
+  ],
+  "verificaciones": [
+    "Auditoría HTTP de las 700 empresas: 700 respuestas correctas, todas con datos en Key facts, cero bloques o listas vacíos y coincidencia con el generador comprobado.",
+    "Trece controles de navegador en producción: NVIDIA y Tesla a 320, 390, 768 y 1440 píxeles, más ABB, Advanced Micro Devices, 3M, 1xDynamics y Keybotic. Sin desbordamiento; gráficos reales con símbolo correcto y posición conservada.",
+    "Búsqueda, Investment, NVIDIA/Tesla, Integrators, paridad de generadores, datos públicos y CSP correctos; capturas de producción examinadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta corrección."
+}
