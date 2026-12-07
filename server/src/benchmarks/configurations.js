@@ -16,6 +16,8 @@
 // is not completion, preference is not success, missing is null; describe differences, never attribute them unless the
 // source isolates one factor; nothing transfers to another robot, to industrial readiness or to a ranking.
 
+import { shapeProblems } from './shape.js';
+
 export const CONFIG_CONTRACT = 'evaluated-configurations/1';
 export const PROTOCOL_TAB = 'Benchmark Protocols';
 export const CONFIGURATION_TAB = 'Evaluated Configurations';
@@ -63,6 +65,10 @@ export const MEASURE_KINDS = Object.freeze({
 export const LINEAGE_RELATIONS = Object.freeze({ original: 'Original protocol', adaptation: 'Adaptation of another protocol', revision: 'Revision of another protocol', independent: 'Independent protocol' });
 export const ISOLATIONS = Object.freeze({ single_factor_isolated: 'The source isolates one factor', not_isolated: 'Several factors change; the source does not isolate one' });
 export const STATUSES = Object.freeze(['published', 'draft', 'withdrawn']);
+export const CONFIG_TITLE = 'Evaluated configurations';
+export const CONFIG_NOTE = 'Protocol lineage, evaluated configurations and source-documented comparisons for selected benchmarks. Results are source-reported and not replicated by Why Humanoid?. Compare only within one protocol, comparability group and measure kind; a difference is described, not attributed to a factor unless the source isolates that factor; nothing here transfers to another robot, establishes industrial readiness or ranks models.';
+export const PRODUCT_PUBLICATION_NOTE = 'See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt.';
+export const SATURATION_ATTRIBUTION = 'Attributed statement of the cited source, not a Why Humanoid? judgement.';
 
 const ID = { protocol: /^bp-[a-z0-9]+(-[a-z0-9]+)*$/, configuration: /^cfg-[a-z0-9]+(-[a-z0-9]+)*$/, comparison: /^ccmp-[a-z0-9]+(-[a-z0-9]+)*$/, benchmark: /^bm-[a-z0-9]+(-[a-z0-9]+)*$/, result: /^res-[a-z0-9]+(-[a-z0-9]+)*$/ };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -343,7 +349,7 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
     lineage: { parent_id: orNull(p.lineage_parent_id), relation: text(p.lineage_relation), relation_label: LINEAGE_RELATIONS[text(p.lineage_relation)], note: text(p.lineage_note) },
     measures: jsonCell(p.measures).value.map((m) => ({ metric: m.metric, kind: m.kind, kind_label: MEASURE_KINDS[m.kind], unit: m.unit, denominator: m.denominator })),
     comparison_factors: jsonCell(p.comparison_factors).value,
-    saturation: text(p.saturation_statement) ? { statement: text(p.saturation_statement), source_url: text(p.saturation_source_url), date: text(p.saturation_date), attribution: 'Attributed statement of the cited source, not a Why Humanoid? judgement.' } : null,
+    saturation: text(p.saturation_statement) ? { statement: text(p.saturation_statement), source_url: text(p.saturation_source_url), date: text(p.saturation_date), attribution: SATURATION_ATTRIBUTION } : null,
     source_url: text(p.source_url),
     source_locator: text(p.source_locator),
     source_publication_date: orNull(p.source_publication_date),
@@ -364,7 +370,7 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
       run_date_note: orNull(c.run_date_note),
       source_publication_date: orNull(c.source_publication_date),
       checked_at: text(c.checked_at),
-      product_publication: 'See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt.',
+      product_publication: PRODUCT_PUBLICATION_NOTE,
     },
     source_url: text(c.source_url),
     source_locator: text(c.source_locator),
@@ -397,11 +403,11 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
   })).sort((a, b) => a.id.localeCompare(b.id));
   return {
     contract: CONFIG_CONTRACT,
-    title: 'Evaluated configurations',
-    note: 'Protocol lineage, evaluated configurations and source-documented comparisons for selected benchmarks. Results are source-reported and not replicated by Why Humanoid?. Compare only within one protocol, comparability group and measure kind; a difference is described, not attributed to a factor unless the source isolates that factor; nothing here transfers to another robot, establishes industrial readiness or ranks models.',
+    title: CONFIG_TITLE,
+    note: CONFIG_NOTE,
     snapshot: { exported_at: exportedAt ?? null, built_at: builtAt ?? null, atlas_exported_at: atlas.snapshot?.exported_at ?? null },
-    vocabulary: { factors: FACTORS, bases: BASES, measure_kinds: MEASURE_KINDS, lineage_relations: LINEAGE_RELATIONS, isolations: ISOLATIONS },
-    counts: { protocols: protocols.length, configurations: configurations.length, comparisons: comparisons.length, results: results.length, results_with_configuration: results.filter((r) => r.configuration_id).length },
+    vocabulary: VOCABULARY,
+    counts: derivedCounts({ protocols, configurations, comparisons, results }),
     protocols,
     configurations,
     comparisons,
@@ -409,69 +415,90 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
   };
 }
 
-// The committed snapshot keeps its own shape (used by CI and by the Worker before serving).
-// Exact public shape of the snapshot: any other key (a private note, a leaked column) makes the reader fail closed.
-const SNAPSHOT_KEYS = {
-  root: ['contract', 'title', 'note', 'snapshot', 'vocabulary', 'counts', 'protocols', 'configurations', 'comparisons', 'results'],
-  snapshot: ['exported_at', 'built_at', 'atlas_exported_at'],
-  protocols: ['id', 'benchmark_id', 'benchmark_name', 'name', 'version', 'benchmark_versions', 'lineage', 'measures', 'comparison_factors', 'saturation', 'source_url', 'source_locator', 'source_publication_date', 'checked_at', 'limitations'],
-  lineage: ['parent_id', 'relation', 'relation_label', 'note'],
-  measures: ['metric', 'kind', 'kind_label', 'unit', 'denominator'],
-  configurations: ['id', 'protocol_id', 'benchmark_id', 'label', 'factors', 'result_ids', 'dates', 'source_url', 'source_locator', 'limitations', 'supersedes', 'correction_reason'],
-  dates: ['run_date', 'run_date_precision', 'run_date_note', 'source_publication_date', 'checked_at', 'product_publication'],
-  factor: ['label', 'basis', 'value', 'missing_reason', 'locator'],
-  comparisons: ['id', 'protocol_id', 'comparability_group', 'configuration_ids', 'changed_factors', 'unknown_factors', 'isolation', 'isolation_label', 'summary', 'source_url', 'source_locator', 'checked_at', 'limitations'],
-  results: ['id', 'protocol_id', 'configuration_id', 'measure_kind', 'benchmark_id', 'benchmark_version', 'model', 'model_configuration', 'track', 'task_scope', 'metric', 'value', 'unit', 'direction', 'n_evals', 'comparability_group', 'result_date', 'date_meaning', 'source_url', 'source_locator', 'checked_at', 'evidence_status', 'limitations', 'conditions'],
+export const VOCABULARY = Object.freeze({ factors: FACTORS, bases: BASES, measure_kinds: MEASURE_KINDS, lineage_relations: LINEAGE_RELATIONS, isolations: ISOLATIONS });
+const derivedCounts = ({ protocols, configurations, comparisons, results }) => ({ protocols: protocols.length, configurations: configurations.length, comparisons: comparisons.length, results: results.length, results_with_configuration: results.filter((r) => r.configuration_id).length });
+
+// Exact public shape of the committed snapshot (used by CI and by the Worker before serving). Every container is closed
+// and every field typed: a private key, an object in place of text or a list item, an unknown enum value, a malformed date
+// or a non-https link makes the reader fail closed.
+const factorKeyList = { list: { enum: FACTOR_KEYS }, max: FACTOR_KEYS.length };
+const factorSpec = (key) => ({ obj: { label: { equals: FACTOR_LABELS[key] }, basis: { enum: Object.keys(BASES) }, value: 'str?', missing_reason: 'str', locator: 'str' }, optional: ['missing_reason', 'locator'] });
+export const CONFIGURATION_SNAPSHOT_SPEC = {
+  obj: {
+    contract: { equals: CONFIG_CONTRACT },
+    title: { equals: CONFIG_TITLE },
+    note: { equals: CONFIG_NOTE },
+    snapshot: { obj: { exported_at: 'iso?', built_at: 'iso?', atlas_exported_at: 'iso?' } },
+    vocabulary: { equals: VOCABULARY },
+    counts: { obj: { protocols: 'int', configurations: 'int', comparisons: 'int', results: 'int', results_with_configuration: 'int' } },
+    protocols: { list: { obj: {
+      id: 'protocol', benchmark_id: 'benchmark', benchmark_name: 'str?', name: 'str', version: 'str',
+      benchmark_versions: { list: 'str' },
+      lineage: { obj: { parent_id: 'protocol?', relation: { enum: Object.keys(LINEAGE_RELATIONS) }, relation_label: 'str', note: 'str' } },
+      measures: { list: { obj: { metric: 'str', kind: { enum: Object.keys(MEASURE_KINDS) }, kind_label: 'str', unit: 'str', denominator: 'str' } } },
+      comparison_factors: factorKeyList,
+      saturation: { nullable: { obj: { statement: 'str', source_url: 'https', date: 'day', attribution: { equals: SATURATION_ATTRIBUTION } } } },
+      source_url: 'https', source_locator: 'str', source_publication_date: 'day?', checked_at: 'day', limitations: 'str',
+    } } },
+    configurations: { list: { obj: {
+      id: 'configuration', protocol_id: 'protocol', benchmark_id: 'benchmark', label: 'str',
+      factors: { obj: Object.fromEntries(FACTOR_KEYS.map((k) => [k, factorSpec(k)])) },
+      result_ids: { list: 'result' },
+      dates: { obj: { run_date: 'str?', run_date_precision: { enum: ['day', 'month', 'year'], nullOk: true }, run_date_note: 'str?', source_publication_date: 'day?', checked_at: 'day', product_publication: { equals: PRODUCT_PUBLICATION_NOTE } } },
+      source_url: 'https', source_locator: 'str', limitations: 'str', supersedes: 'configuration?', correction_reason: 'str?',
+    } } },
+    comparisons: { list: { obj: {
+      id: 'comparison', protocol_id: 'protocol', comparability_group: 'str', configuration_ids: { list: 'configuration' },
+      changed_factors: factorKeyList, unknown_factors: factorKeyList, isolation: { enum: Object.keys(ISOLATIONS) }, isolation_label: 'str',
+      summary: 'str', source_url: 'https', source_locator: 'str', checked_at: 'day', limitations: 'str',
+    } } },
+    results: { list: { obj: {
+      id: 'result', protocol_id: 'protocol', configuration_id: 'configuration?', measure_kind: { enum: Object.keys(MEASURE_KINDS) },
+      benchmark_id: 'benchmark', benchmark_version: 'str', model: 'str', model_configuration: 'text?', track: 'text?', task_scope: 'text?',
+      metric: 'str', value: 'num?', unit: 'text?', direction: { enum: ['higher', 'lower'] }, n_evals: 'int?', comparability_group: 'str',
+      result_date: 'day?', date_meaning: 'text?', source_url: 'https', source_locator: 'text?', checked_at: 'day?', evidence_status: 'text?',
+      limitations: 'text?', conditions: 'text?',
+    } } },
+  },
 };
-const extraKeys = (o, allowed) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter((k) => !allowed.includes(k)) : ['(not an object)']);
 
 export function configurationSnapshotProblems(s) {
-  const problems = [];
-  if (!s || s.contract !== CONFIG_CONTRACT) return ['contract is not evaluated-configurations/1'];
-  for (const k of ['protocols', 'configurations', 'comparisons', 'results']) if (!Array.isArray(s[k])) problems.push(`${k} is not a list`);
-  if (problems.length) return problems;
-  const shape = (where, o, allowed) => { const extra = extraKeys(o, allowed); if (extra.length) problems.push(`${where}: unexpected ${extra.join(', ')}`); };
-  shape('snapshot root', s, SNAPSHOT_KEYS.root);
-  shape('snapshot', s.snapshot, SNAPSHOT_KEYS.snapshot);
-  for (const x of s.protocols) {
-    shape(`protocol ${x?.id}`, x, SNAPSHOT_KEYS.protocols);
-    shape(`protocol ${x?.id} lineage`, x?.lineage, SNAPSHOT_KEYS.lineage);
-    for (const m of Array.isArray(x?.measures) ? x.measures : [null]) shape(`protocol ${x?.id} measure`, m, SNAPSHOT_KEYS.measures);
-  }
-  for (const x of s.configurations) {
-    shape(`configuration ${x?.id}`, x, SNAPSHOT_KEYS.configurations);
-    shape(`configuration ${x?.id} dates`, x?.dates, SNAPSHOT_KEYS.dates);
-    shape(`configuration ${x?.id} factors`, x?.factors, FACTOR_KEYS);
-    for (const k of FACTOR_KEYS) {
-      const f = x?.factors?.[k];
-      shape(`configuration ${x?.id} factor ${k}`, f, SNAPSHOT_KEYS.factor);
-      if (!f) continue;
-      if (!Object.hasOwn(BASES, f.basis)) problems.push(`configuration ${x.id}: factor ${k} has an unknown basis`);
-      if (f.basis === 'source_stated' && (f.value === null || f.value === '' || !f.locator)) problems.push(`configuration ${x.id}: stated factor ${k} needs a value and a locator`);
-      if (f.basis !== 'source_stated' && !f.missing_reason) problems.push(`configuration ${x.id}: factor ${k} needs a missing reason`);
-    }
-  }
-  for (const x of s.comparisons) shape(`comparison ${x?.id}`, x, SNAPSHOT_KEYS.comparisons);
-  for (const x of s.results) shape(`result ${x?.id}`, x, SNAPSHOT_KEYS.results);
+  if (!s || typeof s !== 'object' || s.contract !== CONFIG_CONTRACT) return ['contract is not evaluated-configurations/1'];
+  const problems = shapeProblems(s, CONFIGURATION_SNAPSHOT_SPEC);
   if (problems.length) return problems;
   const p = new Set(s.protocols.map((x) => x.id));
   const c = new Map(s.configurations.map((x) => [x.id, x]));
   const r = new Map(s.results.map((x) => [x.id, x]));
+  const dup = (xs, what) => { if (new Set(xs.map((x) => x.id)).size !== xs.length) problems.push(`duplicate ${what} id`); };
+  dup(s.protocols, 'protocol'); dup(s.configurations, 'configuration'); dup(s.comparisons, 'comparison'); dup(s.results, 'result');
+  for (const x of s.protocols) {
+    if (x.lineage.relation_label !== LINEAGE_RELATIONS[x.lineage.relation]) problems.push(`protocol ${x.id}: relation label differs from the vocabulary`);
+    if (x.lineage.parent_id && !p.has(x.lineage.parent_id)) problems.push(`protocol ${x.id}: unknown lineage parent`);
+    for (const m of x.measures) if (m.kind_label !== MEASURE_KINDS[m.kind]) problems.push(`protocol ${x.id}: measure label differs from the vocabulary`);
+  }
   for (const x of s.configurations) {
     if (!p.has(x.protocol_id)) problems.push(`configuration ${x.id}: unknown protocol`);
     for (const rid of x.result_ids) if (r.get(rid)?.configuration_id !== x.id) problems.push(`configuration ${x.id}: result ${rid} does not point back`);
-    for (const k of FACTOR_KEYS) if (!x.factors?.[k] || (x.factors[k].basis !== 'source_stated' && x.factors[k].value !== null)) problems.push(`configuration ${x.id}: factor ${k} malformed`);
+    for (const k of FACTOR_KEYS) {
+      const f = x.factors[k];
+      if (f.basis === 'source_stated' && (f.value === null || !f.locator)) problems.push(`configuration ${x.id}: stated factor ${k} needs a value and a locator`);
+      if (f.basis !== 'source_stated' && (f.value !== null || !f.missing_reason)) problems.push(`configuration ${x.id}: factor ${k} without a stated value needs a null value and a missing reason`);
+    }
+    if (x.dates.run_date && !x.dates.run_date_precision) problems.push(`configuration ${x.id}: run date without precision`);
+    if (!x.dates.run_date && !x.dates.run_date_note) problems.push(`configuration ${x.id}: no run date and no note`);
+    if (x.supersedes && !x.correction_reason) problems.push(`configuration ${x.id}: supersedes without a correction reason`);
   }
   for (const x of s.results) {
     if (!p.has(x.protocol_id)) problems.push(`result ${x.id}: unknown protocol`);
     if (x.configuration_id && !c.has(x.configuration_id)) problems.push(`result ${x.id}: unknown configuration`);
-    if (x.value !== null && typeof x.value !== 'number') problems.push(`result ${x.id}: value must be a number or null`);
-    if (!x.measure_kind) problems.push(`result ${x.id}: no measure kind`);
   }
-  for (const x of s.comparisons) for (const id of x.configuration_ids) if (!c.has(id)) problems.push(`comparison ${x.id}: unknown configuration ${id}`);
+  for (const x of s.comparisons) {
+    if (!p.has(x.protocol_id)) problems.push(`comparison ${x.id}: unknown protocol`);
+    if (x.isolation_label !== ISOLATIONS[x.isolation]) problems.push(`comparison ${x.id}: isolation label differs from the vocabulary`);
+    for (const id of x.configuration_ids) if (!c.has(id)) problems.push(`comparison ${x.id}: unknown configuration ${id}`);
+  }
   if (PRIVATE_LINK.test(JSON.stringify(s))) problems.push('holds a private Google link');
-  const n = s.counts ?? {};
-  if (n.protocols !== s.protocols.length || n.configurations !== s.configurations.length || n.comparisons !== s.comparisons.length || n.results !== s.results.length) problems.push('counts do not match the lists');
+  if (JSON.stringify(s.counts) !== JSON.stringify(derivedCounts(s))) problems.push('counts are not the counts derived from the lists');
   return problems;
 }
 

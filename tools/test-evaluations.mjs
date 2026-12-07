@@ -338,7 +338,7 @@ test('public service: filters, comparison and evidence reference resolve only fr
   assert.deepEqual(ev.milestones.map((m) => m.origin), ['product_update']);
 });
 
-test('CLI (Codex regression): both exporters execute their check from a path with a reserved URL character', async () => {
+test('CLI (Codex regression): both exporters execute their check from a path with reserved URL characters and through a symlink alias', async () => {
   const { cpSync, mkdtempSync, rmSync } = await import('node:fs');
   const { spawnSync } = await import('node:child_process');
   const { tmpdir } = await import('node:os');
@@ -363,5 +363,14 @@ test('CLI (Codex regression): both exporters execute their check from a path wit
     (await import('node:fs')).writeFileSync(snap, JSON.stringify(s));
     const bad = run('tools/export-evaluations.mjs', ['--check']);
     assert.notEqual(bad.status, 0);
+    // A symlink alias of the same directory (like /var and /private/var on macOS) still runs the check.
+    const { symlinkSync } = await import('node:fs');
+    const alias = join(base, 'alias');
+    symlinkSync(dir, alias, 'dir');
+    const viaAlias = spawnSync(process.execPath, [join(alias, 'tools/export-benchmarks.mjs'), '--check'], { cwd: alias, encoding: 'utf8' });
+    assert.equal(viaAlias.status, 0, viaAlias.stderr);
+    assert.match(viaAlias.stdout, /allowlisted fields only/, 'a silent zero exit through an alias is not a pass');
+    const badAlias = spawnSync(process.execPath, [join(alias, 'tools/export-evaluations.mjs'), '--check'], { cwd: alias, encoding: 'utf8' });
+    assert.notEqual(badAlias.status, 0);
   } finally { rmSync(base, { recursive: true, force: true }); }
 });

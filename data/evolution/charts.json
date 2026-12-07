@@ -2750,14 +2750,14 @@
    "path": "/benchmarks/",
    "type": "lanes",
    "title": "Dated publications and announcements of robotics benchmarks",
-   "subtitle": "25 of 27 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
+   "subtitle": "26 of 29 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
    "meaning": "Each benchmark is placed at the date of its associated paper or official announcement, as the source states it: mostly the first arXiv submission (v1) of the paper; PAW by its official announcement; OpenEQA by the year of its CVPR 2024 publication (day not established). This need not be the benchmark's first public appearance (BEHAVIOR-1K had an earlier CoRL 2022 / PMLR 2023 paper), and it is never the date of a leaderboard result or of the current protocol version.",
    "unit": "benchmarks",
    "precision": "day",
    "hollowLabel": "Dated by an announcement or a publication year, not arXiv",
    "domain": {
     "start": "2019-01-01",
-    "end": "2026-11-30"
+    "end": "2026-12-07"
    },
    "rows": [
     {
@@ -3177,12 +3177,28 @@
      "external": true,
      "hollow": true,
      "t": "2026-11-25"
+    },
+    {
+     "id": "bm-six-easy-tasks",
+     "label": "Six Easy Tasks (SET)",
+     "row": "real",
+     "date": "2026-11-25",
+     "precision": "day",
+     "x": "2026-11-25",
+     "reveal": "2026-11-25",
+     "note": "Official announcement. Source announcement date, not the date individual trials were run.",
+     "meaning": "official_announcement",
+     "checked_at": "2026-12-07",
+     "href": "https://robocurve.org/blog/six-easy-tasks/",
+     "external": true,
+     "hollow": true,
+     "t": "2026-11-25"
     }
    ],
    "final": {
-    "benchmarks": 25,
+    "benchmarks": 26,
     "by_row": {
-     "real": 3,
+     "real": 4,
      "sim": 11,
      "paired": 6,
      "observation": 5
@@ -3190,13 +3206,13 @@
     "meanings": {
      "associated_paper_first_arxiv_submission": 21,
      "associated_paper_publication": 1,
-     "official_announcement": 3
+     "official_announcement": 4
     }
    },
-   "summary": "25 benchmarks with a dated paper or announcement, from 2019 to 2026: 3 real robot, 11 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 14 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
+   "summary": "26 benchmarks with a dated paper or announcement, from 2019 to 2026: 4 real robot, 11 simulation, 6 simulation with real-robot validation, 5 video or observations, no robot actuation. 15 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
    "coverage": {
-    "included": 25,
-    "total": 27,
+    "included": 26,
+    "total": 29,
     "unit": "benchmarks",
     "excluded": [
      {
@@ -3206,15 +3222,19 @@
      {
       "reason": "NVIDIA RoboLab / RoboLab-120: no checked date of a paper or announcement",
       "count": 1
+     },
+     {
+      "reason": "RoboDojo-RC Tier 1: no checked date of a paper or announcement",
+      "count": 1
      }
     ],
-    "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 3 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
+    "note": "Meanings: 21 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 4 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
    },
    "status": "partial",
-   "status_note": "25 of 27 benchmarks dated; not yet: SpatialBench, NVIDIA RoboLab / RoboLab-120.",
+   "status_note": "26 of 29 benchmarks dated; not yet: SpatialBench, NVIDIA RoboLab / RoboLab-120, RoboDojo-RC Tier 1.",
    "sources": [
     {
-     "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30",
+     "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30 and 2026-12-07",
      "url": "/data/benchmarks/atlas.json"
     }
    ],
@@ -3375,6 +3395,12 @@
       "AA-Robotics-Sim",
       "Simulation",
       "Official announcement. Publication of the AA-Robotics-Sim v0.1 research preview. Evaluation run dates are undisclosed."
+     ],
+     [
+      "2026-11-25",
+      "Six Easy Tasks (SET)",
+      "Real robot",
+      "Official announcement. Source announcement date, not the date individual trials were run."
      ]
     ]
    },
@@ -3536,7 +3562,7 @@
     "summary": "Physics-IQ score, Original set, i2v: 5 results on 3 dates, from 30.2% to 43.8%. Physics-IQ score, Original set, multiframe (v2v): 3 results on 2 dates, from 50.2% to 59.7%. Results come from different models; the dates are leaderboard additions, not a measured improvement.",
     "coverage": {
      "included": 8,
-     "total": 2717,
+     "total": 2731,
      "unit": "results",
      "excluded": [
       {
@@ -3544,14 +3570,14 @@
        "count": 1207
       },
       {
-       "reason": "Results without a result date from their source (299 groups)",
-       "count": 1502
+       "reason": "Results without a result date from their source (306 groups)",
+       "count": 1516
       }
      ],
      "note": "No result is compared across groups, versions, tracks or benchmarks."
     },
     "status": "partial",
-    "status_note": "Partial: 8 of 2717 results, from the two selected Physics-IQ groups.",
+    "status_note": "Partial: 8 of 2731 results, from the two selected Physics-IQ groups.",
     "sources": [
      {
       "label": "Physics-IQ leaderboard (as transcribed)",

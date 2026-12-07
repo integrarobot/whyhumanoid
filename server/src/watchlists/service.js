@@ -16,7 +16,7 @@ import { readEvidenceEvents } from '../benchmarks/public.js';
 import {
   COVERAGE, CRITERION_LABELS, LIMITS, MATCH_MODES, WatchInputError, buildTargets, checkCombination, combineModels, combinedSnapshot,
   findTargets, followedWithoutHistory, hasBenchmarkCriteria,
-  checkCursor, matchEntries, pageLimit, parseReviewToken, summarise, validCriteria, validMatch, validName, windowOf,
+  checkCursor, matchEntries, pageLimit, parseReviewToken, summarise, unreadOf, validCriteria, validMatch, validName, windowOf,
 } from './model.js';
 
 const missingTable = (e) => /no such table/i.test(String(e?.message ?? e));
@@ -169,7 +169,7 @@ async function ownRow(db, accountId, id) {
 const counts = (ctx, row, seqOf) => {
   if (hasBenchmarkCriteria(JSON.parse(row.criteria_json)) && !ctx.targets.evidence) return { matched: null, since_review: null, unavailable: 'benchmark_evidence_unavailable' };
   const matched = matchEntries(ctx.model, asList(row), ctx.targets);
-  return { matched: matched.length, since_review: matched.filter((m) => (seqOf.get(m.entry.update_id) ?? 0) > Number(row.reviewed_seq)).length };
+  return { matched: matched.length, since_review: unreadOf(matched, seqOf, row).length };
 };
 
 export async function listWatchlists(db, account, { scope, now, fetchPublic = null }) {

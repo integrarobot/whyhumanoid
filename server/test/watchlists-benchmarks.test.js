@@ -18,6 +18,7 @@ const configurations = read('data/benchmarks/configurations.json');
 const unsealed = read('data/benchmarks/evidence-events.json');
 const PILOT = 'eval3-pilot-2026-12-07';
 const sealed = (file = unsealed, batchId = PILOT, publishedAt = '2026-12-08T10:00:00Z') => sealBatch(file, { batchId, publishedAt, pagesRun: '1234567890', commit: 'a'.repeat(40) });
+const isoOf = (ctx, d = 0) => new Date((ctx.now() + d) * 1000).toISOString();
 const TASK_RC = Object.keys(unsealed.catalogue.tasks).find((k) => k.startsWith('bm-robodojo-rc-tier1|'));
 
 async function world(events = unsealed) {
@@ -67,13 +68,14 @@ test('baseline and the unsealed pilot are history; the sealed pilot is new once,
   assert.match(pending.dates.first_published_note, /no publication receipt/);
   // The publication receipt is sealed: both pilot milestones become new, once.
   advance(ctx);
-  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(sealed()));
+  const publishedAt = isoOf(ctx);
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(sealed(unsealed, PILOT, publishedAt)));
   const since = (await changes(ctx, session, w.id)).body;
   assert.deepEqual(since.items.map((i) => i.benchmark_id).sort(), ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
   const set = since.items.find((i) => i.benchmark_id === 'bm-six-easy-tasks');
   assert.equal(set.change_class.id, 'coverage_expansion');
   assert.equal(set.new_since_review, true);
-  assert.equal(set.dates.first_published_at, '2026-12-08T10:00:00.000Z');
+  assert.equal(set.dates.first_published_at, publishedAt);
   assert.match(set.evidence_status, /not replicated/);
   assert.ok(set.observations.length >= 6 && set.observations.every((o) => !('fp' in o)));
   assert.deepEqual(set.matched_because.map((m) => m.via), ['benchmark']);
@@ -117,7 +119,8 @@ test('mixed lists: "any" pages Deployments and benchmark changes through one led
   assert.equal((await runImport(ctx.db, workbook({ updates: [...BASE, ...more([4])], rec: moreRec([4]) }), ctx.now(), { relationsConfig })).ok, true);
   await changes(ctx, session, w.id); // the ledger sees du_4 first
   advance(ctx);
-  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(sealed()));
+  const s1 = sealed(unsealed, PILOT, isoOf(ctx));
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(s1));
   await changes(ctx, session, w.id);
   advance(ctx);
   assert.equal((await runImport(ctx.db, workbook({ updates: [...BASE, ...more([4, 5])], rec: moreRec([4, 5]) }), ctx.now(), { relationsConfig })).ok, true);
@@ -134,7 +137,7 @@ test('mixed lists: "any" pages Deployments and benchmark changes through one led
   assert.equal(new Set(seen).size, seen.length);
   assert.ok(seen.some((x) => x.startsWith('du_')) && seen.some((x) => x.startsWith('be_')));
   // A changed evidence state invalidates history cursors (never a page mixing two snapshots).
-  const next = structuredClone(sealed());
+  const next = structuredClone(s1);
   next.state.results = { ...next.state.results, 'res-synthetic': '0000000000000000' };
   ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(next));
   const stale = await changes(ctx, session, w.id, `?view=history&limit=2&cursor=${h1.next_cursor}`);
@@ -153,14 +156,75 @@ test('withdrawn evidence leaves the summary on the next read; the withdrawal is 
   const hidden = new Set(JSON.parse(row.result_ids));
   const atlas2 = { ...atlas, results: atlas.results.filter((r) => !hidden.has(r.id)) };
   const cfg2 = buildConfigurations(t, atlas2, {});
-  const s2 = sealed(recordBatch(s1, { prev: { atlas, configurations }, next: { atlas: atlas2, configurations: cfg2 }, batchId: 'synthetic-withdrawal', detectedAt: '2026-12-09T00:00:00Z' }), 'synthetic-withdrawal', '2026-12-09T10:00:00Z');
   advance(ctx);
+  const s2 = sealed(recordBatch(s1, { prev: { atlas, configurations }, next: { atlas: atlas2, configurations: cfg2 }, batchId: 'synthetic-withdrawal', detectedAt: '2026-12-09T00:00:00Z' }), 'synthetic-withdrawal', isoOf(ctx));
   ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(s2));
   const hist = (await changes(ctx, session, w.id, '?view=history')).body;
   for (const id of hidden) assert.ok(!hist.items.some((i) => i.observations?.some((o) => o.result_id === id)), `${id} is no longer served`);
   const since = (await changes(ctx, session, w.id)).body;
   assert.deepEqual(since.items.map((i) => i.change_class.id), ['withdrawal']);
   assert.equal(since.items[0].regressive, true);
+});
+
+test('late seal (Codex regression): a first publication before list creation stays history even when its receipt arrives later', async () => {
+  const ctx = await world();
+  const { session } = await signIn(ctx);
+  const created = ctx.now();
+  const w = (await create(ctx, session, { name: 'SET', criteria: [{ type: 'benchmark', value: 'bm-six-easy-tasks' }] })).body.watchlist;
+  advance(ctx, 120);
+  // Pages published one minute before the list was created; the receipt (seal) only becomes visible now.
+  const s1 = sealed(unsealed, PILOT, new Date((created - 60) * 1000).toISOString());
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(s1));
+  const since = (await changes(ctx, session, w.id)).body;
+  assert.deepEqual(since.items, []);
+  assert.equal(since.counts.since_review, 0);
+  const lists = (await body(await ctx.call('GET', '/v1/watchlists', { token: session }))).body.watchlists;
+  assert.equal(lists.find((x) => x.id === w.id).counts.since_review, 0);
+  const hist = (await changes(ctx, session, w.id, '?view=history')).body.items.find((i) => i.batch_id === PILOT || i.dates.first_published_at);
+  assert.equal(hist.new_since_review, false);
+  // A genuinely later publication stays unread, whatever the review time.
+  const t = readConfigurationTabs(read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json'));
+  t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex').limitations += ' Synthetic later note.';
+  const cfg2 = buildConfigurations(t, atlas, {});
+  advance(ctx);
+  const s2 = sealed(recordBatch(s1, { prev: { atlas, configurations }, next: { atlas, configurations: cfg2 }, batchId: 'synthetic-later', detectedAt: isoOf(ctx) }), 'synthetic-later', isoOf(ctx));
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(s2));
+  const later = (await changes(ctx, session, w.id)).body;
+  assert.equal(later.items.length, 1);
+  assert.equal(later.items[0].new_since_review, true);
+});
+
+test('configuration-only correction (Codex regression): protocol and task followers receive it with its documented source date', async () => {
+  const s1 = sealed();
+  const ctx = await world(s1);
+  const { session } = await signIn(ctx);
+  const bottle = Object.keys(s1.catalogue.tasks).find((k) => k.startsWith('bm-six-easy-tasks|') && /bottle/i.test(k));
+  assert.ok(bottle, 'a SET bottle task exists');
+  const lists = {};
+  for (const [name, c] of [['cfg', { type: 'evaluated_configuration', value: 'cfg-set-astra-codex' }], ['protocol', { type: 'benchmark_protocol', value: 'bp-six-easy-tasks' }], ['task', { type: 'evaluation_task', value: bottle }], ['rc', { type: 'benchmark_protocol', value: 'bp-robodojo-rc-tier1' }]]) {
+    lists[name] = (await create(ctx, session, { name, criteria: [c] })).body.watchlist.id;
+  }
+  const t = readConfigurationTabs(read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json'));
+  const row = t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex');
+  const f = JSON.parse(row.factors);
+  f.tools_controller = { ...f.tools_controller, value: `${f.tools_controller.value ?? 'Controller'} (corrected)` };
+  if (f.tools_controller.basis !== 'source_stated') f.tools_controller = { basis: 'source_stated', value: 'Corrected controller', locator: 'Synthetic locator' };
+  row.factors = JSON.stringify(f);
+  row.source_publication_date = '2026-12-01';
+  const cfg2 = buildConfigurations(t, atlas, {});
+  advance(ctx);
+  const file = recordBatch(s1, { prev: { atlas, configurations }, next: { atlas, configurations: cfg2 }, batchId: 'synthetic-controller', detectedAt: isoOf(ctx) });
+  const m = file.milestones.find((x) => x.batch.id === 'synthetic-controller');
+  assert.deepEqual(m.configuration_ids, ['cfg-set-astra-codex']);
+  assert.deepEqual(m.protocol_ids, ['bp-six-easy-tasks']);
+  assert.ok(m.task_keys.includes(bottle));
+  assert.ok(m.task_keys.every((k) => k.startsWith('bm-six-easy-tasks|')), 'no unrelated task');
+  assert.deepEqual(m.source_publication_dates, ['2026-12-01']);
+  assert.deepEqual(m.observations, [], 'no observation value changed');
+  ctx.publicFiles.set(EVENTS_PATH, JSON.stringify(sealed(file, 'synthetic-controller', isoOf(ctx))));
+  const got = async (id) => (await changes(ctx, session, id)).body.items.map((i) => i.event_id);
+  for (const name of ['cfg', 'protocol', 'task']) assert.deepEqual(await got(lists[name]), [m.event_id], `${name} follower receives the correction`);
+  assert.deepEqual(await got(lists.rc), [], 'the adaptation of another benchmark is not inherited');
 });
 
 test('when benchmark evidence cannot be read, benchmark lists refuse (503) and Deployments-only lists keep working', async () => {

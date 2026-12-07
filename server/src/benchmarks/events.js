@@ -14,10 +14,14 @@
 // - state: the fingerprint of every published benchmark, result, protocol, configuration and comparison, so a snapshot
 //   changed without recording its events fails the check.
 
-import { FACTOR_KEYS } from './configurations.js';
+import { FACTOR_KEYS, MEASURE_KINDS } from './configurations.js';
+import { shapeProblems } from './shape.js';
 
 export const EVENTS_CONTRACT = 'benchmark-evidence-events/1';
 export const EVENT_ID = /^be_[0-9a-f]{16}$/;
+export const EVENTS_NOTE = 'Change events of the published Robotics Evaluation Atlas and evaluated-configuration snapshots. Baseline milestones are history. A product update counts as newly published only once it has a publication receipt (first_published_at). Source publication dates, detection time and product publication time are different dates.';
+export const MEASURED_NOTE = 'Same protocol, measure, task, model and recorded configuration factors. Observed change only; no cause is attributed.';
+export const MOVEMENTS = Object.freeze(['improved', 'declined', 'unchanged', 'not_ordered']);
 export const CHANGE_CLASSES = Object.freeze({
   baseline: 'Published before change tracking began',
   coverage_expansion: 'New evidence published (coverage expansion)',
@@ -104,6 +108,9 @@ export function measuredPair(w, n, prev, next) {
 
 const protocolOfResult = (configurations, r) => (configurations?.protocols ?? []).find((p) => p.benchmark_id === r.benchmark_id && p.benchmark_versions.includes(r.benchmark_version))?.id ?? null;
 const configurationOfResult = (configurations, id) => (configurations?.configurations ?? []).find((c) => c.result_ids.includes(id))?.id ?? null;
+const cfgIn = (side, id) => (side.configurations?.configurations ?? []).find((c) => c.id === id) ?? null;
+const cmpIn = (side, id) => (side.configurations?.comparisons ?? []).find((c) => c.id === id) ?? null;
+const protIn = (side, id) => (side.configurations?.protocols ?? []).find((p) => p.id === id) ?? null;
 const uniq = (xs) => [...new Set(xs.filter(Boolean))].sort();
 
 function baselineMilestones(atlas, configurations, establishedAt) {
@@ -135,7 +142,7 @@ function baselineMilestones(atlas, configurations, establishedAt) {
 export function initialEvents({ atlas, configurations, establishedAt }) {
   return {
     contract: EVENTS_CONTRACT,
-    note: 'Change events of the published Robotics Evaluation Atlas and evaluated-configuration snapshots. Baseline milestones are history. A product update counts as newly published only once it has a publication receipt (first_published_at). Source publication dates, detection time and product publication time are different dates.',
+    note: EVENTS_NOTE,
     baseline: { established_at: establishedAt, atlas_exported_at: atlas.snapshot?.exported_at ?? null },
     catalogue: catalogueOf(atlas, configurations),
     state: stateOf(atlas, configurations),
@@ -143,7 +150,6 @@ export function initialEvents({ atlas, configurations, establishedAt }) {
   };
 }
 
-const OBSERVATION_KEYS = ['result_id', 'protocol_id', 'configuration_id', 'measure_kind', 'fp', ...OBS_FIELDS];
 const obsView = (r, configurations) => ({ result_id: r.id, protocol_id: protocolOfResult(configurations, r), configuration_id: configurationOfResult(configurations, r.id), measure_kind: (configurations?.results ?? []).find((x) => x.id === r.id)?.measure_kind ?? null, fp: fingerprint(r), ...Object.fromEntries(OBS_FIELDS.map((f) => [f, r[f] ?? null])) });
 
 // Append the milestones of one publication batch: prev and next are { atlas, configurations }.
@@ -200,7 +206,7 @@ export function recordBatch(file, { prev, next, batchId, detectedAt }) {
         direction: n.direction,
         movement: n.value === w.value ? 'unchanged' : !ordered ? 'not_ordered' : (n.value > w.value) === (n.direction !== 'lower') ? 'improved' : 'declined',
         limits: pair.limits,
-        note: 'Same protocol, measure, task, model and recorded configuration factors. Observed change only; no cause is attributed.',
+        note: MEASURED_NOTE,
       });
     }
     const corrected = ids('configuration_added').some((id) => (next.configurations?.configurations ?? []).find((c) => c.id === id)?.supersedes) || ids('observation_revised').length > 0;
@@ -209,9 +215,39 @@ export function recordBatch(file, { prev, next, batchId, detectedAt }) {
         : corrected || kinds.has('gap_documented') ? 'correction'
           : [...kinds.keys()].some((k) => k.endsWith('_revised') || k.endsWith('_withdrawn')) ? 'revision' : 'coverage_expansion';
     const touched = [...ids('observation_added'), ...ids('observation_revised')].map((id) => nextRes.get(id));
-    const nextP = (next.configurations?.protocols ?? []).filter((p) => p.benchmark_id === bm);
     const changes = [...kinds.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([kind, l]) => ({ kind, ids: l.sort() }));
     const all = [...touched, ...withdrawn];
+    // Explicit relationships of protocol, configuration and comparison records changed in this batch (also when no
+    // observation value changed): a configuration's protocol, results, tasks and documented source date; a comparison's
+    // protocol, configurations and the tasks of their results in its comparability group; a protocol's results through
+    // its exact benchmark versions. Nothing is inherited through lineage or assumed for tasks the record does not cover.
+    const rel = { protocols: [], configurations: [], results: [], dates: [] };
+    const cfgIds = uniq([...ids('configuration_added'), ...ids('configuration_revised'), ...ids('configuration_withdrawn'), ...ids('gap_documented').map((x) => x.split('#')[0])]);
+    for (const id of cfgIds) {
+      // The documented source date is the current record's; the replaced record's only when it was withdrawn.
+      rel.dates.push((cfgIn(next, id) ?? cfgIn(prev, id))?.dates?.source_publication_date);
+      for (const c of [cfgIn(next, id), cfgIn(prev, id)].filter(Boolean)) {
+        rel.configurations.push(c.id); rel.protocols.push(c.protocol_id);
+        rel.results.push(...c.result_ids.map((rid) => nextRes.get(rid) ?? prevRes.get(rid)).filter(Boolean));
+      }
+    }
+    for (const id of [...ids('comparison_added'), ...ids('comparison_revised'), ...ids('comparison_withdrawn')]) {
+      for (const [side, k] of [[next, cmpIn(next, id)], [prev, cmpIn(prev, id)]].filter(([, k]) => k)) {
+        rel.protocols.push(k.protocol_id);
+        for (const cid of k.configuration_ids) {
+          const c = cfgIn(side, cid);
+          rel.configurations.push(cid);
+          if (c) rel.results.push(...c.result_ids.map((rid) => nextRes.get(rid) ?? prevRes.get(rid)).filter((r) => r && r.comparability_group === k.comparability_group));
+        }
+      }
+    }
+    for (const id of [...ids('protocol_added'), ...ids('protocol_revised'), ...ids('protocol_withdrawn')]) {
+      rel.dates.push((protIn(next, id) ?? protIn(prev, id))?.source_publication_date);
+      for (const [side, x] of [[next, protIn(next, id)], [prev, protIn(prev, id)]].filter(([, x]) => x)) {
+        rel.protocols.push(x.id);
+        rel.results.push(...side.atlas.results.filter((r) => r.benchmark_id === x.benchmark_id && x.benchmark_versions.includes(r.benchmark_version)));
+      }
+    }
     milestones.push({
       event_id: eventId(bm, batchId),
       benchmark_id: bm,
@@ -223,12 +259,12 @@ export function recordBatch(file, { prev, next, batchId, detectedAt }) {
       changes,
       observations: touched.map((r) => obsView(r, next.configurations)),
       measured_changes: measured,
-      protocol_ids: uniq([...ids('protocol_added'), ...ids('protocol_revised'), ...ids('protocol_withdrawn'), ...all.map((r) => protocolOfResult(next.configurations, r) ?? protocolOfResult(prev.configurations, r))]),
-      configuration_ids: uniq([...ids('configuration_added'), ...ids('configuration_revised'), ...ids('configuration_withdrawn'), ...all.map((r) => configurationOfResult(next.configurations, r.id) ?? configurationOfResult(prev.configurations, r.id)), ...ids('gap_documented').map((x) => x.split('#')[0])]),
-      task_keys: uniq(all.map(taskKey)),
+      protocol_ids: uniq([...rel.protocols, ...all.map((r) => protocolOfResult(next.configurations, r) ?? protocolOfResult(prev.configurations, r))]),
+      configuration_ids: uniq([...rel.configurations, ...all.map((r) => configurationOfResult(next.configurations, r.id) ?? configurationOfResult(prev.configurations, r.id))]),
+      task_keys: uniq([...all, ...rel.results].map(taskKey)),
       // Only dates documented as the source's publication: the configuration or protocol record, or the benchmark's
       // public date. An observation's own date (run, leaderboard, capture...) keeps its stated meaning in observations.
-      source_publication_dates: uniq([...all.map((r) => (next.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date ?? (prev.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date), ...nextP.filter((p) => ids('protocol_added').includes(p.id)).map((p) => p.source_publication_date), ...(ids('benchmark_added').length ? [next.atlas.benchmarks.find((b) => b.id === bm)?.public_date] : [])]),
+      source_publication_dates: uniq([...rel.dates, ...all.map((r) => (next.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date ?? (prev.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date), ...(ids('benchmark_added').length ? [next.atlas.benchmarks.find((b) => b.id === bm)?.public_date] : [])]),
       summary: changes.map((c) => `${CHANGE_KINDS[c.kind]}: ${c.ids.length}`).join('; ') + '.' + (refusedPairs.length ? ` Not read as a measured change: ${refusedPairs.join('; ')}.` : ''),
     });
   }
@@ -246,36 +282,70 @@ export function sealBatch(file, { batchId, publishedAt, pagesRun, commit }) {
   return { ...file, milestones: file.milestones.map((m) => (m.batch.id === batchId && m.origin === 'product_update' ? { ...m, first_published_at: new Date(publishedAt).toISOString(), receipt: { pages_run: String(pagesRun), commit, kind: 'github_pages_publication' } } : m)) };
 }
 
+// Exact public shape of the events file: every container closed, every field typed (see shape.js).
+const DIRECTION = { enum: ['higher', 'lower'] };
+const pointSpec = { obj: { result_id: 'result', value: 'num', unit: 'text?', n_evals: 'int?', source_url: 'https', fp: 'hex16' } };
+export const EVENTS_SPEC = {
+  obj: {
+    contract: { equals: EVENTS_CONTRACT },
+    note: { equals: EVENTS_NOTE },
+    baseline: { obj: { established_at: 'iso', atlas_exported_at: 'iso?' } },
+    catalogue: { obj: {
+      benchmarks: { map: { obj: { name: 'str' } }, key: 'benchmark' },
+      protocols: { map: { obj: { name: 'str', benchmark_id: 'benchmark' } }, key: 'protocol' },
+      configurations: { map: { obj: { name: 'str', protocol_id: 'protocol', benchmark_id: 'benchmark' } }, key: 'configuration' },
+      tasks: { map: { obj: { benchmark_id: 'benchmark', task: 'text' } }, key: 'taskKey' },
+    } },
+    state: { obj: {
+      benchmarks: { map: 'hex16', key: 'benchmark' },
+      results: { map: 'hex16', key: 'result' },
+      protocols: { map: 'hex16', key: 'protocol' },
+      configurations: { map: 'hex16', key: 'configuration' },
+      comparisons: { map: 'hex16', key: 'comparison' },
+    } },
+    milestones: { list: { obj: {
+      event_id: 'event', benchmark_id: 'benchmark',
+      origin: { enum: ['historical_baseline', 'product_update'] },
+      change_class: { enum: Object.keys(CHANGE_CLASSES) },
+      batch: { obj: { id: 'batch', detected_at: 'iso', atlas_exported_at: 'iso?' } },
+      first_published_at: 'iso?',
+      receipt: { nullable: { obj: { pages_run: 'digits', commit: 'hex40', kind: { equals: 'github_pages_publication' } } } },
+      changes: { list: { obj: { kind: { enum: Object.keys(CHANGE_KINDS) }, count: 'int', ids: { list: 'changeRef' } }, optional: ['count', 'ids'] } },
+      observations: { list: { obj: {
+        result_id: 'result', protocol_id: 'protocol?', configuration_id: 'configuration?', measure_kind: { enum: Object.keys(MEASURE_KINDS), nullOk: true }, fp: 'hex16',
+        model: 'str', model_configuration: 'text?', track: 'text?', task_scope: 'text?', metric: 'str', value: 'num?', unit: 'text?', n_evals: 'int?',
+        direction: DIRECTION, comparability_group: 'str', result_date: 'day?', date_meaning: 'text?', source_url: 'https', source_locator: 'text?',
+      } } },
+      measured_changes: { list: { obj: {
+        before: pointSpec, after: pointSpec, comparability_group: 'str', direction: DIRECTION, movement: { enum: MOVEMENTS },
+        limits: { list: 'str' }, note: { equals: MEASURED_NOTE },
+      } } },
+      protocol_ids: { list: 'protocol' },
+      configuration_ids: { list: 'configuration' },
+      task_keys: { list: 'taskKey' },
+      source_publication_dates: { list: 'pubDate' },
+      summary: 'str',
+    } } },
+  },
+};
+
 export function eventsProblems(file, { atlas, configurations } = {}) {
-  const problems = [];
-  if (!file || file.contract !== EVENTS_CONTRACT) return ['contract is not benchmark-evidence-events/1'];
-  if (!Array.isArray(file.milestones)) return ['milestones is not a list'];
-  // Exact public shape: any other key makes the reader fail closed.
-  const shape = (where, o, allowed) => {
-    const extra = o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter((k) => !allowed.includes(k)) : ['(not an object)'];
-    if (extra.length) problems.push(`${where}: unexpected ${extra.join(', ')}`);
-  };
-  shape('events root', file, ['contract', 'note', 'baseline', 'catalogue', 'state', 'milestones']);
-  shape('baseline', file.baseline, ['established_at', 'atlas_exported_at']);
-  shape('catalogue', file.catalogue, ['benchmarks', 'protocols', 'configurations', 'tasks']);
-  for (const m of file.milestones) {
-    shape(`milestone ${m?.event_id}`, m, ['event_id', 'benchmark_id', 'origin', 'change_class', 'batch', 'first_published_at', 'receipt', 'changes', 'observations', 'measured_changes', 'protocol_ids', 'configuration_ids', 'task_keys', 'source_publication_dates', 'summary']);
-    shape(`milestone ${m?.event_id} batch`, m?.batch, ['id', 'detected_at', 'atlas_exported_at']);
-    if (m?.receipt !== null) shape(`milestone ${m?.event_id} receipt`, m?.receipt, ['pages_run', 'commit', 'kind']);
-    for (const c of Array.isArray(m?.changes) ? m.changes : [null]) shape(`milestone ${m?.event_id} change`, c, ['kind', 'count', 'ids']);
-    for (const o of Array.isArray(m?.observations) ? m.observations : [null]) shape(`milestone ${m?.event_id} observation`, o, OBSERVATION_KEYS);
-    for (const x of Array.isArray(m?.measured_changes) ? m.measured_changes : [null]) shape(`milestone ${m?.event_id} measured change`, x, ['before', 'after', 'comparability_group', 'direction', 'movement', 'limits', 'note']);
-  }
+  if (!file || typeof file !== 'object' || file.contract !== EVENTS_CONTRACT) return ['contract is not benchmark-evidence-events/1'];
+  const problems = shapeProblems(file, EVENTS_SPEC);
   if (problems.length) return problems;
   const seen = new Set();
   for (const m of file.milestones) {
-    if (!EVENT_ID.test(m.event_id) || seen.has(m.event_id)) problems.push(`milestone ${m.event_id}: invalid or duplicate id`);
+    if (seen.has(m.event_id)) problems.push(`milestone ${m.event_id}: duplicate id`);
     seen.add(m.event_id);
-    if (!(m.change_class in CHANGE_CLASSES)) problems.push(`milestone ${m.event_id}: unknown class`);
-    if (!['historical_baseline', 'product_update'].includes(m.origin)) problems.push(`milestone ${m.event_id}: unknown origin`);
-    if (m.origin === 'historical_baseline' && (m.first_published_at || m.change_class !== 'baseline')) problems.push(`milestone ${m.event_id}: a baseline milestone is history and never has a publication receipt`);
-    if (m.first_published_at && !(m.receipt?.pages_run && m.receipt?.commit)) problems.push(`milestone ${m.event_id}: first_published_at without a receipt`);
-    for (const c of m.changes ?? []) if (!(c.kind in CHANGE_KINDS)) problems.push(`milestone ${m.event_id}: unknown change kind ${c.kind}`);
+    if (m.origin === 'historical_baseline' && (m.first_published_at || m.receipt || m.change_class !== 'baseline')) problems.push(`milestone ${m.event_id}: a baseline milestone is history and never has a publication receipt`);
+    if (m.origin === 'product_update' && m.change_class === 'baseline') problems.push(`milestone ${m.event_id}: a product update is never a baseline`);
+    if (Boolean(m.first_published_at) !== Boolean(m.receipt)) problems.push(`milestone ${m.event_id}: first_published_at and its receipt go together`);
+    for (const c of m.changes) if (('count' in c) === ('ids' in c)) problems.push(`milestone ${m.event_id}: a change has either a count or ids`);
+    if (m.measured_changes.length && m.change_class !== 'measured_change') problems.push(`milestone ${m.event_id}: measured changes outside a measured_change milestone`);
+    for (const x of m.measured_changes) {
+      const ordered = !x.limits.length;
+      if (x.movement !== 'unchanged' && x.movement !== 'not_ordered' && !ordered) problems.push(`milestone ${m.event_id}: a change with limits cannot be ordered`);
+    }
   }
   if (atlas) {
     const now = stateOf(atlas, configurations);

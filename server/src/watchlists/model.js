@@ -427,11 +427,24 @@ export function pageLimit(raw) {
 
 // matched: matchEntries output. seqOf: Map update_id -> ledger sequence (product updates only). watchlist: the stored
 // list ({ revision, reviewed_seq, ... }). Returns the response body without the watchlist header.
+// The creation baseline: a change whose product publication (its receipt's first_published_at) is not after the list
+// was created is history for that list, even when its receipt became visible later (the two-phase Pages-then-seal
+// publication). Later publications stay unread whatever the review time. createdAt: epoch seconds.
+export function publishedAfterCreation(entry, createdAt) {
+  if (createdAt === undefined || createdAt === null) return true;
+  const t = Date.parse(entry.first_published_at ?? '');
+  return Number.isFinite(t) && t > Number(createdAt) * 1000;
+}
+// The ledger sequence of a matched change for this list: null when it is history for the list.
+export const listSeq = (seqOf, entry, watchlist) => (seqOf.has(entry.update_id) && publishedAfterCreation(entry, watchlist.created_at) ? seqOf.get(entry.update_id) : null);
+export function unreadOf(matched, seqOf, watchlist) {
+  const reviewed = Number(watchlist.reviewed_seq ?? 0);
+  return matched.map((m) => ({ ...m, seq: listSeq(seqOf, m.entry, watchlist) })).filter((m) => m.seq !== null && m.seq > reviewed).sort((a, b) => a.seq - b.seq);
+}
+
 export function summarise({ matched, seqOf, watchlist, scope, view, window, limit, cursor, today, snapshot }) {
   const reviewed = Number(watchlist.reviewed_seq ?? 0);
-  const unread = matched.filter((m) => seqOf.has(m.entry.update_id) && seqOf.get(m.entry.update_id) > reviewed)
-    .map((m) => ({ ...m, seq: seqOf.get(m.entry.update_id) }))
-    .sort((a, b) => a.seq - b.seq);
+  const unread = unreadOf(matched, seqOf, watchlist);
   let items = [];
   let next = null;
   let token = null;
@@ -449,7 +462,7 @@ export function summarise({ matched, seqOf, watchlist, scope, view, window, limi
     total = inside.length;
     const rest = cursor ? inside.filter((m) => histCompare(m.k, cursor.k) > 0) : inside;
     const page = rest.slice(0, limit);
-    items = page.map((m) => ({ ...itemOf(m, { scope, seq: seqOf.get(m.entry.update_id) ?? null, reviewedSeq: reviewed }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
+    items = page.map((m) => ({ ...itemOf(m, { scope, seq: listSeq(seqOf, m.entry, watchlist), reviewedSeq: reviewed }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
     if (rest.length > limit) next = cursorState({ view, revision: watchlist.revision, window, snapshot, key: page.at(-1).k });
   }
   const span = window.from || window.to ? `source dates ${window.from ?? 'from the earliest'} to ${window.to ?? today}` : `all source dates up to ${today}`;

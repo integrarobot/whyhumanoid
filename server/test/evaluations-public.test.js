@@ -94,3 +94,76 @@ test('HTTP and a real MCP client return the same answers; discovery lists both a
     assert.ok(!(await http.text()).includes('must never leak'));
   } finally { await c.close(); }
 });
+
+// Table-driven shape regression (Codex 7491451970): every container of both snapshots is closed and every field typed.
+// For each distinct path of the published files, three mutation classes: an extra private key in each object container,
+// an object carrying a sentinel in place of each scalar or list, and a sentinel object appended to each list. The
+// reader, HTTP and a real MCP client must all fail closed (503 / atlas_unavailable) without echoing the sentinel.
+const SENTINEL = 'SENTINEL-must-never-leak-7491451970';
+function mutations(doc) {
+  const seen = new Set();
+  const out = [];
+  const walk = (v, path, pattern) => {
+    if (seen.has(pattern)) return;
+    seen.add(pattern);
+    if (Array.isArray(v)) {
+      out.push({ name: `${pattern} += [object]`, path, op: 'append' });
+      if (v.length) walk(v[0], [...path, 0], `${pattern}[]`);
+    } else if (v && typeof v === 'object') {
+      out.push({ name: `${pattern}.private_notes`, path, op: 'extra' });
+      for (const [k, x] of Object.entries(v)) walk(x, [...path, k], `${pattern}.${/^(cfg|bp|bm|res|ccmp|be)[-_]|\|/.test(k) ? '<id>' : k}`);
+    }
+    if (path.length) out.push({ name: `${pattern} = {object}`, path, op: 'replace' });
+  };
+  walk(doc, [], '$');
+  return out;
+}
+function apply(doc, { path, op }) {
+  const s = structuredClone(doc);
+  const parent = path.slice(0, -1).reduce((o, k) => o[k], s);
+  const target = path.reduce((o, k) => o[k], s);
+  if (op === 'extra') target.private_notes = SENTINEL;
+  else if (op === 'append') target.push({ private_notes: SENTINEL });
+  else parent[path.at(-1)] = { private_notes: SENTINEL };
+  return s;
+}
+
+test('typed public shape (Codex regression): every container and field class fails closed in the reader, over HTTP and over MCP', async () => {
+  const ctx = await setup();
+  const c = await connect(ctx);
+  const cases = [
+    { name: 'evaluated-configurations', path: CONFIGURATIONS_PATH, doc: configurations(), other: [EVENTS_PATH, events()], reader: readEvaluations, url: '/v1/atlases/evaluated-configurations', tool: 'get_evaluated_configurations' },
+    { name: 'benchmark-evidence-events', path: EVENTS_PATH, doc: events(), other: [CONFIGURATIONS_PATH, configurations()], reader: readEvidenceEvents, url: '/v1/atlases/benchmark-evidence-events', tool: 'benchmark_evidence_events' },
+  ];
+  // The six probes Codex reported must be among the generated cases.
+  const required = ['$.vocabulary.private_notes', '$.counts.private_notes', '$.protocols[].source_url = {object}', '$.configurations[].factors.model_policy.value = {object}', '$.note = {object}', '$.milestones[].source_publication_dates += [object]'];
+  try {
+    let total = 0;
+    for (const k of cases) {
+      ctx.publicFiles.set(k.other[0], JSON.stringify(k.other[1]));
+      ctx.publicFiles.set(k.path, JSON.stringify(k.doc));
+      assert.equal((await ctx.call('GET', k.url)).status, 200, `${k.name}: the published payload still serves`);
+      const list = mutations(k.doc);
+      for (const m of list) {
+        const bad = apply(k.doc, m);
+        const at = `${k.name} ${m.name}`;
+        await assert.rejects(() => k.reader(async () => response(bad)), (e) => e.status === 503 && e.code === 'atlas_unavailable', `reader accepted ${at}`);
+        ctx.publicFiles.set(k.path, JSON.stringify(bad));
+        const res = await ctx.call('GET', k.url);
+        const text = await res.text();
+        assert.equal(res.status, 503, `HTTP served ${at}`);
+        assert.ok(!text.includes(SENTINEL), `HTTP leaked ${at}`);
+        for (const [tool, args] of [[k.tool, {}], ['get_atlas', { name: k.name }]]) {
+          const r = await c.callTool({ name: tool, arguments: args });
+          assert.ok(r.isError, `MCP ${tool} served ${at}`);
+          assert.ok(!JSON.stringify(r).includes(SENTINEL), `MCP ${tool} leaked ${at}`);
+        }
+        total += 1;
+      }
+      ctx.publicFiles.set(k.path, JSON.stringify(k.doc));
+    }
+    const names = cases.flatMap((k) => mutations(k.doc).map((m) => m.name));
+    for (const r of required) assert.ok(names.includes(r), `generated cases include ${r}`);
+    assert.ok(total > 150, `${total} mutations checked`);
+  } finally { await c.close(); }
+});
