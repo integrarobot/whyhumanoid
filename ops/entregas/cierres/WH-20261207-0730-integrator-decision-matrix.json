@@ -38,18 +38,20 @@
   ],
   "despliegue": [
     "PR 635, cabeza revisada ad3c260396b03d27f75473a6e9e6bf94d16c7594, CI 47762187520 en verde (test y dependency-audit).",
-    "Fusión 0ec4cb1c2bf35bad003e9a99a8f2cee0ddecb5b2 en main; despliegue de Pages 47763864157 completado con éxito.",
+    "Fusión 0ec4cb1c2bf35bad003e9a99a8f2cee0ddecb5b2 en main a las 06:27:13Z; despliegue de Pages 47763864157 completado con éxito (actualizado a las 06:28:31Z).",
+    "CI de main sobre la fusión (47763865070) completada con éxito: test y dependency-audit en verde.",
     "Sin Worker, D1, API ni MCP."
   ],
   "verificaciones": [
-    "Seis ficheros públicos idénticos byte a byte a main tras Pages: decision-framework.json, decision-worksheet.json, decision-worksheet.schema.json, integrator-decision-core.js, integrator-decision.js e integrator-decision.css.",
-    "Navegador sin cabeza contra whyhumanoid.com a 390 y 1440 px: HTTP 200, sección presente con su título, directorio y comparación presentes, sin desbordamiento horizontal y ninguna petición distinta de GET. Única carga fallida: el beacon de analítica de Cloudflare, bloqueado por el proxy de este entorno.",
-    "Verificador del navegador sobre la misma build (tools/verify-integrator-decision.mjs): 22/22, sin envío de datos privados.",
-    "Antes de fusionar: 20 pruebas del método, 46 de Integrators y evidencia y 7 de CSP; check-public completo, check-csp con 0 problemas y build-pages y build-site al día.",
-    "/agents/ y llms.txt enlazan el método."
+    "Codex, comprobación independiente: once controles de archivos y contenido en verde; seis ficheros públicos idénticos byte a byte a la fuente revisada, con HTTP 200 (decision-framework.json, decision-worksheet.json, decision-worksheet.schema.json, integrator-decision-core.js, integrator-decision.js e integrator-decision.css).",
+    "Codex, navegador sin cabeza contra la web pública en producción: 22 pruebas correctas y 0 fallidas. Cubren continuidad de identidad, todo desconocido, puertas de fallo, conflicto y despliegue, invalidación por cambio de alcance, paridad Node y navegador, ida y vuelta JSON, rechazo de fechas futuras, marcado inerte, ausencia de respuestas privadas en URL, almacenamiento o peticiones, sin desbordamiento a 320 y 390 px, y matriz y descargas sin JavaScript. Todas las entradas fueron sintéticas.",
+    "/integrators/, /agents/ y llms.txt exponen el método; la hoja pública en blanco no contiene respuestas.",
+    "Claude, tras Pages: los mismos seis ficheros idénticos a main y comprobación a 390 y 1440 px (HTTP 200, sección presente, sin desbordamiento, solo peticiones GET; única carga fallida el beacon de analítica de Cloudflare, bloqueado por el proxy de este entorno).",
+    "Antes de fusionar: tools/verify-integrator-decision.mjs 22/22 sobre la build local, 20 pruebas del método, 46 de Integrators y evidencia y 7 de CSP; check-public completo, check-csp con 0 problemas y build-pages y build-site al día.",
+    "Límites: las evaluaciones son afirmaciones introducidas por el comprador, no validación independiente de proveedores por Why Humanoid?; sin notas, grados ni clasificación de proveedores; sin herramienta nueva de API ni MCP."
   ],
   "pendientes": [
-    "Comprobación independiente de Codex en producción (bytes y navegador), ya preparada por Codex."
+    "Recepción personal de Javier sin confirmar."
   ],
-  "siguiente_accion": "Codex compara los ficheros públicos y hace sus comprobaciones de navegador; después confirma el aviso a Javier en ops/entregas/confirmaciones/."
+  "siguiente_accion": "Informe final en el chat y uso de la herramienta por Javier; Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
 }
