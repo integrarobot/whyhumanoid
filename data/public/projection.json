@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-07T16:57:05.484Z",
+ "snapshot": "2026-12-07T17:12:58.577Z",
  "totals": {
-  "records": 291,
+  "records": 292,
   "deployments": 170,
   "organisations": 117
  },
@@ -10,7 +10,7 @@
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 128,
+   "pilot": 129,
    "ann": 55,
    "unc": 77
   },
@@ -40,11 +40,11 @@
     "records": 12
    },
    {
-    "key": "electronics_manufacturing",
-    "records": 10
+    "key": "healthcare",
+    "records": 11
    },
    {
-    "key": "healthcare",
+    "key": "electronics_manufacturing",
     "records": 10
    },
    {
@@ -107,7 +107,7 @@
    },
    {
     "key": "United States",
-    "records": 66
+    "records": 67
    },
    {
     "key": "Germany",
@@ -157,7 +157,7 @@
    },
    {
     "key": "2023",
-    "records": 9
+    "records": 10
    },
    {
     "key": "2024",
@@ -217,11 +217,11 @@
    "tie": false,
    "status": {
     "op": 2,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 2
    },
-   "records": 4,
+   "records": 5,
    "organisation": {
     "company": "org_chla",
     "name": "Children's Hospital Los Angeles"
@@ -6855,7 +6855,7 @@
    "name": "Diligent Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 7
+    "maker": 8
    },
    "countries": [],
    "robots": [
@@ -6864,10 +6864,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 7,
+    "records": 8,
     "status": {
      "op": 4,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 0,
      "unc": 3
     },
@@ -6890,7 +6890,7 @@
       "level": "model",
       "status": {
        "op": 2,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -6898,7 +6898,7 @@
        2022,
        2025
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "Northwestern Medicine",
@@ -15443,7 +15443,7 @@
    "name": "Children's Hospital Los Angeles",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 5
    },
    "countries": [
     "United States"
@@ -15455,10 +15455,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 5,
     "status": {
      "op": 2,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 0,
      "unc": 2
     },
@@ -15481,7 +15481,7 @@
       "level": "model",
       "status": {
        "op": 2,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -15489,7 +15489,7 @@
        2022,
        2025
       ],
-      "records": 4
+      "records": 5
      }
     ]
    },
@@ -22252,10 +22252,10 @@
    }
   },
   "23": {
-   "records": 7,
+   "records": 8,
    "status": {
     "op": 4,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 3
    },
@@ -22278,7 +22278,7 @@
      "level": "model",
      "status": {
       "op": 2,
-      "pilot": 0,
+      "pilot": 1,
       "ann": 0,
       "unc": 2
      },
@@ -22286,7 +22286,7 @@
       2022,
       2025
      ],
-     "records": 4
+     "records": 5
     },
     {
      "name": "Northwestern Medicine",

@@ -738,8 +738,8 @@
      "value": 8,
      "segments": {
       "ann": 0,
-      "unc": 3,
-      "pilot": 5,
+      "unc": 2,
+      "pilot": 6,
       "op": 0
      },
      "partial": false
@@ -752,8 +752,8 @@
      "value": 11,
      "segments": {
       "ann": 1,
-      "unc": 4,
-      "pilot": 6,
+      "unc": 3,
+      "pilot": 7,
       "op": 0
      },
      "partial": false
@@ -766,8 +766,8 @@
      "value": 13,
      "segments": {
       "ann": 2,
-      "unc": 4,
-      "pilot": 6,
+      "unc": 3,
+      "pilot": 7,
       "op": 1
      },
      "partial": false
@@ -780,8 +780,8 @@
      "value": 18,
      "segments": {
       "ann": 2,
-      "unc": 4,
-      "pilot": 11,
+      "unc": 3,
+      "pilot": 12,
       "op": 1
      },
      "partial": false
@@ -794,8 +794,8 @@
      "value": 22,
      "segments": {
       "ann": 3,
-      "unc": 3,
-      "pilot": 13,
+      "unc": 2,
+      "pilot": 14,
       "op": 3
      },
      "partial": false
@@ -808,8 +808,8 @@
      "value": 28,
      "segments": {
       "ann": 4,
-      "unc": 4,
-      "pilot": 17,
+      "unc": 3,
+      "pilot": 18,
       "op": 3
      },
      "partial": false
@@ -950,7 +950,7 @@
       "count": 6
      },
      {
-      "reason": "Records without a publication date (of 291)",
+      "reason": "Records without a publication date (of 292)",
       "count": 14
      }
     ],
@@ -1017,48 +1017,48 @@
      [
       "Q4 2023",
       "0",
-      "5",
-      "3",
+      "6",
+      "2",
       "0",
       "8"
      ],
      [
       "Q1 2024",
       "0",
-      "6",
-      "4",
+      "7",
+      "3",
       "1",
       "11"
      ],
      [
       "Q2 2024",
       "1",
-      "6",
-      "4",
+      "7",
+      "3",
       "2",
       "13"
      ],
      [
       "Q3 2024",
       "1",
-      "11",
-      "4",
+      "12",
+      "3",
       "2",
       "18"
      ],
      [
       "Q4 2024",
       "3",
-      "13",
-      "3",
+      "14",
+      "2",
       "3",
       "22"
      ],
      [
       "Q1 2025",
       "3",
-      "17",
-      "4",
+      "18",
+      "3",
       "4",
       "28"
      ],
