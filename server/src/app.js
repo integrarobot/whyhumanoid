@@ -79,7 +79,7 @@ const clampInt = (raw, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
 };
 
-export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null, plannerFileFetch = undefined }) {
+export function createApp({ db, config, gateway, mailer, importNow, importAuth = verifyImportToken, clock = () => Math.floor(Date.now() / 1000), log = console, waitUntil = null, fetchPublic = null, newsFetch = null, newsCache = null, readSiteVisits = null, newsletterProvider = disabledNewsletterProvider, assistantProvider = null, plannerFileFetch = undefined, companyDocuments = undefined }) {
   // Every credential check goes through here: agent API keys are metered (fair use, server/src/usage.js).
   // Browser sessions may arrive as the HttpOnly cookie (security CY-06); a state-changing request authenticated by the
   // cookie must come from the site itself: the request's own origin, listed in ALLOWED_ORIGINS, and JSON when it has a
@@ -307,7 +307,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       async (request, now, _match, url) => {
         const scope = await searchScope(request, now);
         const p = url.searchParams;
-        const result = await search(db, { scope, q: (p.get('q') ?? '').slice(0, 200), tags: p.get('tags') ?? '', category: p.get('category') ?? '', page: p.get('page') ?? '1' });
+        const result = await search(db, { companyDocuments, scope, q: (p.get('q') ?? '').slice(0, 200), tags: p.get('tags') ?? '', category: p.get('category') ?? '', page: p.get('page') ?? '1' });
         const headers = scope === 'full'
           ? { 'cache-control': 'private, no-store', vary: 'Authorization, Cookie' }
           : { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' };
@@ -971,7 +971,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     [
       'POST',
       /^\/mcp(?:\/planner)?$/,
-      async (request, now) => handleMcp(request, { db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch }),
+      async (request, now) => handleMcp(request, { companyDocuments, db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch }),
     ],
     [
       'GET',

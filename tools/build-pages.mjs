@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 import { teslaCompany, loadTeslaRobotics, renderTeslaRobotics, teslaResearchFeature } from './tesla-robotics-view.mjs';
+import { companyDocs } from '../server/src/search/index.js';
+import { norm } from '../server/src/search/normalize.js';
+import { tagLabel, tagsFor } from '../server/src/search/vocabulary.js';
 import { nvidiaCompany, loadNvidiaRobotics, renderNvidiaRobotics, nvidiaResearchFeature } from './nvidia-robotics-view.mjs';
 import { renderProgrammes } from './deployment-programs-view.mjs';
 import { readProgrammes } from './deployment-programs.mjs';
@@ -1772,19 +1775,21 @@ export function pageLinks(model = publicModel()) {
   };
 }
 
-// Every current public company, including free-directory additions absent from the
-// older deployment-only search index. No new identity or route is inferred here.
-export function companySearchProfiles(model = publicModel()) {
-  return model.companies.map((c) => ({
-    id: c.id, name: c.name, path: c.path,
-    names: [...new Set([...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name].filter(Boolean))],
-    tickers: [...new Set((c.listings || []).map((r) => r.ticker).filter(Boolean))],
-  }));
+// Canonical company search documents come from exactly the published public company model.
+export function companySearchDocuments(model = publicModel()) {
+  const docs = companyDocs({ companies: model.companies }, 'preview');
+  return docs.map((doc, i) => {
+    const c = model.companies[i];
+    const names = [...new Set([c.name, ...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name, ...(c.listings || []).map(r => r.ticker)].filter(Boolean).map(norm))];
+    const tags = [...new Set([...doc.tags.split('|').filter(Boolean), ...(c.listings || []).flatMap(r => tagsFor('stocks', r))])];
+    return { ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path };
+  });
 }
 
 export function buildPages(registry = readRegistry()) {
   const model = publicModel(registry);
   const files = agentDiscoveryFiles(SITE, API_ORIGIN);
+  files.set('data/companies/search.json', JSON.stringify({ version: 1, documents: companySearchDocuments(model) }) + '\n');
   for (const rb of model.robots) {
     files.set(`${rb.path.slice(1)}index.html`, robotPage(rb, model));
     const markdown = publicRobotMarkdown(rb, model);
