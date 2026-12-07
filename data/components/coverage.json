@@ -82,15 +82,30 @@
      "CMP-VIS-016"
     ],
     "exported_at": "2026-12-07T06:19:00.000Z"
+   },
+   {
+    "ids": [
+     "CMP-MAT-001",
+     "CMP-MAT-002",
+     "CMP-MAT-003",
+     "CMP-THM-001",
+     "CMP-MAT-004",
+     "CMP-MAT-005",
+     "CMP-MAT-006",
+     "CMP-MAT-007",
+     "CMP-MAT-008",
+     "CMP-MAT-009"
+    ],
+    "exported_at": "2026-12-07T06:36:00.000Z"
    }
   ]
  },
  "counts": {
-  "products": 105,
+  "products": 115,
   "software": 1,
-  "references": 217,
+  "references": 229,
   "by_class": {
-   "commercial": 90,
+   "commercial": 100,
    "early_access": 1,
    "discontinued": 1,
    "research": 13
@@ -103,7 +118,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 85,
+   "not_applicable": 95,
    "unclassified": 1
   },
   "by_family": {
@@ -172,7 +187,15 @@
    "DC-DC power converter": 1,
    "Battery monitoring IC": 1,
    "Custom humanoid battery cells": 1,
-   "Long-range lidar": 1
+   "Long-range lidar": 1,
+   "Carbon fibre reinforcement": 3,
+   "Thermal interface tape": 1,
+   "Polyimide parts and stock shapes": 1,
+   "Engineering polyamide family": 1,
+   "Polycarbonate resin family": 1,
+   "Titanium alloy": 1,
+   "Electrical steel": 1,
+   "PEEK bearing material": 1
   },
   "by_component_class": {
    "tactile_sensor": 19,
@@ -189,12 +212,14 @@
    "power_battery": 17,
    "screw": 1,
    "motor_drive": 4,
-   "bearing": 2
+   "bearing": 2,
+   "material": 9,
+   "thermal_material": 1
   },
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 86
+   "checked": 96
   },
   "notes_rows": 24
  },
@@ -304,7 +329,17 @@
    "CMP-PWR-016",
    "CMP-CTL-003",
    "CMP-PWR-017",
-   "CMP-VIS-016"
+   "CMP-VIS-016",
+   "CMP-MAT-001",
+   "CMP-MAT-002",
+   "CMP-MAT-003",
+   "CMP-THM-001",
+   "CMP-MAT-004",
+   "CMP-MAT-005",
+   "CMP-MAT-006",
+   "CMP-MAT-007",
+   "CMP-MAT-008",
+   "CMP-MAT-009"
   ],
   "software": [
    "CMP-TAC-008"

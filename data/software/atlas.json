@@ -5209,7 +5209,7 @@
    "name": "Dactyl (OpenAI; historical research)",
    "url": "https://openai.com/index/learning-dexterity/",
    "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5246,7 +5246,7 @@
    "name": "Carbon (Sanctuary AI)",
    "url": "https://sanctuary.ai/news/company-and-team-update/",
    "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5281,7 +5281,7 @@
    "name": "ThingWorx (PTC)",
    "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
    "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5316,7 +5316,7 @@
    "name": "FieldLink (Trimble)",
    "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
    "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
-   "group": "Software for Unitree",
+   "group": "Robotics research and industrial software",
    "canonical": true,
    "also_listed_as": [],
    "other_names": [],
@@ -5449,7 +5449,7 @@
     "name": "Carbon (Sanctuary AI)",
     "url": "https://sanctuary.ai/news/company-and-team-update/",
     "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "model",
     "task_ids": [
      "motion-control"
@@ -5557,7 +5557,7 @@
     "name": "Dactyl (OpenAI; historical research)",
     "url": "https://openai.com/index/learning-dexterity/",
     "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "research-project",
     "task_ids": [
      "robot-learning",
@@ -5790,7 +5790,7 @@
     "name": "FieldLink (Trimble)",
     "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
     "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "operations-platform",
     "task_ids": [
      "fleet-operations",
@@ -7650,7 +7650,7 @@
     "name": "ThingWorx (PTC)",
     "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
     "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
-    "group": "Software for Unitree",
+    "group": "Robotics research and industrial software",
     "resource_type": "operations-platform",
     "task_ids": [
      "fleet-operations"

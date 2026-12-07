@@ -146,24 +146,14 @@ const plural = (k, n) => (n === 1 ? W.FAMILIES[k]?.label ?? W.familyLabel(k) : W
 
 function head(cm, c) {
   const n = cm.coverage.counts;
-  const cls = (k) => n.by_class[k] ?? 0;
   const pub = cm.products.length;
   return `<header class="cx-head">
 <p class="kicker">Category ${c.index} of ${c.total} · Components${c.badge}</p>
 <h1>Components</h1>
 <p class="lede">The building blocks of embodied intelligence.</p>
-<p class="ask">What each part does, how it is specified and what constrains it: ${W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).map((k) => `${famCounts(cm)[k]} ${esc(plural(k, famCounts(cm)[k]))}`).join(', ')}. Families without entries are listed as gaps, not filled in.</p>
-<dl class="cx-counts">
-<div><dt>Physical products</dt><dd>${n.products}</dd></div>
-<div><dt>Commercial</dt><dd>${cls('commercial')}</dd><small>${cls('early_access')} more in early access</small></div>
-<div><dt>Research or open hardware</dt><dd>${cls('research')}</dd></div>
-<div><dt>Discontinued</dt><dd>${cls('discontinued')}</dd></div>
-<div><dt>Related software</dt><dd>${n.software}</dd><small>not counted as hardware</small></div>
-<div><dt>Families covered</dt><dd>${W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).length}</dd><small>of ${W.FAMILY_ORDER.length} in the vocabulary</small></div>
-<div><dt>Source references</dt><dd>${n.references}</dd><small>entries, not all independent</small></div>
-</dl>
+<p class="ask">What each part does, how it is specified and what constrains it. Start with a function, then open the products and the evidence behind them.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
-<nav class="views" aria-label="Components views"><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#families">Families</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
@@ -181,6 +171,84 @@ export const EXPLORER_AREAS = Object.freeze([
   { key: 'energy', label: 'Energy', sub: 'Cells, battery parts and power electronics', families: ['power_battery'],
     text: 'Cells, battery parts and power electronics that store and supply the robot\'s energy.' },
 ]);
+
+// The six functional blocks of the hardware stack (7 Dec 2026, Javier's approved supply-chain design via Codex).
+// Every family of the vocabulary belongs to exactly one block; counts come from the published rows at build time and
+// a block without entries is shown as not yet catalogued, never with a number. Icons are decorative outline drawings.
+export const SUPPLY_BLOCKS = Object.freeze([
+  { key: 'perception', label: 'Perception & feedback', purpose: 'See the scene. Sense contact. Measure motion.',
+    families: { vision_sensor: 'Vision & depth', tactile_sensor: 'Tactile sensors', force_torque_sensor: 'Force & torque', encoder: 'Encoders' },
+    icon: '<path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Z"/><circle cx="16" cy="16" r="4"/>' },
+  { key: 'manipulation', label: 'Hands & manipulation', purpose: 'Turn contact into a useful grasp.',
+    families: { dexterous_hand: 'Dexterous hands', tactile_hand: 'Tactile robotic hands', gripper: 'Grippers & fingers' },
+    icon: '<path d="M8 17V9a2 2 0 0 1 4 0v7-11a2 2 0 0 1 4 0v11-9a2 2 0 0 1 4 0v9-6a2 2 0 0 1 4 0v12c0 5-3 8-8 8-4 0-5-2-7-5l-4-6a2 2 0 0 1 3-2l4 4"/>' },
+  { key: 'motion', label: 'Motion & transmission', purpose: 'Create, transmit and control movement.',
+    families: { actuator: 'Actuators', motor_drive: 'Motors & drives', reducer: 'Reducers', screw: 'Screw drives', bearing: 'Bearings', motion_controller: 'Controllers' },
+    icon: '<circle cx="16" cy="16" r="5"/><path d="m13 3 6 0 1 4 3 2 4-1 3 6-3 3v3l2 3-4 5-4-1-3 2-1 3h-6l-1-4-3-1-4 1-3-6 3-3v-3L1 13l4-5 4 1 3-2Z" transform="translate(1 0) scale(.93)"/>' },
+  { key: 'compute', label: 'Compute', purpose: 'Run perception, policies and control software, on the robot or beside it.',
+    families: { compute_module: 'Compute, processors & development kits' },
+    icon: '<rect x="7" y="7" width="18" height="18" rx="2"/><rect x="12" y="12" width="8" height="8"/><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"/>' },
+  { key: 'energy', label: 'Energy & power', purpose: 'Store energy. Distribute it. Monitor the pack.',
+    families: { power_battery: 'Cells, packs & power electronics' },
+    icon: '<rect x="4" y="8" width="23" height="16" rx="3"/><path d="M28 13h2v6h-2M12 12l-3 5h5l-2 4m7-8v7"/>' },
+  { key: 'materials', label: 'Materials & thermal interfaces', purpose: 'Composites, engineering polymers, metals and thermal-interface materials.',
+    families: { material: 'Materials', thermal_material: 'Thermal-interface materials' },
+    icon: '<path d="m16 3 12 7-12 7L4 10l12-7Zm-12 14 12 7 12-7M4 23l12 7 12-7"/>' },
+]);
+{
+  const seen = SUPPLY_BLOCKS.flatMap((b) => Object.keys(b.families));
+  const missing = W.FAMILY_ORDER.filter((k) => !seen.includes(k));
+  const extra = seen.filter((k, i) => !W.FAMILY_ORDER.includes(k) || seen.indexOf(k) !== i);
+  if (missing.length || extra.length) throw new Error(`SUPPLY_BLOCKS must cover every family exactly once (missing ${missing.join(', ') || 'none'}; unknown or repeated ${extra.join(', ') || 'none'})`);
+}
+export const supplyGroups = () => Object.fromEntries(SUPPLY_BLOCKS.map((b) => [b.key, Object.keys(b.families)]));
+
+// Sourced maker examples (tools/components-supply-examples.json): a public product of the block, shown with its first
+// reviewed organisation and linked to its passport. Not a ranking.
+function supplyExamples(cm) {
+  const cfg = read('tools/components-supply-examples.json').examples;
+  const byId = new Map(cm.products.map((r) => [r.component_id, r]));
+  for (const k of Object.keys(cfg)) if (!SUPPLY_BLOCKS.some((b) => b.key === k)) throw new Error(`components-supply-examples.json: unknown block ${k}`);
+  return Object.fromEntries(SUPPLY_BLOCKS.map((b) => [b.key, (cfg[b.key] ?? []).map((id) => {
+    const r = byId.get(id);
+    if (!r) throw new Error(`components-supply-examples.json: ${id} is not a public product`);
+    if (!(W.familyOf(r) in b.families)) throw new Error(`components-supply-examples.json: ${id} is not in the ${b.key} block`);
+    const maker = cm.makers[id]?.[0]?.name;
+    if (!maker) throw new Error(`components-supply-examples.json: ${id} has no reviewed maker`);
+    return { id, maker, name: r.name };
+  })]));
+}
+
+const ECOSYSTEM = [['/software/', 'AI & software'], ['/simulators/', 'Simulators'], ['/humanoids/', 'Humanoids'], ['/other-robots/', 'Other robots'], ['/deployments/', 'Deployments'], ['/integrators/', 'Integrators']];
+
+function supplyStack(cm) {
+  const counts = famCounts(cm);
+  const n = cm.coverage.counts;
+  const examples = supplyExamples(cm);
+  const covered = W.FAMILY_ORDER.filter((k) => counts[k]).length;
+  const icon = (b) => `<span class="sc-sym" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">${b.icon}</svg></span>`;
+  const layer = (b, i) => {
+    const fams = Object.entries(b.families).filter(([k]) => counts[k]);
+    const total = fams.reduce((a, [k]) => a + counts[k], 0);
+    const eye = `<span class="sc-eye">${String(i + 1).padStart(2, '0')} · Function</span>`;
+    if (!total) return `<li class="sc-gap" id="sc-${b.key}">${icon(b)}<div class="sc-mean">${eye}<h3>${esc(b.label)}</h3><p>${esc(b.purpose)}</p></div><p class="sc-tag">Not yet catalogued</p></li>`;
+    const ex = examples[b.key];
+    return `<li class="sc-layer" id="sc-${b.key}">${icon(b)}<div class="sc-mean">${eye}<h3>${esc(b.label)}</h3><p>${esc(b.purpose)}</p></div>
+<div class="sc-cov"><a class="sc-total" href="/components/?grp=${b.key}#catalogue" aria-label="${total} ${total === 1 ? 'product' : 'products'} in ${esc(b.label)}"><b>${total}</b><span>${total === 1 ? 'product' : 'products'}</span></a>
+<ul class="sc-fams">${fams.map(([k, label]) => `<li><a href="/components/?fam=${k}#catalogue"><span>${esc(label)}</span><b>${counts[k]}</b></a></li>`).join('')}</ul></div>
+${ex.length ? `<div class="sc-ex"><span class="sc-eye">Examples in the catalogue</span><ul class="sc-makers">${ex.map((e) => `<li><a href="/components/${e.id.toLowerCase()}/">${esc(e.maker)}<small>${esc(e.name)}</small></a></li>`).join('')}</ul></div>` : ''}</li>`;
+  };
+  const rendered = SUPPLY_BLOCKS.map(layer);
+  const active = rendered.filter((x) => !x.startsWith('<li class="sc-gap"'));
+  const gaps = rendered.filter((x) => x.startsWith('<li class="sc-gap"'));
+  return `<section class="sc" id="families" aria-labelledby="sc-h">
+<div class="sc-intro"><h2 id="sc-h">The hardware stack, by function</h2><p>The parts that turn computation into physical work, grouped by what they do. Each count and family opens the catalogue filtered to it.</p></div>
+<p class="sc-meta"><span><b>${n.products}</b> physical products</span><span><b>${covered}</b> of ${W.FAMILY_ORDER.length} families covered</span><span><b>${n.software}</b> related software, not counted as hardware</span><span><b>${n.references}</b> source references, not all independent</span></p>
+<ol class="sc-stack">${active.join('\n')}</ol>${gaps.length ? `\n<ul class="sc-gaps">${gaps.join('\n')}</ul>` : ''}
+<p class="sc-note">Company names are examples, not rankings or endorsements. One company can serve several families. A product listing does not establish use in a particular humanoid.</p>
+<nav class="sc-eco" aria-labelledby="sc-eco-h"><h3 id="sc-eco-h">Follow the rest of the ecosystem</h3><p>Models, simulation, complete robots and deployment evidence have their own sections.</p><ul>${ECOSYSTEM.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul></nav>
+</section>`;
+}
 
 // An original, schematic humanoid: one shape group per area. Pointer and touch select an area; the labelled HTML
 // buttons beside it are the keyboard and screen-reader controls, so the drawing itself takes no focus.
@@ -223,14 +291,6 @@ export function anatomyOf(cm) {
 }
 function explorer(cm) {
   return renderAnatomy(anatomyOf(cm), { bodySvg: explorerSvg() });
-}
-
-function families(cm) {
-  const counts = famCounts(cm);
-  const on = W.FAMILY_ORDER.filter((k) => counts[k]);
-  const gaps = W.FAMILY_ORDER.filter((k) => !counts[k]);
-  return `<section class="cx-fam" id="families" aria-labelledby="fam-h"><h2 id="fam-h" class="sr">Component families</h2>
-<ul class="fams">${on.map((k) => `<li class="fam on"><a href="/components/?fam=${k}#catalogue"><b>${counts[k]}</b><span>${esc(W.FAMILIES[k][counts[k] === 1 ? 'label' : 'plural'])}</span></a><small>Researched</small></li>`).join('')}${gaps.map((k) => `<li class="fam gap"><b aria-hidden="true">–</b><span>${esc(W.FAMILIES[k].plural)}</span><small>Not yet researched: no entries</small></li>`).join('')}</ul></section>`;
 }
 
 function approaches(cm, companyPath) {
@@ -326,7 +386,7 @@ function softwareSection(cm) {
 function method(cm) {
   const n = cm.coverage.counts;
   return `<section class="atlas-sec atlas-method" id="method" aria-labelledby="m-h">
-<div class="sec-h"><h2 id="m-h">Coverage and method</h2><p>Data as of ${esc(fmtDay(cm.coverageSnapshot ?? cm.coverage.snapshot.exported_at))}: ${n.products} physical products and ${n.software} related software in the Components table, with ${n.references} reference entries.</p></div>
+<div class="sec-h"><h2 id="m-h">Coverage and method</h2><p>Data as of ${esc(fmtDay(cm.coverageSnapshot ?? cm.coverage.snapshot.exported_at))}: ${n.products} physical products and ${n.software} related software in the Components table (${n.by_class.commercial ?? 0} commercial, ${n.by_class.early_access ?? 0} in early access, ${n.by_class.research ?? 0} research or open hardware, ${n.by_class.discontinued ?? 0} discontinued), with ${n.references} reference entries.</p></div>
 <div class="cols">
 <div><h3>What the records are</h3><ul class="fine">
 <li>One product, model or version per record. A family entry that spans several models keeps each figure with the model it names, and is flagged as varying.</li>
@@ -350,13 +410,13 @@ function method(cm) {
 // afterExplorer: HTML placed right after the explorer (the page's offer), so the order is evolution chart, explorer, offer.
 export function renderComponentsCategory(cm, c, companyPath, apiOrigin, afterExplorer = '') {
   const reviews = componentReviewGroups(cm.products);
-  const json = JSON.stringify({ products: cm.products, software: cm.software, makers: cm.makers, total: cm.total, classification: Object.fromEntries((cm.classification?.rows ?? []).map((r) => [r.component_id, r])) }).replace(/</g, '\\u003c');
+  const json = JSON.stringify({ products: cm.products, software: cm.software, makers: cm.makers, total: cm.total, groups: supplyGroups(), classification: Object.fromEntries((cm.classification?.rows ?? []).map((r) => [r.component_id, r])) }).replace(/</g, '\\u003c');
   return `<div class="cx" id="cx" data-api="${esc(apiOrigin)}">
 ${head(cm, c)}
+${supplyStack(cm)}
 ${renderComponentReviewSummary(cm, { groups: reviews })}
 ${explorer(cm)}
-${afterExplorer}${families(cm)}
-${approaches(cm, companyPath)}
+${afterExplorer}${approaches(cm, companyPath)}
 ${catalogue(cm, companyPath)}
 ${compare(cm)}
 ${softwareSection(cm)}

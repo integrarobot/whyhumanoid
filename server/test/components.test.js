@@ -387,3 +387,10 @@ test('full passports render every recorded field of every family, BOM apart from
   assert.match(cmp, /Integration requirements/);
   assert.match(cmp, /href="https:\/\/maker\.example\.com\/datasheet\.pdf"[^>]*>source<\/a>, p\. 1/, 'each compared figure links its source');
 });
+
+test('linkify keeps an escaped ampersand inside a source address (7 Dec 2026)', () => {
+  const u = 'https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubPowerNonIsoDcDc&partno=OKI-78SR-5%2F1.5-W36-C';
+  const html = W.linkify(`See ${u}; checked.`);
+  assert.ok(html.includes(`href="${u.replace('&', '&amp;')}"`), html);
+  assert.ok(html.includes('</a>; checked.'), 'a semicolon after the address still ends it');
+});

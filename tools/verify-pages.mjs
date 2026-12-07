@@ -280,8 +280,20 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
   const sw = JSON.parse(read('data/preview/component-software.json')).rows;
   const d = doc('/components/');
   const p = '/components/';
-  const counts = [...d.querySelectorAll('.cx-counts dd')].map((x) => Number(x.textContent));
+  const counts = [...d.querySelectorAll('.sc-meta b')].map((x) => Number(x.textContent));
   if (counts[0] !== cov.counts.products || counts.at(-1) !== cov.counts.references) fail(`${p}: counts ${counts} differ from the coverage file`);
+  // The six function blocks: each total is the sum of its family chips, and each chip matches the coverage counts.
+  const byClass = cov.counts.by_component_class ?? {};
+  let blockSum = 0;
+  for (const layer of d.querySelectorAll('.sc-stack .sc-layer')) {
+    const total = Number(layer.querySelector('.sc-total b')?.textContent);
+    const chips = [...layer.querySelectorAll('.sc-fams a')].map((a) => [new URL(a.getAttribute('href'), 'https://x').searchParams.get('fam'), Number(a.querySelector('b').textContent)]);
+    for (const [fam, n] of chips) if (byClass[fam] !== n) fail(`${p}: ${fam} chip shows ${n}, coverage says ${byClass[fam]}`);
+    if (total !== chips.reduce((a, [, n]) => a + n, 0)) fail(`${p}: block ${layer.id} total ${total} is not the sum of its families`);
+    for (const a of layer.querySelectorAll('.sc-makers a')) if (!/^\/components\/cmp-[a-z]+-\d+\/$/.test(a.getAttribute('href'))) fail(`${p}: block ${layer.id} example does not link a passport`);
+    blockSum += total;
+  }
+  if (blockSum !== cov.counts.products) fail(`${p}: the six blocks hold ${blockSum} products, coverage says ${cov.counts.products}`);
   if (d.querySelectorAll('#pcs .pc').length !== hw.length) fail(`${p}: the catalogue does not list every public product`);
   for (const r of hw) if (!d.querySelector(`#pcs .pc[data-id="${r.component_id}"] a[href="/components/${r.component_id.toLowerCase()}/"]`)) fail(`${p}: ${r.component_id} has no card linking its passport`);
   if (!d.querySelector('#cmp-out table.cmp')) fail(`${p}: no default comparison`);

@@ -6442,6 +6442,76 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_3m.com": {
+      "slugs": [
+        "3m"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_corporate.arcelormittal.com": {
+      "slugs": [
+        "arcelormittal"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_atimaterials.com": {
+      "slugs": [
+        "ati"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_basf.com": {
+      "slugs": [
+        "basf"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_covestro.com": {
+      "slugs": [
+        "covestro"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_dupont.com": {
+      "slugs": [
+        "dupont"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_evonik.com": {
+      "slugs": [
+        "evonik"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_hexcel.com": {
+      "slugs": [
+        "hexcel"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_m-chemical.co.jp": {
+      "slugs": [
+        "mitsubishi-chemical"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_toray.com": {
+      "slugs": [
+        "toray"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

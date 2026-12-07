@@ -807,6 +807,76 @@
     "role": "Original developer of Iris",
     "url": null
    }
+  ],
+  "CMP-MAT-001": [
+   {
+    "name": "Toray",
+    "role": "Manufacturer",
+    "url": "https://www.toray.com/"
+   }
+  ],
+  "CMP-MAT-002": [
+   {
+    "name": "Hexcel",
+    "role": "Manufacturer",
+    "url": "https://www.hexcel.com/"
+   }
+  ],
+  "CMP-MAT-003": [
+   {
+    "name": "Mitsubishi Chemical",
+    "role": "Manufacturer",
+    "url": "https://www.m-chemical.co.jp/en/"
+   }
+  ],
+  "CMP-THM-001": [
+   {
+    "name": "3M",
+    "role": "Manufacturer",
+    "url": "https://www.3m.com/"
+   }
+  ],
+  "CMP-MAT-004": [
+   {
+    "name": "DuPont",
+    "role": "Manufacturer",
+    "url": "https://www.dupont.com/"
+   }
+  ],
+  "CMP-MAT-005": [
+   {
+    "name": "BASF",
+    "role": "Manufacturer (product family)",
+    "url": "https://www.basf.com/"
+   }
+  ],
+  "CMP-MAT-006": [
+   {
+    "name": "Covestro",
+    "role": "Manufacturer (product family)",
+    "url": "https://www.covestro.com/"
+   }
+  ],
+  "CMP-MAT-007": [
+   {
+    "name": "ATI",
+    "role": "Manufacturer",
+    "url": "https://www.atimaterials.com/"
+   }
+  ],
+  "CMP-MAT-008": [
+   {
+    "name": "ArcelorMittal",
+    "role": "Manufacturer",
+    "url": "https://corporate.arcelormittal.com/"
+   }
+  ],
+  "CMP-MAT-009": [
+   {
+    "name": "Evonik",
+    "role": "Manufacturer",
+    "url": "https://www.evonik.com/"
+   }
   ]
  },
  "related": [

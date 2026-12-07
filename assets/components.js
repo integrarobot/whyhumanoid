@@ -20,7 +20,9 @@
     var params = new URLSearchParams(location.search);
     var save = function () { var q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     var setParam = function (k, v) { if (!v) params.delete(k); else params.set(k, v); save(); };
-    var F = ['fam', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
+    var F = ['fam', 'grp', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
+    // grp: one of the page's functional blocks (7 Dec 2026), the families it groups as rendered by the generator.
+    var groups = data.groups || {};
     // Mechanical facets travel with the public data: merged again into the complete rows a subscriber loads.
     var withFacets = function (rows) { return rows.map(function (r) { var c = (data.classification || {})[r.component_id]; return c ? Object.assign({}, r, { product_type: c.product_type, transmission_mechanism: c.transmission_mechanism, output_motion: c.output_motion }) : r; }); };
     var state = { q: params.get('q') || '' };
@@ -48,6 +50,7 @@
         var r = products.filter(function (x) { return x.component_id === el.getAttribute('data-id'); })[0];
         var ok = (!q || haystack(r).indexOf(q) >= 0)
           && (!state.fam || el.getAttribute('data-fam') === state.fam)
+          && (!state.grp || (groups[state.grp] || []).indexOf(el.getAttribute('data-fam')) >= 0)
           && (!state['class'] || el.getAttribute('data-class') === state['class'])
           && (!state.principle || el.getAttribute('data-principle') === state.principle)
           && (!state.q2 || el.getAttribute('data-q').split(' ').indexOf(state.q2) >= 0)
