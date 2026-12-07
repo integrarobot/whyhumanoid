@@ -1,0 +1,64 @@
+{
+  "id": "WH-20261207-1215-watchlists-web-agents",
+  "tarea": "Watchlists privadas por cuenta con resumen de cambios enlazado a fuentes, en la web y para agentes (HTTP, MCP y CLI), con alta, consulta, edición, revisión y borrado.",
+  "origen": "Javier, por medio de Codex (WH-WATCHLISTS-20261207)",
+  "fecha": "2026-12-07T12:15:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5 (implementación y correcciones); codex (revisión, despliegue de Workers, migración 0017, fusión y verificación independiente en TEST y producción)",
+  "cambios": [
+    "Watchlists propias de cada cuenta con coincidencia explícita «cualquiera» o «todas», predicados no admitidos rechazados sin ampliar el alcance y cobertura declarada en cada respuesta: solo hitos revisados del historial de casos de Deployments.",
+    "Resumen de cambios con ID de evento estables, fechas separadas, relleno histórico rotulado y nunca contado como novedad, política de línea base visible y paginación estable; leer nunca marca como revisado.",
+    "Revisión con prueba firmada por el servidor por lista (HMAC con clave propia de cada lista, ligada a cuenta, lista, revisión y página) y cursores firmados y validados en forma; un cursor alterado, de otra lista o de una instantánea cambiada se rechaza con error acotado.",
+    "Web: entrada «Watchlists» en la app de suscriptores, selectores por nombre de empresas, modelos de robot, casos, sectores, categorías de tarea y países del despliegue en lugar de IDs, estados vacío, de error e inicial, foco de teclado y etiquetas, sin desbordamiento a 320, 390 y 1440 píxeles.",
+    "Agentes: rutas /v1/watchlists, herramientas MCP y órdenes de la CLI con el mismo servicio; las claves de API no tienen acceso hasta un permiso explícito, visible y revocable en la app (sin acceso, solo lectura, lectura y cambio); OAuth con los ámbitos opcionales watchlists:read y watchlists:write; los permisos del Planner nunca dan acceso a listas.",
+    "Migración aditiva 0017 (tres tablas y un índice) con su operación schema-0017 en el flujo de importación; sin importación del catálogo.",
+    "Tres defectos corregidos tras la revisión de Codex: prueba de revisión falsificable entre listas, cursores sin validación de contenido (500 con k nulo) y límite de longitud del token de revisión en MCP que rechazaba revisiones y secuencias de dos cifras.",
+    "Sin nuevo nivel, cargo, precio, plan, prueba, descuento, correo ni función social; los permisos de suscripción vigentes no cambian."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Watchlists en la app",
+      "url": "https://whyhumanoid.com/app/#watchlists"
+    },
+    {
+      "etiqueta": "Guía para agentes",
+      "url": "https://whyhumanoid.com/agents/#watchlists"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/656"
+    },
+    {
+      "etiqueta": "CI del código revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47803497405"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47806304962"
+    },
+    {
+      "etiqueta": "Esquema 0017 en producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47807632557"
+    }
+  ],
+  "despliegue": [
+    "Código revisado 2bf9c420d0fe44eedf3f584e2f50d82c324f2e41 con CI completa 47803497405 correcta. PR656 fusionado en 60efbd612265146a1ed1d9ad8b4535ec1a6359ba desde el head d8c6adfa0523f61539e6efa3e2d64bb551645002, que solo añade a 2bf9 dos archivos de cierre de Tesla; server, app, agents y migraciones idénticos al código probado. Las CI adicionales 47806200073 y de main 47806306664 seguían en curso sin errores al redactar este cierre; Codex las sigue.",
+    "Worker de TEST 730b7fa9-6f38-4817-b065-7208ceeb6fa7 y de producción 8405e67f-86a8-4ee1-8211-8cc0aa421de3 con el mismo bundle (SHA-256 0bd865e3c40aa70fded4f102efb9ee1901b872bc676ec01a798fa7da887c7042); se conservan el runtime, las variables, los metadatos de secretos y la configuración de assets, y la búsqueda de empresas y la validación de fuentes de ámbito como antecesores.",
+    "Solo schema-0017: TEST simulación 47806354010 y aplicación 47806514531 correctas; producción simulación 47806953319 (segundo intento) y aplicación 47807632557 correctas, con cuatro objetos nuevos exactos (tres tablas y un índice). El primer intento de simulación en producción devolvió HTTP 404 sin escribir nada; después la ruta respondía 401 sin credenciales y el reintento idéntico pasó. La propagación de la versión es la causa probable, no establecida más allá de estas observaciones.",
+    "Pages 47806304962 correcto: /app/, /app/premium.js, /agents/, /agents.md y /agents/whyhumanoid.mjs comprobados de forma anónima e iguales a los bytes revisados (la guía Markdown sin su cabecera)."
+  ],
+  "verificaciones": [
+    "Locales independientes: 649 pruebas del servidor, 44 comprobaciones de navegador, 10 regresiones independientes de token, cursor y MCP, y 9 pruebas de empresas, fuentes y Tesla más la navegación, todas correctas.",
+    "QA autenticada real en TEST 38/38 correcta. TEST no tiene filas de deployment-updates, así que allí se comprobó el estado vacío correcto; el historial no vacío con fuentes se exigió y pasó en producción. No se importaron datos para hacer pasar la QA.",
+    "QA autenticada real en producción 41/41 correcta, terminada el 2026-12-07T11:14:07Z: alta, selectores por nombre, recarga y edición en la web; los seis hitos históricos de GXO y Digit con sus fuentes, fechas, motivos de coincidencia y etiquetas históricas; paginación firmada, cursor mal formado con 400, sin desbordamiento a 320, 390 y 1440 píxeles y 401 sin sesión.",
+    "Un cliente MCP real lee los mismos IDs, elementos y estado, y sus ediciones aparecen en la web; la CLI lee la misma lista.",
+    "Permisos de clave explícitos: sin acceso, lectura y escritura; lectura con escritura prohibida; retirada y revocación inmediatas. OAuth con solo watchlists:read expone solo herramientas de lectura, sin escritura, ligado al recurso, con revocación inmediata y con los campos de pago ocultos en una muestra real no vacía incluso para una cuenta interna.",
+    "Sin errores de script, pagos, pedidos ni llamadas a modelos. Listas sintéticas borradas; claves, OAuth y sesiones temporales revocados; las listas previas se conservan."
+  ],
+  "pendientes": [
+    "Las CI adicionales 47806200073 y de main 47806306664 estaban en curso sin errores al redactar este cierre; Codex no cierra la tarea hasta que terminen.",
+    "Límite de alcance, no promesa pendiente: los resúmenes bajo demanda cubren solo hitos revisados del historial de casos de Deployments; otros cambios de páginas del catálogo no se siguen. Sin correos automáticos, planes ni precios nuevos."
+  ],
+  "siguiente_accion": "Codex verifica las CI del código y de este cierre, fusiona este PR y comprueba Pages."
+}
