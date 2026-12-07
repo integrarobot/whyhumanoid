@@ -1,0 +1,54 @@
+{
+  "reviewed_head": "02fd7f552e6cf1df95cee1672acfd710cc10f1a1",
+  "merge_commit": "0500a28144cdb485f24596e74d4728e2c5f02a4e",
+  "pr": 631,
+  "ci": 47757312978,
+  "pages": 47759243609,
+  "production_import": 47759554433,
+  "production_import_status": "success",
+  "native_planned_cells_matched": 153,
+  "providers_added": [
+    "int_ctag",
+    "int_nort3d"
+  ],
+  "provider_updated": "int_humatrix",
+  "new_capabilities": 4,
+  "new_project_dossiers": 2,
+  "production_checks": [
+    {
+      "surface": "web_rows",
+      "selected_providers": 3,
+      "all_26_source_fields_equal": true,
+      "catalogue_rows": 66
+    },
+    {
+      "surface": "api_rows",
+      "selected_providers": 3,
+      "all_26_source_fields_equal": true,
+      "catalogue_rows": 66
+    },
+    {
+      "page": "ctag",
+      "canonical_and_new_content": true
+    },
+    {
+      "page": "nort3d",
+      "canonical_and_new_content": true
+    },
+    {
+      "page": "humatrix",
+      "canonical_and_new_content": true
+    },
+    {
+      "new_capabilities": 4,
+      "new_projects": 2,
+      "stages_preserved": true
+    }
+  ],
+  "checked_at": "2026-12-07T05:53:36.364867+00:00",
+  "mcp_searches_confirmed": [
+    "CTAG",
+    "Nort3D",
+    "HUMATRIX"
+  ]
+}

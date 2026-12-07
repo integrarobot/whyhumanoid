@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261207-0654-humatrix-ctag-nort3d-publicados",
+  "tarea": "Incorporar evidencia pública de HUMATRIX, CTAG y Nort3D al catálogo",
+  "origen": "Javier: revisión de fuentes para Why Humanoid?",
+  "fecha": "2026-12-07T06:54:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Actualizada HUMATRIX con la demostración pública de Walker C1 y U1 PRO en el Web Summit de Lisboa.",
+    "Añadidas CTAG/HAARO y Nort3D como proveedores con funciones de investigación, validación y personalización diferenciadas.",
+    "Publicadas cuatro capacidades y dos expedientes: Web Summit como demostración y HUBE como I+D anunciado, liderado por BENTELER Automotive Vigo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/631"
+    },
+    {
+      "etiqueta": "HUMATRIX",
+      "url": "https://whyhumanoid.com/companies/humatrix/"
+    },
+    {
+      "etiqueta": "CTAG",
+      "url": "https://whyhumanoid.com/companies/ctag/"
+    },
+    {
+      "etiqueta": "Nort3D",
+      "url": "https://whyhumanoid.com/companies/nort3d/"
+    },
+    {
+      "etiqueta": "HUBE",
+      "url": "https://whyhumanoid.com/integrators/#project-proj_hube_benteler_ctag_nort3d"
+    }
+  ],
+  "despliegue": [
+    "PR631 fusionada en 0500a28144cdb485f24596e74d4728e2c5f02a4e; CI47757312978 y Pages47759243609 correctas.",
+    "Importación acotada de Integrators en producción 47759554433 correcta, sin cambios de Worker o esquema."
+  ],
+  "verificaciones": [
+    "153 celdas del plan comprobadas por relectura y tablas nativas ampliadas conservando tipos y opciones.",
+    "66 pruebas de integradores, evidencia, evolución y CSP; 18 de coherencia/publicación; 232 comprobaciones de navegador correctas.",
+    "Las tres fichas y sus 26 campos coinciden en web y API. Cuatro capacidades, dos expedientes y sus fases comprobados; búsquedas MCP correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las fases publicadas hasta disponer de nueva evidencia de validación u operación de HUBE."
+}
