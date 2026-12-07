@@ -312,7 +312,7 @@
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 158,
+    "source_entries": 159,
     "rows": 153,
     "entries": 150,
     "excluded": [
@@ -327,6 +327,12 @@
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
+     },
+     {
+      "sheet_row": 136,
+      "list": "software",
+      "name": "Robotics research and industrial software",
+      "reason": "section heading: the rows below it are grouped as \"Robotics research and industrial software\""
      }
     ],
     "merged": [
