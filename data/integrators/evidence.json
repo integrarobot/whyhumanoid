@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-07T05:32:20.000Z",
+ "exported_at": "2026-12-07T05:54:37.000Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -15,9 +15,9 @@
  },
  "counts": {
   "capabilities": 88,
-  "projects": 24,
+  "projects": 25,
   "providers_with_capabilities": 63,
-  "providers_in_projects": 22
+  "providers_in_projects": 23
  },
  "vocab": {
   "evidence_stages": [
@@ -2145,6 +2145,40 @@
    ],
    "checked_at": "2026-12-01",
    "limitations": "Historical results, not current F.02 availability or proof of F.03 sequencing performance",
+   "unknown": []
+  },
+  {
+   "id": "proj_dart_wallia_devday_g1",
+   "name": "Wallia G1 Anima public demonstration",
+   "customer": "Wallia",
+   "site": "Palais des Congrès de Mons",
+   "country": "Belgium",
+   "platforms": "Unitree G1",
+   "task": "Public voice interaction; corresponding limb movements triggered by spoken requests",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_dart",
+     "role": "Design and deployment of Anima, client knowledge, voice/audio integration, supervision and remote updates",
+     "kind": "lead"
+    }
+   ],
+   "dates": "Public demonstration: 2026-12-03",
+   "results": "Provider confirms a public demonstration; no measured task success, reliability or operating hours supplied.",
+   "conditions": "DART says Anima interprets the visitor's spoken request and triggers the corresponding limb movement. It describes neither automatic sequences nor operator teleoperation for those movements.",
+   "sources": [
+    {
+     "url": "https://dartsolutions.tech/",
+     "locator": "DART Solutions: case statement supplied and approved for publication; original retained privately. Wallia: DevDay event announcement."
+    },
+    {
+     "url": "https://fr.linkedin.com/posts/walliabelgique_devday-transmutation-ia-activity-7533111259030794240-dGsc",
+     "locator": "DART Solutions: case statement supplied and approved for publication; original retained privately. Wallia: DevDay event announcement."
+    }
+   ],
+   "checked_at": "2026-12-07",
+   "limitations": "Provider-reported demonstration. This does not establish autonomous locomotion, general physical autonomy or continuous customer operation.",
    "unknown": []
   },
   {
