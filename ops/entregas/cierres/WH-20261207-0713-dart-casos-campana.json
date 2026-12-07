@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261207-0713-dart-casos-campana",
+  "tarea": "Publicar las tres referencias autorizadas de DART y conciliar las respuestas de integradores",
+  "origen": "Revisión diaria autorizada por Javier",
+  "fecha": "2026-12-07T07:13:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicada Wallia G1 como demostración de Anima con movimiento activado por voz.",
+    "Publicadas dos referencias anónimas A2-W y Go2-W en entrega, sin explotación, en Other Robots.",
+    "Conservadas las actualizaciones concurrentes de HUMATRIX, CTAG y Nort3D; sin duplicar proyectos.",
+    "Seguimiento actualizado: 58 empresas, 7 con respuesta humana y 146 eventos; enlaces enviados a DART y recordatorio de permisos cancelado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "DART",
+      "url": "https://whyhumanoid.com/companies/dart-solutions/"
+    },
+    {
+      "etiqueta": "Other Robots providers",
+      "url": "https://whyhumanoid.com/other-robots/providers/"
+    },
+    {
+      "etiqueta": "PR publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/632"
+    },
+    {
+      "etiqueta": "CI publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47759846436"
+    },
+    {
+      "etiqueta": "Pages publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47761343005"
+    }
+  ],
+  "despliegue": [
+    "PR632 fusionado como 1c3dbc42413479172a2dd1fb230255acc545f944. CI completo correcto.",
+    "Pages run47761343005 correcto; perfil, directorios y atlas públicos comprobados después del despliegue."
+  ],
+  "verificaciones": [
+    "56 valores autorizados en el maestro, releídos; DART restaurado en fila 26 tras una escritura concurrente.",
+    "94 pruebas locales y control de 1616 valores premium, sin filtración.",
+    "API tabular: 26 campos DART idénticos al maestro, snapshot 2026-12-07T05:53:18Z.",
+    "MCP Integrators: demostración y 26 campos actuales; MCP Other Robots: dos referencias y hash idéntico al atlas HTTP.",
+    "Excel:histórico anterior preservado, fórmulas y render comprobados; 146 eventos."
+  ],
+  "pendientes": [
+    "La revisión diaria sigue atendiendo respuestas, material adicional de HUMATRIX y el resultado final de entrega de Indus. Ningún nuevo seguimiento de silencio."
+  ],
+  "siguiente_accion": "Continuar la automatización diaria existente, sin repetir envíos ni la importación ya innecesaria."
+}

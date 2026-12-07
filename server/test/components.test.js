@@ -86,6 +86,21 @@ test('family extension: class vocabulary, ID prefix, specification lines, source
   for (const [k, c] of Object.entries(COMPONENT_CLASSES)) assert.match(c.prefix, /^[A-Z]{3}$/, k);
 });
 
+test('material and thermal_material classes (7 Dec 2026): MAT and THM prefixes, nothing compared, never a tactile column', () => {
+  assert.deepEqual(COMPONENT_CLASSES.material, { prefix: 'MAT', label: 'Material', metrics: [] });
+  assert.deepEqual(COMPONENT_CLASSES.thermal_material, { prefix: 'THM', label: 'Thermal-interface material', metrics: [] });
+  const mat = (over) => actuator({
+    component_id: 'CMP-MAT-001', name: 'Example carbon fibre (family)', family: 'Carbon fibre', component_class: 'material', function: 'Reinforcement fibre for composite parts.',
+    technical_specifications: 'tensile_strength | 4900 | MPa | bare fibre, impregnated strand test | https://maker.example.com/datasheet.pdf | p. 1 | 2026-12-07',
+    ...over,
+  });
+  assert.deepEqual(componentProblems([mat()]), []);
+  assert.deepEqual(componentProblems([mat({ component_id: 'CMP-THM-001', component_class: 'thermal_material', name: 'Example thermal tape', family: 'Thermal-interface tape' })]), []);
+  assert.match(componentProblems([mat({ component_id: 'CMP-PWR-099' })]).join(' '), /prefix does not match class material \(MAT\)/);
+  assert.match(componentProblems([mat({ component_id: 'CMP-MAT-002', component_class: 'thermal_material' })]).join(' '), /prefix does not match class thermal_material \(THM\)/);
+  assert.match(componentProblems([mat({ force_range: '0-10 N' })]).join(' '), /force_range is a touch-sensing column/);
+});
+
 test('bearing class (27 Nov 2026): BRG prefix, dimension and load-rating keys, never a tactile column', () => {
   assert.deepEqual(COMPONENT_CLASSES.bearing, { prefix: 'BRG', label: 'Bearing', metrics: ['inner_diameter', 'outer_diameter', 'width', 'dynamic_load_rating', 'static_load_rating'] });
   const brg = (over) => actuator({

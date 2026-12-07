@@ -53,9 +53,13 @@
       note: 'A cell or a battery-management chip is a part, not a ready robot battery pack: pack capacity, safety and certification depend on the pack design.' },
     encoder: { label: 'Encoder', plural: 'Encoders', metrics: ['resolution', 'accuracy', 'max_speed'] },
     bearing: { label: 'Bearing', plural: 'Bearings', metrics: ['inner_diameter', 'outer_diameter', 'width', 'dynamic_load_rating', 'static_load_rating'] },
-    screw: { label: 'Screw drive', plural: 'Screw drives', metrics: ['lead', 'dynamic_load_rating', 'static_load_rating', 'stroke'] }
+    screw: { label: 'Screw drive', plural: 'Screw drives', metrics: ['lead', 'dynamic_load_rating', 'static_load_rating', 'stroke'] },
+    material: { label: 'Material', plural: 'Materials', metrics: [],
+      note: 'A material or material family is not a robot part. Its figures depend on grade, form (fibre, tow, laminate, moulded part or sheet), processing and test method, so they are never compared across products, and a listing does not establish use in a robot.' },
+    thermal_material: { label: 'Thermal-interface material', plural: 'Thermal-interface materials', metrics: [],
+      note: 'A thermal-interface material moves heat between parts; it is not a structural material. Its figures depend on thickness, pressure and test method, and a listing does not establish qualification in a robot.' }
   };
-  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'power_battery'];
+  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'power_battery', 'material', 'thermal_material'];
   var LEGACY_FAMILY = { 'Tactile sensor': 'tactile_sensor', 'Tactile robotic hand': 'tactile_hand' };
   var familyOf = function (r) {
     if (r && r.component_class && FAMILIES[r.component_class]) return r.component_class;

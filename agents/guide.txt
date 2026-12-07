@@ -20,6 +20,10 @@ Connect to https://whyhumanoid-premium.javier-198.workers.dev/mcp using Streamab
 
 [Discovery manifest](https://whyhumanoid.com/.well-known/mcp.json) · [Domain AI Catalog](https://whyhumanoid.com/.well-known/ai-catalog.json)
 
+## Project-specific integrator decision matrix
+
+Read the [decision matrix](https://whyhumanoid.com/integrators/#decision-framework), [versioned method](https://whyhumanoid.com/data/integrators/decision-framework.json), [blank private worksheet](https://whyhumanoid.com/data/integrators/decision-worksheet.json) and [structural schema](https://whyhumanoid.com/data/integrators/decision-worksheet.schema.json). Keep project evidence privately. The [pure JavaScript rules](https://whyhumanoid.com/assets/integrator-decision-core.js) export parseWorksheet(text, framework), evaluateWorksheet(worksheet, framework), newProvider(framework, id, name) and scopeKey(worksheet). Capture source, locator, publication/observation date, checking date, attribution, conditions and limits. Source references are not independently verified. Record reviewed_scope=scopeKey(worksheet) after reviewing the actual scope and must-haves. Unknown/conflicting mandatory items require resolution; a failed requirement cannot be offset by other strengths. Passing gates permits a scoped pilot, not automatic procurement; rollout needs buyer-accepted results for the same scope. Static method files do not add an API endpoint or MCP tool. get_atlas(integrators) remains catalogue evidence. No global rating or invented supplier grades.
+
 ## HTTP API
 
 Base URL: https://whyhumanoid-premium.javier-198.workers.dev

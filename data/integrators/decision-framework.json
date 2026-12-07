@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "title": "Choose an integrator for your task and site",
+  "updated_at": "2026-12-07",
+  "assessment_states": ["meets", "partial", "does_not_meet", "unknown", "conflicting", "not_applicable"],
+  "evidence_kinds": ["customer_reported", "partner_reported", "provider_reported", "buyer_observed", "contracted", "hypothesis", "not_documented"],
+  "scope_fields": [
+    {"id":"task","label":"Task and variants"},
+    {"id":"accepted_output","label":"Accepted output and quality"},
+    {"id":"site","label":"Site, country and operating conditions"},
+    {"id":"volume","label":"Volume and shifts"},
+    {"id":"platform","label":"Required platform or open choice"},
+    {"id":"delivery_role","label":"Required role: lead, OEM-led or specialist"},
+    {"id":"commercial_mode","label":"Purchase, rental, RaaS or operated service"}
+  ],
+  "gates": [
+    {"id":"scope_role","label":"Task, platform and accountable delivery role","question":"Can this provider deliver this task on the required configuration, as lead, OEM-led delivery or a specialist complement?"},
+    {"id":"site_coverage","label":"Service at the actual site","question":"Will this provider contract to deliver and support this site? A headquarters or past project in the country is not service coverage."},
+    {"id":"safety","label":"Safety and approval responsibilities","question":"Who owns the site risk assessment, required approvals, safe recovery and acceptance? What evidence is needed at this decision stage?"},
+    {"id":"incident_support","label":"Operations, incidents and support coverage","question":"Who restores service at 02:00, in what time, with which spares, escalation and manual fallback?"},
+    {"id":"data_terms","label":"Acceptable data and remote-access terms","question":"Are data access, training rights, security, retention, remote support and export acceptable for this site?"},
+    {"id":"commercial_scope","label":"Viable commercial scope","question":"Does the scoped offer meet the buyer's budget and output requirements, with unknown costs, teleoperation and downtime risk explicit?"},
+    {"id":"acceptance_exit","label":"Acceptance and exit conditions","question":"Are success, stop conditions, responsibility for failure, handover and exit defined for this scope?"}
+  ],
+  "criteria": [
+    {"id":"paid_repetition","label":"Paying customers and repeat use","question":"Who pays, keeps operating and buys again?","evidence":"Distinct customers, sites and units; paid vs free trials; operating months; executed expansion and renewal separately; relevant authorised customer reference and this provider's role.","caution":"A logo, demo, order, announcement, public price or payment button does not prove sustained paid operation. Five deployments is an optional buyer target. Count a shared project once."},
+    {"id":"fleet_performance","label":"Fleet performance","question":"What happens across the relevant installed fleet?","evidence":"Cohort and exclusions, robot-hours, dates, configuration, workload, availability denominator, intervention rate and recovery time, failure definition, MTBF, worst-site results, accepted output per shift and quality against the same manual baseline.","caution":"A selected pilot does not establish fleet reliability. Zero observed failures is bounded exposure, not infinite MTBF. A metric without period or denominator is not comparable proof."},
+    {"id":"operations_integration","label":"Operations after commissioning","question":"Who keeps the process working after the demo?","evidence":"Response and restoration times, on-call coverage, spares, travel, maintenance, training and exceptions; PLC, line controls, MES/WMS and quality interfaces where relevant; environmental tests using real customer inputs.","caution":"Response is not restoration. Teleoperation can be acceptable when staffing, cost, safety, privacy and availability are explicit. Include the customer's remaining labour."},
+    {"id":"repeatable_delivery","label":"Repeatability and deployment effort","question":"What gets easier at the next installation?","evidence":"Comparable sites, commissioning time, engineering hours, reused interfaces, site adaptations, second-site cost and the specific bottleneck that must improve.","caution":"More units do not prove lower integration cost. A custom systems integrator may be the best fit. Assess the buyer's expansion needs, not venture-scale ambition."},
+    {"id":"economics_contract","label":"Economics and risk allocation","question":"Does the delivered work justify its full cost?","evidence":"Dated scoped quote, currency, validity and contracting mode; installation, integration, energy, human assistance, maintenance, travel, downtime, rejects, subscriptions, usage charges, minimums and overages; acceptance, warranty and responsibility for failures.","caution":"Compare the same demand and accepted output. Unknown costs are not zero; released hours are not necessarily cash savings. Eighteen-month payback is an optional buyer target. Supplier recurring revenue is not automatically buyer value."},
+    {"id":"data_learning","label":"Data rights and useful learning","question":"What data is collected, who controls it and what improves?","evidence":"Ownership, access, training/reuse permission, security, remote access, retention, deletion and export; configuration/log portability; measured learning on a stated version and regression tests; training environments where relevant.","caution":"A proprietary dataset or training platform does not demonstrate improvement. Learning transfer to another site or model needs evidence. Provider ownership of customer data is not automatically preferable."},
+    {"id":"team_domain","label":"Team and customer-process understanding","question":"Does the delivery team understand this business and its failure modes?","evidence":"Accountable delivery/support roles, physical deployment experience, process and quality expertise, references, staffing continuity and documented responses to failures and technology changes.","caution":"Evaluate the actual delivery team, not only founders or public popularity. Business understanding must become testable requirements and clear responsibilities."},
+    {"id":"continuity_exit","label":"Continuity, dependencies and future services","question":"Can you keep operating, evolve and leave on workable terms?","evidence":"Service capacity, OEM/software dependencies, hardware/version support, spares, transfer and handover terms, optional maintenance, insurance or platform upgrades with pricing and portability.","caution":"Distribution and future services matter through availability and buyer value. Market growth and an uncontracted roadmap do not establish present suitability. Record lock-in and exit costs."}
+  ],
+  "rules": [
+    "Assess a specific task, site, configuration and decision stage. No global rating or automatic preferred supplier.",
+    "A failed gate or required criterion means not suitable for this scope. Good optional criteria cannot compensate.",
+    "An unknown, conflicting or partial required item must be resolved. Missing evidence is not poor performance.",
+    "A not-applicable item needs an explicit reason and buyer acceptance. Assessments and exemptions are entered by the buyer, not verified by Why Humanoid?.",
+    "Passing the gates permits consideration for a scoped pilot. Rollout also requires buyer-accepted results for the same scope and economics.",
+    "A scope or requirement change makes the prior review need updating. Source dates and checked dates must not exceed the evidence cut-off.",
+    "A contract proves a commitment, not performance. A provider claim remains a provider claim. Hypotheses never establish a pass.",
+    "Private worksheets stay in memory unless explicitly downloaded. No private answers are submitted, stored automatically or included in a URL."
+  ],
+  "outcomes": {
+    "not_suitable_for_scope":"Not suitable for this scope",
+    "resolve_before_selection":"Resolve before selection",
+    "candidate_for_scoped_pilot":"Candidate for a scoped pilot",
+    "resolve_before_rollout":"Resolve before rollout",
+    "candidate_for_rollout":"Candidate for rollout review"
+  }
+}
