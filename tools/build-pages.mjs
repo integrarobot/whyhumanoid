@@ -670,7 +670,7 @@ function companyPage(c, model) {
   const roles = Object.entries(c.roles || {}).map(([k, n]) => `${ROLE[k] || human(k)} (${n} record${n === 1 ? '' : 's'})`);
   // A listed company whose chart TradingView offers shows it beside its identity and key facts (stacked under the
   // intro on narrow screens), once; Market data then points to it. Without a chart, Market data keeps the state.
-  const top = nvidiaCompany(c) ? null : (c.listings || []).find((l) => chartOffered(DESK_INDEX.byKey.get(l.gf_symbol)));
+  const top = (c.listings || []).find((l) => chartOffered(DESK_INDEX.byKey.get(l.gf_symbol)));
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/companies/', 'Companies'], [null, c.name]])}
 <article class="entity">
 <div class="co-head${top ? ' with-chart' : ''}"><div class="co-id">
