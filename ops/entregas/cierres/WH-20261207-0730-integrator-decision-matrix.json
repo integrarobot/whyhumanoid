@@ -1,0 +1,57 @@
+{
+  "id": "WH-20261207-0730-integrator-decision-matrix",
+  "tarea": "WH-20261207-INTEGRATOR-DECISION-MATRIX: publicar y verificar la sección gratuita «Choose an integrator» en /integrators/#decision-framework, con hoja de trabajo privada en el navegador, sin puntuaciones, clasificación, API ni MCP",
+  "origen": "Javier (autorización de publicación) y Codex (paquete revisado, corrección del borrador y de las guardias)",
+  "fecha": "2026-12-07T07:30:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Sección «Choose an integrator» en /integrators/#decision-framework: siete puertas no compensables, ocho criterios, estados de evaluación y tipos de evidencia separados, y cinco resultados (no apto para el alcance, resolver antes de elegir, candidato para piloto acotado, resolver antes del despliegue, candidato para despliegue). Sin puntuación ni clasificación.",
+    "Núcleo puro compartido por navegador y Node (assets/integrator-decision-core.js): el borrador admite evidencia parcial y la evaluación sigue siendo estricta; cambiar alcance o requisitos invalida la revisión.",
+    "Hoja de trabajo solo en memoria, con descarga e importación JSON acotadas (256 KiB, 3 proveedores, 15 referencias de evidencia) y sin envío de datos.",
+    "Método y esquema públicos: data/integrators/decision-framework.json, decision-worksheet.json (hoja vacía generada) y decision-worksheet.schema.json; generador tools/integrator-decision.mjs con --check en CI.",
+    "Sección en /agents/ y en llms.txt; enlace «Choose an integrator» en la navegación de Integrators.",
+    "Guardias: frase de cautela reescrita en forma declarativa («Learning transfer to another site or model needs evidence.») y solo las tres rutas exactas del método añadidas a la lista de check-public, que además exige que la hoja pública sea la vacía generada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Sección pública",
+      "url": "https://whyhumanoid.com/integrators/#decision-framework"
+    },
+    {
+      "etiqueta": "Método público (JSON)",
+      "url": "https://whyhumanoid.com/data/integrators/decision-framework.json"
+    },
+    {
+      "etiqueta": "Esquema de la hoja",
+      "url": "https://whyhumanoid.com/data/integrators/decision-worksheet.schema.json"
+    },
+    {
+      "etiqueta": "PR 635",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/635"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/0ec4cb1c2bf35bad003e9a99a8f2cee0ddecb5b2"
+    }
+  ],
+  "despliegue": [
+    "PR 635, cabeza revisada ad3c260396b03d27f75473a6e9e6bf94d16c7594, CI 47762187520 en verde (test y dependency-audit).",
+    "Fusión 0ec4cb1c2bf35bad003e9a99a8f2cee0ddecb5b2 en main a las 06:27:13Z; despliegue de Pages 47763864157 completado con éxito (actualizado a las 06:28:31Z).",
+    "CI de main sobre la fusión (47763865070) completada con éxito: test y dependency-audit en verde.",
+    "Sin Worker, D1, API ni MCP."
+  ],
+  "verificaciones": [
+    "Codex, comprobación independiente: once controles de archivos y contenido en verde; seis ficheros públicos idénticos byte a byte a la fuente revisada, con HTTP 200 (decision-framework.json, decision-worksheet.json, decision-worksheet.schema.json, integrator-decision-core.js, integrator-decision.js e integrator-decision.css).",
+    "Codex, navegador sin cabeza contra la web pública en producción: 22 pruebas correctas y 0 fallidas. Cubren continuidad de identidad, todo desconocido, puertas de fallo, conflicto y despliegue, invalidación por cambio de alcance, paridad Node y navegador, ida y vuelta JSON, rechazo de fechas futuras, marcado inerte, ausencia de respuestas privadas en URL, almacenamiento o peticiones, sin desbordamiento a 320 y 390 px, y matriz y descargas sin JavaScript. Todas las entradas fueron sintéticas.",
+    "/integrators/, /agents/ y llms.txt exponen el método; la hoja pública en blanco no contiene respuestas.",
+    "Claude, tras Pages: los mismos seis ficheros idénticos a main y comprobación a 390 y 1440 px (HTTP 200, sección presente, sin desbordamiento, solo peticiones GET; única carga fallida el beacon de analítica de Cloudflare, bloqueado por el proxy de este entorno).",
+    "Antes de fusionar: tools/verify-integrator-decision.mjs 22/22 sobre la build local, 20 pruebas del método, 46 de Integrators y evidencia y 7 de CSP; check-public completo, check-csp con 0 problemas y build-pages y build-site al día.",
+    "Límites: las evaluaciones son afirmaciones introducidas por el comprador, no validación independiente de proveedores por Why Humanoid?; sin notas, grados ni clasificación de proveedores; sin herramienta nueva de API ni MCP."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Informe final en el chat y uso de la herramienta por Javier; Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
