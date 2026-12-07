@@ -2,7 +2,7 @@ import { HttpError } from '../../http.js';
 import { newId, sha256Hex } from '../../crypto.js';
 import { commit, conflict, findCase, validateContext, economicsCheck } from '../service.js';
 import { requirePlanner } from '../export.js';
-import { KINDS, validateItem, validDate, MAX_ITEMS_PER_CASE } from '../model.js';
+import { KINDS, validateItem, validDate, MAX_ITEMS_PER_CASE, splitManaged, withManaged } from '../model.js';
 
 export const INTAKE_LIMITS = Object.freeze({ items:20, files:12, fileBytes:20*1024*1024, caseBytes:64*1024*1024, accountBytes:128*1024*1024, serviceBytes:512*1024*1024, chunkBytes:32768 });
 const fail = (code, status=400) => { throw new HttpError(status, code); };
@@ -68,7 +68,7 @@ export async function editDraft(db,config,account,caseId,body,now) {
     const spec=KINDS[m.kind];
     if(spec.single && !m.existing && (current.some(x=>x.kind===m.kind)||mapped.some(x=>x!==m&&x.kind===m.kind))) fail(m.kind+'_exists',409);
     if(!object(m.raw.data)) fail('invalid_data',422);
-    const data={...(m.existing?JSON.parse(m.existing.data_json):{}),...m.raw.data};
+    const [prev,managed]=m.existing?splitManaged(JSON.parse(m.existing.data_json)):[{},undefined];const data={...prev,...m.raw.data};m.managed=managed;
     for(const f of spec.fields.filter(f=>f.kind==='ref')){
       if(typeof data[f.id]==='string'&&data[f.id].startsWith('@')) data[f.id]=ids.get(data[f.id].slice(1))??fail('unknown_reference',422);
       if(data[f.id] && (universe.get(data[f.id])!==f.refKind||data[f.id]===m.id)) fail('unknown_reference',422);
@@ -76,7 +76,7 @@ export async function editDraft(db,config,account,caseId,body,now) {
     if(m.kind==='pilot' && data.progress!==undefined) fail('declared_progress_requires_owner',422);
     const v=validateItem(m.kind,data,{economics:economicsCheck});
     if(v.error) throw Object.assign(new HttpError(422,'invalid_data'),{body:{problems:v.problems}});
-    m.data=v.data;m.due=m.raw.due_on===undefined?m.existing?.due_on??null:m.raw.due_on;
+    m.data=withManaged(v.data,m.managed);m.due=m.raw.due_on===undefined?m.existing?.due_on??null:m.raw.due_on;
     if(m.due!==null&&(!spec.dated||!validDate(m.due))) fail('invalid_due_on',422);
   }
   const result={saved:true,revision:expected+1,items:mapped.map(m=>({id:m.id,client_id:m.raw.client_id??null,kind:m.kind})),source_note:source};

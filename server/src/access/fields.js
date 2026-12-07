@@ -65,6 +65,8 @@ export const PUBLIC_FIELDS = Object.freeze({
   'component-software': [...COMPONENTS_PUBLIC, ...COMPONENTS_OPEN_PUBLIC],
   // Claim-to-evidence links are paid detail of Deployments; the other two are outside the offer.
   'evidence-links': [],
+  // Operational scope of a case (7 Dec 2026, WH-PD3-20261207): every field is paid; counted, never listed publicly.
+  'deployment-scope': [],
   'container-handling': [],
   'data-space': [],
 });
