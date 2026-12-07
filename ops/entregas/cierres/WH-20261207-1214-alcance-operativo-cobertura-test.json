@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261207-1214-alcance-operativo-cobertura-test",
+  "tarea": "Ampliar el alcance operativo a los casos existentes de Deployments y comprobar su uso en Planner",
+  "origen": "Javier, 7 de diciembre de 2026",
+  "fecha": "2026-12-07T12:14:48+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "El maestro y TEST cubren los 170 casos existentes con 1362 filas de alcance, conservando las 16 anteriores y las atribuciones, fuentes, condiciones y desconocidos.",
+    "Se recuperaron 14 referencias incompletas sin cambiar identidades ni estados de operación o verificación.",
+    "La corrección para fuentes públicas HTTP está revisada y fusionada en PR659; el enlace conserva la URL real y se etiqueta Source (HTTP)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Código revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/659"
+    },
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/app/#deployments"
+    },
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    }
+  ],
+  "despliegue": [
+    "CI 47800496783 y Pages 47803721661 completados correctamente para el código revisado.",
+    "Importaciones normales de TEST aplicadas; simulación final 47806758289 sin diferencias en las 1362 filas.",
+    "Producción: candidato subido con configuración preservada, sin activar; referencias y vistas públicas preparadas localmente, sin publicarlas."
+  ],
+  "verificaciones": [
+    "Dos sesiones reales de TEST completaron 28 comprobaciones cada una y compararon los 170 casos con el maestro; no hubo pagos ni cambios de derechos; proyectos ficticios archivados y sesiones revocadas.",
+    "Una precisión posterior de ocho filas se comprobó con relectura nativa, importación normal TEST, simulación final sin diferencias y el módulo real de Planner sobre SQLite para todos los casos; no se presenta como una tercera sesión autenticada.",
+    "Planner conserva fuentes y desconocidos, evita mezclar casos, tareas u opciones y no crea preguntas ni valida requisitos automáticamente. Se verificaron también persistencia y economía de intervenciones.",
+    "Las 17719 celdas del bloque coinciden con la exportación nativa final; seis rangos renderizados y controles nativos conservados.",
+    "633 pruebas locales del servidor y seis de renderizado de fuentes pasaron; las proyecciones públicas preparadas pasan otras 26 pruebas y el control de datos privados."
+  ],
+  "pendientes": [
+    "La revisión automática rechazó activar el Worker de producción porque exige autorización explícita para ese despliegue. La autorización se ha solicitado en el chat.",
+    "Tras autorizarlo: activar el candidato conservando cualquier cambio concurrente, importar los datos por el flujo normal, comprobar el conjunto final en una sesión real de producción y publicar las referencias y el cierre final.",
+    "La revisión se limita a relatos de caso retenidos y pasajes disponibles: no acredita auditoría íntegra de todas las publicaciones ni validación física independiente."
+  ],
+  "siguiente_accion": "Javier confirma si autoriza la activación y publicación en producción; Codex ejecuta después la publicación y la comprobación real final."
+}
