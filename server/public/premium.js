@@ -646,11 +646,6 @@
       if (searchMemo.size > 60) searchMemo.delete(searchMemo.keys().next().value);
     }
     const visitor = data.scope !== 'full';
-    // The global name lookup leads to the current public company profile for both access scopes.
-    // Catalogue filters and pagination continue to describe the API's records, without changing its counts.
-    const profiles = !s.category && !s.tags.length ? (globalThis.WHCompanySearch?.match(PAGES.company_profiles, s.q) || []) : [];
-    const profileList = (items) => `<ol class="gs-res">${items.map((c) => `<li><div class="gs-meta"><span class="lbl">Main company profile</span></div><a class="gs-title" href="${esc(c.path)}" data-res>${esc(c.name)}</a></li>`).join('')}</ol>`;
-    const companyProfiles = profiles.length ? `<section aria-label="Company profiles"><h2 id="gs-head" tabindex="-1">Company profiles</h2>${profileList(profiles.slice(0, 5))}${profiles.length > 5 ? `<details><summary>${profiles.length - 5} more matching company profiles</summary>${profileList(profiles.slice(5))}</details>` : ''}</section>` : '';
     const from = (data.page - 1) * data.page_size + 1, to = from + data.results.length - 1;
     const anyFilter = data.active.length || data.category;
     const catTitle = (id) => state.datasets.find((d) => d.id === id)?.title || data.categories?.find((c) => c.id === id)?.title || id;
@@ -666,12 +661,12 @@
     const openFilters = anyFilter || (window.matchMedia?.('(min-width: 701px)').matches ?? true);
     const filters = cats || facets ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
     const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span></div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}</li>`).join('');
-    const none = `<div class="gs-none db-empty"><p>No ${profiles.length ? 'catalogue ' : ''}results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
+    const none = `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
     const pager = data.pages > 1
       ? `<nav class="gs-pager" aria-label="Result pages"><button type="button" class="btn ghost" data-page="${data.page - 1}"${data.page <= 1 ? ' disabled' : ''}>Previous</button><span class="lbl">${from}–${to} of ${data.total} · page ${data.page} of ${data.pages}</span><button type="button" class="btn ghost" data-page="${data.page + 1}"${data.page >= data.pages ? ' disabled' : ''}>Next</button></nav>`
       : '';
     panel.innerHTML =
-      companyProfiles + `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2${profiles.length ? '' : ' id="gs-head" tabindex="-1"'}>${data.total} ${profiles.length ? 'catalogue ' : ''}result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
+      `<div class="db-panel-head"><div><span class="lbl">Search · ${visitor ? 'free data' : 'every row'}</span><h2 id="gs-head" tabindex="-1">${data.total} result${data.total === 1 ? '' : 's'}${s.q ? ` for “${esc(s.q)}”` : ''}</h2>` +
       `<p class="db-hint">${visitor ? `${freeNote} <b>Subscribers also search every row of Deployments.</b> <button type="button" class="btn ghost" data-access>${state.me ? 'Subscribe' : 'Sign in or subscribe'}</button>` : 'Every row and field of every category.'}</p></div></div>` +
       activeChips + filters +
       (data.total ? `<ol class="gs-res" start="${from}">${results}</ol>${pager}` : none);
@@ -679,7 +674,7 @@
     if (memo !== undefined) { window.scrollTo(0, memo); scrollMemo.delete(key); }
     // Under the search box: how many results there are, and a way down to them (they sit below the categories).
     const jump = $('gs-jump');
-    jump.textContent = `${profiles.length ? `${profiles.length} company profile${profiles.length === 1 ? '' : 's'} · ` : ''}${data.total} ${profiles.length ? 'catalogue ' : ''}result${data.total === 1 ? '' : 's'} below ↓`;
+    jump.textContent = `${data.total} result${data.total === 1 ? '' : 's'} below ↓`;
     jump.hidden = false;
   }
   $('db-panel').addEventListener('click', (e) => {

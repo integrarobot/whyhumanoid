@@ -207,6 +207,8 @@ export function fixtureWorkbook({ rowsPerTab = 12 } = {}) {
 }
 
 export async function setup({
+  // Keep synthetic databases independent from the bundled public company snapshot.
+  companyDocuments = [],
   checkoutEnabled = false,
   stripeKey = 'sk_test_fixture',
   stripeMode = 'test',
@@ -306,7 +308,7 @@ export async function setup({
   };
   const publicFiles = new Map();
   const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { status: 200, headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
-  const app = createApp({ db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider, plannerFileFetch });
+  const app = createApp({ companyDocuments, db, config, gateway, mailer, clock: () => now, log: { error() {} }, fetchPublic, newsletterProvider, waitUntil, assistantProvider, plannerFileFetch });
   // token: a Bearer credential, or an operator handle from operatorSignIn (its session cookie and the site Origin).
   const call = (method, path, { token, body, headers = {} } = {}) =>
     app(
