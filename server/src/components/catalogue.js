@@ -67,6 +67,12 @@ export const COMPONENT_CLASSES = Object.freeze({
   // Screw drives (30 Nov 2026): ball and roller screws sold as parts, never called actuators. A family entry carries no
   // load, lead or stroke from one reference of the family: those are variant figures.
   screw: { prefix: 'SCR', label: 'Screw drive', metrics: ['lead', 'dynamic_load_rating', 'static_load_rating', 'stroke'] },
+  // Materials and thermal interfaces (7 Dec 2026, Javier): raw materials, material families and thermal-interface
+  // materials, never structures, parts or robot qualifications. Their figures depend on grade, form (fibre, tow,
+  // laminate, moulded part, sheet), processing and test method, so nothing is compared across products: figures are
+  // shown with their own conditions only.
+  material: { prefix: 'MAT', label: 'Material', metrics: [] },
+  thermal_material: { prefix: 'THM', label: 'Thermal-interface material', metrics: [] },
 });
 // Optional eighth and ninth fields of a specification line (30 Nov 2026): the variant the figure belongs to (an exact
 // ratio, size or configuration, or "base model" as the maker lists it) and the regime it is stated for. Figures with
