@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-07T14:14:39.768730+00:00",
+  "status": "no_new_independent_publishable_changes",
+  "main_compared": "05cd697987656e1e49b66379b1a4c06db59915d8",
+  "active_tabs": 44,
+  "hidden_archives_excluded": 4,
+  "headers_native_exact": 44,
+  "public_files_exact": 37,
+  "api_tables": 17,
+  "api_common_fields": 107158,
+  "api_rows": 4723,
+  "api_readback": "Changed or snapshot-replaced tables fully paginated; Stocks reused only after identical immutable snapshot, total and first 100 rows.",
+  "public_mcp_atlases": 11,
+  "auxiliary_source_contracts": 12,
+  "legacy_component_preserved": "CMP-TAC-005",
+  "volatile_humanoid_formula_rows": [
+    74,
+    88,
+    93
+  ],
+  "benchmark_rounding": {
+    "prior_source_exact": true,
+    "all_2717_api_rows_equal_prior_verified": true,
+    "display_differences": 162,
+    "max_absolute_display_rounding": 4.962757884641178e-07
+  },
+  "sheets_written": false,
+  "data_imports_executed": 0,
+  "worker_deploys_executed": 0,
+  "public_catalogue_regenerated": false,
+  "import_queue_empty": true,
+  "published_handoffs": 5,
+  "new_newsletter_checks": false,
+  "notification_decision": "DONT_NOTIFY",
+  "reason": "All independent master additions were already published and are verified; the only outstanding publication is the previously reported production-activation request.",
+  "known_pending": [
+    {
+      "id": "deployment-scope-all-cases-2026-12-07",
+      "source_scope_rows": 1362,
+      "production_scope_rows_last_verified_by_owner": 16,
+      "public_source_fields_pending": 56,
+      "records_affected": 14,
+      "cause": "Automatic approval review requires explicit production activation consent; existing user question is pending.",
+      "action": "Preserve the owner package and approval request; do not activate, import or publish its prepared projection through this audit."
+    }
+  ]
+}
