@@ -265,10 +265,13 @@ function snippet(datasetId, data, terms, tagLabels = []) {
 // set only.
 export async function search(db, { scope, q = '', tags = '', category = '', page = 1, companyDocuments = companyProfiles.documents }) {
   if (scope !== 'full' && scope !== 'preview') throw new Error('search scope required');
-  const terms = parseQuery(q);
+  const phrase = norm(q);
+  let terms = parseQuery(q);
+  // A published company identity can itself be a stopword (e.g. Deere's ticker DE).
+  // Keep the normal language parser for other queries and only restore an exact known identity.
+  if (!terms.length && phrase && companyDocuments.some(d => d.names.includes(`|${phrase}|`))) terms = [{ word: phrase, alts: [phrase] }];
   const active = parseTags(tags);
   const cat = CATEGORY_BY_ID.has(category) ? category : '';
-  const phrase = norm(q);
   if (!terms.length && !active.length && !cat) return { scope, query: String(q ?? ''), terms: [], total: 0, page: 1, page_size: PAGE_SIZE, results: [], facets: [], categories: [], active: [] };
 
   // Use the full Components index in public search immediately, without a workbook re-import.
