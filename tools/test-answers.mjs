@@ -345,8 +345,14 @@ test('Public data guard: the answers projection rejects unexpected or paid keys,
   assert.match(answersPublicProblems(pub, { publicIds, paidKeys, expected: text.replace('"version": 1', '"version": 2'), text }).join(), /differs from the build/);
 });
 
-test('Discovery: the homepage footer links to the Answers hub (tools/build-site.mjs), beside the unchanged shared links', () => {
-  const home = readFileSync(new URL('index.html', root), 'utf8');
-  const help = home.match(/<!-- footer-help:start -->([\s\S]*?)<!-- footer-help:end -->/)?.[1] ?? '';
-  assert.match(help, /<nav class="site-foot" aria-label="Site">(?:(?!<\/nav>).)*<\/nav><nav class="site-foot" aria-label="More"><a href="\/answers\/">Answers<\/a><\/nav>/);
+test('Discovery: Answers sits in the shared footer right after About (home, pages, app), once and with no separate row', () => {
+  const files = ['index.html', 'answers/index.html', 'offers/index.html', 'app/index.html'];
+  for (const f of files) {
+    const html = readFileSync(new URL(f, root), 'utf8');
+    const navs = [...html.matchAll(/<nav class="site-foot"[^>]*>(.*?)<\/nav>/g)];
+    assert.equal(navs.length, 1, `${f}: one shared footer nav`);
+    assert.match(navs[0][1], /^<a href="\/about\/">About<\/a><a href="\/answers\/">Answers<\/a><a href="\/contact\/">Contact<\/a>/, `${f}: About, Answers, Contact`);
+    const footer = html.slice(html.lastIndexOf('<footer'));
+    assert.equal((footer.match(/href="\/answers\/"/g) ?? []).length, 1, `${f}: Answers linked once in the footer`);
+  }
 });
