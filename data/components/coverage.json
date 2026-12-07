@@ -49,15 +49,27 @@
      "CMP-PWR-012"
     ],
     "exported_at": "2026-12-02T13:24:01.298Z"
+   },
+   {
+    "ids": [
+     "CMP-CMU-012",
+     "CMP-CMU-013",
+     "CMP-CMU-014",
+     "CMP-CMU-015",
+     "CMP-CMU-016",
+     "CMP-CMU-017",
+     "CMP-CMU-018"
+    ],
+    "exported_at": "2026-12-07T06:31:05.291Z"
    }
   ]
  },
  "counts": {
-  "products": 77,
+  "products": 84,
   "software": 1,
-  "references": 188,
+  "references": 195,
   "by_class": {
-   "commercial": 63,
+   "commercial": 70,
    "early_access": 1,
    "discontinued": 1,
    "research": 12
@@ -70,7 +82,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 58
+   "not_applicable": 65
   },
   "by_family": {
    "Tactile sensor": 18,
@@ -113,7 +125,12 @@
    "CAN-enabled lithium-ion battery pack": 1,
    "Prismatic lithium-ion cell": 1,
    "Silicon-anode lithium-ion pouch cell": 1,
-   "All-solid-state pouch battery prototype": 1
+   "All-solid-state pouch battery prototype": 1,
+   "Data-centre GPU accelerator": 2,
+   "Embedded robotics processor": 2,
+   "Data-centre simulation and graphics GPU": 1,
+   "Data-centre AI server system": 1,
+   "Industrial edge AI and safety platform": 1
   },
   "by_component_class": {
    "tactile_sensor": 18,
@@ -125,7 +142,7 @@
    "gripper": 6,
    "force_torque_sensor": 3,
    "vision_sensor": 9,
-   "compute_module": 4,
+   "compute_module": 11,
    "encoder": 2,
    "power_battery": 12,
    "screw": 1,
@@ -135,7 +152,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 58
+   "checked": 65
   },
   "notes_rows": 24
  },
@@ -217,7 +234,14 @@
    "CMP-PWR-009",
    "CMP-PWR-010",
    "CMP-PWR-011",
-   "CMP-PWR-012"
+   "CMP-PWR-012",
+   "CMP-CMU-012",
+   "CMP-CMU-013",
+   "CMP-CMU-014",
+   "CMP-CMU-015",
+   "CMP-CMU-016",
+   "CMP-CMU-017",
+   "CMP-CMU-018"
   ],
   "software": [
    "CMP-TAC-008"

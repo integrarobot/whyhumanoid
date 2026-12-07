@@ -62,6 +62,8 @@ jobs:
         run: node tools/export-datasets.mjs --check
       - name: Components coverage holds counts and component ids only
         run: node tools/export-components.mjs --check
+      - name: NVIDIA robotics research links, compute location and source scope
+        run: node --no-warnings --test tools/test-nvidia-robotics.mjs
       - name: Component classification and robot relations hold public fields only and every link resolves to a published product and robot
         run: node --no-warnings tools/export-component-links.mjs --check && node --no-warnings --test tools/test-component-links.mjs
       - name: Integrators atlas is the build of the public preview and the reviewed reading, which still matches every cell it cites

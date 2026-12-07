@@ -153,6 +153,18 @@
 <article class="engine"><p class="mode">Robot learning and simulation framework</p>
 <h3><a href="/simulators/maniskill/">ManiSkill</a></h3>
 <p>ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene.</p>
+</article>
+<article class="engine"><p class="mode">Robotics simulation engine and integration tools</p>
+<h3><a href="/simulators/unity-robotics/">Unity Robotics / Simulation Pro</a></h3>
+<p>Adds robot import, simulated sensors and ROS messaging workflows to Unity.</p>
+</article>
+<article class="engine"><p class="mode">Robotics simulation engine and integration tools</p>
+<h3><a href="/simulators/unreal-engine/">Unreal Engine for robotics simulation</a></h3>
+<p>Provides rendering, physics and environment tooling used in robotics simulation platforms.</p>
+</article>
+<article class="engine"><p class="mode">Physics engine and SDK</p>
+<h3><a href="/simulators/physx/">NVIDIA PhysX</a></h3>
+<p>Provides rigid-body, articulation and multiphysics simulation primitives used in robot simulation applications.</p>
 </article></div>
       <noscript><p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://newton-physics.github.io/newton/stable/">Newton</a> · <a href="https://docs.isaacsim.omniverse.nvidia.com/">Isaac Sim</a> · <a href="https://genesis-world.readthedocs.io/">Genesis World</a> · <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic</a></p></noscript>
     </section>
@@ -179,7 +191,10 @@
 <button type="button" data-task-engine="drake" data-engine-name="Drake" aria-pressed="false" aria-controls="task-engine-description">Drake</button>
 <button type="button" data-task-engine="coppeliasim" data-engine-name="CoppeliaSim" aria-pressed="false" aria-controls="task-engine-description">CoppeliaSim</button>
 <button type="button" data-task-engine="sapien" data-engine-name="SAPIEN" aria-pressed="false" aria-controls="task-engine-description">SAPIEN</button>
-<button type="button" data-task-engine="maniskill" data-engine-name="ManiSkill" aria-pressed="false" aria-controls="task-engine-description">ManiSkill</button></div></div>
+<button type="button" data-task-engine="maniskill" data-engine-name="ManiSkill" aria-pressed="false" aria-controls="task-engine-description">ManiSkill</button>
+<button type="button" data-task-engine="unity-robotics" data-engine-name="Unity Robotics / Simulation Pro" aria-pressed="false" aria-controls="task-engine-description">Unity Robotics / Simulation Pro</button>
+<button type="button" data-task-engine="unreal-engine" data-engine-name="Unreal Engine for robotics simulation" aria-pressed="false" aria-controls="task-engine-description">Unreal Engine for robotics simulation</button>
+<button type="button" data-task-engine="physx" data-engine-name="NVIDIA PhysX" aria-pressed="false" aria-controls="task-engine-description">NVIDIA PhysX</button></div></div>
   <div class="task-choices">
     <div class="task-task-picker"><p class="task-label">Test</p><div class="task-tests" role="group" aria-label="Choose a robot task"><button type="button" data-task-test="transport" aria-pressed="true"><span>01</span> Pull a wheeled suitcase</button><button type="button" data-task-test="pickup" aria-pressed="false"><span>02</span> Pick up from the floor</button></div></div>
     <div class="task-model-picker"><label for="task-model" class="task-label">Robot appearance</label><select id="task-model" data-task-model><option value="calvin">Wandercraft Calvin · illustration</option></select><p data-task-model-state role="status">Calvin illustration · guided motion</p><p data-task-visual-reach class="task-geometry-note" hidden></p></div>
@@ -353,6 +368,27 @@
 <p><strong>This task is a configuration plan for ManiSkill.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
 <div class="task-engine-fields"><label>Controller to configure<select data-engine-setting="control"><option>Joint-space position</option><option>End-effector pose</option></select></label><label>Observation mode<select data-engine-setting="observation"><option>State</option><option>RGB-D</option></select></label></div>
 <p class="task-engine-links"><a href="/simulators/maniskill/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="unity-robotics" hidden>
+<p>Adds robot import, simulated sensors and ROS messaging workflows to Unity. <a href="https://github.com/Unity-Technologies/Unity-Robotics-Hub">[source]</a></p>
+<ol class="task-engine-steps"><li>Read the simulator profile and confirm the task and robot are supported.</li><li>Build and validate a model before interpreting a task outcome.</li></ol>
+<p><strong>This task is a configuration plan for Unity Robotics / Simulation Pro.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/unity-robotics/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="unreal-engine" hidden>
+<p>Provides rendering, physics and environment tooling used in robotics simulation platforms. <a href="https://www.unrealengine.com/spotlights/ue5-is-becoming-the-platform-of-choice-for-robotics-simulation">[source]</a></p>
+<ol class="task-engine-steps"><li>Read the simulator profile and confirm the task and robot are supported.</li><li>Build and validate a model before interpreting a task outcome.</li></ol>
+<p><strong>This task is a configuration plan for Unreal Engine for robotics simulation.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/unreal-engine/">Full profile, requirements and licences</a></p>
+</div>
+<div data-engine-panel="physx" hidden>
+<p>Provides rigid-body, articulation and multiphysics simulation primitives used in robot simulation applications. <a href="https://developer.nvidia.com/physx-sdk">[source]</a></p>
+<ol class="task-engine-steps"><li>Read the simulator profile and confirm the task and robot are supported.</li><li>Build and validate a model before interpreting a task outcome.</li></ol>
+<p><strong>This task is a configuration plan for NVIDIA PhysX.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
+
+<p class="task-engine-links"><a href="/simulators/physx/">Full profile, requirements and licences</a></p>
 </div>
 <details class="task-plan"><summary>Inspect the task configuration</summary><p>Generic scene and controller inputs plus simulator workflow choices. This JSON is an implementation brief; it is not an executable robot model or a completed native-engine test.</p><pre data-engine-plan></pre><button type="button" data-engine-export>Export task plan</button></details>
 </section>

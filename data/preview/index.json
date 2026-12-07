@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-04T13:05:00.000Z",
+   "snapshot": "2026-12-07T06:34:14.878Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 149,
-   "canonical_entries": 146,
+   "entries_total": 175,
+   "canonical_entries": 172,
    "memberships": 3,
-   "source_rows_total": 129,
-   "preview_entries": 149,
-   "preview_source_rows": 129,
+   "source_rows_total": 155,
+   "preview_entries": 175,
+   "preview_source_rows": 155,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 129,
+    "software": 155,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 154,
-    "rows": 149,
-    "entries": 146,
+    "source_entries": 180,
+    "rows": 175,
+    "entries": 172,
     "excluded": [
      {
       "sheet_row": 92,
@@ -397,6 +397,24 @@
      }
     ],
     "review": [
+     {
+      "name": "NVIDIA Isaac GR00T-Dreams",
+      "entries": [
+       {
+        "sheet_row": 159,
+        "list": "software",
+        "name": "NVIDIA Isaac GR00T-Mimic",
+        "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
+       },
+       {
+        "sheet_row": 160,
+        "list": "software",
+        "name": "NVIDIA Isaac GR00T-Dreams",
+        "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
+       }
+      ],
+      "reason": "same address under another name: kept as separate entries until an identity decision says they are one"
+     },
      {
       "name": "NVIDIA DreamDojo",
       "entries": [
@@ -495,10 +513,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 77,
-   "source_rows_total": 77,
-   "preview_entries": 77,
-   "preview_source_rows": 76,
+   "entries_total": 84,
+   "source_rows_total": 84,
+   "preview_entries": 84,
+   "preview_source_rows": 83,
    "fields": [
     "name",
     "group",
@@ -592,6 +610,18 @@
       "CMP-PWR-012"
      ],
      "snapshot": "2026-12-02T13:28:00Z"
+    },
+    {
+     "ids": [
+      "CMP-CMU-012",
+      "CMP-CMU-013",
+      "CMP-CMU-014",
+      "CMP-CMU-015",
+      "CMP-CMU-016",
+      "CMP-CMU-017",
+      "CMP-CMU-018"
+     ],
+     "snapshot": null
     }
    ],
    "public": "all"

@@ -606,6 +606,55 @@
     "role": "Developer",
     "url": "https://news.samsungsdi.com/global/articleView?seq=453"
    }
+  ],
+  "CMP-CMU-012": [
+   {
+    "name": "NVIDIA",
+    "role": "Designer and product provider",
+    "url": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet"
+   }
+  ],
+  "CMP-CMU-013": [
+   {
+    "name": "AMD",
+    "role": "Designer and product provider",
+    "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+   }
+  ],
+  "CMP-CMU-014": [
+   {
+    "name": "Qualcomm",
+    "role": "Designer and product provider",
+    "url": "https://docs.qualcomm.com/doc/87-83840-1/87-83840-1_REV_A_Qualcomm_IQ9_Series_Product_Brief.pdf"
+   }
+  ],
+  "CMP-CMU-015": [
+   {
+    "name": "Qualcomm",
+    "role": "Designer and product provider",
+    "url": "https://docs.qualcomm.com/doc/87-A2811-1/87-A2811-1_REV_B_Qualcomm_Dragonwing_IQ10_Series_Platform_Product_Brief.pdf"
+   }
+  ],
+  "CMP-CMU-016": [
+   {
+    "name": "NVIDIA",
+    "role": "Designer and product provider",
+    "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+   }
+  ],
+  "CMP-CMU-017": [
+   {
+    "name": "NVIDIA",
+    "role": "Designer and product provider",
+    "url": "https://www.nvidia.com/en-us/data-center/dgx-b300/"
+   }
+  ],
+  "CMP-CMU-018": [
+   {
+    "name": "NVIDIA",
+    "role": "Designer and product provider",
+    "url": "https://www.nvidia.com/en-us/edge-computing/products/igx/"
+   }
   ]
  },
  "related": [

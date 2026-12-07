@@ -1,71 +1,71 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-04T12:29:00Z",
- "directory_snapshot": "2026-12-04T13:05:00.000Z",
+ "snapshot": "2026-12-07T06:31:05.291724+00:00",
+ "directory_snapshot": "2026-12-07T06:34:14.878Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 149,
-  "entries": 146,
-  "classified": 144,
+  "memberships": 175,
+  "entries": 172,
+  "classified": 170,
   "not_classified": 5,
-  "with_task": 110,
+  "with_task": 136,
   "without_task": 36,
   "type_unknown": 55,
-  "profiles": 16
+  "profiles": 42
  },
  "tasks": [
   {
    "id": "simulation",
    "label": "Simulate robots",
    "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator.",
-   "count": 11
+   "count": 16
   },
   {
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 61
+   "count": 66
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 62
+   "count": 66
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 21
+   "count": 25
   },
   {
    "id": "fleet-operations",
    "label": "Operate and inspect fleets",
    "definition": "Explicit fleet management, mission orchestration or fleet-data operations. OSMO workload orchestration is excluded from this task.",
-   "count": 8
+   "count": 10
   },
   {
    "id": "development",
    "label": "Develop robot software",
    "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
-   "count": 22
+   "count": 28
   },
   {
    "id": "evaluation-safety",
    "label": "Evaluate behaviour",
    "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
-   "count": 7
+   "count": 9
   }
  ],
  "types": [
   {
    "id": "model",
-   "count": 20,
+   "count": 23,
    "label": "Model"
   },
   {
    "id": "framework",
-   "count": 23,
+   "count": 38,
    "label": "Framework or library"
   },
   {
@@ -80,12 +80,12 @@
   },
   {
    "id": "data-tool",
-   "count": 6,
+   "count": 9,
    "label": "Data tool"
   },
   {
    "id": "operations-platform",
-   "count": 9,
+   "count": 11,
    "label": "Operations platform"
   },
   {
@@ -95,7 +95,7 @@
   },
   {
    "id": "research-project",
-   "count": 10,
+   "count": 12,
    "label": "Research project"
   },
   {
@@ -105,7 +105,7 @@
   },
   {
    "id": "hardware-project",
-   "count": 3,
+   "count": 4,
    "label": "Hardware project"
   },
   {
@@ -123,12 +123,12 @@
   {
    "id": "provider-system",
    "label": "Provider-controlled system",
-   "count": 1
+   "count": 21
   },
   {
    "id": "source-code",
    "label": "Source code",
-   "count": 9
+   "count": 14
   },
   {
    "id": "sdk-source-code",
@@ -148,7 +148,7 @@
   {
    "id": "application",
    "label": "Application download",
-   "count": 3
+   "count": 4
   },
   {
    "id": "hosted-service",
@@ -5202,9 +5202,1139 @@
    "robots": [],
    "identity": "e148",
    "no_task": false
+  },
+  {
+   "key": "swe_89731dcd7759cd84",
+   "list": "software",
+   "name": "Dactyl (OpenAI; historical research)",
+   "url": "https://openai.com/index/learning-dexterity/",
+   "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "dactyl-openai",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e149",
+   "no_task": false
+  },
+  {
+   "key": "swe_ae6004c8a51ae0f7",
+   "list": "software",
+   "name": "Carbon (Sanctuary AI)",
+   "url": "https://sanctuary.ai/news/company-and-team-update/",
+   "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "carbon-sanctuary-ai",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e150",
+   "no_task": false
+  },
+  {
+   "key": "swe_e221c009dc87eff2",
+   "list": "software",
+   "name": "ThingWorx (PTC)",
+   "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+   "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "thingworx-ptc",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e151",
+   "no_task": false
+  },
+  {
+   "key": "swe_7229a82d2e411992",
+   "list": "software",
+   "name": "FieldLink (Trimble)",
+   "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+   "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+    "reason": "The provider identifies this resource and its bounded role in robotics or industrial robot monitoring."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "fieldlink-trimble",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "access_tags": [
+    "application"
+   ],
+   "robots": [],
+   "identity": "e152",
+   "no_task": false
+  },
+  {
+   "key": "swe_5bd4f6d1594536b8",
+   "list": "software",
+   "name": "NVIDIA Isaac Lab",
+   "url": "https://developer.nvidia.com/isaac/lab",
+   "description": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends. A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-lab",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e153",
+   "no_task": false
+  },
+  {
+   "key": "swe_8760e95c42ccf1a2",
+   "list": "software",
+   "name": "NVIDIA Isaac ROS",
+   "url": "https://developer.nvidia.com/isaac/ros",
+   "description": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms. ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-ros",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e154",
+   "no_task": false
+  },
+  {
+   "key": "swe_bb542b2765763209",
+   "list": "software",
+   "name": "NVIDIA Isaac Manipulator",
+   "url": "https://developer.nvidia.com/isaac",
+   "description": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms. A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-manipulator",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "motion-control"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e155",
+   "no_task": false
+  },
+  {
+   "key": "swe_13d122eed8dd24c0",
+   "list": "software",
+   "name": "NVIDIA Isaac Capture / Isaac Teleop",
+   "url": "https://developer.nvidia.com/isaac/capture",
+   "description": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording. Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "data-tool",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-capture",
+   "profile_type": "data-tool",
+   "profile_task_ids": [
+    "data-collection"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e156",
+   "no_task": false
+  },
+  {
+   "key": "swe_1ae0fb783581c717",
+   "list": "software",
+   "name": "NVIDIA Isaac Lab-Arena",
+   "url": "https://developer.nvidia.com/isaac/lab-arena",
+   "description": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab. An evaluation framework is not a universal safety certificate or a physical deployment benchmark.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "evaluation-safety"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-lab-arena",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "evaluation-safety"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e157",
+   "no_task": false
+  },
+  {
+   "key": "swe_13c29633446b624d",
+   "list": "software",
+   "name": "NVIDIA Omniverse",
+   "url": "https://www.nvidia.com/en-us/omniverse/",
+   "description": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications. Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "omniverse",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "simulation"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e158",
+   "no_task": false
+  },
+  {
+   "key": "swe_941252c0afb7566b",
+   "list": "software",
+   "name": "NVIDIA Mega Omniverse Blueprint",
+   "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
+   "description": "Provides a reference architecture for testing robot fleets in industrial facility digital twins. Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides a reference architecture for testing robot fleets in industrial facility digital twins.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "mega",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "simulation"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e159",
+   "no_task": false
+  },
+  {
+   "key": "swe_8ce7d2979255b2b2",
+   "list": "software",
+   "name": "NVIDIA JetPack",
+   "url": "https://developer.nvidia.com/embedded/jetpack",
+   "description": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms. Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "jetpack",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e160",
+   "no_task": false
+  },
+  {
+   "key": "swe_b73b6335a02cd847",
+   "list": "software",
+   "name": "NVIDIA cuRobo",
+   "url": "https://github.com/NVlabs/curobo",
+   "description": "Provides CUDA-accelerated robot motion generation and trajectory optimization. A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "motion-control"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides CUDA-accelerated robot motion generation and trajectory optimization.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "curobo",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "motion-control"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e161",
+   "no_task": false
+  },
+  {
+   "key": "swe_b0b17e8545cdbcee",
+   "list": "software",
+   "name": "NVIDIA Warp",
+   "url": "https://github.com/NVIDIA/warp",
+   "description": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools. Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "warp",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "simulation"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e162",
+   "no_task": false
+  },
+  {
+   "key": "swe_351c4d1abaa7dda8",
+   "list": "software",
+   "name": "NVIDIA Halos for Robotics",
+   "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
+   "description": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics. A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "evaluation-safety"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "halos-robotics",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "evaluation-safety"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e163",
+   "no_task": false
+  },
+  {
+   "key": "swe_20758563c309dae7",
+   "list": "software",
+   "name": "NVIDIA Isaac for Healthcare",
+   "url": "https://developer.nvidia.com/isaac/healthcare",
+   "description": "Provides domain-oriented simulation and learning workflows for healthcare robotics. Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides domain-oriented simulation and learning workflows for healthcare robotics.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "isaac-healthcare",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "simulation"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e164",
+   "no_task": false
+  },
+  {
+   "key": "swe_18bec8fdca85b2be",
+   "list": "software",
+   "name": "NVIDIA Metropolis",
+   "url": "https://developer.nvidia.com/metropolis",
+   "description": "Provides tools and models for visual AI applications in factories, warehouses and other spaces. Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides tools and models for visual AI applications in factories, warehouses and other spaces.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "metropolis",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e165",
+   "no_task": false
+  },
+  {
+   "key": "swe_539e0dc4fbf7d0c7",
+   "list": "software",
+   "name": "NVIDIA DeepStream SDK",
+   "url": "https://developer.nvidia.com/deepstream-sdk",
+   "description": "Provides accelerated streaming video analytics for vision AI applications. A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides accelerated streaming video analytics for vision AI applications.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "deepstream",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e166",
+   "no_task": false
+  },
+  {
+   "key": "swe_28aaf73029a01ee2",
+   "list": "software",
+   "name": "NVIDIA TensorRT",
+   "url": "https://developer.nvidia.com/tensorrt",
+   "description": "Optimizes and runs supported neural-network inference on NVIDIA GPUs. Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Optimizes and runs supported neural-network inference on NVIDIA GPUs.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "tensorrt",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e167",
+   "no_task": false
+  },
+  {
+   "key": "swe_cf202bae409e853e",
+   "list": "software",
+   "name": "NVIDIA Isaac GR00T 2",
+   "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+   "description": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "groot-2",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e168",
+   "no_task": false
+  },
+  {
+   "key": "swe_5fb4f96d6c6a49bf",
+   "list": "software",
+   "name": "NVIDIA Cosmos 3",
+   "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
+   "description": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows. Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "cosmos-3",
+   "profile_type": "model",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e169",
+   "no_task": false
+  },
+  {
+   "key": "swe_61776dbf5408b2bf",
+   "list": "software",
+   "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
+   "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
+   "description": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows. The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation"
+   ],
+   "resource_type": "framework",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "omniverse-libraries",
+   "profile_type": "framework",
+   "profile_task_ids": [
+    "simulation"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e170",
+   "no_task": false
+  },
+  {
+   "key": "swe_da8d055d58c46374",
+   "list": "software",
+   "name": "NVIDIA ENPIRE",
+   "url": "https://research.nvidia.com/labs/gear/enpire/",
+   "description": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement. The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "enpire",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e171",
+   "no_task": false
+  },
+  {
+   "key": "swe_480c5bb8aca65495",
+   "list": "software",
+   "name": "NVIDIA Isaac GR00T-Mimic",
+   "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+   "description": "Expands demonstrations into synthetic robot motion data using simulation workflows. Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "data-tool",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Expands demonstrations into synthetic robot motion data using simulation workflows.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "groot-mimic",
+   "profile_type": "data-tool",
+   "profile_task_ids": [
+    "data-collection"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e172",
+   "no_task": false
+  },
+  {
+   "key": "swe_cac6c4e61b98e19d",
+   "list": "software",
+   "name": "NVIDIA Isaac GR00T-Dreams",
+   "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+   "description": "Uses world-model-based generation to expand motion-training data for humanoid development. The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection"
+   ],
+   "resource_type": "data-tool",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Uses world-model-based generation to expand motion-training data for humanoid development.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "groot-dreams",
+   "profile_type": "data-tool",
+   "profile_task_ids": [
+    "data-collection"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e173",
+   "no_task": false
+  },
+  {
+   "key": "swe_8f2c94f512bc4afa",
+   "list": "software",
+   "name": "NVIDIA Isaac GR00T Reference Humanoid",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
+   "description": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design. NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid.",
+   "group": "Software for Unitree",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development"
+   ],
+   "resource_type": "hardware-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design.",
+    "reason": "Reviewed resource role; no robot deployment inferred."
+   },
+   "classified_at": "2026-12-07",
+   "profile": "groot-reference-humanoid",
+   "profile_type": "hardware-project",
+   "profile_task_ids": [
+    "development"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e174",
+   "no_task": false
   }
  ],
  "profiles": [
+  {
+   "id": "carbon-sanctuary-ai",
+   "name": "Carbon (Sanctuary AI)",
+   "provider": "Sanctuary AI",
+   "version_scope": "Provider-controlled Carbon system described in the cited company update; deployed software version undisclosed.",
+   "summary": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+   "resource_type_label": "model",
+   "filter_type": "model",
+   "task_ids": [
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Provider-controlled Carbon system described in the cited company update; deployed software version undisclosed.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://sanctuary.ai/news/company-and-team-update/",
+     "title": "Sanctuary AI primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_ae6004c8a51ae0f7",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "Carbon (Sanctuary AI)",
+    "url": "https://sanctuary.ai/news/company-and-team-update/",
+    "description": "Proprietary AI control system that Sanctuary AI describes as powering its Phoenix robots. The description is a provider claim. Released code, downloadable weights and independently measured task reliability were not established. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "dactyl-openai",
+   "name": "Dactyl (OpenAI; historical research)",
+   "provider": "OpenAI",
+   "version_scope": "Research system from 2018, reviewed as historical evidence rather than a current commercial model.",
+   "summary": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+   "resource_type_label": "research project",
+   "filter_type": "research-project",
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Research system from 2018, reviewed as historical evidence rather than a current commercial model.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation.",
+      "kind": "research-demo",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://openai.com/index/learning-dexterity/",
+     "title": "OpenAI primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_89731dcd7759cd84",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "Dactyl (OpenAI; historical research)",
+    "url": "https://openai.com/index/learning-dexterity/",
+    "description": "Research system that learned in-hand object reorientation on a Shadow Dexterous Hand using simulation training and domain randomisation. The source reports a bounded research experiment. It does not establish a current downloadable robot foundation model, general-purpose autonomy or production reliability. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "research-project",
+    "task_ids": [
+     "robot-learning",
+     "motion-control"
+    ]
+   }
+  },
   {
    "id": "eprosima-fast-dds",
    "name": "Fast DDS (eProsima)",
@@ -5326,6 +6456,115 @@
     "resource_type": "framework",
     "task_ids": [
      "development"
+    ]
+   }
+  },
+  {
+   "id": "fieldlink-trimble",
+   "name": "FieldLink (Trimble)",
+   "provider": "Trimble",
+   "version_scope": "2021 Spot/X7 integration announcement; the current product edition and compatibility were not tested.",
+   "summary": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+   "resource_type_label": "operations platform",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "fleet-operations",
+    "data-collection"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "application"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "2021 Spot/X7 integration announcement; the current product edition and compatibility were not tested.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+     "title": "Trimble primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_7229a82d2e411992",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "FieldLink (Trimble)",
+    "url": "https://news.trimble.com/2021-10-19-Trimble-Releases-Turnkey-Autonomous-Robotic-Scanning-Solution",
+    "description": "Field scanning and layout software documented by Trimble in an integrated solution combining the X7 laser scanner and Boston Dynamics Spot. The cited product integration is historical. It does not establish current availability, current model compatibility or autonomous performance in a new site. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "fleet-operations",
+     "data-collection"
     ]
    }
   },
@@ -6025,6 +7264,862 @@
    }
   },
   {
+   "id": "cosmos-3",
+   "name": "NVIDIA Cosmos 3",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.",
+   "resource_type_label": "Robot or world model",
+   "filter_type": "model",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "specific-model-release-related-to-catalogue-entry",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Developing and evaluating robot-learning workflows.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
+     "title": "NVIDIA Cosmos 3 official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_5fb4f96d6c6a49bf",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Cosmos 3",
+    "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
+    "description": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows. Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
+  {
+   "id": "curobo",
+   "name": "NVIDIA cuRobo",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides CUDA-accelerated robot motion generation and trajectory optimization.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides CUDA-accelerated robot motion generation and trajectory optimization.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Engineering task-specific motion and manipulation pipelines.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://github.com/NVlabs/curobo",
+     "title": "NVIDIA cuRobo official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_b73b6335a02cd847",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA cuRobo",
+    "url": "https://github.com/NVlabs/curobo",
+    "description": "Provides CUDA-accelerated robot motion generation and trajectory optimization. A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "deepstream",
+   "name": "NVIDIA DeepStream SDK",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides accelerated streaming video analytics for vision AI applications.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides accelerated streaming video analytics for vision AI applications.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/deepstream-sdk",
+     "title": "NVIDIA DeepStream SDK official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_539e0dc4fbf7d0c7",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA DeepStream SDK",
+    "url": "https://developer.nvidia.com/deepstream-sdk",
+    "description": "Provides accelerated streaming video analytics for vision AI applications. A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "enpire",
+   "name": "NVIDIA ENPIRE",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.",
+   "resource_type_label": "Research framework",
+   "filter_type": "research-project",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Developing and evaluating robot-learning workflows.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://research.nvidia.com/labs/gear/enpire/",
+     "title": "NVIDIA ENPIRE official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_da8d055d58c46374",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA ENPIRE",
+    "url": "https://research.nvidia.com/labs/gear/enpire/",
+    "description": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement. The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.",
+    "group": "Software for Unitree",
+    "resource_type": "research-project",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
+  {
+   "id": "halos-robotics",
+   "name": "NVIDIA Halos for Robotics",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "evaluation-safety"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Designing repeatable tests with explicit scenarios and acceptance criteria.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
+     "title": "NVIDIA Halos for Robotics official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_351c4d1abaa7dda8",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Halos for Robotics",
+    "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
+    "description": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics. A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "evaluation-safety"
+    ]
+   }
+  },
+  {
+   "id": "isaac-capture",
+   "name": "NVIDIA Isaac Capture / Isaac Teleop",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.",
+   "resource_type_label": "Data collection tooling",
+   "filter_type": "data-tool",
+   "task_ids": [
+    "data-collection"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Preparing demonstrations and training data for a specified robot.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The official page links the shared Isaac Capture repository and device, retargeting and data-recording guides. Isaac Teleop is a workflow in this project.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac/capture",
+     "title": "NVIDIA Isaac Capture / Isaac Teleop official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_13d122eed8dd24c0",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac Capture / Isaac Teleop",
+    "url": "https://developer.nvidia.com/isaac/capture",
+    "description": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording. Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.",
+    "group": "Software for Unitree",
+    "resource_type": "data-tool",
+    "task_ids": [
+     "data-collection"
+    ]
+   }
+  },
+  {
+   "id": "isaac-healthcare",
+   "name": "NVIDIA Isaac for Healthcare",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides domain-oriented simulation and learning workflows for healthcare robotics.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "simulation"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides domain-oriented simulation and learning workflows for healthcare robotics.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Building repeatable virtual experiments and digital twins.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac/healthcare",
+     "title": "NVIDIA Isaac for Healthcare official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_20758563c309dae7",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac for Healthcare",
+    "url": "https://developer.nvidia.com/isaac/healthcare",
+    "description": "Provides domain-oriented simulation and learning workflows for healthcare robotics. Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "simulation"
+    ]
+   }
+  },
+  {
+   "id": "groot-2",
+   "name": "NVIDIA Isaac GR00T 2",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.",
+   "resource_type_label": "Robot or world model",
+   "filter_type": "model",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "specific-model-release-related-to-catalogue-entry",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Developing and evaluating robot-learning workflows.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The November 2026 project page states code available in December. A released code or weights download was not verified on 7 December.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+     "title": "NVIDIA Isaac GR00T 2 official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_cf202bae409e853e",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac GR00T 2",
+    "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "description": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
+    "group": "Software for Unitree",
+    "resource_type": "model",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
+  {
    "id": "groot",
    "name": "NVIDIA Isaac GR00T N1.7",
    "provider": "NVIDIA",
@@ -6199,6 +8294,1290 @@
    }
   },
   {
+   "id": "groot-reference-humanoid",
+   "name": "NVIDIA Isaac GR00T Reference Humanoid",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design.",
+   "resource_type_label": "Research hardware reference design",
+   "filter_type": "hardware-project",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
+     "title": "NVIDIA Isaac GR00T Reference Humanoid official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_8f2c94f512bc4afa",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac GR00T Reference Humanoid",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
+    "description": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design. NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid.",
+    "group": "Software for Unitree",
+    "resource_type": "hardware-project",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "groot-dreams",
+   "name": "NVIDIA Isaac GR00T-Dreams",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Uses world-model-based generation to expand motion-training data for humanoid development.",
+   "resource_type_label": "Data collection tooling",
+   "filter_type": "data-tool",
+   "task_ids": [
+    "data-collection"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Uses world-model-based generation to expand motion-training data for humanoid development.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Preparing demonstrations and training data for a specified robot.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+     "title": "NVIDIA Isaac GR00T-Dreams official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_cac6c4e61b98e19d",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac GR00T-Dreams",
+    "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+    "description": "Uses world-model-based generation to expand motion-training data for humanoid development. The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.",
+    "group": "Software for Unitree",
+    "resource_type": "data-tool",
+    "task_ids": [
+     "data-collection"
+    ]
+   }
+  },
+  {
+   "id": "groot-mimic",
+   "name": "NVIDIA Isaac GR00T-Mimic",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Expands demonstrations into synthetic robot motion data using simulation workflows.",
+   "resource_type_label": "Data collection tooling",
+   "filter_type": "data-tool",
+   "task_ids": [
+    "data-collection"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Expands demonstrations into synthetic robot motion data using simulation workflows.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Preparing demonstrations and training data for a specified robot.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+     "title": "NVIDIA Isaac GR00T-Mimic official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_480c5bb8aca65495",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac GR00T-Mimic",
+    "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+    "description": "Expands demonstrations into synthetic robot motion data using simulation workflows. Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot.",
+    "group": "Software for Unitree",
+    "resource_type": "data-tool",
+    "task_ids": [
+     "data-collection"
+    ]
+   }
+  },
+  {
+   "id": "isaac-lab",
+   "name": "NVIDIA Isaac Lab",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Developing and evaluating robot-learning workflows.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac/lab",
+     "title": "NVIDIA Isaac Lab official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_5bd4f6d1594536b8",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac Lab",
+    "url": "https://developer.nvidia.com/isaac/lab",
+    "description": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends. A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
+  {
+   "id": "isaac-lab-arena",
+   "name": "NVIDIA Isaac Lab-Arena",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "evaluation-safety"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Designing repeatable tests with explicit scenarios and acceptance criteria.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "An evaluation framework is not a universal safety certificate or a physical deployment benchmark.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac/lab-arena",
+     "title": "NVIDIA Isaac Lab-Arena official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_1ae0fb783581c717",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac Lab-Arena",
+    "url": "https://developer.nvidia.com/isaac/lab-arena",
+    "description": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab. An evaluation framework is not a universal safety certificate or a physical deployment benchmark.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "evaluation-safety"
+    ]
+   }
+  },
+  {
+   "id": "isaac-manipulator",
+   "name": "NVIDIA Isaac Manipulator",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Engineering task-specific motion and manipulation pipelines.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac",
+     "title": "NVIDIA Isaac Manipulator official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_bb542b2765763209",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac Manipulator",
+    "url": "https://developer.nvidia.com/isaac",
+    "description": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms. A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "isaac-ros",
+   "name": "NVIDIA Isaac ROS",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/isaac/ros",
+     "title": "NVIDIA Isaac ROS official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_8760e95c42ccf1a2",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Isaac ROS",
+    "url": "https://developer.nvidia.com/isaac/ros",
+    "description": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms. ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "jetpack",
+   "name": "NVIDIA JetPack",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/embedded/jetpack",
+     "title": "NVIDIA JetPack official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_8ce7d2979255b2b2",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA JetPack",
+    "url": "https://developer.nvidia.com/embedded/jetpack",
+    "description": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms. Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "mega",
+   "name": "NVIDIA Mega Omniverse Blueprint",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides a reference architecture for testing robot fleets in industrial facility digital twins.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "simulation"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides a reference architecture for testing robot fleets in industrial facility digital twins.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Building repeatable virtual experiments and digital twins.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
+     "title": "NVIDIA Mega Omniverse Blueprint official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_941252c0afb7566b",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Mega Omniverse Blueprint",
+    "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
+    "description": "Provides a reference architecture for testing robot fleets in industrial facility digital twins. Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "simulation"
+    ]
+   }
+  },
+  {
+   "id": "metropolis",
+   "name": "NVIDIA Metropolis",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides tools and models for visual AI applications in factories, warehouses and other spaces.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides tools and models for visual AI applications in factories, warehouses and other spaces.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/metropolis",
+     "title": "NVIDIA Metropolis official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_18bec8fdca85b2be",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Metropolis",
+    "url": "https://developer.nvidia.com/metropolis",
+    "description": "Provides tools and models for visual AI applications in factories, warehouses and other spaces. Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "omniverse",
+   "name": "NVIDIA Omniverse",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "simulation"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Building repeatable virtual experiments and digital twins.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://www.nvidia.com/en-us/omniverse/",
+     "title": "NVIDIA Omniverse official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_13c29633446b624d",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Omniverse",
+    "url": "https://www.nvidia.com/en-us/omniverse/",
+    "description": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications. Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "simulation"
+    ]
+   }
+  },
+  {
+   "id": "omniverse-libraries",
+   "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "simulation"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Building repeatable virtual experiments and digital twins.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
+     "title": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_61776dbf5408b2bf",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
+    "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
+    "description": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows. The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "simulation"
+    ]
+   }
+  },
+  {
    "id": "osmo",
    "name": "NVIDIA OSMO",
    "provider": "NVIDIA",
@@ -6355,6 +9734,220 @@
      "development",
      "simulation",
      "robot-learning"
+    ]
+   }
+  },
+  {
+   "id": "tensorrt",
+   "name": "NVIDIA TensorRT",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Optimizes and runs supported neural-network inference on NVIDIA GPUs.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "development"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Optimizes and runs supported neural-network inference on NVIDIA GPUs.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Integrating the documented software into a robotics application.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://developer.nvidia.com/tensorrt",
+     "title": "NVIDIA TensorRT official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_28aaf73029a01ee2",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA TensorRT",
+    "url": "https://developer.nvidia.com/tensorrt",
+    "description": "Optimizes and runs supported neural-network inference on NVIDIA GPUs. Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "development"
+    ]
+   }
+  },
+  {
+   "id": "warp",
+   "name": "NVIDIA Warp",
+   "provider": "NVIDIA",
+   "version_scope": "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "summary": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.",
+   "resource_type_label": "Framework or software platform",
+   "filter_type": "framework",
+   "task_ids": [
+    "simulation"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Building repeatable virtual experiments and digital twins.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation establishes the stated scope; no independent performance or deployment audit is included.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://github.com/NVIDIA/warp",
+     "title": "NVIDIA Warp official resource",
+     "accessed": "2026-12-07",
+     "locator": "Overview, workflow and access links"
+    }
+   ],
+   "enrichment_id": "swe_b0b17e8545cdbcee",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "NVIDIA Warp",
+    "url": "https://github.com/NVIDIA/warp",
+    "description": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools. Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.",
+    "group": "Software for Unitree",
+    "resource_type": "framework",
+    "task_ids": [
+     "simulation"
     ]
    }
   },
@@ -7078,6 +10671,113 @@
     "resource_type": "framework",
     "task_ids": [
      "development"
+    ]
+   }
+  },
+  {
+   "id": "thingworx-ptc",
+   "name": "ThingWorx (PTC)",
+   "provider": "PTC",
+   "version_scope": "ThingWorx Service Apps guide: historical equipment-monitoring scope, not a current release compatibility review.",
+   "summary": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+   "resource_type_label": "operations platform",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "fleet-operations"
+   ],
+   "classification_source_ids": [
+    "primary"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Research or integration teams assessing the specific scope described in the source.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Application-specific hardware, integration and access requirements were not independently tested.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "ThingWorx Service Apps guide: historical equipment-monitoring scope, not a current release compatibility review.",
+      "kind": "documented",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The cited page does not establish all current licence terms or redistribution rights.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example.",
+      "kind": "provider-claim",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking.",
+      "kind": "not-verified",
+      "source_ids": [
+       "primary"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "primary",
+     "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+     "title": "PTC primary documentation",
+     "accessed": "2026-12-07",
+     "locator": "System description and stated scope"
+    }
+   ],
+   "enrichment_id": "swe_e221c009dc87eff2",
+   "reviewed_at": "2026-12-07",
+   "catalogue": {
+    "list": "software",
+    "name": "ThingWorx (PTC)",
+    "url": "https://support.ptc.com/WCMS/files/174175/en/ThingWorxServiceApps.pdf",
+    "description": "Industrial asset monitoring software. The Service Apps guide documents equipment health/status monitoring and includes a gantry-robot asset example. An equipment-monitoring example is not robot control, predictive-maintenance accuracy or a verified humanoid deployment. Current edition, integration and licence terms require separate checking. Source checked 2026-12-07.",
+    "group": "Software for Unitree",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "fleet-operations"
     ]
    }
   },
