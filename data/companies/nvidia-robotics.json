@@ -1,0 +1,1320 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-07",
+  "name": "NVIDIA in robotics and physical AI",
+  "summary": "How NVIDIA connects robot data, world and action models, simulation, accelerated infrastructure and on-robot computing. A sourced map of what each part does, what is available and what remains unproven.",
+  "assessment": {
+    "kind": "editorial-inference",
+    "text": "NVIDIA is building a development platform across the robot lifecycle. Its potential advantage is reducing the work needed to connect data, training, simulation and deployment, while making a change of platform more expensive. That advantage depends on working integrations and customer adoption; it does not establish a monopoly or guarantee profitable robot deployments.",
+    "source_ids": [
+      "robotics",
+      "three-computers",
+      "isaac"
+    ]
+  },
+  "sources": [
+    {
+      "id": "robotics",
+      "title": "NVIDIA robotics overview",
+      "url": "https://www.nvidia.com/en-us/industries/robotics/",
+      "locator": "Platform overview, technologies, use cases and partner stories",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "three-computers",
+      "title": "Three computers for robotics",
+      "url": "https://blogs.nvidia.com/blog/three-computers-robotics/",
+      "locator": "Training, simulation and on-robot inference",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "isaac",
+      "title": "NVIDIA Isaac development platform",
+      "url": "https://developer.nvidia.com/isaac",
+      "locator": "Frameworks, libraries, reference workflows and healthcare",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "groot-2",
+      "title": "GR00T 2 research project",
+      "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "locator": "November 2026 project, demonstrations, Turbo and release notice",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "cosmos-3",
+      "title": "NVIDIA Cosmos 3 technical introduction",
+      "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
+      "locator": "Model family and action-prediction workflows",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "newton",
+      "title": "Newton physics engine",
+      "url": "https://developer.nvidia.com/newton-physics",
+      "locator": "Engine, Warp, collaborators and framework compatibility",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "halos",
+      "title": "Halos for Robotics",
+      "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
+      "locator": "Safety layers and inspection scope",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "reference",
+      "title": "Isaac GR00T Reference Humanoid",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
+      "locator": "31 May 2026 announcement, Unitree and Sharpa configuration",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "industry",
+      "title": "Robotics ecosystem announcement",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world",
+      "locator": "16 March 2026, named industrial collaborations",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "agility",
+      "title": "Agility and Digit case study",
+      "url": "https://www.nvidia.com/en-us/case-studies/agility-robotics-digit-humanoid-robot/",
+      "locator": "NVIDIA account of simulation and whole-body control development",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "skild",
+      "title": "Skild AI case study",
+      "url": "https://www.nvidia.com/en-us/case-studies/skild-ai/",
+      "locator": "NVIDIA account of model training and simulation",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "qualcomm",
+      "title": "Qualcomm robotics announcement",
+      "url": "https://www.qualcomm.com/news/releases/2026/01/qualcomm-introduces-a-full-suite-of-robotics-technologies-power",
+      "locator": "IQ9, IQ10 and named designs; provider claims",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "amd",
+      "title": "AMD Instinct MI355X",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+      "locator": "Data-centre accelerator specifications",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "jetson",
+      "title": "Jetson Thor launch",
+      "url": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/",
+      "locator": "25 August 2025, modules, availability and software",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "enpire",
+      "title": "ENPIRE research project",
+      "url": "https://research.nvidia.com/labs/gear/enpire/",
+      "locator": "Physical trial, error, policy refinement and resource utilization",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "capture",
+      "title": "Isaac Capture",
+      "url": "https://developer.nvidia.com/isaac/capture",
+      "locator": "Isaac Teleop and egocentric data collection",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "robolab",
+      "title": "RoboLab official repository",
+      "url": "https://github.com/NVlabs/RoboLab",
+      "locator": "RoboLab-120, simulator version and reproduction caveats",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "human",
+      "title": "PhysicalAI Human-1M-100K dataset card",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+      "locator": "Human observations, preview, episode downloads and CC BY 4.0 terms",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "physx",
+      "title": "NVIDIA PhysX SDK",
+      "url": "https://developer.nvidia.com/physx-sdk",
+      "locator": "Engine features and distinction from Newton",
+      "checked_at": "2026-12-07"
+    }
+  ],
+  "layers": [
+    {
+      "id": "data",
+      "name": "Collect and prepare experience",
+      "purpose": "Record demonstrations, curate observations and generate task-specific training examples.",
+      "examples": [
+        "Isaac Capture / Teleop",
+        "GR00T-Mimic and GR00T-Dreams",
+        "Flora",
+        "Physical AI datasets"
+      ],
+      "question": "Does the data contain the actions, observations and outcomes needed for this robot?",
+      "sources": [
+        "capture",
+        "isaac",
+        "human"
+      ]
+    },
+    {
+      "id": "models",
+      "name": "Learn world and action models",
+      "purpose": "Learn representations, predict consequences and produce action policies.",
+      "examples": [
+        "Isaac GR00T N1.7 and GR00T 2",
+        "Cosmos 3",
+        "DreamZero and DreamDojo"
+      ],
+      "question": "Which exact release can be run, on which embodiment, with which measured task results?",
+      "sources": [
+        "groot-2",
+        "cosmos-3"
+      ]
+    },
+    {
+      "id": "simulation",
+      "name": "Simulate, train and evaluate",
+      "purpose": "Build scenarios, practice policies and reproduce failures before physical tests.",
+      "examples": [
+        "Isaac Sim and Isaac Lab",
+        "Newton, PhysX and Warp",
+        "Isaac Lab-Arena and RoboLab",
+        "Omniverse and Mega"
+      ],
+      "question": "Are the physics, sensors, controller and acceptance test representative of the intended operation?",
+      "sources": [
+        "isaac",
+        "newton",
+        "physx",
+        "robolab"
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Run development at scale",
+      "purpose": "Provide training, rendering and simulation compute and coordinate multi-stage jobs.",
+      "examples": [
+        "DGX / B300",
+        "RTX PRO servers",
+        "OSMO"
+      ],
+      "question": "Is this a server, a GPU, a simulation system or an orchestration service?",
+      "sources": [
+        "three-computers",
+        "isaac"
+      ]
+    },
+    {
+      "id": "deployment",
+      "name": "Execute and integrate safely",
+      "purpose": "Run perception and policies at the edge, connect the robot stack and engineer site-specific safety.",
+      "examples": [
+        "Jetson Orin and Thor",
+        "JetPack, TensorRT and Isaac ROS",
+        "IGX and Halos",
+        "Metropolis and DeepStream"
+      ],
+      "question": "What runs on the robot, what runs nearby or remotely, and what happens if either fails?",
+      "sources": [
+        "jetson",
+        "halos",
+        "robotics"
+      ]
+    }
+  ],
+  "computers": [
+    {
+      "name": "Train",
+      "platform": "DGX and data-centre GPUs",
+      "text": "Build and post-train models off the robot. B300 is a GPU; DGX B300 is a complete multi-GPU system.",
+      "scope": "Data centre"
+    },
+    {
+      "name": "Simulate",
+      "platform": "Omniverse, Cosmos and RTX PRO",
+      "text": "Generate observations, run virtual scenarios and evaluate policies. Rendering and physical simulation are different operations.",
+      "scope": "Offboard simulation"
+    },
+    {
+      "name": "Run",
+      "platform": "Jetson Orin / Thor and industrial edge",
+      "text": "Execute supported inference and robot applications close to sensors and actuators. Safety engineering is an additional system responsibility.",
+      "scope": "On robot / industrial edge"
+    }
+  ],
+  "components": [
+    {
+      "id": "CMP-CMU-001",
+      "name": "Jetson T5000 module",
+      "location": "On robot",
+      "role": "Jetson Thor production module"
+    },
+    {
+      "id": "CMP-CMU-002",
+      "name": "Jetson T4000 module",
+      "location": "On robot",
+      "role": "Jetson Thor production module"
+    },
+    {
+      "id": "CMP-CMU-003",
+      "name": "Jetson AGX Orin 64GB",
+      "location": "On robot",
+      "role": "Embedded AI module"
+    },
+    {
+      "id": "CMP-CMU-004",
+      "name": "Jetson Orin NX 16GB",
+      "location": "On robot",
+      "role": "Embedded AI module; software and power-mode conditions apply"
+    },
+    {
+      "id": "CMP-CMU-012",
+      "name": "B300 Blackwell Ultra GPU (HGX B300 configuration)",
+      "location": "Data centre",
+      "role": "Accelerates offboard model training and inference in data-centre systems."
+    },
+    {
+      "id": "CMP-CMU-016",
+      "name": "RTX PRO 6000 Blackwell Server Edition GPU",
+      "location": "Data centre",
+      "role": "Runs graphics, synthetic-data, simulation and AI workloads in offboard servers."
+    },
+    {
+      "id": "CMP-CMU-017",
+      "name": "DGX B300 system",
+      "location": "Data centre",
+      "role": "Provides an integrated offboard multi-GPU system for model training and inference."
+    },
+    {
+      "id": "CMP-CMU-018",
+      "name": "IGX Thor industrial edge platform",
+      "location": "Industrial edge",
+      "role": "Provides industrial edge compute and a foundation for integrating AI-assisted safety functions."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "CMP-CMU-013",
+      "name": "Instinct MI355X GPU accelerator",
+      "maker": "AMD",
+      "location": "Data centre",
+      "role": "Accelerates offboard AI training, inference and high-performance computing.",
+      "limit": "A server OAM accelerator, not a stand-alone controller or onboard Jetson replacement. No named robotics deployment is established by its product specifications."
+    },
+    {
+      "id": "CMP-CMU-014",
+      "name": "Dragonwing IQ-9075 processor (QCS9075-0-AA)",
+      "maker": "Qualcomm",
+      "location": "On robot",
+      "role": "Provides heterogeneous on-device perception and AI compute for robotics and industrial systems.",
+      "limit": "This record selects the QCS9075-0-AA variant. The -AC variant has different CPU/GPU and AI figures. Dense TOPS must not be ranked against sparse TOPS or FP4 FLOPS. Requires a complete board and software integration."
+    },
+    {
+      "id": "CMP-CMU-015",
+      "name": "Dragonwing IQ10 processor (IQ-10800MD-AA / -AD family)",
+      "maker": "Qualcomm",
+      "location": "On robot",
+      "role": "Provides on-device AI and real-time subsystems for humanoids and autonomous mobile manipulation robots.",
+      "limit": "Family-level maximums; configuration and availability need confirmation for the selected part. Safety-certifiable architecture does not certify the completed robot. Sparse INT8 TOPS are not comparable to dense or FP4 figures."
+    }
+  ],
+  "resources": [
+    {
+      "slug": "isaac-lab",
+      "name": "NVIDIA Isaac Lab",
+      "url": "https://developer.nvidia.com/isaac/lab",
+      "task": "robot-learning",
+      "type": "framework",
+      "purpose": "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.",
+      "limitations": "A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer."
+    },
+    {
+      "slug": "isaac-ros",
+      "name": "NVIDIA Isaac ROS",
+      "url": "https://developer.nvidia.com/isaac/ros",
+      "task": "development",
+      "type": "framework",
+      "purpose": "Provides accelerated ROS 2 packages, perception, mapping, motion and deployment workflows for NVIDIA platforms.",
+      "limitations": "ROS interoperability does not make every accelerated package hardware-independent. Check the release-specific device, operating-system and ROS matrix."
+    },
+    {
+      "slug": "isaac-manipulator",
+      "name": "NVIDIA Isaac Manipulator",
+      "url": "https://developer.nvidia.com/isaac",
+      "task": "motion-control",
+      "type": "framework",
+      "purpose": "Provides Isaac ROS-based workflows for perception and manipulation with robot arms.",
+      "limitations": "A reference workflow requires a supported arm, sensors and calibration; it is not evidence of general-purpose task reliability."
+    },
+    {
+      "slug": "isaac-capture",
+      "name": "NVIDIA Isaac Capture / Isaac Teleop",
+      "url": "https://developer.nvidia.com/isaac/capture",
+      "task": "data-collection",
+      "type": "data-tool",
+      "purpose": "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.",
+      "limitations": "Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation."
+    },
+    {
+      "slug": "isaac-lab-arena",
+      "name": "NVIDIA Isaac Lab-Arena",
+      "url": "https://developer.nvidia.com/isaac/lab-arena",
+      "task": "evaluation-safety",
+      "type": "framework",
+      "purpose": "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.",
+      "limitations": "An evaluation framework is not a universal safety certificate or a physical deployment benchmark."
+    },
+    {
+      "slug": "omniverse",
+      "name": "NVIDIA Omniverse",
+      "url": "https://www.nvidia.com/en-us/omniverse/",
+      "task": "simulation",
+      "type": "framework",
+      "purpose": "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.",
+      "limitations": "Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms."
+    },
+    {
+      "slug": "mega",
+      "name": "NVIDIA Mega Omniverse Blueprint",
+      "url": "https://blogs.nvidia.com/blog/mega-omniverse-blueprint/",
+      "task": "simulation",
+      "type": "framework",
+      "purpose": "Provides a reference architecture for testing robot fleets in industrial facility digital twins.",
+      "limitations": "Fleet software-in-the-loop tests do not establish live deployment outcomes, safe operation or compatibility with every robot."
+    },
+    {
+      "slug": "jetpack",
+      "name": "NVIDIA JetPack",
+      "url": "https://developer.nvidia.com/embedded/jetpack",
+      "task": "development",
+      "type": "framework",
+      "purpose": "Supplies the Jetson Linux software stack and accelerated libraries for supported edge AI platforms.",
+      "limitations": "Confirm the exact JetPack release and device support. A Jetson software stack is not a robot policy or a complete safety controller."
+    },
+    {
+      "slug": "curobo",
+      "name": "NVIDIA cuRobo",
+      "url": "https://github.com/NVlabs/curobo",
+      "task": "motion-control",
+      "type": "framework",
+      "purpose": "Provides CUDA-accelerated robot motion generation and trajectory optimization.",
+      "limitations": "A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts."
+    },
+    {
+      "slug": "warp",
+      "name": "NVIDIA Warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "task": "simulation",
+      "type": "framework",
+      "purpose": "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.",
+      "limitations": "Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller."
+    },
+    {
+      "slug": "halos-robotics",
+      "name": "NVIDIA Halos for Robotics",
+      "url": "https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/",
+      "task": "evaluation-safety",
+      "type": "framework",
+      "purpose": "Combines safety-oriented compute, software, development tools and inspection pathways for robotics.",
+      "limitations": "A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site."
+    },
+    {
+      "slug": "isaac-healthcare",
+      "name": "NVIDIA Isaac for Healthcare",
+      "url": "https://developer.nvidia.com/isaac/healthcare",
+      "task": "simulation",
+      "type": "framework",
+      "purpose": "Provides domain-oriented simulation and learning workflows for healthcare robotics.",
+      "limitations": "Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device."
+    },
+    {
+      "slug": "metropolis",
+      "name": "NVIDIA Metropolis",
+      "url": "https://developer.nvidia.com/metropolis",
+      "task": "development",
+      "type": "framework",
+      "purpose": "Provides tools and models for visual AI applications in factories, warehouses and other spaces.",
+      "limitations": "Infrastructure-side perception is distinct from onboard control, and a camera analytics result does not establish a safety-rated function."
+    },
+    {
+      "slug": "deepstream",
+      "name": "NVIDIA DeepStream SDK",
+      "url": "https://developer.nvidia.com/deepstream-sdk",
+      "task": "development",
+      "type": "framework",
+      "purpose": "Provides accelerated streaming video analytics for vision AI applications.",
+      "limitations": "A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release."
+    },
+    {
+      "slug": "tensorrt",
+      "name": "NVIDIA TensorRT",
+      "url": "https://developer.nvidia.com/tensorrt",
+      "task": "development",
+      "type": "framework",
+      "purpose": "Optimizes and runs supported neural-network inference on NVIDIA GPUs.",
+      "limitations": "Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour."
+    },
+    {
+      "slug": "groot-2",
+      "name": "NVIDIA Isaac GR00T 2",
+      "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "task": "robot-learning",
+      "type": "model",
+      "purpose": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.",
+      "limitations": "The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability."
+    },
+    {
+      "slug": "cosmos-3",
+      "name": "NVIDIA Cosmos 3",
+      "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/",
+      "task": "robot-learning",
+      "type": "model",
+      "purpose": "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.",
+      "limitations": "Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success."
+    },
+    {
+      "slug": "omniverse-libraries",
+      "name": "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
+      "url": "https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/",
+      "task": "simulation",
+      "type": "framework",
+      "purpose": "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.",
+      "limitations": "The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release."
+    },
+    {
+      "slug": "enpire",
+      "name": "NVIDIA ENPIRE",
+      "url": "https://research.nvidia.com/labs/gear/enpire/",
+      "task": "robot-learning",
+      "type": "research-project",
+      "purpose": "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.",
+      "limitations": "The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment."
+    },
+    {
+      "slug": "groot-mimic",
+      "name": "NVIDIA Isaac GR00T-Mimic",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+      "task": "data-collection",
+      "type": "data-tool",
+      "purpose": "Expands demonstrations into synthetic robot motion data using simulation workflows.",
+      "limitations": "Generated trajectories need task, robot and physics validation. Synthetic demonstrations do not certify transfer to a physical robot."
+    },
+    {
+      "slug": "groot-dreams",
+      "name": "NVIDIA Isaac GR00T-Dreams",
+      "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx",
+      "task": "data-collection",
+      "type": "data-tool",
+      "purpose": "Uses world-model-based generation to expand motion-training data for humanoid development.",
+      "limitations": "The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate."
+    },
+    {
+      "slug": "groot-reference-humanoid",
+      "name": "NVIDIA Isaac GR00T Reference Humanoid",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-open-humanoid-robot-reference-design",
+      "task": "development",
+      "type": "hardware-project",
+      "purpose": "Combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac software as a research reference design.",
+      "limitations": "NVIDIA provides the reference architecture; Unitree and Sharpa supply the named robot and hands. Research plans do not establish commercial operation or NVIDIA manufacturing a finished humanoid."
+    }
+  ],
+  "existing_resources": [
+    {
+      "name": "NVIDIA OSMO",
+      "path": "/software/osmo/",
+      "purpose": "Compute-workflow orchestration, not a robot-fleet mission manager."
+    },
+    {
+      "name": "Isaac GR00T N1.7",
+      "path": "/software/groot/",
+      "purpose": "Historical versioned profile retained beside the separate GR00T 2 research profile."
+    },
+    {
+      "name": "Newton",
+      "path": "/simulators/newton/",
+      "purpose": "Physics engine co-developed with Google DeepMind and Disney Research; separate from Newton Dynamics."
+    },
+    {
+      "name": "Isaac Sim",
+      "path": "/simulators/isaac-sim/",
+      "purpose": "Robot simulation environment; separate from Isaac Lab, the learning framework."
+    },
+    {
+      "name": "PhysX",
+      "path": "/simulators/physx/",
+      "purpose": "Physics SDK; separate from a complete simulation application."
+    }
+  ],
+  "data_resources": [
+    {
+      "name": "Human-1M-100K",
+      "path": "/datasets/#ds-nvidia-human-1m-100k",
+      "purpose": "Human egocentric observations; distinguish the released resource from the full training mixture."
+    },
+    {
+      "name": "Manipulation Augmented",
+      "path": "/datasets/#ds-nvidia-manipulation-augmented",
+      "purpose": "Synthetic fixed-order Franka cube stacking, with visual augmentation."
+    },
+    {
+      "name": "Synthetic Embodied Robot Scenes",
+      "path": "/datasets/#ds-nvidia-synthetic-embodied-scenes",
+      "purpose": "Synthetic robot videos for world-model learning; not physical execution evidence."
+    },
+    {
+      "name": "Physical AI collection",
+      "path": "/datasets/#ds-nvidia-physical-ai-collection",
+      "purpose": "Discovery collection; each constituent resource keeps its own terms and scope."
+    },
+    {
+      "name": "RoboLab / RoboLab-120",
+      "path": "/benchmarks/#bm-nvidia-robolab-120",
+      "purpose": "Simulation task suite and reproducible evaluation tooling."
+    }
+  ],
+  "evidence": [
+    {
+      "title": "Agility Robotics / Digit",
+      "stage": "Provider-reported development integration",
+      "text": "NVIDIA describes the use of Isaac Sim and Isaac Lab to develop whole-body control. This establishes a named development relationship. It does not show that every commercial Digit uses each newly announced NVIDIA module or model.",
+      "source_ids": [
+        "agility"
+      ],
+      "company": "Agility Robotics"
+    },
+    {
+      "title": "Skild AI",
+      "stage": "Provider-reported model development",
+      "text": "NVIDIA describes accelerated computing, simulation and world-model tools used to develop Skild models across embodiments. Model-development use and field deployment outcomes must be assessed separately.",
+      "source_ids": [
+        "skild"
+      ],
+      "company": "Skild AI"
+    },
+    {
+      "title": "Industrial robotics",
+      "stage": "Announced platform integrations",
+      "text": "NVIDIA names ABB, FANUC, KUKA and Yaskawa among industrial simulation and virtual-commissioning partners. A shared announcement is not an audited adoption count or a completed installation at a named site.",
+      "source_ids": [
+        "industry"
+      ],
+      "company": "ABB Robotics"
+    },
+    {
+      "title": "Reference humanoid",
+      "stage": "Research reference design",
+      "text": "The May 2026 announcement combines Unitree H2 Plus, Sharpa hands, Jetson Thor and Isaac. The hardware providers remain distinct from NVIDIA, and institutions named as prospective users do not establish completed commercial deployments.",
+      "source_ids": [
+        "reference"
+      ],
+      "company": "Unitree"
+    },
+    {
+      "title": "Halos and IGX",
+      "stage": "Safety platform and integration pathway",
+      "text": "Halos spans hardware, software, applications and inspection. The safety scope of each component and configuration must be checked; membership, inspection capability or a safety-ready architecture is not a certificate for a complete robot or site.",
+      "source_ids": [
+        "halos"
+      ],
+      "company": "Agility Robotics"
+    },
+    {
+      "title": "GR00T 2",
+      "stage": "Provider research demonstrations",
+      "text": "The project reports manipulation experiments and a Turbo variant running onboard a Unitree G1 with Jetson Thor. Its reported task results do not establish general-purpose deployment reliability. The reviewed page still states code available in December; this review did not verify a released download.",
+      "source_ids": [
+        "groot-2"
+      ],
+      "company": "Unitree"
+    }
+  ],
+  "decisions": [
+    {
+      "task": "Learn robotics or prototype a task",
+      "start": "Isaac Sim, Isaac Lab and the task-specific robot assets",
+      "check": "Physics backend, controller, installation requirements and reproducible success tests."
+    },
+    {
+      "task": "Build a ROS 2 perception or manipulation application",
+      "start": "Isaac ROS, cuRobo and the documented manipulation workflows",
+      "check": "Supported robot, sensors, calibration, OS/ROS versions and end-to-end latency."
+    },
+    {
+      "task": "Develop a robot model or improve a policy",
+      "start": "Capture, curated datasets, GR00T / Cosmos and a fixed evaluation protocol",
+      "check": "Data rights, embodiment transfer, reset procedure and held-out task performance."
+    },
+    {
+      "task": "Choose robot hardware",
+      "start": "The exact onboard or industrial-edge module and its software support",
+      "check": "Memory, power, heat, I/O, failure behaviour and the complete system cost."
+    },
+    {
+      "task": "Scale development or test fleets",
+      "start": "OSMO and Mega with a defined compute and digital-twin architecture",
+      "check": "Workload orchestration versus live mission management; simulator fidelity and cloud costs."
+    }
+  ],
+  "limits": [
+    "Compute is one part of a robot system. It does not establish useful autonomy, maintainability, safe operation or a positive business case.",
+    "Dense INT8 TOPS, sparse TOPS, FP4 FLOPS, GPU throughput and whole-server throughput are different quantities. Compare the same model, precision, workload, latency and power conditions.",
+    "Code, weights, datasets, assets and commercial dependencies have separate licences and release states. A platform described as open does not make every part unrestricted.",
+    "A partner logo, investment, supported asset or research demonstration does not prove a component supply relationship or an operational customer deployment.",
+    "The potential platform advantage is a hypothesis about integration, distribution and switching costs. Public evidence here does not establish market share or NVIDIA robotics profitability."
+  ],
+  "editorial": {
+    "scope": "Screened all 121 editions in the archived Spanish corpus through 27 November 2026, including article and news sections, and checked the latest public edition dated 2 December. The 69 relevant editions below include analysis and brief mentions; they are not 69 dedicated NVIDIA articles. The archive API refresh failed, so this is a dated coverage inventory, not a claim that every possible historical post has been recovered.",
+    "thesis": "In January 2025, Javier described NVIDIA as the glue between AI and humanoid robotics. Read as a metaphor for connecting a fragmented development process, the thesis has gained a more concrete technical basis: data tools, models, physical simulation, evaluation and runtime hardware now form an identifiable development chain. The unresolved question is how much that integration improves repeatable deployment outcomes and total cost.",
+    "corrections": [
+      "A world model, a physics engine and a policy are different tools. Newton is a physics engine; Cosmos is a model platform. MuJoCo is maintained by Google DeepMind, even when NVIDIA tools accelerate or integrate with it.",
+      "A reference humanoid provides a common hardware and software starting point. It is not, by itself, a standardized benchmark or proof of general-purpose capability.",
+      "Providing manuals as model context is not equivalent to training robot motor skills. Acting on that context requires a suitable controller, observations, evaluation and safety controls.",
+      "Earlier expectations about broad adoption, market capture and timing remain dated editorial hypotheses. This page does not restate them as achieved outcomes."
+    ],
+    "coverage": [
+      {
+        "date": "2026-12-02",
+        "title": "Los cimientos sobre los que se está construyendo la robótica humanoide",
+        "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Si aún no usas Agentes de IA mejor no compres un robot",
+        "date": "2026-11-18",
+        "url": "https://www.integrarobot.com/p/si-aun-no-usas-agentes-de-ia-mejor",
+        "slug": "si-aun-no-usas-agentes-de-ia-mejor",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Qué tiene que hacer Apple en robótica",
+        "date": "2026-11-11",
+        "url": "https://www.integrarobot.com/p/que-tiene-que-hacer-apple-en-robotica",
+        "slug": "que-tiene-que-hacer-apple-en-robotica",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Furor con los robots humanoides",
+        "date": "2026-11-04",
+        "url": "https://www.integrarobot.com/p/furor-con-los-robots-humanoides",
+        "slug": "furor-con-los-robots-humanoides",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La robótica es vocacional",
+        "date": "2026-10-28",
+        "url": "https://www.integrarobot.com/p/la-robotica-es-vocacional",
+        "slug": "la-robotica-es-vocacional",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "¿Por qué es importante que el Tesla Roadster use los actuadores de Optimus?",
+        "date": "2026-10-21",
+        "url": "https://www.integrarobot.com/p/por-que-es-importante-que-el-tesla",
+        "slug": "por-que-es-importante-que-el-tesla",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "El despliegue de los robots",
+        "date": "2026-10-14",
+        "url": "https://www.integrarobot.com/p/el-despliegue-de-los-robots",
+        "slug": "el-despliegue-de-los-robots",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "OpenAI busca ingenieros para diseñar actuadores ⚙️",
+        "date": "2026-09-30",
+        "url": "https://www.integrarobot.com/p/openai-busca-ingenieros-para-disenar",
+        "slug": "openai-busca-ingenieros-para-disenar",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "¿Dónde está la seta roja del robot humanoide?",
+        "date": "2026-09-16",
+        "url": "https://www.integrarobot.com/p/donde-esta-la-seta-roja-del-robot",
+        "slug": "donde-esta-la-seta-roja-del-robot",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Toda empresa industrial se convertirá en una empresa de robótica ",
+        "date": "2026-09-09",
+        "url": "https://www.integrarobot.com/p/toda-empresa-industrial-se-convertira",
+        "slug": "toda-empresa-industrial-se-convertira",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La apuesta de China por la robótica puede convertirla en la mayor potencia mundial",
+        "date": "2026-09-02",
+        "url": "https://www.integrarobot.com/p/la-apuesta-de-china-por-la-robotica",
+        "slug": "la-apuesta-de-china-por-la-robotica",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Encuentro de la comunidad pioneros robots en septiembre",
+        "date": "2026-07-29",
+        "url": "https://www.integrarobot.com/p/encuentro-de-la-comunidad-pioneros",
+        "slug": "encuentro-de-la-comunidad-pioneros",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "AGENTE un framework para usar la IA en robótica",
+        "date": "2026-07-22",
+        "url": "https://www.integrarobot.com/p/agente-un-framework-para-usar-la",
+        "slug": "agente-un-framework-para-usar-la",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La transición de los robots camareros a los humanoides",
+        "date": "2026-07-08",
+        "url": "https://www.integrarobot.com/p/la-transicion-de-los-robots-camareros",
+        "slug": "la-transicion-de-los-robots-camareros",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "¿Cómo se ponen a prueba los robots?",
+        "date": "2026-06-24",
+        "url": "https://www.integrarobot.com/p/como-se-ponen-a-prueba-los-robots",
+        "slug": "como-se-ponen-a-prueba-los-robots",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Te enseño a usar agentes de IA como Codex y Claude Code",
+        "date": "2026-06-17",
+        "url": "https://www.integrarobot.com/p/te-enseno-a-usar-agentes-de-ia-como",
+        "slug": "te-enseno-a-usar-agentes-de-ia-como",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Datos para entrenar robots, el resurgir de la ciencia de datos",
+        "date": "2026-06-10",
+        "url": "https://www.integrarobot.com/p/datos-para-entrenar-robots-el-resurgir",
+        "slug": "datos-para-entrenar-robots-el-resurgir",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Análisis de la noticia de presentación del robot humanoide de referencia NVIDIA Isaac GR00T",
+        "date": "2026-06-03",
+        "url": "https://www.integrarobot.com/p/analisis-de-la-noticia-de-presentacion",
+        "slug": "analisis-de-la-noticia-de-presentacion",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "4️⃣ formas de empezar con la IA Física antes de comprar un humanoide",
+        "date": "2026-05-27",
+        "url": "https://www.integrarobot.com/p/4-formas-de-empezar-con-la-ia-fisica",
+        "slug": "4-formas-de-empezar-con-la-ia-fisica",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La IA Física está volando: de los WLM a los WAM",
+        "date": "2026-05-14",
+        "url": "https://www.integrarobot.com/p/la-ia-fisica-esta-volando-de-los",
+        "slug": "la-ia-fisica-esta-volando-de-los",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "UPS quiere comprar miles de robots",
+        "date": "2026-04-29",
+        "url": "https://www.integrarobot.com/p/ups-quiere-comprar-miles-de-robots",
+        "slug": "ups-quiere-comprar-miles-de-robots",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Robots al rescate ⚠️",
+        "date": "2026-04-15",
+        "url": "https://www.integrarobot.com/p/robots-al-rescate",
+        "slug": "robots-al-rescate",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Nuevo curso de robótica e IA Física",
+        "date": "2026-04-08",
+        "url": "https://www.integrarobot.com/p/nuevo-curso-en-directo-de-robotica",
+        "slug": "nuevo-curso-en-directo-de-robotica",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La industria del automóvil se sube a la ola de la IA Física",
+        "date": "2026-03-25",
+        "url": "https://www.integrarobot.com/p/la-industria-del-automovil-se-sube",
+        "slug": "la-industria-del-automovil-se-sube",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "ABB y el dilema del innovador",
+        "date": "2026-03-18",
+        "url": "https://www.integrarobot.com/p/abb-y-el-dilema-del-innovador",
+        "slug": "abb-y-el-dilema-del-innovador",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "¿Es Figure el robot más avanzado del mundo?",
+        "date": "2026-03-16",
+        "url": "https://www.integrarobot.com/p/es-figure-el-robot-mas-avanzado-del",
+        "slug": "es-figure-el-robot-mas-avanzado-del",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Los robots nos llevarán a las estrellas",
+        "date": "2026-03-11",
+        "url": "https://www.integrarobot.com/p/los-robots-nos-llevaran-a-las-estrellas",
+        "slug": "los-robots-nos-llevaran-a-las-estrellas",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Cómo subirse a la ola de la IA Física",
+        "date": "2026-03-04",
+        "url": "https://www.integrarobot.com/p/como-subirse-a-la-ola-de-la-ia-fisica",
+        "slug": "como-subirse-a-la-ola-de-la-ia-fisica",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Cómo Ginkgo está robotizando la biología",
+        "date": "2026-02-25",
+        "url": "https://www.integrarobot.com/p/como-ginkgo-esta-robotizando-la-biologia",
+        "slug": "como-ginkgo-esta-robotizando-la-biologia",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Unitree G1 el robot más vendido del mercado ahora a la venta por 13.500 dólares",
+        "date": "2026-02-23",
+        "url": "https://www.integrarobot.com/p/unitree-g1-el-robot-mas-vendido-del",
+        "slug": "unitree-g1-el-robot-mas-vendido-del",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "UnifoLM-X1-0 AI es lo que llevo un año esperando",
+        "date": "2026-02-18",
+        "url": "https://www.integrarobot.com/p/unifolm-x1-0-ai-es-lo-que-llevo-un",
+        "slug": "unifolm-x1-0-ai-es-lo-que-llevo-un",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Tesla dejará de fabricar coches para fabricar robots",
+        "date": "2026-02-11",
+        "url": "https://www.integrarobot.com/p/tesla-dejara-de-fabricar-coches-para",
+        "slug": "tesla-dejara-de-fabricar-coches-para",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "OpenClaw quiere entrar en los robots",
+        "date": "2026-02-04",
+        "url": "https://www.integrarobot.com/p/openclaw-quiere-entrar-en-los-robots",
+        "slug": "openclaw-quiere-entrar-en-los-robots",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Una comunidad para unir a los apasionados de la robótica",
+        "date": "2026-01-28",
+        "url": "https://www.integrarobot.com/p/una-comunidad-para-unir-a-los-apasionados",
+        "slug": "una-comunidad-para-unir-a-los-apasionados",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Robots que salvan vidas",
+        "date": "2026-01-21",
+        "url": "https://www.integrarobot.com/p/robots-que-salvan-vidas",
+        "slug": "robots-que-salvan-vidas",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Cómo invertir en IA Física",
+        "date": "2026-01-14",
+        "url": "https://www.integrarobot.com/p/como-invertir-en-ia-fisica",
+        "slug": "como-invertir-en-ia-fisica",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "El CES de la robótica",
+        "date": "2026-01-07",
+        "url": "https://www.integrarobot.com/p/el-ces-de-la-robotica",
+        "slug": "el-ces-de-la-robotica",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "2026 el año en el que comenzará la fabricación masiva de robots humanoides",
+        "date": "2025-12-17",
+        "url": "https://www.integrarobot.com/p/2026-el-ano-en-el-que-comenzara-la",
+        "slug": "2026-el-ano-en-el-que-comenzara-la",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La semana que viene tenemos curso de Robots Humanoides",
+        "date": "2025-12-10",
+        "url": "https://www.integrarobot.com/p/la-semana-que-viene-tenemos-curso",
+        "slug": "la-semana-que-viene-tenemos-curso",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La combinación de robótica e Impresión 3D traerá una explosión de la productividad ⚙️",
+        "date": "2025-12-03",
+        "url": "https://www.integrarobot.com/p/la-combinacion-de-robotica-e-impresion",
+        "slug": "la-combinacion-de-robotica-e-impresion",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "El desarrollo de software para la IA Física está que arde 🔥",
+        "date": "2025-11-26",
+        "url": "https://www.integrarobot.com/p/el-desarrollo-de-software-para-la",
+        "slug": "el-desarrollo-de-software-para-la",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "GEN-0 el modelo razonador de IA para robots",
+        "date": "2025-11-12",
+        "url": "https://www.integrarobot.com/p/gen-0-el-modelo-razonador-de-ia-para",
+        "slug": "gen-0-el-modelo-razonador-de-ia-para",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "NEO de 1X ya está a la venta y es espectacular",
+        "date": "2025-10-29",
+        "url": "https://www.integrarobot.com/p/neo-de-1x-ya-esta-a-la-venta-y-es",
+        "slug": "neo-de-1x-ya-esta-a-la-venta-y-es",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La verdadera lección amarga para la robótica",
+        "date": "2025-10-08",
+        "url": "https://www.integrarobot.com/p/la-verdadera-leccion-amarga-para",
+        "slug": "la-verdadera-leccion-amarga-para",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Los robots de Unitree elegidos como laboratorio de robótica mundial",
+        "date": "2025-10-01",
+        "url": "https://www.integrarobot.com/p/g1-de-unitree-es-el-mayor-laboratorio",
+        "slug": "g1-de-unitree-es-el-mayor-laboratorio",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🏭 ¿Qué se necesita para escalar la fabricación de los robots humanoides? ",
+        "date": "2025-09-17",
+        "url": "https://www.integrarobot.com/p/que-se-necesita-para-escalar-la-fabricacion",
+        "slug": "que-se-necesita-para-escalar-la-fabricacion",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Te cuento mis planes de futuro para Integrarobot",
+        "date": "2025-09-10",
+        "url": "https://www.integrarobot.com/p/te-cuento-mis-planes-de-futuro-para",
+        "slug": "te-cuento-mis-planes-de-futuro-para",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Estaba equivocado con los robots chinos",
+        "date": "2025-09-03",
+        "url": "https://www.integrarobot.com/p/estaba-equivocado-con-los-robots",
+        "slug": "estaba-equivocado-con-los-robots",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La llegada de los robots sociales como antesala de los robots asistenciales",
+        "date": "2025-07-30",
+        "url": "https://www.integrarobot.com/p/la-llegada-de-los-robots-sociales",
+        "slug": "la-llegada-de-los-robots-sociales",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "🔍 Los 10 Robots Humanoides que sigo más de cerca",
+        "date": "2025-07-23",
+        "url": "https://www.integrarobot.com/p/los-10-robots-humanoides-que-sigo",
+        "slug": "los-10-robots-humanoides-que-sigo",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Primero aprender y luego trabajar",
+        "date": "2025-07-16",
+        "url": "https://www.integrarobot.com/p/primero-aprender-y-luego-trabajar",
+        "slug": "primero-aprender-y-luego-trabajar",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Why Humaniod?",
+        "date": "2025-07-02",
+        "url": "https://www.integrarobot.com/p/why-humaniod",
+        "slug": "why-humaniod",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "🇺🇸🇨🇳🇪🇺 La geopolítica beneficia el desarrollo de los robots humanoides",
+        "date": "2025-06-25",
+        "url": "https://www.integrarobot.com/p/la-geopolitica-beneficia-el-desarrollo",
+        "slug": "la-geopolitica-beneficia-el-desarrollo",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Los modelos fundacionales del mundo",
+        "date": "2025-06-18",
+        "url": "https://www.integrarobot.com/p/los-modelos-fundacionales-del-mundo",
+        "slug": "los-modelos-fundacionales-del-mundo",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "📹 Las demos de los robots",
+        "date": "2025-06-11",
+        "url": "https://www.integrarobot.com/p/las-demos-de-los-robots",
+        "slug": "las-demos-de-los-robots",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "El precio de los robots",
+        "date": "2025-05-28",
+        "url": "https://www.integrarobot.com/p/el-precio-de-los-robots",
+        "slug": "el-precio-de-los-robots",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "El momento ChatGPT de la robótica",
+        "date": "2025-05-21",
+        "url": "https://www.integrarobot.com/p/el-momento-chatgpt-de-la-robotica",
+        "slug": "el-momento-chatgpt-de-la-robotica",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Gemelos digitales de robots",
+        "date": "2025-04-23",
+        "url": "https://www.integrarobot.com/p/gemelos-digitales-de-robots",
+        "slug": "gemelos-digitales-de-robots",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "🔓¿Abierto o cerrado?",
+        "date": "2025-04-16",
+        "url": "https://www.integrarobot.com/p/abierto-o-cerrado",
+        "slug": "abierto-o-cerrado",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Ese robot no es lo que parece",
+        "date": "2025-04-02",
+        "url": "https://www.integrarobot.com/p/ese-robot-no-es-lo-que-parece",
+        "slug": "ese-robot-no-es-lo-que-parece",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La inevitable llegada de los Robots Humanoides",
+        "date": "2025-03-26",
+        "url": "https://www.integrarobot.com/p/la-inevitable-llegada-de-los-robots",
+        "slug": "la-inevitable-llegada-de-los-robots",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La llegada de los VLA",
+        "date": "2025-03-19",
+        "url": "https://www.integrarobot.com/p/la-llegada-de-los-vla",
+        "slug": "la-llegada-de-los-vla",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Manifiesto Robots Humanoides",
+        "date": "2025-03-12",
+        "url": "https://www.integrarobot.com/p/manifiesto-robots-humanoides",
+        "slug": "manifiesto-robots-humanoides",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Necesitamos Agentes Inteligentes para tener Robots Humanoides",
+        "date": "2025-02-19",
+        "url": "https://www.integrarobot.com/p/necesitamos-agentes-inteligentes",
+        "slug": "necesitamos-agentes-inteligentes",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🛒 ¿Dónde se venden los robots humanoides?",
+        "date": "2025-02-12",
+        "url": "https://www.integrarobot.com/p/donde-se-venden-los-robots-humanoides",
+        "slug": "donde-se-venden-los-robots-humanoides",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Estado del arte de la robótica humanoide en 2025",
+        "date": "2025-01-29",
+        "url": "https://www.integrarobot.com/p/estado-del-arte-de-la-robotica-humanoide",
+        "slug": "estado-del-arte-de-la-robotica-humanoide",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Sorprendido por la cantidad de empresas de robots humanoides",
+        "date": "2025-01-22",
+        "url": "https://www.integrarobot.com/p/sorprendido-por-la-cantidad-de-empresas",
+        "slug": "sorprendido-por-la-cantidad-de-empresas",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "NVIDIA hará de pegamento entre la Inteligencia Artificial y la Robótica Humanoide",
+        "date": "2025-01-10",
+        "url": "https://www.integrarobot.com/p/nvidia-hara-de-pegamento-entre-la",
+        "slug": "nvidia-hara-de-pegamento-entre-la",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "¿Por qué ahora? así entraron los LLM en el cerebro de los robots",
+        "date": "2025-01-07",
+        "url": "https://www.integrarobot.com/p/por-que-ahora-asi-entraron-los-llm",
+        "slug": "por-que-ahora-asi-entraron-los-llm",
+        "body": true,
+        "news": false
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2025-01-10",
+        "title": "The platform thesis",
+        "text": "The glue metaphor frames NVIDIA as the connection between AI models and humanoid development.",
+        "url": "https://www.integrarobot.com/p/nvidia-hara-de-pegamento-entre-la"
+      },
+      {
+        "date": "2025-04-23",
+        "title": "Digital twins and world models",
+        "text": "The analysis connects virtual environments, models and robot development; the current reading separates their technical roles.",
+        "url": "https://www.integrarobot.com/p/gemelos-digitales-de-robots"
+      },
+      {
+        "date": "2025-09-03",
+        "title": "The onboard computer",
+        "text": "Jetson Thor brings runtime hardware and integration economics into the discussion.",
+        "url": "https://www.integrarobot.com/p/estaba-equivocado-con-los-robots"
+      },
+      {
+        "date": "2026-01-07",
+        "title": "Beyond humanoids",
+        "text": "The scope expands to mobile robots, industrial arms and other physical systems.",
+        "url": "https://www.integrarobot.com/p/el-ces-de-la-robotica"
+      },
+      {
+        "date": "2026-03-18",
+        "title": "Industrial ecosystem",
+        "text": "ABB and industrial simulation connect the platform thesis to established robotics suppliers.",
+        "url": "https://www.integrarobot.com/p/abb-y-el-dilema-del-innovador"
+      },
+      {
+        "date": "2026-05-14",
+        "title": "From VLA to world-action models",
+        "text": "DreamZero motivates a closer distinction between semantic generalization and physical action.",
+        "url": "https://www.integrarobot.com/p/la-ia-fisica-esta-volando-de-los"
+      },
+      {
+        "date": "2026-06-03",
+        "title": "A common research platform",
+        "text": "The reference humanoid provides an integration starting point, with the current caveat that a reference design is not itself a benchmark.",
+        "url": "https://www.integrarobot.com/p/analisis-de-la-noticia-de-presentacion"
+      },
+      {
+        "date": "2026-06-10",
+        "title": "Data and the complete development loop",
+        "text": "The emphasis moves to capturing, generating, validating and deploying task-specific experience.",
+        "url": "https://www.integrarobot.com/p/datos-para-entrenar-robots-el-resurgir"
+      },
+      {
+        "date": "2026-06-17",
+        "title": "Agents improve policies",
+        "text": "ENPIRE supplies a concrete research example of coding agents inside a repeated physical experiment.",
+        "url": "https://www.integrarobot.com/p/te-enseno-a-usar-agentes-de-ia-como"
+      },
+      {
+        "date": "2026-06-24",
+        "title": "Evaluation and safety",
+        "text": "RoboLab and Halos bring test protocols and safety scope into the assessment.",
+        "url": "https://www.integrarobot.com/p/como-se-ponen-a-prueba-los-robots"
+      },
+      {
+        "date": "2026-11-11",
+        "title": "GR00T 2",
+        "text": "The news coverage follows joint video/action models and distinguishes reported results from the promised code release.",
+        "url": "https://www.integrarobot.com/p/que-tiene-que-hacer-apple-en-robotica"
+      },
+      {
+        "date": "2026-12-02",
+        "title": "Deployment is the test",
+        "text": "The latest reading puts operational data, integration cost and progressive adoption at the centre.",
+        "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta"
+      }
+    ]
+  },
+  "watch": [
+    "Released code, weights and reproducible versions for GR00T 2.",
+    "Named robot configurations and the distinction between optional and standard compute.",
+    "Independent task measurements under comparable latency, power and intervention conditions.",
+    "Evidence that simulation and data-generation workflows reduce development effort or deployment failures.",
+    "Safety assessment scope and certificates for named systems, separately from platform announcements.",
+    "Alternative-platform design wins and documented costs of migrating a working application."
+  ],
+  "review_scope": "Core platforms linked from the NVIDIA robotics and Isaac pages, relevant infrastructure, and the themes recovered from Integrarobot. This is a maintained research map, not an inventory of every NVIDIA chip, paper, model checkpoint or partner product. Automotive-only products and general developer/startup programmes are linked as adjacent resources rather than counted as humanoid products."
+}

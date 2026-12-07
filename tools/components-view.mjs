@@ -176,8 +176,8 @@ export const EXPLORER_AREAS = Object.freeze([
     text: 'Hands and grippers that hold and use objects, and the tactile sensors that feel contact.' },
   { key: 'motion', label: 'Motion and feedback', sub: 'Actuators, reducers, bearings, encoders, force-torque sensing and controllers', families: ['actuator', 'motor_drive', 'reducer', 'bearing', 'encoder', 'force_torque_sensor', 'motion_controller'],
     text: 'Actuators, motors, drives, reducers and bearings that move and carry each joint; encoders, force-torque sensors and controllers that measure the motion and close the loop.' },
-  { key: 'compute', label: 'Onboard compute', sub: 'Compute modules', families: ['compute_module'],
-    text: 'The processors that run perception, planning and control on the robot itself.' },
+  { key: 'compute', label: 'Compute', sub: 'Onboard, industrial edge and data-centre compute', families: ['compute_module'],
+    text: 'Onboard processors run robot applications; industrial-edge platforms support nearby systems; data-centre hardware trains models and runs offboard workloads.' },
   { key: 'energy', label: 'Energy', sub: 'Cells, battery parts and power electronics', families: ['power_battery'],
     text: 'Cells, battery parts and power electronics that store and supply the robot\'s energy.' },
 ]);
@@ -280,6 +280,7 @@ function catalogue(cm, companyPath) {
 <div class="cx-filters" id="cx-filters" hidden>
 <label class="fsel fsearch"><span class="fl">Search</span><input type="search" id="f-q" placeholder="Name, maker, principle, quantity" autocomplete="off"></label>
 ${sel('f-fam', 'Family', 'Any family', W.FAMILY_ORDER.filter((k) => famCounts(cm)[k]).map((k) => opt(k, `${W.FAMILIES[k].plural} (${famCounts(cm)[k]})`)).join(''))}
+${sel('f-compute', 'Compute location', 'Any compute location', Object.entries(W.COMPUTE_LOCATIONS).map(([k,l]) => opt(k,l)).join(''))}
 ${sel('f-class', 'Availability', 'Any availability', W.CLASS_ORDER.filter((k) => k !== 'software').map((k) => opt(k, W.CLASS_LABEL[k])).join(''))}
 ${sel('f-principle', 'Touch sensing approach', 'Any approach', W.PRINCIPLES.filter((p) => p.key !== 'simulation').map((p) => opt(p.key, p.label)).join(''))}
 ${sel('f-q2', 'Mentions', 'Any quantity', W.QUANTITIES.map((q) => opt(q.key, q.label)).join(''))}

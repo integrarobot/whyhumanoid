@@ -172,6 +172,11 @@ test('without JavaScript every resource, its results pages and each selected obs
   const d = new JSDOM(html).window.document;
   const at = core.locate(atlas);
   for (const b of atlas.benchmarks) {
+    if (!atlas.results.some(r => r.benchmark_id === b.id)) {
+      assert.equal(d.querySelector(`#${b.id} [data-goto-res]`), null, `${b.name}: no invented results link`);
+      assert.ok(d.querySelector(`#${b.id} .res-body`), `${b.name}: its sourced resource description remains readable`);
+      continue;
+    }
     const path = `/benchmarks/results/${b.id.replace(/^bm-/, '')}/`;
     assert.equal(d.querySelector(`#${b.id} [data-goto-res]`)?.getAttribute('href'), path, `${b.name}: See them opens its results pages`);
     assert.match(d.querySelector(`#${b.id} .res-body`).textContent, /Coverage/);
