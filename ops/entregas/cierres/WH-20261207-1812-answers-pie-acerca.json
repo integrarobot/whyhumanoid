@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261207-1812-answers-pie-acerca",
+  "tarea": "Corrección del pie: el enlace Answers pasa al menú común del pie, justo después de About, a petición de Javier tras revisar la portada.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T18:12:23+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Answers añadido a FOOTER_LINKS en tools/footer-view.mjs justo después de About (About, Answers, Contact, Blog, News, Wiki, For agents, Method, Integrarobot), con la misma tipografía, espaciado y foco, en la portada, todas las páginas generadas y la app de suscriptores.",
+    "Retiradas la fila separada de Answers en la portada (tools/build-site.mjs) y la repetición en la línea More de las páginas generadas (tools/build-pages.mjs).",
+    "Pruebas de orden del pie actualizadas en test-answers, test-editorial y verify-site. Sin cambios de URL, respuestas, citas ni datos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Respuestas",
+      "url": "https://whyhumanoid.com/answers/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/676"
+    }
+  ],
+  "despliegue": [
+    "PR676 fusionado en f9a6fd5f61c76d9f191fde8b5766ccec470724f9 desde el commit aceptado aff1e092bc036e67f6f8dc10c03e1faf0da9e354. CI47870606540 correcto (test y dependency-audit) y Pages47873969866 correcto."
+  ],
+  "verificaciones": [
+    "Local: build-pages, build-site y build-app --check, check-public, test-csp y check-csp correctos; test-answers, test-editorial y test-wiki correctos; verify-footer 199/199, verify-site correcto y verify-answers 336/336.",
+    "Revisión técnica independiente de Codex del commit candidato: los 3.647 cambios de HTML generado son solo el pie; 53/53 pruebas y 16 estados de navegador correctos.",
+    "Producción: 378/378 comprobaciones en 7 páginas a 320, 390, 768 y 1440 px con y sin JavaScript (un único menú del pie, About, Answers y Contact en orden, mismo estilo, un solo enlace Answers, sin desbordamiento, misma fila que About en escritorio, Tab de About a Answers con foco visible) y verify-footer 199/199.",
+    "Aceptación independiente de producción por Codex: 32 estados reales en portada, About, Answers y app a 320, 390, 768 y 1440 px con y sin JavaScript, incluido el clic de la portada a Answers; capturas de móvil y escritorio correctas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para esta corrección; el pie común se mantiene desde tools/footer-view.mjs."
+}
