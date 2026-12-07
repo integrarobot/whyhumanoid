@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261207-0624-maestro-sin-novedades",
+  "tarea": "Comprobar el maestro completo frente a web y API/MCP",
+  "origen": "Revisión diaria actualizar-novedades-de-why-humanoid; comprobación rutinaria silenciosa DONT_NOTIFY.",
+  "fecha": "2026-12-07T06:24:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "sin_novedades",
+  "ejecuta": "Codex",
+  "cambios": [],
+  "urls": [
+    {
+      "etiqueta": "Catálogo público",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Última sincronización de datos verificada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/624"
+    }
+  ],
+  "despliegue": [
+    "No aplica: no se detectan novedades editoriales; no se regenera el catálogo, importa D1 o despliega Worker. Solo se registra esta comprobación."
+  ],
+  "verificaciones": [
+    "42 pestañas activas y sus cabeceras nativas revisadas; cuatro archivos ocultos excluidos. Exportación completa comparada con el corte del 4 de diciembre: cero cambios editoriales.",
+    "35 archivos públicos iguales a main 23e835e564273b501eb83afa8868417dea4dd464. Nueve contratos auxiliares correctos contra la fuente actual.",
+    "17 tablas API/MCP iguales al corte verificado, con 104.696 campos comunes contrastados. Reutilización de páginas solo con instantánea, primera página y total iguales; Deployments releído completo.",
+    "Las tres diferencias de valoración de Humanoids se confirman como fórmulas GOOGLEFINANCE; los campos volátiles de Investment tampoco provocan una importación.",
+    "Sin altas, bajas o cambios de contenido pendientes. Datasets conserva 38 registros y 66 medidas. Components mantiene 77 registros y PX-6AX."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar la revisión diaria del maestro. Este resultado rutinario sin novedad no requiere aviso a Javier."
+}

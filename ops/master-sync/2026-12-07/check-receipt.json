@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-07T05:24:54.417300+00:00",
+  "status": "sin_novedades",
+  "main_compared": "23e835e564273b501eb83afa8868417dea4dd464",
+  "source_active_tabs": 42,
+  "hidden_archives_excluded": 4,
+  "headers_rechecked": 42,
+  "editorial_source_differences": 0,
+  "public_files_exact": 35,
+  "api_tables_unchanged": 17,
+  "api_common_fields": 104696,
+  "api_snapshot_reuse": [
+    "software",
+    "stocks",
+    "benchmark-results",
+    "humanoids",
+    "other-robots"
+  ],
+  "auxiliary_contract_checks_passed": 9,
+  "legacy_component_preserved": "CMP-TAC-005",
+  "sheets_written": false,
+  "data_imports_executed": 0,
+  "worker_deploys_executed": 0,
+  "public_catalogue_regenerated": false,
+  "pending_content": [],
+  "notification_decision": "DONT_NOTIFY",
+  "reason": "No new editorial data or actionable handoff; prior SimScale reconciliation remains verified."
+}
