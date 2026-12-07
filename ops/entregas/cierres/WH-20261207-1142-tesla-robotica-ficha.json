@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261207-1142-tesla-robotica-ficha",
+  "tarea": "Mejorar y publicar la ficha de Tesla con el criterio de NVIDIA.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T11:42:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Ficha con cinco capas de ingeniería, once iconos, generaciones de Optimus, evidencia por tarea, fabricación, cómputo, comparación con NVIDIA y preguntas por proyecto.",
+    "16 fuentes primarias, siete hitos editoriales y 34 ediciones publicadas de Integrarobot; fuentes, riesgos y señales de revisión visibles.",
+    "Conservados el gráfico bursátil, la historia de Optimus y los cambios concurrentes de búsqueda de empresas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha Tesla",
+      "url": "https://whyhumanoid.com/companies/tesla/"
+    },
+    {
+      "etiqueta": "Mapa de investigación",
+      "url": "https://whyhumanoid.com/companies/tesla/#robotics-research"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/658"
+    }
+  ],
+  "despliegue": [
+    "PR658 fusionado en c4514cfdee3525576f6b642af5cfb93138f2d9b8. CI47799913773 y Pages47802499192 correctos."
+  ],
+  "verificaciones": [
+    "30 pruebas dirigidas correctas; CI completa, guardias de contenido público y CSP correctas.",
+    "Producción a 320, 390, 768 y 1440 píxeles: cinco capas, once iconos, 16 fuentes, 34 ediciones y sin desbordamiento de página. Teclado, enlaces y lectura sin JavaScript correctos.",
+    "Ocho archivos públicos iguales a la versión revisada; HTML solo añade cuatro metadatos exactos de descubrimiento de agentes. Capturas de móvil y escritorio inspeccionadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las fuentes y señales de revisión con nuevas evidencias.",
+  "corrige": "WH-20261207-1104-tesla-ficha-preparada"
+}
