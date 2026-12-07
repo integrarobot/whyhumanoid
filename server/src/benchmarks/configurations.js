@@ -509,7 +509,12 @@ export class CompareInputError extends Error {
 }
 
 const NOT_TRANSFERABLE = 'Applies only to this protocol, setup and task; it does not transfer to another robot, establish industrial readiness, validate a customer task or rank models.';
-const fmtValue = (r) => (r.value === null ? 'not reported' : r.measure_kind === 'full_success' && r.n_evals ? `${r.value} of ${r.n_evals} ${r.unit}` : `${r.value} ${r.unit}`);
+// A value on the source's scale: "x of n unit" only for a count of full successes; a percentage keeps its sign attached.
+export const fmtValue = (r) => {
+  if (r.value === null) return 'not reported';
+  if (r.measure_kind === 'full_success' && r.unit !== '%' && Number.isInteger(r.n_evals)) return `${r.value} of ${r.n_evals}${r.unit ? ` ${r.unit}` : ''}`;
+  return r.unit === '%' ? `${r.value}%` : `${r.value}${r.unit ? ` ${r.unit}` : ''}`;
+};
 
 // Can result a be compared with result b, and how. Returns a deterministic, explained verdict; never a winner, never a
 // cause unless the source isolates one factor.

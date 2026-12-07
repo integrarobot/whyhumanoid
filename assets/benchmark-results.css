@@ -25,3 +25,21 @@
 .results-page h1 em{font-style:normal;color:var(--bone-3);font-size:.6em;display:block}
 .rr td.num{font-family:var(--f-mono)}
 .rr td a{display:inline-block;min-width:28px;min-height:28px;text-align:center}
+/* Evaluated configurations (WH-EVAL3) and the note on results pages that link to them. */
+.cfg-page .dim,.cfg-note{color:var(--bone-3)}
+.cfg-note{border:1px solid var(--line-2);padding:10px 14px;margin:0 0 18px}
+.cfg-note a{overflow-wrap:anywhere}
+.cfg-card,.cfg-cmp{border:1px solid var(--line-2);padding:14px 16px;margin:0 0 18px}
+.cfg-cmp.cfg-not{border-style:dashed}
+.cfg-page .tbl-wrap{overflow-x:auto;max-width:100%}
+.cfg-factors{border-collapse:collapse;width:100%;font-size:14px}
+.cfg-factors caption{text-align:left;padding:0 0 6px}
+.cfg-factors th,.cfg-factors td{border-top:1px solid var(--line-2);padding:6px 8px;vertical-align:top;text-align:left}
+.cfg-basis{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.cfg-source_stated{color:var(--bone)}
+.cfg-not_established,.cfg-not_applicable{color:var(--bone-3)}
+.cfg-dates{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0}
+.cfg-dates dd{margin:0}
+.cfg-results li{margin:0 0 12px;overflow-wrap:anywhere}
+.cfg-page code{overflow-wrap:anywhere}
+@media (max-width:560px){.cfg-dates{grid-template-columns:1fr}.cfg-dates dt{margin-top:6px}}

@@ -48,22 +48,47 @@ difference is described, never attributed to a factor unless the source isolates
 transfers to another robot, to industrial readiness or to a ranking. Original RoboDojo, RoboDojo-RC Tier 1 and Six Easy
 Tasks are three protocol identities; original RoboDojo rows keep their identity and groups.
 
-Served by the Atlas page and `/benchmarks/<slug>/` (configuration cards next to results, technical ids in a
-details block), `GET /v1/atlases/benchmarks` (new, with `configuration`, `protocol` and `compare` parameters) listed in
-`GET /v1/atlases`, MCP `get_atlas name=benchmarks` and `compare_evaluated_results`, and the CLI.
+Served by the static page `/benchmarks/configurations/` (`tools/configurations-view.mjs`, readable without
+JavaScript: lineage, configuration cards with the eleven factors and their basis, the four dates kept apart, results
+on the source's scale, the documented comparison and one pair that is not comparable, both computed by the same
+`compareResults` the API uses), linked from the Atlas Compare section and from the results pages that hold configured
+results; `GET /v1/atlases/evaluated-configurations` (`benchmark`, `protocol`, `configuration` or `result`) and
+`GET /v1/evaluations/compare?a=&b=`, listed in `GET /v1/atlases`; MCP `get_evaluated_configurations` and
+`compare_evaluated_results`; and the CLI. Values keep their unit and measure kind: "x of n unit" only for a count of
+full successes, a percentage keeps its sign (`fmtValue`). Tests: `tools/test-evaluations.mjs`,
+`server/test/evaluations-public.test.js`.
 
 ## 2. Acceptance-trial drafts in Planner
 
-A private draft per Planner case and task, created from a selected result or configuration: required output, objects
-and variations, full action sequence, target time, trial count and success threshold (owner-entered only), human
-preparation, allowed interventions, recovery, damage and rejection criteria, open questions. The evidence reference is
-frozen at creation (result ids, configuration id, protocol, metric, value as published, source, snapshot hash) and
-compared with the current snapshot on every read (`unchanged`, `changed`, `withdrawn`). Suggested defaults carry their
-provenance and stay suggestions until the owner adopts them. A draft never passes, validates or accepts a task.
+A private draft per Planner case and task (unique while not deleted), started from one published result id. The
+server resolves the reference from the published snapshot (`evidenceReference`): result, benchmark, protocol and
+lineage, configuration and factor bases, model, task and scope, metric, measure kind, value, unit, n, direction,
+comparability group, source, dates and limitations. A client never supplies evidence. It is frozen at creation with a
+fingerprint (without the snapshot build time) and compared with the current snapshot on every read: `unchanged`,
+`changed` (with the differing fields), `withdrawn`, or `unavailable` when the snapshot cannot be read, which is never
+shown as unchanged; creation saves nothing when the evidence cannot be read (503).
 
-Same rights as the plan records of a case (a Planner right on the case, or the owner's subscription or internal
-access); writes need the case's write access; existing read-only agent grants (`planner:read`) stay read-only. HTTP
-under `/v1/planner/cases/<id>/acceptance-trials`, MCP tools on `/mcp` and `/mcp/planner`, exports include the drafts.
+Owner fields only, empty at creation: title, objective, measure, threshold (`at_least` or `at_most`, value, unit),
+trials planned, conditions, stop criteria and notes. Suggestions (how the source measured, its direction, task scope,
+its evaluations, the conditions it states and those it does not establish) carry their provenance and a note, and are
+never a threshold. A draft never passes, validates or accepts a task (`acceptance.established` is always false).
+
+Access: the case's Planner right (`requirePlanner`). Reads with the owner's session or a `planner:read` grant; writes
+with the owner's session, or an agent key with the intake write grant and, for OAuth, `planner:write`; read-only keys
+never write. Every write is revision-guarded in one commit with a private `planner_events` row whose summary never
+holds the task name, threshold or notes. Archived cases refuse writes. Migration `0018` (operation `schema-0018`,
+additive, dry run first, TEST before production); without the table the routes answer 503
+`acceptance_trials_unavailable`.
+
+- HTTP: `GET`/`POST /v1/planner/cases/<case>/acceptance-trials`, `POST …/<pat_id>` (edit), `POST …/<pat_id>/delete`,
+  private export `GET …/acceptance-trials.json` (no-store). The full case export `export.json` carries the drafts with
+  their frozen reference.
+- MCP (`/mcp` and `/mcp/planner`): `get_acceptance_trial_drafts`; with write access `create_acceptance_trial_draft`,
+  `update_acceptance_trial_draft`, `delete_acceptance_trial_draft`. Same service as HTTP.
+- App: the Planner tab "Acceptance trials" (`#planner/<case>/acceptance`); the public link from each configured result
+  is `/app/#planner/acceptance/<result_id>` (only the public id; nothing private in any URL), which chooses a case.
+- Tests: `server/test/planner-acceptance.test.js`; browser: `node tools/verify-acceptance.mjs` (set `WH_CHROMIUM` to
+  a Chromium binary when Playwright's own is absent).
 
 ## 3. Evidence events in Watchlists
 

@@ -387,3 +387,26 @@ test('master vocabularies (Codex regression): inherited Object.prototype names a
     assert.ok(configurationProblems(t4, atlas).some((p) => /basis/.test(p)), `factor basis ${bad}`);
   }
 });
+
+test('static page /benchmarks/configurations/: every configuration and result, both comparison kinds, acceptance links carry only the public id', async () => {
+  const { renderConfigurations, acceptanceLink } = await import('./configurations-view.mjs');
+  const { fmtValue } = await import('../server/src/benchmarks/configurations.js');
+  const html = renderConfigurations(snapshot);
+  for (const c of snapshot.configurations) assert.match(html, new RegExp(`id="${c.id}"`));
+  const configured = snapshot.results.filter((r) => r.configuration_id);
+  for (const r of configured) {
+    assert.match(html, new RegExp(`id="${r.id}"`));
+    assert.ok(html.includes(`href="${acceptanceLink(r.id)}"`), r.id);
+  }
+  assert.equal((html.match(/#planner\/acceptance\//g) ?? []).length, configured.length);
+  assert.doesNotMatch(html, /#planner\/acceptance\/[^"]*[?&]/, 'no query string, threshold or note in the link');
+  assert.match(html, /Source contrast, not a controlled comparison/);
+  assert.match(html, /Not comparable: RoboDojo-RC Tier 1/);
+  assert.match(html, /their results are not interchangeable/);
+  assert.doesNotMatch(html, /\brank(ed|ing)? (first|#1)|winner:|saturated|retired/i);
+  // Values keep unit and measure kind.
+  assert.equal(fmtValue({ value: 97, unit: '%', measure_kind: 'mean_score', n_evals: 120 }), '97%');
+  assert.equal(fmtValue({ value: 0, unit: 'episodes', measure_kind: 'full_success', n_evals: 6 }), '0 of 6 episodes');
+  assert.equal(fmtValue({ value: 65, unit: '%', measure_kind: 'full_success', n_evals: 900 }), '65%');
+  assert.equal(fmtValue({ value: null, unit: '%', measure_kind: 'progress', n_evals: null }), 'not reported');
+});

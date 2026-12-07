@@ -32,6 +32,7 @@ import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers
 import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
 import { caseView, readableCase } from './planner/service.js';
 import { registerIntakeTools } from './planner/intake/mcp.js';
+import { registerAcceptanceTools } from './planner/acceptance/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 import { registerWatchlistTools } from './watchlists/mcp.js';
@@ -334,6 +335,8 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   await registerWatchlistTools(server, { db, account, now, fetchPublic, scope: contentScope ? await contentScope(account) : scope });
 
   await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
+  // WH-EVAL3: acceptance-trial drafts of granted cases (read with planner:read; write tools only with the write scope).
+  await registerAcceptanceTools(server, { db, config, account, now, cases: granted, fetchPublic });
 
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);

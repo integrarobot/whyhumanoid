@@ -25,8 +25,22 @@ export async function exportJson(db, row, now, config = null) {
     items: view.items, history: view.history,
     ...(view.operation_evidence ? { operation_evidence: view.operation_evidence } : {}),
     ...(view.procurement ? { procurement: view.procurement } : {}),
+    acceptance_trials: await frozenAcceptanceTrials(db, row.id),
     releases: results.map((r) => ({ id: r.id, order_id: r.order_id, approved_revision: r.approved_revision, source: r.source, issued_at: r.issued_at, content_sha256: r.content_sha256, pdf: { sha256: r.pdf_sha256, name: r.pdf_name, bytes: r.pdf_bytes }, content: JSON.parse(r.content_json) })),
   };
+}
+
+// Acceptance-trial drafts (WH-EVAL3): the owner's fields and the frozen evidence reference as stored. The reference status
+// against the current published Atlas is checked by the acceptance-trial export (/acceptance-trials.json), not here.
+const TRIALS_NOTE = 'Acceptance-trial drafts with the evidence reference frozen when each draft started. A draft never accepts or validates a task; the current status of each reference is in the acceptance-trial export.';
+async function frozenAcceptanceTrials(db, caseId) {
+  let rows;
+  try { rows = (await db.prepare('SELECT * FROM planner_acceptance_trials WHERE case_id = ? AND deleted_at IS NULL ORDER BY created_at, rowid').bind(caseId).all()).results ?? []; } catch (e) {
+    if (/no such table/i.test(String(e?.message ?? e))) return { note: TRIALS_NOTE, available: false, drafts: [] };
+    throw e;
+  }
+  const iso = (t) => new Date(Number(t) * 1000).toISOString();
+  return { note: TRIALS_NOTE, available: true, drafts: rows.map((r) => ({ id: r.id, task_item_id: r.task_item_id, result_id: r.result_id, status: 'draft', evidence_reference: JSON.parse(r.evidence_json).ref, frozen_at: iso(r.created_at), data: JSON.parse(r.data_json), created_by: r.created_by, created_at: iso(r.created_at), updated_at: iso(r.updated_at) })) };
 }
 
 const opt = (kind, field, v) => KINDS[kind].fields.find((f) => f.id === field)?.options?.find(([k]) => k === v)?.[1] ?? v ?? '';

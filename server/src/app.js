@@ -68,6 +68,8 @@ import { visionRoutes } from './planner/vision/routes.js';
 import { runVisionSchema, validVisionSchemaRequest } from './planner/vision/schema.js';
 import { procurementRoutes } from './planner/procurement/routes.js';
 import { runProcurementSchema, validProcurementSchemaRequest } from './planner/procurement/schema.js';
+import { acceptanceRoutes } from './planner/acceptance/routes.js';
+import { runAcceptanceSchema, validAcceptanceSchemaRequest } from './planner/acceptance/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
 import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
@@ -736,6 +738,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       const receipt = await runProcurementSchema(db, { dryRun: body.dry_run === true, now });
       return privateJson(receipt.ok ? 200 : 500, receipt);
     }],
+    // Schema-only operation for Planner acceptance-trial drafts (WH-EVAL3, migration 0018): { "operation": "schema-0018" }
+    // with an optional boolean "dry_run"; anything else is refused. A dry run only reads.
+    ['POST', /^\/v1\/admin\/schema\/planner-acceptance-trials$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2000);
+      if (!validAcceptanceSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const receipt = await runAcceptanceSchema(db, { dryRun: body.dry_run === true, now });
+      return privateJson(receipt.ok ? 200 : 500, receipt);
+    }],
     ['POST', /^\/v1\/admin\/schema\/planner-vision$/, async (request, now) => {
       await requireImportAuth(request, now);
       const body = await readJson(request, 2000);
@@ -1005,6 +1016,8 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
     ...procurementRoutes({ db, config, requireSession }),
+    // WH-EVAL3: acceptance-trial drafts from a published benchmark result (owner session, or an agent with the write scope).
+    ...acceptanceRoutes({ db, config, requireAuth, fetchPublic }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- Watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/): account-owned lists and change summaries. Content

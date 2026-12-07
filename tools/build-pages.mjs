@@ -38,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import { buildData } from './build-site.mjs';
 import { PAGE_FIELDS, catalogueIndex, previewGraph } from './relations.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
+import { CONFIGURATIONS_PAGE, renderConfigurations } from './configurations-view.mjs';
 import { renderAtlas, renderResultsIndex, renderResultsPage, resultPages, resultsPaths } from './atlas-view.mjs';
 import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderBenchmarkGaps } from './benchmark-gaps-view.mjs';
@@ -1335,6 +1336,24 @@ function benchmarkResultsPages() {
 ${emailOff(renderResultsIndex(atlas))}
 </article>`,
   }));
+  // Evaluated configurations (WH-EVAL3, 7 Dec 2026): factors, dates, results and what can be compared, from the public
+  // snapshot data/benchmarks/configurations.json only (tools/configurations-view.mjs).
+  const evaluated = read('data/benchmarks/configurations.json');
+  out.set(`${CONFIGURATIONS_PAGE.slice(1)}index.html`, page({
+    title: 'Evaluated configurations: what was tested behind benchmark results · Why Humanoid?',
+    description: clip(`${evaluated.counts.configurations} evaluated configurations with eleven factors each (robot, hands, sensors, model, reasoning, harness, tools, adaptation, budgets, task), their dates, source-reported results and what they can and cannot be compared with. Free.`),
+    path: CONFIGURATIONS_PAGE, section: 'benchmarks', wide: true, head,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, 'Evaluated configurations']])}
+<article class="entity atlas-page results-page cfg-page">
+${emailOff(renderConfigurations(evaluated))}
+</article>`,
+  }));
+  // A results page whose rows include results with a documented configuration points to them, and to the Planner draft.
+  const configured = new Set(evaluated.results.filter((r) => r.configuration_id).map((r) => r.id));
+  const configuredNote = (p) => {
+    const ids = p.runs.flatMap((run) => run.rows).map((r) => r.id).filter((id) => configured.has(id));
+    return ids.length ? `<aside class="cfg-note"><p>${ids.length} ${ids.length === 1 ? 'result on this page has' : 'results on this page have'} a documented evaluated configuration: ${ids.map((id) => `<a href="${CONFIGURATIONS_PAGE}#${esc(id)}">${esc(id)}</a>`).join(', ')}. See the factors behind each, what it can be compared with, and plan a private acceptance trial from it in Planner.</p></aside>\n` : '';
+  };
   const profiles = profileLinks();
   for (const res of resultPages(atlas)) {
     for (const p of res.pages) {
@@ -1345,7 +1364,7 @@ ${emailOff(renderResultsIndex(atlas))}
         path: p.path, section: 'benchmarks', wide: true, head,
         body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
 <article class="entity atlas-page results-page">
-${emailOff(renderResultsPage(atlas, res, p, profiles))}
+${configuredNote(p)}${emailOff(renderResultsPage(atlas, res, p, profiles))}
 </article>`,
       }));
     }
@@ -1634,7 +1653,7 @@ ${code(`# Public fields, newest source first\ncurl "${API_ORIGIN}/v1/datasets/de
 <section id="evidence"><h2>Evidence checks</h2><p><a href="/evidence/">Run a source-linked evidence check</a>. POST a structured operation to <code>/v1/evidence/query</code>, or call MCP <code>query_evidence</code> with a <code>request</code> object. Example: <code>{&quot;operation&quot;:&quot;aggregate&quot;,&quot;metrics&quot;:[&quot;cases&quot;,&quot;records&quot;]}</code>. Read <a href="${esc(API_ORIGIN)}/v1/evidence/contract">the contract and current values</a> for allowed filters, dimensions and operations.</p><p>Cases are distinct deployment IDs; records are distinct evidence IDs. Latest means source publication time, never historical catalogue knowledge. Version transfer, dated delivery and autonomy, repeated task performance, and historical deployment knowledge return typed evidence gaps when the public projection cannot establish them. These checks always use public fields, including for subscribers. Unsupported requests return <code>not_evaluated</code>; no SQL or general free-text questions are accepted.</p></section><section id="cli"><h2>Command-line tool</h2><p>One JavaScript file with no dependencies (Node.js 18 or later). Read it before you run it: <a href="/agents/whyhumanoid.mjs">whyhumanoid.mjs</a>.</p>
 ${code(`curl -fsSLO https://whyhumanoid.com/agents/whyhumanoid.mjs\nexport WHYHUMANOID_API_KEY=YOUR_API_KEY   # optional: public data needs no key\nnode whyhumanoid.mjs categories\nnode whyhumanoid.mjs search pallet --category deployments\nnode whyhumanoid.mjs rows deployments --limit 5\nnode whyhumanoid.mjs atlas reports\nnode whyhumanoid.mjs atlas simulators\nnode whyhumanoid.mjs atlas other-robots\nnode whyhumanoid.mjs atlas manufacturing\nnode whyhumanoid.mjs account`)}
 <p>Output is JSON. Run <code>node whyhumanoid.mjs --help</code> for every option.</p></section>
-<section id="planner"><h2>Connect your planning agent</h2><p>Lead a project for your own company or a client. Each connection is limited to the project and permissions you choose. An agent can prepare drafts, transfer authorised photos and videos and request the report. Requesting the report never makes a payment.</p><ol><li><a href="/app/#planner">Open the Planner</a> and create your client project. An active Planner right is required for these private agent tools.</li><li>Where your ChatGPT or Claude account supports custom remote MCP connections, add <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp/planner</code> and choose OAuth authentication. The server provides discovery and client registration.</li><li>Follow the Why Humanoid? sign-in screen. Choose one project and separately allow reading, draft editing, media transfer or requesting the report. Approve only a connection you started and recognise the displayed callback host. Revoke access later under Agent access or the project's Export and agent access section.</li><li>Give your agent the project link, brief and files you want to use. Ask it to read the project and schema, keep unknowns open and prepare a draft. Use Refresh saved project to see its work in an already open Planner, then review the information before requesting the report.</li></ol><p>ChatGPT hosts supporting native file inputs can pass the actual attachment to the project file tool. Where your client cannot transfer attachments, including Claude custom connectors, upload photos and short videos in the project web form. A custom connection does not grant access to every file or conversation in your AI account. The same saved project is used for the report request.</p><p><a href="/agents/planner-intake.md">Technical guide and upload protocol (Markdown)</a>. Clients with explicit Bearer-key settings can continue to use <code>/mcp</code> and the per-project key grants.</p></section>
+<section id="planner"><h2>Connect your planning agent</h2><p>Lead a project for your own company or a client. Each connection is limited to the project and permissions you choose. An agent can prepare drafts, including acceptance-trial drafts started from a published benchmark result, transfer authorised photos and videos and request the report. A draft never accepts or validates a task. Requesting the report never makes a payment.</p><ol><li><a href="/app/#planner">Open the Planner</a> and create your client project. An active Planner right is required for these private agent tools.</li><li>Where your ChatGPT or Claude account supports custom remote MCP connections, add <code>https://whyhumanoid-premium.javier-198.workers.dev/mcp/planner</code> and choose OAuth authentication. The server provides discovery and client registration.</li><li>Follow the Why Humanoid? sign-in screen. Choose one project and separately allow reading, draft editing, media transfer or requesting the report. Approve only a connection you started and recognise the displayed callback host. Revoke access later under Agent access or the project's Export and agent access section.</li><li>Give your agent the project link, brief and files you want to use. Ask it to read the project and schema, keep unknowns open and prepare a draft. Use Refresh saved project to see its work in an already open Planner, then review the information before requesting the report.</li></ol><p>ChatGPT hosts supporting native file inputs can pass the actual attachment to the project file tool. Where your client cannot transfer attachments, including Claude custom connectors, upload photos and short videos in the project web form. A custom connection does not grant access to every file or conversation in your AI account. The same saved project is used for the report request.</p><p><a href="/agents/planner-intake.md">Technical guide and upload protocol (Markdown)</a>. Clients with explicit Bearer-key settings can continue to use <code>/mcp</code> and the per-project key grants.</p></section>
 <section><h2>Good to know</h2><p>Records are claims as their sources state them, not verified facts; missing values stay missing. Custom company reports are ordered by people, in <a href="/subscribe/#reports">the app</a>, not through these tools.</p></section>
 </article>`;
   return page({ title: 'Agents: API, MCP and command line · Why Humanoid?', description: `Use the Why Humanoid? catalogue from your agents: HTTP API, an MCP server and a command-line tool, with the same subscription (${price()}) and no extra charge. Fair use: ${USAGE_LIMITS.perMinute} requests a minute per key.`, path: '/agents/', body, head: '<link rel="alternate" type="text/markdown" href="/agents.md">\n' });
@@ -1826,7 +1845,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -1976,7 +1995,7 @@ export function buildPages(registry = readRegistry()) {
   next.wiki = [...new Set([...(registry.wiki ?? []), ...wikiUrls(wiki)])];
   // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
   // Benchmark results pages (1 Dec 2026) join the same list: a page that the pagination no longer needs points to the index.
-  next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths()])];
+  next.benchmarks = [...new Set([...(registry.benchmarks ?? []), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE])];
   next.safety = [...new Set([...(registry.safety ?? []), ...safetyPaths(safetySnapshot())])];
   // Investment archive pages (ETF Holdings & Overlap: the two-fund archive, the history page and every dated four-fund
   // cut, once a four-fund snapshot is current): append-only.
