@@ -88,6 +88,8 @@
     else $('nav-planner').removeAttribute('aria-current');
     if (reports && !planner) $('nav-reports').setAttribute('aria-current', 'page');
     else $('nav-reports').removeAttribute('aria-current');
+    if (view === 'watchlists') $('nav-watchlists').setAttribute('aria-current', 'page');
+    else $('nav-watchlists').removeAttribute('aria-current');
     if (!me) return;
     $('who').textContent = me.email;
     const a = me.access || {};
@@ -736,7 +738,7 @@
     loaded();
     if (result.status !== 200) { panel.innerHTML = '<h2>Connection expired</h2><p>Start the connection again in ChatGPT or Claude.</p>'; return; }
     const d = result.data;
-    const labels = { 'catalogue:read': 'Read the catalogue with my current data access', 'planner:read': 'Read the selected private project', 'planner:write': 'Fill and edit the project draft', 'planner:media': 'Upload private photos and videos for this project', 'planner:request': 'Request the report after my instruction (no payment)' };
+    const labels = { 'catalogue:read': 'Read the catalogue with my current data access', 'planner:read': 'Read the selected private project', 'planner:write': 'Fill and edit the project draft', 'planner:media': 'Upload private photos and videos for this project', 'planner:request': 'Request the report after my instruction (no payment)', 'watchlists:read': 'Read my watchlists and their changes', 'watchlists:write': 'Create, edit, review and delete my watchlists' };
     panel.innerHTML = '<h2>Connect ' + esc(d.client_name) + '</h2><p>This client identifies itself as <b>' + esc(d.client_name) + '</b>. The response returns to <b>' + esc(d.redirect_host) + '</b>. Approve only a connection you started.</p>' +
       '<form id="oauth-consent">' + (d.scopes.some(s => s.startsWith('planner:')) ? '<label>Client project <select name="case_id"><option value="">Choose a project</option>' + d.cases.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name + (c.client ? ' · ' + c.client : '')) + '</option>').join('') + '</select></label>' + (!d.cases.length ? '<p>You need an active Planner project. <a href="#planner">Open the Planner</a>, then restart the connection.</p>' : '') : '') +
       '<fieldset><legend>Permissions for this connection</legend>' + d.scopes.map(scope => '<label><input type="checkbox" name="scope" value="' + esc(scope) + '" ' + (scope === 'planner:read' ? 'checked' : '') + '> ' + esc(labels[scope] || scope) + '</label>').join('') + '</fieldset><p>The agent works within the chosen permissions. Review its drafts and attachments. You can revoke this connection under <a href="#keys">API keys</a>.</p><button class="btn" type="submit">Approve connection</button> <button class="btn ghost" type="button" id="oauth-deny">Cancel</button><p id="oauth-message" role="status"></p></form>';
@@ -777,6 +779,8 @@
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
     if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
     if (h === 'keys') return { view: 'keys' };
+    if (h === 'watchlists') return { view: 'watchlists', id: null };
+    if ((m = /^watchlists\/(wl_[A-Za-z0-9_-]{6,64})$/.exec(h))) return { view: 'watchlists', id: m[1] };
     if (h === 'ops') return { view: 'ops' };
     if ((m = /^ops\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'ops', id: m[1] };
     if ((m = /^([a-z0-9-]+)\/(.+)$/.exec(h)) && state.datasets.some((d) => d.id === m[1])) return { view: 'record', dataset: m[1], id: m[2] };
@@ -814,6 +818,7 @@
     else if (r.view === 'opsPlanner') await showOpsPlanner(r.id);
     else if (r.view === 'oauth') await showOAuth(r.id);
     else if (r.view === 'keys') await showKeys();
+    else if (r.view === 'watchlists') await showWatchlists(r.id);
     else if (r.view === 'ops') await showOps(r.id);
     else await show(r.id);
     if (r.view !== 'search') $('gs-jump').hidden = true;
@@ -1269,17 +1274,19 @@
     const t = claim('Agent access');
     const docs = '<p>Setup for the HTTP API, MCP clients and the command-line tool: <a href="https://whyhumanoid.com/agents/">whyhumanoid.com/agents</a>. Fair use: 60 requests a minute and 5,000 a day per key.</p>';
     if (!state.session) { panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>Sign in to create API keys for your agents. They read the catalogue with your subscription: no extra charge.</p>${docs}`; return; }
-    const [r, pc] = await Promise.all([api('/v1/api-keys'), api('/v1/planner/cases')]);
+    const [r, pc, wa] = await Promise.all([api('/v1/api-keys'), api('/v1/planner/cases'), api('/v1/watchlists/agents')]);
     if (stale(t)) return;
     loaded();
     state.plannerKeys = pc.status === 200 && pc.data.cases.some((c) => c.planner === 'active');
     const keys = r.status === 200 ? r.data.keys : [];
+    const wlAccess = new Map(wa.status === 200 ? wa.data.keys.map((k) => [k.id, k.watchlists]) : []);
     const internal = state.me?.access?.source === 'internal';
     const community = state.me?.access?.source === 'community';
     panel.innerHTML = `<h2 id="db-title">Agent access</h2><p>${community ? 'Your agents read the catalogue with your community gift until its end date. When it ends, paid rows require a separate active data subscription.' : internal ? 'Your agents read the catalogue with your account: complete Deployments with its internal access. If internal access is removed, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.' : 'Your agents read the catalogue with your account: complete Deployments while your subscription is active. When it ends, the paid rows stop (the API and the command line answer 403 there) and the public catalogue stays available.'} No extra charge; a revoked key stops working at once.</p>${docs}` +
       (created ? `<div class="notice"><p><b>Your new key</b> (shown once; store it like a password):</p><p><code class="key">${esc(created)}</code></p></div>` : '') +
       (full() || state.plannerKeys ? `<form id="key-form" class="row"><label>Label <input id="key-label" maxlength="60" value="agent"></label> <button class="btn" type="submit">Create a key</button></form>` : '<p><b>Keys need an active data subscription or an open Deployment Planner</b> (for read-only access to a case you choose). Without either, the public catalogue needs no key at all.</p>') +
-      `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}`;
+      `<h3>Your keys</h3>${keys.length ? `<ul class="ord-list">${keys.map((k) => `<li><code>${esc(k.id)}…</code> ${esc(k.label || '')} <span class="lbl">created ${when(k.created_at)}${k.last_used_at ? ' · last used ' + when(k.last_used_at) : ''}${k.revoked_at ? ' · revoked ' + when(k.revoked_at) : ''}</span>${k.revoked_at ? '' : ` <button class="btn ghost key-revoke" type="button" data-id="${esc(k.id)}">Revoke</button>`}${!k.revoked_at && wlAccess.has(k.id) ? `<label class="wl-grant"><span class="lbl">Watchlists</span> <select data-key="${esc(k.id)}" aria-label="Watchlist access for key ${esc(k.label || k.id)}">${[['none', 'No access'], ['read', 'Read only'], ['write', 'Read and change']].map(([v, l]) => `<option value="${v}"${wlAccess.get(k.id) === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}</li>`).join('')}</ul>` : '<p>No keys yet.</p>'}` +
+      (wa.status === 200 && wlAccess.size ? '<p class="lbl">Watchlist access is off for every key until you choose it here. Read only lets an agent read your watchlists and their changes; read and change also lets it create, edit, delete and mark changes reviewed. It never changes what catalogue data the key can read, and it stops at once when you set it back to No access or revoke the key.</p>' : '');
     $('key-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const c = await api('/v1/api-keys', { method: 'POST', body: { label: $('key-label').value } });
@@ -1287,6 +1294,277 @@
       notice(c.data.error === 'api_key_limit_reached' ? 'You have 5 active keys. Revoke one to create another.' : 'The key could not be created.', true);
     });
     panel.querySelectorAll('.key-revoke').forEach((b) => b.addEventListener('click', async () => { await api(`/v1/api-keys/${b.dataset.id}/revoke`, { method: 'POST' }); showKeys(); }));
+    panel.querySelectorAll('.wl-grant select').forEach((sel) => sel.addEventListener('change', async () => {
+      const before = wlAccess.get(sel.dataset.key);
+      sel.disabled = true;
+      const g = await api(`/v1/watchlists/agents/${sel.dataset.key}`, { method: 'POST', body: { access: sel.value } });
+      sel.disabled = false;
+      if (g.status === 200) { wlAccess.set(sel.dataset.key, sel.value); notice(sel.value === 'none' ? 'Watchlist access removed for this key.' : sel.value === 'read' ? 'This key can now read your watchlists.' : 'This key can now read and change your watchlists.'); }
+      else { sel.value = before; notice('Watchlist access could not be changed. Please try again.', true); }
+    }));
+  }
+
+  // ---- Watchlists (WH-WATCHLISTS-20261207, ops/watchlists/README.md) ----------------------------------------------------
+  // #watchlists: the account's lists and the form to create one. #watchlists/<id>: one list, with its changes since the
+  // last explicit review (default) or its history. Choices come from the server's target lists, never typed ids. Reading
+  // never marks anything reviewed; only the review button does, with the token of the page on screen.
+  const WL_TYPES = [['company', 'Company'], ['robot', 'Robot model'], ['deployment', 'Deployment case'], ['sector', 'Sector'], ['task_category', 'Task category'], ['country', 'Deployment country']];
+  const WL_TYPE = Object.fromEntries(WL_TYPES);
+  const WL_ERR = {
+    unsupported_predicate: 'That kind of criterion is not supported. Regions are not accepted: choose countries one by one.',
+    unknown_target: 'One of the chosen items is no longer in the catalogue. Remove it and choose again.',
+    invalid_name: 'Give the list a name of up to 80 characters, without < or >.',
+    invalid_criteria: 'Choose between 1 and 25 things to follow.',
+    watchlist_limit_reached: 'You already keep 20 watchlists. Delete one to create another.',
+    watchlist_changed: 'This list was changed elsewhere (perhaps by one of your agents). It has been reloaded; please try again.',
+    review_token_stale: 'This list was changed after you opened it. It has been reloaded; review the changes again.',
+    snapshot_changed: 'Why Humanoid? published new history while you were reading. The view has been reloaded from the start.',
+    invalid_cursor: 'That page is no longer available. The view has been reloaded from the start.',
+    watchlist_not_found: 'This watchlist does not exist or belongs to another account.',
+    watchlists_unavailable: 'Watchlists are not available right now. Please try again later.',
+    identity_index_unavailable: 'Companies and robot models cannot be listed right now. Other kinds of criteria still work.',
+  };
+  const wlError = (d, fallback) => WL_ERR[d?.error] || fallback;
+  const WL = { draft: null };
+
+  function wlCriteriaText(list) {
+    return list.criteria.map((c) => `${esc(c.type_label || WL_TYPE[c.type] || c.type)}: ${esc(c.label || c.value)}`).join(list.match === 'all' ? ' <b>and</b> ' : ' <b>or</b> ');
+  }
+
+  async function showWatchlists(id = null, opts = {}) {
+    const panel = $('db-panel');
+    mark('watchlists');
+    if (dlg && dlg.open) closeDlg();
+    const t = claim('Watchlists');
+    if (!state.session) {
+      loaded();
+      panel.innerHTML = '<h2 id="db-title">Watchlists</h2><p>Sign in to follow companies, robot models, deployment cases, sectors, task categories or countries, and to see what Why Humanoid? has published about them since you last looked.</p><p><button class="btn" type="button" id="wl-signin">Sign in</button></p>';
+      $('wl-signin').addEventListener('click', () => $('nav-signin')?.click());
+      return;
+    }
+    if (id) return wlShowOne(id, t, opts);
+    const r = await api('/v1/watchlists');
+    if (stale(t)) return;
+    loaded();
+    if (r.status !== 200) { panel.innerHTML = `<h2 id="db-title">Watchlists</h2><p class="db-empty" role="alert">${esc(wlError(r.data, 'Your watchlists could not be loaded. Please try again.'))}</p>`; return; }
+    const lists = r.data.watchlists;
+    const cov = r.data.coverage;
+    const intro = `<p>Follow the deployment cases you care about. A watchlist shows the reviewed case-history updates Why Humanoid? publishes that match it, with their sources and dates, and keeps track of what you have already reviewed. Your agents can use the same lists if you allow them under <a href="#keys">Agent access</a>.</p>` +
+      `<details class="wl-cov"><summary>What is covered</summary><p>${esc(cov.tracked)}</p><p>${esc(cov.not_tracked)}</p><p>${esc(cov.scope_note)}</p><p>${esc(r.data.policy.baseline)}</p></details>`;
+    const rows = lists.length
+      ? `<ul class="wl-lists">${lists.map((l) => `<li><a class="wl-name" href="#watchlists/${esc(l.id)}">${esc(l.name)}</a><span class="wl-new${l.counts.since_review ? ' on' : ''}">${l.counts.since_review ? `${l.counts.since_review} new` : 'Nothing new'}</span><p class="lbl">${wlCriteriaText(l)}</p><p class="lbl">${l.counts.matched} matching update${l.counts.matched === 1 ? '' : 's'} in history${l.review.reviewed_at ? ` · last reviewed ${esc(day(Date.parse(l.review.reviewed_at) / 1000))}` : ' · not reviewed yet'}</p></li>`).join('')}</ul>`
+      : '<div class="wl-empty"><p><b>You have no watchlists yet.</b> Start with a company, a robot model or a case you want to follow. You can add more criteria later.</p></div>';
+    panel.innerHTML = `<h2 id="db-title">Watchlists</h2>${intro}<h3>Your lists <span class="lbl">(${lists.length} of ${r.data.limit})</span></h3>${rows}` +
+      (lists.length < r.data.limit ? `<h3 id="wl-new-h">Create a watchlist</h3>${wlForm({ name: '', match: 'any', criteria: [] }, 'create')}` : `<p>${esc(WL_ERR.watchlist_limit_reached)}</p>`);
+    wlBindForm('create', null);
+    if (opts.focus === 'list') panel.querySelector('.wl-name')?.focus();
+  }
+
+  // The create and edit form. draft: { name, match, criteria: [{ type, value, label }] }.
+  function wlForm(draft, mode) {
+    WL.draft = { name: draft.name, match: draft.match, criteria: draft.criteria.map((c) => ({ type: c.type, value: c.value, label: c.label || c.value })) };
+    return `<form class="wl-form" id="wl-form" novalidate aria-labelledby="${mode === 'create' ? 'wl-new-h' : 'wl-edit-h'}">` +
+      `<label><span class="lbl">Name</span><input id="wl-name" maxlength="80" required autocomplete="off" value="${esc(draft.name)}" placeholder="For example: Logistics pilots in Japan"></label>` +
+      `<fieldset class="wl-pick"><legend>What to follow</legend>` +
+      `<div class="wl-pick-row"><label><span class="lbl">Kind</span><select id="wl-type">${WL_TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>` +
+      `<label><span class="lbl">Search</span><input id="wl-q" type="search" autocomplete="off" placeholder="Type to filter" aria-controls="wl-results"></label></div>` +
+      `<p class="lbl" id="wl-hint">Choose from the list. Regions are not accepted: add countries one by one.</p>` +
+      `<ul class="wl-results" id="wl-results" aria-label="Matching choices" aria-live="polite"></ul>` +
+      `<p class="lbl" id="wl-chosen-h">Following</p><ul class="wl-chosen" id="wl-chosen" aria-labelledby="wl-chosen-h"></ul></fieldset>` +
+      `<fieldset class="wl-match"><legend>Match rule</legend>` +
+      `<label><input type="radio" name="wl-match" value="any"${draft.match !== 'all' ? ' checked' : ''}> <span>Any of these (at least one matches)</span></label>` +
+      `<label><input type="radio" name="wl-match" value="all"${draft.match === 'all' ? ' checked' : ''}> <span>All of these (every one matches the same update)</span></label></fieldset>` +
+      (mode === 'edit' ? `<p class="lbl">${esc('Changing what a list follows keeps your review point: matching updates published after your last review appear as new; earlier ones stay in history. A new name changes nothing else.')}</p>` : '<p class="lbl">Updates already published become history; only later ones appear as new.</p>') +
+      `<div class="row wl-act"><button class="btn" type="submit">${mode === 'create' ? 'Create watchlist' : 'Save changes'}</button>${mode === 'edit' ? ' <button class="btn ghost" type="button" id="wl-cancel">Cancel</button>' : ''}</div>` +
+      `<p id="wl-form-msg" role="status"></p></form>`;
+  }
+
+  function wlRenderChosen() {
+    const box = $('wl-chosen');
+    if (!box) return;
+    const c = WL.draft.criteria;
+    box.innerHTML = c.length ? c.map((x, i) => `<li><span>${esc(WL_TYPE[x.type])}: <b>${esc(x.label)}</b></span> <button type="button" class="btn ghost wl-rm" data-i="${i}" aria-label="Remove ${esc(WL_TYPE[x.type])} ${esc(x.label)}">Remove</button></li>`).join('') : '<li class="lbl">Nothing chosen yet.</li>';
+    box.querySelectorAll('.wl-rm').forEach((b) => b.addEventListener('click', () => { WL.draft.criteria.splice(Number(b.dataset.i), 1); wlRenderChosen(); $('wl-q')?.focus(); }));
+  }
+
+  let wlSearchSeq = 0;
+  async function wlSearch() {
+    const type = $('wl-type').value;
+    const q = $('wl-q').value.trim();
+    const seq = ++wlSearchSeq;
+    const box = $('wl-results');
+    box.innerHTML = '<li class="lbl">Loading…</li>';
+    const r = await api(`/v1/watchlists/targets?type=${encodeURIComponent(type)}${q ? `&q=${encodeURIComponent(q)}` : ''}`);
+    if (seq !== wlSearchSeq || !$('wl-results')) return;
+    if (r.status !== 200) { box.innerHTML = `<li class="lbl" role="alert">${esc(wlError(r.data, 'Choices could not be loaded. Please try again.'))}</li>`; return; }
+    const chosen = new Set(WL.draft.criteria.map((c) => `${c.type}|${c.value}`));
+    const hits = r.data.targets;
+    box.innerHTML = hits.length
+      ? hits.map((h) => `<li><button type="button" class="wl-add" data-v="${esc(h.id)}" data-l="${esc(h.name)}"${chosen.has(`${type}|${h.id}`) ? ' disabled aria-disabled="true"' : ''}>${esc(h.name)}${chosen.has(`${type}|${h.id}`) ? ' <span class="lbl">(added)</span>' : ''}</button></li>`).join('') + (r.data.total > hits.length ? `<li class="lbl">${r.data.total - hits.length} more: type to narrow the list.</li>` : '')
+      : `<li class="lbl">No ${esc(WL_TYPE[type].toLowerCase())} matches${q ? ` “${esc(q)}”` : ''} in the published Deployments data.</li>`;
+    box.querySelectorAll('.wl-add').forEach((b) => b.addEventListener('click', () => {
+      if (WL.draft.criteria.length >= 25) { $('wl-form-msg').textContent = WL_ERR.invalid_criteria; return; }
+      WL.draft.criteria.push({ type, value: b.dataset.v, label: b.dataset.l });
+      wlRenderChosen();
+      b.disabled = true;
+      b.insertAdjacentHTML('beforeend', ' <span class="lbl">(added)</span>');
+      $('wl-form-msg').textContent = `Added ${b.dataset.l}.`;
+    }));
+  }
+
+  // mode create: POST; edit: PATCH with the revision read (a concurrent agent edit is a clear 409, never overwritten).
+  function wlBindForm(mode, list) {
+    const form = $('wl-form');
+    if (!form) return;
+    wlRenderChosen();
+    let timer = null;
+    $('wl-type').addEventListener('change', () => { $('wl-q').value = ''; wlSearch(); });
+    $('wl-q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(wlSearch, 250); });
+    wlSearch();
+    $('wl-cancel')?.addEventListener('click', () => showWatchlists(list.id));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('wl-form-msg');
+      const name = $('wl-name').value.trim();
+      if (!name) { msg.textContent = 'Give the list a name.'; $('wl-name').focus(); return; }
+      if (!WL.draft.criteria.length) { msg.textContent = 'Choose at least one thing to follow.'; $('wl-q').focus(); return; }
+      const match = form.querySelector('input[name="wl-match"]:checked')?.value || 'any';
+      const criteria = WL.draft.criteria.map(({ type, value }) => ({ type, value }));
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      msg.textContent = 'Saving…';
+      const r = mode === 'create'
+        ? await api('/v1/watchlists', { method: 'POST', body: { name, match, criteria } })
+        : await api(`/v1/watchlists/${encodeURIComponent(list.id)}`, { method: 'PATCH', body: { name, match, criteria, revision: list.revision } });
+      btn.disabled = false;
+      if (r.status === 201 || r.status === 200) {
+        const w = r.data.watchlist;
+        notice(mode === 'create' ? `Watchlist “${w.name}” created.` : `Watchlist “${w.name}” saved.`);
+        setHash(`watchlists/${w.id}`, mode === 'create');
+        return showWatchlists(w.id, { focus: 'title' });
+      }
+      if (r.status === 409 && r.data.error === 'watchlist_changed' && list) { notice(WL_ERR.watchlist_changed, true); return showWatchlists(list.id, { edit: true }); }
+      msg.textContent = wlError(r.data, r.status === 0 ? 'The connection failed. Check your network and try again.' : 'The watchlist could not be saved. Please try again.');
+    });
+  }
+
+  async function wlShowOne(id, t, opts) {
+    const panel = $('db-panel');
+    const view = opts.view || (WL.viewId === id && WL.view) || 'since_review';
+    WL.view = view;
+    WL.viewId = id;
+    const q = new URLSearchParams({ view, limit: '20' });
+    if (opts.cursor) q.set('cursor', opts.cursor);
+    if (view === 'history') { if (opts.from) q.set('from', opts.from); if (opts.to) q.set('to', opts.to); }
+    const [w, c] = await Promise.all([api(`/v1/watchlists/${encodeURIComponent(id)}`), api(`/v1/watchlists/${encodeURIComponent(id)}/changes?${q}`)]);
+    if (stale(t)) return;
+    loaded();
+    if (w.status !== 200) { panel.innerHTML = `<h2 id="db-title">Watchlists</h2><p class="db-empty" role="alert">${esc(wlError(w.data, 'This watchlist could not be loaded. Please try again.'))}</p><p><a href="#watchlists">All watchlists</a></p>`; return; }
+    if (c.status === 409 || (c.status === 400 && c.data.error === 'invalid_cursor')) { notice(wlError(c.data, ''), true); return wlShowOne(id, t, { view }); }
+    const list = w.data.watchlist;
+    const cov = w.data.coverage;
+    const head = `<p class="wl-back"><a href="#watchlists">← All watchlists</a></p><h2 id="db-title" tabindex="-1">${esc(list.name)}</h2>` +
+      `<p>${wlCriteriaText(list)}</p><p class="lbl">${esc(list.match_label)}. ${list.review.reviewed_at ? `Last reviewed ${esc(when(Date.parse(list.review.reviewed_at) / 1000))}${/agent/i.test(list.review.reviewed_by || '') ? ' by one of your agents' : ''}.` : `Created ${esc(day(Date.parse(list.created_at) / 1000))}; not reviewed yet.`}</p>` +
+      `<div class="row wl-act"><button class="btn ghost" type="button" id="wl-edit">Edit</button> <button class="btn ghost" type="button" id="wl-del">Delete</button></div>`;
+    if (opts.edit) {
+      panel.innerHTML = head.replace('<div class="row wl-act">', '<div class="row wl-act" hidden>') + `<h3 id="wl-edit-h">Edit watchlist</h3>` + wlForm(list, 'edit');
+      wlBindForm('edit', list);
+      $('wl-name').focus();
+      return;
+    }
+    const tabs = `<div class="wl-tabs" role="group" aria-label="Which changes to show"><button type="button" class="btn${view === 'since_review' ? '' : ' ghost'}" data-view="since_review" aria-pressed="${view === 'since_review'}">New since your last review (${list.counts.since_review})</button><button type="button" class="btn${view === 'history' ? '' : ' ghost'}" data-view="history" aria-pressed="${view === 'history'}">History (${list.counts.matched})</button></div>`;
+    let body = '';
+    if (c.status !== 200) body = `<p class="db-empty" role="alert">${esc(wlError(c.data, 'The changes could not be loaded. Please try again.'))}</p>`;
+    else {
+      const d = c.data;
+      const win = view === 'history' ? `<form class="wl-win" id="wl-win" aria-label="Source date window"><label><span class="lbl">Source dates from</span><input name="from" value="${esc(opts.from || '')}" placeholder="YYYY or YYYY-MM" inputmode="numeric" autocomplete="off"></label><label><span class="lbl">to</span><input name="to" value="${esc(opts.to || '')}" placeholder="YYYY-MM-DD" inputmode="numeric" autocomplete="off"></label><button class="btn ghost" type="submit">Apply</button></form>` : '';
+      const lead = view === 'since_review'
+        ? '<p class="lbl">Updates published after your last review, oldest first. Opening this page does not mark anything as reviewed.</p>'
+        : '<p class="lbl">Every matching update, newest source date first. History never changes what counts as new.</p>';
+      const items = d.items.map(wlItem).join('');
+      const empty = d.items.length ? '' : `<div class="wl-empty"><p>${esc(d.empty_message)}</p>${view === 'since_review' && list.counts.matched ? '<p><button class="btn ghost" type="button" data-view="history">See the history</button></p>' : ''}</div>`;
+      const more = d.next_cursor ? `<p><button class="btn ghost" type="button" id="wl-more">Show more</button></p>` : '';
+      const review = view === 'since_review' && d.review_token
+        ? `<div class="wl-review notice"><p>${d.next_cursor ? `You are seeing ${d.items.length} of ${d.counts.since_review} new updates. Marking them reviewed covers only the updates shown here; the rest stay new.` : 'Marking these as reviewed moves your review point to the last update shown. Anything published afterwards stays new.'}</p><button class="btn" type="button" id="wl-review">Mark ${d.items.length === 1 ? 'this update' : `these ${d.items.length} updates`} as reviewed</button></div>`
+        : '';
+      body = win + lead + `<ol class="wl-items">${items}</ol>` + empty + more + review +
+        `<p class="lbl">${esc(d.access_note)}</p>`;
+      WL.page = { token: d.review_token, next: d.next_cursor };
+    }
+    panel.innerHTML = head + tabs + body +
+      `<details class="wl-cov"><summary>What this list covers</summary><p>${esc(cov.tracked)}</p><p>${esc(cov.not_tracked)}</p>${cov.followed_without_history?.length ? `<p>No published history matches yet for: ${cov.followed_without_history.map((x) => esc(x.label || x.value)).join(', ')}.</p>` : ''}<p>${esc(cov.scope_note)}</p><p>${esc(list.review.policy.edits)}</p></details>`;
+    panel.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { WL.view = b.dataset.view; showWatchlists(id, { view: b.dataset.view, focus: 'tabs' }); }));
+    $('wl-edit').addEventListener('click', () => showWatchlists(id, { edit: true }));
+    $('wl-del').addEventListener('click', () => wlConfirmDelete(list));
+    $('wl-win')?.addEventListener('submit', (e) => { e.preventDefault(); const f = new FormData(e.target); showWatchlists(id, { view: 'history', from: String(f.get('from') || '').trim(), to: String(f.get('to') || '').trim() }); });
+    $('wl-more')?.addEventListener('click', async (e) => {
+      const b = e.currentTarget;
+      b.disabled = true;
+      const more = new URLSearchParams({ view, limit: '20', cursor: WL.page.next });
+      if (view === 'history') { if (opts.from) more.set('from', opts.from); if (opts.to) more.set('to', opts.to); }
+      const r = await api(`/v1/watchlists/${encodeURIComponent(id)}/changes?${more}`);
+      if (r.status !== 200) { notice(wlError(r.data, 'More updates could not be loaded.'), true); return showWatchlists(id, { view }); }
+      const ol = panel.querySelector('.wl-items');
+      const first = ol.children.length;
+      ol.insertAdjacentHTML('beforeend', r.data.items.map(wlItem).join(''));
+      ol.children[first]?.querySelector('h4')?.focus();
+      WL.page = { token: r.data.review_token, next: r.data.next_cursor };
+      if (!r.data.next_cursor) b.parentElement.remove(); else b.disabled = false;
+      const rv = $('wl-review');
+      if (rv && r.data.review_token) {
+        const shown = ol.children.length;
+        rv.textContent = `Mark these ${shown} updates as reviewed`;
+        rv.previousElementSibling.textContent = r.data.next_cursor ? `You are seeing ${shown} of ${r.data.counts.since_review} new updates. Marking them reviewed covers only the updates shown here; the rest stay new.` : 'Marking these as reviewed moves your review point to the last update shown. Anything published afterwards stays new.';
+      }
+    });
+    $('wl-review')?.addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      const r = await api(`/v1/watchlists/${encodeURIComponent(id)}/review`, { method: 'POST', body: { review_token: WL.page.token } });
+      if (r.status === 200) { notice(r.data.reviewed ? 'Marked as reviewed. Anything published later will appear here as new.' : 'These updates were already reviewed.'); return showWatchlists(id, { view: 'since_review', focus: 'title' }); }
+      notice(wlError(r.data, 'The review could not be saved. Please try again.'), true);
+      return showWatchlists(id, { view: 'since_review' });
+    });
+    if (opts.focus === 'title') $('db-title')?.focus();
+    else if (opts.focus === 'tabs') panel.querySelector('.wl-tabs [aria-pressed="true"]')?.focus();
+  }
+
+  function wlDate(s) {
+    if (!s) return '';
+    if (/^\d{4}$/.test(s)) return s;
+    if (/^\d{4}-\d{2}$/.test(s)) return new Date(`${s}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const t = Date.parse(s.length === 10 ? `${s}T00:00:00Z` : s);
+    return Number.isNaN(t) ? s : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function wlItem(i) {
+    const flags = [i.new_since_review ? '<span class="wl-flag new">New</span>' : '', i.correction ? '<span class="wl-flag">Correction</span>' : '', i.regressive ? '<span class="wl-flag warn">Pause or closure reported</span>' : '', i.window_match === 'partial' ? '<span class="wl-flag">Partly in the date window</span>' : ''].join('');
+    const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
+    const pub = i.origin === 'historical_backfill' ? 'Part of the reviewed case history (not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
+    const ev = i.dates.event_date ? ` · Event date ${esc(wlDate(i.dates.event_date))}` : '';
+    const why = i.matched_because.map((m) => `${esc(WL_TYPE[m.type] || m.type)}: ${esc(m.label || m.value)}`).join('; ');
+    const sources = i.evidence.map((e) => `<li>${e.source_url ? link(e.source_url, e.source_title || e.source_url) : esc(e.source_title || 'Source without a link')}${e.source_publisher ? ` <span class="lbl">${esc(e.source_publisher)}</span>` : ''}${e.publication_date ? ` <span class="lbl">${esc(wlDate(e.publication_date))}</span>` : ''}${e.operational_status ? ` <span class="lbl">· stage recorded: ${esc(human(e.operational_status))}</span>` : ''}</li>`).join('');
+    return `<li class="wl-item"><h4 tabindex="-1">${esc(i.case_name)}</h4><p class="wl-flags">${flags}${i.change_types.map((c) => `<span class="wl-flag">${esc(c.label)}</span>`).join('')}</p>` +
+      `<p>${esc(i.what_changed)}</p>${i.summary ? `<p>${esc(i.summary)}</p>` : ''}${i.limitations ? `<p class="lbl">Limitations: ${esc(i.limitations)}</p>` : ''}${i.correction_reason ? `<p class="lbl">Correction: ${esc(i.correction_reason)}</p>` : ''}` +
+      `<p class="lbl">Source dates ${esc(src)} · ${pub}${ev}</p>` +
+      `<p class="lbl">Matched because: ${why}</p>` +
+      `<details><summary>Sources (${i.evidence.length})</summary><ul class="ord-list">${sources}</ul><p class="lbl">${esc(i.evidence_status)} ${esc(i.before_after.note)}</p></details>` +
+      `<p><a href="#case/${encodeURIComponent(i.deployment_id)}/${encodeURIComponent(i.event_id)}">Open the case history</a> · ${link(i.case_url, 'Public case page')}</p>` +
+      (i.subscriber_detail ? `<p class="lbl">${esc(i.subscriber_detail)}</p>` : '') + '</li>';
+  }
+
+  function wlConfirmDelete(list) {
+    document.getElementById('wl-del-box')?.remove();
+    const box = document.createElement('div');
+    box.id = 'wl-del-box'; box.className = 'notice'; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-labelledby', 'wl-del-q');
+    box.innerHTML = `<p id="wl-del-q">Delete the watchlist “${esc(list.name)}” and its review state? This cannot be undone. Catalogue data is not affected.</p><div class="row"><button class="btn" type="button" data-d="yes">Delete watchlist</button> <button class="btn ghost" type="button" data-d="no">Keep it</button></div>`;
+    $('wl-del').closest('.wl-act').after(box);
+    box.querySelector('[data-d="no"]').onclick = () => { box.remove(); $('wl-del').focus(); };
+    box.querySelector('[data-d="yes"]').focus();
+    box.querySelector('[data-d="yes"]').onclick = async () => {
+      const r = await api(`/v1/watchlists/${encodeURIComponent(list.id)}`, { method: 'DELETE' });
+      if (r.status === 200 || r.status === 404) { notice(`Watchlist “${list.name}” deleted.`); setHash('watchlists', true); return showWatchlists(null, { focus: 'list' }); }
+      notice(wlError(r.data, 'The watchlist could not be deleted. Please try again.'), true);
+    };
   }
 
   // ---- Operator passkeys (security CY-07). The queue needs a passkey assertion of this browser session (12 h) and a

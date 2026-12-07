@@ -71,6 +71,8 @@ import { assistantRoutes } from './planner/assistant/routes.js';
 import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
 import { runAssistantSchema, validAssistantSchemaRequest } from './planner/assistant/schema.js';
+import { watchlistRoutes } from './watchlists/routes.js';
+import { runWatchlistSchema, validWatchlistSchemaRequest } from './watchlists/schema.js';
 
 const MAX_API_KEYS = 5;
 
@@ -160,6 +162,12 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     const account = await requireAuth(request, now);
     if (!(await accessFor(account, now)).active) throw new HttpError(403, 'subscription_required');
     return account;
+  }
+
+  // Watchlist content scope (WH-WATCHLISTS-20261207): 'full' with the catalogue access decision, 'public' otherwise.
+  async function contentScope(account, now) {
+    if (account?.oauthScopes && !account.oauthScopes.includes('catalogue:read')) return 'public';
+    return (await accessFor(account, now)).active ? 'full' : 'public';
   }
 
   // Search scope from the server-side entitlement check, decided before anything is searched: 'full' only for an
@@ -727,6 +735,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       },
     ],
 
+    // Schema-only operation for watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/schema.js): migration 0017.
+    ['POST', /^\/v1\/admin\/schema\/watchlists$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2_000);
+      if (!validWatchlistSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const receipt = await runWatchlistSchema(db, { dryRun: body.dry_run === true, now });
+      return privateJson(receipt.ok ? 200 : 500, receipt);
+    }],
+
     ['POST', /^\/v1\/admin\/schema\/planner-agent-intake$/, async(request,now)=>{await requireImportAuth(request,now);const b=await readJson(request,2000);if(!validIntakeSchemaRequest(b))throw new HttpError(400,'invalid_schema_request');return privateJson(200,await runIntakeSchema(db,{dryRun:b.dry_run===true,now}));}],
 
     // ---- Agent API keys (sessions only): create (above), list, revoke. The key itself is shown once at creation;
@@ -966,12 +983,16 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     ...procurementRoutes({ db, config, requireSession }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
+    // ---- Watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/): account-owned lists and change summaries. Content
+    // follows the one catalogue access decision; an OAuth connection reads full detail only with catalogue:read.
+    ...watchlistRoutes({ db, requireAuth, requireSession, contentScope }),
+
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.
     [
       'POST',
       /^\/mcp(?:\/planner)?$/,
-      async (request, now) => handleMcp(request, { companyDocuments, db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch }),
+      async (request, now) => handleMcp(request, { companyDocuments, db, now, authed: (r, n) => authed(r, n, { cookie: false }), accessOfAccount: (account) => accessFor(account, now), plannerCases: async (account) => (account?.kind === 'api_key' ? grantedCaseIds(db, account) : []), fetchPublic, config, mailer, notify: flushOutbox, plannerFileFetch, contentScope: (account) => contentScope(account, now) }),
     ],
     [
       'GET',

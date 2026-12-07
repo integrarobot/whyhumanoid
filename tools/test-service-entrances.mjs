@@ -24,7 +24,7 @@ test('service entrances stay distinct from the ordered catalogue, including the 
     d.defaultView.close();
   }
   const app = doc('app/index.html'), appNav = app.querySelector('header nav.subscriber-bar');
-  assert.deepEqual([...appNav.querySelectorAll('a')].map(a => a.getAttribute('href')), ['#planner', '#reports', '#keys']);
+  assert.deepEqual([...appNav.querySelectorAll('a')].map(a => a.getAttribute('href')), ['#planner', '#reports', '#watchlists', '#keys']);
   assert.ok(appNav.querySelector('#signout'));
   assert.ok(appNav.querySelector('#nav-signin'));
   app.defaultView.close();
