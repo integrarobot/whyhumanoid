@@ -1,66 +1,154 @@
 # WH-PD3-20261207: work scope, deployment applicability and intervention economics
 
-Status: design and implementation in progress on branch `claude/stoic-maxwell-432hsy-pd3`. Nothing here is released. No merge, Worker deployment or schema operation before Codex's independent technical acceptance.
+Status: release candidate on PR 634 (branch `claude/stoic-maxwell-432hsy-pd3`, mirrored at `claude/vertical-robotics-improvements-1-3-g1snj6`). Nothing here is released. No merge, Worker deployment, schema operation or import before Codex's independent technical acceptance; Codex owns deployment, the scoped import and deployed verification.
 
-Scope: improvements 1 to 3 only (actual work scope and retained human work; applicability of a published deployment to a private project; intervention and failure evidence in economic scenarios and thresholds). Improvements 4 to 6 (repeatability summary, expansion gates, change alerts) are out of scope.
+Scope: improvements 1 to 3 only. Improvements 4 to 6 (repeatability summary, expansion gates, change alerts) are out of scope. No price, plan, entitlement, quota or access-matrix change for existing data; no D1 migration.
 
-## Audit of the existing behaviour (main at 0500a2814)
+This document describes what the code does, with the file that does it. Where the early design differed, the implementation below is authoritative.
 
-| Area | Today | Gap for PD3 |
+## Behaviour inventory: before and after
+
+| Area | Before (main at 0500a2814) | After (this PR) |
 | --- | --- | --- |
-| Planner task (`server/src/planner/model.js`) | Free kind with process, inputs, outputs, accepted_result, frequency, volume, variability, constraints, characteristics, notes. | No split between robot work, retained human work and unknown responsibility; no setup, exception, supervision or recovery steps; nothing links a step to the option that covers it. |
-| Planner scenario (`assets/economics-core.js`) | One aggregate `support.hours_per_unit`, `internal_share`, optional `incremental_staffing`; sensitivity varies realization only. | Interventions, preparation, recovery, rework and supervision are not separable or sourced; no target, threshold or dominant parameter; no binding to a task, so a scenario can silently be reused for another task. |
-| Pilot evidence | Procurement requirement tests (`result_value`, comparison, target) and vision observations (`intervention_s_per_cycle`). | No reviewed mapping from an accepted observation to a scenario update. |
-| Deployments | Public projection (`server/src/access/fields.js`) plus subscriber-only native fields (task_description, workflow_from/to, integration_dependencies, metrics). Evidence engine is public-scope only. | No structured operational scope; no path from a published case into a private comparison. |
-| Agents | `get_deployment_plan`, `get_deployment_plan_gaps` read `agentPlan(view)` and `planGaps(view)`. | Must carry scope, comparisons, targets, analysis and proposals with the UI's numbers. |
+| Planner task | Process, inputs, outputs, accepted result, frequency, volume, variability, constraints. No split of who does what. | Field `work_scope`: one element per step of the job, with who does it, pilot inclusion, basis, source and optional effort. Server summary `scope_summary` (robot, shared, retained human, not established, not documented, initial pilot, option coverage). No percentages. |
+| Planner scenario | One aggregate `support.hours_per_unit`; sensitivity on realization only; no task binding. | Fields `task_ref`, `option_ref` and `intervention` (breakdown, target, threshold input). Server `intervention_analysis` on every read; `scenario_checks` when the binding is broken. Apply-once endpoint; proposals from observations create a new draft. |
+| Deployments | Public projection plus subscriber-only native fields. | Optional master tab `Deployment Scope` (subscriber-only), scoped import `deployment-scope`, `GET /v1/deployments/<dep>/scope`, scope in the app's case view, link "Compare with your project". |
+| Applicability | None. | Live comparison of one task and one option with one published case across ten dimensions; saved comparisons with opaque staleness; assessments; confirmed suggestions become an open question or requirement. Deep link `#planner/compare/<dep>`. |
+| Agents | `get_deployment_plan` and gaps read the case view. | Same case view, so agents read the same `scope_summary`, `evidence_comparisons` (without fingerprints) and `intervention_analysis` as the app. The live comparison endpoint follows `readableCase`; a Planner-only OAuth token never gets paid Deployments evidence. |
 
-## Design
+## 1. Work scope
 
-### 1. Work scope (Planner)
+### Planner task (`server/src/planner/scope.js`, field `work_scope` in `model.js`)
 
-A new field kind `scope` on the task item: a list of up to 40 elements.
+Up to 40 elements. Unknown keys are refused.
 
-| Field | Values |
+| Key | Values |
 | --- | --- |
-| `step` | input, preparation, robot_subtask, output_check, exception, supervision, recovery, maintenance, other |
-| `description` | text |
-| `responsibility` | robot, human, shared, unknown |
-| `pilot` | initial_pilot, later, excluded, undecided |
-| `basis` | measured, quoted, vendor_claim, user_assumption, public_evidence, unknown |
-| `source`, `source_url`, `source_date` | provenance; optional |
-| `effort` | optional `{value, unit}` with unit `min_per_accepted_unit`, `min_per_event`, `events_per_100_accepted`, `h_per_year` or `h_once` (installation, never recurring) |
-| `covered_by` | optional option item reference |
+| `step` (required) | `input`, `preparation`, `robot_subtask`, `output_check`, `exception`, `supervision`, `recovery`, `maintenance`, `other` |
+| `description` (required) | text, at most 1,000 characters |
+| `responsibility` | `robot`, `human`, `shared` (robot with human assistance), `unknown` (default) |
+| `pilot` | `initial_pilot`, `later`, `excluded`, `undecided` |
+| `basis` | `measured`, `quoted`, `vendor_claim`, `public_evidence`, `user_assumption`, `unknown` |
+| `source`, `source_url` (https), `source_date` | provenance, optional |
+| `effort_value` with `effort_unit` | both or neither; units `min_per_accepted_unit`, `min_per_event`, `events_per_100_accepted`, `h_per_year`, `h_once` |
+| `covered_by` | an option item of the case |
+| `deployment_ref` | a published case identifier, for the user's own reference |
 
-Summary (server and UI, same function): counts by responsibility, retained human steps, unknown steps, the initial pilot slice, and `partial_automation` when an option covers some but not all non-human steps or leaves human steps that the task's accepted result depends on. Unknown responsibility is never shown as robot or autonomous.
+`scope_summary(scope, options)` lists the steps by responsibility, the expected steps without any description (`input`, `preparation`, `robot_subtask`, `output_check`, `exception`, `supervision`, `recovery`) as not documented, the initial pilot slice and the undecided ones. For each option that covers at least one step it says which robot or assisted steps it does not cover, which stay with people, which are not established and how many expected steps are undocumented, and states "This option automates only part of the job as described" whenever any of those exists. It never computes a percentage, a completeness score or a count of robots or people. Unknown responsibility is never shown as robot or autonomous.
 
-### 1b. Operational scope (Deployments)
+### Deployments operational scope (`server/src/deployments/scope.js`, contract `ops/deployments/scope-contract.md`)
 
-Optional master tab `Deployment Scope`, one atomic row per element (`dos_` IDs): deployment_id, element (same vocabulary as `step`), responsibility, statement, record_ids (must belong to the case), source_url (must be one of those records' sources), locator, conditions, review_state (`reviewed` only reaches a reader), reviewed_on. All fields are subscriber-only; the public projection is unchanged and no field is added to `fields.js` public lists. Scoped import `deployment-scope`, dry run first, following `deployment-updates`. Without the tab the view falls back to the native paid fields, mapped for subscribers only (workflow_from to input, task_description to robot subtask, workflow_to and metrics to output, integration_dependencies to setup); every unmapped slot is shown as not documented.
+Native optional tab `Deployment Scope`, contract version 1, 13 headers frozen on 7 Dec 2026. One row per scope statement; every row cites records of the same case and one of their sources. All fields subscriber-only (`PUBLIC_FIELDS['deployment-scope'] = []`); drafts and withdrawn rows never reach a reader; no search index, no static export.
 
-### 2. Applicability comparison
+Reader state of each step:
 
-Stored inside the task item as the managed field `evidence_comparisons` (written only by a dedicated endpoint; a generic PATCH cannot change it). No D1 migration. Each comparison stores the deployment_id, record_ids, public source URL and publication date, a hash of the public values and of the project side, and the user's assessments per dimension (similar, different, partly, unknown, plus note). Paid evidence is read live, only by readers with Deployments access; it is never copied into the private record.
+| State | Meaning |
+| --- | --- |
+| `not_documented` | No reviewed row for the step. |
+| `not_established` | Reviewed rows exist, all with responsibility `unknown`. |
+| `partly_established` | One attribution, plus reviewed rows leaving it open. |
+| `differing_statements` | Reviewed rows attribute the step differently; each is kept with its attribution. |
+| `stated` | One attribution, as the cited source states it (not verified). |
 
-Dimensions: task, material_input, output_acceptance, environment, volume, variability, integration, assistance, robot (exact label and version against the selected option configuration; a family or manufacturer match is not an exact-version relationship) and operational status. Status per dimension: `evidence_not_documented`, `project_not_stated`, `subscriber_detail`, `to_review`. No numerical score. A change to either side marks the comparison stale; a refresh keeps previous assessments. Each relevant difference proposes a question or requirement template, created as an existing item only after confirmation. Deep link `#planner/compare/<deployment_id>` (deployment_id is public), with login return and no private data in URLs.
+There is no fallback that maps native paid fields into steps: a step without a reviewed row is not documented. The native paid fields appear in the applicability comparison as evidence of their dimension.
 
-### 3. Intervention economics
+## 2. Applicability of a published deployment (`server/src/planner/applicability.js`)
 
-Scenario fields added: `task_ref` (prevents silent reuse across tasks), `target` (output, comparison, value), `derived_from` (prior reviewed scenario), `mapping` (provenance entries), `support_breakdown` (components with phase `installation` or `steady`).
+A comparison names one task and, when the project has one, one option. Endpoints (owner session for writes; `readableCase` for the read):
 
-Formulas, in the economics core, shared by browser, server and agents:
+- `GET /v1/planner/cases/<case>/compare?task=&option=&deployment=` live comparison, no write.
+- `POST /v1/planner/cases/<case>/comparisons` save or refresh (`comparison_id`), with assessments.
+- `POST …/comparisons/<cmp>/delete`, `POST …/comparisons/<cmp>/suggestions` (`dimension`, `type` question or requirement).
 
-- Steady support per accepted unit: `s = prep_min/60 + (interventions_per_100/100) * (person_min_per_intervention/60) + recovery + rework terms`; it replaces `support.hours_per_unit`, never adds to it. One value per component; a conflict is refused.
-- Installation hours are one-off cash (`h_once * rate`) and never feed recurring fields.
-- Attended supervision for new staff goes to `incremental_staffing`; wages are never divided by a robots-per-operator ratio. Queue check: utilisation `rho = intervention_rate * duration / operators`; `rho >= 1` makes supported capacity not estimable for that staffing.
-- Sensitivity: one at a time, plus and minus 10% on every numeric input, ranked by effect on the target output.
-- Threshold: bisection on the chosen parameter over its valid domain, only when the output is monotonic there; otherwise not estimable with the reason.
-- Unknown stays null and the missing inputs are listed. Conditional scenario, not a forecast.
+Evidence: public fields for every reader; paid fields and reviewed scope rows only when the reader has Deployments access, decided on each request (a report entitlement alone, or a Planner-only OAuth token without `catalogue:read`, never grants it). Paid values are read live and never copied into the private record.
 
-Review fixture (from Codex): EUR 2.40 per accepted inspection at 0.02 h/unit retained support; target EUR 2.50 requires 0.0233333333 h/unit; slope 30 EUR/h times internal share.
+Dimensions and states:
 
-Proposal: from accepted tests or observations, build a new draft scenario with a visible mapping; the reviewed scenario is kept. Insufficient data returns the precise missing inputs and a question proposal.
+| Dimension | Project side | Evidence side |
+| --- | --- | --- |
+| Task and steps | title, process, robot-subtask steps of the work scope | task category (public); task description and claim (paid) |
+| Materials and inputs | inputs | workflow from (paid); scope `input` |
+| Output and acceptance | outputs, accepted result | workflow to and metrics (paid); scope `output_check` |
+| Environment and site | context workspace and site | sector, country (public); environment, site, city, region (paid) |
+| Volume and rate | volume, frequency | metrics (paid) |
+| Variability and exceptions | variability | scope `exception` |
+| Integration | existing systems, constraints | integration dependencies (paid); scope `preparation` |
+| Human assistance, supervision and recovery | preparation, supervision, recovery and exception steps with who, what and effort | scope rows for those steps |
+| Robot model, version and configuration | the option's configuration only | manufacturer, model, version (public) |
+| Status of the published evidence | none (context) | operational status, verification status, publication date |
 
-## Blockers and dependencies
+States: `project_not_stated`, `evidence_not_documented`, `evidence_not_established` (reviewed scope rows leave the step open; never treated as documented), `subscriber_detail` (non-subscriber; the paid state is not revealed), `to_review`, `assessed_similar | partly | different | unknown` (the user's attributed assessment), and for the robot: `same_model_and_version_named`, `version_differs_or_unstated`, `version_not_documented`, `manufacturer_not_named`, `ambiguous_configuration`, `same_manufacturer_only`, `different_model`.
 
-- Cohort content for `Deployment Scope` requires master rows written by Codex. I can draft candidate rows from public sources privately; until then the operational-scope view runs on the native subscriber fields and shows unmapped slots as not documented.
-- TEST and production Worker deployment and any scoped import run only after acceptance, with receipts.
+Robot rule: the option's recorded configuration is the only authority; its title is never used. "Same model and version" needs the manufacturer, the model and every distinguishing token of exactly one published version in the configuration, and no other token shaped like a published version token (S3 against S2, 5 against 4). An accessory code such as a gripper "G1" does not conflict with version "S2".
+
+Output: similarities, differences and unknowns as lists; a statement "Partial applicability. …"; `validates_requirements: false`; the note that a published case is a claim and never validates a requirement of the project. No score, ranking or percentage.
+
+Saved comparisons live in the task's managed field `_managed.evidence_comparisons` (at most 10 per task). Clients cannot write managed fields (`unknown_field`); owner edits and agent batches keep them as stored. Each record keeps the option, case, record IDs, public source URLs and dates, the evidence scope the saver could read (`public` or `subscriber`), the assessments and two opaque SHA-256 fingerprints salted with the comparison ID: the evidence as the saver could read it, and the project side (dimension texts, the whole stored work scope and the option's selection scope, configuration, title and status). Fingerprints are never sent to a client, an export or an agent. Readers get `state: current | stale` with reasons `option_removed`, `evidence_withdrawn`, `evidence_changed`, `records_changed`, `project_changed`. A refresh keeps the assessments.
+
+Suggestions become records only on confirmation: an open question (`asked_by` names the case and dimension) or an open requirement "Pilot test: <dimension>" with the test as its validation question and unknowns stating that the published case does not validate it.
+
+## 3. Intervention economics (`server/src/planner/economics-analysis.js`)
+
+The reviewed economics core `assets/economics-core.js` is unchanged; every number is `E.compute` on a copy of the scenario file. The analysis is computed on every read of the scenario, so the app and agents read the same output.
+
+### Stored shape: scenario field `intervention`
+
+```
+{ scenario_index: 0..3,
+  breakdown: { components: [ { id, label, kind, phase, mode, minutes_per_accepted_unit | events_per_100_accepted + minutes_per_event | hours_once + paid_by, basis, source, date, scope_ref: { task_ref, index } } ],
+               concurrent_operators, applied_value },
+  target: { output, comparison: at_most | at_least, value, currency, unit },
+  threshold_parameter }
+```
+
+`kind`: preparation, intervention, recovery, rework, supervision, maintenance, other. `phase`: `steady` (recurring, with `mode` `per_unit` or `per_event`) or `installation` (once, with `hours_once` and `paid_by`). Fields of the other phase or mode are refused. `applied_value` is written only by the apply endpoint. The target must be in the scenario's currency and the output's unit (`C/accepted unit`, `C/year` or `C`); otherwise the write is refused (no implicit conversion).
+
+### Formulas
+
+- Steady support per accepted unit, `per_unit`: `minutes_per_accepted_unit / 60`. `per_event`: `(events_per_100_accepted / 100) × (minutes_per_event / 60)`. Total: the sum over steady components; any unknown value makes the total not estimable, with the list.
+- Apply once: `POST …/scenarios/<id>/apply-breakdown` sets the scenario's `support.hours_per_unit` to the total and records `applied_value`. The breakdown replaces the aggregate; it is never added to it. States: `applied`; `not_applied`; `not_applied_aggregate_differs`; `breakdown_changed_since_applied`; `aggregate_differs_from_applied`; `applied_but_now_incomplete`. Any applied state other than `applied` makes the analysis not estimable until the user applies again or removes the breakdown; nothing is overwritten silently.
+- Installation, once, never recurring, by payer:
+  - `existing_staff`: an allocated cost of time already paid, `hours × loaded labour rate`, shown and not added to the cash flow;
+  - `new_cash`: not added automatically; the user enters it in the scenario's initial costs, so it is counted once;
+  - `in_quote`: excluded, because the quoted setup fee already contains it;
+  - `unknown`: stays unknown, with the question of who pays.
+- Intervention load (necessary condition only): `load = Σ over per_event components of (accepted units per scheduled hour × events per accepted unit × hours per event)`, `rho = load / concurrent_operators`. `rho < 1` is labelled "necessary condition met", never "support confirmed" (`support_confirmed: false`); queues, response time and simultaneous events can still exceed it. `rho ≥ 1` says the stated staffing cannot serve the average load.
+- Target outputs: robot-side cost per accepted task, total cost per accepted task, annual net cash, net cash over the horizon, as the core computes them.
+- Conditional local sensitivity: each eligible entered input moved by plus and minus 10%, one at a time, clipped to its valid domain, ranked by the larger absolute change of the target. Not varied, and listed with the reason: stated demand, the horizon, the realization range, discrete inputs (whole years or months), unknown inputs, inputs entered as zero, inputs not used by the scenario's kind or capacity mode, and the aggregate support input once a breakdown is applied (its components are varied instead). Not a forecast and not a global bottleneck analysis.
+- Threshold on one input (chosen, or the largest local effect): 201 evenly spaced samples over the input's domain (fractions 0 to 1; useful life its valid range; otherwise zero to ten times the entered value), then 80 bisection steps between the two samples where the target changes from met to not met. Refused, with the reason, when the target is not estimable over part of the domain, flat, non-monotonic, jumps by more than a quarter of its range between samples, is met over the whole domain or is not reachable in it. Every other input is held at its entered value.
+
+Hand-checked fixture (`server/test/planner-pd3.test.js`): 450,000 equipment over 5 years plus 90,000 software and 100,000 × 0.02 h × EUR 30 support give EUR 2.40 per accepted task; with the breakdown 0.6 min + 4/100 × 9 min + 2/100 × 12 min per unit, the EUR 2.50 target holds up to 6.2222 interventions per 100 units or up to 14 minutes per intervention; intervention load at 25 units per hour is 0.25 people (rho 0.25 with one person).
+
+### Proposals from pilot observations
+
+`POST …/scenarios/<id>/proposal` (no write) and `…/proposal/accept` (creates a new draft scenario with `provenance` {derived_from, mapping, rejected, accepted_at}; the reviewed scenario is kept unchanged). Each observation names a scenario input (`breakdown.<component>.<field>` or `scenario.<path>`), a value, a unit and a source:
+
+- `procurement_test`: a performed, accepted or supplier-declared test of the case; the value must equal its result; its stored "unit and measurement window" must begin with the submitted unit; a test whose requirement belongs to another task, or run on another option, is refused. Basis `measured` (or `vendor_claim`).
+- `assumption`: an assumption of the case; value and stored unit must match exactly; its own basis is kept.
+- `manual`: a labelled value entered by the user; basis `user_assumption`, never measured.
+
+A source without a unit is refused rather than promoted; a mismatched unit is refused with a question naming the stored unit. The submitted unit must also be the scenario input's unit (no conversion). If the breakdown was applied, the proposal re-applies its new total once and shows that as a derived mapping line.
+
+## App (`server/public/premium.js`, built into `app/` by `tools/build-app.mjs`)
+
+- Task editor: the work-scope rows (add, remove, keyboard), the summary and the saved comparisons inside the form.
+- Comparison tab `#planner/<case>/compare?task=&option=&dep=`: pick task, option and case; dimensions with both sides; assessments; save and refresh; confirmed suggestions.
+- Deep link `#planner/compare/<dep>`: a visitor is asked to sign in and returns to the case chooser (the target is kept in session storage, nothing private in the URL).
+- Scenario editor: the intervention inputs; the analysis; "Apply the breakdown to this scenario, once"; "Propose an update from pilot observations" with a preview and "Create a draft scenario from this proposal".
+- Deployments case view: the operational scope for subscribers; for others, that it exists and the free comparison link.
+- The editor sends back, as stored, any field it does not draw, so an edit never drops one. Operator release forms skip the new field kinds.
+
+## Checks
+
+- `node --no-warnings --test server/test/planner-pd3.test.js` (12 tests) and the full `npm test` in `server/`.
+- `node tools/verify-pd3.mjs [--shots <dir>]`: browser, fictional data, 320, 390 and 1440 px.
+- `node tools/verify-planner.mjs`: Planner regression in the browser.
+- `node tools/build-app.mjs --check`, `node --no-warnings --test tools/test-economics.mjs`, CSP and public-data guards.
+
+## Gaps and limits
+
+- The scope tab holds the reviewed cohort only (16 rows written by Codex); every other case shows its steps as not documented.
+- Vision observations (`intervention_s_per_cycle`) are not yet a proposal source; they can be entered as a labelled manual value.
+- A source unit is matched as text; units with a different spelling are refused rather than interpreted.
+- The analysis covers one scenario position at a time and one target.
+- Software checks do not validate a robot physically; every output is a conditional scenario of the user's inputs.
