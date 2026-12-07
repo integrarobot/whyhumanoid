@@ -1,0 +1,29 @@
+{
+  "id": "WH-20261207-1104-tesla-ficha-preparada",
+  "tarea": "Mejorar la ficha de Tesla con el criterio de NVIDIA.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T11:04:50+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Ficha preparada: cinco capas con iconos, generaciones, evidencia por tarea, fabricación, cómputo, riesgos y fuentes.",
+    "16 referencias primarias y 34 ediciones de Integrarobot."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Rama revisable",
+      "url": "https://github.com/integrarobot/whyhumanoid/compare/main...codex/tesla-robotics-hub-2026-12-07"
+    }
+  ],
+  "despliegue": [
+    "Sin publicar. Rama subida; PR bloqueado por permisos del conector y rechazo automático de la vía de autenticación Git."
+  ],
+  "verificaciones": [
+    "17 pruebas correctas; revisión móvil/escritorio a cuatro anchos, teclado, enlaces y lectura sin JavaScript."
+  ],
+  "pendientes": [
+    "Autorización explícita de la autenticación Git; PR, CI, fusión, Pages y comprobación pública."
+  ],
+  "siguiente_accion": "Codex continuará la publicación cuando Javier autorice la vía de autenticación indicada."
+}

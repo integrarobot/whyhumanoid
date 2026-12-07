@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-07",
+  "name": "Tesla in robotics and physical AI",
+  "summary": "How Tesla connects robot learning, hands and actuators, inference and manufacturing around Optimus. Follow the versions, the evidence and the conditions needed for useful work.",
+  "assessment": {
+    "title": "Our assessment · inference",
+    "text": "Tesla’s opportunity is to close a development loop inside one company: collect task experience, improve behaviour, redesign hardware and manufacture the next version. Its factories provide places to test that loop. The open question is whether it produces reliable, economical work beyond selected demonstrations and internal trials.",
+    "source_ids": [
+      "plan",
+      "ai22",
+      "q226"
+    ]
+  },
+  "sources": [
+    {
+      "id": "si",
+      "title": "Tesla SI & Robotics",
+      "url": "https://www.tesla.com/SI",
+      "locator": "Undated corporate overview: Optimus, vehicle neural networks, inference chips and evaluation. Vehicle-specific claims are not Optimus specifications.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "plan",
+      "title": "Master Plan Part IV",
+      "url": "https://www.tesla.com/master-plan-part-4",
+      "locator": "1 September 2025: company strategy and intended role of humanoids, not measured deployment outcomes.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "ai21",
+      "title": "Tesla AI Day 2021",
+      "url": "https://www.youtube.com/watch?v=j0z4FweCy4M",
+      "locator": "19 August 2021, Tesla Bot chapter at 2:05:14: concept and design targets.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "ai22",
+      "title": "Tesla AI Day 2022",
+      "url": "https://www.youtube.com/watch?v=ODSJsviD_SU",
+      "locator": "30 September 2022: Bumblebee and a separate integrated prototype; engineering presentation.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "gen2",
+      "title": "Optimus Gen 2",
+      "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+      "locator": "13 December 2023: version-specific presentation, relative weight and walking changes, 11-DoF hands.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "sort",
+      "title": "Optimus: Sort & Stretch",
+      "url": "https://www.youtube.com/watch?v=D2vj0WcvH5c",
+      "locator": "24 September 2023: Tesla demonstration of perception, calibration and object sorting.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "nav",
+      "title": "Optimus: Navigating Around",
+      "url": "https://www.youtube.com/watch?v=DrNcXgoFv20",
+      "locator": "18 October 2024: selected navigation, handling and docking demonstrations.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "hand",
+      "title": "Milan Kovac: later hand demonstration",
+      "url": "https://x.com/_milankovac_/status/1862167219649818816",
+      "locator": "28 November 2024: 22 hand DoF plus three wrist/forearm DoF; expressly teleoperated laboratory demonstration.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "fold",
+      "title": "Elon Musk: shirt-folding limitation",
+      "url": "https://x.com/elonmusk/status/1746970616060580326",
+      "locator": "15 January 2024: the shirt-folding demonstration was not autonomous.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "cells",
+      "title": "Tesla Optimus: factory development update",
+      "url": "https://x.com/Tesla_Optimus/status/1787027808436330505",
+      "locator": "5 May 2024: cylindrical-cell sorting and walking; video labels distinguish autonomous 1X and 20X playback.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "pilot",
+      "title": "Tesla: Optimus pilot line",
+      "url": "https://x.com/Tesla/status/1986558797947580555",
+      "locator": "6 November 2025: reported Fremont pilot line, planned larger Gen 3 line and production-cost ambition at scale.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "q425",
+      "title": "Tesla Q4 2025 Update",
+      "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf",
+      "locator": "28 January 2026, p. 8: Gen 3 design and manufacturing plans; planned eventual capacity is not achieved output.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "q126",
+      "title": "Tesla Q1 2026 Update",
+      "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf",
+      "locator": "22 April 2026, p. 6: Fremont and Texas line-design ambitions; original annual units and future conditions apply.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "q226",
+      "title": "Tesla Q2 2026 Update",
+      "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf",
+      "locator": "22 July 2026, p. 6: line installation, training-data robots and Optimus Academy. Checked against the archived official deck.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "q326",
+      "title": "Tesla Q3 2026 Update",
+      "url": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf",
+      "locator": "21 October 2026, pp. 6–7 and 9: Fremont production claim, Early Ramp versus Texas Construction, shared SI training infrastructure and outlook.",
+      "checked_at": "2026-12-07"
+    },
+    {
+      "id": "patent",
+      "title": "Tesla hand cable-routing patent WO2026080687A1",
+      "url": "https://patents.google.com/patent/WO2026080687A1/en",
+      "locator": "Published 16 April 2026, paragraphs 0004–0009 and wrist description. A patent documents a design, not an installed production configuration.",
+      "checked_at": "2026-12-07"
+    }
+  ],
+  "layers": [
+    {
+      "title": "Collect task experience",
+      "text": "Demonstrations and factory trials can connect observations with robot actions. The useful unit is a task attempt with its outcome, errors and human support recorded.",
+      "source_ids": [
+        "cells",
+        "q226"
+      ],
+      "icon": "capture",
+      "question": "What was recorded, by whom, on which robot, and with what outcome?"
+    },
+    {
+      "title": "Learn perception and control",
+      "text": "Tesla shows robot-specific perception, calibration and manipulation work. Experience with vehicle AI may supply engineering methods; transferring it to contact-rich tasks needs its own evidence.",
+      "source_ids": [
+        "si",
+        "sort",
+        "ai22"
+      ],
+      "icon": "models",
+      "question": "Can the policy repeat the task with unfamiliar objects, placements and disturbances?"
+    },
+    {
+      "title": "Build hands and actuators",
+      "text": "The mechanism, sensing and control must work together. Gen 2 hands, later teleoperated hands and a patent describe different hardware scopes.",
+      "source_ids": [
+        "gen2",
+        "hand",
+        "patent"
+      ],
+      "icon": "robot",
+      "question": "Which exact hand version, force, lifetime and sensing configuration was tested?"
+    },
+    {
+      "title": "Run and validate on the robot",
+      "text": "A working system needs timely perception, motion and fault handling. Vehicle chip descriptions do not establish the processor or safety configuration of every Optimus generation.",
+      "source_ids": [
+        "si",
+        "nav",
+        "ai22"
+      ],
+      "icon": "integration",
+      "question": "What runs onboard, what needs a connection, and what happens when either fails?"
+    },
+    {
+      "title": "Manufacture and improve",
+      "text": "Factories can connect design feedback with assembly and testing. A line’s design target, its installed capacity and the robots it actually produces are different measures.",
+      "source_ids": [
+        "pilot",
+        "q126",
+        "q326"
+      ],
+      "icon": "infrastructure",
+      "question": "How many conforming robots were built, over what period, with what rework and field life?"
+    }
+  ],
+  "statuses": [
+    {
+      "title": "Demonstrated",
+      "text": "Tesla’s videos show selected manipulation, locomotion and docking sequences. They do not publish a common end-to-end reliability test.",
+      "source_ids": [
+        "gen2",
+        "nav",
+        "cells"
+      ],
+      "label": "Selected task demonstrations",
+      "icon": "robot"
+    },
+    {
+      "title": "Reported",
+      "text": "The Q3 2026 deck reports production beginning in Fremont. It lists California Optimus as Early Ramp and Texas as Construction, with no numerical Optimus capacity in that table.",
+      "source_ids": [
+        "q326"
+      ],
+      "label": "Manufacturer-reported stage",
+      "icon": "infrastructure"
+    },
+    {
+      "title": "Still to establish",
+      "text": "For a buyer, repeatability, operator demand, service terms and cost per accepted task need evidence for the intended operation. The reviewed material does not settle those requirements.",
+      "source_ids": [
+        "q326",
+        "nav"
+      ],
+      "label": "Project acceptance questions",
+      "icon": "training"
+    }
+  ],
+  "versions": [
+    {
+      "title": "Tesla Bot concept · 2021",
+      "text": "The announcement establishes a programme and design targets. Concept height, mass and speed are not measurements of Gen 2.",
+      "source_ids": [
+        "ai21"
+      ],
+      "stage": "Concept"
+    },
+    {
+      "title": "Bumblebee / integrated prototype · 2022",
+      "text": "Two different prototypes are presented. The integrated hardware should not inherit every capability shown by Bumblebee.",
+      "source_ids": [
+        "ai22"
+      ],
+      "stage": "Development prototypes"
+    },
+    {
+      "title": "Optimus Gen 2 · December 2023",
+      "text": "The version-specific release reports relative improvements and 11-DoF hands. Later hands and production plans are not retroactive Gen 2 specifications.",
+      "source_ids": [
+        "gen2"
+      ],
+      "stage": "Named generation"
+    },
+    {
+      "title": "Later hand · November 2024 / 2026 patent",
+      "text": "Kovac describes 22 hand DoF plus three wrist/forearm DoF and labels the demonstration teleoperated. The later patent describes cable routing. Neither establishes 25 actuators per arm.",
+      "source_ids": [
+        "hand",
+        "patent"
+      ],
+      "stage": "Later subsystem / patented design"
+    },
+    {
+      "title": "Gen 3 and manufacturing · 2026",
+      "text": "The Q4 2025 deck sets out Gen 3 plans. The Q3 2026 production statement does not provide a complete versioned technical specification or count delivered robots.",
+      "source_ids": [
+        "q425",
+        "q326"
+      ],
+      "stage": "Roadmap and production claim"
+    }
+  ],
+  "evidence": [
+    {
+      "title": "Sorting battery cells",
+      "text": "The May 2024 factory video contains cylindrical-cell handling and walking. Its AUTONOMOUS labels are Tesla’s attribution. Some sequences are shown at 20X; playback speed is not measured cycle time.",
+      "source_ids": [
+        "cells"
+      ],
+      "stage": "Manufacturer demonstration"
+    },
+    {
+      "title": "Navigation and docking",
+      "text": "The October 2024 update shows navigation, handling and docking in selected conditions. A video alone does not provide intervention rate, fleet uptime or performance in a new site.",
+      "source_ids": [
+        "nav"
+      ],
+      "stage": "Manufacturer demonstration"
+    },
+    {
+      "title": "Shirt folding and the later hand",
+      "text": "Musk states that the shirt-folding clip was not autonomous. Kovac explicitly describes the later hand demonstration as teleoperated. Those disclosures apply to those demonstrations; other tasks need their own autonomy evidence.",
+      "source_ids": [
+        "fold",
+        "hand"
+      ],
+      "stage": "Explicit human involvement"
+    },
+    {
+      "title": "Internal learning environments",
+      "text": "Tesla describes training-data collection and Optimus Academy. Internal trials can support development without establishing a paid external deployment or general availability.",
+      "source_ids": [
+        "q226"
+      ],
+      "stage": "Manufacturer-reported development"
+    }
+  ],
+  "manufacturing": [
+    {
+      "title": "Fremont",
+      "text": "Q3 2026: Tesla reports the start of production and classifies California Optimus as Early Ramp. The deck’s claim that its process suits a commercial product is Tesla’s assessment.",
+      "source_ids": [
+        "q326"
+      ],
+      "stage": "Reported production start"
+    },
+    {
+      "title": "Texas",
+      "text": "Q3 2026: Optimus is listed as Construction. Earlier annual line targets must keep their future tense and factory scope.",
+      "source_ids": [
+        "q126",
+        "q326"
+      ],
+      "stage": "Construction / future capacity"
+    },
+    {
+      "title": "Price, cost and availability",
+      "text": "The November 2025 production-cost ambition concerns scale. It is not a retail quotation, lease offer, delivery commitment or measured total cost of ownership.",
+      "source_ids": [
+        "pilot"
+      ],
+      "stage": "Cost ambition"
+    }
+  ],
+  "compute": [
+    {
+      "title": "Training infrastructure",
+      "text": "The Q3 2026 deck places Cortex 1 and Cortex 2 in a shared SI infrastructure section supporting vehicle and humanoid autonomy. Megawatts describe infrastructure scale, not robot task throughput or a dedicated Optimus GPU count.",
+      "source_ids": [
+        "q326"
+      ],
+      "icon": "training"
+    },
+    {
+      "title": "Onboard inference",
+      "text": "The 2022 presentation connects early Optimus engineering with vehicle inference hardware. The current corporate chip overview remains vehicle-specific. Establish the exact robot generation before attributing a chip, memory size or inference rate.",
+      "source_ids": [
+        "ai22",
+        "si"
+      ],
+      "icon": "integration"
+    },
+    {
+      "title": "Evaluation and simulation",
+      "text": "Tesla describes vehicle evaluation and simulation infrastructure. The reviewed sources do not establish a publicly reusable Optimus simulator, model release, training dataset or open robot SDK.",
+      "source_ids": [
+        "si",
+        "q226"
+      ],
+      "icon": "workstation"
+    }
+  ],
+  "comparison": [
+    {
+      "topic": "Product focus",
+      "tesla": "Developing an integrated humanoid product and its manufacturing process.",
+      "nvidia": "Supplying development tools, models and computing across different robot makers.",
+      "source_ids": [
+        "plan",
+        "ai22"
+      ]
+    },
+    {
+      "topic": "What a project can evaluate",
+      "tesla": "The exact robot configuration and a documented access, pilot or purchase offer, when provided.",
+      "nvidia": "Release-specific tools, modules, compatibility and integration work.",
+      "source_ids": [
+        "gen2",
+        "q425"
+      ]
+    },
+    {
+      "topic": "Evidence that matters",
+      "tesla": "Task outcomes, human support, manufacturing output, support terms and operating cost.",
+      "nvidia": "Working adoption of each tool or module, followed by physical results in the complete system.",
+      "source_ids": [
+        "cells",
+        "q326"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "objective": "Understand Optimus",
+      "start": "Read the version-specific robot profile and the sourced programme history.",
+      "check": "Keep concept targets, later hands, demonstrations and production statements separate."
+    },
+    {
+      "objective": "Assess a factory pilot",
+      "start": "Define one task and ask for evidence from the intended robot configuration.",
+      "check": "Acceptance rate, full-shift throughput, interventions, resets, safety assessment and service coverage."
+    },
+    {
+      "objective": "Explore a supplier opportunity",
+      "start": "Identify a documented subsystem requirement and qualification route.",
+      "check": "A patent, hiring post or editorial reuse claim does not establish an open purchase order or approved supplier."
+    },
+    {
+      "objective": "Follow the business",
+      "start": "Track manufacturing disclosures and named customer operations against their earlier plans.",
+      "check": "Separate group-wide investment and compute from Optimus economics; future volumes do not value the business by themselves."
+    }
+  ],
+  "editorial": {
+    "thesis": "Our coverage has moved from the promise of a general-purpose humanoid towards the constraints that determine its usefulness: dexterity, data, repeatable manufacturing and operation. The corporate thesis remains conditional on measurable task outcomes and a viable delivery model.",
+    "scope": "Selected published editions with an explicit Optimus or Tesla Bot mention in their archived article or news text. This is a reading register, not a count of deployments, an endorsement of every historical claim or a guarantee of complete archive coverage.",
+    "coverage": [
+      {
+        "title": "¿Por qué ahora? así entraron los LLM en el cerebro de los robots",
+        "date": "2025-01-07",
+        "url": "https://www.integrarobot.com/p/por-que-ahora-asi-entraron-los-llm",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Lo que sabemos hasta ahora del robot Optimus de Tesla",
+        "date": "2025-01-15",
+        "url": "https://www.integrarobot.com/p/lo-que-sabemos-hasta-ahora-del-robot",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Estado del arte de la robótica humanoide en 2025",
+        "date": "2025-01-29",
+        "url": "https://www.integrarobot.com/p/estado-del-arte-de-la-robotica-humanoide",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "10 000 millones de robots",
+        "date": "2025-02-05",
+        "url": "https://www.integrarobot.com/p/10-000-millones-de-robots",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🛒 ¿Dónde se venden los robots humanoides?",
+        "date": "2025-02-12",
+        "url": "https://www.integrarobot.com/p/donde-se-venden-los-robots-humanoides",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Necesitamos Agentes Inteligentes para tener Robots Humanoides",
+        "date": "2025-02-19",
+        "url": "https://www.integrarobot.com/p/necesitamos-agentes-inteligentes",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Las capacidades de los robots humanoides",
+        "date": "2025-02-26",
+        "url": "https://www.integrarobot.com/p/las-capacidades-de-los-robots-humanoides",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🖐️ ¿Por qué es tan importante la mano del robot?",
+        "date": "2025-04-09",
+        "url": "https://www.integrarobot.com/p/por-que-es-tan-importante-la-mano",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🦾 El brazo robótico",
+        "date": "2025-04-30",
+        "url": "https://www.integrarobot.com/p/el-brazo-robotico",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "El momento ChatGPT de la robótica",
+        "date": "2025-05-21",
+        "url": "https://www.integrarobot.com/p/el-momento-chatgpt-de-la-robotica",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "🏭 ¿Cómo se fabrican los robots?",
+        "date": "2025-06-04",
+        "url": "https://www.integrarobot.com/p/como-se-fabrican-los-robots",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "Why Humaniod?",
+        "date": "2025-07-02",
+        "url": "https://www.integrarobot.com/p/why-humaniod",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "🔍 Los 10 Robots Humanoides que sigo más de cerca",
+        "date": "2025-07-23",
+        "url": "https://www.integrarobot.com/p/los-10-robots-humanoides-que-sigo",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Estaba equivocado con los robots chinos",
+        "date": "2025-09-03",
+        "url": "https://www.integrarobot.com/p/estaba-equivocado-con-los-robots",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "🏭 ¿Qué se necesita para escalar la fabricación de los robots humanoides?",
+        "date": "2025-09-17",
+        "url": "https://www.integrarobot.com/p/que-se-necesita-para-escalar-la-fabricacion",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La verdadera lección amarga para la robótica",
+        "date": "2025-10-08",
+        "url": "https://www.integrarobot.com/p/la-verdadera-leccion-amarga-para",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "La combinación de robótica e Impresión 3D traerá una explosión de la productividad ⚙️",
+        "date": "2025-12-03",
+        "url": "https://www.integrarobot.com/p/la-combinacion-de-robotica-e-impresion",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La semana que viene tenemos curso de Robots Humanoides",
+        "date": "2025-12-10",
+        "url": "https://www.integrarobot.com/p/la-semana-que-viene-tenemos-curso",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Cómo invertir en IA Física",
+        "date": "2026-01-14",
+        "url": "https://www.integrarobot.com/p/como-invertir-en-ia-fisica",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Robots que salvan vidas",
+        "date": "2026-01-21",
+        "url": "https://www.integrarobot.com/p/robots-que-salvan-vidas",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Tesla dejará de fabricar coches para fabricar robots",
+        "date": "2026-02-11",
+        "url": "https://www.integrarobot.com/p/tesla-dejara-de-fabricar-coches-para",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "En 2 años Optimus podría comenzar la transformación del mundo",
+        "date": "2026-02-16",
+        "url": "https://www.integrarobot.com/p/en-2-anos-optimus-podria-comenzar",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Nuevo curso de robótica e IA Física",
+        "date": "2026-04-08",
+        "url": "https://www.integrarobot.com/p/nuevo-curso-en-directo-de-robotica",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Lo que la nueva mano de Optimus puede enseñarnos 🖐️",
+        "date": "2026-04-22",
+        "url": "https://www.integrarobot.com/p/lo-que-la-nueva-mano-de-optimus-puede",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "El mejor momento para aprender robótica",
+        "date": "2026-05-06",
+        "url": "https://www.integrarobot.com/p/el-mejor-momento-para-aprender-robotica",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Datos para entrenar robots, el resurgir de la ciencia de datos",
+        "date": "2026-06-10",
+        "url": "https://www.integrarobot.com/p/datos-para-entrenar-robots-el-resurgir",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "¿Cómo se ponen a prueba los robots?",
+        "date": "2026-06-24",
+        "url": "https://www.integrarobot.com/p/como-se-ponen-a-prueba-los-robots",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La salida a bolsa de las startups de robótica",
+        "date": "2026-07-01",
+        "url": "https://www.integrarobot.com/p/la-salida-a-bolsa-de-las-startups",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "La transición de los robots camareros a los humanoides",
+        "date": "2026-07-08",
+        "url": "https://www.integrarobot.com/p/la-transicion-de-los-robots-camareros",
+        "body": true,
+        "news": true
+      },
+      {
+        "title": "La apuesta de China por la robótica puede convertirla en la mayor potencia mundial",
+        "date": "2026-09-02",
+        "url": "https://www.integrarobot.com/p/la-apuesta-de-china-por-la-robotica",
+        "body": false,
+        "news": true
+      },
+      {
+        "title": "Toda empresa industrial se convertirá en una empresa de robótica",
+        "date": "2026-09-09",
+        "url": "https://www.integrarobot.com/p/toda-empresa-industrial-se-convertira",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "Busco patrocinadores para la Guía de Robots Humanoides",
+        "date": "2026-09-23",
+        "url": "https://www.integrarobot.com/p/busco-patrocinadores-para-la-guia",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "¿Por qué es importante que el Tesla Roadster use los actuadores de Optimus?",
+        "date": "2026-10-21",
+        "url": "https://www.integrarobot.com/p/por-que-es-importante-que-el-tesla",
+        "body": true,
+        "news": false
+      },
+      {
+        "title": "La robótica es vocacional",
+        "date": "2026-10-28",
+        "url": "https://www.integrarobot.com/p/la-robotica-es-vocacional",
+        "body": false,
+        "news": true
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2025-01-15",
+        "title": "Starting with the engineering questions",
+        "url": "https://www.integrarobot.com/p/lo-que-sabemos-hasta-ahora-del-robot",
+        "text": "The early dossier frames Optimus around useful work, development constraints and Tesla’s manufacturing ambitions."
+      },
+      {
+        "date": "2025-04-09",
+        "title": "The hand as a system bottleneck",
+        "url": "https://www.integrarobot.com/p/por-que-es-tan-importante-la-mano",
+        "text": "Dexterity depends on mechanics, sensing and control together. A convincing gesture still needs a repeatable task test."
+      },
+      {
+        "date": "2025-09-17",
+        "title": "From prototype to repeatable manufacturing",
+        "url": "https://www.integrarobot.com/p/que-se-necesita-para-escalar-la-fabricacion",
+        "text": "Factory scale becomes a separate question from whether a prototype can perform a task."
+      },
+      {
+        "date": "2026-02-11",
+        "title": "The proposed shift towards robotics",
+        "url": "https://www.integrarobot.com/p/tesla-dejara-de-fabricar-coches-para",
+        "text": "An editorial interpretation of Tesla’s strategy. The headline does not establish that the company has stopped making vehicles."
+      },
+      {
+        "date": "2026-04-22",
+        "title": "Read a hand patent at the right level",
+        "url": "https://www.integrarobot.com/p/lo-que-la-nueva-mano-de-optimus-puede",
+        "text": "A mechanical design can explain an engineering direction. Installation, component life and delivered task performance require other evidence."
+      },
+      {
+        "date": "2026-06-10",
+        "title": "The data needed for useful behaviour",
+        "url": "https://www.integrarobot.com/p/datos-para-entrenar-robots-el-resurgir",
+        "text": "Human observations, robot actions and useful task outcomes need different collection and evaluation methods."
+      },
+      {
+        "date": "2026-10-21",
+        "title": "Possible reuse across Tesla products",
+        "url": "https://www.integrarobot.com/p/por-que-es-importante-que-el-tesla",
+        "text": "Our analysis considers reuse of Optimus actuator engineering in Roadster. This remains an editorial claim here, without independent component or supply-chain verification."
+      }
+    ]
+  },
+  "limits": [
+    "The reviewed public sources do not establish sustained throughput, accepted-task success or human-assistance demand across a customer fleet.",
+    "An official demonstration establishes what the provider chose to show. It does not independently verify every autonomy, safety or reliability claim.",
+    "No current commercial quotation, standard delivery contract or confirmed general ordering route is established by this review.",
+    "Factories and vehicle AI may provide useful engineering capabilities. Their transfer to humanoid manipulation is a hypothesis to test, not a measured advantage over every competitor.",
+    "Patent claims, degrees of freedom and actuator counts are different quantities. Component design and installed product configuration need separate evidence.",
+    "Claims linking Optimus engineering to other Tesla products remain attributed to the editorial source unless a primary component-level source is linked."
+  ],
+  "watch": [
+    "A complete, dated technical specification for the production configuration and the hardware differences from Gen 2.",
+    "Reported conforming production and deliveries over a defined period, separated by factory and model.",
+    "Named external operations with task, shift duration, failure and intervention data, plus a clear commercial relationship.",
+    "Available purchase, pilot or service terms that identify responsibility for integration, maintenance, safety and support.",
+    "Comparable cost per accepted task, including human assistance, rework, charging, downtime and maintenance."
+  ],
+  "review_scope": "Reviewed 7 December 2026. Corporate reports and original demonstrations establish source provenance and stated scope. Our assessment and project questions are editorial inferences. This research map does not certify performance, establish availability or replace a site-specific acceptance test."
+}

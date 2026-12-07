@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261207-1122-company-search-results",
+  "tarea": "Incorporar la ficha principal de Companies al primer resultado real al buscar una empresa",
+  "origen": "Javier: la ficha seguía sin aparecer en los resultados de la búsqueda de NVIDIA",
+  "fecha": "2026-12-07T11:22:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "La búsqueda de HTTP y MCP integra las 700 páginas públicas de empresas antes del orden, filtros, contadores y paginación, sin duplicar identidades.",
+    "La aplicación presenta una sola lista de resultados y elimina el bloque separado de la primera corrección."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Búsqueda de NVIDIA",
+      "url": "https://whyhumanoid.com/app/#search?q=nvidia"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/657"
+    }
+  ],
+  "despliegue": [
+    "PR657, merge a889e1fc183ed32b2b532ed119ed1ac1cf9f3352; CI47796500358 y Pages47798759774 correctos.",
+    "TEST5955b9f6-6efa-4be0-87ab-ba0d1d0767b4 verificado antes de producción9ff4dee5-4ae2-497a-8493-28aaa5931ec0. Runtime, conexiones, variables y secretos conservados."
+  ],
+  "verificaciones": [
+    "28 controles reales de producción a 320, 390, 768 y 1440 píxeles: Companies primero, seis nombres o tickers correctos y filtro Companies utilizable.",
+    "NVIDIA: 406 resultados, Companies primero y enlace a /companies/nvidia/. HTTP, MCP oficial y conector contrastados; filtros y paginación sin duplicados. Snapshot público y aplicación iguales al código revisado.",
+    "Pruebas de ambos permisos con datos sintéticos; cliente web anterior comprobado contra TEST a cuatro anchos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta corrección.",
+  "corrige": "WH-20261207-1036-company-search-main-profile"
+}
