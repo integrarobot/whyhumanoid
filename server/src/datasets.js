@@ -19,6 +19,7 @@ import { DATASET_ACCESS, OPEN_COMPONENT_DATASETS, PREVIEW_ROWS, categoryOfDatase
 import { COMPONENT_FACETS } from './access/fields.js';
 import { DEPLOYMENT_HEADERS } from './deployments/records.js';
 import { UPDATES_TAB, UPDATE_HEADERS } from './deployments/updates.js';
+import { SCOPE_TAB, SCOPE_HEADERS } from './deployments/scope.js';
 
 // Access comes from the central access matrix (server/src/access/matrix.js, 23 Nov 2026), never from this file.
 export { PREVIEW_ROWS };
@@ -384,6 +385,24 @@ export const DATASETS = [
     internalRow: (d) => d.review_state !== 'reviewed',
     search: false,
     publicSnapshot: 'data/deployments/updates.json',
+  },
+  {
+    // Optional tab (7 Dec 2026, WH-PD3-20261207, ops/deployments/scope-contract.md): the reviewed operational scope of
+    // a case, one atomic row per step, each citing existing records of the case. Subscriber-only in full (fields.js),
+    // never searched, never exported to data/. Only reviewed rows are customer rows.
+    id: 'deployment-scope',
+    tab: SCOPE_TAB,
+    optional: true,
+    title: 'Deployments: operational scope',
+    description: 'Reviewed operational scope of deployment cases: which steps of the job the sources attribute to the robot, to people or leave open, with record references and limitations.',
+    kind: 'table',
+    headers: SCOPE_HEADERS,
+    fields: SCOPE_HEADERS,
+    idFields: ['scope_id'],
+    internalRow: (d) => d.review_state !== 'reviewed',
+    search: false,
+    // Never written to data/: no row of it is public (fields.js), and its count stays with the API.
+    staticExport: false,
   },
   {
     id: 'other-robots',

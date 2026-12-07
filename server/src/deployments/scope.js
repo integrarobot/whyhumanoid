@@ -25,6 +25,14 @@ export const SCOPE_ELEMENTS = Object.freeze({
 export const SCOPE_RESPONSIBILITY = Object.freeze({ robot: 'Robot, as the source states it', human: 'People (retained work)', shared: 'Robot with human assistance', unknown: 'Not established by the source' });
 export const SCOPE_ATTRIBUTION = Object.freeze({ manufacturer: 'Robot manufacturer', customer: 'Customer or site operator', integrator: 'Integrator or service provider', third_party: 'Independent third party', media: 'Media report', not_stated: 'Speaker not stated' });
 export const SCOPE_REVIEW = Object.freeze(['draft', 'reviewed', 'withdrawn']);
+// The reader state of a step. "stated" is a source statement, attributed; never a verification or a green light.
+export const SCOPE_STATUS = Object.freeze({
+  not_documented: 'Not documented: no reviewed source row for this step',
+  not_established: 'Not established: the reviewed sources leave the responsibility open',
+  partly_established: 'Partly established: one source attribution, other reviewed sources leave it open',
+  differing_statements: 'Differing statements: reviewed sources attribute this step differently',
+  stated: 'Stated by the cited source (attributed, not verified)',
+});
 // The steps every end-to-end job has; one without a reviewed row is shown as not documented.
 export const SCOPE_EXPECTED = Object.freeze(['input', 'preparation', 'robot_subtask', 'output_check', 'exception', 'supervision', 'recovery']);
 const ID = /^dos_[0-9a-f]{12}$/;
@@ -32,7 +40,7 @@ const DEP = /^dep_[a-z0-9_]+$/;
 const REC = /^rec_[a-z0-9_]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const httpsUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && !/(^|\.)(docs|drive)\.google\.com$/.test(u.hostname); } catch { return false; } };
-const validDate = (s) => DATE.test(s) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;
+const validDate = (s) => { if (typeof s !== 'string' || !DATE.test(s)) return false; const t = Date.parse(s + 'T00:00:00Z'); return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === s; };
 const text = (v, max) => typeof v === 'string' && v.trim() !== '' && v.length <= max && !/[<>\u0000-\u0008]/.test(v);
 const clean = (v) => (v === undefined || v === null ? '' : String(v).trim());
 
@@ -93,7 +101,12 @@ export function scopeView(deploymentId, rows) {
     reviewed: reviewed.length > 0,
     steps: steps.map((s) => {
       const entries = reviewed.filter((r) => r.element === s).map((r) => ({ scope_id: r.scope_id, responsibility: r.responsibility, responsibility_label: SCOPE_RESPONSIBILITY[r.responsibility], statement: r.statement, conditions: r.conditions || null, attribution: r.attribution, attribution_label: SCOPE_ATTRIBUTION[r.attribution], record_ids: r.record_ids, source_url: r.source_url, source_locator: r.source_locator, limitations: r.limitations, reviewed_on: r.reviewed_on }));
-      return { element: s, label: SCOPE_ELEMENTS[s], status: entries.length ? 'documented' : 'not_documented', entries };
+      // Review is not completeness: a step whose reviewed rows all leave responsibility unknown is "not established";
+      // rows that attribute it differently are "differing statements", each kept with its attribution.
+      const kinds = [...new Set(entries.map((e) => e.responsibility))];
+      const known = kinds.filter((k) => k !== 'unknown');
+      const status = !entries.length ? 'not_documented' : !known.length ? 'not_established' : known.length > 1 ? 'differing_statements' : kinds.length > 1 ? 'partly_established' : 'stated';
+      return { element: s, label: SCOPE_ELEMENTS[s], status, status_label: SCOPE_STATUS[status], responsibility: known.length === 1 ? known[0] : null, entries };
     }),
     note: 'Statements as their sources make them, attributed, not verified facts. A robot doing one step is not proof of an unattended shift or of the whole process. Steps without a reviewed row are not documented, which is not evidence that people or the robot do them.',
   };
