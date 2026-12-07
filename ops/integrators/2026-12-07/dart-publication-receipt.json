@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-12-07T06:11:17.541914+00:00",
+  "publication_status": "published_verified",
+  "scope": {
+    "humanoid_demonstrations": 1,
+    "quadruped_provider_project_references": 2,
+    "new_operating_deployments": 0
+  },
+  "pr": "https://github.com/integrarobot/whyhumanoid/pull/632",
+  "merge_sha": "1c3dbc42413479172a2dd1fb230255acc545f944",
+  "ci_run": "https://github.com/integrarobot/whyhumanoid/actions/runs/47759846436",
+  "ci_result": "success",
+  "pages_run": "https://github.com/integrarobot/whyhumanoid/actions/runs/47761343005",
+  "pages_result": "success",
+  "master_approved_values": 56,
+  "final_project_row": 26,
+  "concurrent_projects_preserved": true,
+  "raw_api_snapshot": "2026-12-07T05:53:18.000Z",
+  "raw_api_compared_fields": 26,
+  "raw_api_differences": 0,
+  "integrators_mcp_snapshot": "2026-12-07T05:54:37Z",
+  "other_robots_mcp_content_sha256": "b7ecd9132e95effe3360f937c24b755f92f83ab592aa5ee097bec5b135759c0a",
+  "tracker_companies": 58,
+  "tracker_human_companies": 7,
+  "tracker_events": 146,
+  "private_correspondence_excluded": true
+}
