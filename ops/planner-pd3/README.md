@@ -138,6 +138,10 @@ A source without a unit is refused rather than promoted; a mismatched unit is re
 - Deployments case view: the operational scope for subscribers; for others, that it exists and the free comparison link.
 - The editor sends back, as stored, any field it does not draw, so an edit never drops one. Operator release forms skip the new field kinds.
 
+## Preservation of deployed behaviour
+
+A release preflight against the active Worker sources (TEST `cd5b83e7cc`, production `1a046d2a89`; their `server/src`, `server/public` and `app` trees are identical) found one deployed compatibility hunk that `main` and this branch lacked: the Software directory section heading "Robotics research and industrial software" in `server/src/datasets.js` and its regression `server/test/directory-section.test.js`. Both are restored exactly as deployed, so shipping PD3 does not remove them. No other non-PD3 runtime difference was found. Software data, snapshots and imports are unchanged.
+
 ## Checks
 
 - `node --no-warnings --test server/test/planner-pd3.test.js` (12 tests) and the full `npm test` in `server/`.

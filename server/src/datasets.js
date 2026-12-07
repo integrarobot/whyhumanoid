@@ -267,7 +267,7 @@ export const DATASETS = [
     canonical: true,
     properNames: ['Unitree'],
     // Reviewed against the workbook on 25 Nov 2026 (rows 77-78 and 116-117 of the software column).
-    sectionHeadings: ['SOFTWARE FOR UNITREE', 'SIMULATORS'],
+    sectionHeadings: ['SOFTWARE FOR UNITREE', 'SIMULATORS', 'Robotics research and industrial software'],
     repeatedHeaders: [{ name: 'SOFTWARE' }, { name: 'SIMULATOR' }],
     idPrefix: 'sw',
     naturalKey: directoryKey,
