@@ -331,7 +331,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   }
 
   // Watchlists (WH-WATCHLISTS-20261207): private list tools only for a connection with explicit watchlist access.
-  await registerWatchlistTools(server, { db, account, now, scope: contentScope ? await contentScope(account) : scope });
+  await registerWatchlistTools(server, { db, account, now, fetchPublic, scope: contentScope ? await contentScope(account) : scope });
 
   await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
 

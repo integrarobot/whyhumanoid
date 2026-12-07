@@ -1009,7 +1009,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
 
     // ---- Watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/): account-owned lists and change summaries. Content
     // follows the one catalogue access decision; an OAuth connection reads full detail only with catalogue:read.
-    ...watchlistRoutes({ db, requireAuth, requireSession, contentScope }),
+    ...watchlistRoutes({ db, requireAuth, requireSession, contentScope, fetchPublic }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.

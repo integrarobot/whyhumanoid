@@ -1308,7 +1308,8 @@
   // #watchlists: the account's lists and the form to create one. #watchlists/<id>: one list, with its changes since the
   // last explicit review (default) or its history. Choices come from the server's target lists, never typed ids. Reading
   // never marks anything reviewed; only the review button does, with the token of the page on screen.
-  const WL_TYPES = [['company', 'Company'], ['robot', 'Robot model'], ['deployment', 'Deployment case'], ['sector', 'Sector'], ['task_category', 'Task category'], ['country', 'Deployment country']];
+  const WL_TYPES = [['company', 'Company'], ['robot', 'Robot model'], ['deployment', 'Deployment case'], ['sector', 'Sector'], ['task_category', 'Task category'], ['country', 'Deployment country'], ['benchmark', 'Benchmark'], ['benchmark_protocol', 'Benchmark protocol'], ['evaluated_configuration', 'Evaluated configuration'], ['evaluation_task', 'Benchmark task']];
+  const WL_BENCH = new Set(['benchmark', 'benchmark_protocol', 'evaluated_configuration', 'evaluation_task']);
   const WL_TYPE = Object.fromEntries(WL_TYPES);
   const WL_ERR = {
     unsupported_predicate: 'That kind of criterion is not supported. Regions are not accepted: choose countries one by one.',
@@ -1323,6 +1324,8 @@
     watchlist_not_found: 'This watchlist does not exist or belongs to another account.',
     watchlists_unavailable: 'Watchlists are not available right now. Please try again later.',
     identity_index_unavailable: 'Companies and robot models cannot be listed right now. Other kinds of criteria still work.',
+    incompatible_criteria: '“All of these” cannot mix Deployments criteria with benchmark criteria: no single update is both. Choose “Any of these”, or make two lists.',
+    benchmark_evidence_unavailable: 'Benchmark evidence cannot be read right now, so this list shows nothing rather than an incomplete summary. Please try again later.',
   };
   const wlError = (d, fallback) => WL_ERR[d?.error] || fallback;
   const WL = { draft: null };
@@ -1338,7 +1341,7 @@
     const t = claim('Watchlists');
     if (!state.session) {
       loaded();
-      panel.innerHTML = '<h2 id="db-title">Watchlists</h2><p>Sign in to follow companies, robot models, deployment cases, sectors, task categories or countries, and to see what Why Humanoid? has published about them since you last looked.</p><p><button class="btn" type="button" id="wl-signin">Sign in</button></p>';
+      panel.innerHTML = '<h2 id="db-title">Watchlists</h2><p>Sign in to follow companies, robot models, deployment cases, sectors, task categories, countries, benchmarks, protocols, evaluated configurations or benchmark tasks, and to see what Why Humanoid? has published about them since you last looked.</p><p><button class="btn" type="button" id="wl-signin">Sign in</button></p>';
       $('wl-signin').addEventListener('click', () => $('nav-signin')?.click());
       return;
     }
@@ -1349,10 +1352,10 @@
     if (r.status !== 200) { panel.innerHTML = `<h2 id="db-title">Watchlists</h2><p class="db-empty" role="alert">${esc(wlError(r.data, 'Your watchlists could not be loaded. Please try again.'))}</p>`; return; }
     const lists = r.data.watchlists;
     const cov = r.data.coverage;
-    const intro = `<p>Follow the deployment cases you care about. A watchlist shows the reviewed case-history updates Why Humanoid? publishes that match it, with their sources and dates, and keeps track of what you have already reviewed. Your agents can use the same lists if you allow them under <a href="#keys">Agent access</a>.</p>` +
+    const intro = `<p>Follow the deployment cases and benchmark evidence you care about. A watchlist shows the reviewed case-history updates and benchmark evidence changes Why Humanoid? publishes that match it, with their sources and dates, and keeps track of what you have already reviewed. Your agents can use the same lists if you allow them under <a href="#keys">Agent access</a>.</p>` +
       `<details class="wl-cov"><summary>What is covered</summary><p>${esc(cov.tracked)}</p><p>${esc(cov.not_tracked)}</p><p>${esc(cov.scope_note)}</p><p>${esc(r.data.policy.baseline)}</p></details>`;
     const rows = lists.length
-      ? `<ul class="wl-lists">${lists.map((l) => `<li><a class="wl-name" href="#watchlists/${esc(l.id)}">${esc(l.name)}</a><span class="wl-new${l.counts.since_review ? ' on' : ''}">${l.counts.since_review ? `${l.counts.since_review} new` : 'Nothing new'}</span><p class="lbl">${wlCriteriaText(l)}</p><p class="lbl">${l.counts.matched} matching update${l.counts.matched === 1 ? '' : 's'} in history${l.review.reviewed_at ? ` · last reviewed ${esc(day(Date.parse(l.review.reviewed_at) / 1000))}` : ' · not reviewed yet'}</p></li>`).join('')}</ul>`
+      ? `<ul class="wl-lists">${lists.map((l) => `<li><a class="wl-name" href="#watchlists/${esc(l.id)}">${esc(l.name)}</a><span class="wl-new${l.counts.since_review ? ' on' : ''}">${l.counts.unavailable ? 'Not available now' : l.counts.since_review ? `${l.counts.since_review} new` : 'Nothing new'}</span><p class="lbl">${wlCriteriaText(l)}</p><p class="lbl">${l.counts.unavailable ? 'Benchmark evidence cannot be read right now' : `${l.counts.matched} matching update${l.counts.matched === 1 ? '' : 's'} in history`}${l.review.reviewed_at ? ` · last reviewed ${esc(day(Date.parse(l.review.reviewed_at) / 1000))}` : ' · not reviewed yet'}</p></li>`).join('')}</ul>`
       : '<div class="wl-empty"><p><b>You have no watchlists yet.</b> Start with a company, a robot model or a case you want to follow. You can add more criteria later.</p></div>';
     panel.innerHTML = `<h2 id="db-title">Watchlists</h2>${intro}<h3>Your lists <span class="lbl">(${lists.length} of ${r.data.limit})</span></h3>${rows}` +
       (lists.length < r.data.limit ? `<h3 id="wl-new-h">Create a watchlist</h3>${wlForm({ name: '', match: 'any', criteria: [] }, 'create')}` : `<p>${esc(WL_ERR.watchlist_limit_reached)}</p>`);
@@ -1373,7 +1376,7 @@
       `<p class="lbl" id="wl-chosen-h">Following</p><ul class="wl-chosen" id="wl-chosen" aria-labelledby="wl-chosen-h"></ul></fieldset>` +
       `<fieldset class="wl-match"><legend>Match rule</legend>` +
       `<label><input type="radio" name="wl-match" value="any"${draft.match !== 'all' ? ' checked' : ''}> <span>Any of these (at least one matches)</span></label>` +
-      `<label><input type="radio" name="wl-match" value="all"${draft.match === 'all' ? ' checked' : ''}> <span>All of these (every one matches the same update)</span></label></fieldset>` +
+      `<label><input type="radio" name="wl-match" value="all"${draft.match === 'all' ? ' checked' : ''}> <span>All of these (every one matches the same update; Deployments and benchmark criteria cannot be combined this way)</span></label></fieldset>` +
       (mode === 'edit' ? `<p class="lbl">${esc('Changing what a list follows keeps your review point: matching updates published after your last review appear as new; earlier ones stay in history. A new name changes nothing else.')}</p>` : '<p class="lbl">Updates already published become history; only later ones appear as new.</p>') +
       `<div class="row wl-act"><button class="btn" type="submit">${mode === 'create' ? 'Create watchlist' : 'Save changes'}</button>${mode === 'edit' ? ' <button class="btn ghost" type="button" id="wl-cancel">Cancel</button>' : ''}</div>` +
       `<p id="wl-form-msg" role="status"></p></form>`;
@@ -1401,7 +1404,7 @@
     const hits = r.data.targets;
     box.innerHTML = hits.length
       ? hits.map((h) => `<li><button type="button" class="wl-add" data-v="${esc(h.id)}" data-l="${esc(h.name)}"${chosen.has(`${type}|${h.id}`) ? ' disabled aria-disabled="true"' : ''}>${esc(h.name)}${chosen.has(`${type}|${h.id}`) ? ' <span class="lbl">(added)</span>' : ''}</button></li>`).join('') + (r.data.total > hits.length ? `<li class="lbl">${r.data.total - hits.length} more: type to narrow the list.</li>` : '')
-      : `<li class="lbl">No ${esc(WL_TYPE[type].toLowerCase())} matches${q ? ` “${esc(q)}”` : ''} in the published Deployments data.</li>`;
+      : `<li class="lbl">No ${esc(WL_TYPE[type].toLowerCase())} matches${q ? ` “${esc(q)}”` : ''} in the published ${WL_BENCH.has(type) ? 'benchmark evidence' : 'Deployments data'}.</li>`;
     box.querySelectorAll('.wl-add').forEach((b) => b.addEventListener('click', () => {
       if (WL.draft.criteria.length >= 25) { $('wl-form-msg').textContent = WL_ERR.invalid_criteria; return; }
       WL.draft.criteria.push({ type, value: b.dataset.v, label: b.dataset.l });
@@ -1472,7 +1475,8 @@
       $('wl-name').focus();
       return;
     }
-    const tabs = `<div class="wl-tabs" role="group" aria-label="Which changes to show"><button type="button" class="btn${view === 'since_review' ? '' : ' ghost'}" data-view="since_review" aria-pressed="${view === 'since_review'}">New since your last review (${list.counts.since_review})</button><button type="button" class="btn${view === 'history' ? '' : ' ghost'}" data-view="history" aria-pressed="${view === 'history'}">History (${list.counts.matched})</button></div>`;
+    const n = (x) => (x === null || x === undefined ? '?' : x);
+    const tabs = `<div class="wl-tabs" role="group" aria-label="Which changes to show"><button type="button" class="btn${view === 'since_review' ? '' : ' ghost'}" data-view="since_review" aria-pressed="${view === 'since_review'}">New since your last review (${n(list.counts.since_review)})</button><button type="button" class="btn${view === 'history' ? '' : ' ghost'}" data-view="history" aria-pressed="${view === 'history'}">History (${n(list.counts.matched)})</button></div>`;
     let body = '';
     if (c.status !== 200) body = `<p class="db-empty" role="alert">${esc(wlError(c.data, 'The changes could not be loaded. Please try again.'))}</p>`;
     else {
@@ -1536,7 +1540,28 @@
     return Number.isNaN(t) ? s : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   }
 
+  // A benchmark evidence change (public data): what changed, observations as reported, measured changes with limits.
+  function wlBenchItem(i) {
+    const flags = [i.new_since_review ? '<span class="wl-flag new">New</span>' : '', i.correction ? '<span class="wl-flag">Correction</span>' : '', i.regressive ? '<span class="wl-flag warn">Evidence withdrawn</span>' : '', i.window_match === 'partial' ? '<span class="wl-flag">Partly in the date window</span>' : ''].join('');
+    const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
+    const pub = i.origin === 'historical_backfill' ? 'Published before change tracking began (history, not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
+    const why = i.matched_because.map((m) => `${esc(WL_TYPE[m.type] || m.type)}: ${esc(m.label || m.value)}`).join('; ');
+    const val = (o) => (o.value === null ? 'not reported' : `${o.value}${o.n_evals && /success/i.test(o.metric || '') ? ` of ${o.n_evals}` : ''} ${o.unit}`);
+    const obs = i.observations.map((o) => `<li>${esc(o.model)}${o.model_configuration ? ` (${esc(o.model_configuration)})` : ''} · ${esc(o.task_scope || o.track || '')} · ${esc(o.metric)}: <b>${esc(val(o))}</b> ${o.source_url ? link(o.source_url, 'source') : ''}${o.result_date ? ` <span class="lbl">${esc(wlDate(o.result_date))}${o.date_meaning ? `, ${esc(o.date_meaning)}` : ''}</span>` : ''}</li>`).join('');
+    const mv = { improved: 'better in the source’s stated direction', declined: 'worse in the source’s stated direction', unchanged: 'unchanged', not_ordered: 'not ordered' };
+    const measured = i.measured_changes.map((m) => `<li>${esc(String(m.before.value))} → ${esc(String(m.after.value))} ${esc(m.after.unit)}: ${esc(mv[m.movement] || m.movement)}${m.limits?.length ? ` <span class="lbl">${esc(m.limits.join(' '))}</span>` : ''}</li>`).join('');
+    return `<li class="wl-item"><h4 tabindex="-1">${esc(i.benchmark_name)}</h4><p class="wl-flags">${flags}<span class="wl-flag">${esc(i.change_class.label)}</span></p>` +
+      `<p>${esc(i.what_changed)}</p>` +
+      (measured ? `<p>Measured within one protocol, configuration and task (no cause attributed):</p><ul class="ord-list">${measured}</ul>` : '') +
+      `<p class="lbl">Source publication ${esc(src)} · ${pub}</p>` +
+      `<p class="lbl">Matched because: ${why}</p>` +
+      (obs ? `<details><summary>Observations (${i.observations.length})</summary><ul class="ord-list">${obs}</ul></details>` : '') +
+      (i.superseded_result_ids?.length ? `<p class="lbl">${i.superseded_result_ids.length} observation${i.superseded_result_ids.length === 1 ? ' was' : 's were'} later revised or withdrawn and ${i.superseded_result_ids.length === 1 ? 'is' : 'are'} no longer shown.</p>` : '') +
+      `<p class="lbl">${esc(i.evidence_status)}</p><p>${link(i.benchmark_url, 'Robotics Evaluation Atlas')}</p></li>`;
+  }
+
   function wlItem(i) {
+    if (i.source === 'benchmark-evidence-events') return wlBenchItem(i);
     const flags = [i.new_since_review ? '<span class="wl-flag new">New</span>' : '', i.correction ? '<span class="wl-flag">Correction</span>' : '', i.regressive ? '<span class="wl-flag warn">Pause or closure reported</span>' : '', i.window_match === 'partial' ? '<span class="wl-flag">Partly in the date window</span>' : ''].join('');
     const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
     const pub = i.origin === 'historical_backfill' ? 'Part of the reviewed case history (not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
