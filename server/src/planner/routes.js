@@ -9,6 +9,7 @@ import { CHARACTERISTICS, KINDS, PHASES } from './model.js';
 import { COLLECTIONS } from './procurement/model.js';
 import { csvResponse, exportCsv, exportJson, planGaps, requirePlanner } from './export.js';
 import { listGrants, createGrant, revokeGrant } from './grants.js';
+import { pd3Routes } from './pd3-routes.js';
 import { diagnosticView, startDiagnostic, submitDiagnostic } from './diagnostic.js';
 import { compareWithRelease, createCaseForOrder, createRelease, deliverRelease, generateReleasePdf, operatorOrderPlanner, ownerRelease, pdfResponse, releasePdf, releaseView, saveRelease, uploadPdf, PDF_MAX_BYTES } from './release.js';
 import { CONTEXT_FIELDS, OWNER_PHASES, archiveCase, caseView, createCase, deleteItem, findCase, grantedCaseIds, listCases, readableCase, updateCase, writeItem } from './service.js';
@@ -34,9 +35,11 @@ export function plannerModel(config = null) {
   };
 }
 
-export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth, requireOperator }) {
+export function plannerRoutes({ db, config, mailer, notify, requireSession, requireAuth, requireOperator, deploymentsAccess = null }) {
   const result = (r) => privateJson(r.saved === false ? 422 : 200, r);
   return [
+    // WH-PD3-20261207: applicability comparisons and the intervention analysis of scenarios.
+    ...pd3Routes({ db, config, requireSession, requireAuth, deploymentsAccess }),
     ['GET', /^\/v1\/planner\/model$/, async () => privateJson(200, plannerModel(config))],
     ['GET', /^\/v1\/planner\/cases$/, async (request, now) => {
       const account = await requireAuth(request, now);

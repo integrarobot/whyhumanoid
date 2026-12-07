@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261207-0926-planner-deployments-tres-mejoras",
+  "tarea": "Implementar con Claude tres mejoras y comprobar Planner y Deployments.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T09:26:31+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5; coordinación y verificación codex",
+  "cambios": [
+    "Planner: alcance completo de la tarea, trabajo humano retenido y responsabilidades desconocidas.",
+    "Deployments y Planner: evidencia comparada con una tarea y configuración concretas; preguntas y pruebas requieren confirmación.",
+    "Economía: asistencia y fallos conectados con escenarios, umbrales y propuestas trazables que conservan el escenario revisado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Implementación PR634",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/634"
+    },
+    {
+      "etiqueta": "CI del candidato",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47775730449"
+    },
+    {
+      "etiqueta": "Importación de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47779882132"
+    }
+  ],
+  "despliegue": [
+    "PR634 fusionada; código activo en producción y Pages comprobado; importación acotada de 16 filas de tres casos tras simulación correcta."
+  ],
+  "verificaciones": [
+    "Planner: persistencia, comparación por tarea y opción, cálculo independiente de 2,40 a 2,70 EUR, borrador trazable y exportación.",
+    "Deployments: 16 filas iguales al maestro, fuentes y desconocidos conservados, enlace al proyecto y detalle protegido.",
+    "621 pruebas de servidor, 44 de navegador y 11 independientes; 23 comprobaciones reales de producción con cuenta propia de acceso interno, móvil incluido. Expediente ficticio archivado, sesión revocada, sin pagos ni cambios de permisos."
+  ],
+  "pendientes": [
+    "TEST: Google bloquea la importación antes de leer el maestro; nueve comprobaciones reales realizadas, sin aprobación completa de TEST. La cohorte y el recorrido completo sí están verificados en producción."
+  ],
+  "siguiente_accion": "Usar las tres mejoras publicadas. La restauración del importador de TEST queda como incidencia de infraestructura separada, sin ampliar permisos."
+}

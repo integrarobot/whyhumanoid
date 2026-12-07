@@ -15,14 +15,14 @@ test('dataset list is public and contains no rows', async () => {
   const res = await ctx.call('GET', '/v1/datasets');
   assert.equal(res.status, 200);
   const { datasets } = await res.json();
-  assert.equal(datasets.length, 20); // 13 tabs, the two Robotics Evaluation Atlas tabs, Dataset Metrics, Components' related software (23 Nov 2026), the two optional Components link tabs (30 Nov 2026) and the optional Deployment Updates tab (1 Dec 2026)
+  assert.equal(datasets.length, 21); // Deployment Scope (7 Dec 2026) and 13 tabs, the two Robotics Evaluation Atlas tabs, Dataset Metrics, Components' related software (23 Nov 2026), the two optional Components link tabs (30 Nov 2026) and the optional Deployment Updates tab (1 Dec 2026)
   assert.deepEqual(datasets.slice(0, 3).map((d) => d.id), ['humanoids', 'deployments', 'integrators']);
   assert.ok(datasets.every((d) => !('rows' in d)));
   assert.equal(datasets[0].access.preview_rows, 'all', 'the Humanoids catalogue is free in full');
   // Access matrix of 24 Nov 2026: Deployments and Components (Hardware tab) for subscribers, every row listed at its
   // public fields; claim-to-evidence links and the tabs outside the categories counted only; every other tab free.
   const LISTED = ['deployments', 'entities', 'deployment-updates'];
-  const COUNTED = ['evidence-links', 'container-handling', 'data-space'];
+  const COUNTED = ['evidence-links', 'container-handling', 'data-space', 'deployment-scope'];
   for (const d of datasets) {
     const sub = LISTED.includes(d.id) || COUNTED.includes(d.id);
     assert.equal(d.access.preview_rows, COUNTED.includes(d.id) ? 'none' : 'all', d.id);

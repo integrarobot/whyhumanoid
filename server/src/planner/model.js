@@ -4,6 +4,16 @@
 // in English or Spanish. Unknown values are a valid answer and stay visible as unknown: they limit a conclusion, never
 // the use of the tool. Values are cleaned to the known fields; over-long values are refused, never truncated.
 
+import { cleanScope, EFFORT_UNITS, EXPECTED_STEPS, PILOT, RESPONSIBILITY, SCOPE_BASIS, STEPS } from './scope.js';
+import { BASES as I_BASES, COMPONENT_KINDS, COMPONENT_UNITS, MODES as I_MODES, PAID_BY, PHASES as I_PHASES, TARGET_OUTPUTS, validateIntervention } from './economics-analysis.js';
+
+// Managed fields (WH-PD3-20261207): server-written state kept inside a record's data under MANAGED (evidence comparisons
+// of a task, the provenance of a scenario created from a proposal). No client or agent writes it: a write that names it
+// is refused as an unknown field, and every write of the record keeps the stored value.
+export const MANAGED = '_managed';
+export const splitManaged = (data) => { if (!data || typeof data !== 'object') return [data, undefined]; const { [MANAGED]: managed, ...rest } = data; return [rest, managed]; };
+export const withManaged = (data, managed) => (managed && Object.keys(managed).length ? { ...data, [MANAGED]: managed } : data);
+
 export const PHASES = ['exploring', 'diagnostic_requested', 'diagnostic_in_progress', 'planning', 'pilot', 'scaling', 'paused'];
 export const LIMITS = Object.freeze({ text: 200, paragraph: 4000, url: 300, list: 20, progress: 100, number: 1e12 });
 export const MAX_ITEMS_PER_CASE = 500;
@@ -42,6 +52,8 @@ export const KINDS = Object.freeze({
       P('variability', 'Variability and exceptions'), P('constraints', 'Constraints that must be respected'),
       { id: 'characteristics', label: 'Task characteristics', kind: 'multi', options: CHARACTERISTICS },
       P('notes', 'Notes'),
+      // WH-PD3-20261207: the actual work scope, robot work, retained human work and unknown responsibility, step by step.
+      { id: 'work_scope', label: 'Work scope: who does each step', kind: 'scope', steps: STEPS, responsibility: RESPONSIBILITY, pilot: PILOT, basis: SCOPE_BASIS, effort_units: EFFORT_UNITS, expected_steps: EXPECTED_STEPS },
     ],
   },
   requirement: {
@@ -93,7 +105,11 @@ export const KINDS = Object.freeze({
   },
   scenario: {
     label: 'Economic scenario', statusOptions: opts([['draft', 'Draft'], ['reviewed', 'Reviewed by your team']]), defaultStatus: 'draft',
-    fields: [T('title', 'Scenario name', { required: true }), P('notes', 'Notes'), { id: 'economics', label: 'Scenario inputs', kind: 'economics' }],
+    fields: [T('title', 'Scenario name', { required: true }), P('notes', 'Notes'),
+      // WH-PD3-20261207: the task and option a scenario is for, so a scenario is never silently reused for another task,
+      // and the intervention analysis (support breakdown, target, threshold input).
+      { id: 'task_ref', label: 'Task this scenario is for', kind: 'ref', refKind: 'task' }, { id: 'option_ref', label: 'Option this scenario is for', kind: 'ref', refKind: 'option' },
+      { id: 'economics', label: 'Scenario inputs', kind: 'economics' }, { id: 'intervention', label: 'Intervention and support analysis', kind: 'intervention', component_kinds: COMPONENT_KINDS, phases: I_PHASES, modes: I_MODES, paid_by: PAID_BY, bases: I_BASES, component_units: COMPONENT_UNITS, targets: Object.entries(TARGET_OUTPUTS).map(([k, t]) => [k, t.label, t.unit('C')]) }],
   },
   pilot: {
     label: 'Pilot', single: true, statusOptions: opts([['draft', 'Draft'], ['agreed', 'Agreed'], ['running', 'Running'], ['reviewed', 'Reviewed'], ['stopped', 'Stopped']]), defaultStatus: 'draft',
@@ -156,6 +172,11 @@ function cleanField(f, v, { economics } = {}) {
       }
       return { value: out.length ? out : undefined };
     }
+    case 'scope': return cleanScope(v);
+    case 'intervention': {
+      const r = validateIntervention(v, null);
+      return r.problem ? { problem: r.problem } : { value: r.value };
+    }
     case 'economics': {
       const checked = economics ? economics(v) : { problem: 'economics_unavailable' };
       return checked.problem ? { problem: checked.problem } : { value: checked.value };
@@ -178,6 +199,8 @@ export function validateItem(kind, raw, options = {}) {
     else if (r.value !== undefined) data[f.id] = r.value;
     else if (f.required) problems.push({ field: f.id, problem: 'required' });
   }
+  // A target must be in the scenario's own currency and unit (no implicit conversion).
+  if (kind === 'scenario' && data.intervention?.target && data.economics && validateIntervention({ target: data.intervention.target }, data.economics).problem) problems.push({ field: 'intervention', problem: 'target_incompatible_with_scenario_currency_or_unit' });
   if (JSON.stringify(data).length > (kind === 'scenario' ? MAX_SCENARIO_BYTES : MAX_ITEM_BYTES)) problems.push({ field: 'data', problem: 'too_large' });
   return problems.length ? { error: 'invalid_data', problems } : { data };
 }

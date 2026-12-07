@@ -1,0 +1,45 @@
+/* Development history on humanoid robot pages (tools/robot-history-view.mjs). Layout only, on the shared tokens of
+   assets/pages.css. A horizontal rail that scrolls inside itself (keyboard focus, touch swipe, visible scrollbar); the
+   page never overflows sideways. No script; smooth scrolling only without a reduced-motion preference. Each milestone has
+   a dot on the year rail above its card; the year label sits below the rail. */
+.rh{scroll-margin-top:100px;min-width:0;max-width:100%}
+.rh-intro{color:var(--bone-2);max-width:88ch}
+.rh-years ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:10px 0 12px}
+.rh-years a{display:inline-block;font:500 12.5px var(--f-mono);color:var(--bone);border:1px solid var(--line-2);padding:4px 9px;text-decoration:none}
+.rh-years a:hover,.rh-years a:focus-visible{border-color:var(--amber-hi);color:var(--amber-hi)}
+.rh-rail{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--amber) var(--ink-1);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rh-rail:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.rh-rail::-webkit-scrollbar{height:10px}
+.rh-rail::-webkit-scrollbar-track{background:var(--ink-1)}
+.rh-rail::-webkit-scrollbar-thumb{background:var(--amber)}
+.rh-track{list-style:none;display:flex;align-items:flex-start;gap:0;margin:0;padding:0;width:max-content}
+.rh-year{position:relative;padding-top:30px;border-top:2px solid var(--amber);margin-top:6px;scroll-margin-left:8px;scroll-snap-align:start}
+.rh-y{position:absolute;top:8px;left:30px;margin:0;font:600 13px/1 var(--f-mono);color:var(--amber-hi);letter-spacing:.04em}
+.rh-evs{list-style:none;display:flex;align-items:flex-start;gap:12px;margin:0;padding:0 12px 0 0}
+.rh-ev{position:relative;flex:0 0 auto;width:min(78vw,300px);border:1px solid var(--line-2);border-top:3px solid var(--amber-hi);background:var(--ink-1);padding:12px 14px;scroll-snap-align:start;scroll-margin-top:100px}
+.rh-ev::before{content:"";position:absolute;top:-38px;left:14px;width:9px;height:9px;border-radius:50%;background:var(--amber-hi)}
+.rh-ev:target{outline:2px solid var(--amber-hi);outline-offset:2px}
+.rh-plan{border-top-color:var(--line-2);border-style:dashed;border-top-style:solid}
+.rh-plan::before{background:var(--ink-1);border:2px solid var(--bone-3);top:-40px}
+.rh-statement{border-top-color:var(--bone-3)}
+.rh-statement::before{background:var(--bone-3)}
+.rh-date{margin:0 0 4px;font:500 12.5px var(--f-mono);color:var(--amber-hi)}
+.rh-title{margin:0 0 8px;font:600 17px/1.25 var(--f-sans);color:var(--bone);overflow-wrap:anywhere}
+.rh-tags{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:5px}
+.rh-tags span{font:500 11px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border:1px solid var(--line-2);color:var(--bone-2);overflow-wrap:anywhere}
+.rh-tags .rh-gen{color:var(--bone);border-color:var(--bone-3);text-transform:none;letter-spacing:0}
+.rh-tags .rh-ev-class{color:var(--amber-hi);border-color:var(--amber)}
+.rh-plan .rh-ev-class{color:var(--bone);border-style:dashed;border-color:var(--bone-3)}
+.rh-sum{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--bone);overflow-wrap:anywhere}
+.rh-status{margin:0 0 8px;font-size:13px;color:var(--warn);border-left:2px solid var(--warn);padding-left:8px}
+.rh-more summary{cursor:pointer;font-size:13px;color:var(--amber-hi)}
+.rh-more summary:focus-visible{outline:2px solid var(--amber-hi);outline-offset:2px}
+.rh-lim{font-size:13.5px;color:var(--bone-2);margin:8px 0}
+.rh-dates{font:12px/1.5 var(--f-mono);color:var(--bone-3);margin:0 0 8px}
+.rh-srcs{margin:0;padding-left:16px;font-size:12.5px;color:var(--bone-3)}
+.rh-srcs li{margin:0 0 6px;overflow-wrap:anywhere}
+.rh-srcs a{color:var(--bone)}
+.rh-dim,.rh-loc{color:var(--bone-3)}
+.rh-key{font-size:13px;color:var(--bone-3);max-width:88ch;margin-top:10px}
+.rh-key a{color:var(--bone)}
+@media (prefers-reduced-motion:no-preference){.rh-rail{scroll-behavior:smooth}}

@@ -8,7 +8,7 @@
   "verified_import": {
     "environment": "workbook export",
     "snapshot": "2026-12-03T21:53:59.447586+00:00",
-    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export); record 86 (Optimus Gen 2) only, 13 public fields, from the workbook export of 2026-12-07T07:26:01Z (live formula valuations not refreshed)",
     "updated": [
       {
         "id": 1,
@@ -2813,6 +2813,18 @@
       {
         "id": 133,
         "field": "Sources / checked"
+      },
+      {
+        "id": 86,
+        "field": "Youtube"
+      },
+      {
+        "id": 86,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 86,
+        "field": "Weight (kg)"
       }
     ],
     "inserted": [
@@ -3434,12 +3446,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "a15c79fcfc5f2f750ab724f29d5b984eb694478b185c36ac7accc7befc4e520e",
-      "bytes": 582962
+      "sha256": "9a43e9657bfa2075013f1326d2a3d6f9b7a462e6d8e76cb3a1ecfa139a0f08f6",
+      "bytes": 590073
     },
     "humanoids-catalogue.csv": {
-      "sha256": "bc09bc11172ce4684e1c23a6f5ebb2538d0c6fc22fb2b7ab9a86455754bb7bde",
-      "bytes": 401121
+      "sha256": "ed7f2a526f70c537171d3ae7d5acd2eb3b750d7e981b49ef68833b37057439de",
+      "bytes": 408213
     }
   }
 }

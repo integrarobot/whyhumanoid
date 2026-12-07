@@ -770,6 +770,8 @@
     // One milestone of a case: #case/<deployment_id>/<update_id> (stable, survives reload and opens in a new tab).
     if ((m = /^case\/([A-Za-z0-9_.:-]+?)(?:\/(du_[0-9a-f]{12}))?$/.exec(h))) return { view: 'case', id: m[1], update: m[2] ?? null };
     // Deployment Planner (2 Dec 2026): #planner, #planner/<case>[/<tab>][?f=overdue|blocked], and the operator's release.
+    // A published case's link into the Planner comparison (WH-PD3-20261207): #planner/compare/<deployment_id>.
+    if ((m = /^planner\/compare\/(dep_[a-z0-9_]{1,80})$/.exec(h))) return { view: 'planner', id: null, tab: null, compareDep: m[1] };
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
     if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
@@ -899,6 +901,7 @@
     let res = await api(`/v1/datasets/deployment-updates${sub_ ? '' : '/preview'}?${q}`, { auth: sub_ });
     if (sub_ && (res.status === 401 || res.status === 403)) { await refreshMe(); res = await api(`/v1/datasets/deployment-updates/preview?${q}`, { auth: false }); }
     const dep = await load('deployments').catch(() => null);
+    const scopeHtml = /^dep_[a-z0-9_]{1,80}$/.test(depId) ? await pdCaseScopeHtml(depId).catch(() => '') : '';
     if (stale(t)) return;
     loaded();
     if (res.status !== 200) { $('db-panel').innerHTML = '<h2 id="db-title">Case history</h2><p class="db-empty">This case history could not be loaded. Reload the page to try again.</p>'; return; }
@@ -913,6 +916,7 @@
         ? `<h3>Timeline by source publication</h3><ol class="dep upd-l">${h.milestones.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` + (h.undated.length ? `<h3>Undated milestones</h3><ol class="dep upd-l">${h.undated.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ol>` : '') + `<p class="rel-note">${esc(h.order)}</p>`
         : '<p class="rel-empty">No reviewed history for this case yet. Its records are listed below.</p>';
     } else body += (d.rows || []).length ? `<ul class="dep upd-l">${d.rows.map((u) => milestoneHtml(u, { caseLink: false })).join('')}</ul>` + relLock() : relLock();
+    body += scopeHtml;
     body += records.length ? `<h3>Every record of this case (${records.length})</h3><ul class="dep">${records.map((r) => `<li class="claim"><div class="claim-h"><span class="task">${esc(r.record_id)}</span></div><p class="facts">${esc(r.source_publisher || r.source_title || 'Source')} · ${nz(r.publication_date) ? 'published ' + esc(r.publication_date) : 'publication date not recorded'}</p><a class="db-open" href="#deployments/${encodeURIComponent(r.record_id)}">View all data</a></li>`).join('')}</ul>` : '';
     $('db-panel').innerHTML = `<div class="db-panel-head"><div><h2 id="db-title">Case history: ${esc(head)}</h2><p class="lbl">${esc(depId)} · <a href="#deployment-updates?deployment_id=${encodeURIComponent(depId)}">This case in What changed</a> · <a href="#deployment-updates">All cases</a></p></div></div>${body}`;
     // A milestone link: highlight it and move focus there (revealRoute scrolls to it); say so if it is not served.
@@ -1500,6 +1504,7 @@
     plan: { lead: 'The work that moves the project forward: actions with an owner, a due date, a status and a priority, and dated milestones. Use the list for detail, the board to move work between states and the timeline to see what is coming.', prompts: ['Give every action a responsible role and a date.', 'When an action is blocked, say what it is waiting for.', 'Filter overdue or blocked work before each review.'] },
     options: { lead: 'The approaches you are weighing, the assumptions behind them and simple cost scenarios. Options are not ranked or scored; each cost value states what it covers, its basis and its date. Scenarios use the shared economics calculator and show a result only when its inputs are known.', prompts: ['Keep internal budget assumptions apart from supplier quotes.', 'Leave unknown throughput or support time unknown: a result that needs them stays not estimable.', 'Hours released are capacity, not cash, unless you say how they become cash.'] },
     pilot: { lead: 'The first pilot, defined before it starts: its scope, what you will measure, provisional targets, acceptance, review and stop criteria, and the next decisions. During the pilot, record progress as your team reports it, and log each decision with its date and rationale.', prompts: ['Agree the stop criteria before the pilot starts.', 'Record measured results only once they are measured.'] },
+    compare: { lead: 'Compare one task, and the option you are considering, with a published deployment: what is similar, what differs and what is not known, each with its source. There is no score: a published case never validates a requirement of your project.', prompts: ['Pick the task and the option, then the published case.', 'Record your own assessment of each dimension; it is attributed to you.', 'Turn a gap into an open question or a pilot test only when you confirm it.'] },
     history: { lead: 'Every dated change to this case and who made it. The professional diagnosis stays exactly as it was delivered: compare it with your current plan at any time. Your edits are working changes; they are not reviewed by us and do not start a new review.', prompts: ['Read the delivered diagnosis, or download its PDF.', 'Compare it with the current plan before a steering meeting.'] },
     export: { lead: 'Take the plan out of the app: a print view, spreadsheets of the actions and requirements, and the whole plan as JSON. You can also let an agent read this one case through an API key you choose, and revoke that access at any time.', prompts: ['Spreadsheet cells that could run as formulas are prefixed, so the files are safe to open.', 'Agents can only read: they cannot change the plan, pay or contact anyone.'] },
   };
@@ -2019,6 +2024,8 @@
     else if (f.kind === 'multi') return `<fieldset class="q-f"><legend>${esc(f.label)}</legend><div class="q-multi">${f.options.map(([k, t]) => `<label><input type="checkbox" name="${f.id}" value="${esc(k)}"${(v || []).includes(k) ? ' checked' : ''}> ${esc(t)}</label>`).join('')}</div>${err}</fieldset>`;
     else if (f.kind === 'progress') return plProgressHtml(f, v, err);
     else if (f.kind === 'economics') return plEconomicsHtml(v, err);
+    else if (f.kind === 'scope') return plScopeHtml(f, v).replace('</fieldset>', err + '</fieldset>');
+    else if (f.kind === 'intervention') return plInterventionHtml(f, v).replace(/<\/fieldset>$/, err + '</fieldset>');
     else return '';
     return `<div class="q-f">${label}${hint}${input}${err}</div>`;
   }
@@ -2071,6 +2078,11 @@
         continue;
       }
       if (f.kind === 'economics') { const box = form.querySelector('[data-economics]'); if (box) data[f.id] = plCollectEconomics(box, item?.data?.economics); continue; }
+      if (f.kind === 'scope') { const box = form.querySelector(`[data-rows="${f.id}"]`); const v = box ? plCollectScope(box) : item?.data?.[f.id]; if (v?.length) data[f.id] = v; continue; }
+      if (f.kind === 'intervention') { const box = form.querySelector('[data-intervention]'); const v = box ? plCollectIntervention(box, item, data.economics?.currency || item?.data?.economics?.currency || 'EUR') : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
+      // The server replaces a record's data on every save: a field this form does not draw is sent back as stored, so
+      // an edit never drops it.
+      if (!form.querySelector(`[name="${f.id}"]`) && !['multi', 'progress'].includes(f.kind)) { if (item?.data?.[f.id] !== undefined) data[f.id] = item.data[f.id]; continue; }
       const el = form.elements[f.id];
       if (!el) continue;
       const v = el.value;
@@ -2078,6 +2090,10 @@
       else if (f.kind === 'urls') { const list = v.split('\n').map((x) => x.trim()).filter(Boolean); if (list.length) data[f.id] = list; }
       else if (String(v).trim() !== '') data[f.id] = v;
     }
+    // A stored field this model does not describe (an older model kept by the session during a rollout) is sent back
+    // unchanged, so an edit never drops data the server holds.
+    const described = new Set(PL.model.kinds[kind].fields.map((f) => f.id));
+    for (const [k, v] of Object.entries(item?.data || {})) if (!described.has(k) && !(k in data) && v !== undefined) data[k] = v;
     const out = { data };
     if (form.elements.__status) out.status = form.elements.__status.value;
     if (form.elements.__due) out.due_on = form.elements.__due.value || null;
@@ -2097,7 +2113,16 @@
       if (add) { const fs = add.closest('[data-progress]'); fs.querySelector('.pl-progs').insertAdjacentHTML('beforeend', fs.querySelector('template').innerHTML); fs.querySelector('.pl-progs .pl-prog:last-child input')?.focus(); return; }
       const del = e.target.closest('[data-prog-del]');
       if (del) { del.closest('.pl-prog').remove(); onChange(); }
+      pdRowsClick(e, onChange);
     });
+  }
+
+  // Repeated rows (work-scope steps, support components, observations): add from the template, remove with its button.
+  function pdRowsClick(e, onChange) {
+    const add = e.target.closest('[data-rows-add]');
+    if (add) { const fs = add.closest('[data-rows]'); fs.querySelector('.pl-rows').insertAdjacentHTML('beforeend', fs.querySelector(':scope > template').innerHTML); fs.querySelector('.pl-rows > .pl-row:last-child')?.querySelector('input,select')?.focus(); return; }
+    const del = e.target.closest('[data-rows-del]');
+    if (del) { const fs = del.closest('[data-rows]'); del.closest('.pl-row').remove(); onChange?.(); fs?.querySelector('[data-rows-add]')?.focus(); }
   }
 
   // ---- The record editor (a dialog; Escape closes it, focus returns to the opener) ----
@@ -2116,6 +2141,7 @@
       plDlg.setAttribute('aria-labelledby', 'pl-dlg-title');
       document.body.appendChild(plDlg);
       plDlg.addEventListener('close', async () => {
+        plDlg.pdLife?.abort();
         document.documentElement.classList.remove('dlg-open');
         const restored = document.activeElement; // where the browser put focus as the editor closed
         const was = PL.open, caseId = plDlg.dataset.case, guard = plGuard(caseId);
@@ -2134,6 +2160,10 @@
     }
     const item = PL.view.items.find((i) => i.id === itemId);
     if (!item) return;
+    // Listeners added to the reused dialog for one opening end with it (a later opening aborts them).
+    plDlg.pdLife?.abort();
+    plDlg.pdLife = new AbortController();
+    const life = plDlg.pdLife.signal;
     PL.open = item.id;
     plDlg.dataset.case = caseId;
     const pro = item.origin !== 'owner';
@@ -2156,10 +2186,13 @@
         form.querySelectorAll('.q-err').forEach((x) => x.remove());
         plDlg.querySelector('#pl-dlg-title').textContent = plTitle(r.data.item || item);
         if (kind === 'scenario') plDlg.querySelector('.pl-econ-out')?.remove(), form.insertAdjacentHTML('afterend', plScenarioResults(r.data.item));
+        if (kind === 'task') plDlg.querySelector('.pl-task-out')?.remove(), form.insertAdjacentHTML('beforeend', plTaskOut(r.data.item));
       }
     };
     plWireForm(form, () => plLater('item:' + item.id, caseId, `/items/${item.id}`, plCollect(form, kind, item), { after: onSaved }));
-    if (kind === 'scenario') form.insertAdjacentHTML('afterend', plScenarioResults(item));
+    if (kind === 'scenario') { form.insertAdjacentHTML('afterend', plProposalHtml(item)); form.insertAdjacentHTML('afterend', plScenarioResults(item)); plWireScenario(plDlg, item, caseId, form, kind, life); plDlg.querySelector('.pl-prop-form')?.addEventListener('click', (e) => pdRowsClick(e, () => plDlg.querySelector('.pl-prop-form')?.dispatchEvent(new Event('input', { bubbles: true })))); }
+    // The task's work-scope summary and saved comparisons read as part of its form (text and links only, no fields).
+    if (kind === 'task') form.insertAdjacentHTML('beforeend', plTaskOut(item));
     plDlg.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => plCloseDlg()));
     plDlg.querySelector('[data-delete]').onclick = async () => {
       if (!confirm(`Remove “${plTitle(item)}” from the plan? It stays in the history.`)) return;
@@ -2172,12 +2205,13 @@
     if (typeof plDlg.showModal === 'function') plDlg.showModal(); else plDlg.setAttribute('open', '');
     (form.querySelector('[name="title"],[name="question"],[name="scope"]') || form.querySelector('input,select,textarea'))?.focus();
   }
+  const plTaskOut = (item) => `<div class="pl-task-out">${plScopeSummaryHtml(item)}${plComparisonsHtml(item)}</div>`;
   function plScenarioResults(item) {
     const res = item?.economics_results;
-    if (!res) return '';
-    if (res.errors) return `<div class="pl-econ-out"><p class="rel-note">The scenario cannot be calculated yet: ${res.errors.slice(0, 3).map(esc).join('; ')}</p></div>`;
+    if (!res) return plAnalysisHtml(item) ? `<div class="pl-econ-out">${plAnalysisHtml(item)}</div>` : '';
+    if (res.errors) return `<div class="pl-econ-out"><p class="rel-note">The scenario cannot be calculated yet: ${res.errors.slice(0, 3).map(esc).join('; ')}</p>${plAnalysisHtml(item)}</div>`;
     const show = (o) => (!o ? '·' : o.status === 'ok' ? esc(typeof o.value === 'number' ? Math.round(o.value * 100) / 100 : JSON.stringify(o.value)) : o.status === 'not_estimable' ? `Not estimable (missing: ${(o.missing || []).map((m) => esc(m.split('.').slice(-1)[0].replace(/_/g, ' '))).join(', ')})` : esc(human(o.status)) + (o.value !== undefined ? ' ' + esc(Math.round(o.value * 10) / 10) + ' ' + esc(o.unit || '') : ''));
-    return `<div class="pl-econ-out"><h4>Results</h4><p class="rel-note">${esc(res.label)}</p>${res.results.map((r) => `<h5>${esc(r.label)} (${esc(r.kind === 'raas' ? 'RaaS' : 'purchase')})</h5><dl class="db-kv">${['annual_net_cash', 'net_cash_over_horizon', 'scenario_roi', 'recovery', 'total_cost_per_accepted_task', 'net_released_internal_hours'].map((k) => `<dt>${esc(human(k))}</dt><dd>${show(r.outputs[k])}</dd>`).join('')}</dl>`).join('')}</div>`;
+    return `<div class="pl-econ-out"><h4>Results</h4><p class="rel-note">${esc(res.label)}</p>${res.results.map((r) => `<h5>${esc(r.label)} (${esc(r.kind === 'raas' ? 'RaaS' : 'purchase')})</h5><dl class="db-kv">${['annual_net_cash', 'net_cash_over_horizon', 'scenario_roi', 'recovery', 'total_cost_per_accepted_task', 'net_released_internal_hours'].map((k) => `<dt>${esc(human(k))}</dt><dd>${show(r.outputs[k])}</dd>`).join('')}</dl>`).join('')}${plAnalysisHtml(item)}</div>`;
   }
   async function plAdd(caseId, kind, data, extra = {}) {
     const r = await plSend(caseId, '/items', { kind, data, ...extra });
@@ -2221,6 +2255,354 @@
     const items = plItems(kind);
     if (!items.length) return '<p class="db-empty">None yet.</p>';
     return `<ul class="pl-list">${items.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus(kind, i.status))}${cols ? ' · ' + cols(i) : ''}</span></li>`).join('')}</ul>`;
+  }
+
+  // ---- WH-PD3-20261207: work scope, applicability comparison and intervention analysis --------------------------------
+  // Everything shown here is computed by the server (scope summary, comparison, analysis): the app only edits inputs and
+  // draws what the server returns, so the app and an agent reading the same case never disagree.
+  const pdOpts = (list, val, empty = null) => (empty !== null ? `<option value="">${esc(empty)}</option>` : '') + list.map((x) => { const [k, t] = Array.isArray(x) ? x : [x, human(x)]; return `<option value="${esc(k)}"${val === k ? ' selected' : ''}>${esc(t)}</option>`; }).join('');
+  const pdNum = (v, d = 4) => (typeof v === 'number' && Number.isFinite(v) ? String(Math.round(v * 10 ** d) / 10 ** d) : '·');
+  const pdItem = (id) => PL.view?.items.find((i) => i.id === id) || null;
+  // Rows of a repeated sub-record inside a record form: <fieldset data-rows>, a .pl-rows container, a template, add/remove.
+  const pdRows = (attr, legend, hint, rows, row, addLabel) => `<fieldset class="q-f pl-rowset" data-rows="${attr}"><legend>${esc(legend)}</legend><p class="q-hint">${esc(hint)}</p><div class="pl-rows">${rows.map(row).join('')}</div><button type="button" class="btn ghost" data-rows-add>${esc(addLabel)}</button><template>${row()}</template></fieldset>`;
+
+  // Task work scope: who does each step of the job. Unknown stays unknown; no percentages.
+  function plScopeHtml(f, v) {
+    const options = plItems('option');
+    const row = (e = {}) => `<div class="pl-row pl-scope-row" role="group" aria-label="Step of the job">
+      <label>Step <select data-s="step">${pdOpts(f.steps, e.step || 'robot_subtask')}</select></label>
+      <label class="pl-wide-f">What happens in this step <input type="text" maxlength="1000" data-s="description" value="${esc(e.description || '')}"></label>
+      <label>Who does it <select data-s="responsibility">${pdOpts(f.responsibility, e.responsibility || 'unknown')}</select></label>
+      <label>Initial pilot <select data-s="pilot">${pdOpts(f.pilot, e.pilot, 'Not set')}</select></label>
+      <label>Basis <select data-s="basis">${pdOpts(f.basis, e.basis, 'Not set')}</select></label>
+      <label>Source <input type="text" maxlength="300" data-s="source" value="${esc(e.source || '')}"></label>
+      <label>Source link <input type="url" maxlength="300" data-s="source_url" placeholder="https://…" value="${esc(e.source_url || '')}"></label>
+      <label>Source date <input type="date" data-s="source_date" value="${esc(e.source_date || '')}"></label>
+      <label>Human effort <input type="number" min="0" step="any" inputmode="decimal" data-s="effort_value" value="${e.effort_value ?? ''}"></label>
+      <label>Effort unit <select data-s="effort_unit">${pdOpts(f.effort_units, e.effort_unit, 'None')}</select></label>
+      <label>Covered by option <select data-s="covered_by">${pdOpts(options.map((o) => [o.id, plTitle(o)]), e.covered_by, 'No option')}</select></label>
+      <label>Published case (optional) <input type="text" maxlength="84" data-s="deployment_ref" placeholder="dep_…" value="${esc(e.deployment_ref || '')}"></label>
+      <button type="button" class="btn ghost" data-rows-del>Remove step</button></div>`;
+    return pdRows(f.id, f.label, 'Describe the whole job, not only what the robot does: inputs, preparation, the robot subtask, output check, exceptions, supervision and recovery. Leave "Not established" when nobody has established who does a step. A step without a description is not saved.', v || [], row, 'Add a step');
+  }
+  function plCollectScope(box) {
+    return [...box.querySelectorAll('.pl-scope-row')].map((r) => {
+      const e = {};
+      r.querySelectorAll('[data-s]').forEach((el) => { const v = el.value.trim(); if (v !== '') e[el.dataset.s] = el.dataset.s === 'effort_value' ? Number(v) : v; });
+      return e;
+    }).filter((e) => e.description);
+  }
+  function plScopeSummaryHtml(item) {
+    const s = item?.scope_summary;
+    if (!s) return '';
+    const list = (rows, empty) => (rows.length ? `<ul>${rows.map((r) => `<li><b>${esc(r.step_label)}</b>${r.description ? ': ' + esc(r.description) : ''}${r.basis && r.basis !== 'unknown' ? ` <span class="lbl">(${esc(human(r.basis))})</span>` : ''}</li>`).join('')}</ul>` : `<p class="lbl">${esc(empty)}</p>`);
+    return `<section class="pl-scope-sum" aria-label="Work scope summary"><h4>Who does what, as described</h4>
+      <div class="pl-grid2"><div><h5>Robot</h5>${list(s.robot, 'None described')}</div><div><h5>Robot with human assistance</h5>${list(s.shared, 'None described')}</div>
+      <div><h5>Retained human work</h5>${list(s.retained_human, 'None described')}</div><div><h5>Not established</h5>${list(s.unknown, 'None')}</div></div>
+      <h5>Steps not documented</h5>${list(s.not_documented, 'Every expected step has a description.')}
+      <h5>Initial pilot</h5>${list(s.initial_pilot, 'No step marked for the initial pilot.')}${s.pilot_undecided.length ? `<p class="lbl">${s.pilot_undecided.length} step${s.pilot_undecided.length === 1 ? '' : 's'} with pilot inclusion not decided.</p>` : ''}
+      ${s.option_coverage.length ? `<h5>What each option covers</h5><ul>${s.option_coverage.map((o) => `<li><b>${esc(o.option_title || 'Option')}</b>${o.configuration ? ` (${esc(o.configuration)})` : ''}: ${esc(o.statement)}</li>`).join('')}</ul>` : ''}
+      <p class="rel-note">${esc(s.note)}</p></section>`;
+  }
+  function plComparisonsHtml(item) {
+    const list = item?.evidence_comparisons || [];
+    const go = (c) => plUrl('compare', `?task=${encodeURIComponent(item.id)}${c?.option_ref ? '&option=' + encodeURIComponent(c.option_ref) : ''}${c ? '&dep=' + encodeURIComponent(c.deployment_id) : ''}`);
+    return `<section class="pl-cmp-list" aria-label="Comparisons with published deployments"><h4>Compared with published deployments</h4>${list.length ? `<ul>${list.map((c) => `<li><a href="${go(c)}">${esc(c.deployment_id)}</a>${c.option_ref ? ` · ${esc(plTitle(pdItem(c.option_ref) || { data: { title: 'removed option' } }))}` : ' · no option'} · <span class="${c.state === 'stale' ? 'warn' : ''}">${c.state === 'stale' ? 'Needs refresh: ' + esc(c.stale_reasons.map(human).join(', ')) : 'Current'}</span> · ${esc(c.evidence_scope === 'subscriber' ? 'subscriber evidence' : 'public evidence')}</li>`).join('')}</ul>` : '<p class="lbl">None yet.</p>'}<p><a href="${go(null)}">Compare this task with a published deployment</a></p></section>`;
+  }
+
+  // Scenario intervention analysis inputs: support breakdown (steady and installation), target and threshold input.
+  function plInterventionHtml(f, v) {
+    const it = pdItem(PL.open);
+    const econ = it?.data?.economics;
+    const cur = econ?.currency || 'EUR';
+    const iv = v || {};
+    const b = iv.breakdown || {};
+    const scen = (econ?.scenarios || []).map((s, i) => [String(i), s.label || 'Scenario ' + (i + 1)]);
+    const steps = plItems('task').flatMap((t) => (t.data.work_scope || []).map((e, i) => [`${t.id}:${i}`, `${plTitle(t)} · ${e.description}`]));
+    const units = f.component_units;
+    const row = (c = {}) => `<div class="pl-row pl-bd-row" role="group" aria-label="Support component" data-id="${esc(c.id || '')}">
+      <label>Name <input type="text" maxlength="120" data-b="label" value="${esc(c.label || '')}"></label>
+      <label>Kind <select data-b="kind">${pdOpts(f.component_kinds, c.kind || 'intervention')}</select></label>
+      <label>Phase <select data-b="phase">${pdOpts([['steady', 'Steady operation (recurring)'], ['installation', 'Installation (once)']], c.phase || 'steady')}</select></label>
+      <label>Entered as <select data-b="mode">${pdOpts([['per_unit', 'Minutes per accepted unit'], ['per_event', 'Events and minutes per event']], c.mode || 'per_unit')}</select></label>
+      <label>Minutes per accepted unit <span class="lbl">${esc(units.minutes_per_accepted_unit)}</span><input type="number" min="0" step="any" data-b="minutes_per_accepted_unit" value="${c.minutes_per_accepted_unit ?? ''}"></label>
+      <label>Events per 100 accepted units <span class="lbl">${esc(units.events_per_100_accepted)}</span><input type="number" min="0" step="any" data-b="events_per_100_accepted" value="${c.events_per_100_accepted ?? ''}"></label>
+      <label>Minutes per event <span class="lbl">${esc(units.minutes_per_event)}</span><input type="number" min="0" step="any" data-b="minutes_per_event" value="${c.minutes_per_event ?? ''}"></label>
+      <label>Hours, once <span class="lbl">${esc(units.hours_once)}</span><input type="number" min="0" step="any" data-b="hours_once" value="${c.hours_once ?? ''}"></label>
+      <label>Who pays the installation time <select data-b="paid_by">${pdOpts([['existing_staff', 'Existing staff (allocated cost, not cash)'], ['new_cash', 'New cash (enter it in initial costs)'], ['in_quote', 'Inside a quoted setup fee'], ['unknown', 'Unknown']], c.paid_by || 'unknown')}</select></label>
+      <label>Basis <select data-b="basis">${pdOpts(f.bases, c.basis, 'Not set')}</select></label>
+      <label>Source <input type="text" maxlength="500" data-b="source" value="${esc(c.source || '')}"></label>
+      <label>Date <input type="date" data-b="date" value="${esc(c.date || '')}"></label>
+      <label>Step of a task scope <select data-b="scope_ref">${pdOpts(steps, c.scope_ref ? `${c.scope_ref.task_ref}:${c.scope_ref.index}` : '', 'None')}</select></label>
+      <button type="button" class="btn ghost" data-rows-del>Remove component</button></div>`;
+    const t = iv.target || {};
+    const params = it?.intervention_analysis?.sensitivity?.ranked || [];
+    return `<fieldset class="q-f pl-iv" data-intervention><legend>${esc(f.label)}</legend><p class="q-hint">Optional. Break support and interventions into their parts, keep one-off installation apart from steady operation, and state an economic target. The breakdown is used only when you apply it, once, in place of the aggregate support input; it is never added to it.</p>
+      <label>Scenario analysed <select data-iv="scenario_index">${pdOpts(scen, String(iv.scenario_index ?? 0))}</select></label>
+      ${pdRows('breakdown', 'Support breakdown', 'Minutes per accepted unit, or events per 100 accepted units and minutes per event. Leave unknown values empty: the total stays not estimable.', b.components || [], row, 'Add a component')}
+      <label>People available for interventions at the same time <input type="number" min="0" step="any" data-iv="concurrent_operators" value="${b.concurrent_operators ?? ''}"></label>
+      <div class="pl-grid2"><label>Target output <select data-iv="target_output">${pdOpts(f.targets.map(([k, l, u]) => [k, `${l} (${u.replace(/\bC\b/, cur)})`]), t.output, 'No target')}</select></label>
+      <label>Condition <select data-iv="target_comparison">${pdOpts([['at_most', 'At most'], ['at_least', 'At least']], t.comparison || 'at_most')}</select></label>
+      <label>Target value <input type="number" step="any" data-iv="target_value" value="${t.value ?? ''}"></label>
+      <label>Threshold input <select data-iv="threshold_parameter">${pdOpts(params.map((p) => [p.parameter, `${p.label} (${p.unit})`]).concat(iv.threshold_parameter && !params.some((p) => p.parameter === iv.threshold_parameter) ? [[iv.threshold_parameter, iv.threshold_parameter]] : []), iv.threshold_parameter, 'Largest local effect')}</select></label></div></fieldset>`;
+  }
+  function plCollectIntervention(box, item, currency) {
+    const f = PL.model.kinds.scenario.fields.find((x) => x.id === 'intervention');
+    const stored = pdItem(item?.id)?.data?.intervention || item?.data?.intervention || {};
+    const val = (k) => box.querySelector(`[data-iv="${k}"]`)?.value.trim() ?? '';
+    const out = { scenario_index: Number(val('scenario_index') || 0) };
+    const used = new Set();
+    const comps = [...box.querySelectorAll('.pl-bd-row')].map((r) => {
+      const g = (k) => r.querySelector(`[data-b="${k}"]`)?.value.trim() ?? '';
+      let id = r.dataset.id || '';
+      if (!/^[a-z0-9_]{1,24}$/.test(id) || used.has(id)) { let n = 1; while (used.has('c' + n) || [...box.querySelectorAll('.pl-bd-row')].some((x) => x !== r && x.dataset.id === 'c' + n)) n += 1; id = 'c' + n; r.dataset.id = id; }
+      used.add(id);
+      const c = { id, kind: g('kind'), phase: g('phase') };
+      if (g('label')) c.label = g('label');
+      const n = (k) => { if (g(k) !== '') c[k] = Number(g(k)); };
+      if (c.phase === 'steady') { c.mode = g('mode'); if (c.mode === 'per_unit') n('minutes_per_accepted_unit'); else { n('events_per_100_accepted'); n('minutes_per_event'); } }
+      else { n('hours_once'); c.paid_by = g('paid_by') || 'unknown'; }
+      for (const k of ['basis', 'source', 'date']) if (g(k)) c[k] = g(k);
+      const ref = g('scope_ref');
+      if (ref) { const [task_ref, index] = ref.split(':'); c.scope_ref = { task_ref, index: Number(index) }; }
+      return c;
+    });
+    const ops = val('concurrent_operators');
+    if (comps.length || ops !== '') {
+      out.breakdown = { components: comps };
+      if (ops !== '') out.breakdown.concurrent_operators = Number(ops);
+      // The applied value is the server's record of the last apply; the form never changes it.
+      if (typeof stored.breakdown?.applied_value === 'number') out.breakdown.applied_value = stored.breakdown.applied_value;
+    }
+    const output = val('target_output'), tv = val('target_value');
+    if (output && tv !== '') { const spec = f.targets.find(([k]) => k === output); out.target = { output, comparison: val('target_comparison') || 'at_most', value: Number(tv), currency, unit: spec[2].replace(/\bC\b/, currency) }; }
+    if (val('threshold_parameter')) out.threshold_parameter = val('threshold_parameter');
+    return out.breakdown || out.target || out.threshold_parameter || out.scenario_index ? out : undefined;
+  }
+  function plAnalysisHtml(item) {
+    const checks = item?.scenario_checks || [];
+    const a = item?.intervention_analysis;
+    const prov = item?.provenance;
+    let h = '';
+    if (prov) h += `<div class="notice"><p><b>Created from a proposal</b> based on “${esc(prov.derived_from_title || prov.derived_from)}” (kept as it was). Mapped inputs:</p><ul>${(prov.mapping || []).map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → ${pdNum(m.to)} ${esc(m.unit)} · ${esc(human(m.basis))}${pdSourceText(m)}</li>`).join('')}</ul>${prov.rejected?.length ? `<p class="lbl">Not used: ${prov.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}</div>`;
+    if (checks.length) h += `<div class="notice error">${checks.map((c) => `<p>${esc(typeof c === 'string' ? c : c.message || human(c.problem || ''))}</p>`).join('')}</div>`;
+    if (!a) return h ? `<div class="pl-iv-out">${h}</div>` : '';
+    h += `<h4>Intervention analysis</h4><p class="rel-note">${esc(a.label || '')}</p>`;
+    if (a.status !== 'ok' && a.status !== 'no_target') h += `<p><b>Not estimable.</b> ${esc(a.reason || '')}${a.missing?.length ? ` Missing: ${a.missing.map(esc).join(', ')}.` : ''}</p>`;
+    const b = a.support_breakdown;
+    if (b) {
+      h += `<h5>Support breakdown</h5><p>${b.total.status === 'ok' ? `Total steady support: <b>${pdNum(b.total.hours_per_unit, 6)} h per accepted unit</b> (${b.total.parts.map((p) => esc(`${p.id}: ${p.formula}`)).join(' + ')}).` : `Total not estimable: missing ${(b.total.missing || []).map(esc).join(', ')}.`}</p><p class="${b.state === 'applied' ? '' : 'warn'}">${esc(b.message)}</p>`;
+      if (b.total.status === 'ok' && b.state !== 'applied') h += `<p><button type="button" class="btn" data-apply-bd>Apply the breakdown to this scenario, once</button></p>`;
+      if (b.installation) h += `<h5>Installation (once, not recurring)</h5><ul>${b.installation.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${b.installation.missing.length ? `<p class="lbl">Missing: ${b.installation.missing.map(esc).join(', ')}</p>` : ''}`;
+    }
+    if (a.queue) h += `<h5>Intervention load</h5>${a.queue.status === 'ok' ? `<p>Average load ${pdNum(a.queue.load_operators, 3)} people for ${pdNum(a.queue.concurrent_operators)} available: rho = ${pdNum(a.queue.rho, 3)}. ${esc(a.queue.note)}</p>` : `<p>Not estimable: missing ${(a.queue.missing || []).map(esc).join(', ')}.</p>`}<p class="rel-note">${esc(a.queue.label)}</p>`;
+    if (a.status === 'no_target') h += `<p class="lbl">${esc(a.reason)}</p>`;
+    // Unknown is neither met nor unmet: the outcome is shown only for a finite current value with a met or unmet result.
+    if (a.target) h += `<h5>Target</h5><p>${esc(a.target.label)} ${a.target.comparison === 'at_most' ? 'at most' : 'at least'} ${pdNum(a.target.value)} ${esc(a.target.unit)}. ${Number.isFinite(a.target.current) && typeof a.target.met === 'boolean' ? `In this scenario: <b>${pdNum(a.target.current)}</b> (${a.target.met ? 'met' : 'not met'}).` : '<b>Not estimable in this scenario</b>: neither met nor unmet until the missing inputs are entered.'}</p>`;
+    if (a.sensitivity) h += `<h5>Conditional local sensitivity</h5><p class="rel-note">${esc(a.sensitivity.label)}</p>${a.sensitivity.ranked.length ? `<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Input</th><th scope="col">Entered</th><th scope="col">Range tested</th><th scope="col">Target at the ends</th></tr></thead><tbody>${a.sensitivity.ranked.slice(0, 10).map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${pdNum(r.value)} ${esc(r.unit)}</td><td>${pdNum(r.low)} to ${pdNum(r.high)}${r.clipped ? ' (limited by the valid range)' : ''}</td><td>${pdNum(r.output_low)} / ${pdNum(r.output_high)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="lbl">No eligible input changes the target locally.</p>'}${a.sensitivity.excluded.length ? `<details><summary>Inputs not varied (${a.sensitivity.excluded.length})</summary><ul>${a.sensitivity.excluded.map((x) => `<li>${esc(x.parameter)}: ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
+    if (a.threshold) { const t = a.threshold; h += `<h5>Threshold</h5><p>${t.status === 'ok' ? esc(t.statement) : `<b>${esc(human(t.status))}.</b> ${esc(t.reason || '')}`}</p>${t.domain ? `<p class="lbl">Searched ${esc(t.label || t.parameter)} from ${pdNum(t.domain.low)} to ${pdNum(t.domain.high)} ${esc(t.domain.unit)} (${esc(t.domain.basis)}). ${esc(t.assumptions || '')}</p>` : ''}`; }
+    return `<div class="pl-iv-out">${h}</div>`;
+  }
+  // A proposal from pilot observations: preview (no write), then create a new draft scenario. The reviewed one is kept.
+  function plProposalHtml(item) {
+    if (!item?.data?.economics) return '';
+    const cur = item.data.economics.currency;
+    const iv = item.data.intervention || {};
+    const comps = (iv.breakdown?.components || []).filter((c) => c.phase === 'steady');
+    // Pages and the Worker roll out independently and a session may keep an older model: without the intervention
+    // descriptor there is no proposal editor (nothing is assumed in the browser) and the scenario opens as before.
+    const U = PL.model.kinds.scenario?.fields?.find((x) => x.id === 'intervention')?.component_units;
+    if (!U || !Array.isArray(PL.model.economics?.scenario_fields)) return '';
+    const params = comps.flatMap((c) => (c.mode === 'per_unit' ? ['minutes_per_accepted_unit'] : ['events_per_100_accepted', 'minutes_per_event']).map((k) => [`breakdown.${c.id}.${k}`, `${c.label || c.kind}: ${U[k]}`, U[k]]))
+      .concat(PL.model.economics.scenario_fields.map((s) => [`scenario.${s.path}`, s.label, s.unit.replace(/\bC\b/, cur)]));
+    const tests = (PL.view.procurement?.tests || []).filter((t) => !t.archived_at && ['performed', 'accepted', 'failed', 'vendor_claim'].includes(t.data?.status) && typeof t.data?.result_value === 'number');
+    const assumptions = plItems('assumption').filter((a) => Number.isFinite(Number(String(a.data.value ?? '').replace(',', '.'))) && String(a.data.value ?? '').trim() !== '');
+    const sources = [['manual', 'Entered here (label it)']].concat(assumptions.map((a) => [`assumption:${a.id}`, `Assumption: ${plTitle(a)} = ${a.data.value}`]), tests.map((t) => [`procurement_test:${t.id}`, `${t.data.status === 'failed' ? 'Failed test' : 'Test result'}: ${t.data.title} = ${t.data.result_value}`]));
+    const row = () => `<div class="pl-row pl-obs-row" role="group" aria-label="Observation"><label>Scenario input <select data-o="parameter">${params.map(([k, l, u]) => `<option value="${esc(k)}" data-unit="${esc(u)}">${esc(l)} (${esc(u)})</option>`).join('')}</select></label><label>Observed value <input type="number" step="any" data-o="value"></label><label>Source <select data-o="source">${pdOpts(sources, 'manual')}</select></label><label>Label (for an entered value) <input type="text" maxlength="500" data-o="label" placeholder="Pilot week 2, shift log"></label><label>Date <input type="date" data-o="date"></label><button type="button" class="btn ghost" data-rows-del>Remove</button></div>`;
+    return `<details class="pl-prop"><summary>Propose an update from pilot observations</summary><p class="q-hint">Map measured or quoted values to scenario inputs in the same unit (no conversion). A value from an assumption or a supplier test must be that record's value. The preview writes nothing; creating the proposal makes a new draft scenario and keeps this one unchanged.</p><form class="pl-prop-form" novalidate><div data-rows="obs"><div class="pl-rows">${row()}</div><button type="button" class="btn ghost" data-rows-add>Add an observation</button><template>${row()}</template></div><div class="row"><button type="submit" class="btn ghost">Preview the proposal</button></div></form><div class="pl-prop-out" aria-live="polite"></div></details>`;
+  }
+  function plProposalObservations(form) {
+    return [...form.querySelectorAll('.pl-obs-row')].map((r) => {
+      const g = (k) => r.querySelector(`[data-o="${k}"]`);
+      const sel = g('parameter');
+      const v = g('value').value.trim();
+      if (v === '') return null;
+      const [kind, id] = g('source').value.split(':');
+      const source = kind === 'manual' ? { kind, label: g('label').value.trim(), ...(g('date').value ? { date: g('date').value } : {}) } : { kind, id };
+      return { parameter: sel.value, value: Number(v), unit: sel.selectedOptions[0]?.dataset.unit || '', source };
+    }).filter(Boolean);
+  }
+  // The source of a mapped value, with a failed test's outcome kept visible: measured, not accepted, validates nothing.
+  function pdSourceText(m) {
+    const s = m.source || {};
+    const fail = s.status === 'failed' ? ` · test failed${s.acceptance?.comparison && Number.isFinite(s.acceptance?.target) ? ` (acceptance: ${s.acceptance.comparison === 'at_most' ? 'at most' : s.acceptance.comparison === 'at_least' ? 'at least' : 'equal to'} ${pdNum(s.acceptance.target)})` : ''}; the measured value is used, the requirement stays unmet` : '';
+    return `${s.label ? ' · ' + esc(s.label) : ''}${s.date ? ' · ' + esc(s.date) : ''}${fail ? `<span class="pd-failed">${esc(fail)}</span>` : ''}`;
+  }
+  function plProposalResult(p) {
+    if (p.status !== 'ok') return `<p><b>Not estimable.</b> ${esc(p.reason || '')}${p.question ? ' ' + esc(p.question) : ''}</p>${(p.rejected || []).length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}`;
+    const outs = ['robot_cost_per_accepted_task', 'total_cost_per_accepted_task', 'annual_net_cash', 'net_cash_over_horizon'];
+    const show = (o) => (!o ? '·' : o.status === 'ok' ? pdNum(o.value, 2) : 'not estimable');
+    return `<p class="rel-note">${esc(p.label)}</p><ul>${p.mapping.map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → <b>${pdNum(m.to)}</b> ${esc(m.unit)} · ${esc(human(m.basis))}${pdSourceText(m)}</li>`).join('')}</ul>${p.rejected.length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Output</th><th scope="col">Now</th><th scope="col">With the proposal</th></tr></thead><tbody>${outs.map((k) => `<tr><th scope="row">${esc(human(k))}</th><td>${show(p.before?.[k])}</td><td>${show(p.after?.[k])}</td></tr>`).join('')}</tbody></table></div><p><button type="button" class="btn" data-prop-accept>Create a draft scenario from this proposal</button></p>`;
+  }
+  // Wires the scenario editor's analysis actions (apply the breakdown once; preview and accept a proposal). The editor
+  // dialog is reused across records, so every listener lives only as long as this opening (signal) and every action
+  // checks, after each wait, that the same case and the same scenario are still open: one action affects exactly the
+  // scenario on screen. A proposal can be accepted only as previewed: the accepted observations are the preview's own
+  // snapshot, and any change to the observations or to the scenario afterwards withdraws the button until a new preview.
+  function plWireScenario(dlg, item, caseId, form, kind, signal) {
+    const on = (type, fn) => dlg.addEventListener(type, fn, { signal });
+    const here = () => !signal.aborted && dlg.open && PL.open === item.id && dlg.dataset.case === caseId && plActive(caseId);
+    const P = { snapshot: null, revision: null, busy: false, seq: 0 };
+    const withdraw = (why) => {
+      P.seq += 1; P.snapshot = null;
+      const out = dlg.querySelector('.pl-prop-out');
+      if (out && out.textContent.trim()) out.innerHTML = `<p class="lbl">${esc(why)} Preview again to see the new mapping before creating a draft.</p>`;
+    };
+    const redraw = (it) => {
+      form.innerHTML = plFormHtml(kind, it);
+      dlg.querySelector('.pl-econ-out')?.remove();
+      form.insertAdjacentHTML('afterend', plScenarioResults(it));
+    };
+    // Any edit of the observations, or of the scenario itself, makes an earlier preview obsolete.
+    on('input', (e) => { if (e.target.closest('.pl-prop-form')) withdraw('The observations changed after the preview.'); else if (form.contains(e.target)) withdraw('The scenario changed after the preview.'); });
+    on('change', (e) => { if (e.target.closest('.pl-prop-form')) withdraw('The observations changed after the preview.'); else if (form.contains(e.target)) withdraw('The scenario changed after the preview.'); });
+    on('click', async (e) => {
+      const apply = e.target.closest('[data-apply-bd]');
+      if (apply) {
+        apply.disabled = true;
+        await plFlush();
+        if (!here()) return;
+        const r = await plSend(caseId, `/scenarios/${item.id}/apply-breakdown`, {});
+        if (!here()) return;
+        if (r.status === 200 && r.data.item) { withdraw('The scenario changed after the preview.'); redraw(r.data.item); notice(`Breakdown applied once: support input ${pdNum(r.data.applied.from, 6)} → ${pdNum(r.data.applied.to, 6)} h per accepted unit.`); }
+        else { apply.disabled = false; notice('Not applied: ' + ((r.data.problems || []).map((p) => p.field).join(', ') || r.data.error || 'check the breakdown'), true); }
+        return;
+      }
+      const accept = e.target.closest('[data-prop-accept]');
+      if (!accept || P.busy) return;
+      const snap = P.snapshot, seq = P.seq;
+      if (!snap || plCase(caseId).revision !== P.revision) { withdraw('The scenario changed after the preview.'); return; }
+      if (!confirm('Create a new draft scenario with the values shown in this preview? This scenario stays as it is.')) return;
+      if (!here() || seq !== P.seq) return;
+      P.busy = true; accept.disabled = true;
+      await plFlush();
+      if (!here() || seq !== P.seq || plCase(caseId).revision !== P.revision) { P.busy = false; withdraw('The scenario changed after the preview.'); return; }
+      const r = await plSend(caseId, `/scenarios/${item.id}/proposal/accept`, { observations: snap });
+      P.busy = false;
+      if (!here()) return;
+      if (r.status === 201) { plCloseDlg(true); const g = plGuard(caseId); if ((await plLoad(caseId, g)).applied) { await plRenderTab(); plEdit('scenario', r.data.item_id, null, caseId); } }
+      else { accept.disabled = false; notice('Not created: ' + (r.data.question || r.data.proposal?.reason || human(r.data.error || 'check the observations')), true); }
+    });
+    on('submit', async (e) => {
+      const pf = e.target.closest('.pl-prop-form');
+      if (!pf) return;
+      e.preventDefault();
+      const obs = plProposalObservations(pf);
+      const seq = (P.seq += 1);
+      P.snapshot = null;
+      await plFlush();
+      if (!here() || seq !== P.seq) return;
+      const revision = plCase(caseId).revision;
+      const out = dlg.querySelector('.pl-prop-out');
+      out.innerHTML = '<p class="lbl">Preparing the preview…</p>';
+      const r = await api(`/v1/planner/cases/${caseId}/scenarios/${item.id}/proposal`, { method: 'POST', body: { observations: obs } });
+      // A late answer for an earlier preview, another scenario or another case is dropped.
+      if (!here() || seq !== P.seq) return;
+      if (r.status === 200 && r.data.status === 'ok') { P.snapshot = obs; P.revision = revision; }
+      out.innerHTML = r.status === 200 ? plProposalResult(r.data) : `<p class="q-err">${esc(r.data.question || PL_PROBLEM[r.data.error] || human(r.data.error || 'not available'))}</p>`;
+    });
+  }
+
+  // The applicability comparison of one task (and option) with one published case. A tab of the case, not in the nav.
+  function pdQuery() { const q = new URLSearchParams((location.hash.split('?')[1] || '')); return { task: q.get('task') || '', option: q.get('option') || '', dep: q.get('dep') || '' }; }
+  async function plCompareTabHtml() {
+    const q = pdQuery();
+    const tasks = plItems('task'), options = plItems('option');
+    const form = `<form id="pd-cmp-pick" class="pl-form pl-grid2"><label>Task <select name="task" required>${pdOpts(tasks.map((t) => [t.id, plTitle(t)]), q.task, 'Choose a task')}</select></label><label>Option <select name="option">${pdOpts(options.map((o) => [o.id, plTitle(o) + (o.data.configuration ? ` (${o.data.configuration})` : '')]), q.option, 'No option yet')}</select></label><label>Published case <input name="dep" type="text" maxlength="84" required pattern="dep_[a-z0-9_]{1,80}" placeholder="dep_…" value="${esc(q.dep)}"></label><div class="row"><button class="btn" type="submit">Compare</button></div></form>${tasks.length ? '' : `<p><a href="${plUrl('tasks')}">Add a task first</a>.</p>`}<p class="lbl">The case identifier is on each case of <a href="#deployments">Deployments</a> (“Compare with your project”).</p>`;
+    if (!q.task || !q.dep) return `<h3>Compare with a published deployment</h3>${form}`;
+    const r = await api(`/v1/planner/cases/${PL.id}/compare?task=${encodeURIComponent(q.task)}&deployment=${encodeURIComponent(q.dep)}${q.option ? '&option=' + encodeURIComponent(q.option) : ''}`);
+    if (r.status !== 200) return `<h3>Compare with a published deployment</h3>${form}<p class="q-err">${esc(r.data.error === 'deployment_not_found' ? 'No published case has this identifier.' : PL_PROBLEM[r.data.error] || human(r.data.error || 'not available'))}</p>`;
+    PL.cmp = { ...r.data, query: q };
+    return `<h3>Compare with a published deployment</h3>${form}${pdComparisonHtml(r.data)}`;
+  }
+  function pdEvidence(list) { return list.map((x) => `<li><span class="lbl">${esc(human(x.field))} · ${esc(x.record_id)}</span> ${esc(String(x.value))}</li>`).join(''); }
+  function pdComparisonHtml(v) {
+    const d = v.deployment;
+    const saved = v.saved_comparison_id;
+    const stored = saved ? (pdItem(v.task.id)?.evidence_comparisons || []).find((c) => c.id === saved) : null;
+    const scope = v.operational_scope;
+    const scopeHtml = scope?.steps ? `<h4>Operational scope of the case</h4><ul>${scope.steps.map((s) => `<li><b>${esc(s.label)}</b>: ${esc(s.status_label)}${s.entries.map((e) => `<br><span class="lbl">${esc(e.responsibility_label)} · ${esc(e.attribution_label)}</span> ${esc(e.statement)}${e.conditions ? ` <span class="lbl">Conditions:</span> ${esc(e.conditions)}` : ''} <span class="lbl">Limitations:</span> ${esc(e.limitations)} <a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> (${esc(e.source_locator)})`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(scope.note)}</p>` : `<p class="notice">${esc(scope?.note || '')} <a href="#subscribe">See the subscription</a></p>`;
+    const dims = v.dimensions.map((x) => {
+      const ev = x.evidence;
+      const canAssess = !['robot', 'operational_status'].includes(x.id) && (x.state === 'to_review' || x.state.startsWith('assessed_'));
+      const sug = x.suggestion && saved ? `<p class="row"><button type="button" class="btn ghost" data-sug="${esc(x.id)}" data-type="question">Add as an open question</button>${x.suggestion.test ? `<button type="button" class="btn ghost" data-sug="${esc(x.id)}" data-type="requirement">Add as a pilot test requirement</button>` : ''}</p>` : x.suggestion ? '<p class="lbl">Save the comparison to turn this into a question or a pilot test.</p>' : '';
+      return `<li class="panel pd-dim" data-dim="${esc(x.id)}"><h5>${esc(x.label)} · <span class="state">${esc(x.state_label)}</span></h5>${x.explanation ? `<p>${esc(x.explanation)}</p>` : ''}
+        <div class="pl-grid2"><div><span class="lbl">Your project</span><p>${x.project.value ? esc(x.project.value) : '<span class="lbl">Not stated</span>'}</p></div><div><span class="lbl">Published case</span>${ev.public.length || (ev.paid || []).length || (ev.scope || []).length ? `<ul>${pdEvidence(ev.public)}${pdEvidence(ev.paid || [])}${(ev.scope || []).map((s) => `<li><span class="lbl">${esc(s.label)}</span> ${esc(s.status_label)}${s.entries.map((e) => ': ' + esc(e.statement)).join(' ')}</li>`).join('')}</ul>` : `<p class="lbl">${ev.access === 'subscription_required' ? 'Detail comes with the Deployments subscription.' : 'Not documented.'}</p>`}</div></div>
+        ${canAssess ? `<div class="pl-grid2"><label>Your assessment <select data-assess="${esc(x.id)}">${pdOpts([['similar', 'Similar'], ['partly', 'Partly similar'], ['different', 'Different'], ['unknown', 'Unknown']], x.assessment?.value, 'Not assessed')}</select></label><label>Note <input type="text" maxlength="1000" data-assess-note="${esc(x.id)}" value="${esc(x.assessment?.note || '')}"></label></div>` : ''}
+        ${x.suggestion ? `<details><summary>Suggested question and test</summary><p>${esc(x.suggestion.question || '')}</p>${x.suggestion.test ? `<p><span class="lbl">Pilot test:</span> ${esc(x.suggestion.test)}</p>` : ''}</details>${sug}` : ''}
+        ${x.assessment?.created_items?.length ? `<p class="lbl">Created from this: ${x.assessment.created_items.map((c) => esc(`${c.kind} ${plTitle(pdItem(c.id) || { data: { title: c.id } })}`)).join(', ')}</p>` : ''}</li>`;
+    }).join('');
+    return `<section class="pd-cmp" aria-label="Comparison"><h4>${esc(d.organization_name || d.deployment_id)} · ${esc([d.manufacturer, d.robot_model, d.robot_version].filter(Boolean).join(' '))}</h4>
+      <p class="lbl">${esc(d.deployment_id)} · ${v.evidence_access === 'subscriber' ? 'subscriber evidence' : 'public evidence only'} · latest source ${esc(d.latest_source_publication || 'date not recorded')}${stored ? ` · saved, ${stored.state === 'stale' ? 'needs refresh (' + esc(stored.stale_reasons.map(human).join(', ')) + ')' : 'current'}` : ''}</p>
+      <ul>${d.records.map((r) => `<li>${esc(r.record_id)} · ${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">${esc(r.source_publisher || 'Source')}</a>` : esc(r.source_publisher || 'Source')} · ${esc(r.publication_date || 'date not recorded')}${r.operational_status ? ' · ' + esc(r.operational_status) : ''}</li>`).join('')}</ul>
+      <div class="notice"><p><b>${esc(v.applicability.statement)}</b></p><p class="rel-note">${esc(v.note)} The comparison does not validate any requirement of this project.</p></div>
+      ${scopeHtml}<ol class="pd-dims">${dims}</ol>
+      <div class="row"><button type="button" class="btn" data-cmp-save>${saved ? 'Save assessments and refresh' : 'Save this comparison'}</button>${saved ? '<button type="button" class="btn ghost" data-cmp-del>Remove the saved comparison</button>' : ''}</div></section>`;
+  }
+  function plWireCompare(panel, caseId) {
+    $('pd-cmp-pick')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const dep = f.elements.dep.value.trim();
+      if (!/^dep_[a-z0-9_]{1,80}$/.test(dep)) { notice('Enter a published case identifier: it begins with dep_ and is shown on each Deployments case.', true); return; }
+      location.hash = plUrl('compare', `?task=${encodeURIComponent(f.elements.task.value)}${f.elements.option.value ? '&option=' + encodeURIComponent(f.elements.option.value) : ''}&dep=${encodeURIComponent(dep)}`);
+    });
+    const cmp = PL.cmp;
+    if (!cmp || !panel.querySelector('.pd-cmp')) return;
+    const reload = async (focusSel) => { const g = plGuard(caseId); if ((await plLoad(caseId, g)).applied) { await plRenderTab(); document.querySelector(focusSel)?.focus(); } };
+    panel.querySelector('[data-cmp-save]')?.addEventListener('click', async (e) => {
+      e.target.disabled = true;
+      const assessments = {};
+      panel.querySelectorAll('[data-assess]').forEach((s) => { const note = panel.querySelector(`[data-assess-note="${s.dataset.assess}"]`)?.value.trim(); assessments[s.dataset.assess] = s.value ? { value: s.value, ...(note ? { note } : {}) } : null; });
+      const r = await plSend(caseId, '/comparisons', { task_ref: cmp.task.id, ...(cmp.option ? { option_ref: cmp.option.id } : {}), deployment_id: cmp.deployment.deployment_id, ...(cmp.saved_comparison_id ? { comparison_id: cmp.saved_comparison_id } : {}), assessments });
+      if (r.status === 200) { notice('Comparison saved with your assessments. It records the published sources it was made against.'); await reload('[data-cmp-save]'); }
+      else { e.target.disabled = false; notice('Not saved: ' + human(r.data.error || 'check the comparison'), true); }
+    });
+    panel.querySelector('[data-cmp-del]')?.addEventListener('click', async () => {
+      if (!confirm('Remove the saved comparison and its assessments? Questions and requirements created from it stay.')) return;
+      const r = await plSend(caseId, `/comparisons/${cmp.saved_comparison_id}/delete`, { task_ref: cmp.task.id });
+      if (r.status === 200) await reload('#pd-cmp-pick select');
+    });
+    panel.querySelectorAll('[data-sug]').forEach((b) => b.addEventListener('click', async () => {
+      const x = cmp.dimensions.find((d) => d.id === b.dataset.sug);
+      const text = b.dataset.type === 'question' ? x.suggestion.question : x.suggestion.test;
+      if (!confirm(`Create an open ${b.dataset.type === 'question' ? 'question' : 'requirement with this pilot test'}?\n\n${text}\n\nNothing is marked validated.`)) return;
+      b.disabled = true;
+      const r = await plSend(caseId, `/comparisons/${cmp.saved_comparison_id}/suggestions`, { task_ref: cmp.task.id, dimension: x.id, type: b.dataset.type });
+      if (r.status === 200) { notice(`Added as an open ${b.dataset.type}.`); await reload(`[data-dim="${x.id}"] [data-sug]`); }
+      else { b.disabled = false; notice('Not added: ' + human(r.data.error || 'try again'), true); }
+    }));
+  }
+  // #planner/compare/<deployment>: the deep link from a Deployments case. Choose one of your cases; nothing is created.
+  async function plCompareChooser(dep, t) {
+    const r = await api('/v1/planner/cases');
+    if (stale(t)) return;
+    loaded();
+    const cases = r.status === 200 ? r.data.cases.filter((c) => !c.archived) : [];
+    $('db-panel').innerHTML = `<h2 id="db-title">Compare ${esc(dep)} with your project</h2><p>Choose the case and then the task (and option) to compare. The comparison lists similarities, differences and unknowns with their sources; it has no score and validates nothing.</p>${cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><a href="#planner/${esc(c.id)}/compare?dep=${encodeURIComponent(dep)}">${esc(c.name)}</a></li>`).join('')}</ul>` : '<p class="db-empty">No open case yet. <a href="#planner">Create one</a>, describe the task, then come back to this case.</p>'}`;
+  }
+  const PD_RETURN = 'wh-pd3-compare';
+  const pdStore = (v) => { try { if (v) sessionStorage.setItem(PD_RETURN, v); else sessionStorage.removeItem(PD_RETURN); } catch { /* storage unavailable: the link still works after sign-in */ } };
+  const pdStored = () => { try { return sessionStorage.getItem(PD_RETURN); } catch { return null; } };
+
+  // Deployments case view: the operational scope (subscribers) and the link into the Planner comparison.
+  async function pdCaseScopeHtml(depId) {
+    const r = await api(`/v1/deployments/${encodeURIComponent(depId)}/scope`, { auth: full() });
+    const link = `<p><a class="btn ghost" href="#planner/compare/${encodeURIComponent(depId)}">Compare with your project</a> <span class="lbl">Free in Deployment Planner, with the evidence your access allows.</span></p>`;
+    if (r.status !== 200) return link;
+    const v = r.data;
+    if (v.access !== 'subscriber') return `<h3>Operational scope</h3><p>${esc(v.note)}</p>${relLock()}${link}`;
+    return `<h3>Operational scope</h3>${v.reviewed ? '' : '<p class="lbl">No reviewed scope rows for this case yet: every step is not documented.</p>'}<ul class="dep">${v.steps.map((s) => `<li class="claim"><div class="claim-h"><span class="task">${esc(s.label)}</span> <span class="lbl">${esc(s.status_label)}</span></div>${s.entries.map((e) => `<p class="facts"><b>${esc(e.responsibility_label)}</b> · ${esc(e.attribution_label)} · reviewed ${esc(e.reviewed_on)}</p><p>${esc(e.statement)}</p>${e.conditions ? `<p><span class="lbl">Conditions</span> ${esc(e.conditions)}</p>` : ''}<p><span class="lbl">Limitations</span> ${esc(e.limitations)}</p><p class="lbl"><a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> · ${esc(e.source_locator)} · records ${esc(e.record_ids.join(', '))}</p>`).join('')}</li>`).join('')}</ul><p class="rel-note">${esc(v.note)}</p>${link}`;
   }
 
   // ---- Private supplier requests, quotation scope and requirement tests -------------------------------------------
@@ -2789,9 +3171,11 @@
     const panel = $('db-panel');
     mark('planner');
     const t = claim('Deployment Planner');
-    if (!state.session) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
+    if (!state.session) { if (r.compareDep) pdStore(r.compareDep); loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2>' + (r.compareDep ? `<p>Sign in with your email to compare <b>${esc(r.compareDep)}</b> with one of your projects. No subscription is needed; the comparison uses the evidence your access allows. After signing in, you return here.</p>` : '') + '<p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
     if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
     if (stale(t)) return;
+    if (r.compareDep) { pdStore(null); return plCompareChooser(r.compareDep, t); }
+    if (!r.id && pdStored()) { const dep = pdStored(); pdStore(null); setHash(`planner/compare/${dep}`, false); return plCompareChooser(dep, t); }
     if (!r.id) return plShowList(t);
     // Every view of a case is drawn from the server's current state (render has already sent and awaited every pending
     // change), so the overview figures, history and review flags always include saved work.
@@ -2830,7 +3214,7 @@
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled) && (k !== 'suppliers' || PL.model.procurement_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p>${PL.model.agent_intake_enabled ? '<button class="btn ghost" type="button" id="pl-refresh-agent">Refresh saved project</button>' : ''}</div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc((PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence', 'physics', 'suppliers'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc(tab === 'compare' ? 'Compare with a published deployment' : (PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence', 'physics', 'suppliers', 'compare'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
@@ -2847,6 +3231,7 @@
     else if (tab === 'pilot') body = plPilotHtml();
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
+    else if (tab === 'compare') body = await plCompareTabHtml();
     else body = plOverviewHtml();
     // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
@@ -2858,7 +3243,7 @@
     // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
     phStop();
-    $('db-panel').innerHTML = head + `<div class="pl-split${tab === 'suppliers' ? ' pl-wide' : ''}"><div class="pl-guide">${sec}</div>${['evidence', 'physics', 'suppliers'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    $('db-panel').innerHTML = head + `<div class="pl-split${tab === 'suppliers' ? ' pl-wide' : ''}"><div class="pl-guide">${sec}</div>${['evidence', 'physics', 'suppliers', 'compare'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     document.getElementById('pl-refresh-agent')?.addEventListener('click',async()=>{
       const g=plGuard(id);
       if(document.querySelector('#pl-media-form [name=media_file]')?.files.length){notice('Finish the selected upload before refreshing the project.',true);return;}
@@ -3142,6 +3527,7 @@
     const panel = $('db-panel');
     const caseId = PL.id; // every control of this drawing writes to this case only
     plWireAdds(panel, caseId);
+    if (tab === 'compare') plWireCompare(panel, caseId);
     plExWire($('pl-ex'), caseId);
     // Narrow screens: move between the guidance, the example and the section's own controls (no address change).
     panel.querySelectorAll('[data-ex-jump]').forEach((b) => b.addEventListener('click', () => {
@@ -3358,7 +3744,7 @@
     const items = [[check?.complete, 'Every required section is complete'], [Boolean(check?.pdf), 'The current release has its PDF'], [true, 'Bound to the approved information of the paid order (checked at delivery)']];
     host.innerHTML = `<ul class="opr-check">${items.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? 'Done' : 'Missing'}: ${esc(t)}</li>`).join('')}</ul>${(check?.problems || []).length ? `<p class="q-err">Still needed: ${check.problems.map((p) => esc(`${p.field} (${human(p.problem)})`)).join('; ')}</p>` : ''}<p class="lbl">Content ${esc((check?.content_sha256 || '').slice(0, 12))} · PDF ${esc((rel.pdf?.sha256 || '').slice(0, 12))}</p>`;
   }
-  const oprFields = (s) => (s.record ? PL.model.kinds[s.record].fields.filter((f) => !['ref', 'progress'].includes(f.kind)).concat(s.dated ? [{ id: 'due_on', label: s.record === 'milestone' ? 'Date' : 'Due date', kind: 'date' }] : []) : s.entry);
+  const oprFields = (s) => (s.record ? PL.model.kinds[s.record].fields.filter((f) => !['ref', 'progress', 'scope', 'intervention'].includes(f.kind)).concat(s.dated ? [{ id: 'due_on', label: s.record === 'milestone' ? 'Date' : 'Due date', kind: 'date' }] : []) : s.entry);
   function oprInput(f, v, name) {
     if (f.kind === 'paragraph') return `<label>${esc(f.label)}${f.required ? ' *' : ''}<textarea data-f="${name}" rows="3" maxlength="4000">${esc(v ?? '')}</textarea></label>`;
     if (f.kind === 'select') return `<label>${esc(f.label)}${f.required ? ' *' : ''}<select data-f="${name}"><option value="">Not set</option>${f.options.map(([k, t]) => `<option value="${esc(k)}"${v === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;

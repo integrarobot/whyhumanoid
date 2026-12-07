@@ -40,6 +40,7 @@ import { renderBenchmarkGaps } from './benchmark-gaps-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
 import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList } from './components-view.mjs';
 import { renderRobotHardware } from './robot-hardware-view.mjs';
+import { historyJsonPath, renderRobotHistory, robotHistoryJson, robotHistoryMarkdown } from './robot-history-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
 import { renderDeploymentDataPilot } from './deployment-data-pilot-view.mjs';
@@ -520,6 +521,11 @@ function robotHardwareHtml(rb, model) {
   const publicIds = new Set(model.cm.products.map((p) => p.component_id));
   return renderRobotHardware(robotFacts(rb.id), { componentsHtml: robotComponentsList(model.cm, rb.id), componentPath: (id) => (publicIds.has(id) ? `/components/${id.toLowerCase()}/` : null) });
 }
+// Development history (Javier, 7 Dec 2026): published Robot History (data/robots/history.json), by robot page path.
+let robotHistoryCache;
+const robotHistorySnapshot = () => (robotHistoryCache ??= existsSync(new URL('data/robots/history.json', root)) ? read('data/robots/history.json') : { robots: [], exported_at: null });
+export const robotHistory = (rb) => robotHistorySnapshot().robots.find((h) => h.robot_path === rb.path) ?? null;
+const robotHistoryHead = () => `<link rel="stylesheet" href="/assets/robot-history.css?v=${assetVersion('assets/robot-history.css')}">\n`;
 const hardwareHead = () => `<link rel="stylesheet" href="/assets/robot-hardware.css?v=${assetVersion('assets/robot-hardware.css')}">\n`;
 
 // Maker and provider routes (Javier, 1 Dec 2026): tools/robot-routes.mjs over validated inputs only.
@@ -561,7 +567,7 @@ ${robotHead(rb, m, summary, routes, listings)}
 ${known(r['Buyer checks']) ? `<p class="note"><b>Before comparing:</b> ${text(r['Buyer checks'])}</p>` : ''}
 <section><h2>Key facts</h2>${kv(SPEC_FIELDS.map(([l, f]) => [f === 'Payload/carry (kg)' ? 'Payload / carry claim (conditions unclassified)' : f === 'Power (hours)' ? 'Runtime claim (conditions unclassified)' : l, text(r[f])]))}<p class="key">Imported specification claims remain pending attribute-level audit unless the structured evidence below identifies the relevant value, source and conditions.</p></section>
 ${renderVerificationProfile(rb, verificationView(rb), VERIFICATION_ARCHIVES)}
-<section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
+${renderRobotHistory(robotHistory(rb))}<section><h2>Market</h2>${kv(MARKET_FIELDS.map(([l, f]) => [l, text(r[f])]))}</section>
 ${renderRobotRoutes(routes)}
 ${purchases ? `${purchases}\n` : ''}<section><h2>Company</h2>${kv([['Maker', m ? `<a href="${m.path}">${esc(rb.lab)}</a>` : esc(rb.lab)], ...COMPANY_FIELDS.map(([l, f]) => [l, f === 'Valuation' ? fundingValue(r[f]) : text(r[f])])])}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>
 <section><h2>Deployment records</h2>${rb.summary ? summaryHtml(rb.summary, model, { head: `${rb.summary.records} deployment record${rb.summary.records === 1 ? '' : 's'} in the database ${rb.summary.records === 1 ? 'names' : 'name'} ${rb.summary.model_line_only ? 'the model line of this robot, not necessarily this version' : 'this robot or its model line'}.`, otherLabel: 'Organisation' }) + RECORDS_NOTE : '<p>No deployment record in the database names this robot or its model line. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that the robot has no deployments.</p>'}</section>
@@ -572,7 +578,7 @@ ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;
   const markdown = robotMarkdownPath(rb);
-  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
+  return page({ title: `${robotDisplayName(rb.name)} by ${rb.lab}: specifications and sources · Why Humanoid?`, description: clip(`${summary} Specifications, sources and deployment cases.`), path: rb.path, body, type: 'article', section: 'humanoids', head: `<link rel="alternate" type="text/markdown" href="${esc(markdown)}">\n${robotHistory(rb) ? `<link rel="alternate" type="application/json" href="${esc(historyJsonPath(rb.path))}" title="Development history">\n${robotHistoryHead()}` : ''}${verificationHead()}${routesHead()}${hardwareHead()}${robotSafetyHtml(safetySnapshot(), rb.path) ? safetyHead() : ''}`, tail: verificationTail() });
 }
 
 function publicRobotMarkdown(rb, model) {
@@ -591,7 +597,7 @@ function publicRobotMarkdown(rb, model) {
     ],
     links: LINK_FIELDS.map(([label, field]) => [label, r[field]]),
     cases: rb.cases.map((c) => [c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || c.slug, casePath(c)]),
-  }) + '\n' + renderVerificationMarkdown(verificationView(rb));
+  }) + '\n' + renderVerificationMarkdown(verificationView(rb)) + (robotHistory(rb) ? `\n${robotHistoryMarkdown(robotHistory(rb), { site: SITE })}` : '');
 }
 
 // ---------- company page ----------
@@ -1762,6 +1768,8 @@ export function buildPages(registry = readRegistry()) {
     files.set(`${rb.path.slice(1)}index.html`, robotPage(rb, model));
     const markdown = publicRobotMarkdown(rb, model);
     files.set(robotMarkdownPath(rb).slice(1), markdown);
+    const history = robotHistory(rb);
+    if (history) files.set(historyJsonPath(rb.path).slice(1), `${JSON.stringify(robotHistoryJson(history, { site: SITE, exportedAt: robotHistorySnapshot().exported_at }), null, 1)}\n`);
     // Keep the short discovery example anchored to the catalogue ID, even if the robot is renamed.
     if (Number(rb.id) === 16) files.set('robots/atlas.md', markdown);
   }

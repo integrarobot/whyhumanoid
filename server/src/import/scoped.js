@@ -29,6 +29,7 @@ import { linkProblems } from '../components/links.js';
 import { atlasProblems } from '../benchmarks/atlas.js';
 import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { updateProblems } from '../deployments/updates.js';
+import { parseScopeRow, scopeProblems } from '../deployments/scope.js';
 import { HISTORY_WRITES, associationStatements, driftProblems, inPlaceProblems, liveRevisionProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
 // Tabs a scoped import may replace: the inputs of the Deployments relation graph and its evidence links, and (26 Nov
@@ -63,7 +64,10 @@ export const DIRECTORY_DATASETS = ['software', 'other-robots'];
 // are validated against the Deployments rows D1 serves. The revisions of those rows are stored (the baseline on the
 // first run) and each new reviewed product update gets its publication receipt, in the same batch.
 export const HISTORY_DATASETS = ['deployment-updates'];
-export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS, ...DATA_ATLAS_DATASETS];
+// Since 7 Dec 2026 the optional Deployment Scope tab (ops/deployments/scope-contract.md), always alone: it replaces only
+// its own rows, validated against the Deployments rows D1 serves (records of the same case, a cited source).
+export const SCOPE_DATASETS = ['deployment-scope'];
+export const SCOPED_DATASETS = [...GRAPH_DATASETS, 'stocks', 'humanoids', 'integrators', ...COMPONENT_DATASETS, ...BENCHMARK_DATASETS, ...LINK_DATASETS, ...DIRECTORY_DATASETS, ...HISTORY_DATASETS, ...DATA_ATLAS_DATASETS, ...SCOPE_DATASETS];
 // Tabs a scoped import reads besides the tabs it replaces: the Deployments tab, for the record hashes only.
 export const extraReadTabs = (datasets) => (datasets?.includes('deployment-updates') ? ['Deployments'] : []);
 const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3,}$/;
@@ -79,14 +83,75 @@ const same = (a, b) => a.position === b.position && a.sheet_row === b.sheet_row 
   && a.visibility === b.visibility && a.data === b.data && a.preview_data === b.preview_data;
 const DOC_FIELDS = ['position', 'title', 'subtitle', 'names', 'haystack', 'tags', 'link'];
 
-export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null) {
+export function validScopedDatasets(datasets, componentIds = null, benchmarkIds = null, humanoidIds = null) {
   return Array.isArray(datasets) && datasets.length > 0
     && datasets.every((id) => SCOPED_DATASETS.includes(id))
+    && (!datasets.some((id) => SCOPE_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => HISTORY_DATASETS.includes(id)) || (datasets.length === 1 && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined)))
     && (!datasets.some((id) => BENCHMARK_DATASETS.includes(id)) || BENCHMARK_DATASETS.every((id) => datasets.includes(id)))
     && (!datasets.some((id) => DATA_ATLAS_DATASETS.includes(id)) || DATA_ATLAS_DATASETS.every((id) => datasets.includes(id)))
     && validComponentIds(datasets, componentIds)
-    && validBenchmarkIds(datasets, componentIds, benchmarkIds);
+    && validBenchmarkIds(datasets, componentIds, benchmarkIds)
+    && validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds);
+}
+// An id-selected Humanoids import (7 Dec 2026, Optimus history, Codex): a non-empty list of distinct catalogue ids, only
+// with the Humanoids tab alone in scope and never with component or benchmark ids. Every selected id must already be
+// registered and served: its row is replaced in place from the workbook (id, position, preview rank and order kept), and
+// nothing is added, removed or reallocated. Every unselected stored row keeps its stored bytes, and the identity registry
+// is written only for the selected rows (their aliases and last_seen, as a full import would). Without humanoid_ids the
+// humanoids scope behaves exactly as before.
+// Catalogue ids are newId('hum'): 12 random bytes in base64url.
+const HUMANOID_ID = /^hum_[A-Za-z0-9_-]{16}$/;
+export function validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds) {
+  if (humanoidIds === null || humanoidIds === undefined) return true;
+  return Array.isArray(humanoidIds) && humanoidIds.length > 0 && humanoidIds.length <= 20
+    && humanoidIds.every((id) => typeof id === 'string' && HUMANOID_ID.test(id))
+    && new Set(humanoidIds).size === humanoidIds.length
+    && datasets.length === 1 && datasets[0] === 'humanoids'
+    && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined);
+}
+const storedRowsOf = async (db, id) => ((await db.prepare('SELECT row_id, position, sheet_row, preview_rank, visibility, data, preview_data FROM premium_rows WHERE dataset = ? ORDER BY position').bind(id).all()).results ?? []);
+// The selected Humanoids rows from the workbook, laid over D1's rows. Identities are read from the registry, never
+// formed: a selected id must name exactly one registered natural key that appears exactly once in the tab, and a row D1
+// serves. Returns the overlay (unselected rows carry their stored strings untouched), the registry updates of the
+// selected rows only, and a per-row report of the public fields that change.
+async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
+  const { results: registry = [] } = await db.prepare('SELECT natural_key, id, aliases FROM identity_registry WHERE namespace = ?').bind('humanoids').all();
+  const byId = new Map(registry.map((r) => [r.id, r]));
+  const keyCount = new Map();
+  for (const r of incomingRows) if (r.naturalKey) keyCount.set(r.naturalKey, (keyCount.get(r.naturalKey) ?? 0) + 1);
+  const stored = await storedRowsOf(db, 'humanoids');
+  const storedById = new Map(stored.map((r) => [r.row_id, r]));
+  const problems = [];
+  const chosen = new Map();
+  for (const hid of humanoidIds) {
+    const reg = byId.get(hid);
+    if (!reg) { problems.push(`${hid} is not a registered Humanoids id`); continue; }
+    if (!storedById.has(hid)) { problems.push(`${hid} is not served in Humanoids; an id-selected import never adds a row`); continue; }
+    const n = keyCount.get(reg.natural_key) ?? 0;
+    if (n === 0) { problems.push(`${hid} is not in the workbook's Humanoids tab; an id-selected import never removes a row`); continue; }
+    if (n > 1) { problems.push(`${hid}: its natural key repeats in the workbook's Humanoids tab; identity unresolved`); continue; }
+    chosen.set(hid, { reg, row: incomingRows.find((r) => r.naturalKey === reg.natural_key) });
+  }
+  if (problems.length) throw new ImportError(`Humanoids: ${problems.join('; ')}`);
+  const statements = [];
+  const selected = [];
+  const rows = stored.map((s) => {
+    if (!chosen.has(s.row_id)) {
+      return { id: s.row_id, position: s.position, sheetRow: s.sheet_row, previewRank: s.preview_rank, visibility: s.visibility, stored: s };
+    }
+    const { reg, row } = chosen.get(s.row_id);
+    row.id = s.row_id;
+    row.data.identity_status = 'resolved';
+    const aliases = JSON.parse(reg.aliases);
+    if (row.alias && !aliases.includes(row.alias)) aliases.push(row.alias);
+    statements.push(db.prepare('UPDATE identity_registry SET aliases = ?, last_seen = ? WHERE namespace = ? AND natural_key = ?').bind(JSON.stringify(aliases), now, 'humanoids', reg.natural_key));
+    const before = JSON.parse(s.data);
+    const fields = [...new Set([...Object.keys(before), ...Object.keys(row.data)])].filter((k) => JSON.stringify(before[k]) !== JSON.stringify(row.data[k]));
+    selected.push({ id: s.row_id, position: s.position, sheet_row: row.sheetRow, stored_sheet_row: s.sheet_row, fields_changed: fields });
+    return { ...row, position: s.position, previewRank: s.preview_rank };
+  });
+  return { rows, statements, selected, sheetRows: new Set([...chosen.values()].map((c) => c.row.sheetRow)) };
 }
 // A benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): a non-empty list of distinct benchmark ids, only with
 // both Benchmarks tabs in scope and never with component_ids. Those benchmarks and all their results are taken from
@@ -135,8 +200,8 @@ export function validComponentIds(datasets, componentIds) {
     && datasets.includes('hardware') && !datasets.includes('component-software');
 }
 
-export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null } = {}) {
-  if (!validScopedDatasets(datasets, componentIds, benchmarkIds)) {
+export async function runScopedImport(db, valuesByTab, now, { datasets, relationsConfig = null, dryRun = false, componentIds = null, benchmarkIds = null, humanoidIds = null } = {}) {
+  if (!validScopedDatasets(datasets, componentIds, benchmarkIds, humanoidIds)) {
     return { ok: false, error: 'invalid_scope', allowed: SCOPED_DATASETS };
   }
   const ids = [...new Set(datasets)];
@@ -157,12 +222,23 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   const identityStatements = [];
   // identity_registry rows a commit would insert (new identity) or update (aliases, last seen).
   const planned = { inserted: 0, updated: 0 };
+  let humanoidSelection = null;
   try {
     for (const id of ids) {
       const spec = DATASETS_BY_ID.get(id);
       const values = tabValues(valuesByTab, spec);
       if (!values) throw new ImportError(`${spec.tab}: tab missing from the workbook read`);
       const result = normalizeTab(spec, values);
+      // Id-selected Humanoids: identities read, never formed; only the selected rows come from the workbook.
+      if (id === 'humanoids' && humanoidIds) {
+        const o = await overlayHumanoids(db, result.rows, humanoidIds, now);
+        identityStatements.push(...o.statements);
+        planned.updated += o.statements.length;
+        humanoidSelection = o.selected;
+        imported.set(id, { spec, rows: o.rows });
+        review.push(...result.review.filter((r) => o.sheetRows.has(r.sheetRow)).map((r) => ({ dataset: id, ...r })));
+        continue;
+      }
       // Tabs without an id column (Humanoids) take their persistent ids from identity_registry, exactly as in the full
       // import. The registry writes are planned here and committed with the rows; a dry run plans and never writes them.
       if (!spec.idFields) {
@@ -251,6 +327,15 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     if (problems.length) return fail(`Components links: ${first(problems)}`);
   }
 
+  // 1d2. Deployment Scope: every row against the Deployments records D1 serves (or the incoming ones).
+  if (ids.includes('deployment-scope') || ids.includes('deployments')) {
+    const all = imported.has('deployment-scope') ? imported.get('deployment-scope').rows.map((r) => r.data) : await customer('deployment-scope');
+    const problems = scopeProblems(all.map(parseScopeRow), await customer('deployments'), { exportedOn: new Date(now * 1000).toISOString().slice(0, 10) });
+    // A scope import fails on any problem; a Deployments import only warns (the scope rows stay as D1 holds them).
+    if (problems.length && ids.includes('deployment-scope')) return fail(`Deployment Scope: ${first(problems)}`);
+    if (problems.length) warnings.push(`deployment-scope (kept as D1 holds it): ${first(problems)}`);
+  }
+
   // 1e. Deployment history. A Deployments import stores the revision of each incoming record and checks the milestones
   // D1 holds against the new rows (warnings only). A deployment-updates import validates the tab against the Deployments
   // rows D1 serves, cross-checks the referenced records with the workbook's Deployments tab, and checks the corrections
@@ -324,6 +409,8 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     const c = { added: 0, changed: 0, removed: 0, unchanged: 0 };
     for (const row of rows) {
       seen.add(row.id);
+      // An unselected row of an id-selected import is D1's own row, its stored strings never re-serialised.
+      if (row.stored) { c.unchanged += 1; continue; }
       const next = { position: row.position, sheet_row: row.sheetRow, preview_rank: row.previewRank ?? null, visibility: row.visibility, data: JSON.stringify(row.data), preview_data: row.previewData ? JSON.stringify(row.previewData) : null };
       const prev = before.get(row.id);
       if (prev && same(prev, next)) { c.unchanged += 1; continue; }
@@ -362,7 +449,9 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   };
   const scopedRows = async (id, scope) => {
     const spec = DATASETS_BY_ID.get(id);
-    const rows = imported.has(id) ? imported.get(id).rows.filter((r) => r.visibility === 'customer') : await dbRows(id);
+    const rows = imported.has(id)
+      ? imported.get(id).rows.filter((r) => r.visibility === 'customer').map((r) => (r.stored ? { id: r.id, position: r.position, data: JSON.parse(r.stored.data), previewData: r.stored.preview_data ? JSON.parse(r.stored.preview_data) : null } : r))
+      : await dbRows(id);
     return rows
       .filter((r) => scope === 'full' || spec.access === 'free' || Boolean(r.previewData))
       .map((r) => ({ id: r.id, position: r.position, data: scope === 'full' ? r.data : (r.previewData ?? r.data) }));
@@ -394,7 +483,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   const unmapped = [];
   for (const scope of ['full', 'preview']) {
     if (projection) docs[scope].push(...companyDocs(projection, scope));
-    for (const id of ids) if (DATASETS_BY_ID.get(id).search !== false) for (const row of cache[`${id}|${scope}`]) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
+    for (const id of ids) if (DATASETS_BY_ID.get(id).search !== false) for (const row of cache[`${id}|${scope}`]) if (!humanoidIds || humanoidIds.includes(row.id)) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
   }
   const placeholders = docSets.map(() => '?').join(', ');
   const before = new Map(((await db.prepare(`SELECT scope, dataset, row_id, ${DOC_FIELDS.join(', ')} FROM search_docs WHERE dataset IN (${placeholders})`).bind(...docSets).all()).results ?? [])
@@ -416,13 +505,15 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   // Company dossiers are only rebuilt when the graph is; without one, their documents stay as they are.
   for (const [key, d] of before) {
     if (keep.has(key) || (d.dataset === 'companies' && !projection)) continue;
+    // An id-selected import leaves every other row's documents exactly as they are.
+    if (humanoidIds && d.dataset === 'humanoids' && !humanoidIds.includes(d.row_id)) continue;
     search.deleted += 1;
     writes += WRITES.docDelete;
     statements.push(db.prepare('DELETE FROM search_docs WHERE scope = ? AND dataset = ? AND row_id = ?').bind(d.scope, d.dataset, d.row_id));
   }
 
   writes += WRITES.run;
-  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), changes, identities: planned, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history, publications } : {}), search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
+  const report = { scope: ids, ...(componentIds ? { component_ids: componentIds } : {}), ...(benchmarkIds ? { benchmark_ids: benchmarkIds } : {}), ...(humanoidIds ? { humanoid_ids: humanoidIds, humanoid_rows: humanoidSelection } : {}), changes, identities: planned, ...(ids.includes('deployments') || ids.includes('deployment-updates') ? { history, publications } : {}), search, relations: relations.report, estimated_rows_written: writes, statements: statements.length + 2 };
   if (dryRun) return { ok: true, dryRun: true, snapshotId, ...report, warnings, review };
 
   const counts = Object.fromEntries([...imported].map(([id, { rows }]) => [id, rows.filter((r) => r.visibility === 'customer').length]));

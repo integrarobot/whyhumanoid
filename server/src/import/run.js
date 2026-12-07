@@ -16,6 +16,7 @@ import { atlasProblems as dataAtlasProblems } from '../data-atlas/atlas.js';
 import { componentProblems } from '../components/catalogue.js';
 import { linkProblems } from '../components/links.js';
 import { ledgerFromWorkbook } from '../verification/standard.js';
+import { parseScopeRow, scopeProblems } from '../deployments/scope.js';
 import { updateProblems } from '../deployments/updates.js';
 import { associationStatements, driftProblems, inPlaceProblems, publicationStatements, revisionStatements, revisionsOf, staleStatements, loadHistoryState, reviewState, updatesImportProblems } from '../deployments/import.js';
 
@@ -101,6 +102,21 @@ export async function runImport(db, valuesByTab, now, { relationsConfig = null }
         if (problems.length) throw new ImportError(`Deployment Updates: ${first(problems)}`);
       }
       history = { revisions, stored, updates, associations, stale, published, held };
+    }
+    // Deployment Scope (7 Dec 2026, ops/deployments/scope-contract.md): the optional tab against the Deployments rows of
+    // this import; any problem stops it. Left out of the read, the rows D1 holds are checked as warnings only.
+    {
+      const deploymentRows = rowsOf('deployments') ?? [];
+      const exportedOn = new Date(now * 1000).toISOString().slice(0, 10);
+      if (skipped.includes('deployment-scope')) {
+        const held = ((await db.prepare("SELECT data FROM premium_rows WHERE dataset = 'deployment-scope'").all()).results ?? []).map((r) => parseScopeRow(JSON.parse(r.data)));
+        const problems = scopeProblems(held, deploymentRows, { exportedOn });
+        if (problems.length) warnings.push(`deployment-scope (kept from the last import): ${first(problems)}`);
+      } else {
+        const all = (normalised.find((n) => n.spec.id === 'deployment-scope')?.rows ?? []).map((r) => parseScopeRow(r.data));
+        const problems = scopeProblems(all, deploymentRows, { exportedOn });
+        if (problems.length) throw new ImportError(`Deployment Scope: ${first(problems)}`);
+      }
     }
   } catch (error) {
     await db

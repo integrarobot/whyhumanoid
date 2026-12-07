@@ -1,0 +1,12 @@
+{
+ "note": "Reviewed catalogue identity of humanoid pages that carry rows keyed by the catalogue id (Robot History). The id is the public row id the catalogue API serves for the record; it is assigned once in the import registry and never derived from a name. Each entry names its legacy catalogue record and the published page, and is rechecked against the public API before a release.",
+ "robots": [
+  {
+   "robot_id": "hum_1duoLD2yt48taF5T",
+   "legacy_id": 86,
+   "robot_path": "/humanoids/tesla-optimus-gen-2-86/",
+   "checked_at": "2026-12-07",
+   "evidence": "GET /v1/datasets/humanoids (MCP get_rows humanoids, query Optimus): id hum_1duoLD2yt48taF5T, Robot Optimus Gen 2, verification entity_id tesla-optimus-gen-2-86, identity_status exact_match"
+  }
+ ]
+}

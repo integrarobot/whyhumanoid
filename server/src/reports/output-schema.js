@@ -11,7 +11,7 @@ function scalar(field){
   return {...(field.required?base:nullable(base)),description:field.label};
 }
 function entry(section){
-  const fields=(section.record?KINDS[section.record].fields:section.entry).filter(f=>!['ref','progress','economics'].includes(f.kind));
+  const fields=(section.record?KINDS[section.record].fields:section.entry).filter(f=>!['ref','progress','economics','scope','intervention'].includes(f.kind));
   const properties=Object.fromEntries(fields.map(f=>[f.id,scalar(f)]));
   if(section.dated){properties.due_on=nullable({type:'string'});properties.initial_status=nullable({type:'string',enum:KINDS[section.record].statusOptions.map(([key])=>key)});}
   if(section.record==='action')properties.depends_on_key=nullable({type:'string'});

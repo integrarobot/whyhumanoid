@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261207-0859-nvidia-icons",
+  "tarea": "Añadir iconos a las ocho tarjetas de la ficha NVIDIA.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T08:59:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Ocho iconos de línea dorados para las cinco capas técnicas y los tres tipos de ordenador, integrados en las tarjetas existentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Capas de la plataforma",
+      "url": "https://whyhumanoid.com/companies/nvidia/#nv-stack"
+    },
+    {
+      "etiqueta": "Tres ordenadores",
+      "url": "https://whyhumanoid.com/companies/nvidia/#nv-computers"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/644"
+    }
+  ],
+  "despliegue": [
+    "PR644 fusionado en 98f08f2f81342c5813914574122c51372b19467f; CI47774325176 y Pages47775803006 correctos. Publicación comprobada."
+  ],
+  "verificaciones": [
+    "Diez pruebas NVIDIA/CSP y guardias públicas correctas. Texto de las tarjetas conservado.",
+    "Producción a 320, 390, 768 y 1440 píxeles: ocho iconos de 28px dentro de sus tarjetas, dorado correcto, sin desbordamiento de página y excluidos de los anuncios de lectores de pantalla.",
+    "Tres archivos publicados coinciden con la fuente revisada; se identifican los metadatos de búsqueda añadidos por Cloudflare al HTML."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "No requiere acción adicional."
+}

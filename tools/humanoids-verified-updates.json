@@ -3,7 +3,7 @@
   "source": {
     "environment": "workbook export",
     "snapshot": "2026-12-03T21:53:59.447586+00:00",
-    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export); record 86 (Optimus Gen 2) only, 13 public fields, from the workbook export of 2026-12-07T07:26:01Z (live formula valuations not refreshed)"
   },
   "updated": [
     {
@@ -2259,52 +2259,52 @@
     {
       "id": 86,
       "field": "Software",
-      "value": "Tesla end-to-end neural nets on the vehicle Autopilot/FSD computer; onboard real-time inference; training from human demonstrations; multi-robot shared environment understanding"
+      "value": "Tesla describes end-to-end video-to-control neural networks, trained from human demonstrations, and onboard inference. September 2023 sorting and October 2024 navigation/shared mapping are task-specific manufacturer demonstrations; no general autonomous-work benchmark is established."
     },
     {
       "id": 86,
       "field": "Model checked",
-      "value": "Optimus Gen 2; reviewed 2026-11-19 from Integrarobot dossier (content updated 2026-04-17). No official Tesla datasheet there. Gen 3 production line said to arrive in 2026; Gen 1 is the 2022 prototype."
+      "value": "Optimus Gen 2, publicly introduced 2023-12-13. Programme history reviewed 2026-12-07 against the Integrarobot dossier, official Tesla videos, the April 2026 hand application and 2026 investor updates. Concept targets, later hands, Gen 3 plans and production-line generations remain distinct; no verified Gen 3 specification is assigned to Gen 2."
     },
     {
       "id": 86,
       "field": "Platform / mobility",
-      "value": "Bipedal general-purpose humanoid; stairs and uneven terrain (Oct 2024); articulated toes and foot force/torque sensors; 30% faster walk vs prior gen (Dec 2023); obstacle/person avoidance via onboard nets; max speed ~8 km/h (2021 design target)"
+      "value": "Bipedal humanoid. Tesla’s Dec 2023 Gen 2 video claims 30% faster walking, improved balance, foot force/torque sensing and articulated toes. Oct-Dec 2024 videos show navigation, stairs and uneven-ground walking/recovery in selected conditions. The 8 km/h number is the 2021 concept target; no absolute Gen 2 walking speed established here."
     },
     {
       "id": 86,
       "field": "DoF / grippers",
-      "value": "Neck 2 DoF (Dec 2023). Gen 2 hands (Dec 2023): 11 DoF, tactile sensing on all fingers. Later Optimus hand (Musk Jan 2025; patent Apr 2026): 22 DoF biomimetic, tendon-driven, actuators in the forearm, 25 actuators per arm (50 for both hands). Whole-body DoF not published."
+      "value": "Gen 2, Dec 2023: 2-DoF actuated neck; 11-DoF hands with tactile sensing on all fingers. Milan Kovac, 2024-11-28: later prototype has 22 DoF in the hand plus 3 in wrist/forearm; he identifies the real-time demonstration as teleoperated. These are degrees of freedom, not a count of 25 actuators, and not the standard Dec 2023 configuration. WO2026080687A1 (published 2026-04-16) documents cable routing through the wrist; its checked text does not substantiate 25 actuators per arm. Whole-body DoF is not established for Gen 2 by these checked sources."
     },
     {
       "id": 86,
       "field": "Sensors / compute",
-      "value": "Eight cameras and the same Autopilot computer as Tesla vehicles (2021 announcement); joint position encoders; force/torque sensors in the feet; tactile sensing in all fingers; actuators with integrated electronics (Dec 2023); rear camera used to dock at the charger"
+      "value": "2021 concept: eight cameras and Tesla vehicle-derived inference computer, not confirmed as the final Gen 2 camera count. Gen 2 video, Dec 2023: Tesla-designed actuators/sensors, integrated actuator electronics, foot force/torque and finger tactile sensing. Oct 2024: visual navigation, mapping and rear-camera-assisted docking demonstrations. Current compute model and full sensor bill of materials are not established."
     },
     {
       "id": 86,
       "field": "Battery / charging",
-      "value": "Tesla-designed battery pack (AI Day 2022). Can locate the nearest charging station and dock autonomously using only the rear camera (Oct 2024). Capacity, voltage and runtime not published."
+      "value": "Tesla-designed battery pack shown for the 2022 programme prototype. October 2024 video shows rear-camera-assisted docking at a charging station. Capacity, voltage, charge time and rated-load runtime for the December 2023 Gen 2 configuration are not established in the checked material; no shift-duration claim."
     },
     {
       "id": 86,
       "field": "Price / availability",
-      "value": "No list price. Tesla/Musk targets: production cost <$20,000 at >1 million units/year (Jan 2025); long-term cost $20,000–$30,000 (Oct 2024). Selling price to be set by demand. Pilot line running at Fremont (Nov 2025). Internal Tesla use first; start of deliveries to outside companies estimated 2H 2026 (Jan 2025, rough). Gen 3 production line described as larger and due in 2026."
+      "value": "No verified current retail price, order offer or external delivery terms in this review. Historical Musk estimates: $20,000-$30,000 long-term cost-to-buy ambition (Oct 2024); manufacturing cost below $20,000 conditional on million-unit annual scale and rough 2H 2026 external-delivery estimate (Jan 2025), not confirmed achievements. Tesla Q4 2025 update planned Gen 3 and eventual 1m/year line capacity; Q1 2026 added a 10m/year Texas design ambition. Q2 2026 described line installation and initial builds for Optimus Academy. Q3 2026 reports production-quality bots from Fremont, California Early Ramp and Texas Construction; no unit count or achieved annual production rate disclosed there."
     },
     {
       "id": 86,
       "field": "Autonomy / supervision",
-      "value": "Autonomous general-purpose humanoid (balance, navigation, perception). End-to-end onboard nets; autonomous error correction; learns tasks from human demonstrations; can fetch and hand over items on request. Tested in Tesla factories and offices (Nov 2025). Still in development; not a finished consumer product."
+      "value": "Tesla is developing a general-purpose humanoid. Manufacturer videos describe task-specific autonomous sorting, navigation and docking; selected demonstrations do not establish autonomous performance for every task or interaction. Recruitment, public shows, patents and choreography do not prove unattended productive operation. Human assistance, intervention rate and sustained deployment performance are not quantified by the checked material. Primary limitations: Musk, 2024-01-15, explicitly said shirt folding was not autonomous. Kovac, 2024-11-28, explicitly described the newer-hand lab demonstration as teleoperated and real-time."
     },
     {
       "id": 86,
       "field": "Buyer checks",
-      "value": "No official public datasheet; figures come from Tesla events and Musk remarks compiled in the Integrarobot dossier, and they change by generation. Cost and volume numbers are targets, not guaranteed. External shipments were only a rough 2H 2026 estimate (Jan 2025). Inherited weight 57 kg is the 2021 design target and is not restated as a current measured mass on the dossier; Dec 2023 notes a 10 kg reduction with no new absolute figure. Payload 20.4 kg (45 lb concept) is not restated there; 11 kg was demonstrated (Oct 2024), not a rated payload. 8 km/h is the 2021 maximum-speed target, not a separate run speed. The 22 DoF hand (2025–2026) may not be the Dec 2023 Gen 2 11 DoF hand. Official tesla.com/AI, as indexed, describes the mission but lists no height/weight/payload/speed figures (direct fetch 403 on 2026-11-19)."
+      "value": "Separate the 2021 concept, 2022 prototypes, December 2023 Gen 2, later hand development and Gen 3 plans. The prior 173 cm/57 kg headline values were concept targets, not verified Gen 2 measurements. Relative speed/mass changes do not determine new absolute values. An 11 kg tray is a demonstrated load, not rated sustained payload; an actuator lifting a half-ton piano is not robot payload. Future cost, price, capacity, output, revenue and delivery statements are dated projections; planned line capacity is not production. A patent application is not a delivered feature: 25 actuators per arm is not substantiated by the checked application. Musk’s 2024-01-15 clarification identifies shirt folding as non-autonomous; Kovac’s 2024-11-28 clarification identifies the newer-hand lab clip as teleoperated, with 22 hand DoF plus 3 wrist/forearm DoF. That sum is not 25 actuators. Public-event interaction does not establish autonomy. The article’s embedded folding clip is from TechCrunch and the investor-summary clip from Robots Humanoides. Q3 2026 establishes Tesla-reported Fremont Early Ramp, not verified fleet reliability or external shipments."
     },
     {
       "id": 86,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://archive.md/mEWsJ\n2026-11-19 | https://www.integrarobot.com/p/tesla-optimus\n2026-11-19 | Added: H Careers (provided by Javier) | https://www.tesla.com/careers\n2026-12-03 | Introduction-date review | 2023-12-13 | Tesla | Optimus Gen 2 public introduction | https://www.youtube.com/watch?v=cpraXaw7dyc | Scope: Official generation-specific introduction video; not Optimus 2021 programme announcement or Gen 1."
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website not retrieved\nhttps://archive.md/mEWsJ\n2026-11-19 | https://www.integrarobot.com/p/tesla-optimus\n2026-11-19 | Added: H Careers (provided by Javier) | https://www.tesla.com/careers\n2026-12-03 | Introduction-date review | 2023-12-13 | Tesla | Optimus Gen 2 public introduction | https://www.youtube.com/watch?v=cpraXaw7dyc | Scope: Official generation-specific introduction video; not Optimus 2021 programme announcement or Gen 1.\n2026-12-07 | Deep review of 21 dated dossier sections; generation and evidence scope corrected | https://www.integrarobot.com/p/tesla-optimus\n2026-12-07 | Tesla Bot's Leg Actuator Lifting a Half-Ton Piano | https://www.youtube.com/watch?v=dliVT8cKOsc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | We, Robot | Tesla Cybercab Unveil | https://www.youtube.com/watch?v=6v6dbxPlsXs | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla AI Day 2021 | https://www.youtube.com/watch?v=j0z4FweCy4M | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla AI Day 2022 | https://www.youtube.com/watch?v=ODSJsviD_SU | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Optimus Navigating Around | Tesla | https://www.youtube.com/watch?v=DrNcXgoFv20 | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Optimus catching ball with new hand | https://www.youtube.com/watch?v=pqIbLwIm_Qk | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla Bot | Actuators Team | https://www.youtube.com/watch?v=1xChD-gv_pc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Optimus - Gen 2 | Tesla | https://www.youtube.com/watch?v=cpraXaw7dyc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla Bot Update | Sort & Stretch | https://www.youtube.com/watch?v=D2vj0WcvH5c | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla Bot Update | https://www.youtube.com/watch?v=XiQkeWOFwmk | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Optimus learning to stumble | https://www.youtube.com/watch?v=C6JAuSgn3M8 | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance\n2026-12-07 | Tesla: Mechanically actuated robotic hand, WO2026080687A1 | https://patents.google.com/patent/WO2026080687A1/en | Published 2026-04-16; paragraphs 0004-0009, 0030-0049; no verified production configuration or 25-actuator count\n2026-12-07 | Tesla Master Plan Part IV | https://www.tesla.com/master-plan-part-4 | 2025-09-01; Optimus and autonomy; indexed text read, direct archive returned 403\n2026-12-07 | Tesla Q4 and FY 2025 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf | p. 8, Robotics\n2026-12-07 | Tesla Q1 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf | p. 6, Robotics\n2026-12-07 | Tesla Q2 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf | p. 6, Robotics\n2026-12-07 | Tesla Q3 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf | p. 6, Robotics; p. 9, Outlook\n2026-12-07 | Elon Musk at CES 2025, via X Live | https://x.com/Live/status/1877200335443304685 | Dossier identifies interview on 2025-01-09; exact statement not independently replayed\n2026-12-07 | Tesla Q4 2024 financial results | https://ir.tesla.com/press-release/tesla-releases-fourth-quarter-and-full-year-2024-financial-results | 2025-01-29; numerical statements transcribed by the editorial dossier, not independently replayed\n2026-12-07 | 2025 Annual Shareholder Meeting | Tesla | https://www.youtube.com/watch?v=VGPlvmMjPtE | 2025-11-06; dossier reports pilot line and cost/scale targets; exact technical remarks need clip verification\n2026-12-07 | 2026 Annual Shareholder Meeting | Tesla | https://www.youtube.com/watch?v=HuN0vGI3xok | 2026-12-03; official title/channel/date/chapters confirmed; automated captions unavailable. Do not invent exact new claims\n2026-12-07 | Original platform oEmbed author/text/date checked | Kovac, 2024-11-28: 22 hand DoF + 3 wrist/forearm DoF; real-time teleoperated lab clip | https://x.com/_milankovac_/status/1862167219649818816\n2026-12-07 | Original platform oEmbed author/text/date checked | Musk, 2024-01-15: shirt folding not autonomous | https://x.com/elonmusk/status/1746970616060580326\n2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2024-05-05: development footage, performance not quantified | https://x.com/Tesla_Optimus/status/1787027808436330505\n2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2025-12-02: lab personal-record update, no numeric speed in post text | https://x.com/Tesla_Optimus/status/1995973133770350924\n2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2026-03-25: recruitment and high-volume goal | https://x.com/Tesla_Optimus/status/2036637443429183708"
     },
     {
       "id": 87,
@@ -3510,6 +3510,21 @@
       "id": 133,
       "field": "Sources / checked",
       "value": "2026-11-19 | https://robotmabel.github.io/website/index.html\n2026-12-03 | Introduction-date review | 2026 | MABEL authors | MABEL public research platform introduction | https://arxiv.org/abs/2611.04083 | Scope: 2026 primary paper, distinct from older Michigan MABEL; year precision because IROS proceedings may precede November preprint."
+    },
+    {
+      "id": 86,
+      "field": "Youtube",
+      "value": "https://www.youtube.com/watch?v=cpraXaw7dyc"
+    },
+    {
+      "id": 86,
+      "field": "Height (cm)",
+      "value": "Not established for Gen 2 in checked sources; 173 cm was the 2021 concept target"
+    },
+    {
+      "id": 86,
+      "field": "Weight (kg)",
+      "value": "Not established for Gen 2 in checked sources; 57 kg was the 2021 concept target; Tesla claimed a 10 kg reduction in Dec 2023 without a new absolute mass"
     }
   ],
   "inserted": [
