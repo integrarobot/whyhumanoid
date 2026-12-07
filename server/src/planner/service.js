@@ -15,7 +15,10 @@ import { newId } from '../crypto.js';
 import { accessOfAccountId } from '../entitlements.js';
 import { intakeQuestionnaireFor, validateIntakeAnswers } from '../orders/questionnaire.js';
 import E from '../../../assets/economics-core.js';
-import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, validDate, validStatus, validateItem } from './model.js';
+import { analyse } from './economics-analysis.js';
+import { scopeSummary } from './scope.js';
+import { decorateComparisons } from './applicability.js';
+import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, splitManaged, validDate, validStatus, validateItem, withManaged } from './model.js';
 
 export const DIAGNOSTIC_SERVICE = 'humanoid-adoption-assessment';
 export const OWNER_PHASES = ['exploring', 'planning', 'pilot', 'scaling', 'paused'];
@@ -213,14 +216,16 @@ export async function writeItem(db, account, caseId, itemId, body, now, { actor 
   const spec = KINDS[kind];
   if (!spec) throw new HttpError(400, 'unknown_kind');
   if (!FREE_KINDS.includes(kind) && !(await entitlementOf(db, caseId, now, config)).active) throw new HttpError(403, 'planner_entitlement_required');
-  let data = existing ? parse(existing.data_json) : null;
+  // Managed fields are kept as stored: never taken from the client, never dropped by an edit.
+  const [stored, managed] = existing ? splitManaged(parse(existing.data_json)) : [null, undefined];
+  let data = existing ? withManaged(stored, managed) : null;
   if (body.data !== undefined || !existing) {
     const checked = validateItem(kind, body.data ?? {}, { economics: economicsCheck });
     if (checked.error) return { saved: false, problems: checked.problems ?? [{ field: 'data', problem: checked.error }] };
     const refs = await checkRefs(db, caseId, kind, checked.data);
     if (itemId && checked.data.depends_on === itemId) refs.push({ field: 'depends_on', problem: 'self_reference' });
     if (refs.length) return { saved: false, problems: refs };
-    data = checked.data;
+    data = withManaged(checked.data, managed);
   }
   const status = body.status === undefined ? existing?.status ?? spec.defaultStatus : body.status;
   if (!validStatus(kind, status)) throw new HttpError(400, 'invalid_status');
@@ -277,12 +282,36 @@ export async function deleteItem(db, account, caseId, itemId, body, now, { confi
 }
 
 export function itemFromRow(r) {
-  const data = parse(r.data_json);
-  return {
+  const [data, managed] = splitManaged(parse(r.data_json));
+  const item = {
     id: r.id, kind: r.kind, data, status: r.status, due_on: r.due_on, position: r.position, origin: r.origin,
     release_id: r.release_id, source_key: r.source_key, created_at: r.created_at, updated_at: r.updated_at,
     ...(r.kind === 'scenario' && data.economics ? { economics_results: economicsResults(data.economics) } : {}),
+    // WH-PD3-20261207: the intervention analysis from the same economics core, and the provenance of a scenario created
+    // from a reviewed proposal (managed, read-only).
+    ...(r.kind === 'scenario' && data.economics && data.intervention ? { intervention_analysis: interventionAnalysis(data) } : {}),
+    ...(r.kind === 'scenario' && managed?.provenance ? { provenance: managed.provenance } : {}),
   };
+  // Managed state stays on the server: non-enumerable, so no response, export or agent view serialises it.
+  Object.defineProperty(item, 'managed', { value: managed ?? null, enumerable: false });
+  return item;
+}
+const interventionAnalysis = (data) => { try { return analyse(data.economics, data.intervention); } catch { return { status: 'not_estimable', reason: 'calculation_failed' }; } };
+
+// WH-PD3-20261207: per-case decorations that need other records. Tasks get their work-scope summary (with what each
+// option covers) and their saved evidence comparisons with a stale state; scenarios are checked against their task.
+export async function decorateItems(db, items, contextJson) {
+  const options = items.filter((i) => i.kind === 'option');
+  for (const t of items.filter((i) => i.kind === 'task')) t.scope_summary = scopeSummary(t.data.work_scope, options);
+  for (const s of items.filter((i) => i.kind === 'scenario')) {
+    const problems = [];
+    if (s.data.intervention && !s.data.task_ref) problems.push('Name the task this scenario is for: an intervention analysis is never reused across tasks.');
+    for (const c of s.data.intervention?.breakdown?.components ?? []) if (c.scope_ref && c.scope_ref.task_ref !== s.data.task_ref) problems.push(`Component "${c.label || c.id}" comes from another task's work scope; it is not reused here.`);
+    if (s.data.task_ref && !items.some((i) => i.id === s.data.task_ref)) problems.push('The task of this scenario was removed.');
+    if (s.data.option_ref && !items.some((i) => i.id === s.data.option_ref)) problems.push('The option of this scenario was removed.');
+    if (problems.length) { s.scenario_checks = problems; if (s.intervention_analysis) s.intervention_analysis = { ...s.intervention_analysis, status: 'not_estimable', reason: problems[0] }; }
+  }
+  await decorateComparisons(db, items, contextJson);
 }
 async function itemView(db, id) {
   const r = await db.prepare('SELECT * FROM planner_items WHERE id = ?').bind(id).first();
@@ -355,6 +384,7 @@ export async function caseView(db, row, now, { events = 100, config = null } = {
   const day = today(now);
   const items = (await db.prepare('SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL ORDER BY kind, position, created_at').bind(row.id).all()).results.map(itemFromRow)
     .filter((i) => ent.active || FREE_KINDS.includes(i.kind));
+  await decorateItems(db, items, row.context_json);
   const history = (await db.prepare('SELECT revision, at, actor, kind, summary, item_id FROM planner_events WHERE case_id = ? ORDER BY at DESC, revision DESC LIMIT ?').bind(row.id, events).all()).results;
   const releases = (await db.prepare("SELECT id, order_id, approved_revision, content_sha256, pdf_sha256, pdf_name, pdf_bytes, issued_at, delivered_at, source FROM planner_releases WHERE case_id = ? AND status = 'issued' ORDER BY issued_at DESC").bind(row.id).all()).results;
   const request = await db.prepare('SELECT id, status, revision, case_revision, approved_revision, approved_at, submitted_at, review_note, order_id FROM report_requests WHERE case_id = ? ORDER BY created_at DESC LIMIT 1').bind(row.id).first();
