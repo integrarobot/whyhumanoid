@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261207-1207-nvidia-chart-header",
+  "tarea": "Restaurar el gráfico de la acción de NVIDIA arriba a la derecha, como en Tesla y otras empresas",
+  "origen": "Javier, petición en este chat",
+  "fecha": "2026-12-07T12:07:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "NVIDIA vuelve a utilizar la cabecera compartida: gráfico y cotización NASDAQ:NVDA a la derecha en escritorio y debajo de la introducción en pantallas estrechas. Un único gráfico; Market data enlaza a la cabecera."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de NVIDIA",
+      "url": "https://whyhumanoid.com/companies/nvidia/"
+    },
+    {
+      "etiqueta": "Restauración publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/662"
+    }
+  ],
+  "despliegue": [
+    "PR662, commit408b416fc721c11f8f77a4ef8075c2e94549c547, merge e3ac7d4c0d87e7f5bb328a207f93564f7e940719; CI47803440649 correcto.",
+    "Pages47806304962 correcto en main60efbd612265146a1ed1d9ad8b4535ec1a6359ba, que incluye la restauración. Sustituye el primer despliegue de Pages, cancelado por la actualización concurrente."
+  ],
+  "verificaciones": [
+    "24 pruebas focalizadas y guardias públicas/CSP correctas.",
+    "Ocho controles reales de producción: NVIDIA y Tesla a 320, 390, 768 y 1440 píxeles. Carga del iframe real de TradingView, símbolo correcto, una sola instancia, posición compartida y ausencia de desbordamiento.",
+    "Gráfico real visible en la captura de escritorio de producción; contenido principal servido idéntico al de main."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta restauración."
+}
