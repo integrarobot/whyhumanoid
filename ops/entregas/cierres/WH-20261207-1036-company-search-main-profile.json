@@ -1,0 +1,31 @@
+{
+  "id": "WH-20261207-1036-company-search-main-profile",
+  "tarea": "Mostrar primero la ficha principal al buscar una empresa en la búsqueda general de Why Humanoid?",
+  "origen": "Javier, captura NVIDIA y petición del 7 de diciembre de 2026",
+  "fecha": "2026-12-07T10:36:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Prioridad de las 700 fichas principales publicadas por nombre, alias y ticker, con acceso directo común para visitantes y suscriptores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Búsqueda de NVIDIA",
+      "url": "https://whyhumanoid.com/app/#search?q=nvidia"
+    },
+    {
+      "etiqueta": "Corrección publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/653"
+    }
+  ],
+  "despliegue": [
+    "PR653 fusionado en 9a45c6e09c3118f5418e4a431bcdf1334ef94cc9. CI47788626152 y Pages47791302280 correctos. Código e identidades públicas contrastados después de publicar."
+  ],
+  "verificaciones": [
+    "17 pruebas focalizadas y verificadores de aplicación, páginas, datos públicos y CSP correctos.",
+    "24 controles reales en producción: NVIDIA, NVDA, Tesla, Agility, Unitree y ABB a 320, 390, 768 y 1440 píxeles; primera opción y destino correctos, sin errores ni desbordamiento. Suscriptor comprobado mediante prueba sintética."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta corrección."
+}
