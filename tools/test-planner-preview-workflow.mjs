@@ -22,7 +22,7 @@ function run(script, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'planner-workflow-'));
   try {
     const r = spawnSync('bash', ['-eu', '-c', script], { cwd: dir, encoding: 'utf8', env: { ...process.env,
-      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', ...extra } });
+      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', HUMANOID_IDS: '', ...extra } });
     if (r.error) throw r.error;
     return { status: r.status, stdout: r.stdout, stderr: r.stderr,
       body: existsSync(join(dir, 'relations-body.json')) ? JSON.parse(readFileSync(join(dir, 'relations-body.json'))) : null };
