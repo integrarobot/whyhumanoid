@@ -1,0 +1,41 @@
+{
+ "note": "Sourced maker examples for the six functional blocks of /components/ (7 Dec 2026, Javier's approved supply-chain design). Each example names a public product; the generator shows that product's first reviewed organisation (tools/components-makers.json) and links the product's passport, where its sources are. The product must be public and belong to one of the block's families, or the build fails. Examples are not rankings or endorsements, and a listing does not establish use in a particular humanoid.",
+ "examples": {
+  "perception": [
+   "CMP-VIS-010",
+   "CMP-VIS-014",
+   "CMP-TAC-002",
+   "CMP-FTS-001"
+  ],
+  "manipulation": [
+   "CMP-HND-001",
+   "CMP-HND-007",
+   "CMP-GRP-001",
+   "CMP-HND-008"
+  ],
+  "motion": [
+   "CMP-ACT-006",
+   "CMP-RED-001",
+   "CMP-RED-003",
+   "CMP-CTL-001"
+  ],
+  "compute": [
+   "CMP-CMU-001",
+   "CMP-CMU-005",
+   "CMP-CMU-006",
+   "CMP-CMU-009"
+  ],
+  "energy": [
+   "CMP-PWR-017",
+   "CMP-PWR-013",
+   "CMP-PWR-014",
+   "CMP-PWR-002"
+  ],
+  "materials": [
+   "CMP-MAT-001",
+   "CMP-MAT-005",
+   "CMP-MAT-006",
+   "CMP-THM-001"
+  ]
+ }
+}

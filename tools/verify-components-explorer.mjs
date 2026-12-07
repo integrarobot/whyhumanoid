@@ -23,7 +23,7 @@ for (const [label, vp] of [['desktop', { width: 1366, height: 900 }], ['phone', 
   const links = [];
   for (const a of AREAS) {
     if (vp.hasTouch) await p.tap(`.hx-b[data-area="${a}"]`); else await p.click(`.hx-b[data-area="${a}"]`);
-    const s = await p.evaluate((x) => ({ shown: [...document.querySelectorAll('.hx-p')].filter((q) => !q.hidden).map((q) => q.dataset.area), pressed: document.querySelector(`.hx-b[data-area="${x}"]`).getAttribute('aria-pressed'), zone: document.querySelector(`.hx-z[data-area="${x}"]`).classList.contains('on'), h: document.querySelector(`.hx-b[data-area="${x}"]`).getBoundingClientRect().height, fams: [...document.querySelectorAll(`#hx-p-${x} a`)].map((q) => [q.getAttribute('href'), Number(q.querySelector('b').textContent)]) }), a);
+    const s = await p.evaluate((x) => ({ shown: [...document.querySelectorAll('.hx-p')].filter((q) => !q.hidden).map((q) => q.dataset.area), pressed: document.querySelector(`.hx-b[data-area="${x}"]`).getAttribute('aria-pressed'), zone: document.querySelector(`.hx-z[data-area="${x}"]`).classList.contains('on'), h: document.querySelector(`.hx-b[data-area="${x}"]`).getBoundingClientRect().height, fams: [...document.querySelectorAll(`#hx-p-${x} a[href*="fam="]`)].map((q) => [q.getAttribute('href'), Number(q.querySelector('b').textContent)]) }), a);
     if (s.shown.join() !== a || s.pressed !== 'true' || !s.zone) problems.push(`${label}: ${a} control did not select its panel and area`);
     if (s.h < 44) problems.push(`${label}: ${a} button only ${s.h}px tall`);
     for (const [href, n] of s.fams) { const fam = new URL(href, base).searchParams.get('fam'); if (counts[fam] !== n) problems.push(`${label}: ${fam} shows ${n}, coverage says ${counts[fam]}`); links.push([href, n]); }

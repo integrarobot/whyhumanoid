@@ -107,3 +107,56 @@ test('deployment countries: semicolons inside parentheses, partner-only, multipl
   assert.deepEqual([annotated.countries, annotated.notes, annotated.original], [['Japan', 'France'], ['Japan (Tokyo plant; line 2)'], 'Japan (Tokyo plant; line 2); France']);
   for (const v of ['South Korea (partner country; deployment site not confirmed)', 'Japan (Tokyo plant; line 2); France']) for (const c of deploymentCountries(v).countries) assert.doesNotMatch(c, /[();]/);
 });
+
+// 7 Dec 2026 (supply-chain map, Codex): the native heading "Robotics research and industrial software" closes the Unitree
+// block of the real Software spec. Pinned on hand-made rows shaped like the workbook: the heading is excluded (never a
+// phantom resource), the two earlier groups are kept, and every entry keeps the natural key its persistent id is
+// registered under (list + exact address), so no identity changes when the heading is added or removed.
+test('the reviewed Software heading "Robotics research and industrial software" is a section, not an entry, and keeps every identity', async () => {
+  const { DATASETS_BY_ID } = await import('../src/datasets.js');
+  const real = DATASETS_BY_ID.get('software');
+  const rows = (heading) => [
+    row(10, 'software', 'General toolkit', 'https://general.example.com/', 'General robotics software.'),
+    row(77, 'software', 'SOFTWARE FOR UNITREE', null),
+    row(78, 'software', 'SOFTWARE', 'URL', 'DESCRIPTION'),
+    row(79, 'software', 'Unitree SDK example', 'https://unitree.example.com/sdk', 'Unitree software.'),
+    row(116, 'software', 'SIMULATORS', null),
+    row(117, 'software', 'SIMULATOR', 'URL', 'DESCRIPTION'),
+    row(118, 'software', 'Simulator example', 'https://sim.example.com/', 'A simulator.'),
+    ...(heading === undefined ? [] : [row(136, 'software', heading, null)]),
+    row(137, 'software', 'Industrial suite example', 'https://industrial.example.com/', 'Industrial robotics software.'),
+    row(138, 'software', 'Research kit example', 'https://research.example.com/kit', 'Research robotics software.'),
+  ];
+  const view = (r) => r.items.map((i) => ({ name: i.data.name, group: i.data.group, key: real.naturalKey(i.data) }));
+  const withHeading = canonicalDirectory(real, rows('ROBOTICS RESEARCH AND INDUSTRIAL SOFTWARE'));
+  const mixedCase = canonicalDirectory(real, rows('Robotics research and  industrial software'));
+  const without = canonicalDirectory(real, rows(undefined));
+
+  // The heading is excluded with its reason, in any case or spacing, and nothing is left for review.
+  for (const r of [withHeading, mixedCase]) {
+    assert.equal(r.items.length, 5);
+    assert.ok(!r.items.some((i) => /robotics research and/i.test(i.data.name)), 'no phantom resource');
+    const ex = r.reconciliation.excluded.find((x) => x.sheet_row === 136);
+    assert.match(ex.reason, /^section heading: the rows below it are grouped as "Robotics research and industrial software"$/);
+    assert.deepEqual(r.reconciliation.review, []);
+  }
+  assert.deepEqual(view(withHeading), view(mixedCase));
+  const g = Object.fromEntries(view(withHeading).map((x) => [x.name, x.group]));
+  assert.deepEqual(g, {
+    'General toolkit': null,
+    'Unitree SDK example': 'Software for Unitree',
+    'Simulator example': 'Simulators',
+    'Industrial suite example': 'Robotics research and industrial software',
+    'Research kit example': 'Robotics research and industrial software',
+  });
+  // Without the heading (the one-cell hold before the compatible Worker) the same rows fall back to the previous group;
+  // with or without it, the entries, their order and their natural keys are identical: only the group differs.
+  const strip = (r) => view(r).map(({ group, ...x }) => x);
+  assert.deepEqual(strip(withHeading), strip(without));
+  assert.equal(view(without).find((x) => x.name === 'Industrial suite example').group, 'Simulators');
+  assert.ok(view(withHeading).every((x) => x.key && x.key.startsWith('software|')), 'every entry has a natural key');
+  // A spec without the reviewed heading would keep it as an entry flagged for review: the compatibility this pins.
+  const old = canonicalDirectory({ ...real, sectionHeadings: ['SOFTWARE FOR UNITREE', 'SIMULATORS'] }, rows('ROBOTICS RESEARCH AND INDUSTRIAL SOFTWARE'));
+  assert.ok(old.items.some((i) => i.data.name === 'ROBOTICS RESEARCH AND INDUSTRIAL SOFTWARE'));
+  assert.ok(old.reconciliation.review.some((x) => x.entries.some((e) => e.sheet_row === 136)));
+});

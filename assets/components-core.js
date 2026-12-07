@@ -15,7 +15,7 @@
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var linkify = function (s) {
-    return esc(s).replace(/https?:\/\/[^\s<;]+/g, function (u) {
+    return esc(s).replace(/https?:\/\/(?:&amp;|[^\s<;&])+/g, function (u) {
       var tail = '';
       while (/[.,)\]]$/.test(u) && !(u.slice(-1) === ')' && u.indexOf('(') >= 0)) { tail = u.slice(-1) + tail; u = u.slice(0, -1); }
       return '<a href="' + u + '" rel="noopener noreferrer">' + u.replace(/^https?:\/\/(www\.)?/, '') + '</a>' + tail;

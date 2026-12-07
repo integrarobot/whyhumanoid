@@ -145,7 +145,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // product address, and no product data on a subscriber-only address without a session.
   {
     await page.goto(`${BASE}/components/`, { waitUntil: 'networkidle' });
-    const cx = await page.evaluate(() => ({ ready: !document.getElementById('cx-filters').hidden && document.getElementById('cx-error').hidden, cards: document.querySelectorAll('#pcs .pc').length, first: document.querySelector('.cx-counts dd')?.textContent, overflow: document.documentElement.scrollWidth - innerWidth }));
+    const cx = await page.evaluate(() => ({ ready: !document.getElementById('cx-filters').hidden && document.getElementById('cx-error').hidden, cards: document.querySelectorAll('#pcs .pc').length, first: document.querySelector('.sc-meta b')?.textContent, overflow: document.documentElement.scrollWidth - innerWidth }));
     check(cx.ready && cx.cards === COMPONENT_ROWS.length && cx.first === String(COMPONENTS.counts.products), `${label} components: the explorer starts with ${COMPONENT_ROWS.length} public products of ${COMPONENTS.counts.products} (${JSON.stringify(cx)})`);
     check(cx.overflow <= 1, `${label} components: no horizontal page scroll (${cx.overflow}px)`);
     await page.selectOption('#f-principle', 'magnetic');

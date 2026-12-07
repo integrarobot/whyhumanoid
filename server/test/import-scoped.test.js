@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
+  assert.match(wf, /options: \[all, datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, newsletter-catalogue\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -214,7 +214,7 @@ test('the workflow step that builds the request refuses unknown scopes and never
   const full = run({ SCOPE: 'all', DRY_RUN: 'false' });
   assert.equal(full.status, 0, full.stdout);
   assert.ok(!('datasets' in full.body) && !('dry_run' in full.body) && full.body.relations_config);
-  const expected = { deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'], software: ['software'], 'software-benchmarks': ['software', 'benchmarks', 'benchmark-results'], 'deployment-updates': ['deployment-updates'] };
+  const expected = { deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'], software: ['software'], 'software-other-robots': ['software', 'other-robots'], 'software-benchmarks': ['software', 'benchmarks', 'benchmark-results'], 'deployment-updates': ['deployment-updates'] };
   for (const [SCOPE, datasets] of Object.entries(expected)) {
     for (const dry of [true, false]) {
       const r = run({ SCOPE, DRY_RUN: String(dry) });
@@ -1163,4 +1163,10 @@ test('Datasets scope rejects orphan metrics and invalid or one-way benchmark lin
     assert.match(result.error, /Datasets:|Benchmarks:/);
     assert.deepEqual(await allTables(db), before);
   }
+});
+
+test('software-other-robots (7 Dec 2026): the two directory tabs together are a valid scope without ids', async () => {
+  const { validScopedDatasets } = await import('../src/import/scoped.js');
+  assert.equal(validScopedDatasets(['software', 'other-robots']), true);
+  assert.equal(validScopedDatasets(['software', 'other-robots'], ['CMP-RED-003']), false);
 });
