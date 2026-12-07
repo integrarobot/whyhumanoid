@@ -6,6 +6,138 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-07-why-humanoid-daily/01": {
+      "content_sha256": "b75488299247121cb2012673c2f9a024851174bccc68d0150d0e8814df5d0acf",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "subject"
+        },
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "subject"
+        },
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Counterpoint Research"
+      ],
+      "note": "The three manufacturers are the subjects of the named shipment-share comparison, not deployment operators."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/02": {
+      "content_sha256": "ffbb26d27436fdb59fc1a6b3a7b14aa586fa687906a02d7f983d009af6be9a29",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_xpeng",
+          "company_path": "/companies/xpeng/",
+          "relation": "subject",
+          "note": "XPENG Robotics is named by the EviPilot project as a research affiliation; the XPeng catalogue profile covers its humanoid robotics activity."
+        }
+      ],
+      "unmatched_names": [
+        "The Hong Kong Polytechnic University"
+      ],
+      "note": "No robot model or physical deployment is identified."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/03": {
+      "content_sha256": "ab47a177a4de983581a69e055aaface0519713dcc94d4a7536657fe3e83782f8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Amazon is the named author of the FAR-1 announcement. No humanoid model or acquired company is inferred."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/04": {
+      "content_sha256": "9a2d1feded5da2d9083a9a2a600850e21cd110cb1b22f4b2401202fa05f21fb7",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used",
+          "robot": 138
+        },
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "platform_used",
+          "robot": 144
+        }
+      ],
+      "note": "The project explicitly names Unitree G1 and AGIBOT A3, not A3 Ultra; these are third-party research demonstrations."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/05": {
+      "content_sha256": "3e5824da0abef6828fa5247e2ff5283f4e051f10925a9ef2bf6f861cf271bbb2",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "not_company_specific",
+      "note": "Benchmark update and evaluation coverage. Model names are not evidence of a company taking part in this specific research event."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/06": {
+      "content_sha256": "432dec1cfb9bb9a864f6432e6848f2d7d05088143ccc20c1029cfcfd39c9721f",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "AgileX"
+      ],
+      "note": "AgileX PiPER is the named research platform; Agile Robots is a different company. No identity is inferred for the Pika gripper manufacturer."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/07": {
+      "content_sha256": "43a9a8c365e93de2312b8ce1baab8b6db74a59c3292624ac17c97a7f1c603ec8",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Seeed Studio"
+      ],
+      "note": "The news is about Seeed Studio assembly of Microduck. Pollen Robotics appears only in the source author biography; this does not establish that company as the robot maker, assembly participant or owner."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/08": {
+      "content_sha256": "2a26367b53b9c1393acc3702b03e13bd4532e1993af8e877be06937fd2182df1",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_genisom",
+          "company_path": "/companies/genisom/",
+          "relation": "subject",
+          "robot": 177
+        }
+      ],
+      "note": "GENISOM explicitly names its NE01 model. Company demonstration only."
+    },
+    "roundup-2026-12-07-why-humanoid-daily/09": {
+      "content_sha256": "9d702bc997f5173c6fcef882880a59356f3bd05691e81bf3713fe89a953aa3b6",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-07",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "ORENDA WORLD"
+      ],
+      "note": "ORENDA is the service provider. NVIDIA software and H200 hardware are contextual inputs, not evidence of a partnership. Isaac Lab is not the Weave Isaac robot, and physical validation does not identify Physical Robotics."
+    },
     "roundup-2026-12-04-humanoid-robots/01": {
       "content_sha256": "54c81377334866a2a7cd1a6cefbe66836ef67cec0e5658ec3cdd157050d64c62",
       "reviewer": "Codex",

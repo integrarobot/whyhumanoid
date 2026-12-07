@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "source_digest": "513a6e35a2c14dbc27a75ac78a54123c46597f1d4b62229482661e064668ce3f",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-07",
+    "edition_id": "wh-daily-2026-12-07",
+    "subject": "Counterpoint: UBTECH reaches 19.8% of Q3 humanoid shipments",
+    "preheader": "Physical trials, simulation research, assembly reports and plans for production robots.",
+    "review": {
+      "reviewed_at": "2026-12-07T13:02:05+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Monday’s briefing covers shipment estimates, physical and simulated evaluations, assembly reports and production claims. These announcements span several dates; targets and manufacturer statements are attributed.",
+    "glance": [
+      "Shipments: Counterpoint estimates UBTECH’s Q3 share at 19.8%, compared with 4.4% in the first half.",
+      "Research: EviPilot, FAR-1, AnyShot, RoboColosseum and RoMA report results under different conditions.",
+      "Industry: Microduck assembly, GENISOM’s terrain demo and ORENDA WORLD’s simulation-training service."
+    ],
+    "lead": {
+      "id": "daily-2026-12-07-01",
+      "title": "UBTECH gains shipment share in Counterpoint’s Q3 estimates",
+      "summary": "In its December 3 update, Counterpoint Research estimates that humanoid robot shipments exceeded 16,000 in Q3 2026 and 38,000 in the first nine months. AGIBOT led Q3 with 28.8%, followed by Unitree at 26.1% and UBTECH at 19.8%, compared with UBTECH’s 4.4% share in the first half. These are shipment estimates in Counterpoint’s humanoid category, rather than a count of robots installed and operating.",
+      "sources": [
+        "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
+        "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-07-02",
+        "title": "EviPilot uses tools to gather visual evidence",
+        "summary": "XPENG and PolyU’s December 3 EviPilot paper describes post-training on visual questions to use Python tools for gathering and checking evidence. With no environment-specific post-training, it scored 50.5 in the VIGIL evaluation versus 39.5 for the base Qwen model using the same tools. This is a composite simulation score, not a physical-robot success rate.",
+        "sources": [
+          "https://xpeng-robotics.github.io/EviPilot/",
+          "https://arxiv.org/abs/2612.05163"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-07-03",
+        "title": "Amazon says FAR-1 powers about 500 production robots",
+        "summary": "Amazon’s December 4 announcement introduces FAR-1, a 62-billion-parameter base model for robotics perception. The company says it already powers about 500 robots in production and targets a tenfold expansion in 2027. That figure is distinct from Amazon’s total robot fleet. The announcement does not identify those 500 robots as humanoids or report their operating throughput.",
+        "sources": [
+          "https://far.amazon/blog/far-1-base/",
+          "https://far.amazon/FAR_1_tech_report.pdf"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-07-04",
+        "title": "AnyShot reports a 50-basket run from multiple court positions",
+        "summary": "HKUST’s AnyShot reports 50 consecutive baskets from multiple court positions in its undated research preview. The project separately shows a Unitree G1 catching and shooting and an AGIBOT A3 taking stationary shots. The 50-for-50 streak describes the series shown, not a general success rate or a result established on both robots.",
+        "sources": [
+          "https://artixzhang.github.io/anyshot/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-07-05",
+        "title": "RoboColosseum’s Week 2 snapshot covers 30,000-plus physical trials",
+        "summary": "RoboColosseum’s December 4 Week 2 update reports more than 30,000 physical trials across 14 models and 283 scenes. Dream-1 tops that reported snapshot with results on YAM only, while GPT-6.2 Astra and Claude Fable 5.2 were evaluated on all three platforms. The differing platform coverage limits direct comparisons; these are the dated update’s figures rather than a claim about today’s live ranking.",
+        "sources": [
+          "https://x.com/djiafei/status/2128880428534899036",
+          "https://robocolosseum.ai/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-07-06",
+        "title": "RoMA reports 23 successes in 30 physical tabletop trials",
+        "summary": "RoMA used 5,000 generated simulation environments to post-train a vision-language model without physical robot training data. Its authors report 23 successes in 30 tabletop trials on a calibrated AgileX PiPER arm with a Pika gripper across ten laboratory tasks. The project distinguishes those physical trials from its tests in other simulators; it does not establish a commercial deployment.",
+        "sources": [
+          "https://vlm-as-policy.github.io/RoMA/",
+          "https://arxiv.org/abs/2611.41797",
+          "https://github.com/vlm-as-policy/RoMA"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-07-07",
+        "title": "Microduck assembly begins at Seeed Studio",
+        "summary": "In his November 30 update, Pollen Robotics co-founder Matthieu Lapeyre says Seeed Studio is assembling one Microduck every three minutes. The team targets one per minute in Q2 2027 as it improves the process and adds assembly lines. This updates the earlier pre-order announcement; the figures describe assembly pace, not shipments or customer deliveries.",
+        "sources": [
+          "https://x.com/matth_lapeyre/status/2127341872548897070",
+          "https://www.seeedstudio.com/blog/2026/11/25/seeed-fusion-hitour-explore-the-robotics-manufacturing/"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-07-08",
+        "title": "GENISOM shows NE01 adapting its steps to uneven terrain",
+        "summary": "In its December 7 post, GENISOM AI shows NE01 adjusting foot placement on uneven ground and crossing gaps next to reflective water. The company says SomaLimb uses a single model to connect terrain perception with motion control. The evidence is a company video demonstration, not a measured deployment or reliability test.",
+        "sources": [
+          "https://x.com/GenisomAI/status/2129818222442824086",
+          "https://www.genisomai.com/product-robot/ne01"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-07-09",
+        "title": "ORENDA WORLD expands its robotics simulation service",
+        "summary": "ORENDA WORLD’s December 7 release expands its robotics simulation service: NVIDIA Omniverse supplies industrial digital twins and Isaac Lab supports parallel simulation and robot-controller training. Compute includes H200 GPUs at Katsurao, Fukushima. Physical validation with customers or research partners is planned; no measured savings or production-deployment results are reported. Using NVIDIA software does not establish a partnership with NVIDIA.",
+        "sources": [
+          "https://robotics-realsim.orenda.co.jp/",
+          "https://prtimes.jp/main/html/rd/p/000000131.000101429.html"
+        ],
+        "topic": "hardware"
+      }
+    ]
+  }
+}
