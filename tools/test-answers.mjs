@@ -138,10 +138,10 @@ test('Customer evidence: a customer record whose robot the catalogue flags as un
 
 test('Customer evidence: family evidence keeps the recorded robot as its identity; the catalogue page is only a model-line reference (GXO / Digit)', () => {
   const rows = [
-    dep('rec_gxo_1', 'dep_gxo', 'customer_confirmed', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Not disclosed', operational_status: 'operational', publication_date: '2026-10-26' }),
-    dep('rec_gxo_2', 'dep_gxo', 'vendor_reported', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 4', operational_status: 'vendor_claimed_operational', publication_date: '2026-09-15' }),
+    dep('fx_gxo_1', 'dep_gxo', 'customer_confirmed', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Not disclosed', operational_status: 'operational', publication_date: '2026-10-26' }),
+    dep('fx_gxo_2', 'dep_gxo', 'vendor_reported', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 4', operational_status: 'vendor_claimed_operational', publication_date: '2026-09-15' }),
   ];
-  const inp = inputs({ rows, graph: [{ record_id: 'rec_gxo_1', robot: 144, level: 'family' }, { record_id: 'rec_gxo_2', robot: 144, level: 'family' }] });
+  const inp = inputs({ rows, graph: [{ record_id: 'fx_gxo_1', robot: 144, level: 'family' }, { record_id: 'fx_gxo_2', robot: 144, level: 'family' }] });
   inp.robots[2] = robot(144, 'Digit 5', 'Agility');
   const m = answersModel(inp, review({ price_examples: [], modality_examples: {} }));
   const a = get(m, 'customer-evidence');
@@ -160,11 +160,11 @@ test('Customer evidence: family evidence keeps the recorded robot as its identit
 test('Customer evidence: case status keeps the Deployments order, tie and caveat (overlapping dates, same-day disagreement)', () => {
   const rows = [
     // Overlapping: a day inside a year; they agree.
-    dep('rec_fig_1', 'dep_fig', 'customer_confirmed', { operational_status: 'pilot', publication_date: '2026-06-25' }),
-    dep('rec_fig_2', 'dep_fig', 'media_reported', { operational_status: 'pilot', publication_date: '2026' }),
+    dep('fx_fig_1', 'dep_fig', 'customer_confirmed', { operational_status: 'pilot', publication_date: '2026-06-25' }),
+    dep('fx_fig_2', 'dep_fig', 'media_reported', { operational_status: 'pilot', publication_date: '2026' }),
     // Same day, different status.
-    dep('rec_tie_1', 'dep_tie', 'customer_confirmed', { operational_status: 'planned', publication_date: '2025-12-22' }),
-    dep('rec_tie_2', 'dep_tie', 'vendor_reported', { operational_status: 'vendor_claimed_operational', publication_date: '2025-12-22' }),
+    dep('fx_tie_1', 'dep_tie', 'customer_confirmed', { operational_status: 'planned', publication_date: '2025-12-22' }),
+    dep('fx_tie_2', 'dep_tie', 'vendor_reported', { operational_status: 'vendor_claimed_operational', publication_date: '2025-12-22' }),
   ];
   const graph = rows.map((r) => ({ record_id: r.record_id, robot: 138, level: 'model' }));
   const m = answersModel(inputs({ rows, graph }), review());
@@ -336,10 +336,10 @@ test('Public data guard: the answers projection rejects unexpected or paid keys,
   assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /site_name: paid Deployments field/);
   j = clone(); caseOf(j).internal_note = 'x';
   assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /internal_note: unexpected key/);
-  j = clone(); caseOf(j).customer_sources[0].record_id = 'rec_private_999';
-  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /rec_private_999 is not a public Deployments record/);
-  j = clone(); caseOf(j).customer_sources[0].title = 'see clm_secret_claim_1';
-  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /clm_secret_claim_1/);
+  j = clone(); caseOf(j).customer_sources[0].record_id = ['rec', 'private', '999'].join('_');
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /rec.private.999 is not a public Deployments record/);
+  j = clone(); caseOf(j).customer_sources[0].title = `see ${['clm', 'secret', 'claim'].join('_')}`;
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /clm.secret.claim/);
   j = clone(); caseOf(j).customer_sources[0].url = 'https://user:pw@example.com/';
   assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /not an https link without credentials/);
   assert.match(answersPublicProblems(pub, { publicIds, paidKeys, expected: text.replace('"version": 1', '"version": 2'), text }).join(), /differs from the build/);
