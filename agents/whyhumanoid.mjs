@@ -35,10 +35,17 @@ Commands
                                    Fit, eligibility and cost comparability; never a winner (public)
   offer-changes [--basis recorded|published] [--since YYYY-MM-DD]
                                    New offers, versions and withdrawals (public)
+  evaluations [--benchmark bm-…|--protocol bp-…|--configuration cfg-…|--result res-…]
+                                   Benchmark protocols, evaluated configurations and source contrasts (public)
+  compare-results <res-…> <res-…>  Whether two results may be compared and why; never a ranking (public)
+  evidence-events [--benchmark bm-…]
+                                   Published changes to benchmark evidence (public)
   account                          Your access and subscription state (needs a key)
   watchlists list | targets <type> [--query text] | show <wl_id>
              changes <wl_id> [--view since_review|history] [--from d] [--to d] [--limit n] [--cursor c]
              create --name text --criteria type:value[,type:value] [--match any|all]
+                                   (criteria types also include benchmark, benchmark_protocol,
+                                   evaluated_configuration and evaluation_task)
              edit <wl_id> [--name text] [--criteria ...] [--match any|all] [--revision n]
              review <wl_id> --token <review_token from changes> | delete <wl_id>
                                    Your private watchlists (needs a key with a watchlist grant: read, or write
@@ -137,6 +144,17 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
       result = await call(api, `/v1/offers/compare?${p}`, key);
     } else {
       result = await call(api, `${command === 'offers' ? '/v1/offers' : '/v1/offers/changes'}${[...p].length ? `?${p}` : ''}`, key);
+    }
+  } else if (command === 'evaluations' || command === 'compare-results' || command === 'evidence-events') {
+    // Evaluated configurations (7 Dec 2026): the same service as the HTTP routes and the MCP tools.
+    const p = new URLSearchParams();
+    if (command === 'compare-results') {
+      if (args.length !== 2) throw new Error('compare-results needs two result ids (res-...)');
+      p.set('a', args[0]); p.set('b', args[1]);
+      result = await call(api, `/v1/evaluations/compare?${p}`, key);
+    } else {
+      for (const k of command === 'evaluations' ? ['benchmark', 'protocol', 'configuration', 'result'] : ['benchmark']) if (opts[k] !== undefined) p.set(k, opts[k]);
+      result = await call(api, `/v1/atlases/${command === 'evaluations' ? 'evaluated-configurations' : 'benchmark-evidence-events'}${[...p].length ? `?${p}` : ''}`, key);
     }
   } else if (command === 'watchlists') {
     // Private watchlists (7 Dec 2026): the same routes as the web app; the key needs an explicit watchlist grant.

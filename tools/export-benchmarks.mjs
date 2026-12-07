@@ -10,6 +10,8 @@
 //   node tools/export-benchmarks.mjs --check        validates the committed snapshot without the source
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { DATASETS_BY_ID, tabValues } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
 import { atlasProblems, buildAtlas, snapshotProblems } from '../server/src/benchmarks/atlas.js';
@@ -109,7 +111,7 @@ export function recheck(atlas, values) {
   return { diffs, unpublished: [...extraB, ...extraR] };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const from = arg('--from');
   const addFrom = arg('--add-from');
   if (addFrom) {

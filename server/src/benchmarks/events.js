@@ -14,6 +14,8 @@
 // - state: the fingerprint of every published benchmark, result, protocol, configuration and comparison, so a snapshot
 //   changed without recording its events fails the check.
 
+import { FACTOR_KEYS } from './configurations.js';
+
 export const EVENTS_CONTRACT = 'benchmark-evidence-events/1';
 export const EVENT_ID = /^be_[0-9a-f]{16}$/;
 export const CHANGE_CLASSES = Object.freeze({
@@ -72,6 +74,34 @@ export function catalogueOf(atlas, configurations) {
   };
 }
 
+const COUNT_KINDS = new Set(['full_success']);
+const SAME_FIELDS = ['benchmark_id', 'benchmark_version', 'comparability_group', 'metric', 'unit', 'direction', 'model', 'model_configuration', 'track', 'task_scope'];
+
+// Can a withdrawn observation w (previous snapshots) and an added observation n (next snapshots) be read as one new
+// measurement of the same thing? Returns null when they cannot (then the pair is a revision, never a measured change),
+// or { limits } when they can: limits that stop the movement being ordered as improved or declined.
+export function measuredPair(w, n, prev, next) {
+  for (const f of SAME_FIELDS) if ((w[f] ?? null) !== (n[f] ?? null)) return { refused: `${f} differs` };
+  const pw = protocolOfResult(prev.configurations, w);
+  const pn = protocolOfResult(next.configurations, n);
+  if (!pw || pw !== pn) return { refused: 'not under one documented protocol' };
+  const kw = (prev.configurations?.results ?? []).find((x) => x.id === w.id)?.measure_kind ?? null;
+  const kn = (next.configurations?.results ?? []).find((x) => x.id === n.id)?.measure_kind ?? null;
+  if (!kw || kw !== kn) return { refused: 'measure kind differs or is not documented' };
+  const cw = (prev.configurations?.configurations ?? []).find((c) => c.result_ids.includes(w.id));
+  const cn = (next.configurations?.configurations ?? []).find((c) => c.result_ids.includes(n.id));
+  if (!cw || !cn) return { refused: 'a configuration is not documented' };
+  const differs = FACTOR_KEYS.filter((k) => cw.factors[k]?.basis !== cn.factors[k]?.basis || (cw.factors[k]?.value ?? null) !== (cn.factors[k]?.value ?? null));
+  if (differs.length) return { refused: `configuration factors differ: ${differs.join(', ')}` };
+  const limits = [];
+  const unknown = FACTOR_KEYS.filter((k) => cn.factors[k]?.basis === 'not_established');
+  if (unknown.length) limits.push(`Not established, so not known to be unchanged: ${unknown.join(', ')}.`);
+  if (COUNT_KINDS.has(kn) && (w.n_evals === null || n.n_evals === null || w.n_evals !== n.n_evals)) limits.push(`Counts over different or unstated denominators (${w.n_evals ?? 'not stated'} and ${n.n_evals ?? 'not stated'}) are not ordered.`);
+  else if (w.n_evals !== n.n_evals) limits.push(`Different numbers of evaluations (${w.n_evals ?? 'not stated'} and ${n.n_evals ?? 'not stated'}).`);
+  if (!['higher', 'lower'].includes(n.direction)) limits.push('The measure has no stated better direction.');
+  return { limits };
+}
+
 const protocolOfResult = (configurations, r) => (configurations?.protocols ?? []).find((p) => p.benchmark_id === r.benchmark_id && p.benchmark_versions.includes(r.benchmark_version))?.id ?? null;
 const configurationOfResult = (configurations, id) => (configurations?.configurations ?? []).find((c) => c.result_ids.includes(id))?.id ?? null;
 const uniq = (xs) => [...new Set(xs.filter(Boolean))].sort();
@@ -113,6 +143,7 @@ export function initialEvents({ atlas, configurations, establishedAt }) {
   };
 }
 
+const OBSERVATION_KEYS = ['result_id', 'protocol_id', 'configuration_id', 'measure_kind', 'fp', ...OBS_FIELDS];
 const obsView = (r, configurations) => ({ result_id: r.id, protocol_id: protocolOfResult(configurations, r), configuration_id: configurationOfResult(configurations, r.id), measure_kind: (configurations?.results ?? []).find((x) => x.id === r.id)?.measure_kind ?? null, fp: fingerprint(r), ...Object.fromEntries(OBS_FIELDS.map((f) => [f, r[f] ?? null])) });
 
 // Append the milestones of one publication batch: prev and next are { atlas, configurations }.
@@ -153,9 +184,24 @@ export function recordBatch(file, { prev, next, batchId, detectedAt }) {
     const added = ids('observation_added').map((id) => nextRes.get(id));
     const withdrawn = ids('observation_withdrawn').map((id) => prevRes.get(id));
     const measured = [];
+    const refusedPairs = [];
+    const used = new Set();
     for (const w of withdrawn) {
-      const n = added.find((a) => a.comparability_group === w.comparability_group && a.model === w.model && (a.model_configuration ?? '') === (w.model_configuration ?? ''));
-      if (n && w.value !== null && n.value !== null) measured.push({ before: { result_id: w.id, value: w.value, unit: w.unit, n_evals: w.n_evals, source_url: w.source_url }, after: { result_id: n.id, value: n.value, unit: n.unit, n_evals: n.n_evals, source_url: n.source_url }, comparability_group: n.comparability_group, direction: n.direction, movement: n.value === w.value ? 'unchanged' : (n.value > w.value) === (n.direction !== 'lower') ? 'improved' : 'declined', note: 'Same comparability group, model and configuration label. Observed change only; no cause is attributed.' });
+      const n = added.find((a) => !used.has(a.id) && a.comparability_group === w.comparability_group && a.model === w.model && (a.model_configuration ?? '') === (w.model_configuration ?? ''));
+      if (!n || w.value === null || n.value === null) continue;
+      const pair = measuredPair(w, n, prev, next);
+      if (pair.refused) { refusedPairs.push(`${w.id} -> ${n.id}: ${pair.refused}`); continue; }
+      used.add(n.id);
+      const ordered = !pair.limits.length;
+      measured.push({
+        before: { result_id: w.id, value: w.value, unit: w.unit, n_evals: w.n_evals, source_url: w.source_url, fp: fingerprint(w) },
+        after: { result_id: n.id, value: n.value, unit: n.unit, n_evals: n.n_evals, source_url: n.source_url, fp: fingerprint(n) },
+        comparability_group: n.comparability_group,
+        direction: n.direction,
+        movement: n.value === w.value ? 'unchanged' : !ordered ? 'not_ordered' : (n.value > w.value) === (n.direction !== 'lower') ? 'improved' : 'declined',
+        limits: pair.limits,
+        note: 'Same protocol, measure, task, model and recorded configuration factors. Observed change only; no cause is attributed.',
+      });
     }
     const corrected = ids('configuration_added').some((id) => (next.configurations?.configurations ?? []).find((c) => c.id === id)?.supersedes) || ids('observation_revised').length > 0;
     const cls = measured.length ? 'measured_change'
@@ -180,8 +226,10 @@ export function recordBatch(file, { prev, next, batchId, detectedAt }) {
       protocol_ids: uniq([...ids('protocol_added'), ...ids('protocol_revised'), ...ids('protocol_withdrawn'), ...all.map((r) => protocolOfResult(next.configurations, r) ?? protocolOfResult(prev.configurations, r))]),
       configuration_ids: uniq([...ids('configuration_added'), ...ids('configuration_revised'), ...ids('configuration_withdrawn'), ...all.map((r) => configurationOfResult(next.configurations, r.id) ?? configurationOfResult(prev.configurations, r.id)), ...ids('gap_documented').map((x) => x.split('#')[0])]),
       task_keys: uniq(all.map(taskKey)),
-      source_publication_dates: uniq([...touched.map((r) => r.result_date), ...nextP.filter((p) => ids('protocol_added').includes(p.id)).map((p) => p.source_publication_date), ...(ids('benchmark_added').length ? [next.atlas.benchmarks.find((b) => b.id === bm)?.public_date] : [])]),
-      summary: changes.map((c) => `${CHANGE_KINDS[c.kind]}: ${c.ids.length}`).join('; ') + '.',
+      // Only dates documented as the source's publication: the configuration or protocol record, or the benchmark's
+      // public date. An observation's own date (run, leaderboard, capture...) keeps its stated meaning in observations.
+      source_publication_dates: uniq([...all.map((r) => (next.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date ?? (prev.configurations?.configurations ?? []).find((c) => c.result_ids.includes(r.id))?.dates?.source_publication_date), ...nextP.filter((p) => ids('protocol_added').includes(p.id)).map((p) => p.source_publication_date), ...(ids('benchmark_added').length ? [next.atlas.benchmarks.find((b) => b.id === bm)?.public_date] : [])]),
+      summary: changes.map((c) => `${CHANGE_KINDS[c.kind]}: ${c.ids.length}`).join('; ') + '.' + (refusedPairs.length ? ` Not read as a measured change: ${refusedPairs.join('; ')}.` : ''),
     });
   }
   return { ...file, catalogue: catalogueOf(next.atlas, next.configurations), state: after, milestones: [...file.milestones, ...milestones] };
@@ -202,6 +250,23 @@ export function eventsProblems(file, { atlas, configurations } = {}) {
   const problems = [];
   if (!file || file.contract !== EVENTS_CONTRACT) return ['contract is not benchmark-evidence-events/1'];
   if (!Array.isArray(file.milestones)) return ['milestones is not a list'];
+  // Exact public shape: any other key makes the reader fail closed.
+  const shape = (where, o, allowed) => {
+    const extra = o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter((k) => !allowed.includes(k)) : ['(not an object)'];
+    if (extra.length) problems.push(`${where}: unexpected ${extra.join(', ')}`);
+  };
+  shape('events root', file, ['contract', 'note', 'baseline', 'catalogue', 'state', 'milestones']);
+  shape('baseline', file.baseline, ['established_at', 'atlas_exported_at']);
+  shape('catalogue', file.catalogue, ['benchmarks', 'protocols', 'configurations', 'tasks']);
+  for (const m of file.milestones) {
+    shape(`milestone ${m?.event_id}`, m, ['event_id', 'benchmark_id', 'origin', 'change_class', 'batch', 'first_published_at', 'receipt', 'changes', 'observations', 'measured_changes', 'protocol_ids', 'configuration_ids', 'task_keys', 'source_publication_dates', 'summary']);
+    shape(`milestone ${m?.event_id} batch`, m?.batch, ['id', 'detected_at', 'atlas_exported_at']);
+    if (m?.receipt !== null) shape(`milestone ${m?.event_id} receipt`, m?.receipt, ['pages_run', 'commit', 'kind']);
+    for (const c of Array.isArray(m?.changes) ? m.changes : [null]) shape(`milestone ${m?.event_id} change`, c, ['kind', 'count', 'ids']);
+    for (const o of Array.isArray(m?.observations) ? m.observations : [null]) shape(`milestone ${m?.event_id} observation`, o, OBSERVATION_KEYS);
+    for (const x of Array.isArray(m?.measured_changes) ? m.measured_changes : [null]) shape(`milestone ${m?.event_id} measured change`, x, ['before', 'after', 'comparability_group', 'direction', 'movement', 'limits', 'note']);
+  }
+  if (problems.length) return problems;
   const seen = new Set();
   for (const m of file.milestones) {
     if (!EVENT_ID.test(m.event_id) || seen.has(m.event_id)) problems.push(`milestone ${m.event_id}: invalid or duplicate id`);
@@ -232,7 +297,17 @@ export function servedMilestones(file) {
     const superseded = (m.observations ?? []).filter((o) => current[o.result_id] !== o.fp).map((o) => o.result_id);
     const onlyObservations = (m.changes ?? []).every((c) => c.kind.startsWith('observation_added'));
     if (m.origin === 'product_update' && onlyObservations && (m.observations ?? []).length && !obs.length && !['withdrawal', 'correction'].includes(m.change_class)) continue;
-    out.push({ ...m, observations: obs, superseded_result_ids: superseded });
+    // A measured change is served only while its new observation is still the published one; once that value is
+    // revised or withdrawn, neither value nor movement is shown through this field.
+    const measured = (m.measured_changes ?? []).filter((x) => current[x.after.result_id] === x.after.fp);
+    const retired = (m.measured_changes ?? []).length - measured.length;
+    const served = { ...m, observations: obs, measured_changes: measured, superseded_result_ids: superseded };
+    if (retired) {
+      served.superseded_result_ids = [...new Set([...superseded, ...(m.measured_changes ?? []).filter((x) => current[x.after.result_id] !== x.after.fp).map((x) => x.after.result_id)])].sort();
+      if (!measured.length && m.change_class === 'measured_change') served.change_class = 'revision';
+      served.summary = `${m.summary} The measurement reported here was later revised or withdrawn and is no longer shown.`;
+    }
+    out.push(served);
   }
   return out;
 }

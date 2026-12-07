@@ -8957,7 +8957,9 @@
     "/benchmarks/results/aa-robotics-sim/2/",
     "/benchmarks/results/aa-robotics-sim/3/",
     "/benchmarks/results/aa-robotics-sim/4/",
-    "/benchmarks/robocolosseum/"
+    "/benchmarks/robocolosseum/",
+    "/benchmarks/results/robodojo-rc-tier1/",
+    "/benchmarks/results/six-easy-tasks/"
   ],
   "safety": [
     "/deployments/safety/",

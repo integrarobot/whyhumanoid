@@ -64,7 +64,7 @@ export const LINEAGE_RELATIONS = Object.freeze({ original: 'Original protocol', 
 export const ISOLATIONS = Object.freeze({ single_factor_isolated: 'The source isolates one factor', not_isolated: 'Several factors change; the source does not isolate one' });
 export const STATUSES = Object.freeze(['published', 'draft', 'withdrawn']);
 
-const ID = { protocol: /^bp-[a-z0-9]+(-[a-z0-9]+)*$/, configuration: /^cfg-[a-z0-9]+(-[a-z0-9]+)*$/, comparison: /^ccmp-[a-z0-9]+(-[a-z0-9]+)*$/ };
+const ID = { protocol: /^bp-[a-z0-9]+(-[a-z0-9]+)*$/, configuration: /^cfg-[a-z0-9]+(-[a-z0-9]+)*$/, comparison: /^ccmp-[a-z0-9]+(-[a-z0-9]+)*$/, benchmark: /^bm-[a-z0-9]+(-[a-z0-9]+)*$/, result: /^res-[a-z0-9]+(-[a-z0-9]+)*$/ };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const PRIVATE_LINK = /docs\.google\.com|drive\.google\.com|\/spreadsheets\/d\//i;
 const httpsUrl = (v) => { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && !PRIVATE_LINK.test(v) && !/\s/.test(v); } catch { return false; } };
@@ -149,7 +149,10 @@ export function configurationProblems({ protocols, configurations, comparisons }
     if (pIds.has(id)) problems.push(`${at}: duplicate PROTOCOL_ID`);
     pIds.set(id, p);
     if (!STATUSES.includes(text(p.status))) problems.push(`${at}: STATUS must be one of ${STATUSES.join(', ')}`);
-    if (!benchmarks.has(text(p.benchmark_id))) problems.push(`${at}: BENCHMARK_ID "${text(p.benchmark_id)}" is not in the published atlas`);
+    // Withdrawn and draft records keep their history: only a published record must resolve in the published atlas.
+    const live = text(p.status) === 'published';
+    if (live && !benchmarks.has(text(p.benchmark_id))) problems.push(`${at}: BENCHMARK_ID "${text(p.benchmark_id)}" is not in the published atlas`);
+    if (!live && !ID.benchmark.test(text(p.benchmark_id))) problems.push(`${at}: BENCHMARK_ID must look like bm-<slug>`);
     for (const f of ['name', 'version', 'lineage_note', 'limitations']) if (!text(p[f]) || MARKUP.test(text(p[f]))) problems.push(`${at}: ${f.toUpperCase()} is required plain text`);
     if (!(text(p.lineage_relation) in LINEAGE_RELATIONS)) problems.push(`${at}: LINEAGE_RELATION must be one of ${Object.keys(LINEAGE_RELATIONS).join(', ')}`);
     const parent = text(p.lineage_parent_id);
@@ -163,7 +166,7 @@ export function configurationProblems({ protocols, configurations, comparisons }
         if (versionOwner.has(key)) problems.push(`${at}: BENCHMARK_VERSION "${v}" is already covered by ${versionOwner.get(key)}`);
         versionOwner.set(key, id);
       }
-      if (![...results.values()].some((r) => r.benchmark_id === text(p.benchmark_id) && r.benchmark_version === v)) problems.push(`${at}: no published result of ${text(p.benchmark_id)} has BENCHMARK_VERSION "${v}"`);
+      if (live && ![...results.values()].some((r) => r.benchmark_id === text(p.benchmark_id) && r.benchmark_version === v)) problems.push(`${at}: no published result of ${text(p.benchmark_id)} has BENCHMARK_VERSION "${v}"`);
     }
     const measures = jsonCell(p.measures);
     if (!measures.ok || !Array.isArray(measures.value) || !measures.value.length) problems.push(`${at}: MEASURES must be a JSON list of { metric, kind, unit, denominator }`);
@@ -228,7 +231,9 @@ export function configurationProblems({ protocols, configurations, comparisons }
       const versions = p ? (jsonCell(p.benchmark_versions).value ?? []) : [];
       for (const rid of ids.value) {
         const r = results.get(rid);
-        if (!r) { problems.push(`${at}: result ${rid} is not in the published atlas`); continue; }
+        if (typeof rid !== 'string' || !ID.result.test(rid)) { problems.push(`${at}: ${JSON.stringify(rid)} is not a result id`); continue; }
+        // A withdrawn or draft configuration may refer to results the atlas no longer publishes (the master keeps them).
+        if (!r) { if (text(c.status) === 'published') problems.push(`${at}: result ${rid} is not in the published atlas`); continue; }
         if (p && (r.benchmark_id !== text(p.benchmark_id) || !versions.includes(r.benchmark_version))) problems.push(`${at}: result ${rid} is not a result of protocol ${text(c.protocol_id)}`);
         if (text(c.status) === 'published') {
           if (resultOwner.has(rid)) problems.push(`${at}: result ${rid} already belongs to ${resultOwner.get(rid)}`);
@@ -269,15 +274,17 @@ export function configurationProblems({ protocols, configurations, comparisons }
     if (!pIds.has(text(k.protocol_id))) problems.push(`${at}: PROTOCOL_ID is not a protocol`);
     const group = text(k.comparability_group);
     const groupRows = [...results.values()].filter((r) => r.comparability_group === group);
-    if (!groupRows.length) problems.push(`${at}: COMPARABILITY_GROUP "${group}" is not in the published atlas`);
+    const liveK = text(k.status) === 'published';
+    if (liveK && !groupRows.length) problems.push(`${at}: COMPARABILITY_GROUP "${group}" is not in the published atlas`);
     const cfgs = jsonCell(k.configuration_ids);
     if (!cfgs.ok || !Array.isArray(cfgs.value) || cfgs.value.length < 2 || new Set(cfgs.value).size !== cfgs.value.length) problems.push(`${at}: CONFIGURATION_IDS must be a JSON list of at least two distinct configurations`);
     else for (const cid of cfgs.value) {
       const c = cIds.get(cid);
       if (!c) { problems.push(`${at}: ${cid} is not a configuration`); continue; }
       if (text(c.protocol_id) !== text(k.protocol_id)) problems.push(`${at}: ${cid} belongs to another protocol`);
+      if (liveK && text(c.status) !== 'published') problems.push(`${at}: a published comparison needs published configurations; ${cid} is ${text(c.status)}`);
       const own = jsonCell(c.result_ids).value ?? [];
-      if (!own.some((rid) => results.get(rid)?.comparability_group === group)) problems.push(`${at}: ${cid} has no result in ${group}`);
+      if (liveK && !own.some((rid) => results.get(rid)?.comparability_group === group)) problems.push(`${at}: ${cid} has no result in ${group}`);
     }
     const changed = jsonCell(k.changed_factors);
     const unknown = jsonCell(k.unknown_factors);
@@ -403,10 +410,49 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
 }
 
 // The committed snapshot keeps its own shape (used by CI and by the Worker before serving).
+// Exact public shape of the snapshot: any other key (a private note, a leaked column) makes the reader fail closed.
+const SNAPSHOT_KEYS = {
+  root: ['contract', 'title', 'note', 'snapshot', 'vocabulary', 'counts', 'protocols', 'configurations', 'comparisons', 'results'],
+  snapshot: ['exported_at', 'built_at', 'atlas_exported_at'],
+  protocols: ['id', 'benchmark_id', 'benchmark_name', 'name', 'version', 'benchmark_versions', 'lineage', 'measures', 'comparison_factors', 'saturation', 'source_url', 'source_locator', 'source_publication_date', 'checked_at', 'limitations'],
+  lineage: ['parent_id', 'relation', 'relation_label', 'note'],
+  measures: ['metric', 'kind', 'kind_label', 'unit', 'denominator'],
+  configurations: ['id', 'protocol_id', 'benchmark_id', 'label', 'factors', 'result_ids', 'dates', 'source_url', 'source_locator', 'limitations', 'supersedes', 'correction_reason'],
+  dates: ['run_date', 'run_date_precision', 'run_date_note', 'source_publication_date', 'checked_at', 'product_publication'],
+  factor: ['label', 'basis', 'value', 'missing_reason', 'locator'],
+  comparisons: ['id', 'protocol_id', 'comparability_group', 'configuration_ids', 'changed_factors', 'unknown_factors', 'isolation', 'isolation_label', 'summary', 'source_url', 'source_locator', 'checked_at', 'limitations'],
+  results: ['id', 'protocol_id', 'configuration_id', 'measure_kind', 'benchmark_id', 'benchmark_version', 'model', 'model_configuration', 'track', 'task_scope', 'metric', 'value', 'unit', 'direction', 'n_evals', 'comparability_group', 'result_date', 'date_meaning', 'source_url', 'source_locator', 'checked_at', 'evidence_status', 'limitations', 'conditions'],
+};
+const extraKeys = (o, allowed) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter((k) => !allowed.includes(k)) : ['(not an object)']);
+
 export function configurationSnapshotProblems(s) {
   const problems = [];
   if (!s || s.contract !== CONFIG_CONTRACT) return ['contract is not evaluated-configurations/1'];
   for (const k of ['protocols', 'configurations', 'comparisons', 'results']) if (!Array.isArray(s[k])) problems.push(`${k} is not a list`);
+  if (problems.length) return problems;
+  const shape = (where, o, allowed) => { const extra = extraKeys(o, allowed); if (extra.length) problems.push(`${where}: unexpected ${extra.join(', ')}`); };
+  shape('snapshot root', s, SNAPSHOT_KEYS.root);
+  shape('snapshot', s.snapshot, SNAPSHOT_KEYS.snapshot);
+  for (const x of s.protocols) {
+    shape(`protocol ${x?.id}`, x, SNAPSHOT_KEYS.protocols);
+    shape(`protocol ${x?.id} lineage`, x?.lineage, SNAPSHOT_KEYS.lineage);
+    for (const m of Array.isArray(x?.measures) ? x.measures : [null]) shape(`protocol ${x?.id} measure`, m, SNAPSHOT_KEYS.measures);
+  }
+  for (const x of s.configurations) {
+    shape(`configuration ${x?.id}`, x, SNAPSHOT_KEYS.configurations);
+    shape(`configuration ${x?.id} dates`, x?.dates, SNAPSHOT_KEYS.dates);
+    shape(`configuration ${x?.id} factors`, x?.factors, FACTOR_KEYS);
+    for (const k of FACTOR_KEYS) {
+      const f = x?.factors?.[k];
+      shape(`configuration ${x?.id} factor ${k}`, f, SNAPSHOT_KEYS.factor);
+      if (!f) continue;
+      if (!Object.hasOwn(BASES, f.basis)) problems.push(`configuration ${x.id}: factor ${k} has an unknown basis`);
+      if (f.basis === 'source_stated' && (f.value === null || f.value === '' || !f.locator)) problems.push(`configuration ${x.id}: stated factor ${k} needs a value and a locator`);
+      if (f.basis !== 'source_stated' && !f.missing_reason) problems.push(`configuration ${x.id}: factor ${k} needs a missing reason`);
+    }
+  }
+  for (const x of s.comparisons) shape(`comparison ${x?.id}`, x, SNAPSHOT_KEYS.comparisons);
+  for (const x of s.results) shape(`result ${x?.id}`, x, SNAPSHOT_KEYS.results);
   if (problems.length) return problems;
   const p = new Set(s.protocols.map((x) => x.id));
   const c = new Map(s.configurations.map((x) => [x.id, x]));
@@ -444,7 +490,7 @@ export function compareResults(snapshot, aId, bId) {
   const results = new Map(snapshot.results.map((r) => [r.id, r]));
   const a = results.get(aId);
   const b = results.get(bId);
-  if (!a || !b) throw new CompareInputError('unknown_result', `Choose two result ids of the evaluated-configurations snapshot${!a ? `; ${aId} is not one` : ''}${!b ? `; ${bId} is not one` : ''}.`);
+  if (!a || !b) throw new CompareInputError('not_found', `Choose two result ids of the evaluated-configurations snapshot${!a ? `; ${aId} is not one` : ''}${!b ? `; ${bId} is not one` : ''}.`);
   if (aId === bId) throw new CompareInputError('same_result', 'Choose two different results.');
   const protocols = new Map(snapshot.protocols.map((p) => [p.id, p]));
   const cfgs = new Map(snapshot.configurations.map((c) => [c.id, c]));

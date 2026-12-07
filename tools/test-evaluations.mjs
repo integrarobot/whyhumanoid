@@ -175,33 +175,147 @@ test('events: the baseline is history; the pilot batch is a product update witho
   assert.throws(() => sealBatch(sealed, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) }), /already sealed/);
 });
 
-test('events: revisions, withdrawals and measured changes are classed; withdrawn values disappear', () => {
-  const next = structuredClone({ atlas, configurations: snapshot });
-  const file0 = initialEvents({ atlas, configurations: snapshot, establishedAt: '2026-12-07T00:00:00Z' });
-  // Withdraw one SET observation and re-add it under a new id with another value in the same group: a measured change.
+// Synthetic next state: every factor of cfg-set-astra-codex stated (so nothing is unknown), applied to both snapshots.
+const fullyStated = (cfgSnap) => {
+  const c = structuredClone(cfgSnap);
+  const cfg = c.configurations.find((x) => x.id === 'cfg-set-astra-codex');
+  for (const [k, f] of Object.entries(cfg.factors)) if (f.basis !== 'source_stated') cfg.factors[k] = { ...f, basis: 'source_stated', value: `synthetic ${k}`, missing_reason: null, locator: 'synthetic' };
+  return c;
+};
+// Replace SET_A by a new observation id (same group, model, configuration), optionally with other values, in next.
+function replaceSet(state, patch) {
+  const next = structuredClone(state);
   const old = next.atlas.results.find((r) => r.id === SET_A);
+  const id = 'res-set-bottle-astra-20261201-success';
   next.atlas.results = next.atlas.results.filter((r) => r.id !== SET_A);
-  next.atlas.results.push({ ...old, id: 'res-set-bottle-astra-20261201-success', result_id: 'res-set-bottle-astra-20261201-success', value: 2 });
-  // Revise an RC observation in place: a correction.
-  next.atlas.results = next.atlas.results.map((r) => (r.id === RC_I ? { ...r, source_locator: 'corrected locator' } : r));
-  const f1 = recordBatch(file0, { prev: { atlas, configurations: snapshot }, next, batchId: 'synthetic-1', detectedAt: '2026-12-08T00:00:00Z' });
-  const ms = f1.milestones.filter((m) => m.batch.id === 'synthetic-1');
-  const set = ms.find((m) => m.benchmark_id === 'bm-six-easy-tasks');
-  assert.equal(set.change_class, 'measured_change');
-  assert.equal(set.measured_changes[0].movement, 'improved');
-  assert.match(set.measured_changes[0].note, /no cause is attributed/);
-  assert.equal(ms.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1').change_class, 'correction');
-  // Recording against a state that is not the previous snapshot is refused.
-  assert.throws(() => recordBatch(f1, { prev: { atlas, configurations: snapshot }, next, batchId: 'synthetic-2', detectedAt: 'x' }), /not the state recorded/);
-  // A later withdrawal removes the value from earlier milestones on the next read.
-  const next2 = structuredClone(next);
-  next2.atlas.results = next2.atlas.results.filter((r) => r.id !== 'res-set-bottle-astra-20261201-success');
-  const f2 = recordBatch(f1, { prev: next, next: next2, batchId: 'synthetic-2', detectedAt: '2026-12-09T00:00:00Z' });
+  next.atlas.results.push({ ...old, id, result_id: id, ...patch });
+  const cfg = next.configurations.configurations.find((c) => c.id === 'cfg-set-astra-codex');
+  cfg.result_ids = cfg.result_ids.map((x) => (x === SET_A ? id : x));
+  next.configurations.results = next.configurations.results.map((r) => (r.id === SET_A ? { ...r, ...patch, id, configuration_id: 'cfg-set-astra-codex' } : r));
+  return { next, id };
+}
+const prevState = (cfgSnap = snapshot) => ({ atlas, configurations: cfgSnap });
+const fileFor = (state) => initialEvents({ ...state, establishedAt: '2026-12-07T00:00:00Z' });
+const batch = (file, prev, next, id = 'synthetic-1') => recordBatch(file, { prev, next, batchId: id, detectedAt: '2026-12-08T00:00:00Z' }).milestones.filter((m) => m.batch.id === id);
+
+test('events: a measured change is ordered only with equal denominators and no unknown factor', () => {
+  const stated = prevState(fullyStated(snapshot));
+  const up = replaceSet(stated, { value: 2 });
+  const m = batch(fileFor(stated), stated, up.next).find((x) => x.benchmark_id === 'bm-six-easy-tasks');
+  assert.equal(m.change_class, 'measured_change');
+  assert.equal(m.measured_changes[0].movement, 'improved');
+  assert.deepEqual(m.measured_changes[0].limits, []);
+  assert.match(m.measured_changes[0].note, /no cause is attributed/);
+  // With the published configuration (two factors not established) the same change is not ordered.
+  const real = prevState();
+  const m2 = batch(fileFor(real), real, replaceSet(real, { value: 2 }).next).find((x) => x.benchmark_id === 'bm-six-easy-tasks');
+  assert.equal(m2.measured_changes[0].movement, 'not_ordered');
+  assert.match(m2.measured_changes[0].limits.join(' '), /adaptation_practice, model_call_budget/);
+});
+
+test('events (Codex regression): 5/6 then 8/12 full successes are never "improved"', () => {
+  const stated = prevState(fullyStated(snapshot));
+  // Previous state: 5 of 6.
+  const five = replaceSet(stated, { value: 5, n_evals: 6 });
+  const prev = five.next;
+  // Next: that observation replaced by 8 of 12 (a lower completion fraction).
+  const next = structuredClone(prev);
+  const old = next.atlas.results.find((r) => r.id === five.id);
+  const id = 'res-set-bottle-astra-20261202-success';
+  next.atlas.results = next.atlas.results.filter((r) => r.id !== five.id);
+  next.atlas.results.push({ ...old, id, result_id: id, value: 8, n_evals: 12 });
+  const cfg = next.configurations.configurations.find((c) => c.id === 'cfg-set-astra-codex');
+  cfg.result_ids = cfg.result_ids.map((x) => (x === five.id ? id : x));
+  next.configurations.results = next.configurations.results.map((r) => (r.id === five.id ? { ...r, value: 8, n_evals: 12, id } : r));
+  const m = batch(fileFor(prev), prev, next).find((x) => x.benchmark_id === 'bm-six-easy-tasks');
+  assert.notEqual(m.measured_changes[0]?.movement, 'improved');
+  assert.equal(m.measured_changes[0].movement, 'not_ordered');
+  assert.match(m.measured_changes[0].limits.join(' '), /different or unstated denominators \(6 and 12\)/);
+});
+
+test('events (Codex regression): a changed robot factor is a revision, never a measured change', () => {
+  const stated = prevState(fullyStated(snapshot));
+  const { next } = replaceSet(stated, { value: 2 });
+  next.configurations.configurations.find((c) => c.id === 'cfg-set-astra-codex').factors.robot_embodiment.value = 'Another robot';
+  const m = batch(fileFor(stated), stated, next).find((x) => x.benchmark_id === 'bm-six-easy-tasks');
+  assert.deepEqual(m.measured_changes, []);
+  assert.notEqual(m.change_class, 'measured_change');
+  assert.match(m.summary, /Not read as a measured change: .*configuration factors differ: robot_embodiment/);
+  // A different unit or metric is refused too.
+  const u = replaceSet(stated, { value: 2, unit: 'tasks' }).next;
+  assert.deepEqual(batch(fileFor(stated), stated, u).find((x) => x.benchmark_id === 'bm-six-easy-tasks').measured_changes, []);
+});
+
+test('events (Codex regression): an observation date is never relabelled as a source publication date', () => {
+  const real = prevState();
+  const { next } = replaceSet(real, { result_date: '2026-11-30', date_meaning: 'Trial date stated by the source; not a publication date' });
+  const m = batch(fileFor(real), real, next).find((x) => x.benchmark_id === 'bm-six-easy-tasks');
+  assert.ok(!m.source_publication_dates.includes('2026-11-30'));
+  assert.deepEqual(m.source_publication_dates, [snapshot.configurations.find((c) => c.id === 'cfg-set-astra-codex').dates.source_publication_date].filter(Boolean));
+  const o = m.observations.find((x) => x.result_id === 'res-set-bottle-astra-20261201-success');
+  assert.equal(o.result_date, '2026-11-30');
+  assert.match(o.date_meaning, /Trial date/);
+});
+
+test('events (Codex regression): a later withdrawal removes the measured values and movement, not only observations', () => {
+  const stated = prevState(fullyStated(snapshot));
+  const up = replaceSet(stated, { value: 2 });
+  const f1 = recordBatch(fileFor(stated), { prev: stated, next: up.next, batchId: 'synthetic-1', detectedAt: '2026-12-08T00:00:00Z' });
+  assert.equal(servedMilestones(f1).find((m) => m.batch.id === 'synthetic-1' && m.benchmark_id === 'bm-six-easy-tasks').measured_changes.length, 1);
+  const next2 = structuredClone(up.next);
+  next2.atlas.results = next2.atlas.results.filter((r) => r.id !== up.id);
+  const cfg = next2.configurations.configurations.find((c) => c.id === 'cfg-set-astra-codex');
+  cfg.result_ids = cfg.result_ids.filter((x) => x !== up.id);
+  next2.configurations.results = next2.configurations.results.filter((r) => r.id !== up.id);
+  const f2 = recordBatch(f1, { prev: up.next, next: next2, batchId: 'synthetic-2', detectedAt: '2026-12-09T00:00:00Z' });
   const served = servedMilestones(f2);
   const earlier = served.find((m) => m.batch.id === 'synthetic-1' && m.benchmark_id === 'bm-six-easy-tasks');
-  assert.ok(!earlier.observations.some((o) => o.result_id === 'res-set-bottle-astra-20261201-success'));
-  assert.ok(earlier.superseded_result_ids.includes('res-set-bottle-astra-20261201-success'));
+  assert.deepEqual(earlier.measured_changes, []);
+  assert.notEqual(earlier.change_class, 'measured_change');
+  assert.ok(!JSON.stringify(earlier).includes('"improved"'));
+  assert.ok(!earlier.observations.some((o) => o.result_id === up.id));
+  assert.ok(earlier.superseded_result_ids.includes(up.id));
+  assert.match(earlier.summary, /later revised or withdrawn/);
   assert.equal(served.find((m) => m.batch.id === 'synthetic-2').change_class, 'withdrawal');
+});
+
+test('events: an in-place revision is a correction; recording against another state is refused', () => {
+  const real = prevState();
+  const next = structuredClone(real);
+  next.atlas.results = next.atlas.results.map((r) => (r.id === RC_I ? { ...r, source_locator: 'corrected locator' } : r));
+  const f0 = fileFor(real);
+  const ms = batch(f0, real, next);
+  assert.equal(ms.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1').change_class, 'correction');
+  const f1 = recordBatch(f0, { prev: real, next, batchId: 'synthetic-1', detectedAt: '2026-12-08T00:00:00Z' });
+  assert.throws(() => recordBatch(f1, { prev: real, next, batchId: 'synthetic-2', detectedAt: 'x' }), /not the state recorded/);
+});
+
+test('end to end (Codex regression): withdrawing a configuration and hiding its results exports and records a withdrawal', () => {
+  // Master: cfg-set-astra-codex withdrawn (the master keeps its row and result ids); the atlas no longer publishes
+  // its six results.
+  const t = tabs();
+  const row = t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex');
+  row.status = 'withdrawn';
+  const hidden = new Set(JSON.parse(row.result_ids));
+  assert.equal(hidden.size, 6);
+  const atlas2 = structuredClone(atlas);
+  atlas2.results = atlas2.results.filter((r) => !hidden.has(r.id));
+  assert.deepEqual(configurationProblems(t, atlas2), []);
+  const snap2 = buildConfigurations(t, atlas2, {});
+  assert.deepEqual(configurationSnapshotProblems(snap2), []);
+  assert.ok(!snap2.configurations.some((c) => c.id === 'cfg-set-astra-codex'), 'a withdrawn configuration is not served');
+  assert.ok(!snap2.results.some((r) => hidden.has(r.id)));
+  // A published configuration still may not point at a hidden result.
+  const t2 = tabs();
+  assert.ok(configurationProblems(t2, atlas2).some((p) => /is not in the published atlas/.test(p)));
+  // Events: the batch is a withdrawal; the earlier values are no longer served.
+  const f = recordBatch(events, { prev: { atlas, configurations: snapshot }, next: { atlas: atlas2, configurations: snap2 }, batchId: 'synthetic-withdrawal', detectedAt: '2026-12-08T00:00:00Z' });
+  const m = f.milestones.find((x) => x.batch.id === 'synthetic-withdrawal' && x.benchmark_id === 'bm-six-easy-tasks');
+  assert.equal(m.change_class, 'withdrawal');
+  assert.deepEqual(m.changes.find((c) => c.kind === 'configuration_withdrawn').ids, ['cfg-set-astra-codex']);
+  assert.deepEqual(eventsProblems(f, { atlas: atlas2, configurations: snap2 }), []);
+  const pilot = servedMilestones(f).find((x) => x.batch.id === 'eval3-pilot-2026-12-07' && x.benchmark_id === 'bm-six-easy-tasks');
+  assert.ok(!pilot || !pilot.observations.some((o) => hidden.has(o.result_id)));
 });
 
 test('public service: filters, comparison and evidence reference resolve only from the published snapshot', () => {
@@ -222,4 +336,32 @@ test('public service: filters, comparison and evidence reference resolve only fr
   const ev = queryEvents(events, { benchmark: 'bm-six-easy-tasks' });
   // SET is new in this batch: one product-update milestone, no baseline.
   assert.deepEqual(ev.milestones.map((m) => m.origin), ['product_update']);
+});
+
+test('CLI (Codex regression): both exporters execute their check from a path with a reserved URL character', async () => {
+  const { cpSync, mkdtempSync, rmSync } = await import('node:fs');
+  const { spawnSync } = await import('node:child_process');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const repo = fileURLToPath(new URL('../', import.meta.url));
+  const base = mkdtempSync(join(tmpdir(), 'wh-entry-'));
+  const dir = join(base, 'Why Humanoid? #1');
+  try {
+    for (const p of ['tools/export-evaluations.mjs', 'tools/export-benchmarks.mjs', 'server/src', 'data/benchmarks', 'ops/evaluated-configurations']) cpSync(join(repo, p), join(dir, p), { recursive: true });
+    const run = (script, args) => spawnSync(process.execPath, [join(dir, script), ...args], { cwd: dir, encoding: 'utf8' });
+    const ev = run('tools/export-evaluations.mjs', ['--check', '--from', join(dir, 'ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json')]);
+    assert.equal(ev.status, 0, ev.stderr);
+    assert.match(ev.stdout, /equal to the workbook export/, 'the check ran (a silent zero exit is not a pass)');
+    const bm = run('tools/export-benchmarks.mjs', ['--check']);
+    assert.equal(bm.status, 0, bm.stderr);
+    assert.match(bm.stdout, /allowlisted fields only/);
+    // A failing check still fails from that path.
+    const snap = join(dir, 'data/benchmarks/configurations.json');
+    const s = JSON.parse(readFileSync(snap, 'utf8'));
+    s.results[0].value = 'not a number';
+    (await import('node:fs')).writeFileSync(snap, JSON.stringify(s));
+    const bad = run('tools/export-evaluations.mjs', ['--check']);
+    assert.notEqual(bad.status, 0);
+  } finally { rmSync(base, { recursive: true, force: true }); }
 });

@@ -10,6 +10,8 @@
 //   node tools/export-evaluations.mjs --check --from <export>  also re-reads the published rows against a fresh export
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { buildConfigurations, configurationProblems, configurationSnapshotProblems, readConfigurationTabs } from '../server/src/benchmarks/configurations.js';
 
 const root = new URL('../', import.meta.url);
@@ -39,7 +41,7 @@ export function atlasDrift(snapshot, atlas) {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const atlas = JSON.parse(readFileSync(ATLAS, 'utf8'));
   const from = arg('--from');
   if (process.argv.includes('--check')) {
