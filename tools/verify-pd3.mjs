@@ -12,6 +12,8 @@
 //   an open question (only after confirmation), the saved comparison marked stale after a work-scope change.
 // - Scenario editor: the analysis shown, the breakdown applied once, a proposal previewed (nothing written) and accepted
 //   as a new draft scenario while the reviewed scenario stays unchanged.
+// - Rolling release: with the previous Worker's model descriptor, an existing scenario and task open and save without a
+//   script error, no PD3 editor is drawn, and the stored PD3 fields are kept.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -80,8 +82,9 @@ const results = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch();
 const errors = [];
-async function signedIn(email, viewport, hash = '') {
+async function signedIn(email, viewport, hash = '', prepare = null) {
   const context = await browser.newContext({ viewport });
+  if (prepare) await prepare(context);
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`${email}: ${e.message}`));
   page.on('dialog', (d) => d.accept());
@@ -100,6 +103,8 @@ const go = async (page, hash) => { await page.evaluate((h) => { location.hash = 
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const saved = (page) => page.waitForFunction(() => /saved/i.test(document.querySelector('#pl-dlg-save, #pl-save')?.textContent || ''));
 const shot = async (page, name) => { if (shots) await page.screenshot({ path: `${shots}/${name}.png`, fullPage: false }); };
+// Polls a server-side condition (a debounced save) for up to 8 s; returns its value or null.
+const until = async (fn) => { for (let i = 0; i < 40; i += 1) { const v = await fn(); if (v) return v; await new Promise((r) => setTimeout(r, 200)); } return null; };
 const leak = (text) => new RegExp(MARK).test(text);
 
 try {
@@ -333,6 +338,38 @@ try {
     await close();
   }
   await page.context().close();
+
+  // 7. Rolling release: the new app with the model descriptor of the previous Worker (no work_scope on tasks, no
+  // intervention, task_ref or option_ref on scenarios). An existing economic scenario opens and saves without a script
+  // error, offers no proposal editor, and keeps the stored PD3 fields it does not draw.
+  {
+    const errBefore = errors.length;
+    const legacy = await signedIn('pd3-browser-sub@example.com', { width: 1280, height: 900 }, '', (context) => context.route('**/v1/planner/model', async (route) => {
+      const r = await route.fetch();
+      const m = await r.json();
+      m.kinds.task.fields = m.kinds.task.fields.filter((f) => f.id !== 'work_scope');
+      m.kinds.scenario.fields = m.kinds.scenario.fields.filter((f) => !['intervention', 'task_ref', 'option_ref'].includes(f.id));
+      await route.fulfill({ response: r, json: m });
+    }));
+    await go(legacy, `#planner/${sub.caseId}/options`);
+    const stored = (await apiCase(sub)).items.find((i) => i.id === scenB.id);
+    await legacy.click(`[data-edit="${scenB.id}"]`);
+    const opened = await legacy.waitForSelector('dialog.pl-dlg[open] form', { timeout: 5000 }).then(() => true, () => false);
+    check(opened && errors.length === errBefore, `legacy model: an existing economic scenario opens without a script error${errors.length > errBefore ? ': ' + errors.slice(errBefore).join(' | ') : ''}`);
+    check(await legacy.locator('dialog.pl-dlg .pl-prop').count() === 0 && await legacy.locator('dialog.pl-dlg [data-intervention]').count() === 0, 'legacy model: no proposal or intervention editor is drawn from an assumed schema');
+    await legacy.fill('dialog.pl-dlg [name="title"]', 'Cell B renamed under the previous model (fictional)');
+    const after = await until(async () => { const x = (await apiCase(sub)).items.find((i) => i.id === scenB.id); return x.data.title.includes('previous model') && x; });
+    check(after && after.data.title === 'Cell B renamed under the previous model (fictional)' && JSON.stringify(after.data.intervention) === JSON.stringify(stored.data.intervention) && after.data.task_ref === stored.data.task_ref && JSON.stringify(after.data.economics) === JSON.stringify(stored.data.economics), 'legacy model: editing keeps the stored intervention, task link and economics');
+    await legacy.keyboard.press('Escape');
+    await go(legacy, `#planner/${sub.caseId}/tasks`);
+    const storedTask = (await apiCase(sub)).items.find((i) => i.id === task.id);
+    await legacy.click(`[data-edit="${task.id}"]`);
+    await legacy.waitForSelector('dialog.pl-dlg[open] form');
+    await legacy.fill('dialog.pl-dlg [name="title"]', 'Move full crates to pallets, previous model (fictional)');
+    const t2 = await until(async () => { const x = (await apiCase(sub)).items.find((i) => i.id === task.id); return x.data.title.includes('previous model') && x; });
+    check(t2 && JSON.stringify(t2.data.work_scope) === JSON.stringify(storedTask.data.work_scope) && t2.data.work_scope?.length === 2 && errors.length === errBefore, 'legacy model: editing a task keeps its stored work scope, with no script error');
+    await legacy.context().close();
+  }
 } finally {
   await browser.close();
   server.close();

@@ -2090,6 +2090,10 @@
       else if (f.kind === 'urls') { const list = v.split('\n').map((x) => x.trim()).filter(Boolean); if (list.length) data[f.id] = list; }
       else if (String(v).trim() !== '') data[f.id] = v;
     }
+    // A stored field this model does not describe (an older model kept by the session during a rollout) is sent back
+    // unchanged, so an edit never drops data the server holds.
+    const described = new Set(PL.model.kinds[kind].fields.map((f) => f.id));
+    for (const [k, v] of Object.entries(item?.data || {})) if (!described.has(k) && !(k in data) && v !== undefined) data[k] = v;
     const out = { data };
     if (form.elements.__status) out.status = form.elements.__status.value;
     if (form.elements.__due) out.due_on = form.elements.__due.value || null;
@@ -2405,7 +2409,10 @@
     const cur = item.data.economics.currency;
     const iv = item.data.intervention || {};
     const comps = (iv.breakdown?.components || []).filter((c) => c.phase === 'steady');
-    const U = PL.model.kinds.scenario.fields.find((x) => x.id === 'intervention').component_units;
+    // Pages and the Worker roll out independently and a session may keep an older model: without the intervention
+    // descriptor there is no proposal editor (nothing is assumed in the browser) and the scenario opens as before.
+    const U = PL.model.kinds.scenario?.fields?.find((x) => x.id === 'intervention')?.component_units;
+    if (!U || !Array.isArray(PL.model.economics?.scenario_fields)) return '';
     const params = comps.flatMap((c) => (c.mode === 'per_unit' ? ['minutes_per_accepted_unit'] : ['events_per_100_accepted', 'minutes_per_event']).map((k) => [`breakdown.${c.id}.${k}`, `${c.label || c.kind}: ${U[k]}`, U[k]]))
       .concat(PL.model.economics.scenario_fields.map((s) => [`scenario.${s.path}`, s.label, s.unit.replace(/\bC\b/, cur)]));
     const tests = (PL.view.procurement?.tests || []).filter((t) => !t.archived_at && ['performed', 'accepted', 'failed', 'vendor_claim'].includes(t.data?.status) && typeof t.data?.result_value === 'number');

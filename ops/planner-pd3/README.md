@@ -140,6 +140,9 @@ A source without a unit is refused rather than promoted; a mismatched unit is re
 
 ## Preservation of deployed behaviour
 
+Rolling release: Pages and the Worker update independently and a session may keep the model it loaded. With the previous model descriptor (no `work_scope`, `intervention`, `task_ref` or `option_ref`), the app draws no PD3 editor and no proposal (nothing is assumed in the browser), and an edit sends back any stored field the model does not describe, so no stored data is dropped. `tools/verify-pd3.mjs` checks this in Chromium.
+
+
 A release preflight against the active Worker sources (TEST `cd5b83e7cc`, production `1a046d2a89`; their `server/src`, `server/public` and `app` trees are identical) found one deployed compatibility hunk that `main` and this branch lacked: the Software directory section heading "Robotics research and industrial software" in `server/src/datasets.js` and its regression `server/test/directory-section.test.js`. Both are restored exactly as deployed, so shipping PD3 does not remove them. No other non-PD3 runtime difference was found. Software data, snapshots and imports are unchanged.
 
 ## Checks
