@@ -1,0 +1,66 @@
+{
+  "id": "WH-20261207-0936-optimus-ficha-historia",
+  "tarea": "Contrastar el dossier de Tesla Optimus con la ficha e incorporar una cronología horizontal de su desarrollo.",
+  "origen": "Javier; autorización expresa para enviar a Claude y continuar hasta verificar la publicación.",
+  "fecha": "2026-12-07T09:36:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude (implementación y publicación estática); codex/gpt-6 (contraste, maestro, revisión, publicación del importador y comprobación independiente)",
+  "cambios": [
+    "Reconciliados los 21 apartados fechados del dossier. Trece campos revisados: fuente de vídeo, límites de dimensiones, versiones de manos, autonomía, precio/coste y fabricación. La fórmula de valoración se conserva; el importador refresca su valor mostrado solo en Optimus.",
+    "Cronología horizontal de 30 hitos de 2021 a 2026 y 33 referencias dentro de la ficha. Veinticinco hitos tienen original enlazado y cinco conservan un aviso de comprobación pendiente; no se certifica rendimiento independiente.",
+    "Fuente editable en Robot History; proyecciones equivalentes en HTML, JSON y Markdown. La historia del programa distingue concepto, prototipos, Gen 2, manos posteriores y planes de Gen 3.",
+    "Importación por identificador existente: solo Optimus reemplazado, sin altas ni bajas. Otros 252 robots públicos idénticos tras releer el catálogo completo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha e historia",
+      "url": "https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/#history"
+    },
+    {
+      "etiqueta": "Historia JSON",
+      "url": "https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/history.json"
+    },
+    {
+      "etiqueta": "Ficha Markdown",
+      "url": "https://whyhumanoid.com/robots/tesla-optimus-gen-2-86.md"
+    },
+    {
+      "etiqueta": "Implementación PR641",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/641"
+    },
+    {
+      "etiqueta": "CI de la fuente revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47778997164"
+    },
+    {
+      "etiqueta": "Pages publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47780579334"
+    },
+    {
+      "etiqueta": "Importación de producción en seco",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47781222163"
+    },
+    {
+      "etiqueta": "Importación de producción aplicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47781445429"
+    }
+  ],
+  "despliegue": [
+    "PR641 fusionado en 66cc2d72f532b79df54d983230f4fb5c75dd8600; árbol idéntico al candidato fc6 revisado. CI47778997164 y Pages47780579334 correctos.",
+    "Mismo bundle comprobado y activado en TEST y producción, con runtime, activos y bindings conservados. Producción: importación por ID en seco y aplicación correctas; un registro cambiado, cero altas y cero bajas.",
+    "TEST: código activo, salud correcta y 212 registros públicos sin cambios. La importación real del maestro se detuvo por Google WIF antes de leer o escribir datos; no se alteraron permisos ni se afirma una importación TEST completa."
+  ],
+  "verificaciones": [
+    "628 pruebas de servidor y 15 de historia correctas; igualdad del exportador con los 527 valores nativos del maestro.",
+    "88/88 comprobaciones en la web pública a 320/390/1440 px, teclado, gesto táctil y sin JavaScript. Capturas revisadas.",
+    "HTML público igual al fuente salvo cuatro etiquetas exactas de descubrimiento añadidas por la capa web; JSON y Markdown públicos idénticos byte a byte.",
+    "API: 253 robots releídos, 252 sin cambios; trece campos de contenido iguales a la ficha. MCP: registro de Optimus igual a API en todos sus campos.",
+    "Control público, identidad, privacidad y CSP correctos. Un timeout intermedio de simulación pasó al repetirse sin cambiar código; regresión extendida local con 27 comprobaciones, cero errores y cero llamadas pagadas."
+  ],
+  "pendientes": [
+    "Contenido de dos intervenciones de enero de 2025, original de los eventos editoriales de abril y julio de 2025 y contenido de la junta de diciembre de 2026: límites visibles en cinco tarjetas.",
+    "Limitación de comprobación: importación del maestro en TEST bloqueada por la condición existente de Google WIF; producción publicada y comprobada."
+  ],
+  "siguiente_accion": "Mantener las fuentes editables; revisar los cinco originales pendientes cuando puedan comprobarse. La autorización de importación TEST requiere una revisión separada de permisos."
+}
