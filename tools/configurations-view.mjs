@@ -14,9 +14,9 @@ function factorsTable(cfg, vocab) {
   const rows = vocab.factors.map(({ key, label }) => {
     const f = cfg.factors[key];
     const detail = f.basis === 'source_stated' ? `${esc(f.value)}${f.locator ? ` <span class="dim">(${esc(f.locator)})</span>` : ''}` : `<span class="dim">${esc(f.missing_reason ?? '')}</span>`;
-    return `<tr><th scope="row">${esc(label)}</th><td><span class="cfg-basis cfg-${esc(f.basis)}">${esc(vocab.bases[f.basis])}</span></td><td>${detail}</td></tr>`;
+    return `<tr><th scope="row">${esc(label)}</th><td data-label="Basis"><span class="cfg-basis cfg-${esc(f.basis)}">${esc(vocab.bases[f.basis])}</span></td><td data-label="${f.basis === 'source_stated' ? 'Value' : 'Why it is missing'}">${detail}</td></tr>`;
   }).join('');
-  return `<div class="tbl-wrap"><table class="cfg-factors"><caption class="dim">Eleven factors. “Not established” means the source does not say; it is not a zero, a default or equal to anything.</caption><thead><tr><th scope="col">Factor</th><th scope="col">Basis</th><th scope="col">Value or why it is missing</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="cfg-factors-wrap"><table class="cfg-factors"><caption class="dim">Eleven factors. “Not established” means the source does not say; it is not a zero, a default or equal to anything.</caption><thead><tr><th scope="col">Factor</th><th scope="col">Basis</th><th scope="col">Value or why it is missing</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function resultItem(r, vocab) {

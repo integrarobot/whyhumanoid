@@ -31,7 +31,6 @@
 .cfg-note a{overflow-wrap:anywhere}
 .cfg-card,.cfg-cmp{border:1px solid var(--line-2);padding:14px 16px;margin:0 0 18px}
 .cfg-cmp.cfg-not{border-style:dashed}
-.cfg-page .tbl-wrap{overflow-x:auto;max-width:100%}
 .cfg-factors{border-collapse:collapse;width:100%;font-size:14px}
 .cfg-factors caption{text-align:left;padding:0 0 6px}
 .cfg-factors th,.cfg-factors td{border-top:1px solid var(--line-2);padding:6px 8px;vertical-align:top;text-align:left}
@@ -43,3 +42,13 @@
 .cfg-results li{margin:0 0 12px;overflow-wrap:anywhere}
 .cfg-page code{overflow-wrap:anywhere}
 @media (max-width:560px){.cfg-dates{grid-template-columns:1fr}.cfg-dates dt{margin-top:6px}}
+/* Narrow screens: each factor becomes a stacked block (factor, basis, value), every value visible without scrolling. */
+@media (max-width:720px){
+.cfg-factors,.cfg-factors tbody,.cfg-factors tr,.cfg-factors th,.cfg-factors td,.cfg-factors caption{display:block;width:auto}
+.cfg-factors thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cfg-factors tr{border-top:1px solid var(--line-2);padding:8px 0}
+.cfg-factors th,.cfg-factors td{border:0;padding:2px 0}
+.cfg-factors td::before{content:attr(data-label) ": ";color:var(--bone-3);font-size:12px}
+.cfg-factors td{overflow-wrap:anywhere}
+.cfg-basis{white-space:normal}
+}

@@ -55,8 +55,10 @@ on the source's scale, the documented comparison and one pair that is not compar
 results; `GET /v1/atlases/evaluated-configurations` (`benchmark`, `protocol`, `configuration` or `result`) and
 `GET /v1/evaluations/compare?a=&b=`, listed in `GET /v1/atlases`; MCP `get_evaluated_configurations` and
 `compare_evaluated_results`; and the CLI. Values keep their unit and measure kind: "x of n unit" only for a count of
-full successes, a percentage keeps its sign (`fmtValue`). Tests: `tools/test-evaluations.mjs`,
-`server/test/evaluations-public.test.js`.
+full successes, a percentage keeps its sign (`fmtValue`). Below 720 px each factor is a stacked block (factor,
+basis, value or missing reason), so every value is visible without horizontal scrolling. Tests:
+`tools/test-evaluations.mjs`, `server/test/evaluations-public.test.js`; browser: `node tools/verify-configurations.mjs
+[--base <url>]` (every factor cell visible at 320, 390 and 1440 px, with and without JavaScript).
 
 ## 2. Acceptance-trial drafts in Planner
 
