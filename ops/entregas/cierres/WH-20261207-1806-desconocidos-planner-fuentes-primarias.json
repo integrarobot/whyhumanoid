@@ -8,7 +8,7 @@
   "ejecuta": "Codex",
   "cambios": [
     "Primera tanda de ocho casos priorizada por elegibilidad y aceptación, trabajo humano e intervención, recuperación y preparación del puesto; sin usar proyectos reales ni inventar estadísticas de uso.",
-    "Maestro actualizado y releído: una nueva evidencia primaria, cinco entradas de alcance para tres casos y un hito de fuente histórica. Se conservan las 290 evidencias, 1362 entradas de alcance y 72 hitos anteriores; total 291, 1367 y 73, con 170 casos.",
+    "Maestro actualizado y releído: dos nuevas evidencias primarias, siete entradas de alcance para cuatro casos y dos hitos de fuente histórica. Se conservan las 290 evidencias, 1362 entradas de alcance y 72 hitos anteriores; total 292, 1369 y 74, con 170 casos.",
     "Fuentes de cliente, fabricante y autoridad conservadas con límites por modelo, centro y fase. Declaraciones, objetivos, resultados y desconocidos se mantienen separados; una responsabilidad parcial no completa el flujo entero.",
     "PR 677 en borrador con la proyección pública y vistas regeneradas, pendiente de importación y verificación desplegada. Alcance completo y notas privadas fuera de Git y de los estáticos. Wiki local e instrucciones de recuperación actualizadas."
   ],
@@ -33,8 +33,9 @@
   ],
   "verificaciones": [
     "Relectura completa del maestro: los prefijos de evidencias, alcance e hitos anteriores son iguales; tablas extendidas, opciones, tipos y congelados conservados; valor de métrica nativo numérico.",
-    "Módulo real de Planner buildComparison con SQLite: 170 casos y todos los campos de 1367 entradas, con referencias a registros del mismo caso; nuevas atribuciones humanas y estados parcialmente establecidos correctos; supervisión y aceptación pendientes donde la fuente no las asigna; cero requisitos o preguntas automáticos.",
-    "Auditoría de Deployments: 291 filas, 47 columnas y 11763 valores no vacíos, sin diferencias. Proyección pública: 18 campos permitidos, 5211 valores y cero diferencias; control de datos privados correcto.",
+    "Exportación XLSX nativa final: todas las celdas de las 292 evidencias, 1369 entradas de alcance y 74 hitos coinciden con la relectura, con número de métrica y vacíos comprobados; rangos afectados renderizados. El lector gráfico resolvió mal tres cadenas vacías del hito, confirmadas con el conector y openpyxl, normalizadas solo en la copia local de renderizado.",
+    "Módulo real de Planner buildComparison con SQLite: 170 casos y todos los campos de 1369 entradas, con referencias a registros del mismo caso; nuevas atribuciones humanas y estados parcialmente establecidos correctos; supervisión y aceptación pendientes donde la fuente no las asigna; cero requisitos o preguntas automáticos.",
+    "Auditoría de Deployments: 292 filas, 47 columnas y 11805 valores no vacíos, sin diferencias. Proyección pública: 18 campos permitidos, 5229 valores y cero diferencias; control de datos privados correcto.",
     "Treinta pruebas locales de publicación, historia, evolución y textos correctas. verify-site: 1245 tarjetas de vista previa, 14313 valores y 3134 enlaces, sin errores de ejecución. Generadores y app en paridad.",
     "TEST: tres intentos de la misma simulación fallan por la cuota, sin aplicación. Producción: una lectura acotada del MCP confirma el mismo error. No se solicita acceso por correo ni se crea un proyecto de prueba mientras el servicio está bloqueado.",
     "Límite de verificación: las comprobaciones locales no sustituyen una sesión desplegada. Ni el nuevo alcance ni su uso en Planner se declaran verificados en TEST o producción."
@@ -42,7 +43,7 @@
   "pendientes": [
     "Esperar al restablecimiento de cuota D1 y comprobar su recuperación con una lectura acotada.",
     "Importar solo Deployments y sus relaciones, después Deployment Updates y después Deployment Scope, con simulación y revisión del resultado antes de cada aplicación, primero en TEST.",
-    "Ejecutar la comprobación preparada con una sesión real y proyecto ficticio: paridad de 291 evidencias y 1367 entradas, ocho comparaciones prioritarias, las tres fichas enriquecidas en ambas pantallas y limpieza posterior.",
+    "Ejecutar la comprobación preparada con una sesión real y proyecto ficticio: paridad de 292 evidencias y 1369 entradas, ocho comparaciones prioritarias, las cuatro fichas enriquecidas en ambas pantallas y limpieza posterior.",
     "Repetir importaciones y comprobación en producción; añadir los recibos reales de revisión de historia, regenerar el mismo PR 677, terminar CI, fusionar, esperar Pages y releer fuentes y protección pública. Registrar después el cierre final de publicación."
   ],
   "siguiente_accion": "Codex: tras recuperar la cuota D1, reutilizar el paquete y el PR 677; no dar por publicado el maestro ni sustituir la prueba real por resultados locales."
