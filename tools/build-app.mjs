@@ -57,7 +57,7 @@ export function buildApp() {
   const version = createHash('sha256').update(js).digest('hex').slice(0, 12);
   const tag = '<script src="premium.js"></script>';
   if (!html.includes(tag)) throw new Error(`server/public/index.html: ${tag} not found`);
-  // Public company pages the app may link to (ids and paths only, all public). A JSON block is data, not script.
+  // Public company routes and their published names, aliases and tickers. A JSON block is data, not script.
   // The public field contract (server/src/access/fields.js), so the app shows visitors the same fields as the site even
   // while an older API still answers with more (it never adds a field).
   const model = publicModel();

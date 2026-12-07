@@ -665,7 +665,7 @@
     const openFilters = anyFilter || (window.matchMedia?.('(min-width: 701px)').matches ?? true);
     const filters = cats || facets ? `<details class="gs-filters"${openFilters ? ' open' : ''}><summary>Filters${anyFilter ? ` · ${data.active.length + (data.category ? 1 : 0)} active` : ''}</summary><div class="gs-groups">${cats}${facets}</div></details>` : '';
     const results = data.results.map((r) => `<li><div class="gs-meta"><span class="lbl">${esc(r.category_title)}</span></div><a class="gs-title" href="${r.link.startsWith('/') ? `https://whyhumanoid.com${esc(r.link)}` : `#${esc(r.link)}`}" data-res>${esc(r.title)}</a>${r.subtitle ? `<div class="gs-sub">${esc(r.subtitle)}</div>` : ''}${marked(r.snippet)}</li>`).join('');
-    const none = `<div class="gs-none db-empty"><p>No results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
+    const none = `<div class="gs-none db-empty"><p>No ${profiles.length ? 'catalogue ' : ''}results${s.q ? ` for “${esc(s.q)}”` : ''}${anyFilter ? ' with these filters' : ''}.</p><p>${anyFilter ? 'Remove a filter or ' : ''}try fewer or other words: a robot, a company, a place, a sector or a task.${visitor ? ` ${freeNote} The full database may hold more.` : ''}</p></div>`;
     const pager = data.pages > 1
       ? `<nav class="gs-pager" aria-label="Result pages"><button type="button" class="btn ghost" data-page="${data.page - 1}"${data.page <= 1 ? ' disabled' : ''}>Previous</button><span class="lbl">${from}–${to} of ${data.total} · page ${data.page} of ${data.pages}</span><button type="button" class="btn ghost" data-page="${data.page + 1}"${data.page >= data.pages ? ' disabled' : ''}>Next</button></nav>`
       : '';
@@ -678,7 +678,7 @@
     if (memo !== undefined) { window.scrollTo(0, memo); scrollMemo.delete(key); }
     // Under the search box: how many results there are, and a way down to them (they sit below the categories).
     const jump = $('gs-jump');
-    jump.textContent = `${data.total} result${data.total === 1 ? '' : 's'} below ↓`;
+    jump.textContent = `${profiles.length ? `${profiles.length} company profile${profiles.length === 1 ? '' : 's'} · ` : ''}${data.total} ${profiles.length ? 'catalogue ' : ''}result${data.total === 1 ? '' : 's'} below ↓`;
     jump.hidden = false;
   }
   $('db-panel').addEventListener('click', (e) => {
