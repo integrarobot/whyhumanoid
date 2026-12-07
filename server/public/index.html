@@ -218,6 +218,25 @@ html.dlg-open{overflow:hidden}
 }
 .ord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0 18px}
 .ord-card h3{margin:0 0 8px}
+.wl-lists{list-style:none;padding:0;margin:0 0 20px}.wl-lists li{border:1px solid var(--line);background:var(--ink-1);padding:12px 14px;margin:0 0 10px;overflow-wrap:anywhere}.wl-lists .wl-name{font-weight:600;font-size:17px;margin-right:10px}.wl-lists p{margin:6px 0 0}
+.wl-new{display:inline-block;font-size:13px;padding:2px 8px;border:1px solid var(--line-2);color:var(--bone)}.wl-new.on{border-color:var(--amber);color:var(--amber)}
+.wl-empty{border:1px dashed var(--line-2);padding:12px 14px;margin:0 0 16px}
+.wl-form{display:grid;gap:14px;margin:0 0 20px;padding:12px;border:1px solid var(--line);background:var(--ink-1);min-width:0}.wl-form label{display:grid;gap:6px;min-width:0;margin:0}
+.wl-form input:not([type=radio]),.wl-form select,.wl-win input,.wl-grant select{display:block;width:100%;max-width:100%;box-sizing:border-box;min-height:44px;margin:0;background:var(--ink-0);color:var(--bone);border:1px solid var(--line-2);padding:8px 10px;font:inherit;font-size:15px;color-scheme:dark}
+.wl-form fieldset{border:1px solid var(--line-2);padding:10px 12px;margin:0;min-width:0}.wl-form legend{padding:0 6px}
+.wl-pick-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+.wl-results,.wl-chosen{list-style:none;padding:0;margin:6px 0 0;max-height:260px;overflow:auto}.wl-results li,.wl-chosen li{margin:4px 0;overflow-wrap:anywhere}
+.wl-results button{width:100%;min-height:44px;text-align:left;background:var(--ink-0);color:var(--bone);border:1px solid var(--line-2);padding:8px 10px;font:inherit;cursor:pointer}.wl-results button:hover:not(:disabled){border-color:var(--amber)}.wl-results button:disabled{opacity:.6;cursor:default}
+.wl-chosen{max-height:none}.wl-chosen li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line-2);padding:6px 8px}.wl-chosen li.lbl{border:0;padding:0}
+.wl-match label{display:flex;align-items:center;gap:10px;min-height:44px}.wl-match input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--amber)}
+.wl-act{flex-wrap:wrap;gap:10px}.wl-act .btn,.wl-tabs .btn,.wl-review .btn{min-height:44px}
+.wl-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.wl-win{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;align-items:end;margin:0 0 12px}.wl-win label{display:grid;gap:6px;margin:0}.wl-win .btn{min-height:44px}
+.wl-items{list-style:none;padding:0;margin:0}.wl-item{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}.wl-item h4{margin:0 0 6px;font-size:17px}.wl-item p{margin:6px 0}
+.wl-flags{display:flex;flex-wrap:wrap;gap:6px}.wl-flag{font-size:12.5px;padding:1px 7px;border:1px solid var(--line-2)}.wl-flag.new{border-color:var(--amber);color:var(--amber)}.wl-flag.warn{border-color:#c77;color:#e9a3a3}
+.wl-review{margin:16px 0}.wl-cov{margin:16px 0}.wl-cov summary{cursor:pointer}
+.wl-grant{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}.wl-grant select{width:auto;min-width:12em}
+@media (max-width:520px){.wl-pick-row{grid-template-columns:minmax(0,1fr)}}
 .ord-list{padding-left:18px}.ord-list li{margin:6px 0;overflow-wrap:anywhere}
 .q-f{margin:0 0 18px;border:0;padding:0;min-width:0}
 .q-f label,.q-f legend{display:block;font-weight:600;margin:0 0 6px}
@@ -418,6 +437,7 @@ code.key{display:block;overflow-wrap:anywhere;user-select:all;padding:8px;backgr
   <nav class="acct subscriber-bar" aria-label="Subscriber area">
     <a id="nav-planner" href="#planner">Planner</a>
     <a id="nav-reports" href="#reports">Reports</a>
+    <a id="nav-watchlists" href="#watchlists">Watchlists</a>
     <a href="#keys">Agent access</a>
     <span id="who" class="lbl" hidden></span>
     <button id="nav-signin" type="button" hidden>Sign in</button>

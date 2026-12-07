@@ -11,7 +11,9 @@ export const OAUTH_SCHEMA = [
  ['mcp_oauth_authorizations', 'id TEXT PRIMARY KEY, client_id TEXT NOT NULL, redirect_uri TEXT NOT NULL, challenge TEXT NOT NULL, state TEXT NOT NULL, scope TEXT NOT NULL, resource TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, account_id TEXT, case_id TEXT, code_hash TEXT UNIQUE, code_expires_at INTEGER, issued_hash TEXT, consented_at INTEGER'],
  ['mcp_oauth_tokens', 'access_hash TEXT PRIMARY KEY REFERENCES credentials(token_hash), client_id TEXT NOT NULL, resource TEXT NOT NULL, scope TEXT NOT NULL, case_id TEXT, grant_id TEXT, refresh_hash TEXT NOT NULL UNIQUE, refresh_expires_at INTEGER NOT NULL, spent_at INTEGER, replacement_hash TEXT, meter_id TEXT NOT NULL'],
 ].map(([name,columns])=>({type:'table',name,sql:`CREATE TABLE IF NOT EXISTS ${name} ( ${columns} )`}));
-const SCOPES = ['catalogue:read','planner:read','planner:write','planner:media','planner:request'];
+// watchlists:read and watchlists:write (WH-WATCHLISTS-20261207): the account's own watchlists, never a Planner case;
+// unchecked by default on the consent screen, so a connection gets them only when the owner ticks them.
+const SCOPES = ['catalogue:read','planner:read','planner:write','planner:media','planner:request','watchlists:read','watchlists:write'];
 const bad = (code='invalid_request',status=400)=>{throw new HttpError(status,code);};
 const enabled = config=>{if(!config?.plannerIntakeEnabled)bad('oauth_unavailable',503);};
 export function oauthUrls(config) {

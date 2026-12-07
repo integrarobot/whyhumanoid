@@ -5,7 +5,8 @@ import { DEPLOYMENT_DATA_PILOT, DEPLOYMENT_DATA_PILOT_ATLAS } from './deployment
 // (@modelcontextprotocol/sdk, Streamable HTTP transport for web-standard runtimes, stateless, JSON responses).
 // Same credentials (an agent API key or a session as a Bearer token), same entitlement check, same public/paid field
 // boundary and same fair-use limits as the HTTP API: a tool never returns what the matching API route would not.
-// Read-only tools only. No custom report data, accounts, orders or operational tables are reachable, except the
+// Catalogue tools only read. No custom report data, accounts, orders or operational tables are reachable, except the
+// account's own watchlists (explicit watchlist access only, server/src/watchlists/mcp.js) and
 // Deployment Planner cases an API key was explicitly granted (planner:read, per case, revocable): for such a key only,
 // get_deployment_plan and get_deployment_plan_gaps read those cases. A key without a grant sees neither tool.
 
@@ -33,6 +34,7 @@ import { caseView, readableCase } from './planner/service.js';
 import { registerIntakeTools } from './planner/intake/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
+import { registerWatchlistTools } from './watchlists/mcp.js';
 
 // Published public snapshots that are not database tables.
 export const ATLASES = Object.freeze({
@@ -69,7 +71,7 @@ export const READ_ONLY_ANNOTATIONS = Object.freeze({ readOnlyHint: true, destruc
 const readOnly = (title) => ({ title, annotations: { title, ...READ_ONLY_ANNOTATIONS } });
 
 // accessOfAccount: the central access decision (server/src/entitlements.js, accessOf) for the caller's account, or null.
-export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config, mailer, notify, plannerFileFetch, companyDocuments }) {
+export async function handleMcp(request, { db, now, authed, accessOfAccount, plannerCases = async () => [], fetchPublic, config, mailer, notify, plannerFileFetch, companyDocuments, contentScope = null }) {
   // A missing credential is a visitor (public values only); a wrong, revoked or expired one is refused.
   const hasCredential = request.headers.has('authorization');
   const account = hasCredential ? await authed(request, now) : null;
@@ -292,6 +294,9 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       inputSchema: caseInput,
     }, async ({ case_id: id }) => { const v = await planCase(id); return v ? text(planGaps(v)) : { ...text({ error: 'case_not_found' }), isError: true }; });
   }
+
+  // Watchlists (WH-WATCHLISTS-20261207): private list tools only for a connection with explicit watchlist access.
+  await registerWatchlistTools(server, { db, account, now, scope: contentScope ? await contentScope(account) : scope });
 
   await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
 
