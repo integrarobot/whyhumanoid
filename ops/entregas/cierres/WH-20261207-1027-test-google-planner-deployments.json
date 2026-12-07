@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261207-1027-test-google-planner-deployments",
+  "tarea": "Restaurar la importación de Google en TEST y comprobar las tres mejoras de Planner y Deployments.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T10:27:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Google: TEST vuelve a admitirse desde main en el workflow existente, conservando producción, preview y el mapeo de identidad.",
+    "TEST: actualizado únicamente el grafo Deployments con el maestro e importadas 16 filas de alcance mediante simulación y aplicación acotadas.",
+    "Completadas las 23 comprobaciones reales de las tres mejoras en TEST, con expediente ficticio archivado y sesión revocada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner TEST",
+      "url": "https://whyhumanoid-premium-test.javier-198.workers.dev/#planner"
+    },
+    {
+      "etiqueta": "Deployments TEST",
+      "url": "https://whyhumanoid-premium-test.javier-198.workers.dev/#case/dep_agility_digit_gxo_spanx"
+    },
+    {
+      "etiqueta": "Importación de alcance TEST",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47789452409"
+    },
+    {
+      "etiqueta": "Producción, simulación de conservación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47789751567"
+    }
+  ],
+  "despliegue": [
+    "Condición de Google guardada y releída; mismo Worker TEST revisado. Importaciones TEST de grafo y alcance correctas tras simulación. Producción comprueba acceso y 16 filas sin cambios en una simulación sin escritura."
+  ],
+  "verificaciones": [
+    "Google: de 18 combinaciones solo cambia TEST/main de denegado a admitido; roles, claves y mapeo conservados.",
+    "Planner: alcance humano/robot, comparación por tarea y opción, guardado y revisión pendiente, coste 2,40 a 2,70 EUR, umbral, borrador trazable y exportación.",
+    "Deployments: 16 filas contrastadas con el lote nativo, desconocidos explícitos, enlace correcto a Planner y detalle protegido.",
+    "TEST 23/23, móvil 320/390/1440, sin errores de script, pagos, modelos ni cambios de derechos de la cuenta."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Usar TEST para comprobar futuras mejoras; la incidencia de importación queda resuelta."
+}
