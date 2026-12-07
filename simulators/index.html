@@ -371,16 +371,16 @@
 </div>
 <div data-engine-panel="unity-robotics" hidden>
 <p>Adds robot import, simulated sensors and ROS messaging workflows to Unity. <a href="https://github.com/Unity-Technologies/Unity-Robotics-Hub">[source]</a></p>
-<ol class="task-engine-steps"><li>Specify the exact Unity and Simulation Pro package versions, then import a supported URDF robot model.</li><li>Configure the simulated sensors and the ROS interfaces the task needs; ROS setup is separate.</li><li>Validate contacts and the controller separately: a rendered scene or an imported robot is not a validated physical model.</li></ol>
+<ol class="task-engine-steps"><li>Identify the exact Unity product, package versions, licence and current support status.</li><li>Import the reviewed robot model and configure scene, middleware and control interfaces.</li><li>Validate physics and timing for the intended task; a rendered scene is not evidence of physical transfer.</li></ol>
 <p><strong>This task is a configuration plan for Unity Robotics / Simulation Pro.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
-
+<div class="task-engine-fields"><label>Workflow to validate<select data-engine-setting="workflow"><option>Robot visualization</option><option>Simulation with external controller</option></select></label></div>
 <p class="task-engine-links"><a href="/simulators/unity-robotics/">Full profile, requirements and licences</a></p>
 </div>
 <div data-engine-panel="unreal-engine" hidden>
 <p>Provides rendering, physics and environment tooling used in robotics simulation platforms. <a href="https://www.unrealengine.com/spotlights/ue5-is-becoming-the-platform-of-choice-for-robotics-simulation">[source]</a></p>
-<ol class="task-engine-steps"><li>Check the exact robot model, integration plugin and engine version before building the project.</li><li>Add physics, control and sensing through a separate, task-specific integration and validate it.</li><li>Rendering quality does not validate robot dynamics or transfer to a real robot.</li></ol>
+<ol class="task-engine-steps"><li>Select an exact Unreal Engine release, compatible plug-ins and appropriately licensed assets.</li><li>Configure the robot interface, scene and the simulation backend required by the application.</li><li>Run and validate in the configured native project; this entry does not imply a built-in humanoid controller.</li></ol>
 <p><strong>This task is a configuration plan for Unreal Engine for robotics simulation.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
-
+<div class="task-engine-fields"><label>Workflow to validate<select data-engine-setting="workflow"><option>Visual observations</option><option>Robot integration with plug-ins</option></select></label></div>
 <p class="task-engine-links"><a href="/simulators/unreal-engine/">Full profile, requirements and licences</a></p>
 </div>
 <div data-engine-panel="physx" hidden>

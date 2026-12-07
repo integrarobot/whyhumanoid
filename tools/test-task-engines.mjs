@@ -215,12 +215,15 @@ test('Unity and Unreal have explicit provider-only configuration plans, never th
     assert.ok(Object.hasOwn(engineWorkflows, slug), `${slug} has an explicit workflow`);
     const w = engineWorkflows[slug];
     assert.notEqual(w.focus, 'Provider task configuration', `${slug} does not use the generic fallback`);
-    assert.deepEqual(w.fields, [], `${slug}: no invented configuration options`);
     assert.ok(w.steps.length >= 2);
+    for (const [, , options] of w.fields) assert.ok(Array.isArray(options) && options.length >= 1, `${slug}: every option list is explicit`);
     assert.ok(!('route' in w), `${slug}: no in-browser route`);
   }
-  assert.match(engineWorkflows['unity-robotics'].format, /Unity project.*URDF.*ROS/u);
-  assert.match(engineWorkflows['unreal-engine'].format, /Unreal project.*Blueprints.*C\+\+/u);
+  assert.match(engineWorkflows['unity-robotics'].format, /^Unity project/u);
+  assert.match(engineWorkflows['unreal-engine'].format, /^Unreal Engine project/u);
+  // One definition per engine (merge of PR 640): a repeated key would silently replace the reviewed plan.
+  const source = readFileSync(new URL('../simulators/assets/task-engine-config.js', import.meta.url), 'utf8');
+  for (const slug of ['unity-robotics', 'unreal-engine', 'physx']) assert.equal(source.match(new RegExp(`^\\s*'?${slug}'?: \\{`, 'gmu'))?.length, 1, `${slug} is defined once`);
   const dom = new JSDOM(rendered());
   for (const slug of ['unity-robotics', 'unreal-engine']) {
     const button = dom.window.document.querySelector(`[data-task-engine="${slug}"]`);
