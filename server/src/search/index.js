@@ -1,3 +1,4 @@
+import companyProfiles from '../../../data/companies/search.json' with { type: 'json' };
 // Global search over the 13 categories (Javier, 17 Nov 2026). The index is rebuilt by every import in two scopes:
 // 'preview' from the public rows and values only (every row of a free tab; every row of Deployments and Components at
 // its public fields, server/src/access/fields.js) and 'full' from every customer row. The API picks the scope from the server-side entitlement check
@@ -7,7 +8,7 @@ import { DATASETS, DATASETS_BY_ID, publicRowLimit, publicRowSql, publicValuesSql
 import { OPEN_COMPONENT_DATASETS } from '../access/matrix.js';
 import { norm, normMap, likeEscape } from './normalize.js';
 import { COUNTRY_KEYS, FACETS, FACET_LABELS, SYNONYMS, STOPWORDS, isKnownTag, tagLabel, tagsFor } from './vocabulary.js';
-import { GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
+import { countriesIn, GEO_ALIASES, REGIONS, geoReasons, integratorInRegion, regionTagSql, reportRegions } from './geo.js';
 import { STATUS_LABELS } from '../public/projection.js';
 import { REPORTS_CATEGORY, matchesTerms, reportSearchDocs } from '../reports/search.js';
 import { readerValues } from './display.js';
@@ -262,7 +263,7 @@ function snippet(datasetId, data, terms, tagLabels = []) {
 
 // scope must come from the entitlement check. Returns results, facet counts and category counts of the accessible
 // set only.
-export async function search(db, { scope, q = '', tags = '', category = '', page = 1 }) {
+export async function search(db, { scope, q = '', tags = '', category = '', page = 1, companyDocuments = companyProfiles.documents }) {
   if (scope !== 'full' && scope !== 'preview') throw new Error('search scope required');
   const terms = parseQuery(q);
   const active = parseTags(tags);
@@ -298,9 +299,18 @@ export async function search(db, { scope, q = '', tags = '', category = '', page
     .prepare(`SELECT dataset, row_id, position, title, subtitle, names, tags, link FROM search_docs WHERE ${where.join(' AND ')}`)
     .bind(...params)
     .all();
+  // The D1 projection predates directory-only company pages. Supplement company queries
+  // from the canonical public pages, before counts and pagination, for every access scope.
+  // D1 companies outside the current public-page snapshot retain their existing discovery behaviour.
+  const profilesById = new Map(companyDocuments.map(d => [d.row_id, d]));
+  const publicCompanies = companyDocuments.filter(doc =>
+    matchesTerms(doc, textTerms) &&
+    geoTerms.every(g => countriesIn(g.geo).some(c => doc.tags.includes('|hq:' + c + '|') || doc.tags.includes('|site:' + c + '|'))));
+  const companies = new Map(fromDb.filter(d => d.dataset === 'companies').map(d => [d.row_id, { ...d, link: profilesById.get(d.row_id)?.link || d.link }]));
+  for (const doc of publicCompanies) companies.set(doc.row_id, doc);
   // Reports documents join before any filter, count, facet, snippet or page is computed: they are free and the same
   // for both scopes, so they pass the access matrix as they are.
-  const results = [...fromDb, ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo)))];
+  const results = [...fromDb.filter(d => d.dataset !== 'companies'), ...companies.values(), ...reportSearchDocs().filter((doc) => matchesTerms(doc, textTerms) && geoTerms.every((g) => reportRegions(doc.data?.geography, COUNTRY_KEYS).includes(g.geo)))];
 
   // Filters: categories and tags. Within one facet any chosen value matches; across facets all must match.
   const byFacet = new Map();
