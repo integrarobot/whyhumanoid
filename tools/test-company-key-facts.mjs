@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { publicModel, companyFacts, keyFacts } from './build-pages.mjs';
+
+const root = new URL('../', import.meta.url), model = publicModel();
+const page = c => new JSDOM(readFileSync(new URL(c.path.slice(1) + 'index.html', root), 'utf8'));
+
+test('NVIDIA summary reuses listing and sourced robotics research, keeping one chart in the header', () => {
+  const dom = page(model.companies.find(c => c.path === '/companies/nvidia/'));
+  try {
+    const doc = dom.window.document, facts = doc.querySelector('.co-facts');
+    for (const value of ['United States', 'NVDA · Nasdaq', 'Computing / software / simulation', 'Computing, simulation and robot-learning platforms', 'Jetson', 'Isaac, GR00T and Cosmos']) assert(facts.textContent.includes(value), value);
+    assert(facts.querySelector('a[href="https://investor.nvidia.com/"]'));
+    assert(facts.querySelector('a[href="#nv-source-robotics"]'));
+    assert(facts.querySelector('a[href="#nv-sources"]'));
+    assert.equal(doc.querySelectorAll('[data-tv-widget="advanced-chart"]').length, 1);
+    assert(doc.querySelector('.co-head.with-chart #quote'));
+  } finally { dom.window.close(); }
+});
+
+test('every canonical company has a meaningful summary; links and data resolve without empty sections or lists', () => {
+  for (const c of model.companies) {
+    const dom = page(c);
+    try {
+      const doc = dom.window.document, section = doc.querySelector('.co-facts section');
+      assert(section, c.path);
+      assert(section.querySelector('dt, a[href]'), c.path);
+      for (const dl of section.querySelectorAll('dl')) assert(dl.querySelector('dt') && dl.querySelector('dd')?.textContent.trim(), c.path);
+      for (const dd of section.querySelectorAll('dd')) assert(dd.textContent.trim(), c.path);
+      for (const a of section.querySelectorAll('a[href^="#"]')) assert(doc.getElementById(a.hash.slice(1)), c.path + a.hash);
+      for (const url of new Set(c.companyUrls ?? [])) assert([...doc.querySelectorAll('.co-facts a, #company-sources a')].some(a => a.getAttribute('href') === url), c.path + url);
+      if (c.listings?.some(l => l.ticker)) assert(section.textContent.includes('Stock listing'), c.path);
+      if (c.components?.length) assert(section.textContent.includes('Component catalogue'), c.path);
+    } finally { dom.window.close(); }
+  }
+});
+
+test('missing information stays missing and provider limitations are not promoted to established facts', () => {
+  const base = { path: '/companies/fictional/', robotList: [], listings: [] };
+  assert.deepEqual(companyFacts(base), []);
+  assert.equal(keyFacts([], []), '');
+  assert(!keyFacts([], ['<a href="https://example.com/">Website</a>']).includes('<dl'));
+  const provider = {...base, integrator: {fields: { roles: 'Unconfirmed', evidenced_location: 'Not established', service_coverage: 'Global coverage not established' }, unknown: ['roles', 'service_coverage']}};
+  assert.deepEqual(companyFacts(provider), []);
+  const actual = model.companies.find(c => c.integrator?.display_name === '1xDynamics');
+  assert(actual);
+  const values = companyFacts(actual);
+  assert(values.some(([k,v]) => k === 'Stated service coverage' && v.includes('broader site coverage not established')));
+  assert(values.some(([k,v]) => k === 'Provider roles as stated' && v.includes('support in development')));
+});
