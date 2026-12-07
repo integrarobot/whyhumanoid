@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261207-0728-gmo-respuesta-campana",
+  "tarea": "Gestionar la nueva respuesta de GMO y evitar duplicar sus referencias ya publicadas",
+  "origen": "Comprobación final de la revisión diaria autorizada por Javier",
+  "fecha": "2026-12-07T07:28:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Leída y contestada en japonés la nueva respuesta de GMO durante esta ejecución.",
+    "Contrastadas las referencias públicas Asahi Kasei y JAL con las entradas existentes de Integrators; no se crean dos casos duplicados.",
+    "Solicitada confirmación de la frase precisa y su fuente para separar las fases de prueba de una instalación aeroportuaria actual.",
+    "Seguimiento actualizado a 58 empresas, 7 empresas con respuesta humana, 11 mensajes humanos contestados y 148 eventos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Asahi Kasei PoC",
+      "url": "https://ai-robotics.gmo/news/article/asahi-kasei-poc/"
+    },
+    {
+      "etiqueta": "JAL comunicado",
+      "url": "https://ai-robotics.gmo/en/news/article/jal/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: no se modifican el maestro ni producción por una solicitud de precisión de fuente pendiente de respuesta. La publicación DART conserva su verificación anterior."
+  ],
+  "verificaciones": [
+    "Hilo completo y ausencia de una contestación previa al nuevo mensaje.",
+    "From de Integrarobot, destinatarios existentes, hilo y SENT de la contestación comprobados.",
+    "El texto público describe un programa de prueba; no acredita operación regular en aeropuerto.",
+    "Los dos enlaces ya figuran en el catálogo, por lo que recibirlos de nuevo no cuenta como dos casos nuevos.",
+    "Excel con fórmulas válidas e histórico anterior conservado, 148 eventos."
+  ],
+  "pendientes": [
+    "Esperar la confirmación de GMO sobre el texto citable y la referencia de la fase futura en aeropuerto; no publicar la precisión privada como si fuera texto del comunicado."
+  ],
+  "siguiente_accion": "La automatización diaria existente retomará la aclaración cuando GMO responda, sin seguimientos adicionales de silencio."
+}
