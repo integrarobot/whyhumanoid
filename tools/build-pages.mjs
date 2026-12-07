@@ -1856,7 +1856,7 @@ export function companySearchDocuments(model = publicModel()) {
   const docs = companyDocs({ companies: model.companies }, 'preview');
   return docs.map((doc, i) => {
     const c = model.companies[i];
-    const names = [...new Set([c.name, ...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name, ...(c.listings || []).map(r => r.ticker)].filter(Boolean).map(norm))];
+    const names = [...new Set([c.name, ...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name, ...(c.listings || []).flatMap(r => [r.name, r.ticker])].filter(Boolean).map(norm))];
     const tags = [...new Set([...doc.tags.split('|').filter(Boolean), ...(c.listings || []).flatMap(r => tagsFor('stocks', r))])];
     return { ...doc, names: '|' + names.join('|') + '|', haystack: doc.haystack + norm([...names, ...tags.map(tagLabel)].join(' ')) + ' ', tags: '|' + tags.join('|') + '|', link: c.path };
   });
