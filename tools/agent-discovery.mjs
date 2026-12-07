@@ -31,7 +31,7 @@ Read the [decision matrix](${site}/integrators/#decision-framework), [versioned 
 The [integrator evidence review](${site}/integrators/evidence-review/) applies the eight criteria to every catalogue provider; fetch the same content as [static JSON](${site}/data/integrators/decision-assessments.json). Each provider x criterion record gives coverage (limited, stated_only or unknown), a summary, addressed sub-criteria with basis reported or stated, unresolved sub-criteria with reasons, a buyer question and cited evidence. Each evidence item is an exact excerpt of a catalogue, capability or project record (curated text, not a verbatim quote of the original page), with attribution relative to the assessed provider, claim kind (offer, plan_or_target and agreement are never achieved results), the date its sources were last checked for the catalogue and the source links. Coverage describes the sources, not supplier quality; there are no scores, ranks or winners and no criterion is marked met. It is not a project assessment: gates, task, site and suitability stay unknown, and unknown means not shown in the reviewed sources, not a failure. It is a static file, not an API endpoint or MCP tool.
 `;
 
-function llms(site, api, mcp) {
+function llms(site, api, mcp, answers = []) {
   const summaries = {
     humanoids: 'Public robot specifications, manufacturers, market information and links to sources where recorded.',
     deployments: 'Reported use, pilots and announcements, with their sources and evidence.',
@@ -82,7 +82,13 @@ ${decisionGuide(site)}
 
 ${entries(additional)}
 
-## Wiki articles
+${answers.length ? `## Answers
+
+Source-linked answers derived from the public snapshots, with filters, denominators, dates and gaps. Index: [Answers](${site}/answers/); all answers as [JSON](${site}/data/answers/answers.json). Static pages only: no API or MCP tool.
+
+${answers.map(({ label, path, markdown, summary }) => `- [${label}](${site}${path}) ([Markdown](${site}${markdown})): ${summary}`).join('\n')}
+
+` : ''}## Wiki articles
 
 ${entries(wikiLlmsEntries(loadWiki()))}
 
@@ -216,7 +222,7 @@ Create an API key in [Agent access](${site}/app/#keys). Send it as \`Authorizati
 `;
 }
 
-export function agentDiscoveryFiles(site, api) {
+export function agentDiscoveryFiles(site, api, { answers = [] } = {}) {
   const { name, title, description, version, websiteUrl, repository, icons } = registry;
   const mcp = `${api}/mcp`;
   const card = {
@@ -248,7 +254,7 @@ export function agentDiscoveryFiles(site, api) {
     },
   };
   return new Map([
-    ['llms.txt', llms(site, api, mcp)],
+    ['llms.txt', llms(site, api, mcp, answers)],
     // Jekyll publishes the plain text at /agents.md. Keep the source name distinct from AGENTS.md on macOS.
     ['agents/guide.txt', `---\npermalink: /agents.md\nlayout: null\n---\n${setupGuide(site, api, mcp)}`],
     ['.well-known/mcp.json', json(manifest)],

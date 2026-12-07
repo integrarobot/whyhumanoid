@@ -348,8 +348,10 @@ export function renderPathsMini() {
 // The home footer's help line (Codex, 25 Nov 2026): the one public support address, as on every other page.
 // The shared site footer links (tools/footer-view.mjs, 25 Nov 2026): the same links as every other page, and no email
 // address in the footer (Javier, 25 Nov 2026); Contact leads to the About page.
+// Answers (7 Dec 2026): one modest link to the /answers/ hub after the shared links, as the generated pages carry it in
+// their "More" line; the shared footer list itself is unchanged.
 export function renderFooterHelp() {
-  return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<!-- footer-help:end -->`;
+  return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<nav class="site-foot" aria-label="More"><a href="/answers/">Answers</a></nav><!-- footer-help:end -->`;
 }
 // These two figures are supplied by Javier. The rest are generated from the public catalogue snapshots.
 const PAID_SUBSCRIBERS = 44;

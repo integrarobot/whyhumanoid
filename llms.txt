@@ -46,6 +46,16 @@ The [integrator evidence review](https://whyhumanoid.com/integrators/evidence-re
 - [News](https://whyhumanoid.com/news/): Dated news briefs with links to the original reporting.
 - [Wiki](https://whyhumanoid.com/wiki/): Robotics concepts with numbered references: actuation, robot mechanics, perception and sensing, locomotion and control, and robot learning.
 
+## Answers
+
+Source-linked answers derived from the public snapshots, with filters, denominators, dates and gaps. Index: [Answers](https://whyhumanoid.com/answers/); all answers as [JSON](https://whyhumanoid.com/data/answers/answers.json). Static pages only: no API or MCP tool.
+
+- [What does a humanoid robot price include?](https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include/) ([Markdown](https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include.md)): What published humanoid robot prices include and leave out, from attributed catalogue records, store listings and offers: configuration, software, tax, shipping, support, installation and operation.
+- [Where can I buy or rent a humanoid robot in Spain?](https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/) ([Markdown](https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain.md)): Purchase listings, providers and offers that name Spain, separated by what their sources establish: purchase, equipment rental, RaaS and robot-delivered services. No availability is promised.
+- [Which humanoid deployments have customer-reported evidence?](https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/) ([Markdown](https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence.md)): Deployment cases whose public records are classified as reported by the customer or operator, with robot scope, status and source attribution as recorded. Not an exhaustive list.
+- [Can the Unitree G1 be programmed?](https://whyhumanoid.com/answers/can-the-unitree-g1-be-programmed/) ([Markdown](https://whyhumanoid.com/answers/can-the-unitree-g1-be-programmed.md)): What the sources document about programming the Unitree G1: base and EDU configurations, the SDK, software that names the G1, store configurations and what a buyer still needs to confirm.
+- [How do purchase, rental, RaaS and robotized services differ?](https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/) ([Markdown](https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services.md)): Purchase, equipment rental, robots as a service and robot-delivered services compared as each source-linked offer establishes them: ownership, operation, maintenance, charges and gaps.
+
 ## Wiki articles
 
 - [Actuator](https://whyhumanoid.com/wiki/actuator/): An actuator converts supplied energy into mechanical force or motion.

@@ -1,0 +1,15 @@
+/* Answers (tools/answers-view.mjs): cards, quotes and the index, on the tokens of assets/pages.css. */
+.answer section{min-width:0}
+.answer table td{vertical-align:top;overflow-wrap:anywhere}
+.answer q{color:var(--bone);font-style:italic}
+.answer code{font-family:var(--f-mono);font-size:.92em;overflow-wrap:anywhere}
+.ans-card{border:1px solid var(--line);padding:12px 14px;margin:0 0 16px;min-width:0}
+.ans-card h3{margin:0 0 6px}
+.ans-card > p{margin:0 0 8px;overflow-wrap:anywhere}
+.ans-value{border-top:1px solid var(--line);padding:8px 0}
+.ans-value p{margin:0 0 6px;overflow-wrap:anywhere}
+.ans-index{list-style:none;padding:0;margin:0}
+.ans-index li{border-top:1px solid var(--line);padding:14px 0}
+.ans-index h2{font:400 var(--fs-card)/1.25 var(--f-serif);text-transform:none;letter-spacing:0;margin:0 0 6px}
+.ans-index p{margin:0 0 6px;max-width:88ch}
+.answer details > summary{cursor:pointer;color:var(--amber-hi);margin:8px 0}

@@ -1,0 +1,145 @@
+{
+  "note": "Reviewed editorial input of /answers/ (tools/answers-model.mjs). Questions, explanations and source-specific scope only: every dynamic fact, count and date is derived at build time from the public snapshots. Each excerpt must still appear literally in the cited public field, or the build fails. A reviewer and review date are required; the review date is when this editorial text was checked, not when any source was re-verified.",
+  "version": 1,
+  "answers": [
+    {
+      "id": "price-includes",
+      "slug": "what-does-a-humanoid-robot-price-include",
+      "question": "What does a humanoid robot price include?",
+      "description": "What published humanoid robot prices include and leave out, from attributed catalogue records, store listings and offers: configuration, software, tax, shipping, support, installation and operation.",
+      "reviewer": "Claude",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "spain",
+      "slug": "where-to-buy-or-rent-a-humanoid-robot-in-spain",
+      "question": "Where can I buy or rent a humanoid robot in Spain?",
+      "description": "Purchase listings, providers and offers that name Spain, separated by what their sources establish: purchase, equipment rental, RaaS and robot-delivered services. No availability is promised.",
+      "reviewer": "Claude",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "customer-evidence",
+      "slug": "humanoid-deployments-with-customer-reported-evidence",
+      "question": "Which humanoid deployments have customer-reported evidence?",
+      "description": "Deployment cases whose public records are classified as reported by the customer or operator, with robot scope, status and source attribution as recorded. Not an exhaustive list.",
+      "reviewer": "Claude",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "unitree-g1",
+      "slug": "can-the-unitree-g1-be-programmed",
+      "question": "Can the Unitree G1 be programmed?",
+      "description": "What the sources document about programming the Unitree G1: base and EDU configurations, the SDK, software that names the G1, store configurations and what a buyer still needs to confirm.",
+      "reviewer": "Claude",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "id": "modalities",
+      "slug": "purchase-rental-raas-and-robotized-services",
+      "question": "How do purchase, rental, RaaS and robotized services differ?",
+      "description": "Purchase, equipment rental, robots as a service and robot-delivered services compared as each source-linked offer establishes them: ownership, operation, maintenance, charges and gaps.",
+      "reviewer": "Claude",
+      "reviewed_at": "2026-12-07"
+    }
+  ],
+  "price_examples": [
+    {
+      "kind": "catalogue",
+      "robot_id": 138,
+      "label": "Manufacturer price recorded in the Humanoids catalogue",
+      "components": {
+        "equipment": { "status": "stated", "field": "Price / availability", "excerpt": "USD 13.5K for G1 base" },
+        "tax": { "status": "excluded", "field": "Price / availability", "excerpt": "tax and shipping excluded" },
+        "shipping": { "status": "excluded", "field": "Price / availability", "excerpt": "tax and shipping excluded" },
+        "software": { "status": "not_in_configuration", "field": "Buyer checks", "excerpt": "Base G1 does not support secondary development" },
+        "support": { "status": "stated", "field": "Price / availability", "excerpt": "Warranty 8 months (G1) / 18 months (EDU)" }
+      }
+    },
+    {
+      "kind": "link",
+      "link_id": "rcl_mediamarkt_es_171639614",
+      "label": "Spanish marketplace listing, Base configuration",
+      "components": {
+        "equipment": { "status": "stated", "field": "limitations", "excerpt": "This listing is for the Base configuration." },
+        "tax": { "status": "included", "field": "limitations", "excerpt": "Price includes VAT." },
+        "shipping": { "status": "separate", "field": "limitations", "excerpt": "Shipping shown separately at €15.00." }
+      }
+    },
+    {
+      "kind": "link",
+      "link_id": "rcl_store_mera_g1",
+      "label": "Store listing that separates software add-ons",
+      "components": {
+        "tax": { "status": "included", "field": "limitations", "excerpt": "VAT included." },
+        "software": { "status": "optional", "field": "limitations", "excerpt": "Price for the robot before any optional software add-ons." }
+      }
+    },
+    {
+      "kind": "link",
+      "link_id": "rcl_store_rbtx_k1",
+      "label": "Store listing priced before VAT and shipping",
+      "components": {
+        "equipment": { "status": "stated", "field": "source_locator", "excerpt": "K1 Basic EDU" },
+        "tax": { "status": "excluded", "field": "limitations", "excerpt": "Excludes VAT and shipping." },
+        "shipping": { "status": "excluded", "field": "limitations", "excerpt": "The seller calculates delivery charges at checkout." }
+      }
+    },
+    {
+      "kind": "link",
+      "link_id": "rcl_mediamarkt_es_180908725",
+      "label": "Marketplace listing with a stated delivery month",
+      "components": {
+        "tax": { "status": "included", "field": "limitations", "excerpt": "Price includes VAT." },
+        "shipping": { "status": "separate", "field": "limitations", "excerpt": "Shipping shown separately at €249.00." }
+      }
+    },
+    {
+      "kind": "link",
+      "link_id": "rcl_unitree_g1_bravo_edu_quote",
+      "label": "Integrator quotation route for a developer configuration",
+      "components": {
+        "equipment": { "status": "quote_required", "field": "limitations", "excerpt": "G1 base price is not the configured EDU price." },
+        "software": { "status": "quote_required", "field": "limitations", "excerpt": "SDK rights" },
+        "installation": { "status": "quote_required", "field": "limitations", "excerpt": "integration" },
+        "support": { "status": "quote_required", "field": "limitations", "excerpt": "site support must be quoted" }
+      }
+    },
+    { "kind": "offer", "offer_id": "off_onex_neo_early_access", "label": "Advertised ownership price in a commercial offer" }
+  ],
+  "spain_providers": {
+    "int_syntech": { "basis": "stated", "excerpt": "Spain; Portugal" },
+    "int_intec": { "basis": "stated", "excerpt": "Spain; Portugal; Andorra (company statement)" },
+    "int_bravo": { "basis": "stated", "excerpt": "Spain stated in company site; project reach to confirm" },
+    "int_rovimatica": { "basis": "stated", "excerpt": "Spain (explicit Unitree humanoid integration scope)" },
+    "int_humatrix": { "basis": "stated", "excerpt": "Portugal; Spain" },
+    "int_tekio": { "basis": "stated", "excerpt": "Spain: integration offering" },
+    "int_mine": { "basis": "project_only", "excerpt": "Named project in Spain; wider service territory not established" },
+    "int_bleu": { "basis": "project_only", "excerpt": "named trial; broader delivery reach to confirm" },
+    "int_innov8": { "basis": "project_only", "excerpt": "evidenced by named humanoid PoC; wider project delivery reach to confirm" },
+    "int_pal_robotics": { "basis": "project_only", "excerpt": "TIAGo delivery to University of A Coruña documented by PILLAR-Robots in 2024" },
+    "int_ctag": { "basis": "project_only", "excerpt": "Off-site delivery and support territory require project-specific confirmation." },
+    "int_nort3d": { "basis": "project_only", "excerpt": "General humanoid field-service coverage requires confirmation." },
+    "int_bumerania": { "basis": "stated", "excerpt": "Spain presence; wider delivery territory not established" },
+    "int_amerevo": { "basis": "stated", "excerpt": "Spain (company statement)" },
+    "int_rh_bots": { "basis": "stated", "excerpt": "Spain; Portugal (distribution claim)" },
+    "int_robotnik": { "basis": "project_only", "excerpt": "Site attendance, service area and SLA must be confirmed for each contract." }
+  },
+  "g1": {
+    "robot_id": 138,
+    "lab": "Unitree",
+    "statements": [
+      { "id": "sdk_edu", "field": "Software", "excerpt": "Unitree SDK (EDU, secondary development)", "meaning": "The catalogue records the Unitree SDK with secondary development for the EDU configuration." },
+      { "id": "base_no_secondary", "field": "Buyer checks", "excerpt": "Base G1 does not support secondary development", "meaning": "The catalogue records that the base G1 does not support secondary development." },
+      { "id": "autonomy_user_dev", "field": "Autonomy / supervision", "excerpt": "manipulation and autonomy depend on user development (EDU)", "meaning": "Manipulation and autonomy depend on what the EDU buyer develops; they are not a delivered capability." },
+      { "id": "edu_price", "field": "Price / availability", "excerpt": "G1 EDU: contact sales", "meaning": "The EDU price was not published on the manufacturer page read for the catalogue." },
+      { "id": "variants", "field": "Model checked", "excerpt": "G1-A / G1-D / G1+ / G1-Comp / G1-Boxing are separate application variants not covered here", "meaning": "Application variants are outside the reviewed base and EDU record." }
+    ]
+  },
+  "modality_examples": {
+    "equipment_purchase": ["off_onex_neo_early_access", "off_boston_dynamics_spot_purchase"],
+    "equipment_rental": ["off_boston_dynamics_spot_lease", "off_first_class_floor_cleaning_lease"],
+    "raas": ["off_onex_neo_subscription", "off_motion1_managed_humanoid_raas", "off_formic_palletizing_raas"],
+    "robotized_service": ["off_monumental_masonry_service", "off_starship_grocery_delivery"]
+  }
+}
