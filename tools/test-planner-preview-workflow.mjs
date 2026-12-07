@@ -22,7 +22,7 @@ function run(script, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'planner-workflow-'));
   try {
     const r = spawnSync('bash', ['-eu', '-c', script], { cwd: dir, encoding: 'utf8', env: { ...process.env,
-      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', ...extra } });
+      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', HUMANOID_IDS: '', ...extra } });
     if (r.error) throw r.error;
     return { status: r.status, stdout: r.stdout, stderr: r.stderr,
       body: existsSync(join(dir, 'relations-body.json')) ? JSON.parse(readFileSync(join(dir, 'relations-body.json'))) : null };
@@ -38,7 +38,7 @@ test('isolated TEST schema requests contain only the fixed operation and the cho
 });
 test('a preview cannot target production, another schema, an import or selected workbook rows', () => {
   for (const extra of [{ TARGET: 'production' }, { OPERATION: 'import' }, { OPERATION: 'schema-0012' },
-    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }]) {
+    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }, { HUMANOID_IDS: 'hum_1duoLD2yt48taF5T' }]) {
     const r = run(prepare, extra);
     assert.notEqual(r.status, 0, JSON.stringify(extra));
     assert.equal(r.body, null, JSON.stringify(extra));

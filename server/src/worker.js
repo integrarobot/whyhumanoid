@@ -85,13 +85,13 @@ export async function importFromWorkbook(env, now = Math.floor(Date.now() / 1000
   }
   if (scoped) {
     // Scoped import: reads only the tabs in scope and writes only what changed (server/src/import/scoped.js).
-    if (!validScopedDatasets(scoped.datasets, scoped.componentIds ?? null, scoped.benchmarkIds ?? null)) return { ok: false, error: 'invalid_scope' };
+    if (!validScopedDatasets(scoped.datasets, scoped.componentIds ?? null, scoped.benchmarkIds ?? null, scoped.humanoidIds ?? null)) return { ok: false, error: 'invalid_scope' };
     const specs = scoped.datasets.map((id) => DATASETS.find((d) => d.id === id));
     if (specs.some((s) => !s)) return { ok: false, error: 'invalid_scope' };
     // The deployment-updates scope also reads the Deployments tab, only to hash the records its milestones reference.
     const tabs = [...new Set([...specs.map((d) => d.tab), ...extraReadTabs(scoped.datasets)])];
     const values = await fetchWorkbookValues({ sheetId: env.WORKBOOK_ID, tabs, clientEmail: env.GOOGLE_SA_EMAIL, privateKeyPem: env.GOOGLE_SA_PRIVATE_KEY, now, accessToken });
-    return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun, componentIds: scoped.componentIds ?? null, benchmarkIds: scoped.benchmarkIds ?? null });
+    return runScopedImport(env.DB, values, now, { datasets: scoped.datasets, relationsConfig, dryRun: scoped.dryRun, componentIds: scoped.componentIds ?? null, benchmarkIds: scoped.benchmarkIds ?? null, humanoidIds: scoped.humanoidIds ?? null });
   }
   // Optional tabs (30 Nov 2026) are read apart, each on its own: a workbook without one still imports, and the import
   // keeps what D1 holds for it (server/src/import/run.js).
