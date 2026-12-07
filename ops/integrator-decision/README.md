@@ -41,3 +41,5 @@ node tools/verify-integrator-decision.mjs
 The headless check intercepts all requests and serves the local build; it does not bind a server, send project data or activate a browser window. Set `WH_DECISION_BROWSER` to a locally installed executable if the Playwright-managed browser is unavailable, and `WH_DECISION_SHOTS` to choose the screenshot directory (default: the system temporary directory). It checks Node/browser parity, directory selection, import/download, failed/unknown/conflicting gates, scope changes, rollout requirements, inert markup, mobile overflow and no-JS access.
 
 No master import, Worker deployment, D1 change or access change is part of this method.
+
+The catalogue-wide source review of these criteria (not a project assessment) is documented in `evidence-review.md`.
