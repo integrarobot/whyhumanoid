@@ -44,15 +44,19 @@ async function checkObservations(db, caseId, observations, scenario) {
     if (s.kind === 'procurement_test') {
       tests ??= ((await (await import('./procurement/service.js')).readProcurement(db, caseId))?.tests ?? []);
       const t = tests.find((x) => x.id === s.id && !x.archived_at);
-      if (!t || !['performed', 'accepted', 'vendor_claim'].includes(t.data?.status ?? t.status)) throw new HttpError(422, 'observation_source_not_a_result');
+      // A failed acceptance test is still a measured value of the rate (intervention and failure evidence): it is usable
+      // with its failed outcome kept, never promoted to accepted and never validating a requirement. A planned test, or
+      // one without an observed value, is not a result.
+      if (!t || !['performed', 'accepted', 'failed', 'vendor_claim'].includes(t.data?.status ?? t.status)) throw new HttpError(422, 'observation_source_not_a_result');
       const d = t.data ?? t;
+      if (typeof d.result_value !== 'number' || !Number.isFinite(d.result_value)) throw new HttpError(422, 'observation_source_not_a_result');
       if (d.result_value !== o.value) throw new HttpError(422, 'observation_value_differs_from_source');
       if (!String(d.unit ?? '').trim()) throw reject('observation_source_unit_missing', `The test "${d.title}" records no unit. In which unit and over which window was ${o.value} measured?`);
       if (!unitMatches(d.unit, o.unit, { window: true })) throw reject('observation_unit_differs_from_source', `The test "${d.title}" records its result in "${d.unit}", not "${o.unit}". Map it to an input in that unit, or record the result again in "${o.unit}".`);
       const req = d.requirement_ref ? await item(db, caseId, d.requirement_ref, 'requirement') : null;
       if (req?.data.task_ref && req.data.task_ref !== taskOf) throw reject('observation_source_other_task', `The test "${d.title}" belongs to another task than this scenario. Use a result from this scenario's task.`);
       if (d.option_ref && optionOf && d.option_ref !== optionOf) throw reject('observation_source_other_option', `The test "${d.title}" was run on another option than this scenario's.`);
-      out.push({ ...o, basis: d.status === 'vendor_claim' ? 'vendor_claim' : 'measured', source: { kind: 'procurement_test', id: t.id, label: `${d.title}${d.result_source ? ` (${d.result_source})` : ''}`.slice(0, 500), date: d.accepted_on ?? d.tested_on ?? null, status: d.status, unit_text: d.unit } });
+      out.push({ ...o, basis: d.status === 'vendor_claim' ? 'vendor_claim' : 'measured', source: { kind: 'procurement_test', id: t.id, label: `${d.title}${d.result_source ? ` (${d.result_source})` : ''}`.slice(0, 500), date: d.accepted_on ?? d.tested_on ?? null, status: d.status, unit_text: d.unit, ...(d.status === 'failed' ? { outcome: 'failed_acceptance', acceptance: { comparison: d.comparison ?? null, target: typeof d.target === 'number' ? d.target : null } } : {}) } });
     } else if (s.kind === 'assumption') {
       const a = await item(db, caseId, s.id, 'assumption');
       if (!a || Number(String(a.data.value ?? '').replace(',', '.')) !== o.value) throw new HttpError(422, 'observation_value_differs_from_source');

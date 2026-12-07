@@ -22,12 +22,13 @@ const { chromium } = require('playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { setup, sendWebhook, subscriptionEvent, T0 } = await import('../server/test/helpers.js');
 const { ownerWithCase } = await import('../server/test/planner-fixtures.js');
+const { testProtocol } = await import('../server/test/planner-procurement-fixtures.js');
 const { BREAKDOWN, MARK, TARGET, scenarioFile, workbook } = await import('../server/test/pd3-fixtures.js');
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 const shots = arg('--shots');
 if (shots) mkdirSync(shots, { recursive: true });
 
-const ctx = await setup({ workbook: workbook() });
+const ctx = await setup({ workbook: workbook(), plannerProcurementEnabled: true });
 let browserApp;
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, base);
@@ -69,6 +70,11 @@ const scenario = (await call(sub, 'POST', '/items', { kind: 'scenario', status: 
 const scenB = (await call(sub, 'POST', '/items', { kind: 'scenario', data: { title: 'Cell B (fictional)', task_ref: task.id, economics: scenarioFile(), intervention: { breakdown: noApply, target: TARGET } } })).body.item;
 const unknownFile = scenarioFile(); unknownFile.scenarios[0].operation.maintenance.value = null;
 const scenC = (await call(sub, 'POST', '/items', { kind: 'scenario', data: { title: 'Cell C unknown maintenance (fictional)', task_ref: task.id, economics: unknownFile, intervention: { breakdown: noApply, target: TARGET } } })).body.item;
+// D and a failed acceptance test of the same task: 8 interventions per 100 accepted units against at most 5. Negative pilot
+// evidence is still a measured rate, usable with its failed outcome shown, and the test and requirement stay unchanged.
+const scenD = (await call(sub, 'POST', '/items', { kind: 'scenario', data: { title: 'Cell D failed pilot test (fictional)', task_ref: task.id, economics: scenarioFile(), intervention: { breakdown: noApply, target: TARGET } } })).body.item;
+const failReq = (await call(sub, 'POST', '/items', { kind: 'requirement', data: { title: 'Interventions within the agreed rate (fictional)', level: 'mandatory', task_ref: task.id } })).body.item;
+const failTest = (await call(sub, 'POST', '/procurement', { collection: 'tests', data: { ...testProtocol(failReq.id), title: 'Intervention rate over five shifts (fictional)', unit: 'events/100 accepted units', comparison: 'at_most', target: 5, status: 'failed', result: 'Eight interventions per 100 accepted units (fictional).', result_value: 8, result_source: 'Fictional pilot log, sheet 3', tested_by: 'Shift lead (fictional)', tested_on: '2026-12-05' } })).body.record;
 
 const results = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
@@ -178,6 +184,8 @@ try {
   {
     const body = await page.textContent('#db-panel .pd-cmp');
     check(/subscriber evidence/.test(body) && /Partial applicability/.test(body) && /Version differs or is not stated/.test(body) && !/score/i.test(body), 'comparison: subscriber evidence, partial applicability, robot version difference, no score');
+    const robotSide = await page.textContent('#db-panel .pd-dim[data-dim="robot"]');
+    check(robotSide.includes('Example Robotics Strider S3 with crate gripper') && !/Your project\s*Not stated/.test(robotSide), 'comparison: the robot dimension shows the selected option\'s configuration as the project side');
     await page.selectOption('[data-assess="material_input"]', 'different');
     await page.fill('[data-assess-note="material_input"]', 'Our crates are wet (fictional)');
     await page.click('[data-cmp-save]');
@@ -302,6 +310,26 @@ try {
     await page.waitForSelector('dialog.pl-dlg[open] .pl-iv-out');
     const txt = await page.textContent('dialog.pl-dlg .pl-iv-out');
     check(/Not estimable in this scenario/.test(txt) && !/not met|\(met\)/.test(txt), 'scenario: an unknown target outcome is shown as not estimable, never as met or not met');
+    await close();
+    // A failed acceptance test is offered as a source, mapped as measured with its failed outcome, and left unchanged.
+    const caseBefore = await apiCase(sub);
+    const testBefore = JSON.stringify(caseBefore.procurement.tests.find((x) => x.id === failTest.id));
+    const reqBefore = JSON.stringify(caseBefore.items.find((x) => x.id === failReq.id));
+    await open(scenD.id);
+    const srcText = await page.locator('dialog.pl-dlg .pl-obs-row [data-o="source"]').textContent();
+    check(/Failed test: Intervention rate over five shifts \(fictional\) = 8/.test(srcText), 'proposal: a failed test with an observed value is offered as a source, labelled failed');
+    await page.selectOption('dialog.pl-dlg .pl-obs-row [data-o="parameter"]', 'breakdown.int.events_per_100_accepted');
+    await page.fill('dialog.pl-dlg .pl-obs-row [data-o="value"]', '8');
+    await page.selectOption('dialog.pl-dlg .pl-obs-row [data-o="source"]', `procurement_test:${failTest.id}`);
+    await page.click('dialog.pl-dlg .pl-prop-form button[type="submit"]');
+    await page.waitForSelector('dialog.pl-dlg [data-prop-accept]');
+    const prev = await page.textContent('dialog.pl-dlg .pl-prop-out');
+    check(/4 → 8/.test(prev) && /Measured/i.test(prev) && /test failed \(acceptance: at most 5\)/.test(prev) && /requirement stays unmet/.test(prev), 'proposal: the failed test maps as measured and its failed outcome is shown in the review');
+    await page.click('dialog.pl-dlg [data-prop-accept]');
+    await page.waitForFunction(() => /Created from a proposal/.test(document.querySelector('dialog.pl-dlg[open]')?.textContent || ''));
+    check(/test failed \(acceptance: at most 5\)/.test(await page.textContent('dialog.pl-dlg[open]')), 'proposal: the new draft keeps the failed outcome in its provenance');
+    const caseAfter = await apiCase(sub);
+    check(JSON.stringify(caseAfter.procurement.tests.find((x) => x.id === failTest.id)) === testBefore && JSON.stringify(caseAfter.items.find((x) => x.id === failReq.id)) === reqBefore, 'proposal: the failed test and its requirement are unchanged (not accepted, not validated)');
     await close();
   }
   await page.context().close();

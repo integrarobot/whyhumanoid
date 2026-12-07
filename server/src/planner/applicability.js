@@ -50,7 +50,8 @@ export const DIMENSIONS = [
     question: 'Which systems, fixtures or site changes did the published deployment depend on?', test: 'Confirm in the pilot that the robot works with our systems and without changes we have not agreed.' },
   { id: 'assistance', label: 'Human assistance, supervision and recovery', project: (t) => J(...scopeLines(t, ['preparation', 'supervision', 'recovery', 'exception'])), scope: ['preparation', 'supervision', 'recovery', 'exception'],
     question: 'Who supervised the robot, how often did people intervene or recover errors, and how long did each take?', test: 'Count interventions, recoveries and supervision time per accepted unit during the pilot.' },
-  { id: 'robot', label: 'Robot model, version and configuration', pub: ['manufacturer', 'robot_model', 'robot_version'],
+  // The project's side is the selected option's recorded configuration only (its title never identifies a robot).
+  { id: 'robot', label: 'Robot model, version and configuration', project: (t, o) => (o && o.data.selection_scope !== 'class_only' ? J(o.data.configuration) : null), pub: ['manufacturer', 'robot_model', 'robot_version'],
     question: 'Which exact robot model, hardware version, software version and configuration did the published case use, compared with what you propose to us?', test: 'Pilot with the exact model, version and configuration that would be deployed.' },
   { id: 'operational_status', label: 'Status of the published evidence', pub: ['operational_status', 'verification_status', 'publication_date'],
     question: 'Is the published deployment still operating, and is there evidence beyond the supplier\'s statement?', test: null },

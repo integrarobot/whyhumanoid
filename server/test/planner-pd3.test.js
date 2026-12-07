@@ -417,4 +417,48 @@ test('proposals: a source keeps its unit, its task and its option; nothing is re
   const tB = await addTest(own, { unit: 'min/event', option_ref: optB.id });
   r = await write(ctx, sub, `/scenarios/${scA.id}/proposal`, { observations: [{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'procurement_test', id: tB.id } }] });
   assert.equal(r.body.error, 'observation_source_other_option');
+  // Negative pilot evidence: a failed acceptance test (8 events/100 against at most 5) is still a measured rate. It is
+  // usable with its failed outcome kept, the test stays frozen and unchanged, and the requirement is not validated.
+  const failReq = await reqOf(task.id);
+  const tFail = await addTest(failReq, { status: 'failed', unit: 'events/100 accepted units', comparison: 'at_most', target: 5, result_value: 8, result: 'Eight interventions per 100 accepted units over the window (fictional).', result_source: 'Fictional pilot log, sheet 3' });
+  const before = (await getCase(ctx, sub)).body;
+  const testBefore = JSON.stringify(before.procurement.tests.find((x) => x.id === tFail.id));
+  const reqBefore = JSON.stringify(before.items.find((x) => x.id === failReq.id));
+  const failedObs = [{ parameter: 'breakdown.int.events_per_100_accepted', value: 8, unit: 'events/100 accepted units', source: { kind: 'procurement_test', id: tFail.id } }];
+  r = await prop(failedObs);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.mapping[0].basis, 'measured');
+  assert.equal(r.body.mapping[0].source.status, 'failed');
+  assert.equal(r.body.mapping[0].source.outcome, 'failed_acceptance');
+  assert.deepEqual(r.body.mapping[0].source.acceptance, { comparison: 'at_most', target: 5 });
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal/accept`, { observations: failedObs });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  assert.equal(r.body.provenance.mapping[0].source.status, 'failed');
+  const after = (await getCase(ctx, sub)).body;
+  assert.equal(JSON.stringify(after.procurement.tests.find((x) => x.id === tFail.id)), testBefore, 'the failed test is unchanged');
+  assert.equal(JSON.stringify(after.items.find((x) => x.id === failReq.id)), reqBefore, 'the requirement is not validated');
+  assert.equal(after.procurement.tests.find((x) => x.id === tFail.id).data.status, 'failed');
+  // A planned test, or a result without an observed value, stays unusable.
+  const tPlanned = await addTest(failReq, { status: 'planned', unit: 'events/100 accepted units', result_value: undefined, tested_by: undefined, tested_on: undefined });
+  r = await prop([{ ...failedObs[0], source: { kind: 'procurement_test', id: tPlanned.id } }]);
+  assert.equal(r.body.error, 'observation_source_not_a_result');
+  const tNoValue = await addTest(failReq, { status: 'performed', unit: 'events/100 accepted units', result_value: undefined });
+  r = await prop([{ ...failedObs[0], source: { kind: 'procurement_test', id: tNoValue.id } }]);
+  assert.equal(r.body.error, 'observation_source_not_a_result');
+});
+
+test('applicability: the robot dimension shows the selected option\'s configuration as the project side, never its title', async () => {
+  const ctx = await setup({ workbook: workbook() });
+  const sub = await ownerWithCase(ctx, 'pd3-robotside@example.com');
+  await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
+  const opt = (await write(ctx, sub, '/items', { kind: 'option', data: { title: 'Strider S2 like the published case', selection_scope: 'named_configuration', configuration: 'Example Robotics Strider S2, gripper G1' } })).body.item;
+  const cls = (await write(ctx, sub, '/items', { kind: 'option', data: { title: 'Example Robotics Strider S2', selection_scope: 'class_only' } })).body.item;
+  const cmp = async (o) => (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${sub.tasks[0].id}&deployment=dep_fxalpha&option=${o.id}`, { token: sub.session })).json();
+  let v = await cmp(opt);
+  const robot = (x) => x.dimensions.find((d) => d.id === 'robot');
+  assert.equal(robot(v).project.value, 'Example Robotics Strider S2, gripper G1');
+  assert.equal(robot(v).state, 'same_model_and_version_named');
+  v = await cmp(cls);
+  assert.equal(robot(v).project.value, null, 'a class-only option names no configuration; its title is not used');
+  assert.equal(robot(v).state, 'project_not_stated');
 });

@@ -74,7 +74,7 @@ Dimensions and states:
 | Variability and exceptions | variability | scope `exception` |
 | Integration | existing systems, constraints | integration dependencies (paid); scope `preparation` |
 | Human assistance, supervision and recovery | preparation, supervision, recovery and exception steps with who, what and effort | scope rows for those steps |
-| Robot model, version and configuration | the option's configuration only | manufacturer, model, version (public) |
+| Robot model, version and configuration | the selected option's recorded configuration only, shown as the project side (a class-only option shows none; the title never identifies a robot) | manufacturer, model, version (public) |
 | Status of the published evidence | none (context) | operational status, verification status, publication date |
 
 States: `project_not_stated`, `evidence_not_documented`, `evidence_not_established` (reviewed scope rows leave the step open; never treated as documented), `subscriber_detail` (non-subscriber; the paid state is not revealed), `to_review`, `assessed_similar | partly | different | unknown` (the user's attributed assessment), and for the robot: `same_model_and_version_named`, `version_differs_or_unstated`, `version_not_documented`, `manufacturer_not_named`, `ambiguous_configuration`, `same_manufacturer_only`, `different_model`.
@@ -123,7 +123,7 @@ Hand-checked fixture (`server/test/planner-pd3.test.js`): 450,000 equipment over
 
 `POST …/scenarios/<id>/proposal` (no write) and `…/proposal/accept` (creates a new draft scenario with `provenance` {derived_from, mapping, rejected, accepted_at}; the reviewed scenario is kept unchanged). Each observation names a scenario input (`breakdown.<component>.<field>` or `scenario.<path>`), a value, a unit and a source:
 
-- `procurement_test`: a performed, accepted or supplier-declared test of the case; the value must equal its result; its stored "unit and measurement window" must begin with the submitted unit; a test whose requirement belongs to another task, or run on another option, is refused. Basis `measured` (or `vendor_claim`).
+- `procurement_test`: a performed, accepted, failed or supplier-declared test of the case with an observed value; the value must equal its result; its stored "unit and measurement window" must begin with the submitted unit; a test whose requirement belongs to another task, or run on another option, is refused. Basis `measured` (or `vendor_claim`). A failed acceptance test is negative pilot evidence and still a measured rate: it is mapped with `source.status: failed`, `outcome: failed_acceptance` and its acceptance rule and target, shown as failed in the preview and in the draft's provenance, and it never changes the test, promotes it to accepted or validates its requirement. A planned test, or one without an observed value, is refused (`observation_source_not_a_result`).
 - `assumption`: an assumption of the case; value and stored unit must match exactly; its own basis is kept.
 - `manual`: a labelled value entered by the user; basis `user_assumption`, never measured.
 

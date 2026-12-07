@@ -2381,7 +2381,7 @@
     const a = item?.intervention_analysis;
     const prov = item?.provenance;
     let h = '';
-    if (prov) h += `<div class="notice"><p><b>Created from a proposal</b> based on “${esc(prov.derived_from_title || prov.derived_from)}” (kept as it was). Mapped inputs:</p><ul>${(prov.mapping || []).map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → ${pdNum(m.to)} ${esc(m.unit)} · ${esc(human(m.basis))}${m.source?.label ? ' · ' + esc(m.source.label) : ''}${m.source?.date ? ' · ' + esc(m.source.date) : ''}</li>`).join('')}</ul>${prov.rejected?.length ? `<p class="lbl">Not used: ${prov.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}</div>`;
+    if (prov) h += `<div class="notice"><p><b>Created from a proposal</b> based on “${esc(prov.derived_from_title || prov.derived_from)}” (kept as it was). Mapped inputs:</p><ul>${(prov.mapping || []).map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → ${pdNum(m.to)} ${esc(m.unit)} · ${esc(human(m.basis))}${pdSourceText(m)}</li>`).join('')}</ul>${prov.rejected?.length ? `<p class="lbl">Not used: ${prov.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}</div>`;
     if (checks.length) h += `<div class="notice error">${checks.map((c) => `<p>${esc(typeof c === 'string' ? c : c.message || human(c.problem || ''))}</p>`).join('')}</div>`;
     if (!a) return h ? `<div class="pl-iv-out">${h}</div>` : '';
     h += `<h4>Intervention analysis</h4><p class="rel-note">${esc(a.label || '')}</p>`;
@@ -2409,9 +2409,9 @@
     const U = PL.model.kinds.scenario.fields.find((x) => x.id === 'intervention').component_units;
     const params = comps.flatMap((c) => (c.mode === 'per_unit' ? ['minutes_per_accepted_unit'] : ['events_per_100_accepted', 'minutes_per_event']).map((k) => [`breakdown.${c.id}.${k}`, `${c.label || c.kind}: ${U[k]}`, U[k]]))
       .concat(PL.model.economics.scenario_fields.map((s) => [`scenario.${s.path}`, s.label, s.unit.replace(/\bC\b/, cur)]));
-    const tests = (PL.view.procurement?.tests || []).filter((t) => !t.archived_at && ['performed', 'accepted', 'vendor_claim'].includes(t.data?.status) && typeof t.data?.result_value === 'number');
+    const tests = (PL.view.procurement?.tests || []).filter((t) => !t.archived_at && ['performed', 'accepted', 'failed', 'vendor_claim'].includes(t.data?.status) && typeof t.data?.result_value === 'number');
     const assumptions = plItems('assumption').filter((a) => Number.isFinite(Number(String(a.data.value ?? '').replace(',', '.'))) && String(a.data.value ?? '').trim() !== '');
-    const sources = [['manual', 'Entered here (label it)']].concat(assumptions.map((a) => [`assumption:${a.id}`, `Assumption: ${plTitle(a)} = ${a.data.value}`]), tests.map((t) => [`procurement_test:${t.id}`, `Test result: ${t.data.title} = ${t.data.result_value}`]));
+    const sources = [['manual', 'Entered here (label it)']].concat(assumptions.map((a) => [`assumption:${a.id}`, `Assumption: ${plTitle(a)} = ${a.data.value}`]), tests.map((t) => [`procurement_test:${t.id}`, `${t.data.status === 'failed' ? 'Failed test' : 'Test result'}: ${t.data.title} = ${t.data.result_value}`]));
     const row = () => `<div class="pl-row pl-obs-row" role="group" aria-label="Observation"><label>Scenario input <select data-o="parameter">${params.map(([k, l, u]) => `<option value="${esc(k)}" data-unit="${esc(u)}">${esc(l)} (${esc(u)})</option>`).join('')}</select></label><label>Observed value <input type="number" step="any" data-o="value"></label><label>Source <select data-o="source">${pdOpts(sources, 'manual')}</select></label><label>Label (for an entered value) <input type="text" maxlength="500" data-o="label" placeholder="Pilot week 2, shift log"></label><label>Date <input type="date" data-o="date"></label><button type="button" class="btn ghost" data-rows-del>Remove</button></div>`;
     return `<details class="pl-prop"><summary>Propose an update from pilot observations</summary><p class="q-hint">Map measured or quoted values to scenario inputs in the same unit (no conversion). A value from an assumption or a supplier test must be that record's value. The preview writes nothing; creating the proposal makes a new draft scenario and keeps this one unchanged.</p><form class="pl-prop-form" novalidate><div data-rows="obs"><div class="pl-rows">${row()}</div><button type="button" class="btn ghost" data-rows-add>Add an observation</button><template>${row()}</template></div><div class="row"><button type="submit" class="btn ghost">Preview the proposal</button></div></form><div class="pl-prop-out" aria-live="polite"></div></details>`;
   }
@@ -2426,11 +2426,17 @@
       return { parameter: sel.value, value: Number(v), unit: sel.selectedOptions[0]?.dataset.unit || '', source };
     }).filter(Boolean);
   }
+  // The source of a mapped value, with a failed test's outcome kept visible: measured, not accepted, validates nothing.
+  function pdSourceText(m) {
+    const s = m.source || {};
+    const fail = s.status === 'failed' ? ` · test failed${s.acceptance?.comparison && Number.isFinite(s.acceptance?.target) ? ` (acceptance: ${s.acceptance.comparison === 'at_most' ? 'at most' : s.acceptance.comparison === 'at_least' ? 'at least' : 'equal to'} ${pdNum(s.acceptance.target)})` : ''}; the measured value is used, the requirement stays unmet` : '';
+    return `${s.label ? ' · ' + esc(s.label) : ''}${s.date ? ' · ' + esc(s.date) : ''}${fail ? `<span class="pd-failed">${esc(fail)}</span>` : ''}`;
+  }
   function plProposalResult(p) {
     if (p.status !== 'ok') return `<p><b>Not estimable.</b> ${esc(p.reason || '')}${p.question ? ' ' + esc(p.question) : ''}</p>${(p.rejected || []).length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}`;
     const outs = ['robot_cost_per_accepted_task', 'total_cost_per_accepted_task', 'annual_net_cash', 'net_cash_over_horizon'];
     const show = (o) => (!o ? '·' : o.status === 'ok' ? pdNum(o.value, 2) : 'not estimable');
-    return `<p class="rel-note">${esc(p.label)}</p><ul>${p.mapping.map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → <b>${pdNum(m.to)}</b> ${esc(m.unit)} · ${esc(human(m.basis))}${m.source?.label ? ' · ' + esc(m.source.label) : ''}</li>`).join('')}</ul>${p.rejected.length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Output</th><th scope="col">Now</th><th scope="col">With the proposal</th></tr></thead><tbody>${outs.map((k) => `<tr><th scope="row">${esc(human(k))}</th><td>${show(p.before?.[k])}</td><td>${show(p.after?.[k])}</td></tr>`).join('')}</tbody></table></div><p><button type="button" class="btn" data-prop-accept>Create a draft scenario from this proposal</button></p>`;
+    return `<p class="rel-note">${esc(p.label)}</p><ul>${p.mapping.map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → <b>${pdNum(m.to)}</b> ${esc(m.unit)} · ${esc(human(m.basis))}${pdSourceText(m)}</li>`).join('')}</ul>${p.rejected.length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Output</th><th scope="col">Now</th><th scope="col">With the proposal</th></tr></thead><tbody>${outs.map((k) => `<tr><th scope="row">${esc(human(k))}</th><td>${show(p.before?.[k])}</td><td>${show(p.after?.[k])}</td></tr>`).join('')}</tbody></table></div><p><button type="button" class="btn" data-prop-accept>Create a draft scenario from this proposal</button></p>`;
   }
   // Wires the scenario editor's analysis actions (apply the breakdown once; preview and accept a proposal). The editor
   // dialog is reused across records, so every listener lives only as long as this opening (signal) and every action
