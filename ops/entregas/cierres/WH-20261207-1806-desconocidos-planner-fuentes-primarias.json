@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261207-1806-desconocidos-planner-fuentes-primarias",
+  "tarea": "Priorizar los desconocidos que afectan a Planner y completar el alcance operativo de Deployments con fuentes primarias",
+  "origen": "Javier, petición directa del 2026-12-07",
+  "fecha": "2026-12-07T18:06:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Primera tanda de ocho casos priorizada por elegibilidad y aceptación, trabajo humano e intervención, recuperación y preparación del puesto; sin usar proyectos reales ni inventar estadísticas de uso.",
+    "Maestro actualizado y releído: una nueva evidencia primaria, cinco entradas de alcance para tres casos y un hito de fuente histórica. Se conservan las 290 evidencias, 1362 entradas de alcance y 72 hitos anteriores; total 291, 1367 y 73, con 170 casos.",
+    "Fuentes de cliente, fabricante y autoridad conservadas con límites por modelo, centro y fase. Declaraciones, objetivos, resultados y desconocidos se mantienen separados; una responsabilidad parcial no completa el flujo entero.",
+    "PR 677 en borrador con la proyección pública y vistas regeneradas, pendiente de importación y verificación desplegada. Alcance completo y notas privadas fuera de Git y de los estáticos. Wiki local e instrucciones de recuperación actualizadas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Cambio de fuentes preparado, sin publicar",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/677"
+    },
+    {
+      "etiqueta": "Simulación TEST fallida antes de aplicar",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47872275668"
+    },
+    {
+      "etiqueta": "Límites y restablecimiento de cuota D1",
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: la ampliación nueva no está publicada. La simulación TEST devuelve HTTP 500 antes de aplicar. El registro del Worker identifica agotamiento del límite gratuito diario de lecturas D1; el conector público de producción devuelve el mismo mensaje. No es el bloqueo de Google.",
+    "El PR 677 queda en borrador y sin fusionar. Las importaciones, CI final, fusión, Pages y prueba real de los datos nuevos siguen pendientes. Este cierre registra el bloqueo, no acredita publicación.",
+    "Según Cloudflare, el límite diario se restablece a 00:00 UTC: 2026-12-08 a las 01:00 de Madrid. No se modifica la facturación ni se amplían permisos."
+  ],
+  "verificaciones": [
+    "Relectura completa del maestro: los prefijos de evidencias, alcance e hitos anteriores son iguales; tablas extendidas, opciones, tipos y congelados conservados; valor de métrica nativo numérico.",
+    "Módulo real de Planner buildComparison con SQLite: 170 casos y todos los campos de 1367 entradas, con referencias a registros del mismo caso; nuevas atribuciones humanas y estados parcialmente establecidos correctos; supervisión y aceptación pendientes donde la fuente no las asigna; cero requisitos o preguntas automáticos.",
+    "Auditoría de Deployments: 291 filas, 47 columnas y 11763 valores no vacíos, sin diferencias. Proyección pública: 18 campos permitidos, 5211 valores y cero diferencias; control de datos privados correcto.",
+    "Treinta pruebas locales de publicación, historia, evolución y textos correctas. verify-site: 1245 tarjetas de vista previa, 14313 valores y 3134 enlaces, sin errores de ejecución. Generadores y app en paridad.",
+    "TEST: tres intentos de la misma simulación fallan por la cuota, sin aplicación. Producción: una lectura acotada del MCP confirma el mismo error. No se solicita acceso por correo ni se crea un proyecto de prueba mientras el servicio está bloqueado.",
+    "Límite de verificación: las comprobaciones locales no sustituyen una sesión desplegada. Ni el nuevo alcance ni su uso en Planner se declaran verificados en TEST o producción."
+  ],
+  "pendientes": [
+    "Esperar al restablecimiento de cuota D1 y comprobar su recuperación con una lectura acotada.",
+    "Importar solo Deployments y sus relaciones, después Deployment Updates y después Deployment Scope, con simulación y revisión del resultado antes de cada aplicación, primero en TEST.",
+    "Ejecutar la comprobación preparada con una sesión real y proyecto ficticio: paridad de 291 evidencias y 1367 entradas, ocho comparaciones prioritarias, las tres fichas enriquecidas en ambas pantallas y limpieza posterior.",
+    "Repetir importaciones y comprobación en producción; añadir los recibos reales de revisión de historia, regenerar el mismo PR 677, terminar CI, fusionar, esperar Pages y releer fuentes y protección pública. Registrar después el cierre final de publicación."
+  ],
+  "siguiente_accion": "Codex: tras recuperar la cuota D1, reutilizar el paquete y el PR 677; no dar por publicado el maestro ni sustituir la prueba real por resultados locales."
+}
