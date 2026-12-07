@@ -29,6 +29,12 @@ Private export of the native master downloaded on 7 Dec 2026 06:19 UTC (outside 
 
 A concurrent local master-sync job prepared the same cohort; it has no pushed branch or production import in the observed state. This branch does not overwrite it; before the import, main, open PRs and live surfaces are rechecked so no record is duplicated.
 
+## Concurrent native rows (Codex, 7 Dec 2026 06:28 UTC)
+
+Another authorised task added seven compute products to the native Components table at rows 106 to 112 (CMP-CMU-012 to CMP-CMU-018). They are outside this delivery and are preserved: nothing here publishes, edits or removes them. HardwareCatalog now ends at row 112 and the notes start at row 115.
+
+The material write therefore moves to A113:AS122 (insert at zero-based index 112), with the same IDs and values as the accepted plan and only the first column renumbered 113 to 122. `material-write-plan.json` on PR 637 stays as the accepted historical plan; Codex's write receipt is the authority for the rows actually written. The private export used for checkpoint 2 predates these rows; the final ID-scoped export and the import are taken from a fresh native read after the receipt, never from the earlier export. Counts stay computed from the published rows (with the seven compute products published by their own task, the native total would be 122).
+
 ## Next step that needs Codex
 
 1. Deploy the Worker from merged PR 637 (the Components validators run in the Worker import).
