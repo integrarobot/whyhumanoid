@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261207-1610-alcance-operativo-170-produccion",
+  "tarea": "Publicar el alcance operativo de los 170 casos de Deployments y comprobar su uso correcto en Planner",
+  "origen": "Javier: ampliación y autorización expresa de producción del 2026-12-07; continuación del cierre WH-20261207-1214-alcance-operativo-cobertura-test",
+  "fecha": "2026-12-07T16:10:43+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude y Codex",
+  "cambios": [
+    "Producción cubre los 170 casos existentes con 1.362 registros de alcance, fuentes, localizadores, condiciones, atribuciones, limitaciones y desconocidos explícitos. Se añadieron 1.346 filas y se conservaron exactamente las 16 anteriores.",
+    "Se recuperaron 14 referencias incompletas sin modificar identidades, estados de operación ni niveles de verificación. Las vistas públicas se regeneraron desde los exportadores y su lista permitida.",
+    "Planner conserva las fuentes y lagunas del caso seleccionado, distingue desconocidos de datos no documentados y no valida requisitos ni crea preguntas automáticamente.",
+    "El alcance de suscriptor permanece fuera de Git y de los archivos estáticos públicos. Se preservó el Worker vigente, que ya incluía la corrección HTTP y Watchlists."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/app/#deployments"
+    },
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Corrección de fuentes HTTP",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/659"
+    },
+    {
+      "etiqueta": "Referencias públicas y proyecciones",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/673"
+    }
+  ],
+  "despliegue": [
+    "Worker activo 8405e67f-86a8-4ee1-8211-8cc0aa421de3, fuente 2bf9c420d0fe44eedf3f584e2f50d82c324f2e41, con PR659 y Watchlists. Bytes publicados comprobados; se conservaron 46 vinculaciones y la configuración, sin activar una versión anterior.",
+    "Importaciones normales: referencias 47845654315 y alcance 47846357562. Relectura 47846629061: 1.362 filas iguales, ningún añadido, cambio o borrado.",
+    "PR673 revisado en30411f3c1e5d25410349352597ba706c388ddd2d; CI 47846111855 correcto; Pages 47849766674 correcto, con el merge revisado como antecesor; fuentes y proyección pública comprobadas después."
+  ],
+  "verificaciones": [
+    "Sesión real de producción: 28 comprobaciones aprobadas, paridad de todos los campos de los 1.362 registros y comparación real de los 170 casos sin cruce entre casos, tareas u opciones.",
+    "Pantallas reales de Deployments y Planner para 10 casos representativos y 12 elementos: trabajo humano, teleoperación, planes, desconocidos, excepciones, supervisión y recuperación. URL HTTP real etiquetada Source (HTTP).",
+    "Una comparación anterior a la importación pasó a pendiente por evidence_changed sin modificar el proyecto. Las preguntas requieren confirmación explícita y los requisitos no se validan automáticamente.",
+    "Las tres mejoras originales mantienen alcance persistente, aplicabilidad y economía de intervenciones: cálculo ficticio independiente de 2,40 a 2,70 EUR, propuesta explícita, escenario revisado preservado, persistencia y exportaciones correctas; sin desbordamiento en 320, 390 y 1.440 px.",
+    "Protección anónima y exportaciones comprobadas. Proyecto ficticio archivado y sesión revocada; pagos, pedidos de informes, llamadas de pago y cambios de acceso: cero.",
+    "TEST: dos rondas reales de 28 comprobaciones para los 170 casos y una ronda final específica de 12, con todos los campos finales. Exportación nativa: 17.719 celdas iguales y seis rangos renderizados. Proyecciones públicas: 32 pruebas locales y control de datos privados correctos.",
+    "Después de Pages se verificaron los 290 registros públicos, las 14 referencias recuperadas, sus páginas permanentes, los agregados regenerados y cinco lecturas anónimas de alcance protegido.",
+    "Límite explícito: revisión de los relatos de caso retenidos y pasajes disponibles, sin auditoría íntegra de todas las publicaciones ni validación física independiente. Las 1.196 responsabilidades desconocidas permanecen como tales."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para esta entrega."
+}
