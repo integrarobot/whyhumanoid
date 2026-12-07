@@ -10,26 +10,26 @@ export const MARK = 'PRIVATE_PD3';
 export const dep = (over) => {
   const v = {
     organization_id: 'org_fx_alpha', organization_name: 'Example Logistics Alpha (fictional)', organization_role: 'customer_operator', organization_country: 'Germany',
-    deployment_id: 'dep_fx_alpha', manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2', site_name: `${MARK}_SITE`, city: 'Example City', country: 'Germany',
+    deployment_id: 'dep_fxalpha', manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2', site_name: `${MARK}_SITE`, city: 'Example City', country: 'Germany',
     sector: 'logistics', environment: `${MARK}_ENV`, operational_status: 'operational', task_category: 'material_handling', task_description: `${MARK}_TASK`,
     workflow_from: `${MARK}_FROM`, workflow_to: `${MARK}_TO`, integration_dependencies: `${MARK}_INTEGRATION`, claim_text: `${MARK}_CLAIM`, verification_status: 'vendor_reported',
     source_title: 'Synthetic source', source_publisher: 'Example News', publication_date: '2025-06-01', ...over,
   };
   return DEPLOYMENT_HEADERS.map((h) => v[h] ?? '');
 };
-export const REC1 = { record_id: 'rec_fx_alpha_1', source_url: 'https://news.example.com/alpha-1' };
-export const REC2 = { record_id: 'rec_fx_alpha_2', source_url: 'https://news.example.com/alpha-2', publication_date: '2025-09-01' };
-export const scopeRow = (o) => SCOPE_HEADERS.map((h) => ({ conditions: '', record_ids: JSON.stringify(['rec_fx_alpha_1']), source_url: REC1.source_url, source_locator: 'para 3', attribution: 'manufacturer', limitations: 'Vendor statement only.', review_state: 'reviewed', reviewed_on: '2026-12-07', deployment_id: 'dep_fx_alpha', ...o })[h] ?? '');
+export const REC1 = { record_id: 'rec_fxalpha1', source_url: 'https://news.example.com/alpha-1' };
+export const REC2 = { record_id: 'rec_fxalpha2', source_url: 'https://news.example.com/alpha-2', publication_date: '2025-09-01' };
+export const scopeRow = (o) => SCOPE_HEADERS.map((h) => ({ conditions: '', record_ids: JSON.stringify(['rec_fxalpha1']), source_url: REC1.source_url, source_locator: 'para 3', attribution: 'manufacturer', limitations: 'Vendor statement only.', review_state: 'reviewed', reviewed_on: '2026-12-07', deployment_id: 'dep_fxalpha', ...o })[h] ?? '');
 export const SCOPE = [
   scopeRow({ scope_id: 'dos_000000000001', element: 'robot_subtask', responsibility: 'robot', statement: `${MARK}_SUBTASK` }),
   scopeRow({ scope_id: 'dos_000000000002', element: 'supervision', responsibility: 'unknown', statement: `${MARK}_SUPERVISION_OPEN` }),
   scopeRow({ scope_id: 'dos_000000000003', element: 'recovery', responsibility: 'human', statement: `${MARK}_RECOVERY_HUMAN` }),
-  scopeRow({ scope_id: 'dos_000000000004', element: 'recovery', responsibility: 'robot', statement: `${MARK}_RECOVERY_ROBOT`, record_ids: JSON.stringify(['rec_fx_alpha_2']), source_url: REC2.source_url, attribution: 'customer' }),
+  scopeRow({ scope_id: 'dos_000000000004', element: 'recovery', responsibility: 'robot', statement: `${MARK}_RECOVERY_ROBOT`, record_ids: JSON.stringify(['rec_fxalpha2']), source_url: REC2.source_url, attribution: 'customer' }),
   scopeRow({ scope_id: 'dos_000000000005', element: 'preparation', responsibility: 'human', statement: `${MARK}_DRAFT`, review_state: 'draft', reviewed_on: '' }),
 ];
 export function workbook({ scope = SCOPE } = {}) {
   const v = fixtureWorkbook();
-  v.Deployments = [[...DEPLOYMENT_HEADERS], dep(REC1), dep(REC2), dep({ record_id: 'rec_fx_beta_1', deployment_id: 'dep_fx_beta', organization_name: 'Example Beta (fictional)', robot_model: 'Lifter', robot_version: '', source_url: 'https://news.example.com/beta-1', task_description: '', workflow_from: '' })];
+  v.Deployments = [[...DEPLOYMENT_HEADERS], dep(REC1), dep(REC2), dep({ record_id: 'rec_fxbeta1', deployment_id: 'dep_fxbeta', organization_name: 'Example Beta (fictional)', robot_model: 'Lifter', robot_version: '', source_url: 'https://news.example.com/beta-1', task_description: '', workflow_from: '' })];
   if (scope) v[SCOPE_TAB] = [[...SCOPE_HEADERS], ...scope];
   return v;
 }

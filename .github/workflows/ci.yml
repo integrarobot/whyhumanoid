@@ -126,5 +126,7 @@ jobs:
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
         run: node tools/verify-planner-physics.mjs --extended
+      - name: Work scope, deployment applicability and intervention economics (fictional local browser flow, WH-PD3)
+        run: node --no-warnings tools/verify-pd3.mjs
       - name: Agent access with the real clients over HTTP (CLI process, official MCP client; subscriber, visitor, revoked key)
         run: node --no-warnings --test tools/test-agents.mjs

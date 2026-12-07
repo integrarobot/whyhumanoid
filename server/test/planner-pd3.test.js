@@ -124,9 +124,9 @@ test('work scope: unknown stays unknown; partial automation is explained without
 
 test('deployment scope view: review is not completeness; differing statements stay attributed', () => {
   const rows = SCOPE.map(parseScopeRow);
-  const recs = [{ ...REC1, deployment_id: 'dep_fx_alpha' }, { ...REC2, deployment_id: 'dep_fx_alpha' }];
+  const recs = [{ ...REC1, deployment_id: 'dep_fxalpha' }, { ...REC2, deployment_id: 'dep_fxalpha' }];
   assert.deepEqual(scopeProblems(rows, recs, { exportedOn: '2026-12-07' }), []);
-  const v = scopeView('dep_fx_alpha', rows);
+  const v = scopeView('dep_fxalpha', rows);
   const st = Object.fromEntries(v.steps.map((s) => [s.element, s.status]));
   assert.equal(st.robot_subtask, 'stated');
   assert.equal(st.supervision, 'not_established');
@@ -161,7 +161,7 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   r = await write(ctx, sub, '/items', { kind: 'option', data: { title: 'Strider pilot', selection_scope: 'named_configuration', configuration: 'Example Robotics Strider S3 with crate gripper' } });
   assert.equal(r.status, 201, JSON.stringify(r.body));
   const option = r.body.item;
-  const q = (o, extra = '') => ctx.call('GET', `/v1/planner/cases/${o.caseId}/compare?task=${o === sub ? task.id : o.tasks[0].id}&deployment=dep_fx_alpha${extra}`, { token: o.session });
+  const q = (o, extra = '') => ctx.call('GET', `/v1/planner/cases/${o.caseId}/compare?task=${o === sub ? task.id : o.tasks[0].id}&deployment=dep_fxalpha${extra}`, { token: o.session });
   const live = await (await q(sub, `&option=${option.id}`)).json();
   assert.equal(live.evidence_access, 'subscriber');
   assert.equal(live.task.id, task.id);
@@ -181,12 +181,12 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   assert.doesNotMatch(JSON.stringify(pub), new RegExp(MARK));
   assert.equal(Object.fromEntries(pub.dimensions.map((d) => [d.id, d])).material_input.state, 'subscriber_detail');
   // Anonymous and foreign accounts.
-  assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`)).status, 401);
-  assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`, { token: free.session })).status, 404);
-  const anonScope = await (await ctx.call('GET', '/v1/deployments/dep_fx_alpha/scope')).json();
+  assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`)).status, 401);
+  assert.equal((await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`, { token: free.session })).status, 404);
+  const anonScope = await (await ctx.call('GET', '/v1/deployments/dep_fxalpha/scope')).json();
   assert.equal(anonScope.access, 'subscription_required');
   assert.doesNotMatch(JSON.stringify(anonScope), new RegExp(MARK));
-  const subScope = await (await ctx.call('GET', '/v1/deployments/dep_fx_alpha/scope', { token: sub.session })).json();
+  const subScope = await (await ctx.call('GET', '/v1/deployments/dep_fxalpha/scope', { token: sub.session })).json();
   assert.ok(JSON.stringify(subScope).includes(`${MARK}_SUBTASK`));
   assert.doesNotMatch(JSON.stringify(subScope), /PRIVATE_PD3_DRAFT/);
   for (const path of ['/v1/datasets/deployment-scope/preview', '/v1/datasets/deployments/preview', '/v1/search?q=PRIVATE_PD3']) {
@@ -197,7 +197,7 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   }
 
   // Save with assessments; forging the managed field through a generic write or a removed task is refused.
-  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, option_ref: option.id, deployment_id: 'dep_fx_alpha', assessments: { material_input: { value: 'different', note: 'Our crates are wet and heavier' }, task: { value: 'similar' } } });
+  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, option_ref: option.id, deployment_id: 'dep_fxalpha', assessments: { material_input: { value: 'different', note: 'Our crates are wet and heavier' }, task: { value: 'similar' } } });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   const cmp = r.body.comparison;
   assert.equal(cmp._ev, undefined);
@@ -216,7 +216,7 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   assert.doesNotMatch(JSON.stringify(view), /"_ev"|"_pv"|"_managed"/);
   assert.doesNotMatch(JSON.stringify(view), new RegExp(MARK), 'paid evidence is never copied into the private record');
   // Refresh keeps the assessments and clears the stale state.
-  r = await write(ctx, sub, '/comparisons', { comparison_id: cmp.id, task_ref: task.id, option_ref: option.id, deployment_id: 'dep_fx_alpha' });
+  r = await write(ctx, sub, '/comparisons', { comparison_id: cmp.id, task_ref: task.id, option_ref: option.id, deployment_id: 'dep_fxalpha' });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   view = (await getCase(ctx, sub)).body;
   saved = view.items.find((i) => i.id === task.id).evidence_comparisons[0];
@@ -236,18 +236,18 @@ test('applicability: subscriber compares a project with paid evidence; non-subsc
   const other = r.body.item;
   view = (await getCase(ctx, sub)).body;
   assert.equal(view.items.find((i) => i.id === other.id).evidence_comparisons, undefined);
-  const otherLive = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${other.id}&deployment=dep_fx_alpha`, { token: sub.session })).json();
+  const otherLive = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${other.id}&deployment=dep_fxalpha`, { token: sub.session })).json();
   assert.equal(otherLive.saved_comparison_id, null);
   assert.ok(otherLive.dimensions.every((d) => !d.assessment));
   // A case with missing fields stays not documented.
-  const beta = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_beta&option=${option.id}`, { token: sub.session })).json();
+  const beta = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxbeta&option=${option.id}`, { token: sub.session })).json();
   const bd = Object.fromEntries(beta.dimensions.map((d) => [d.id, d]));
   assert.equal(bd.material_input.state, 'evidence_not_documented');
   assert.equal(bd.robot.state, 'same_manufacturer_only', 'same maker, other model: never the same robot');
 
   // Export and the agent read carry the saved comparison with provenance, without fingerprints or paid values.
   const exp = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/export.json`, { token: sub.session })).text();
-  assert.match(exp, /rec_fx_alpha_1/);
+  assert.match(exp, /rec_fxalpha1/);
   assert.doesNotMatch(exp, /"_ev"|"_pv"|"_managed"|PRIVATE_PD3/);
 });
 
@@ -338,12 +338,12 @@ test('applicability: reviewed rows that leave a step open are not documentation;
   let r = await write(ctx, sub, `/items/${task.id}`, { data: { ...task.data, work_scope: scope } });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.ok(r.body.item.scope_summary, 'a saved task comes back with its summary');
-  const live = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`, { token: sub.session })).json();
+  const live = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`, { token: sub.session })).json();
   const assistance = live.dimensions.find((d) => d.id === 'assistance');
   assert.equal(assistance.state, 'evidence_not_established');
   assert.equal(assistance.evidence.scope.find((s) => s.element === 'supervision').status, 'not_established');
   assert.ok(live.applicability.unknowns.includes(assistance.label));
-  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, deployment_id: 'dep_fx_alpha' });
+  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, deployment_id: 'dep_fxalpha' });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   let saved = (await getCase(ctx, sub)).body.items.find((i) => i.id === task.id).evidence_comparisons[0];
   assert.equal(saved.state, 'current');
@@ -355,7 +355,7 @@ test('applicability: reviewed rows that leave a step open are not documentation;
   assert.equal(saved.state, 'stale');
   assert.ok(saved.stale_reasons.includes('project_changed'));
   // The robot operation itself (task dimension) is part of the project side too.
-  const live2 = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`, { token: sub.session })).json();
+  const live2 = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fxalpha`, { token: sub.session })).json();
   assert.match(live2.dimensions.find((d) => d.id === 'task').project.value, /Robot subtask: robot, Lift crates/);
   assert.match(live2.dimensions.find((d) => d.id === 'assistance').project.value, /Supervision: people, Supervisor watches \(6 min_per_event\)/);
 });

@@ -2137,6 +2137,7 @@
       plDlg.setAttribute('aria-labelledby', 'pl-dlg-title');
       document.body.appendChild(plDlg);
       plDlg.addEventListener('close', async () => {
+        plDlg.pdLife?.abort();
         document.documentElement.classList.remove('dlg-open');
         const restored = document.activeElement; // where the browser put focus as the editor closed
         const was = PL.open, caseId = plDlg.dataset.case, guard = plGuard(caseId);
@@ -2155,6 +2156,10 @@
     }
     const item = PL.view.items.find((i) => i.id === itemId);
     if (!item) return;
+    // Listeners added to the reused dialog for one opening end with it (a later opening aborts them).
+    plDlg.pdLife?.abort();
+    plDlg.pdLife = new AbortController();
+    const life = plDlg.pdLife.signal;
     PL.open = item.id;
     plDlg.dataset.case = caseId;
     const pro = item.origin !== 'owner';
@@ -2181,7 +2186,7 @@
       }
     };
     plWireForm(form, () => plLater('item:' + item.id, caseId, `/items/${item.id}`, plCollect(form, kind, item), { after: onSaved }));
-    if (kind === 'scenario') { form.insertAdjacentHTML('afterend', plProposalHtml(item)); form.insertAdjacentHTML('afterend', plScenarioResults(item)); plWireScenario(plDlg, item, caseId, form, kind); plDlg.querySelector('.pl-prop-form')?.addEventListener('click', (e) => pdRowsClick(e)); }
+    if (kind === 'scenario') { form.insertAdjacentHTML('afterend', plProposalHtml(item)); form.insertAdjacentHTML('afterend', plScenarioResults(item)); plWireScenario(plDlg, item, caseId, form, kind, life); plDlg.querySelector('.pl-prop-form')?.addEventListener('click', (e) => pdRowsClick(e, () => plDlg.querySelector('.pl-prop-form')?.dispatchEvent(new Event('input', { bubbles: true })))); }
     // The task's work-scope summary and saved comparisons read as part of its form (text and links only, no fields).
     if (kind === 'task') form.insertAdjacentHTML('beforeend', plTaskOut(item));
     plDlg.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => plCloseDlg()));
@@ -2388,7 +2393,8 @@
     }
     if (a.queue) h += `<h5>Intervention load</h5>${a.queue.status === 'ok' ? `<p>Average load ${pdNum(a.queue.load_operators, 3)} people for ${pdNum(a.queue.concurrent_operators)} available: rho = ${pdNum(a.queue.rho, 3)}. ${esc(a.queue.note)}</p>` : `<p>Not estimable: missing ${(a.queue.missing || []).map(esc).join(', ')}.</p>`}<p class="rel-note">${esc(a.queue.label)}</p>`;
     if (a.status === 'no_target') h += `<p class="lbl">${esc(a.reason)}</p>`;
-    if (a.target) h += `<h5>Target</h5><p>${esc(a.target.label)} ${a.target.comparison === 'at_most' ? 'at most' : 'at least'} ${pdNum(a.target.value)} ${esc(a.target.unit)}. In this scenario: <b>${pdNum(a.target.current)}</b> (${a.target.met ? 'met' : 'not met'}).</p>`;
+    // Unknown is neither met nor unmet: the outcome is shown only for a finite current value with a met or unmet result.
+    if (a.target) h += `<h5>Target</h5><p>${esc(a.target.label)} ${a.target.comparison === 'at_most' ? 'at most' : 'at least'} ${pdNum(a.target.value)} ${esc(a.target.unit)}. ${Number.isFinite(a.target.current) && typeof a.target.met === 'boolean' ? `In this scenario: <b>${pdNum(a.target.current)}</b> (${a.target.met ? 'met' : 'not met'}).` : '<b>Not estimable in this scenario</b>: neither met nor unmet until the missing inputs are entered.'}</p>`;
     if (a.sensitivity) h += `<h5>Conditional local sensitivity</h5><p class="rel-note">${esc(a.sensitivity.label)}</p>${a.sensitivity.ranked.length ? `<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Input</th><th scope="col">Entered</th><th scope="col">Range tested</th><th scope="col">Target at the ends</th></tr></thead><tbody>${a.sensitivity.ranked.slice(0, 10).map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${pdNum(r.value)} ${esc(r.unit)}</td><td>${pdNum(r.low)} to ${pdNum(r.high)}${r.clipped ? ' (limited by the valid range)' : ''}</td><td>${pdNum(r.output_low)} / ${pdNum(r.output_high)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="lbl">No eligible input changes the target locally.</p>'}${a.sensitivity.excluded.length ? `<details><summary>Inputs not varied (${a.sensitivity.excluded.length})</summary><ul>${a.sensitivity.excluded.map((x) => `<li>${esc(x.parameter)}: ${esc(x.reason)}</li>`).join('')}</ul></details>` : ''}`;
     if (a.threshold) { const t = a.threshold; h += `<h5>Threshold</h5><p>${t.status === 'ok' ? esc(t.statement) : `<b>${esc(human(t.status))}.</b> ${esc(t.reason || '')}`}</p>${t.domain ? `<p class="lbl">Searched ${esc(t.label || t.parameter)} from ${pdNum(t.domain.low)} to ${pdNum(t.domain.high)} ${esc(t.domain.unit)} (${esc(t.domain.basis)}). ${esc(t.assumptions || '')}</p>` : ''}`; }
     return `<div class="pl-iv-out">${h}</div>`;
@@ -2425,44 +2431,72 @@
     const show = (o) => (!o ? '·' : o.status === 'ok' ? pdNum(o.value, 2) : 'not estimable');
     return `<p class="rel-note">${esc(p.label)}</p><ul>${p.mapping.map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → <b>${pdNum(m.to)}</b> ${esc(m.unit)} · ${esc(human(m.basis))}${m.source?.label ? ' · ' + esc(m.source.label) : ''}</li>`).join('')}</ul>${p.rejected.length ? `<p class="lbl">Not used: ${p.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}<div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Output</th><th scope="col">Now</th><th scope="col">With the proposal</th></tr></thead><tbody>${outs.map((k) => `<tr><th scope="row">${esc(human(k))}</th><td>${show(p.before?.[k])}</td><td>${show(p.after?.[k])}</td></tr>`).join('')}</tbody></table></div><p><button type="button" class="btn" data-prop-accept>Create a draft scenario from this proposal</button></p>`;
   }
-  // Wires the scenario editor's analysis actions (apply the breakdown once; preview and accept a proposal).
-  function plWireScenario(dlg, item, caseId, form, kind) {
+  // Wires the scenario editor's analysis actions (apply the breakdown once; preview and accept a proposal). The editor
+  // dialog is reused across records, so every listener lives only as long as this opening (signal) and every action
+  // checks, after each wait, that the same case and the same scenario are still open: one action affects exactly the
+  // scenario on screen. A proposal can be accepted only as previewed: the accepted observations are the preview's own
+  // snapshot, and any change to the observations or to the scenario afterwards withdraws the button until a new preview.
+  function plWireScenario(dlg, item, caseId, form, kind, signal) {
+    const on = (type, fn) => dlg.addEventListener(type, fn, { signal });
+    const here = () => !signal.aborted && dlg.open && PL.open === item.id && dlg.dataset.case === caseId && plActive(caseId);
+    const P = { snapshot: null, revision: null, busy: false, seq: 0 };
+    const withdraw = (why) => {
+      P.seq += 1; P.snapshot = null;
+      const out = dlg.querySelector('.pl-prop-out');
+      if (out && out.textContent.trim()) out.innerHTML = `<p class="lbl">${esc(why)} Preview again to see the new mapping before creating a draft.</p>`;
+    };
     const redraw = (it) => {
       form.innerHTML = plFormHtml(kind, it);
       dlg.querySelector('.pl-econ-out')?.remove();
       form.insertAdjacentHTML('afterend', plScenarioResults(it));
     };
-    dlg.addEventListener('click', async (e) => {
-      if (e.target.closest('[data-apply-bd]')) {
-        const b = e.target.closest('[data-apply-bd]');
-        b.disabled = true;
+    // Any edit of the observations, or of the scenario itself, makes an earlier preview obsolete.
+    on('input', (e) => { if (e.target.closest('.pl-prop-form')) withdraw('The observations changed after the preview.'); else if (form.contains(e.target)) withdraw('The scenario changed after the preview.'); });
+    on('change', (e) => { if (e.target.closest('.pl-prop-form')) withdraw('The observations changed after the preview.'); else if (form.contains(e.target)) withdraw('The scenario changed after the preview.'); });
+    on('click', async (e) => {
+      const apply = e.target.closest('[data-apply-bd]');
+      if (apply) {
+        apply.disabled = true;
         await plFlush();
-        if (!plActive(caseId)) return;
+        if (!here()) return;
         const r = await plSend(caseId, `/scenarios/${item.id}/apply-breakdown`, {});
-        if (!plActive(caseId) || !dlg.open) return;
-        if (r.status === 200 && r.data.item) { redraw(r.data.item); notice(`Breakdown applied once: support input ${pdNum(r.data.applied.from, 6)} → ${pdNum(r.data.applied.to, 6)} h per accepted unit.`); }
-        else { b.disabled = false; notice('Not applied: ' + ((r.data.problems || []).map((p) => p.field).join(', ') || r.data.error || 'check the breakdown'), true); }
+        if (!here()) return;
+        if (r.status === 200 && r.data.item) { withdraw('The scenario changed after the preview.'); redraw(r.data.item); notice(`Breakdown applied once: support input ${pdNum(r.data.applied.from, 6)} → ${pdNum(r.data.applied.to, 6)} h per accepted unit.`); }
+        else { apply.disabled = false; notice('Not applied: ' + ((r.data.problems || []).map((p) => p.field).join(', ') || r.data.error || 'check the breakdown'), true); }
+        return;
       }
-      if (e.target.closest('[data-prop-accept]')) {
-        const pf = dlg.querySelector('.pl-prop-form');
-        const obs = plProposalObservations(pf);
-        if (!confirm('Create a new draft scenario with these mapped values? This scenario stays as it is.')) return;
-        await plFlush();
-        if (!plActive(caseId)) return;
-        const r = await plSend(caseId, `/scenarios/${item.id}/proposal/accept`, { observations: obs });
-        if (r.status === 201) { plCloseDlg(true); const g = plGuard(caseId); if ((await plLoad(caseId, g)).applied) { await plRenderTab(); plEdit('scenario', r.data.item_id, null, caseId); } }
-        else notice('Not created: ' + (r.data.proposal?.reason || r.data.error || 'check the observations'), true);
-      }
+      const accept = e.target.closest('[data-prop-accept]');
+      if (!accept || P.busy) return;
+      const snap = P.snapshot, seq = P.seq;
+      if (!snap || plCase(caseId).revision !== P.revision) { withdraw('The scenario changed after the preview.'); return; }
+      if (!confirm('Create a new draft scenario with the values shown in this preview? This scenario stays as it is.')) return;
+      if (!here() || seq !== P.seq) return;
+      P.busy = true; accept.disabled = true;
+      await plFlush();
+      if (!here() || seq !== P.seq || plCase(caseId).revision !== P.revision) { P.busy = false; withdraw('The scenario changed after the preview.'); return; }
+      const r = await plSend(caseId, `/scenarios/${item.id}/proposal/accept`, { observations: snap });
+      P.busy = false;
+      if (!here()) return;
+      if (r.status === 201) { plCloseDlg(true); const g = plGuard(caseId); if ((await plLoad(caseId, g)).applied) { await plRenderTab(); plEdit('scenario', r.data.item_id, null, caseId); } }
+      else { accept.disabled = false; notice('Not created: ' + (r.data.question || r.data.proposal?.reason || human(r.data.error || 'check the observations')), true); }
     });
-    dlg.addEventListener('submit', async (e) => {
+    on('submit', async (e) => {
       const pf = e.target.closest('.pl-prop-form');
       if (!pf) return;
       e.preventDefault();
+      const obs = plProposalObservations(pf);
+      const seq = (P.seq += 1);
+      P.snapshot = null;
       await plFlush();
+      if (!here() || seq !== P.seq) return;
+      const revision = plCase(caseId).revision;
       const out = dlg.querySelector('.pl-prop-out');
-      const r = await api(`/v1/planner/cases/${caseId}/scenarios/${item.id}/proposal`, { method: 'POST', body: { observations: plProposalObservations(pf) } });
-      if (!dlg.open) return;
-      out.innerHTML = r.status === 200 ? plProposalResult(r.data) : `<p class="q-err">${esc(PL_PROBLEM[r.data.error] || human(r.data.error || 'not available'))}</p>`;
+      out.innerHTML = '<p class="lbl">Preparing the preview…</p>';
+      const r = await api(`/v1/planner/cases/${caseId}/scenarios/${item.id}/proposal`, { method: 'POST', body: { observations: obs } });
+      // A late answer for an earlier preview, another scenario or another case is dropped.
+      if (!here() || seq !== P.seq) return;
+      if (r.status === 200 && r.data.status === 'ok') { P.snapshot = obs; P.revision = revision; }
+      out.innerHTML = r.status === 200 ? plProposalResult(r.data) : `<p class="q-err">${esc(r.data.question || PL_PROBLEM[r.data.error] || human(r.data.error || 'not available'))}</p>`;
     });
   }
 
@@ -2507,7 +2541,7 @@
       e.preventDefault();
       const f = e.target;
       const dep = f.elements.dep.value.trim();
-      if (!/^dep_[a-z0-9_]{1,80}$/.test(dep)) { notice('Enter a published case identifier such as dep_example_site.', true); return; }
+      if (!/^dep_[a-z0-9_]{1,80}$/.test(dep)) { notice('Enter a published case identifier: it begins with dep_ and is shown on each Deployments case.', true); return; }
       location.hash = plUrl('compare', `?task=${encodeURIComponent(f.elements.task.value)}${f.elements.option.value ? '&option=' + encodeURIComponent(f.elements.option.value) : ''}&dep=${encodeURIComponent(dep)}`);
     });
     const cmp = PL.cmp;

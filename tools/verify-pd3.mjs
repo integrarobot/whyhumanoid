@@ -64,6 +64,12 @@ const option = (await call(sub, 'POST', '/items', { kind: 'option', data: { titl
 const noApply = { ...BREAKDOWN() }; delete noApply.applied_value;
 const scenario = (await call(sub, 'POST', '/items', { kind: 'scenario', status: 'reviewed', data: { title: 'Cell A (fictional)', task_ref: task.id, option_ref: option.id, economics: scenarioFile(), intervention: { breakdown: noApply, target: TARGET } } })).body.item;
 
+// Two more fictional scenarios: B, to check that one editor action affects only the scenario on screen, and C with an
+// unknown operating cost, whose target is neither met nor unmet.
+const scenB = (await call(sub, 'POST', '/items', { kind: 'scenario', data: { title: 'Cell B (fictional)', task_ref: task.id, economics: scenarioFile(), intervention: { breakdown: noApply, target: TARGET } } })).body.item;
+const unknownFile = scenarioFile(); unknownFile.scenarios[0].operation.maintenance.value = null;
+const scenC = (await call(sub, 'POST', '/items', { kind: 'scenario', data: { title: 'Cell C unknown maintenance (fictional)', task_ref: task.id, economics: unknownFile, intervention: { breakdown: noApply, target: TARGET } } })).body.item;
+
 const results = [];
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
 const browser = await chromium.launch();
@@ -96,43 +102,43 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 860 } });
     const page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`visitor: ${e.message}`));
-    await page.goto(`${base}/#case/dep_fx_alpha`);
+    await page.goto(`${base}/#case/dep_fxalpha`);
     await settle(page);
     const body = await page.textContent('#db-panel');
-    check(/Operational scope/.test(body) && /subscription/i.test(body) && !leak(body) && await page.locator('a[href="#planner/compare/dep_fx_alpha"]').count() === 1, 'visitor: the case view says the scope exists, links the free comparison, shows no subscriber value');
-    await go(page, '#planner/compare/dep_fx_alpha');
+    check(/Operational scope/.test(body) && /subscription/i.test(body) && !leak(body) && await page.locator('a[href="#planner/compare/dep_fxalpha"]').count() === 1, 'visitor: the case view says the scope exists, links the free comparison, shows no subscriber value');
+    await go(page, '#planner/compare/dep_fxalpha');
     check(/Sign in with your email to compare/.test(await page.textContent('#db-panel')), 'visitor: the deep link asks to sign in');
     await context.close();
   }
   {
     const page = await signedIn('pd3-browser-free@example.com', { width: 320, height: 800 });
-    await go(page, '#case/dep_fx_alpha');
+    await go(page, '#case/dep_fxalpha');
     const body = await page.textContent('#db-panel');
     check(/Operational scope/.test(body) && !leak(body) && await overflow(page) <= 1, 'non-subscriber: scope not shown, no subscriber value, no overflow at 320px');
-    await go(page, `#planner/${free.caseId}/compare?task=${free.tasks[0].id}&dep=dep_fx_alpha`);
+    await go(page, `#planner/${free.caseId}/compare?task=${free.tasks[0].id}&dep=dep_fxalpha`);
     const cmp = await page.textContent('#db-panel');
     check(/public evidence only/.test(cmp) && /Detail comes with the Deployments subscription/.test(cmp) && !leak(cmp) && await overflow(page) <= 1, 'non-subscriber: the comparison uses public evidence only, at 320px');
     await page.context().close();
   }
   // Sign-in return: a visitor opens the deep link, signs in, and lands on the comparison chooser.
   {
-    const page = await signedIn('pd3-browser-sub@example.com', { width: 390, height: 860 }, '#planner/compare/dep_fx_alpha');
+    const page = await signedIn('pd3-browser-sub@example.com', { width: 390, height: 860 }, '#planner/compare/dep_fxalpha');
     await go(page, '#planner');
-    check(/Compare dep_fx_alpha with your project/.test(await page.textContent('#db-panel')), 'sign-in return: the comparison chooser opens after signing in');
+    check(/Compare dep_fxalpha with your project/.test(await page.textContent('#db-panel')), 'sign-in return: the comparison chooser opens after signing in');
     await page.context().close();
   }
 
   const page = await signedIn('pd3-browser-sub@example.com', { width: 1440, height: 900 });
   // 2. Subscriber case view: the scope by step, attributed, drafts excluded.
-  await go(page, '#case/dep_fx_alpha');
+  await go(page, '#case/dep_fxalpha');
   {
     const body = await page.textContent('#db-panel');
     check(body.includes(`${MARK}_SUBTASK`) && body.includes('Differing statements') && !body.includes(`${MARK}_DRAFT`) && /Not documented/.test(body), 'subscriber: the scope by step, differing statements kept, draft rows excluded, missing steps not documented');
-    await page.click('a[href="#planner/compare/dep_fx_alpha"]');
+    await page.click('a[href="#planner/compare/dep_fxalpha"]');
     await settle(page);
-    await page.click(`a[href="#planner/${sub.caseId}/compare?dep=dep_fx_alpha"]`);
+    await page.click(`a[href="#planner/${sub.caseId}/compare?dep=dep_fxalpha"]`);
     await settle(page);
-    check(await page.locator('#pd-cmp-pick [name="dep"]').inputValue() === 'dep_fx_alpha', 'deep link: the case identifier is carried into the comparison form');
+    check(await page.locator('#pd-cmp-pick [name="dep"]').inputValue() === 'dep_fxalpha', 'deep link: the case identifier is carried into the comparison form');
   }
   // 3. Task editor: a work-scope step with the keyboard; kept when the title changes.
   await go(page, `#planner/${sub.caseId}/tasks`);
@@ -168,7 +174,7 @@ try {
   check(await page.evaluate((id) => document.activeElement?.dataset?.edit === id, task.id), 'task editor: Escape returns focus to the task');
 
   // 4. Comparison tab.
-  await go(page, `#planner/${sub.caseId}/compare?task=${task.id}&option=${option.id}&dep=dep_fx_alpha`);
+  await go(page, `#planner/${sub.caseId}/compare?task=${task.id}&option=${option.id}&dep=dep_fxalpha`);
   {
     const body = await page.textContent('#db-panel .pd-cmp');
     check(/subscriber evidence/.test(body) && /Partial applicability/.test(body) && /Version differs or is not stated/.test(body) && !/score/i.test(body), 'comparison: subscriber evidence, partial applicability, robot version difference, no score');
@@ -184,7 +190,7 @@ try {
     await page.click('[data-sug="material_input"][data-type="question"]');
     await settle(page);
     const qs = (await apiCase(sub)).items.filter((i) => i.kind === 'question');
-    check(qs.length === before + 1 && qs.some((q) => q.status === 'open' && /comparison with published case dep_fx_alpha/i.test(q.data.asked_by || '')), 'comparison: a confirmed suggestion becomes one open question');
+    check(qs.length === before + 1 && qs.some((q) => q.status === 'open' && /comparison with published case dep_fxalpha/i.test(q.data.asked_by || '')), 'comparison: a confirmed suggestion becomes one open question');
     await shot(page, 'compare-1440');
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 860 });
@@ -200,7 +206,7 @@ try {
     const w = await call(sub, 'POST', `/items/${task.id}`, { data: { ...cur.data, work_scope: cur.data.work_scope.map((e, i) => (i === 0 ? { ...e, effort_value: 3, effort_unit: 'min_per_event' } : e)) } });
     check(w.status === 200, 'comparison: the work-scope change is saved');
     await go(page, `#planner/${sub.caseId}/tasks`);
-    await go(page, `#planner/${sub.caseId}/compare?task=${task.id}&option=${option.id}&dep=dep_fx_alpha`);
+    await go(page, `#planner/${sub.caseId}/compare?task=${task.id}&option=${option.id}&dep=dep_fxalpha`);
     check(/needs refresh \(project changed\)/i.test(await page.textContent('#db-panel')), 'comparison: a work-scope change marks the saved comparison for refresh');
   }
 
@@ -229,14 +235,74 @@ try {
     await page.click('dialog.pl-dlg [data-prop-accept]');
     await page.waitForFunction((id) => document.querySelector('dialog.pl-dlg[open] #pl-dlg-title') && !document.querySelector(`dialog.pl-dlg[open] [data-apply-bd]`) && /Created from a proposal/.test(document.querySelector('dialog.pl-dlg[open]')?.textContent || ''), scenario.id);
     const items = (await apiCase(sub)).items.filter((i) => i.kind === 'scenario');
-    const kept = items.find((i) => i.id === scenario.id), next = items.find((i) => i.id !== scenario.id);
-    check(items.length === 2 && kept.status === 'reviewed' && kept.data.intervention.breakdown.components.find((c) => c.id === 'int').events_per_100_accepted === 4 && next.status === 'draft' && next.provenance?.derived_from === scenario.id, 'scenario: accepting creates a new draft with provenance; the reviewed scenario is unchanged');
+    const kept = items.find((i) => i.id === scenario.id), derived = items.filter((i) => i.provenance?.derived_from === scenario.id), next = derived[0];
+    check(derived.length === 1 && kept.status === 'reviewed' && kept.data.intervention.breakdown.components.find((c) => c.id === 'int').events_per_100_accepted === 4 && next.status === 'draft' && next.provenance?.derived_from === scenario.id, 'scenario: accepting creates a new draft with provenance; the reviewed scenario is unchanged');
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 860 });
       await page.waitForTimeout(200);
       check(await page.evaluate(() => { const d = document.querySelector('dialog.pl-dlg[open] .db-dlg-body'); return d && d.scrollWidth <= d.clientWidth + 1; }), `scenario editor: no horizontal overflow at ${width}px`);
     }
     await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
+
+  // 6. One editor, several scenarios: an action affects exactly the scenario on screen, late answers are dropped, and a
+  // proposal is accepted only as previewed.
+  {
+    const posts = [];
+    page.on('request', (r) => { if (r.method() === 'POST' && /\/scenarios\/itm_[^/]+\/proposal/.test(r.url())) posts.push(new URL(r.url()).pathname); });
+    const open = async (id) => { await go(page, `#planner/${sub.caseId}/options`); await page.click(`[data-edit="${id}"]`); await page.waitForSelector('dialog.pl-dlg[open] .pl-prop'); await page.locator('dialog.pl-dlg .pl-prop summary').click(); };
+    const close = async () => { await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]')); };
+    const fillObs = async (value) => {
+      await page.selectOption('dialog.pl-dlg .pl-obs-row [data-o="parameter"]', 'breakdown.int.minutes_per_event');
+      await page.fill('dialog.pl-dlg .pl-obs-row [data-o="value"]', String(value));
+      await page.fill('dialog.pl-dlg .pl-obs-row [data-o="label"]', 'Pilot timing (fictional)');
+    };
+    // A delayed preview of A must never land in B's editor.
+    await open(scenario.id);
+    await fillObs(15);
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route('**/proposal', async (route) => { await held; await route.continue(); });
+    await page.click('dialog.pl-dlg .pl-prop-form button[type="submit"]');
+    await page.waitForTimeout(150);
+    await close();
+    await open(scenB.id);
+    release();
+    await page.waitForTimeout(600);
+    await page.unroute('**/proposal');
+    check(!(await page.locator('dialog.pl-dlg [data-prop-accept]').count()) && !/15/.test(await page.textContent('dialog.pl-dlg .pl-prop-out')), 'editor: a late preview of another scenario is never shown in this one');
+    for (let i = 0; i < 2; i += 1) { await close(); await open(i ? scenB.id : scenario.id); }
+    posts.length = 0;
+    await fillObs(30);
+    await page.click('dialog.pl-dlg .pl-prop-form button[type="submit"]');
+    await page.waitForSelector('dialog.pl-dlg [data-prop-accept]');
+    check(posts.length === 1 && posts[0].endsWith(`/scenarios/${scenB.id}/proposal`), `editor: after several openings one preview is one request for the scenario on screen (${posts.join(', ')})`);
+    check(/9 → 30/.test(await page.textContent('dialog.pl-dlg .pl-prop-out')), 'editor: the preview shows the mapping 9 → 30 min/event');
+    // Change the value after the preview: the old button is withdrawn; nothing unpreviewed can be created.
+    await page.fill('dialog.pl-dlg .pl-obs-row [data-o="value"]', '45');
+    check(await page.locator('dialog.pl-dlg [data-prop-accept]').count() === 0 && /Preview again/.test(await page.textContent('dialog.pl-dlg .pl-prop-out')), 'editor: editing an observation after the preview withdraws the create button');
+    await page.click('dialog.pl-dlg .pl-prop-form button[type="submit"]');
+    await page.waitForSelector('dialog.pl-dlg [data-prop-accept]');
+    check(/9 → 45/.test(await page.textContent('dialog.pl-dlg .pl-prop-out')), 'editor: a new preview shows the new mapping');
+    posts.length = 0;
+    const countBefore = (await apiCase(sub)).items.filter((i) => i.kind === 'scenario').length;
+    await page.locator('dialog.pl-dlg [data-prop-accept]').dblclick();
+    await page.waitForFunction(() => /Created from a proposal/.test(document.querySelector('dialog.pl-dlg[open]')?.textContent || ''));
+    const after = (await apiCase(sub)).items.filter((i) => i.kind === 'scenario');
+    const made = after.filter((i) => i.provenance?.derived_from === scenB.id);
+    check(after.length === countBefore + 1 && made.length === 1 && made[0].data.intervention.breakdown.components.find((c) => c.id === 'int').minutes_per_event === 45 && posts.filter((x) => x.endsWith('/accept')).length === 1 && posts.every((x) => x.includes(scenB.id)), 'editor: a double click creates exactly one draft, from the previewed values, for the scenario on screen');
+    const a = (await apiCase(sub)).items.find((i) => i.id === scenario.id);
+    check(a.data.intervention.breakdown.components.find((c) => c.id === 'int').minutes_per_event === 9 && !after.some((i) => i.provenance?.derived_from === scenario.id && i.data.intervention.breakdown.components.find((c) => c.id === 'int').minutes_per_event !== 9), 'editor: scenario A was never touched by B\'s actions');
+    await close();
+    // Unknown is neither met nor unmet.
+    await go(page, `#planner/${sub.caseId}/options`);
+    await page.click(`[data-edit="${scenC.id}"]`);
+    await page.waitForSelector('dialog.pl-dlg[open] .pl-iv-out');
+    const txt = await page.textContent('dialog.pl-dlg .pl-iv-out');
+    check(/Not estimable in this scenario/.test(txt) && !/not met|\(met\)/.test(txt), 'scenario: an unknown target outcome is shown as not estimable, never as met or not met');
+    await close();
   }
   await page.context().close();
 } finally {
