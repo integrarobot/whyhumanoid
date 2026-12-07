@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261207-1000-mcp-110-registro-guia-ofertas",
+  "tarea": "Publicar MCP 1.1.0 en el registro oficial y documentar las cuatro herramientas de ofertas en la guía pública",
+  "origen": "Javier Martín; encargo delegado del 7 de diciembre de 2026",
+  "fecha": "2026-12-07T10:00:13+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "MCP Registry: 1.1.0 publicada con identidad y endpoint existentes, activa e isLatest=true desde 2026-12-07T08:52:13.219533Z.",
+    "Guía /agents/: find_offers, get_offer, compare_offers y offer_changes, ejemplos, permisos públicos, adquisición, fechas, vigencia y límites económicos; generador y HTML reconstruido.",
+    "Sin cambios de datos, runtime, precios o accesos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Registro oficial 1.1.0",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.integrarobot%2Fwhyhumanoid/versions/1.1.0"
+    },
+    {
+      "etiqueta": "Guía publicada",
+      "url": "https://whyhumanoid.com/agents/#commercial-offers"
+    },
+    {
+      "etiqueta": "PR 650",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/650"
+    },
+    {
+      "etiqueta": "CI PR 650",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47782548288"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47785163591"
+    }
+  ],
+  "despliegue": [
+    "PR 650, head 6868b22227b5b78469fb049018b415b16432408e, fusionado en 8054b33a2537c5f1067b7c072454922d9c8d1257 tras CI 47782548288 correcta.",
+    "Pages 47785163591 correcto. Verificación pública el 2026-12-07T08:59:19.817Z: las dos secciones commercial-offers y mcp coinciden con el build revisado y contienen las cuatro herramientas.",
+    "Publicador oficial: manifiesto validado y 1.1.0 publicada tras autenticar el titular; objeto server del registro idéntico al manifiesto de main."
+  ],
+  "verificaciones": [
+    "14 pruebas locales de integración de agentes y ofertas correctas; contrato de ofertas y CSP correctos. Builds de páginas, sitio y app actuales; guardia de datos públicos correcta; 3630 HTML sin problemas CSP y verificación del sitio correcta.",
+    "20 controles de producción con SDK oficial y sin clave: runtime 1.1.0, once herramientas, cuatro esquemas de ofertas y anotaciones de lectura, ejemplos correctos, paridad exacta HTTP/MCP, petición inválida rechazada y Deployments limitado a campos públicos.",
+    "Chromium local a 390 y 1440 píxeles: cuatro herramientas, un H1 y sin desbordamiento horizontal.",
+    "Registro oficial: 1.1.0 activa e isLatest=true; 1.0.0 y 1.0.1 conservadas sin ser la última versión. API v0.1 y URL v0 original comprobadas tras renovar caché.",
+    "Web pública: HTTP200 sin clave, texto de las dos secciones igual al candidato y cuatro herramientas presentes en ambas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para este encargo."
+}

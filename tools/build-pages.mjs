@@ -1772,6 +1772,16 @@ export function pageLinks(model = publicModel()) {
   };
 }
 
+// Every current public company, including free-directory additions absent from the
+// older deployment-only search index. No new identity or route is inferred here.
+export function companySearchProfiles(model = publicModel()) {
+  return model.companies.map((c) => ({
+    id: c.id, name: c.name, path: c.path,
+    names: [...new Set([...(c.names || []), c.entity?.canonical_name, c.integrator?.name, c.integrator?.display_name].filter(Boolean))],
+    tickers: [...new Set((c.listings || []).map((r) => r.ticker).filter(Boolean))],
+  }));
+}
+
 export function buildPages(registry = readRegistry()) {
   const model = publicModel(registry);
   const files = agentDiscoveryFiles(SITE, API_ORIGIN);
