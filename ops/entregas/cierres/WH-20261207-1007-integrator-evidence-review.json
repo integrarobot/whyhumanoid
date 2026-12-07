@@ -1,0 +1,64 @@
+{
+  "id": "WH-20261207-1007-integrator-evidence-review",
+  "tarea": "INTEGRATOR-EVIDENCE-ASSESSMENTS-20261207: aplicar los ocho criterios del método de decisión de integradores a los 66 proveedores de Integrators como revisión de fuentes del catálogo, en /integrators/evidence-review/ y data/integrators/decision-assessments.json",
+  "origen": "Javier (encargo y autorización de publicación) y Codex (revisión de fuentes y contenido, cinco registros canónicos añadidos, verificación independiente y aprobación de la cabeza final)",
+  "fecha": "2026-12-07T10:07:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Revisión de evidencias de los 66 proveedores con los ocho criterios del método: 528 registros (limited 136, stated_only 257, unknown 135). Cada subcriterio queda tratado con citas o pendiente con su motivo, siempre con algo pendiente; atribución relativa a cada proveedor; ofertas, planes, objetivos y acuerdos nunca como resultados; ausencias acotadas a los registros revisados. Sin puntuaciones, clasificación, ganadores ni criterios cumplidos.",
+    "Fuente revisada tools/integrator-decision-review.json, con extractos literales de IDs existentes y huellas SHA-256 que incluyen a los socios de proyectos compartidos; exportación determinista y validador tools/integrator-assessments.mjs (fechas ISO reales y no futuras, reglas de redacción pública), con 16 pruebas en CI y comprobación en check-public.",
+    "data/integrators/evidence.json pasa a 93 capacidades y 25 proyectos: los 88 registros anteriores sin cambios y los cinco registros canónicos aportados por Codex (Bleu, Figure, PIA, RobotHaus y las horas acumuladas de Digit en la declaración conjunta de Asylon y Agility); atlas regenerado.",
+    "Página estática /integrators/evidence-review/ con matriz, registros desplegables, extractos con fuentes, filtros solo con JavaScript y navegación fiable (mismo fragmento, objetivos ocultos por filtros, enlaces directos), enlazada desde el método de decisión, desde cada perfil de proveedor, la guía de agentes y llms.txt.",
+    "Sin cambios de API, MCP, Worker, D1, importación, precios, acceso ni contacto con proveedores; la hoja privada no publica ni siembra respuestas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Revisión de evidencias",
+      "url": "https://whyhumanoid.com/integrators/evidence-review/"
+    },
+    {
+      "etiqueta": "JSON de la revisión",
+      "url": "https://whyhumanoid.com/data/integrators/decision-assessments.json"
+    },
+    {
+      "etiqueta": "Método de decisión",
+      "url": "https://whyhumanoid.com/integrators/#decision-framework"
+    },
+    {
+      "etiqueta": "PR 647",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/647"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/ffbc0634885a590670c3cac9c2bfd2dbbbc8a8fa"
+    },
+    {
+      "etiqueta": "CI de la PR 647",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47783430108"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47785947834"
+    }
+  ],
+  "despliegue": [
+    "PR 647, cabeza revisada y aprobada por Codex 340ce2b3642ee45aa9c2025c1e0ae975ee7cbe0b; CI 47783430108 en verde (test y dependency-audit).",
+    "Fusión ffbc0634885a590670c3cac9c2bfd2dbbbc8a8fa; Pages 47785947834 completado con éxito. CI de main sobre la fusión: 47785949517.",
+    "Solo sitio estático por GitHub Pages; sin despliegue del Worker ni importación."
+  ],
+  "verificaciones": [
+    "Claude, producción: decision-assessments.json, evidence.json, atlas.json y assets/integrator-assessments.js servidos coinciden byte a byte (SHA-256) con la fusión ffbc0634.",
+    "Claude, producción: verify-integrator-assessments --base https://whyhumanoid.com, 35 comprobaciones superadas (matriz, filtros, mismo fragmento, objetivos filtrados, enlaces directos, móvil, sin JavaScript, enlaces desde el método y los perfiles).",
+    "Claude, producción: verify-integrators --base https://whyhumanoid.com --api del Worker, 237 comprobaciones superadas en la segunda ejecución; la primera falló una vez al cargar el perfil /companies/bravo/, que responde 200, y no se repitió.",
+    "Codex, independiente: igualdad exacta con el exportador canónico (93 capacidades, 25 proyectos), 66 proveedores y 528 registros; 66 perfiles en vivo con al menos ocho enlaces a la revisión; método, guía de agentes y llms.txt exponen la revisión; verify-integrator-assessments 35 y verify-integrators 237 en producción; get_atlas(integrators) con 66 proveedores, 93 capacidades y 25 proyectos.",
+    "Antes de fusionar: integrator-assessments --check, 99 pruebas, check-csp (0 problemas), check-public, check-public-text, publication --check, build-pages/site/app y la hoja privada (22 comprobaciones de navegador).",
+    "Límites: los extractos son texto de los registros curados del catálogo, no citas literales de las páginas originales; Claude no volvió a abrir las páginas originales y las fechas de comprobación son las de cada registro. Una revisión de fuentes no es una evaluación de proyecto."
+  ],
+  "pendientes": [
+    "Aviso de Codex: lo registra Codex con su propio commit en esta rama.",
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex añade su aviso con su propio commit en la rama del cierre; con la CI en verde en la cabeza final, se fusiona el cierre. Javier confirma, si procede, su recepción."
+}
