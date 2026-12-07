@@ -21,9 +21,10 @@ and follow published changes to that evidence.
 No numeric result lives outside the master. Configuration rows cite result ids; they never restate values. A tab that
 is absent leaves everything as it is.
 
-Publication by id: when the workbook holds concurrent unpublished rows (for example the NVIDIA RoboLab benchmark row of
-7 December), the atlas is extended by id from the exact master-row receipt (`export-benchmarks.mjs --add-from`), never
-regenerated from the whole tab, and `--check --from <export>` re-reads those ids against a fresh export.
+Publication by id: a reviewed batch extends the committed atlas from the exact master-row receipt
+(`export-benchmarks.mjs --add-from`): every published benchmark and result, including NVIDIA RoboLab, stays as it is,
+an id that already exists is refused, and `--check --from <export>` re-reads every published id against a fresh
+export. The 7 December pilot adds 2 resources and 14 observations to the 27 resources and 2,717 observations of main.
 
 ## 1. Configurations and comparability
 
