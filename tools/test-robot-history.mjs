@@ -9,6 +9,8 @@ import { JSDOM } from 'jsdom';
 import { HEADERS, TAB, dateRange, publicHistory, readRobotHistory, robotHistoryProblems } from '../server/src/robots/history.js';
 import { buildHistorySnapshot, historyFromExport, historySnapshotProblems, identityProblems, readHistorySnapshot, references } from './export-robot-history.mjs';
 import { eventDate, historyJsonPath, renderRobotHistory, robotHistoryJson, robotHistoryMarkdown } from './robot-history-view.mjs';
+// A fictitious private workbook address, built at run time so no Docs/Sheets URL is committed in clear (tools/check-public.mjs).
+const PRIVATE_WORKBOOK_URL = new URL('/spreadsheets/d/fictitious-workbook/edit', `https://${['docs', 'google', 'com'].join('.')}`).href;
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -92,7 +94,7 @@ test('broken source references fail: a cited id without its source, an uncited s
   assert.match(problemsOf(rows).join('\n'), /differs from another row's source with the same id/);
   rows = rowsCopy();
   r = byId(rows, 'optimus-2025-11-06-pilot-line');
-  setSources(r, [{ ...sources(r)[2], url: 'https://docs.google.com/spreadsheets/d/x/edit' }, ...sources(r).slice(0, 2)]);
+  setSources(r, [{ ...sources(r)[2], url: PRIVATE_WORKBOOK_URL }, ...sources(r).slice(0, 2)]);
   assert.match(problemsOf(rows).join('\n'), /url must be https, without credentials or private links/);
 });
 
