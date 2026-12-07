@@ -15,7 +15,7 @@
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var linkify = function (s) {
-    return esc(s).replace(/https?:\/\/[^\s<;]+/g, function (u) {
+    return esc(s).replace(/https?:\/\/(?:&amp;|[^\s<;&])+/g, function (u) {
       var tail = '';
       while (/[.,)\]]$/.test(u) && !(u.slice(-1) === ')' && u.indexOf('(') >= 0)) { tail = u.slice(-1) + tail; u = u.slice(0, -1); }
       return '<a href="' + u + '" rel="noopener noreferrer">' + u.replace(/^https?:\/\/(www\.)?/, '') + '</a>' + tail;
@@ -408,11 +408,17 @@
     return '<div class="pp" data-id="' + esc(r.component_id) + '" data-class="' + cls + '" data-fam="' + fam + '">' + caution + famNote + sections + src + '</div>';
   };
 
+  var COMPUTE_LOCATIONS = { on_robot: 'On robot', industrial_edge: 'Industrial edge', data_centre: 'Data centre', not_recorded: 'Compute location not recorded' };
+  var computeLocation = function (r) {
+    if (familyOf(r) !== 'compute_module') return '';
+    var s = parseSpecs(r.technical_specifications).filter(function (x) { return x.metric === 'compute_location'; })[0];
+    return s && Object.prototype.hasOwnProperty.call(COMPUTE_LOCATIONS, s.value) ? s.value : 'not_recorded';
+  };
   // Facets of one product for the catalogue filters.
   var facetsOf = function (r) {
     var touch = isTactile(r) || familyOf(r) === 'unclassified';
     return {
-      fam: familyOf(r), cls: classOf(r.group), principle: touch ? principleOf(r.principle) : 'not_applicable', quantities: touch ? quantitiesOf(r.measured) : [], interfaces: interfacesOf(r.interface),
+      compute: computeLocation(r), fam: familyOf(r), cls: classOf(r.group), principle: touch ? principleOf(r.principle) : 'not_applicable', quantities: touch ? quantitiesOf(r.measured) : [], interfaces: interfacesOf(r.interface),
       ros: rosOf(r.software), licence: licenceOf(r.licence), price: priceOf(r.list_price).state
     };
   };
@@ -501,8 +507,9 @@
     // Mechanical facets (30 Nov 2026): only on classified products; "none" otherwise, never a guess.
     var pt = r.product_type || 'none';
     var mech = r.transmission_mechanism || 'none';
-    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '" data-pt="' + esc(pt) + '" data-mech="' + esc(mech) + '">'
+    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-compute="' + esc(f.compute) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '" data-pt="' + esc(pt) + '" data-mech="' + esc(mech) + '">'
       + '<p class="pc-k"><span class="fam-l">' + esc(familyLabel(f.fam)) + '</span><span class="cls cls-' + f.cls + '">' + esc(CLASS_LABEL[f.cls]) + '</span>' + (touch ? '<span>' + esc(principleLabel(f.principle)) + '</span>' : '') + (r.product_type ? '<span class="pc-mech">' + esc(MECH_LABEL[r.product_type] || r.product_type) + ' · ' + esc(MECH_LABEL[r.transmission_mechanism] || r.transmission_mechanism) + '</span>' : '') + '</p>'
+      + (f.compute ? '<p class="pc-k">' + esc(COMPUTE_LOCATIONS[f.compute]) + '</p>' : '')
       + '<h3><a href="' + pathOf(r.component_id) + '">' + esc(r.name) + '</a></h3>'
       + '<p class="pc-m">' + (makers || esc(r.manufacturer || 'Maker not recorded')) + '</p>'
       + '<p class="pc-q">' + esc(clip(r['function'] || r.measured, 170)) + '</p>'
@@ -514,7 +521,7 @@
   };
 
   root.WHComponents = {
-    pathOf: pathOf, clip: clip, cardHtml: cardHtml,
+    COMPUTE_LOCATIONS: COMPUTE_LOCATIONS, computeLocation: computeLocation, pathOf: pathOf, clip: clip, cardHtml: cardHtml,
     esc: esc, linkify: linkify, GROUPS: GROUPS, CLASS_ORDER: CLASS_ORDER, CLASS_LABEL: CLASS_LABEL, classOf: classOf,
     PRINCIPLES: PRINCIPLES, principleOf: principleOf, principleLabel: principleLabel, QUANTITIES: QUANTITIES, quantitiesOf: quantitiesOf,
     INTERFACES: INTERFACES, interfacesOf: interfacesOf, rosOf: rosOf, ROS_LABEL: ROS_LABEL, licenceOf: licenceOf, LICENCE_LABEL: LICENCE_LABEL,

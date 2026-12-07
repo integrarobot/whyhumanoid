@@ -6323,6 +6323,202 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_festo.com": {
+      "slugs": [
+        "festo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_hailo.ai": {
+      "slugs": [
+        "hailo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_en.inspire-robots.com": {
+      "slugs": [
+        "inspire-robots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_lgensol.com": {
+      "slugs": [
+        "lg-energy-solution"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_luminar": {
+      "slugs": [
+        "luminar"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_mediatek.com": {
+      "slugs": [
+        "mediatek"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_microvision.com": {
+      "slugs": [
+        "microvision"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_murata.com": {
+      "slugs": [
+        "murata"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_ovt.com": {
+      "slugs": [
+        "omnivision"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_panasonic-energy": {
+      "slugs": [
+        "panasonic-energy"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_semiconductor.samsung.com": {
+      "slugs": [
+        "samsung-semiconductor"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_schunk.com": {
+      "slugs": [
+        "schunk"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_sick.com": {
+      "slugs": [
+        "sick"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_sony-semicon.com": {
+      "slugs": [
+        "sony-semiconductor-solutions"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_tdk-micronas": {
+      "slugs": [
+        "tdk-micronas"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_teledyne-flir": {
+      "slugs": [
+        "teledyne-flir"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_touchlab.io": {
+      "slugs": [
+        "touchlab"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_3m.com": {
+      "slugs": [
+        "3m"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_corporate.arcelormittal.com": {
+      "slugs": [
+        "arcelormittal"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_atimaterials.com": {
+      "slugs": [
+        "ati"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_basf.com": {
+      "slugs": [
+        "basf"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_covestro.com": {
+      "slugs": [
+        "covestro"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_dupont.com": {
+      "slugs": [
+        "dupont"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_evonik.com": {
+      "slugs": [
+        "evonik"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_hexcel.com": {
+      "slugs": [
+        "hexcel"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_m-chemical.co.jp": {
+      "slugs": [
+        "mitsubishi-chemical"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_toray.com": {
+      "slugs": [
+        "toray"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_amd": {
+      "slugs": [
+        "amd"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8048,6 +8244,24 @@
     ],
     "other_robot|asylonrobotics.com": [
       "asylon-robotics"
+    ],
+    "other_robot|yaskawa.eu.com/robotics/robots": [
+      "yaskawa-motoman"
+    ],
+    "other_robot|static.rokae.com/downloads/brochure/rokae_collaborative%20robots%20catalog.pdf": [
+      "rokae"
+    ],
+    "other_robot|new.abb.com/news/detail/127079/prsrl-abb-expands-large-industrial-robot-portfolio": [
+      "abb-robotics"
+    ],
+    "other_robot|fanucamerica.com/products/robot": [
+      "fanuc"
+    ],
+    "other_robot|kuka.com/en-us/products/robotics-systems/north-america-inventory": [
+      "kuka"
+    ],
+    "other_robot|righthandrobotics.com/products": [
+      "righthand-robotics"
     ]
   },
   "reports": {
@@ -8630,7 +8844,33 @@
     "/software/bitmetrics-pick-plus/",
     "/software/helix-02/",
     "/software/openvla/",
-    "/software/v-jepa-2/"
+    "/software/v-jepa-2/",
+    "/software/carbon-sanctuary-ai/",
+    "/software/dactyl-openai/",
+    "/software/fieldlink-trimble/",
+    "/software/thingworx-ptc/",
+    "/software/cosmos-3/",
+    "/software/curobo/",
+    "/software/deepstream/",
+    "/software/enpire/",
+    "/software/halos-robotics/",
+    "/software/isaac-capture/",
+    "/software/isaac-healthcare/",
+    "/software/groot-2/",
+    "/software/groot-reference-humanoid/",
+    "/software/groot-dreams/",
+    "/software/groot-mimic/",
+    "/software/isaac-lab/",
+    "/software/isaac-lab-arena/",
+    "/software/isaac-manipulator/",
+    "/software/isaac-ros/",
+    "/software/jetpack/",
+    "/software/mega/",
+    "/software/metropolis/",
+    "/software/omniverse/",
+    "/software/omniverse-libraries/",
+    "/software/tensorrt/",
+    "/software/warp/"
   ],
   "wiki": [
     "/wiki/",

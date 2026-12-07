@@ -60,7 +60,7 @@ test('section markup: anchors, every panel readable without JavaScript, caption,
   const html = page('/components/');
   assert.equal((html.match(/id="explore"/g) ?? []).length, 1);
   assert.equal((html.match(/id="anatomy"/g) ?? []).length, 1);
-  assert.match(html, /<nav class="views"[^>]*><a href="#anatomy">Anatomy<\/a><a href="#explore">Explore<\/a>/);
+  assert.match(html, /<nav class="views"[^>]*><a href="#families">By function<\/a><a href="#anatomy">Anatomy<\/a><a href="#explore">Explore<\/a>/);
   const section = html.slice(html.indexOf('id="explore"'), html.indexOf('</section>', html.indexOf('an-about')) + 10);
   assert.equal((section.match(/class="hx-p"/g) ?? []).length, 9);
   assert.ok(!/class="hx-p"[^>]*hidden/.test(section), 'no panel hidden in the HTML');
