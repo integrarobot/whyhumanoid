@@ -1545,10 +1545,21 @@
     const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
     const pub = i.origin === 'historical_backfill' ? 'Published before change tracking began (history, not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
     const why = i.matched_because.map((m) => `${esc(WL_TYPE[m.type] || m.type)}: ${esc(m.label || m.value)}`).join('; ');
-    const val = (o) => (o.value === null ? 'not reported' : `${o.value}${o.n_evals && /success/i.test(o.metric || '') ? ` of ${o.n_evals}` : ''} ${o.unit}`);
+    // Values keep the source's unit and measure kind: a percentage stays a percentage (its n is shown apart, never turned
+    // into a count); "x of n" only for a documented full-success count; progress and preference say what they are not.
+    const amount = (v, unit) => (unit === '%' ? `${v}%` : `${v}${unit ? ` ${unit}` : ''}`);
+    const KIND_NOTE = { progress: 'progress score, partial credit; not completion', preference_rating: 'preference rating; not success', mean_score: 'mean score with partial credit' };
+    const val = (o) => {
+      if (o.value === null) return 'not reported';
+      const count = o.measure_kind === 'full_success' && o.unit !== '%' && Number.isInteger(o.n_evals);
+      const main = count ? `${o.value} of ${o.n_evals}${o.unit ? ` ${o.unit}` : ''}` : amount(o.value, o.unit);
+      const extra = [!count && o.n_evals ? `n = ${o.n_evals}` : '', KIND_NOTE[o.measure_kind] || ''].filter(Boolean).join('; ');
+      return extra ? `${main} (${extra})` : main;
+    };
+    const point = (x) => `${amount(x.value, x.unit)}${x.n_evals ? ` (n = ${x.n_evals})` : ''}`;
     const obs = i.observations.map((o) => `<li>${esc(o.model)}${o.model_configuration ? ` (${esc(o.model_configuration)})` : ''} · ${esc(o.task_scope || o.track || '')} · ${esc(o.metric)}: <b>${esc(val(o))}</b> ${o.source_url ? link(o.source_url, 'source') : ''}${o.result_date ? ` <span class="lbl">${esc(wlDate(o.result_date))}${o.date_meaning ? `, ${esc(o.date_meaning)}` : ''}</span>` : ''}</li>`).join('');
     const mv = { improved: 'better in the source’s stated direction', declined: 'worse in the source’s stated direction', unchanged: 'unchanged', not_ordered: 'not ordered' };
-    const measured = i.measured_changes.map((m) => `<li>${esc(String(m.before.value))} → ${esc(String(m.after.value))} ${esc(m.after.unit)}: ${esc(mv[m.movement] || m.movement)}${m.limits?.length ? ` <span class="lbl">${esc(m.limits.join(' '))}</span>` : ''}</li>`).join('');
+    const measured = i.measured_changes.map((m) => `<li>${esc(point(m.before))} → ${esc(point(m.after))}: ${esc(mv[m.movement] || m.movement)}${m.limits?.length ? ` <span class="lbl">${esc(m.limits.join(' '))}</span>` : ''}</li>`).join('');
     return `<li class="wl-item"><h4 tabindex="-1">${esc(i.benchmark_name)}</h4><p class="wl-flags">${flags}<span class="wl-flag">${esc(i.change_class.label)}</span></p>` +
       `<p>${esc(i.what_changed)}</p>` +
       (measured ? `<p>Measured within one protocol, configuration and task (no cause attributed):</p><ul class="ord-list">${measured}</ul>` : '') +
