@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261207-1121-deployment-scope-http-source",
+  "tarea": "Deployment Scope: aceptar fuentes públicas HTTP genuinas citadas por el propio caso y rotularlas «Source (HTTP)» en Deployments y Planner",
+  "origen": "Javier",
+  "fecha": "2026-12-07T11:21:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Validador de Deployment Scope: source_url admite http o https público sin credenciales; sigue exigiendo igualdad exacta con la fuente de un registro citado del mismo caso",
+    "Siguen rechazados javascript:, data:, file: y otros esquemas, Google Docs/Drive, direcciones mal formadas, literales IPv6, rangos IPv4 privados, de bucle local, enlace local y reservados, hosts de una etiqueta y sufijos locales",
+    "Vista de caso de Deployments y comparación de Planner: un solo ayudante rotula la fuente HTTP como «Source (HTTP)», con el mismo escape y noopener noreferrer; la salida HTTPS no cambia",
+    "Enmienda de compatibilidad documentada en ops/deployments/scope-contract.md; versión 1, cabeceras y vocabularios sin cambios",
+    "Pruebas con filas sintéticas: validador en server/test/planner-pd3.test.js y renderizado real de la app en tools/test-deployment-scope-source.mjs, añadida a CI"
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/659"
+    }
+  ],
+  "despliegue": [
+    "Pendiente: revisión independiente, CI, fusión y verificación en TEST y producción por Codex. Sin cambios de datos, importaciones, roles, infraestructura ni precios."
+  ],
+  "verificaciones": [
+    "planner-pd3, import-scoped y access: 67 pruebas en verde",
+    "test-deployment-scope-source y test-company-search: 6 en verde",
+    "verify-premium-app, check-public y check-csp en verde",
+    "npm test del servidor: 624 de 625; el fallo de catalogue-export.test.js necesita historia de git ausente en el clon superficial y falla igual en main"
+  ],
+  "pendientes": [
+    "Revisión independiente de Codex del PR",
+    "Verificación en TEST y producción tras la fusión (Codex)"
+  ],
+  "siguiente_accion": "Codex revisa el PR #659, lo fusiona si procede y verifica TEST y producción"
+}
