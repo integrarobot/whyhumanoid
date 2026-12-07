@@ -152,6 +152,18 @@ export function evidenceReference(snapshot, resultId) {
     checked_at: r.checked_at,
     limitations: r.limitations,
     snapshot_built_at: snapshot.snapshot?.built_at ?? null,
+    // The validated public context of this result, frozen with it: the result record, its protocol (definition, lineage,
+    // measures, comparison factors, saturation statement, sources, limitations), its configuration (every factor with
+    // basis, locator or missing reason, dates, sources, limitations, supersession) and the source-documented comparisons
+    // in its comparability group that include its configuration. Lists that grow when other results are added
+    // (the protocol's benchmark versions, the configuration's result ids) are left out, so an unrelated addition never
+    // changes this reference.
+    context: {
+      result: r,
+      protocol: (({ benchmark_versions: _versions, ...rest }) => rest)(p),
+      configuration: c ? (({ result_ids: _ids, ...rest }) => rest)(c) : null,
+      comparisons: c ? snapshot.comparisons.filter((k) => k.comparability_group === r.comparability_group && k.configuration_ids.includes(c.id)) : [],
+    },
   };
   return ref;
 }

@@ -61,17 +61,33 @@ full successes, a percentage keeps its sign (`fmtValue`). Tests: `tools/test-eva
 ## 2. Acceptance-trial drafts in Planner
 
 A private draft per Planner case and task (unique while not deleted), started from one published result id. The
-server resolves the reference from the published snapshot (`evidenceReference`): result, benchmark, protocol and
-lineage, configuration and factor bases, model, task and scope, metric, measure kind, value, unit, n, direction,
-comparability group, source, dates and limitations. A client never supplies evidence. It is frozen at creation with a
-fingerprint (without the snapshot build time) and compared with the current snapshot on every read: `unchanged`,
-`changed` (with the differing fields), `withdrawn`, or `unavailable` when the snapshot cannot be read, which is never
-shown as unchanged; creation saves nothing when the evidence cannot be read (503).
+server resolves the reference from the published snapshot (`evidenceReference`): the flat summary (result, protocol,
+configuration label and factor bases, model, task, metric, measure kind, value, unit, n, direction, group, source,
+dates, limitations) plus the validated public context it rests on: the full result record, its protocol (definition,
+lineage, measures, comparison factors, saturation statement, sources, limitations), its configuration (every factor
+with basis, locator or missing reason, dates, sources, limitations, supersession) and the documented comparisons of its
+group that include its configuration. Lists that grow when other results are added (the protocol's benchmark versions,
+the configuration's result ids) are excluded, so an unrelated addition never changes the reference. A client never
+supplies evidence. It is frozen at creation with a fingerprint (without the snapshot build time) and compared with the
+current snapshot on every read: `unchanged`, `changed` (with field paths such as `configuration.source_url` or
+`protocol.limitations`), `withdrawn`, or `unavailable` when the snapshot cannot be read, which is never shown as
+unchanged; creation saves nothing when the evidence cannot be read (503).
 
-Owner fields only, empty at creation: title, objective, measure, threshold (`at_least` or `at_most`, value, unit),
-trials planned, conditions, stop criteria and notes. Suggestions (how the source measured, its direction, task scope,
-its evaluations, the conditions it states and those it does not establish) carry their provenance and a note, and are
-never a threshold. A draft never passes, validates or accepts a task (`acceptance.established` is always false).
+The task context is frozen too (the task's status and recorded fields, with a fingerprint). On every read it is
+`unchanged`, `changed` (with the changed task fields and the current title; the draft keeps showing the task it was
+planned against) or `removed`. A changed task is never rebound implicitly: only `acknowledge_task_change: true` on an
+edit refreezes it, recorded as its own event. A removed task's draft stays readable, exportable and removable, but edits
+and acknowledgements are refused (409 `task_removed`) and change nothing.
+
+Owner fields only, empty at creation, served with their labels and prompts as `fields` (`FIELD_GUIDE`, the same in the
+app, HTTP and MCP): title, objective, required output, objects and variations, full action sequence, target time
+(`{ value > 0, unit: seconds|minutes|hours }`), measure, threshold (`at_least` or `at_most`, value, unit), trials
+planned, human preparation, allowed interventions, recovery, damage and rejection criteria, site conditions, stop
+criteria, unanswered questions and notes. Unknown is absent (null clears), never zero; `open_fields` lists the plan
+fields still empty, as a planning aid only. Suggestions (how the source measured, its direction, task scope, its
+evaluations, the conditions it states and those it does not establish) carry their provenance and a note, and are
+never a threshold or a target time. A draft never passes, validates or accepts a task (`acceptance.established` is
+always false), however complete.
 
 Access: the case's Planner right (`requirePlanner`). Reads with the owner's session or a `planner:read` grant; writes
 with the owner's session, or an agent key with the intake write grant and, for OAuth, `planner:write`; read-only keys
@@ -84,7 +100,8 @@ additive, dry run first, TEST before production); without the table the routes a
   private export `GET …/acceptance-trials.json` (no-store). The full case export `export.json` carries the drafts with
   their frozen reference.
 - MCP (`/mcp` and `/mcp/planner`): `get_acceptance_trial_drafts`; with write access `create_acceptance_trial_draft`,
-  `update_acceptance_trial_draft`, `delete_acceptance_trial_draft`. Same service as HTTP.
+  `update_acceptance_trial_draft` (with `acknowledge_task_change`), `delete_acceptance_trial_draft`. Same service as HTTP.
+- The draft export and the full case export carry every field, the frozen evidence and task context, and both statuses.
 - App: the Planner tab "Acceptance trials" (`#planner/<case>/acceptance`); the public link from each configured result
   is `/app/#planner/acceptance/<result_id>` (only the public id; nothing private in any URL), which chooses a case.
 - Tests: `server/test/planner-acceptance.test.js`; browser: `node tools/verify-acceptance.mjs` (set `WH_CHROMIUM` to

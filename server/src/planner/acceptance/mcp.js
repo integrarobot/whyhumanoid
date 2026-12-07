@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { HttpError } from '../../http.js';
 import { intakeEnabled } from '../intake/service.js';
-import { createTrial, deleteTrial, listTrials, updateTrial, DATA_FIELDS } from './service.js';
+import { createTrial, deleteTrial, listTrials, updateTrial, FIELD_GUIDE } from './service.js';
 
 export async function registerAcceptanceTools(server, { db, config, account, now, cases, fetchPublic }) {
   if (!account || !cases.length) return;
@@ -14,13 +14,14 @@ export async function registerAcceptanceTools(server, { db, config, account, now
   const ann = (write) => ({ readOnlyHint: !write, destructiveHint: write, idempotentHint: !write, openWorldHint: false });
   server.registerTool('get_acceptance_trial_drafts', {
     title: 'Read acceptance-trial drafts', annotations: { title: 'Read acceptance-trial drafts', ...ann(false) },
-    description: 'Private acceptance-trial drafts of a granted Deployment Planner case: per task, the frozen reference to the published benchmark result it started from, that reference\'s status now (unchanged, changed, withdrawn or unavailable), suggested defaults with their provenance and the owner\'s own fields. A draft never accepts or validates a task, and a source result does not transfer to the customer\'s robot or site. Read-only.',
+    description: 'Private acceptance-trial drafts of a granted Deployment Planner case: per task, the frozen reference to the published benchmark result it started from and its status now (unchanged, changed, withdrawn or unavailable), the task context frozen with the draft and its status now (unchanged, changed or removed; a removed task\'s draft is read-only), suggested defaults with their provenance, the owner\'s own fields, the open plan fields and the field guide. A draft never accepts or validates a task, and a source result does not transfer to the customer\'s robot or site. Read-only.',
     inputSchema: { case_id: id },
   }, safe(({ case_id }) => listTrials(db, config, account, case_id, now, opts)));
   if (!intakeEnabled(config)) return;
   const rows = (await db.prepare("SELECT 1 FROM planner_agent_scopes s JOIN planner_grants g ON g.id = s.grant_id WHERE g.account_id = ? AND g.credential_id = ? AND g.revoked_at IS NULL AND s.scope = 'write' LIMIT 1").bind(account.accountId, account.tokenHash).all()).results ?? [];
   if (!rows.length || (account.oauthScopes && !account.oauthScopes.includes('planner:write'))) return;
-  const data = z.string().max(24000).describe(`JSON object of owner fields: ${DATA_FIELDS.join(', ')}. threshold is { comparator: at_least|at_most, value, unit } and is the customer's own criterion: never copy it from the source result. null clears a field.`);
+  const guide = FIELD_GUIDE.map((f) => `${f.id} (${f.prompt})`).join('; ');
+  const data = z.string().max(64000).describe(`JSON object of owner fields, only from what the user states: ${guide}. target_time is { value > 0, unit: seconds|minutes|hours }; threshold is { comparator: at_least|at_most, value, unit } and is the customer's own criterion: never copy it from the source result. Unknown stays absent; null clears a field.`);
   const parse = (s) => { if (s === undefined) return undefined; try { return JSON.parse(s); } catch { throw new HttpError(400, 'invalid_json'); } };
   server.registerTool('create_acceptance_trial_draft', {
     title: 'Start an acceptance-trial draft', annotations: { title: 'Start an acceptance-trial draft', ...ann(true) },
@@ -29,9 +30,9 @@ export async function registerAcceptanceTools(server, { db, config, account, now
   }, safe(({ case_id, revision, task_item_id, result_id, data_json }) => createTrial(db, config, account, case_id, { revision, task_item_id, result_id, ...(data_json !== undefined ? { data: parse(data_json) } : {}) }, now, opts)));
   server.registerTool('update_acceptance_trial_draft', {
     title: 'Edit an acceptance-trial draft', annotations: { title: 'Edit an acceptance-trial draft', ...ann(true) },
-    description: 'Edit the owner fields of an acceptance-trial draft in a granted case. The evidence reference cannot be edited. Read the case revision first.',
-    inputSchema: { case_id: id, trial_id: z.string().max(80), revision: z.number().int().nonnegative(), data_json: data },
-  }, safe(({ case_id, trial_id, revision, data_json }) => updateTrial(db, config, account, case_id, trial_id, { revision, data: parse(data_json) }, now, opts)));
+    description: 'Edit the owner fields of an acceptance-trial draft in a granted case. The evidence reference cannot be edited, and a draft whose task was removed cannot be edited (task_removed). When the task changed, set acknowledge_task_change only after the user has reviewed the draft against the task as it is now. Read the case revision first.',
+    inputSchema: { case_id: id, trial_id: z.string().max(80), revision: z.number().int().nonnegative(), data_json: data.optional(), acknowledge_task_change: z.literal(true).optional() },
+  }, safe(({ case_id, trial_id, revision, data_json, acknowledge_task_change }) => updateTrial(db, config, account, case_id, trial_id, { revision, ...(data_json !== undefined ? { data: parse(data_json) } : {}), ...(acknowledge_task_change ? { acknowledge_task_change } : {}) }, now, opts)));
   server.registerTool('delete_acceptance_trial_draft', {
     title: 'Remove an acceptance-trial draft', annotations: { title: 'Remove an acceptance-trial draft', ...ann(true) },
     description: 'Remove an acceptance-trial draft from a granted case, after the user asks for it. Read the case revision first.',

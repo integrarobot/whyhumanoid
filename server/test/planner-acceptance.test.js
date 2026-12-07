@@ -35,9 +35,10 @@ async function agent(ctx, o, scopes) {
   const keyId = keys.find((x) => x.label === `agent ${JSON.stringify(scopes)}`).id;
   const g = await ctx.call('POST', `/v1/planner/cases/${o.caseId}/grants`, { token: o.session, body: { key_id: keyId, ...scopes } });
   assert.equal(g.status, 201, await g.clone().text());
+  const grantId = (await g.json()).grants.find((x) => x.label === `agent ${JSON.stringify(scopes)}` && !x.revoked_at)?.id;
   const client = new Client({ name: 'acceptance-agent', version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: { ...Object.fromEntries(new Headers(init.headers).entries()), authorization: `Bearer ${k.api_key}` } }) }));
-  return { key: k.api_key, client };
+  return { key: k.api_key, client, grantId };
 }
 
 test('schema-0018 is additive and idempotent, dry run first', async () => {
@@ -131,7 +132,31 @@ test('evidence status: changed, withdrawn and unavailable (a loader failure is n
   ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(changed));
   const c = await status();
   assert.equal(c.status, 'changed');
-  assert.deepEqual(c.differences, ['limitations']);
+  assert.deepEqual(c.differences, ['result.limitations']);
+  // Configuration and protocol context count too (Codex 7 Dec): limitations and sources of the configuration, the
+  // protocol's limitations; an unrelated addition elsewhere does not.
+  const cfgId = configurations().results.find((r) => r.id === SET_A).configuration_id;
+  const protocolId = configurations().results.find((r) => r.id === SET_A).protocol_id;
+  for (const [mutate, expected] of [
+    [(x) => { x.configurations.find((k) => k.id === cfgId).limitations += ' Synthetic.'; }, ['configuration.limitations']],
+    [(x) => { x.configurations.find((k) => k.id === cfgId).source_url = 'https://example.org/synthetic'; }, ['configuration.source_url']],
+    [(x) => { x.protocols.find((k) => k.id === protocolId).limitations += ' Synthetic.'; }, ['protocol.limitations']],
+    [(x) => { const f = x.configurations.find((k) => k.id === cfgId).factors; const k0 = Object.keys(f).find((k) => f[k].basis === 'not_established'); f[k0].missing_reason += ' Synthetic.'; }, ['configuration.factors']],
+  ]) {
+    const v = configurations(); mutate(v);
+    ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(v));
+    const st = await status();
+    assert.equal(st.status, 'changed', JSON.stringify(expected));
+    assert.deepEqual(st.differences, expected);
+  }
+  {
+    // Another configuration's change leaves this reference unchanged.
+    const v = configurations();
+    const other = v.configurations.find((k) => k.id !== cfgId && k.protocol_id !== protocolId) ?? v.configurations.find((k) => k.id !== cfgId);
+    other.limitations += ' Synthetic.';
+    ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(v));
+    assert.equal((await status()).status, 'unchanged');
+  }
   assert.equal(c.reference.limitations, made.body.trial.evidence.reference.limitations, 'the frozen reference does not move');
   const withdrawn = configurations();
   withdrawn.results = withdrawn.results.filter((r) => r.id !== SET_A);
@@ -184,4 +209,142 @@ test('without the Planner right, drafts are refused (no new paid tier, no charge
   const r = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: SET_A } }));
   assert.equal(r.status, 403);
   assert.equal(r.body.error, 'planner_entitlement_required');
+});
+
+test('structured plan fields: every field of the brief is saved, validated and exported; unknown stays absent', async () => {
+  const { FIELD_GUIDE } = await import('../src/planner/acceptance/service.js');
+  for (const id of ['required_output', 'objects_variations', 'action_sequence', 'target_time', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'unanswered_questions']) {
+    assert.ok(FIELD_GUIDE.some((f) => f.id === id && f.prompt && f.label), id);
+  }
+  const { ctx, o } = await world();
+  const made = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: SET_A } }));
+  const t = made.body.trial;
+  assert.equal(t.open_fields.length, 12, 'every plan field starts open');
+  assert.ok(!('target_time' in t.data), 'no target time until the owner enters one');
+  const list = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body;
+  assert.deepEqual(list.fields.map((f) => f.id), FIELD_GUIDE.map((f) => f.id), 'the field guide is served with the drafts');
+  const bad = async (data) => json(await ctx.call('POST', `${base(o.caseId)}/${t.id}`, { token: o.session, body: { revision: made.body.revision, data } }));
+  for (const data of [{ target_time: { value: 0, unit: 'minutes' } }, { target_time: { value: 3, unit: 'days' } }, { target_time: 5 }, { recovery: '   ' }, { action_sequence: 'x'.repeat(4001) }, { unanswered_questions: 7 }, { trials_planned: 0 }]) {
+    const r = await bad(data);
+    assert.equal(r.status, 422, JSON.stringify(data));
+  }
+  const full = {
+    required_output: 'Bottle upright and capped on the tray.', objects_variations: 'Three bottle sizes; half-full and full.', action_sequence: '1 pick, 2 place, 3 cap, 4 release.',
+    target_time: { value: 45, unit: 'seconds' }, measure: 'Accepted bottles per trial', threshold: { comparator: 'at_least', value: 19, unit: 'of 20' }, trials_planned: 20,
+    human_preparation: 'Tray reset by an operator between trials.', allowed_interventions: 'None counted as success; any touch fails the trial.', recovery: 'One regrasp allowed.',
+    damage_rejection_criteria: 'Spill, crushed bottle or tray contact rejects the trial.', stop_criteria: 'Three consecutive failures.', unanswered_questions: PRIVATE,
+  };
+  const saved = await bad(full);
+  assert.equal(saved.status, 200, JSON.stringify(saved.body));
+  assert.deepEqual(saved.body.trial.open_fields, []);
+  assert.deepEqual(saved.body.trial.data.target_time, { value: 45, unit: 'seconds' });
+  const cleared = await json(await ctx.call('POST', `${base(o.caseId)}/${t.id}`, { token: o.session, body: { revision: saved.body.revision, data: { target_time: null } } }));
+  assert.ok(!('target_time' in cleared.body.trial.data) && cleared.body.trial.open_fields.includes('target_time'), 'cleared means absent, never zero');
+  const history = JSON.stringify((await json(await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session }))).body.history);
+  assert.ok(!history.includes(PRIVATE) && !history.includes('Bottle upright'), 'no plan content in events');
+  const ex = await (await ctx.call('GET', `${base(o.caseId)}.json`, { token: o.session })).json();
+  const d = ex.trials[0];
+  assert.equal(d.data.required_output, full.required_output);
+  assert.equal(d.data.unanswered_questions, PRIVATE);
+  assert.equal(d.task.status, 'unchanged');
+  assert.equal(d.evidence.status, 'unchanged');
+  assert.ok(ex.fields.length === FIELD_GUIDE.length);
+  assert.equal(d.acceptance.established, false);
+});
+
+test('task context: frozen with the draft; a changed task is flagged, never rebound silently; a removed task makes the draft read-only', async () => {
+  const { ctx, o } = await world();
+  const task = o.tasks[0];
+  const originalTitle = task.data?.title ?? (await json(await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session }))).body.items.find((i) => i.id === task.id).data.title;
+  const made = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: task.id, result_id: SET_A } }));
+  assert.equal(made.body.trial.task.status, 'unchanged');
+  assert.equal(made.body.trial.task.frozen.title, originalTitle);
+  // A material task edit.
+  const edit = await json(await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items/${task.id}`, { token: o.session, body: { revision: made.body.revision, data: { title: 'Renamed synthetic task', accepted_result: 'A different acceptance rule' } } }));
+  assert.equal(edit.status, 200, JSON.stringify(edit.body));
+  let d = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0];
+  assert.equal(d.task.status, 'changed');
+  assert.ok(d.task.differences.includes('title') && d.task.differences.includes('accepted_result'), JSON.stringify(d.task.differences));
+  assert.equal(d.task_title, originalTitle, 'the draft keeps the task it was planned against');
+  assert.equal(d.task.current_title, 'Renamed synthetic task');
+  assert.equal(d.task.frozen.title, originalTitle);
+  assert.equal(d.editable, true);
+  // Editing does not rebind; an explicit acknowledgement does, and is recorded.
+  let rev = await revisionOf(ctx, o);
+  const edited = await json(await ctx.call('POST', `${base(o.caseId)}/${d.id}`, { token: o.session, body: { revision: rev, data: { recovery: 'One regrasp.' } } }));
+  assert.equal(edited.body.trial.task.status, 'changed');
+  assert.equal((await json(await ctx.call('POST', `${base(o.caseId)}/${d.id}`, { token: o.session, body: { revision: edited.body.revision, acknowledge_task_change: 'yes' } }))).status, 400);
+  const ack = await json(await ctx.call('POST', `${base(o.caseId)}/${d.id}`, { token: o.session, body: { revision: edited.body.revision, acknowledge_task_change: true } }));
+  assert.equal(ack.status, 200, JSON.stringify(ack.body));
+  assert.equal(ack.body.trial.task.status, 'unchanged');
+  assert.equal(ack.body.trial.task_title, 'Renamed synthetic task');
+  assert.equal(ack.body.trial.data.recovery, 'One regrasp.', 'acknowledging keeps the owner fields');
+  const history = (await json(await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session }))).body.history;
+  assert.ok(history.some((h) => h.kind === 'acceptance_trial_task_acknowledged') && !JSON.stringify(history).includes('Renamed synthetic task'.toLowerCase().replace('renamed', 'xx')));
+  // Remove the task: read, export and removal stay; edits are refused and change nothing.
+  rev = await revisionOf(ctx, o);
+  assert.equal((await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items/${task.id}/delete`, { token: o.session, body: { revision: rev } })).status, 200);
+  d = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0];
+  assert.equal(d.task.status, 'removed');
+  assert.equal(d.task_removed, true);
+  assert.equal(d.editable, false);
+  assert.equal(d.data.recovery, 'One regrasp.', 'existing values stay readable');
+  assert.equal(d.acceptance.established, false);
+  rev = await revisionOf(ctx, o);
+  for (const body of [{ revision: rev, data: { notes: 'late' } }, { revision: rev, acknowledge_task_change: true }]) {
+    const r = await json(await ctx.call('POST', `${base(o.caseId)}/${d.id}`, { token: o.session, body }));
+    assert.equal(r.status, 409, JSON.stringify(body));
+    assert.equal(r.body.error, 'task_removed');
+  }
+  assert.equal(await revisionOf(ctx, o), rev, 'a refused edit changes nothing');
+  const ex = await (await ctx.call('GET', `${base(o.caseId)}.json`, { token: o.session })).json();
+  assert.equal(ex.trials[0].task.status, 'removed');
+  assert.equal(ex.trials[0].task.frozen.title, 'Renamed synthetic task');
+  const caseExport = await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}/export.json`, { token: o.session })).json();
+  assert.equal(caseExport.acceptance_trials.drafts[0].task_context.title, 'Renamed synthetic task');
+  assert.equal((await ctx.call('POST', `${base(o.caseId)}/${d.id}/delete`, { token: o.session, body: { revision: rev } })).status, 200);
+});
+
+test('agents through actual routes and MCP: stale revision, removed task, read-only and revoked keys', async () => {
+  const { ctx, o } = await world();
+  const reader = await agent(ctx, o, {});
+  const writer = await agent(ctx, o, { write: true });
+  const rev = await revisionOf(ctx, o);
+  const created = parse(await writer.client.callTool({ name: 'create_acceptance_trial_draft', arguments: { case_id: o.caseId, revision: rev, task_item_id: o.tasks[0].id, result_id: SET_A } }));
+  assert.equal(created.saved, true, JSON.stringify(created));
+  // Stale revision through MCP and HTTP.
+  const staleMcp = await writer.client.callTool({ name: 'update_acceptance_trial_draft', arguments: { case_id: o.caseId, trial_id: created.trial.id, revision: rev, data_json: JSON.stringify({ recovery: 'x' }) } });
+  assert.equal(staleMcp.isError, true);
+  assert.equal(parse(staleMcp).error, 'revision_conflict');
+  const staleHttp = await json(await ctx.call('POST', `${base(o.caseId)}/${created.trial.id}`, { token: writer.key, body: { revision: rev, data: { recovery: 'x' } } }));
+  assert.equal(staleHttp.status, 409);
+  // Structured fields through MCP.
+  const upd = parse(await writer.client.callTool({ name: 'update_acceptance_trial_draft', arguments: { case_id: o.caseId, trial_id: created.trial.id, revision: created.revision, data_json: JSON.stringify({ action_sequence: 'Pick, place, release.', target_time: { value: 2, unit: 'minutes' } }) } }));
+  assert.equal(upd.saved, true, JSON.stringify(upd));
+  assert.deepEqual(upd.trial.data.target_time, { value: 2, unit: 'minutes' });
+  // Read-only key: no write over HTTP or MCP, delete included.
+  for (const [method, path, body] of [['POST', `${base(o.caseId)}/${created.trial.id}`, { revision: upd.revision, data: { notes: 'x' } }], ['POST', `${base(o.caseId)}/${created.trial.id}/delete`, { revision: upd.revision }]]) {
+    assert.equal((await ctx.call(method, path, { token: reader.key, body })).status, 403);
+  }
+  assert.equal(await revisionOf(ctx, o), upd.revision);
+  // Removed task: the writer's MCP edit is refused; reading still works for the reader.
+  assert.equal((await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items/${o.tasks[0].id}/delete`, { token: o.session, body: { revision: upd.revision } })).status, 200);
+  const late = await writer.client.callTool({ name: 'update_acceptance_trial_draft', arguments: { case_id: o.caseId, trial_id: created.trial.id, revision: await revisionOf(ctx, o), data_json: JSON.stringify({ notes: 'late' }) } });
+  assert.equal(late.isError, true);
+  assert.equal(parse(late).error, 'task_removed');
+  const read = parse(await reader.client.callTool({ name: 'get_acceptance_trial_drafts', arguments: { case_id: o.caseId } }));
+  assert.equal(read.trials[0].task.status, 'removed');
+  assert.equal(read.trials[0].data.action_sequence, 'Pick, place, release.');
+  // Revoked grants: no read, no write.
+  for (const g of [reader, writer]) {
+    assert.ok(g.grantId, 'grant id');
+    const r = await ctx.call('POST', `/v1/planner/cases/${o.caseId}/grants/${g.grantId}/revoke`, { token: o.session, body: {} });
+    assert.equal(r.status, 200, await r.text());
+  }
+  assert.notEqual((await ctx.call('GET', base(o.caseId), { token: reader.key })).status, 200);
+  const revokedRead = await reader.client.callTool({ name: 'get_acceptance_trial_drafts', arguments: { case_id: o.caseId } }).catch((e) => ({ isError: true, thrown: String(e) }));
+  assert.equal(revokedRead.isError, true, JSON.stringify(revokedRead).slice(0, 300));
+  const revokedDelete = await ctx.call('POST', `${base(o.caseId)}/${created.trial.id}/delete`, { token: writer.key, body: { revision: await revisionOf(ctx, o) } });
+  assert.notEqual(revokedDelete.status, 200);
+  assert.equal((await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials.length, 1, 'nothing removed by a revoked key');
 });

@@ -1,7 +1,7 @@
 // Schema operation schema-0018 (WH-EVAL3): the hardcoded statements of migration 0018, additive and idempotent.
 const object = (type, name, sql) => ({ type, name, sql });
 export const ACCEPTANCE_SCHEMA = [
-  object('table', 'planner_acceptance_trials', "CREATE TABLE IF NOT EXISTS planner_acceptance_trials ( id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES planner_cases (id), task_item_id TEXT NOT NULL, result_id TEXT NOT NULL, evidence_json TEXT NOT NULL, evidence_fp TEXT NOT NULL, data_json TEXT NOT NULL DEFAULT '{}', created_by TEXT NOT NULL CHECK (created_by IN ('owner', 'agent')), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER )"),
+  object('table', 'planner_acceptance_trials', "CREATE TABLE IF NOT EXISTS planner_acceptance_trials ( id TEXT PRIMARY KEY, case_id TEXT NOT NULL REFERENCES planner_cases (id), task_item_id TEXT NOT NULL, result_id TEXT NOT NULL, evidence_json TEXT NOT NULL, evidence_fp TEXT NOT NULL, task_json TEXT, data_json TEXT NOT NULL DEFAULT '{}', created_by TEXT NOT NULL CHECK (created_by IN ('owner', 'agent')), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER )"),
   object('index', 'planner_acceptance_trials_task', 'CREATE UNIQUE INDEX IF NOT EXISTS planner_acceptance_trials_task ON planner_acceptance_trials (case_id, task_item_id) WHERE deleted_at IS NULL'),
 ];
 export const validAcceptanceSchemaRequest = (b) => b && typeof b === 'object' && !Array.isArray(b) && b.operation === 'schema-0018' && (!('dry_run' in b) || typeof b.dry_run === 'boolean') && Object.keys(b).every((k) => ['operation', 'dry_run'].includes(k));

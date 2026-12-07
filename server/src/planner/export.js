@@ -40,7 +40,7 @@ async function frozenAcceptanceTrials(db, caseId) {
     throw e;
   }
   const iso = (t) => new Date(Number(t) * 1000).toISOString();
-  return { note: TRIALS_NOTE, available: true, drafts: rows.map((r) => ({ id: r.id, task_item_id: r.task_item_id, result_id: r.result_id, status: 'draft', evidence_reference: JSON.parse(r.evidence_json).ref, frozen_at: iso(r.created_at), data: JSON.parse(r.data_json), created_by: r.created_by, created_at: iso(r.created_at), updated_at: iso(r.updated_at) })) };
+  return { note: TRIALS_NOTE, available: true, drafts: rows.map((r) => ({ id: r.id, task_item_id: r.task_item_id, result_id: r.result_id, status: 'draft', evidence_reference: JSON.parse(r.evidence_json).ref, frozen_at: iso(r.created_at), task_context: r.task_json ? JSON.parse(r.task_json).ctx : null, data: JSON.parse(r.data_json), created_by: r.created_by, created_at: iso(r.created_at), updated_at: iso(r.updated_at) })) };
 }
 
 const opt = (kind, field, v) => KINDS[kind].fields.find((f) => f.id === field)?.options?.find(([k]) => k === v)?.[1] ?? v ?? '';

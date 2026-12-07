@@ -104,10 +104,34 @@ try {
     await card.locator('input[name=value]').fill('90');
     await card.locator('input[name=unit]').fill('%');
     await card.locator('textarea[name=notes]').fill(PRIVATE);
+    // The structured plan fields of the brief, each with its prompt.
+    for (const name of ['required_output', 'objects_variations', 'action_sequence', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'unanswered_questions']) {
+      check((await card.locator(`textarea[name=${name}]`).count()) === 1, `${w}: plan field ${name} is present`);
+    }
+    check(/Still open: Required output/.test(await card.textContent()), `${w}: open plan fields are listed`);
+    await card.locator('textarea[name=required_output]').fill('Bottle capped and upright on the tray.');
+    await card.locator('textarea[name=action_sequence]').fill('Pick, place, cap, release.');
+    await card.locator('input[name=target_time_value]').fill('45');
+    await card.locator('select[name=target_time_unit]').selectOption('seconds');
     await card.locator('button[type=submit]').click();
     await page.waitForFunction(() => /Saved/.test(document.querySelector('[data-pat-msg]')?.textContent || ''));
     const saved = await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}/acceptance-trials`, { token: o.session })).json();
     check(saved.trials[0].data.threshold?.value === 90 && saved.trials[0].data.notes === PRIVATE, `${w}: the owner's threshold and notes save`);
+    check(saved.trials[0].data.required_output === 'Bottle capped and upright on the tray.' && saved.trials[0].data.target_time?.value === 45 && saved.trials[0].data.target_time?.unit === 'seconds', `${w}: structured fields and target time save`);
+    // The task changes after the draft: a visible warning, no silent rebind; the explicit acknowledgement refreezes it.
+    {
+      const item = (await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session })).json());
+      const r = await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items/${o.tasks[0].id}`, { token: o.session, body: { revision: item.case.revision, data: { ...item.items.find((i) => i.id === o.tasks[0].id).data, accepted_result: `Changed acceptance rule ${w}` } } });
+      check(r.status === 200, `${w}: synthetic task edit ${r.status} ${r.status === 200 ? "" : (await r.text()).slice(0, 200)}`);
+      await page.evaluate(() => { location.hash = location.hash.split('?')[0] + '?t=' + Date.now(); });
+      await idle(page);
+      const c0 = page.locator('[data-pat]', { hasText: 'Ward bottle trial' });
+      check(/Task changed since this draft was planned/.test(await c0.textContent()) && /accepted result/.test(await c0.textContent()), `${w}: a changed task shows a warning with the changed fields`);
+      await c0.locator('[data-pat-ack]').click();
+      await page.waitForFunction(() => !document.querySelector('[data-pat-ack]'));
+      await idle(page);
+      check(!/Task changed since/.test(await page.locator('[data-pat]', { hasText: 'Ward bottle trial' }).textContent()), `${w}: the acknowledgement clears the warning`);
+    }
     check(!urls.some((u) => u.includes(PRIVATE) || /threshold/.test(new URL(u).search)) && !page.url().includes(PRIVATE), `${w}: no private value in any URL`);
     // A second task from the mean-score result: no "of n" wording for a mean score.
     {
@@ -131,6 +155,17 @@ try {
       check(/Published result changed/.test(first) && /Changed: [^.]*limitations/.test(first), `${w}: a changed published result shows as changed with the field`);
       ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(snapshot));
     } else check(false, `${w}: the snapshot exposes the result to change`);
+    // A removed task: the draft stays readable and removable, but not editable.
+    {
+      let rev = (await (await ctx.call('GET', `/v1/planner/cases/${o.caseId}`, { token: o.session })).json()).case.revision;
+      const made = await (await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items`, { token: o.session, body: { revision: rev, kind: 'task', data: { title: `Doomed task ${w}` } } })).json();
+      const draft = await (await ctx.call('POST', `/v1/planner/cases/${o.caseId}/acceptance-trials`, { token: o.session, body: { revision: made.revision, task_item_id: made.item.id, result_id: SET_A, data: { recovery: 'Kept value' } } })).json();
+      await ctx.call('POST', `/v1/planner/cases/${o.caseId}/items/${made.item.id}/delete`, { token: o.session, body: { revision: draft.revision } });
+      await page.evaluate(() => { location.hash = location.hash.split('?')[0] + '?d=' + Date.now(); });
+      await idle(page);
+      const c1 = page.locator(`[data-pat="${draft.trial.id}"]`);
+      check(/Task removed/.test(await c1.textContent()) && (await c1.locator('button[type=submit]').count()) === 0 && (await c1.locator('textarea[name=recovery]').isDisabled()) && (await c1.locator('textarea[name=recovery]').inputValue()) === 'Kept value', `${w}: a removed task's draft is read-only and keeps its values`);
+    }
     // Export.
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#pat-export')]);
     check(/acceptance-trial-drafts\.json/.test(dl.suggestedFilename()), `${w}: the drafts download as JSON`);

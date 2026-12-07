@@ -8,6 +8,9 @@
 //   the owner (or an agent with an explicit planner write grant) and no source result becomes one;
 // - a draft never accepts or validates a task and never transfers a benchmark result to the customer's site;
 // - writes use the case revision guard; agent API keys need the write scope, read-only keys never write;
+// - the task context is frozen too: on every read it is unchanged, changed or removed; a changed task is never rebound
+//   implicitly (only an explicit acknowledge_task_change refreezes it) and a removed task's draft can be read, exported
+//   and removed but no longer edited;
 // - private content (thresholds, notes, task names) stays out of event summaries, URLs and public files.
 import { HttpError } from '../../http.js';
 import { newId } from '../../crypto.js';
@@ -35,30 +38,62 @@ export const STATUS_NOTE = Object.freeze({
 });
 export const DRAFT_NOTE = 'A private draft for planning your own acceptance trial. It does not accept or validate the task, and the source result does not transfer to your robot, site or task: it is a reference for how one source measured something comparable.';
 
-// Owner-entered fields. A threshold is the owner's own criterion; nothing here is filled from the source.
-const TEXT_FIELDS = { title: 160, objective: 2000, measure: 300, conditions: 4000, stop_criteria: 2000, notes: 4000 };
+// Owner-entered fields, in the order of an acceptance-trial plan, each with a prompt shared by the app, HTTP and MCP.
+// A threshold or target time is the owner's own criterion; nothing here is filled from the source. Unknown is absent
+// (null clears), never zero.
+export const FIELD_GUIDE = Object.freeze([
+  { id: 'title', label: 'Draft title', kind: 'text', max: 160, prompt: 'A short name for this trial.' },
+  { id: 'objective', label: 'What the trial must show', kind: 'text', max: 2000, prompt: 'The decision this trial informs and what it must demonstrate.' },
+  { id: 'required_output', label: 'Required output', kind: 'text', max: 2000, prompt: 'The output each trial must produce for your process, and how it is checked.' },
+  { id: 'objects_variations', label: 'Objects and variations', kind: 'text', max: 4000, prompt: 'Every object, material and variation the trial must cover: sizes, weights, packaging, positions, lighting, exceptions.' },
+  { id: 'action_sequence', label: 'Full action sequence', kind: 'text', max: 4000, prompt: 'Each step from the start state to the accepted output, including handovers, in order.' },
+  { id: 'target_time', label: 'Target time', kind: 'duration', prompt: 'Your target time per completed task, with its unit. Leave empty if not decided.' },
+  { id: 'measure', label: 'Your measure', kind: 'text', max: 300, prompt: 'What you will count or measure in each trial.' },
+  { id: 'threshold', label: 'Acceptance threshold', kind: 'threshold', prompt: 'Your own criterion (at least or at most, value, unit). Not the source value.' },
+  { id: 'trials_planned', label: 'Trials planned', kind: 'count', prompt: 'How many trials you plan to run.' },
+  { id: 'human_preparation', label: 'Human preparation', kind: 'text', max: 2000, prompt: 'What people prepare before each trial: staging, resets, calibration, materials.' },
+  { id: 'allowed_interventions', label: 'Allowed interventions', kind: 'text', max: 2000, prompt: 'Which human interventions are allowed during a trial, and how each one is counted.' },
+  { id: 'recovery', label: 'Recovery', kind: 'text', max: 2000, prompt: 'How the robot must recover from a failed grasp, drop or fault, and whether a recovered trial still counts.' },
+  { id: 'damage_rejection_criteria', label: 'Damage and rejection criteria', kind: 'text', max: 2000, prompt: 'Damage to objects, the robot or the site, and any other outcome that rejects a trial.' },
+  { id: 'conditions', label: 'Site conditions', kind: 'text', max: 4000, prompt: 'Your site conditions, and how they differ from the source.' },
+  { id: 'stop_criteria', label: 'Stop criteria', kind: 'text', max: 2000, prompt: 'When the trial run is stopped (safety, repeated failures, time).' },
+  { id: 'unanswered_questions', label: 'Unanswered questions', kind: 'text', max: 4000, prompt: 'Questions still open before this trial can be run.' },
+  { id: 'notes', label: 'Notes', kind: 'text', max: 4000, prompt: 'Anything else.' },
+]);
+const GUIDE = new Map(FIELD_GUIDE.map((f) => [f.id, f]));
+// The structured plan fields; an empty one is listed as open (a planning aid, never an acceptance test).
+const PLAN_FIELDS = ['required_output', 'objects_variations', 'action_sequence', 'target_time', 'measure', 'threshold', 'trials_planned', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria'];
 const COMPARATORS = ['at_least', 'at_most'];
-export const DATA_FIELDS = Object.freeze([...Object.keys(TEXT_FIELDS), 'threshold', 'trials_planned']);
+const TIME_UNITS = ['seconds', 'minutes', 'hours'];
+export const DATA_FIELDS = Object.freeze(FIELD_GUIDE.map((f) => f.id));
+const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/;
 function validData(raw, prev = {}) {
   if (!object(raw)) fail('invalid_data', 422);
-  const unknown = Object.keys(raw).filter((k) => !DATA_FIELDS.includes(k));
+  const unknown = Object.keys(raw).filter((k) => !GUIDE.has(k));
   if (unknown.length) fail('invalid_data', 422, { problems: unknown.map((field) => ({ field, problem: 'unknown_field' })) });
   const out = { ...prev };
   const problems = [];
   for (const [k, v] of Object.entries(raw)) {
     if (v === null || v === '') { delete out[k]; continue; }
-    if (Object.hasOwn(TEXT_FIELDS, k)) {
-      if (typeof v !== 'string' || v.trim().length > TEXT_FIELDS[k] || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v)) problems.push({ field: k, problem: 'text' });
+    const g = GUIDE.get(k);
+    if (g.kind === 'text') {
+      if (typeof v !== 'string' || !v.trim() || v.trim().length > g.max || CONTROL.test(v)) problems.push({ field: k, problem: `text_up_to_${g.max}` });
       else out[k] = v.trim();
-    } else if (k === 'trials_planned') {
+    } else if (g.kind === 'count') {
       if (!Number.isInteger(v) || v < 1 || v > 1_000_000) problems.push({ field: k, problem: 'whole_number_1_to_1000000' });
       else out[k] = v;
-    } else if (k === 'threshold') {
+    } else if (g.kind === 'duration') {
+      if (!object(v) || Object.keys(v).some((x) => !['value', 'unit'].includes(x))) { problems.push({ field: k, problem: 'object_with_value_unit' }); continue; }
+      if (v.value == null && v.unit == null) { delete out[k]; continue; }
+      if (typeof v.value !== 'number' || !Number.isFinite(v.value) || v.value <= 0 || v.value > 1_000_000) problems.push({ field: 'target_time.value', problem: 'positive_number' });
+      if (!TIME_UNITS.includes(v.unit)) problems.push({ field: 'target_time.unit', problem: TIME_UNITS.join('_or_') });
+      if (!problems.some((p) => p.field.startsWith('target_time'))) out[k] = { value: v.value, unit: v.unit };
+    } else if (g.kind === 'threshold') {
       if (!object(v) || Object.keys(v).some((x) => !['comparator', 'value', 'unit'].includes(x))) { problems.push({ field: k, problem: 'object_with_comparator_value_unit' }); continue; }
       const t = {};
       if (v.comparator != null) { if (!COMPARATORS.includes(v.comparator)) problems.push({ field: 'threshold.comparator', problem: 'at_least_or_at_most' }); else t.comparator = v.comparator; }
       if (v.value != null) { if (typeof v.value !== 'number' || !Number.isFinite(v.value)) problems.push({ field: 'threshold.value', problem: 'number' }); else t.value = v.value; }
-      if (v.unit != null) { if (typeof v.unit !== 'string' || !v.unit.trim() || v.unit.length > 40) problems.push({ field: 'threshold.unit', problem: 'text_up_to_40' }); else t.unit = v.unit.trim(); }
+      if (v.unit != null) { if (typeof v.unit !== 'string' || !v.unit.trim() || v.unit.length > 40 || CONTROL.test(v.unit)) problems.push({ field: 'threshold.unit', problem: 'text_up_to_40' }); else t.unit = v.unit.trim(); }
       if (Object.keys(t).length) out[k] = t; else delete out[k];
     }
   }
@@ -66,9 +101,26 @@ function validData(raw, prev = {}) {
   return out;
 }
 
+// The task context frozen with the draft: the task's recorded fields at creation (or at an explicit acknowledgement).
+export const TASK_NOTE = Object.freeze({
+  unchanged: 'The task is as it was when this draft was planned against it.',
+  changed: 'The task changed after this draft was planned against it. Review the draft against the task as it is now; it is not rebound automatically.',
+  removed: 'The task was removed from the case. The draft is kept for the record and can be read, exported or removed, but no longer edited.',
+});
+const taskContext = (item) => { const data = JSON.parse(item.data_json); return { item_id: item.id, title: data.title ?? null, status: item.status ?? null, data }; };
+const taskFingerprint = (ctx) => fingerprint({ status: ctx.status, data: ctx.data });
+function taskStatus(stored, current) {
+  if (!current) return { status: 'removed', note: TASK_NOTE.removed, current_title: null, differences: null };
+  const now = taskContext(current);
+  if (!stored) return { status: 'changed', note: TASK_NOTE.changed, current_title: now.title, differences: ['task_context_not_recorded'] };
+  if (taskFingerprint(now) === stored.fp) return { status: 'unchanged', note: TASK_NOTE.unchanged, current_title: now.title, differences: [] };
+  const keys = [...new Set([...Object.keys(stored.ctx.data), ...Object.keys(now.data)])];
+  const differences = [...(stored.ctx.status !== now.status ? ['status'] : []), ...keys.filter((k) => JSON.stringify(stored.ctx.data[k] ?? null) !== JSON.stringify(now.data[k] ?? null))];
+  return { status: 'changed', note: TASK_NOTE.changed, current_title: now.title, differences };
+}
+
 // The frozen reference and its fingerprint (the reference without the build time).
 const refFingerprint = (ref) => { const { snapshot_built_at: _ignored, ...rest } = ref; return fingerprint(rest); };
-const COMPARED = ['protocol_id', 'protocol', 'configuration_id', 'configuration_label', 'factors', 'model', 'model_configuration', 'task', 'task_scope', 'metric', 'measure_kind', 'value', 'unit', 'n_evals', 'direction', 'comparability_group', 'source_url', 'source_locator', 'result_date', 'date_meaning', 'limitations'];
 
 // Suggested defaults: what the source did, each with where it comes from. None is a threshold or a recommendation.
 export function suggestions(ref) {
@@ -95,7 +147,17 @@ export function evidenceStatus(stored, snapshot) {
   const now = evidenceReference(snapshot, stored.result_id);
   if (!now) return { status: 'withdrawn', note: STATUS_NOTE.withdrawn, current: null, differences: null };
   if (refFingerprint(now) === stored.fp) return { status: 'unchanged', note: STATUS_NOTE.unchanged, current: null, differences: [] };
-  const differences = COMPARED.filter((k) => JSON.stringify(now[k] ?? null) !== JSON.stringify(stored.ref[k] ?? null));
+  const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  // Reported field by field on the frozen context (result.*, protocol.*, configuration.*, comparisons); the flat summary
+  // fields of the reference are derived from it.
+  const differences = [];
+  const was = stored.ref.context ?? {};
+  for (const part of ['result', 'protocol', 'configuration']) {
+    const a = was[part] ?? null, b = now.context[part] ?? null;
+    if (!a || !b) { if (!same(a, b)) differences.push(part); continue; }
+    for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])]) if (!same(a[k], b[k])) differences.push(`${part}.${k}`);
+  }
+  if (!same(was.comparisons, now.context.comparisons)) differences.push('comparisons');
   return { status: 'changed', note: STATUS_NOTE.changed, current: now, differences };
 }
 
@@ -113,19 +175,25 @@ async function caseFor(db, config, account, caseId, mode, now) {
 const rowsOf = async (db, caseId) => {
   try { return (await db.prepare('SELECT * FROM planner_acceptance_trials WHERE case_id = ? AND deleted_at IS NULL ORDER BY created_at, rowid').bind(caseId).all()).results ?? []; } catch (e) { if (missingTable(e)) throw unavailable(); throw e; }
 };
-const taskOf = (db, caseId, itemId) => db.prepare("SELECT id, data_json FROM planner_items WHERE id = ? AND case_id = ? AND kind = 'task' AND deleted_at IS NULL").bind(itemId, caseId).first();
+const taskOf = (db, caseId, itemId) => db.prepare("SELECT id, status, data_json FROM planner_items WHERE id = ? AND case_id = ? AND kind = 'task' AND deleted_at IS NULL").bind(itemId, caseId).first();
 
 function view(r, snapshot, tasks) {
   const stored = JSON.parse(r.evidence_json);
-  const task = tasks.get(r.task_item_id);
+  const frozenTask = r.task_json ? JSON.parse(r.task_json) : null;
+  const task = taskStatus(frozenTask, tasks.get(r.task_item_id));
+  const data = JSON.parse(r.data_json);
   return {
     id: r.id,
     task_item_id: r.task_item_id,
-    task_title: task ? (JSON.parse(task.data_json).title ?? null) : null,
-    task_removed: !task,
+    // The task this draft was planned against (frozen), and its status now. Never silently the current title.
+    task_title: frozenTask?.ctx.title ?? null,
+    task_removed: task.status === 'removed',
+    task: { ...task, frozen: frozenTask?.ctx ?? null, frozen_at: frozenTask ? new Date(Number(frozenTask.at) * 1000).toISOString() : null },
+    editable: task.status !== 'removed',
     status: 'draft',
     acceptance: { established: false, note: DRAFT_NOTE },
-    data: JSON.parse(r.data_json),
+    data,
+    open_fields: PLAN_FIELDS.filter((k) => data[k] === undefined),
     evidence: { reference: stored.ref, frozen_at: new Date(Number(r.created_at) * 1000).toISOString(), ...evidenceStatus(stored, snapshot) },
     suggestions: suggestions(stored.ref),
     created_by: r.created_by,
@@ -138,8 +206,8 @@ export async function listTrials(db, config, account, caseId, now, { fetchPublic
   const row = await caseFor(db, config, account, caseId, 'read', now);
   const rows = await rowsOf(db, row.id);
   const snapshot = rows.length ? await currentSnapshot(fetchPublic) : null;
-  const tasks = new Map(((await db.prepare("SELECT id, data_json FROM planner_items WHERE case_id = ? AND kind = 'task' AND deleted_at IS NULL").bind(row.id).all()).results ?? []).map((t) => [t.id, t]));
-  return { contract: ACCEPTANCE_CONTRACT, case_id: row.id, revision: row.revision, note: DRAFT_NOTE, limits: ACCEPTANCE_LIMITS, trials: rows.map((r) => view(r, snapshot, tasks)), evidence: rows.length ? (snapshot ? 'available' : 'unavailable') : 'not_needed' };
+  const tasks = new Map(((await db.prepare("SELECT id, status, data_json FROM planner_items WHERE case_id = ? AND kind = 'task' AND deleted_at IS NULL").bind(row.id).all()).results ?? []).map((t) => [t.id, t]));
+  return { contract: ACCEPTANCE_CONTRACT, case_id: row.id, revision: row.revision, note: DRAFT_NOTE, limits: ACCEPTANCE_LIMITS, fields: FIELD_GUIDE, trials: rows.map((r) => view(r, snapshot, tasks)), evidence: rows.length ? (snapshot ? 'available' : 'unavailable') : 'not_needed' };
 }
 async function one(db, config, account, caseId, trialId, now, fetchPublic) {
   const list = await listTrials(db, config, account, caseId, now, { fetchPublic });
@@ -162,7 +230,10 @@ export async function createTrial(db, config, account, caseId, body, now, { fetc
   if (typeof body.result_id !== 'string' || !RESULT_ID.test(body.result_id)) fail('invalid_result');
   const data = body.data === undefined ? {} : validData(body.data);
   // Another case's task answers like a missing one.
-  if (!(await taskOf(db, row.id, body.task_item_id))) fail('task_not_found', 404);
+  const task = await taskOf(db, row.id, body.task_item_id);
+  if (!task) fail('task_not_found', 404);
+  const ctx = taskContext(task);
+  const frozenTask = JSON.stringify({ ctx, fp: taskFingerprint(ctx), at: now });
   const existing = await rowsOf(db, row.id);
   const dup = existing.find((r) => r.task_item_id === body.task_item_id);
   if (dup) fail('acceptance_trial_exists', 409, { trial_id: dup.id, detail: 'This task already has an acceptance-trial draft. Edit it, or remove it first.' });
@@ -178,8 +249,8 @@ export async function createTrial(db, config, account, caseId, body, now, { fetc
       caseId: row.id, accountId: account.accountId, expected, now,
       // No task name, threshold or note in the summary.
       events: [{ kind: 'acceptance_trial_created', summary: `Acceptance-trial draft started from a published benchmark result${actorOf(account) === 'agent' ? ' (agent draft)' : ''}. Not an acceptance.`, itemId: body.task_item_id }],
-      statements: ({ guard, args }) => [db.prepare(`INSERT INTO planner_acceptance_trials (id, case_id, task_item_id, result_id, evidence_json, evidence_fp, data_json, created_by, created_at, updated_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`)
-        .bind(id, row.id, body.task_item_id, ref.result_id, JSON.stringify({ result_id: ref.result_id, fp: refFingerprint(ref), ref }), refFingerprint(ref), JSON.stringify(data), actorOf(account), now, now, ...args)],
+      statements: ({ guard, args }) => [db.prepare(`INSERT INTO planner_acceptance_trials (id, case_id, task_item_id, result_id, evidence_json, evidence_fp, task_json, data_json, created_by, created_at, updated_at) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`)
+        .bind(id, row.id, body.task_item_id, ref.result_id, JSON.stringify({ result_id: ref.result_id, fp: refFingerprint(ref), ref }), refFingerprint(ref), frozenTask, JSON.stringify(data), actorOf(account), now, now, ...args)],
     });
     return { saved: true, revision, ...(await one(db, config, account, row.id, id, now, fetchPublic)) };
   } catch (e) {
@@ -189,19 +260,28 @@ export async function createTrial(db, config, account, caseId, body, now, { fetc
   }
 }
 
-// body: { revision, data }: owner fields only (null or "" clears one).
+// body: { revision, data?, acknowledge_task_change? }: owner fields only (null or "" clears one). A removed task's draft
+// cannot be edited. acknowledge_task_change: true refreezes the task context as it is now (an explicit rebind, recorded).
 export async function updateTrial(db, config, account, caseId, trialId, body, now, { fetchPublic = null } = {}) {
   if (!TRIAL_ID.test(trialId)) fail('acceptance_trial_not_found', 404);
-  if (!object(body) || Object.keys(body).some((k) => !['revision', 'data'].includes(k))) fail('invalid_request', 400, { detail: 'Only revision and data can be sent. The evidence reference cannot be edited.' });
+  if (!object(body) || Object.keys(body).some((k) => !['revision', 'data', 'acknowledge_task_change'].includes(k))) fail('invalid_request', 400, { detail: 'Only revision, data and acknowledge_task_change can be sent. The evidence reference cannot be edited.' });
+  if (body.acknowledge_task_change !== undefined && body.acknowledge_task_change !== true) fail('invalid_request', 400, { detail: 'acknowledge_task_change is true or absent.' });
+  if (body.data === undefined && !body.acknowledge_task_change) fail('invalid_data', 422);
   const row = await caseFor(db, config, account, caseId, 'write', now);
   const expected = expect(body);
   const r = (await rowsOf(db, row.id)).find((x) => x.id === trialId) ?? fail('acceptance_trial_not_found', 404);
-  const data = validData(body.data ?? fail('invalid_data', 422), JSON.parse(r.data_json));
+  const task = await taskOf(db, row.id, r.task_item_id);
+  if (!task) fail('task_removed', 409, { detail: 'The task of this draft was removed. The draft can be read, exported or removed, but no longer edited. Start a new draft from a current task.' });
+  const data = body.data === undefined ? JSON.parse(r.data_json) : validData(body.data, JSON.parse(r.data_json));
+  let frozenTask = r.task_json;
+  if (body.acknowledge_task_change) { const ctx = taskContext(task); frozenTask = JSON.stringify({ ctx, fp: taskFingerprint(ctx), at: now }); }
   if (row.revision !== expected) throw conflict(row.revision);
+  const events = [];
+  if (body.data !== undefined) events.push({ kind: 'acceptance_trial_updated', summary: `Acceptance-trial draft edited${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id });
+  if (body.acknowledge_task_change) events.push({ kind: 'acceptance_trial_task_acknowledged', summary: `Acceptance-trial draft reviewed against the task as it is now${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id });
   const { revision } = await commit(db, {
-    caseId: row.id, accountId: account.accountId, expected, now,
-    events: [{ kind: 'acceptance_trial_updated', summary: `Acceptance-trial draft edited${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id }],
-    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_acceptance_trials SET data_json = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`).bind(JSON.stringify(data), now, trialId, row.id, ...args)],
+    caseId: row.id, accountId: account.accountId, expected, now, events,
+    statements: ({ guard, args }) => [db.prepare(`UPDATE planner_acceptance_trials SET data_json = ?, task_json = ?, updated_at = ? WHERE id = ? AND case_id = ? AND deleted_at IS NULL AND ${guard}`).bind(JSON.stringify(data), frozenTask, now, trialId, row.id, ...args)],
   });
   return { saved: true, revision, ...(await one(db, config, account, row.id, trialId, now, fetchPublic)) };
 }

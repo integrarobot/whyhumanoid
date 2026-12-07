@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS planner_acceptance_trials (
   result_id TEXT NOT NULL,
   evidence_json TEXT NOT NULL,
   evidence_fp TEXT NOT NULL,
+  -- The task context frozen with the draft (private): its recorded fields, fingerprint and time.
+  task_json TEXT,
   data_json TEXT NOT NULL DEFAULT '{}',
   created_by TEXT NOT NULL CHECK (created_by IN ('owner', 'agent')),
   created_at INTEGER NOT NULL,
