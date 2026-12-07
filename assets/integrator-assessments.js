@@ -31,7 +31,7 @@
   for (const el of Object.values(sel)) el.addEventListener('change', apply);
   $('ar-open').addEventListener('click', () => { for (const d of document.querySelectorAll('section.ar-provider:not([hidden]) details.ar-rec:not([hidden])')) d.open = true; });
   // A link to a record (#p-…) opens it.
-  const openHash = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = el?.closest('details.ar-rec') ?? (el?.matches?.('details.ar-rec') ? el : null); if (d) d.open = true; };
+  const openHash = () => { const el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; const d = el?.closest('details.ar-rec') ?? (el?.matches?.('details.ar-rec') ? el : null); if (d) d.open = true; };
   window.addEventListener('hashchange', openHash);
   apply(); openHash();
 })();

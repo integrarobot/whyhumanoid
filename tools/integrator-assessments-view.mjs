@@ -27,7 +27,7 @@ function recordHtml(p, r, a) {
   return `<details class="ar-rec" id="${assessmentAnchor(p.id, r.criterion)}" data-criterion="${esc(r.criterion)}" data-coverage="${esc(r.coverage)}">
 <summary><span>${esc(c.label)}</span> <span class="ar-cov ar-${esc(r.coverage)}">${esc(SHORT[r.coverage])}</span></summary>
 <p>${esc(r.summary)}</p>
-${r.addressed.length ? `<h5>What the sources address</h5><ul>${r.addressed.map((x) => `<li><b>${esc(x.label)}</b> <span class="dim">(${x.basis === 'reported' ? 'reported, attributed' : 'offered, planned or described'})</span>: ${esc(x.note)} ${refs(x.evidence)}</li>`).join('')}</ul>` : ''}
+${r.addressed.length ? `<h5>What the sources address</h5><ul>${r.addressed.map((x) => `<li><b>${esc(x.label)}</b> <span class="dim">(${x.basis === 'reported' ? 'reported, attributed' : 'offered, planned or described'})</span>: ${esc(x.note)} ${refs(x.evidence)}<br><span class="ar-gap">Still unknown here: ${esc(x.remaining)}</span></li>`).join('')}</ul>` : ''}
 <h5>Still unknown</h5><ul>${r.unresolved.map((u) => `<li><b>${esc(u.labels.join('; '))}</b>: ${esc(u.reason)}</li>`).join('')}</ul>
 <p class="ar-q"><b>Question to ask:</b> ${esc(r.next_question)}</p>
 ${r.evidence.length ? `<h5>Cited excerpts</h5><ol class="ar-ev">${ev}</ol>` : ''}
@@ -53,10 +53,10 @@ ${p.criteria.map((r) => recordHtml(p, r, a)).join('\n')}
   const n = a.counts;
   return `<article class="entity atlas-page integrator-review">
 <h1>Integrator evidence review</h1>
-<p class="lede">What the catalogue's public sources say about each of the ${n.providers} providers in Integrators, against the eight criteria of the <a href="/integrators/#decision-framework">integrator decision method</a>. Use it to prepare questions, not to pick a supplier.</p>
+<p class="lede">What the catalogue's public sources say about each of the ${n.providers} providers in Integrators, against the eight criteria of the <a href="/integrators/#decision-framework">integrator decision method</a>. Use this evidence to shortlist providers and decide what to verify for your project.</p>
 <div class="ar-key">
-<p><b>This is not a project assessment.</b> Your task, site, mandatory gates and suitability are not assessed here: they depend on your scope. Nothing on this page means a requirement is met. Unknown means the reviewed sources do not show it, not that the provider fails. Evidence coverage describes the sources, not supplier quality, and providers are listed alphabetically with no scores or ranking.</p>
-<p>Every statement keeps its attribution (this provider, a customer, a partner or a joint statement) and is not independently verified by Why Humanoid?. An offer, plan, target or agreement is never shown as an achieved result. Excerpts are quoted exactly from the catalogue's curated records, not from the original web pages; follow the source links to read the originals. Review cut-off ${esc(a.cutoff)}. Each excerpt shows when its sources were last checked for the catalogue; the original pages were not re-read for this review.</p>
+<p>Your task, site, mandatory gates and suitability are assessed in your own project, so they stay open here. Unknown means the reviewed records do not show it. Providers are listed alphabetically.</p>
+<p>Each statement keeps its attribution: this provider, a customer, a partner or a joint statement. Offers, plans, targets and agreements are labelled as such. Excerpts come from the catalogue's curated records; the source links lead to the originals. Source-check dates are those on each cited record; reviewing the catalogue on ${esc(a.cutoff)} does not imply a fresh check of every original page.</p>
 <p>Adjacent, exception and unconfirmed records are included and labelled. OEMs, specialists and independent integrators keep their role.</p>
 </div>
 <dl class="ar-legend">${cov.map((c) => `<dt><span class="ar-cov ar-${esc(c.id)}">${esc(SHORT[c.id])}</span></dt><dd>${esc(c.note)}</dd>`).join('')}</dl>

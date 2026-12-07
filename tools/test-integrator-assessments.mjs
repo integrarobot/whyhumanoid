@@ -67,7 +67,40 @@ test('changed sources make a provider stale, and a new capability must be consid
   has(validateReview(fresh().review, s2), /considered must list exactly/);
 });
 
-test('coverage must follow the cited claims; offers cannot be shown as reported', () => {
+test('changing a shared-project peer row makes the provider stale; an unrelated provider cell is rejected', () => {
+  const { review, src } = fresh();
+  const id = 'int_innov8';
+  assert.ok(src.rows.some((r) => r.provider_id === 'int_bleu'));
+  const peer = src.rows.findIndex((r) => r.provider_id === 'int_bleu');
+  src.rows[peer] = { ...src.rows[peer], description: `${src.rows[peer].description} Changed.` };
+  const p = validateReview(review, src, { only: [id, 'int_bleu'] });
+  has(p, /int_innov8: source records changed since review/);
+  has(p, /int_bleu: source records changed since review/);
+  const { review: r2, src: s2 } = fresh();
+  const other = s2.rows.find((r) => r.provider_id !== id && !providerSources(s2, id).peers.includes(r.provider_id));
+  const rec = r2.providers[id].criteria.team_domain;
+  rec.evidence.push({ src: 'catalogue', id: other.provider_id, field: 'sectors', excerpt: String(other.sectors).slice(0, 12), attribution: 'other_party', claim: 'description' });
+  rec.addressed[0].refs.push(rec.evidence.length - 1);
+  has(validateReview(r2, s2, { only: [id] }), /cited without a shared project/);
+});
+
+test('dates: impossible dates and a future cut-off or review date fail; future targets in source prose are allowed', () => {
+  const { review, src } = fresh();
+  const a = clone(review); a.cutoff = '2026-02-30';
+  has(validateReview(a, src), /cutoff must be a real ISO date/);
+  const b = clone(review); b.cutoff = '2099-01-01'; b.reviewed_at = '2099-01-01';
+  const pb = validateReview(b, src, { today: '2026-12-07' });
+  has(pb, /cutoff 2099-01-01 is in the future/); has(pb, /reviewed_at 2099-01-01 is in the future/);
+  const c = clone(review); c.reviewed_at = '2026-13-01';
+  has(validateReview(c, src), /reviewed_at must be a real ISO date/);
+  const out = read(OUT); out.cutoff = '2099-01-01';
+  has(exportSchemaProblems(out, src), /cut-off must be a real ISO date, not in the future/);
+  // A target date such as H1 2027 or late 2027 inside a cited excerpt is source prose, not a check date.
+  assert.ok(JSON.stringify(read(OUT)).includes('2027'));
+  assert.deepEqual(validateReview(review, src, { today: '2026-12-07' }), []);
+});
+
+test('coverage follows reviewed claim classification', () => {
   const { review, src } = fresh();
   const { r } = firstWith(review, (x) => x.coverage === 'stated_only');
   r.coverage = 'limited';

@@ -69,7 +69,7 @@ export const SUBCRITERIA = {
     ['payback', 'Payback for the same demand and accepted output'],
   ],
   data_learning: [
-    ['data_rights', 'Data ownership, access and training or reuse permission'],
+    ['data_rights', 'Data collected, ownership, access and training or reuse permission'],
     ['security_remote', 'Security and remote access'],
     ['retention_portability', 'Retention, deletion, export and configuration or log portability'],
     ['measured_learning', 'Measured learning on a stated version, with regression tests'],
@@ -123,6 +123,13 @@ const CAP_FIELDS = ['service', 'task', 'platform', 'service_territory', 'deliver
 const PROJ_FIELDS = ['name', 'customer', 'site', 'country', 'platforms', 'task', 'stage', 'dates', 'results', 'conditions', 'limitations'];
 const FORBIDDEN_KEY = /^(score|scores|rank|ranking|rating|grade|winner|weight|points|stars|position|percentile|recommended|preferred)$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+// A real calendar date in ISO form (2026-02-30 and 2026-13-01 are rejected).
+export const isIsoDate = (v) => {
+  if (typeof v !== 'string' || !DATE.test(v)) return false;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v;
+};
+const today = () => new Date().toISOString().slice(0, 10);
 const PROVIDER_KEYS = new Set(['source_sha256', 'considered', 'criteria', 'nota_interna']);
 const RECORD_KEYS = new Set(['coverage', 'summary', 'evidence', 'addressed', 'unresolved', 'next_question', 'nota_interna']);
 const EVIDENCE_KEYS = new Set(['src', 'id', 'field', 'excerpt', 'attribution', 'claim']);
@@ -144,8 +151,19 @@ export function providerSources(src, id) {
   const row = src.rows.find((r) => r.provider_id === id);
   const caps = src.evidence.capabilities.filter((c) => c.provider_id === id);
   const projects = src.evidence.projects.filter((p) => p.participants.some((x) => x.provider_id === id));
-  const clean = row ? Object.fromEntries(Object.entries(row).filter(([k]) => !k.startsWith('_'))) : null;
-  return { row: clean, caps, projects, sha256: sha(canon({ row: clean, caps, projects })) };
+  const tidy = (r) => (r ? Object.fromEntries(Object.entries(r).filter(([k]) => !k.startsWith('_'))) : null);
+  const clean = tidy(row);
+  // Peers in a shared project: their catalogue rows can be cited, so any change to them also makes this review stale.
+  const peerIds = sharedPeers(src, id);
+  const peers = peerIds.map((pid) => tidy(src.rows.find((r) => r.provider_id === pid)));
+  return { row: clean, caps, projects, peers: peerIds, sha256: sha(canon({ row: clean, caps, projects, peers })) };
+}
+export function sharedPeers(src, id) {
+  const out = new Set();
+  for (const p of src.evidence.projects) if (p.participants.some((x) => x.provider_id === id)) for (const x of p.participants) out.add(x.provider_id);
+  for (const p of src.atlas.projects ?? []) if (p.providers?.some((x) => x.id === id)) for (const x of p.providers) out.add(x.id);
+  out.delete(id);
+  return [...out].sort();
 }
 
 function textProblems(where, v, { min = 1, max = 900 } = {}) {
@@ -168,11 +186,7 @@ function resolve(src, providerId, e) {
   if (e.src === 'catalogue') {
     const row = src.rows.find((r) => r.provider_id === e.id);
     if (!row) return `catalogue provider ${e.id} does not exist`;
-    if (e.id !== providerId) {
-      const shared = src.evidence.projects.some((p) => p.participants.some((x) => x.provider_id === e.id) && p.participants.some((x) => x.provider_id === providerId))
-        || (src.atlas.projects ?? []).some((p) => p.providers?.some((x) => x.id === e.id) && p.providers?.some((x) => x.id === providerId));
-      if (!shared) return `catalogue cell of ${e.id} cited without a shared project`;
-    }
+    if (e.id !== providerId && !sharedPeers(src, providerId).includes(e.id)) return `catalogue cell of ${e.id} cited without a shared project`;
     if (!(e.field in row) || e.field.startsWith('_')) return `catalogue field ${e.field} does not exist`;
     return { text: String(row[e.field] ?? ''), record: { kind: 'catalogue', provider_id: e.id, checked_at: row.reviewed_at, sources: String(row.source_urls ?? '').split(/\s+/).filter(Boolean).map((url) => ({ url, locator: null })), dates: row.source_dates ?? null } };
   }
@@ -197,7 +211,8 @@ function resolve(src, providerId, e) {
   return `unknown source kind ${e.src}`;
 }
 
-export function validateReview(review, src, { only = null } = {}) {
+export function validateReview(review, src, opts = {}) {
+  const { only = null } = opts;
   const problems = [];
   const fw = src.framework;
   const critIds = fw.criteria.map((c) => c.id);
@@ -205,9 +220,11 @@ export function validateReview(review, src, { only = null } = {}) {
   forbiddenKeys(review, 'review', problems);
   if (review.version !== VERSION) problems.push(`review version must be ${VERSION}`);
   if (review.framework_version !== fw.version) problems.push(`review was written for framework ${review.framework_version}, current is ${fw.version}`);
-  if (!DATE.test(review.cutoff ?? '')) problems.push('review cutoff must be an ISO date');
+  if (!isIsoDate(review.cutoff)) problems.push('review cutoff must be a real ISO date');
+  else if (review.cutoff > (opts.today ?? today())) problems.push(`review cutoff ${review.cutoff} is in the future`);
   for (const k of Object.keys(review)) if (!['version', 'framework_version', 'cutoff', 'reviewed_at', 'reviewer', 'nota', 'providers'].includes(k)) problems.push(`review: unknown key ${k}`);
-  if (!DATE.test(review.reviewed_at ?? '') || review.reviewed_at < review.cutoff) problems.push('review reviewed_at must be an ISO date on or after the cut-off');
+  if (!isIsoDate(review.reviewed_at) || review.reviewed_at < review.cutoff) problems.push('review reviewed_at must be a real ISO date on or after the cut-off');
+  else if (review.reviewed_at > (opts.today ?? today())) problems.push(`review reviewed_at ${review.reviewed_at} is in the future`);
   if (fw.updated_at > review.cutoff) problems.push('the method changed after the review cut-off');
   const ids = src.rows.map((r) => r.provider_id);
   const reviewed = Object.keys(review.providers ?? {});
@@ -251,7 +268,8 @@ export function validateReview(review, src, { only = null } = {}) {
         if (typeof res === 'string') problems.push(`${we}: ${res}`);
         else {
           if (typeof e.excerpt === 'string' && !res.text.includes(e.excerpt)) problems.push(`${we}: excerpt "${e.excerpt}" is not literally in ${e.src} ${e.id} ${e.field}`);
-          if (res.record.checked_at && res.record.checked_at > review.cutoff) problems.push(`${we}: cited record checked ${res.record.checked_at}, after the cut-off`);
+          if (!isIsoDate(res.record.checked_at)) problems.push(`${we}: cited record has no real ISO check date (${res.record.checked_at})`);
+          else if (res.record.checked_at > review.cutoff) problems.push(`${we}: cited record checked ${res.record.checked_at}, after the cut-off`);
           if (res.record.kind !== 'catalogue' && !pr.considered?.includes(res.record.id)) problems.push(`${we}: cited record is not in considered`);
         }
         const key = `${e.src}|${e.id}|${e.field}|${e.excerpt}`;
@@ -268,9 +286,10 @@ export function validateReview(review, src, { only = null } = {}) {
         if (!subs.includes(a.sub)) problems.push(`${wa}: unknown sub-criterion ${a.sub}`);
         placed.push(a.sub);
         problems.push(...textProblems(`${wa} note`, a.note, { min: 15, max: 600 }));
+        problems.push(...textProblems(`${wa} remaining`, a.remaining, { min: 10, max: 400 }));
         if (!Array.isArray(a.refs) || !a.refs.length) problems.push(`${wa}: refs required`);
         for (const n of a.refs ?? []) { const e = ev[n]; if (!e) problems.push(`${wa}: ref ${n} does not exist`); else if (e.claim === 'boundary') problems.push(`${wa}: a boundary cannot address a sub-criterion`); }
-        for (const k of Object.keys(a)) if (!['sub', 'note', 'refs'].includes(k)) problems.push(`${wa}: unknown key ${k}`);
+        for (const k of Object.keys(a)) if (!['sub', 'note', 'remaining', 'refs'].includes(k)) problems.push(`${wa}: unknown key ${k}`);
       }
       for (const [i, u] of (r.unresolved ?? []).entries()) {
         const wu = `${w} unresolved[${i}]`;
@@ -318,7 +337,7 @@ export function buildAssessments(review, src) {
         const subLabel = new Map(SUBCRITERIA[c.id]);
         return {
           criterion: c.id, coverage: r.coverage, summary: r.summary,
-          addressed: r.addressed.map((a) => ({ sub: a.sub, label: subLabel.get(a.sub), basis: a.refs.some((n) => claimById.get(r.evidence[n].claim).reported) ? 'reported' : 'stated', note: a.note, evidence: a.refs })),
+          addressed: r.addressed.map((a) => ({ sub: a.sub, label: subLabel.get(a.sub), basis: a.refs.some((n) => claimById.get(r.evidence[n].claim).reported) ? 'reported' : 'stated', note: a.note, remaining: a.remaining, evidence: a.refs })),
           unresolved: r.unresolved.map((u) => ({ subs: u.subs, labels: u.subs.map((x) => subLabel.get(x)), reason: u.reason })),
           next_question: r.next_question, evidence,
         };
@@ -333,7 +352,7 @@ export function buildAssessments(review, src) {
     note: 'The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue\'s existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by Why Humanoid?. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.',
     cutoff: review.cutoff,
     reviewed_at: review.reviewed_at,
-    source_review_dates: 'Each cited record carries the date its sources were last checked for the catalogue. This review re-read the exported catalogue records; it did not re-fetch the original web pages.',
+    source_review_dates: 'Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.',
     corpus: {
       catalogue: { tab: src.atlas.source.tab, providers: src.rows.length, snapshot: src.atlas.snapshot },
       linked_evidence: { tabs: src.evidence.source.tabs, exported_at: src.evidence.exported_at, capabilities: src.evidence.capabilities.length, projects: src.evidence.projects.length },
@@ -362,6 +381,7 @@ export function exportSchemaProblems(json, src) {
   forbiddenKeys(json, 'export', problems);
   keys(json, TOP_KEYS, 'export');
   if (json.version !== VERSION) problems.push('export: unexpected version');
+  if (!isIsoDate(json.cutoff) || json.cutoff > today()) problems.push('export: cut-off must be a real ISO date, not in the future');
   if (src && json.providers?.length !== src.rows.length) problems.push('export does not hold every catalogue provider');
   const crit = (json.criteria ?? []).map((c) => c.id);
   if (JSON.stringify(crit) !== JSON.stringify(Object.keys(SUBCRITERIA))) problems.push('export: criteria differ from the method');
@@ -379,7 +399,8 @@ export function exportSchemaProblems(json, src) {
       for (const [k, e] of (r.evidence ?? []).entries()) {
         keys(e, E_KEYS, `${wr}.evidence[${k}]`, E_KEYS.filter((x) => !['project_stage', 'evidence_stage'].includes(x)));
         for (const s of e.sources ?? []) { let u = null; try { u = new URL(s.url); } catch {} if (!u || u.protocol !== 'https:' || u.username || u.password || /docs\.google\.com|drive\.google\.com/.test(u.hostname)) problems.push(`${wr}.evidence[${k}]: source must be a public https URL`); }
-        if (e.record_checked_at && e.record_checked_at > json.cutoff) problems.push(`${wr}.evidence[${k}]: checked after the cut-off`);
+        if (!isIsoDate(e.record_checked_at)) problems.push(`${wr}.evidence[${k}]: check date must be a real ISO date`);
+        else if (e.record_checked_at > json.cutoff) problems.push(`${wr}.evidence[${k}]: checked after the cut-off`);
       }
     }
   }
@@ -394,7 +415,7 @@ if (isMain) {
   const arg = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
   if (args[0] === '--fingerprints') {
     const want = args.slice(1);
-    for (const r of src.rows) if (!want.length || want.includes(r.provider_id)) { const s = providerSources(src, r.provider_id); console.log(`${r.provider_id} ${s.sha256} considered=${JSON.stringify([...s.caps.map((c) => c.id), ...s.projects.map((p) => p.id)])}`); }
+    for (const r of src.rows) if (!want.length || want.includes(r.provider_id)) { const s = providerSources(src, r.provider_id); console.log(`${r.provider_id} ${s.sha256} considered=${JSON.stringify([...s.caps.map((c) => c.id), ...s.projects.map((p) => p.id)])}${s.peers.length ? ` peers=${s.peers.join(',')}` : ''}`); }
     process.exit(0);
   }
   const reviewPath = arg('--review');
