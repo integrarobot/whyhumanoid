@@ -23,12 +23,23 @@ async function item(db, caseId, id, kind) {
 }
 
 // The observation sources a proposal may use, checked against the case's own records (no value is taken on trust).
-async function checkObservations(db, caseId, observations) {
+// A source keeps its meaning: its stored unit must be the unit submitted (an assumption exactly; a test's "unit and
+// measurement window" may add the window after the unit), a source without a unit is refused rather than promoted, and
+// a source linked to another task or option than the scenario's is refused. The submitted unit must in turn be the
+// scenario input's unit, which propose() checks. Values entered by hand stay labelled assumptions, never measurements.
+const reject = (code, question) => Object.assign(new HttpError(422, code), { body: { question } });
+const unitMatches = (stored, unit, { window = false } = {}) => {
+  const s = String(stored ?? '').trim();
+  if (s === unit) return true;
+  return window && s.startsWith(unit) && /^[\s,;(]/.test(s.slice(unit.length));
+};
+async function checkObservations(db, caseId, observations, scenario) {
   if (!Array.isArray(observations) || !observations.length || observations.length > 20) throw new HttpError(400, 'observations_required');
   let tests = null;
   const out = [];
+  const taskOf = scenario?.data?.task_ref ?? null, optionOf = scenario?.data?.option_ref ?? null;
   for (const o of observations) {
-    if (!o || typeof o !== 'object' || typeof o.parameter !== 'string' || typeof o.value !== 'number' || !Number.isFinite(o.value) || typeof o.unit !== 'string' || !o.source || typeof o.source !== 'object') throw new HttpError(400, 'invalid_observation');
+    if (!o || typeof o !== 'object' || typeof o.parameter !== 'string' || typeof o.value !== 'number' || !Number.isFinite(o.value) || typeof o.unit !== 'string' || !o.unit.trim() || !o.source || typeof o.source !== 'object') throw new HttpError(400, 'invalid_observation');
     const s = o.source;
     if (s.kind === 'procurement_test') {
       tests ??= ((await (await import('./procurement/service.js')).readProcurement(db, caseId))?.tests ?? []);
@@ -36,14 +47,21 @@ async function checkObservations(db, caseId, observations) {
       if (!t || !['performed', 'accepted', 'vendor_claim'].includes(t.data?.status ?? t.status)) throw new HttpError(422, 'observation_source_not_a_result');
       const d = t.data ?? t;
       if (d.result_value !== o.value) throw new HttpError(422, 'observation_value_differs_from_source');
-      out.push({ ...o, basis: d.status === 'vendor_claim' ? 'vendor_claim' : 'measured', source: { kind: 'procurement_test', id: t.id, label: `${d.title}${d.result_source ? ` (${d.result_source})` : ''}`.slice(0, 500), date: d.accepted_on ?? d.tested_on ?? null, status: d.status, unit_text: d.unit ?? null } });
+      if (!String(d.unit ?? '').trim()) throw reject('observation_source_unit_missing', `The test "${d.title}" records no unit. In which unit and over which window was ${o.value} measured?`);
+      if (!unitMatches(d.unit, o.unit, { window: true })) throw reject('observation_unit_differs_from_source', `The test "${d.title}" records its result in "${d.unit}", not "${o.unit}". Map it to an input in that unit, or record the result again in "${o.unit}".`);
+      const req = d.requirement_ref ? await item(db, caseId, d.requirement_ref, 'requirement') : null;
+      if (req?.data.task_ref && req.data.task_ref !== taskOf) throw reject('observation_source_other_task', `The test "${d.title}" belongs to another task than this scenario. Use a result from this scenario's task.`);
+      if (d.option_ref && optionOf && d.option_ref !== optionOf) throw reject('observation_source_other_option', `The test "${d.title}" was run on another option than this scenario's.`);
+      out.push({ ...o, basis: d.status === 'vendor_claim' ? 'vendor_claim' : 'measured', source: { kind: 'procurement_test', id: t.id, label: `${d.title}${d.result_source ? ` (${d.result_source})` : ''}`.slice(0, 500), date: d.accepted_on ?? d.tested_on ?? null, status: d.status, unit_text: d.unit } });
     } else if (s.kind === 'assumption') {
       const a = await item(db, caseId, s.id, 'assumption');
       if (!a || Number(String(a.data.value ?? '').replace(',', '.')) !== o.value) throw new HttpError(422, 'observation_value_differs_from_source');
-      out.push({ ...o, basis: a.data.basis === 'measured' ? 'measured' : a.data.basis === 'quoted' ? 'quoted' : a.data.basis === 'vendor_claim' ? 'vendor_claim' : 'user_assumption', source: { kind: 'assumption', id: a.id, label: `${a.data.title}${a.data.source ? ` (${a.data.source})` : ''}`.slice(0, 500), date: a.data.date ?? null, status: a.status, unit_text: a.data.unit ?? null } });
+      if (!String(a.data.unit ?? '').trim()) throw reject('observation_source_unit_missing', `The assumption "${a.data.title}" records no unit. Add its unit before using it in a scenario.`);
+      if (!unitMatches(a.data.unit, o.unit)) throw reject('observation_unit_differs_from_source', `The assumption "${a.data.title}" is in "${a.data.unit}", not "${o.unit}". No conversion is made: map it to an input in "${a.data.unit}".`);
+      out.push({ ...o, basis: a.data.basis === 'measured' ? 'measured' : a.data.basis === 'quoted' ? 'quoted' : a.data.basis === 'vendor_claim' ? 'vendor_claim' : 'user_assumption', source: { kind: 'assumption', id: a.id, label: `${a.data.title}${a.data.source ? ` (${a.data.source})` : ''}`.slice(0, 500), date: a.data.date ?? null, status: a.status, unit_text: a.data.unit } });
     } else if (s.kind === 'manual') {
       if (typeof s.label !== 'string' || !s.label.trim() || s.label.length > 500) throw new HttpError(400, 'observation_source_label_required');
-      out.push({ ...o, basis: 'user_assumption', source: { kind: 'manual', id: null, label: s.label.trim(), date: typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : null } });
+      out.push({ ...o, basis: 'user_assumption', source: { kind: 'manual', id: null, label: s.label.trim(), date: typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : null, unit_text: o.unit } });
     } else throw new HttpError(400, 'invalid_observation_source');
   }
   return out;
@@ -124,7 +142,7 @@ export function pd3Routes({ db, config, requireSession, requireAuth, deployments
       await requirePlanner(row.id, now);
       const sc = await item(db, row.id, m[2], 'scenario');
       if (!sc?.data.economics) throw new HttpError(422, 'no_scenario_inputs');
-      const obs = await checkObservations(db, row.id, (await readJson(request, 32_768)).observations);
+      const obs = await checkObservations(db, row.id, (await readJson(request, 32_768)).observations, sc);
       return privateJson(200, propose(sc.data.economics, sc.data.intervention ?? {}, obs));
     }],
     // Accepting a proposal creates a NEW draft scenario with the mapping as its provenance; the reviewed one is kept.
@@ -136,7 +154,7 @@ export function pd3Routes({ db, config, requireSession, requireAuth, deployments
       const expected = revisionOf(body);
       const sc = await item(db, row.id, m[2], 'scenario');
       if (!sc?.data.economics) throw new HttpError(422, 'no_scenario_inputs');
-      const p = propose(sc.data.economics, sc.data.intervention ?? {}, await checkObservations(db, row.id, body.observations));
+      const p = propose(sc.data.economics, sc.data.intervention ?? {}, await checkObservations(db, row.id, body.observations, sc));
       if (p.status !== 'ok') return privateJson(422, { saved: false, proposal: p });
       const title = `${sc.data.title} · update from pilot observations ${new Date(now * 1000).toISOString().slice(0, 10)}`.slice(0, 200);
       const created = await writeItem(db, account, row.id, null, { revision: expected, kind: 'scenario', status: 'draft', data: { ...sc.data, title, economics: p.proposed.economics, intervention: p.proposed.intervention } }, now, { config });

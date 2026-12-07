@@ -5,7 +5,7 @@
 // the use of the tool. Values are cleaned to the known fields; over-long values are refused, never truncated.
 
 import { cleanScope, EFFORT_UNITS, EXPECTED_STEPS, PILOT, RESPONSIBILITY, SCOPE_BASIS, STEPS } from './scope.js';
-import { validateIntervention } from './economics-analysis.js';
+import { BASES as I_BASES, COMPONENT_KINDS, COMPONENT_UNITS, MODES as I_MODES, PAID_BY, PHASES as I_PHASES, TARGET_OUTPUTS, validateIntervention } from './economics-analysis.js';
 
 // Managed fields (WH-PD3-20261207): server-written state kept inside a record's data under MANAGED (evidence comparisons
 // of a task, the provenance of a scenario created from a proposal). No client or agent writes it: a write that names it
@@ -109,7 +109,7 @@ export const KINDS = Object.freeze({
       // WH-PD3-20261207: the task and option a scenario is for, so a scenario is never silently reused for another task,
       // and the intervention analysis (support breakdown, target, threshold input).
       { id: 'task_ref', label: 'Task this scenario is for', kind: 'ref', refKind: 'task' }, { id: 'option_ref', label: 'Option this scenario is for', kind: 'ref', refKind: 'option' },
-      { id: 'economics', label: 'Scenario inputs', kind: 'economics' }, { id: 'intervention', label: 'Intervention and support analysis', kind: 'intervention' }],
+      { id: 'economics', label: 'Scenario inputs', kind: 'economics' }, { id: 'intervention', label: 'Intervention and support analysis', kind: 'intervention', component_kinds: COMPONENT_KINDS, phases: I_PHASES, modes: I_MODES, paid_by: PAID_BY, bases: I_BASES, component_units: COMPONENT_UNITS, targets: Object.entries(TARGET_OUTPUTS).map(([k, t]) => [k, t.label, t.unit('C')]) }],
   },
   pilot: {
     label: 'Pilot', single: true, statusOptions: opts([['draft', 'Draft'], ['agreed', 'Agreed'], ['running', 'Running'], ['reviewed', 'Reviewed'], ['stopped', 'Stopped']]), defaultStatus: 'draft',

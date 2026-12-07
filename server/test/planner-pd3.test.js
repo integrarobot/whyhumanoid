@@ -3,60 +3,16 @@
 // Deployment Scope statements: they must never reach an anonymous reader, a non-subscriber, an export or an agent view.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import E from '../../assets/economics-core.js';
-import { T0, fixtureWorkbook, sendWebhook, setup, subscriptionEvent } from './helpers.js';
+import { T0, sendWebhook, setup, subscriptionEvent } from './helpers.js';
 import { ownerWithCase, write, getCase } from './planner-fixtures.js';
-import { DEPLOYMENT_HEADERS } from '../src/deployments/records.js';
-import { SCOPE_HEADERS, SCOPE_TAB, parseScopeRow, scopeProblems, scopeView } from '../src/deployments/scope.js';
+import { testProtocol } from './planner-procurement-fixtures.js';
+import { parseScopeRow, scopeProblems, scopeView } from '../src/deployments/scope.js';
 import { analyse, propose, breakdownTotal } from '../src/planner/economics-analysis.js';
 import { cleanScope, scopeSummary } from '../src/planner/scope.js';
 import { robotState } from '../src/planner/applicability.js';
 
-const MARK = 'PRIVATE_PD3';
-const dep = (over) => {
-  const v = {
-    organization_id: 'org_fx_alpha', organization_name: 'Example Logistics Alpha (fictional)', organization_role: 'customer_operator', organization_country: 'Germany',
-    deployment_id: 'dep_fx_alpha', manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2', site_name: `${MARK}_SITE`, city: 'Example City', country: 'Germany',
-    sector: 'logistics', environment: `${MARK}_ENV`, operational_status: 'operational', task_category: 'material_handling', task_description: `${MARK}_TASK`,
-    workflow_from: `${MARK}_FROM`, workflow_to: `${MARK}_TO`, integration_dependencies: `${MARK}_INTEGRATION`, claim_text: `${MARK}_CLAIM`, verification_status: 'vendor_reported',
-    source_title: 'Synthetic source', source_publisher: 'Example News', publication_date: '2025-06-01', ...over,
-  };
-  return DEPLOYMENT_HEADERS.map((h) => v[h] ?? '');
-};
-const REC1 = { record_id: 'rec_fx_alpha_1', source_url: 'https://news.example.com/alpha-1' };
-const REC2 = { record_id: 'rec_fx_alpha_2', source_url: 'https://news.example.com/alpha-2', publication_date: '2025-09-01' };
-const scopeRow = (o) => SCOPE_HEADERS.map((h) => ({ conditions: '', record_ids: JSON.stringify(['rec_fx_alpha_1']), source_url: REC1.source_url, source_locator: 'para 3', attribution: 'manufacturer', limitations: 'Vendor statement only.', review_state: 'reviewed', reviewed_on: '2026-12-07', deployment_id: 'dep_fx_alpha', ...o })[h] ?? '');
-const SCOPE = [
-  scopeRow({ scope_id: 'dos_000000000001', element: 'robot_subtask', responsibility: 'robot', statement: `${MARK}_SUBTASK` }),
-  scopeRow({ scope_id: 'dos_000000000002', element: 'supervision', responsibility: 'unknown', statement: `${MARK}_SUPERVISION_OPEN` }),
-  scopeRow({ scope_id: 'dos_000000000003', element: 'recovery', responsibility: 'human', statement: `${MARK}_RECOVERY_HUMAN` }),
-  scopeRow({ scope_id: 'dos_000000000004', element: 'recovery', responsibility: 'robot', statement: `${MARK}_RECOVERY_ROBOT`, record_ids: JSON.stringify(['rec_fx_alpha_2']), source_url: REC2.source_url, attribution: 'customer' }),
-  scopeRow({ scope_id: 'dos_000000000005', element: 'preparation', responsibility: 'human', statement: `${MARK}_DRAFT`, review_state: 'draft', reviewed_on: '' }),
-];
-function workbook({ scope = SCOPE } = {}) {
-  const v = fixtureWorkbook();
-  v.Deployments = [[...DEPLOYMENT_HEADERS], dep(REC1), dep(REC2), dep({ record_id: 'rec_fx_beta_1', deployment_id: 'dep_fx_beta', organization_name: 'Example Beta (fictional)', robot_model: 'Lifter', robot_version: '', source_url: 'https://news.example.com/beta-1', task_description: '', workflow_from: '' })];
-  if (scope) v[SCOPE_TAB] = [[...SCOPE_HEADERS], ...scope];
-  return v;
-}
-const scenarioFile = () => {
-  const f = E.emptyFile('EUR');
-  f.scenarios = [f.scenarios[0]];
-  const sc = f.scenarios[0];
-  sc.kind = 'purchase'; sc.capacity_mode = 'observed';
-  const set = (o, p, v) => { const [a, b] = p.split('.'); o[a][b].value = v; };
-  set(f, 'task.demand', 100000); set(f, 'task.horizon_years', 5); set(f, 'baseline.hours_per_unit', 0.05); set(f, 'baseline.labour_rate', 30);
-  for (const [p, v] of Object.entries({ 'capacity.hours': 4000, 'capacity.accepted_per_hour': 25, 'support.hours_per_unit': 0.02, 'support.internal_share': 1, 'support.incremental_staffing': 0, 'purchase.equipment': 450000, 'purchase.setup': 0, 'purchase.other_initial': 0, 'purchase.useful_life_years': 5, 'operation.software': 90000, 'operation.maintenance': 0, 'operation.energy': 0, 'operation.other': 0, 'economics.realization': 0.5 })) set(sc, p, v);
-  return f;
-};
-const BREAKDOWN = () => ({ components: [
-  { id: 'prep', label: 'Preparation', kind: 'preparation', phase: 'steady', mode: 'per_unit', minutes_per_accepted_unit: 0.6 },
-  { id: 'int', label: 'Interventions', kind: 'intervention', phase: 'steady', mode: 'per_event', events_per_100_accepted: 4, minutes_per_event: 9 },
-  { id: 'rec', label: 'Recovery', kind: 'recovery', phase: 'steady', mode: 'per_event', events_per_100_accepted: 2, minutes_per_event: 12 },
-  { id: 'inst', label: 'Commissioning support', kind: 'other', phase: 'installation', hours_once: 40, paid_by: 'existing_staff' },
-  { id: 'inst2', label: 'Supplier commissioning', kind: 'other', phase: 'installation', hours_once: 60, paid_by: 'in_quote' },
-], applied_value: 0.02, concurrent_operators: 1 });
-const TARGET = { output: 'robot_cost_per_accepted_task', comparison: 'at_most', value: 2.5, currency: 'EUR', unit: 'EUR/accepted unit' };
+import { BREAKDOWN, MARK, REC1, REC2, SCOPE, TARGET, dep, scenarioFile, scopeRow, workbook } from './pd3-fixtures.js';
+
 const close = (a, b, msg, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${msg}: ${a} vs ${b}`);
 
 // ---------- economics: independent hand calculations ----------
@@ -320,7 +276,9 @@ test('scenarios: the intervention analysis is bound to its task; applying a brea
   const t2 = r.body.item;
   const b2 = { ...item.data.intervention.breakdown, components: item.data.intervention.breakdown.components.map((c) => (c.id === 'int' ? { ...c, scope_ref: { task_ref: t2.id, index: 0 } } : c)) };
   r = await write(ctx, sub, '/items', { kind: 'scenario', data: { title: 'Mixed', task_ref: task.id, economics: item.data.economics, intervention: { ...item.data.intervention, breakdown: b2 } } });
-  assert.equal(r.body.item.intervention_analysis.status, 'ok');
+  // The saved record comes back with the same checks as the case view, so an editor never shows a stale analysis.
+  assert.equal(r.body.item.intervention_analysis.status, 'not_estimable');
+  assert.match(r.body.item.scenario_checks[0], /another task/);
   view = (await getCase(ctx, sub)).body;
   const mixed = view.items.find((i) => i.id === r.body.item.id);
   assert.equal(mixed.intervention_analysis.status, 'not_estimable');
@@ -350,4 +308,113 @@ test('scenarios: the intervention analysis is bound to its task; applying a brea
   assert.equal((await getCase(ctx, sub)).body.items.find((i) => i.id === next.id).provenance.derived_from, sc.id);
   // An observation that does not match its source record is refused.
   assert.equal((await write(ctx, sub, `/scenarios/${sc.id}/proposal`, { observations: [{ ...obs[0], source: { kind: 'assumption', id: 'itm_missing_000' } }] })).status, 422);
+});
+
+// ---------- Codex review of c1f4f01 (7 Dec 2026): regressions ----------
+test('robot state: the configuration is the authority; titles, historical names and ambiguous configurations never make the same robot', () => {
+  const st = (configuration, title, records, selection_scope = 'named_configuration') => robotState({ data: { selection_scope, configuration, title } }, records).status;
+  const digit = [{ manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 4' }];
+  assert.equal(st('Digit 5', 'Replacement for Digit 4', digit), 'version_differs_or_unstated', 'a title naming the old robot is never used');
+  assert.equal(st('', 'Agility Robotics Digit 4', digit), 'project_not_stated', 'a title alone identifies nothing');
+  assert.equal(st('Agility Robotics Digit 4', 'any', digit), 'same_model_and_version_named');
+  assert.equal(st('Digit 4', 'Agility Robotics Digit 4', digit), 'manufacturer_not_named', 'the manufacturer must be in the configuration');
+  assert.equal(st('Agility Robotics Digit 4 or 5', '', digit), 'ambiguous_configuration');
+  assert.equal(st('Agility Robotics Digit', 'Digit 4', digit), 'version_differs_or_unstated');
+  const two = [{ manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 3' }, { manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 4' }];
+  assert.equal(st('Agility Robotics Digit 3 and Digit 4 fleet', '', two), 'ambiguous_configuration');
+  assert.equal(st('Agility Robotics Digit 4', '', two), 'same_model_and_version_named');
+  assert.equal(st('Example Robotics Strider S3 with crate gripper', '', [{ manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2' }]), 'version_differs_or_unstated');
+  assert.equal(st('Example Robotics Lifter', '', [{ manufacturer: 'Example Robotics', robot_model: 'Strider', robot_version: 'S2' }]), 'same_manufacturer_only');
+  assert.equal(st('Agility Robotics Digit 4', '', digit, 'class_only'), 'project_not_stated');
+});
+
+test('applicability: reviewed rows that leave a step open are not documentation; a work-scope-only change makes a saved comparison stale', async () => {
+  const onlyUnknown = [scopeRow({ scope_id: 'dos_00000000000a', element: 'supervision', responsibility: 'unknown', statement: `${MARK}_OPEN` })];
+  const ctx = await setup({ workbook: workbook({ scope: onlyUnknown }) });
+  const sub = await ownerWithCase(ctx, 'pd3-honest@example.com');
+  await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
+  const task = sub.tasks[0];
+  const scope = [{ step: 'robot_subtask', description: 'Lift crates', responsibility: 'robot' }, { step: 'supervision', description: 'Supervisor watches', responsibility: 'human', effort_value: 2, effort_unit: 'min_per_event' }];
+  let r = await write(ctx, sub, `/items/${task.id}`, { data: { ...task.data, work_scope: scope } });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.ok(r.body.item.scope_summary, 'a saved task comes back with its summary');
+  const live = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`, { token: sub.session })).json();
+  const assistance = live.dimensions.find((d) => d.id === 'assistance');
+  assert.equal(assistance.state, 'evidence_not_established');
+  assert.equal(assistance.evidence.scope.find((s) => s.element === 'supervision').status, 'not_established');
+  assert.ok(live.applicability.unknowns.includes(assistance.label));
+  r = await write(ctx, sub, '/comparisons', { task_ref: task.id, deployment_id: 'dep_fx_alpha' });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  let saved = (await getCase(ctx, sub)).body.items.find((i) => i.id === task.id).evidence_comparisons[0];
+  assert.equal(saved.state, 'current');
+  // Only the supervision effort changes; every other task field is the same.
+  const fresh = (await getCase(ctx, sub)).body.items.find((i) => i.id === task.id);
+  r = await write(ctx, sub, `/items/${task.id}`, { data: { ...fresh.data, work_scope: [scope[0], { ...scope[1], effort_value: 6 }] } });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  saved = (await getCase(ctx, sub)).body.items.find((i) => i.id === task.id).evidence_comparisons[0];
+  assert.equal(saved.state, 'stale');
+  assert.ok(saved.stale_reasons.includes('project_changed'));
+  // The robot operation itself (task dimension) is part of the project side too.
+  const live2 = await (await ctx.call('GET', `/v1/planner/cases/${sub.caseId}/compare?task=${task.id}&deployment=dep_fx_alpha`, { token: sub.session })).json();
+  assert.match(live2.dimensions.find((d) => d.id === 'task').project.value, /Robot subtask: robot, Lift crates/);
+  assert.match(live2.dimensions.find((d) => d.id === 'assistance').project.value, /Supervision: people, Supervisor watches \(6 min_per_event\)/);
+});
+
+test('proposals: a source keeps its unit, its task and its option; nothing is relabelled or promoted', async () => {
+  const ctx = await setup({ workbook: workbook(), plannerProcurementEnabled: true });
+  const sub = await ownerWithCase(ctx, 'pd3-units@example.com');
+  await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
+  const task = sub.tasks[0];
+  const notApplied = { ...BREAKDOWN() }; delete notApplied.applied_value;
+  let r = await write(ctx, sub, '/items', { kind: 'scenario', data: { title: 'Units', task_ref: task.id, economics: scenarioFile(), intervention: { breakdown: notApplied, target: TARGET } } });
+  const sc = r.body.item;
+  const prop = (obs) => write(ctx, sub, `/scenarios/${sc.id}/proposal`, { observations: obs });
+  // The reproduction: a measured assumption of 9 min/event submitted as 9 h/unit.
+  r = await write(ctx, sub, '/items', { kind: 'assumption', data: { title: 'Minutes per intervention (fictional)', value: '9', unit: 'min/event', basis: 'measured' } });
+  const minutes = r.body.item;
+  r = await prop([{ parameter: 'scenario.support.hours_per_unit', value: 9, unit: 'h/unit', source: { kind: 'assumption', id: minutes.id } }]);
+  assert.equal(r.status, 422);
+  assert.equal(r.body.error, 'observation_unit_differs_from_source');
+  assert.match(r.body.question, /min\/event/);
+  r = await prop([{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'assumption', id: minutes.id } }]);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.mapping[0].basis, 'measured');
+  assert.equal(r.body.mapping[0].source.unit_text, 'min/event');
+  // An assumption without a unit is never promoted into an input.
+  r = await write(ctx, sub, '/items', { kind: 'assumption', data: { title: 'Unitless (fictional)', value: '4', basis: 'measured' } });
+  r = await prop([{ parameter: 'breakdown.int.events_per_100_accepted', value: 4, unit: 'events/100 accepted units', source: { kind: 'assumption', id: r.body.item.id } }]);
+  assert.equal(r.status, 422);
+  assert.equal(r.body.error, 'observation_source_unit_missing');
+  // A value entered by hand stays a labelled assumption.
+  r = await prop([{ parameter: 'breakdown.int.events_per_100_accepted', value: 5, unit: 'events/100 accepted units', source: { kind: 'manual', label: 'Pilot tally (fictional)' } }]);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.mapping[0].basis, 'user_assumption');
+  // Supplier test results: the unit (with its measurement window), the task of the requirement and the option.
+  const other = (await write(ctx, sub, '/items', { kind: 'task', data: { title: 'Wrap pallets' } })).body.item;
+  const reqOf = async (taskRef) => (await write(ctx, sub, '/items', { kind: 'requirement', data: { title: 'Interventions measured', level: 'mandatory', task_ref: taskRef } })).body.item;
+  const addTest = async (requirement, over) => {
+    const x = await write(ctx, sub, '/procurement', { collection: 'tests', data: { ...testProtocol(requirement.id), status: 'performed', result: 'Mean minutes per intervention over the window (fictional).', result_value: 9, result_source: 'Fictional pilot log, sheet 2', tested_by: 'Shift lead (fictional)', tested_on: '2026-12-05', ...over } });
+    assert.equal(x.status, 200, JSON.stringify(x.body));
+    return x.body.record;
+  };
+  const own = await reqOf(task.id);
+  const tMin = await addTest(own, { unit: 'min/event over 5 shifts' });
+  r = await prop([{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'procurement_test', id: tMin.id } }]);
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.mapping[0].basis, 'measured');
+  r = await prop([{ parameter: 'scenario.support.hours_per_unit', value: 9, unit: 'h/unit', source: { kind: 'procurement_test', id: tMin.id } }]);
+  assert.equal(r.body.error, 'observation_unit_differs_from_source');
+  const tNoUnit = await addTest(own, { unit: undefined });
+  r = await prop([{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'procurement_test', id: tNoUnit.id } }]);
+  assert.equal(r.body.error, 'observation_source_unit_missing');
+  const tOther = await addTest(await reqOf(other.id), { unit: 'min/event' });
+  r = await prop([{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'procurement_test', id: tOther.id } }]);
+  assert.equal(r.body.error, 'observation_source_other_task');
+  // A test run on another option than the scenario's is refused.
+  const optA = (await write(ctx, sub, '/items', { kind: 'option', data: { title: 'Option A', selection_scope: 'named_configuration', configuration: 'Example Robotics Strider S2' } })).body.item;
+  const optB = (await write(ctx, sub, '/items', { kind: 'option', data: { title: 'Option B', selection_scope: 'named_configuration', configuration: 'Example Robotics Lifter L1' } })).body.item;
+  const scA = (await write(ctx, sub, '/items', { kind: 'scenario', data: { title: 'Units A', task_ref: task.id, option_ref: optA.id, economics: scenarioFile(), intervention: { breakdown: notApplied, target: TARGET } } })).body.item;
+  const tB = await addTest(own, { unit: 'min/event', option_ref: optB.id });
+  r = await write(ctx, sub, `/scenarios/${scA.id}/proposal`, { observations: [{ parameter: 'breakdown.int.minutes_per_event', value: 9, unit: 'min/event', source: { kind: 'procurement_test', id: tB.id } }] });
+  assert.equal(r.body.error, 'observation_source_other_option');
 });

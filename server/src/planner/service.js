@@ -315,7 +315,15 @@ export async function decorateItems(db, items, contextJson) {
 }
 async function itemView(db, id) {
   const r = await db.prepare('SELECT * FROM planner_items WHERE id = ?').bind(id).first();
-  return r ? itemFromRow(r) : null;
+  if (!r) return null;
+  // A task or scenario is returned with the same decorations as the case view (scope summary, saved comparisons and
+  // their state, scenario checks), so an editor redrawn after a save never shows a partial or outdated record.
+  if (r.kind !== 'task' && r.kind !== 'scenario') return itemFromRow(r);
+  const { results } = await db.prepare('SELECT * FROM planner_items WHERE case_id = ? AND deleted_at IS NULL ORDER BY position, created_at').bind(r.case_id).all();
+  const items = (results ?? []).map(itemFromRow);
+  const ctx = await db.prepare('SELECT context_json FROM planner_cases WHERE id = ?').bind(r.case_id).first();
+  await decorateItems(db, items, ctx?.context_json ?? '{}');
+  return items.find((i) => i.id === id) ?? itemFromRow(r);
 }
 
 const OPEN_ACTION = (i) => i.kind === 'action' && i.status !== 'done';

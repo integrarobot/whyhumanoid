@@ -19,7 +19,7 @@ import { newId, sha256Hex } from '../crypto.js';
 import { DEPLOYMENTS_PUBLIC } from '../access/fields.js';
 import { parseScopeRow, scopeView } from '../deployments/scope.js';
 import { MANAGED, splitManaged, withManaged } from './model.js';
-import { scopeSummary } from './scope.js';
+import { STEPS, scopeSummary } from './scope.js';
 
 export const COMPARISON_VERSION = 'whyhumanoid.deployment-applicability/1';
 export const MAX_COMPARISONS_PER_TASK = 10;
@@ -27,10 +27,14 @@ export const ASSESSMENTS = ['similar', 'partly', 'different', 'unknown'];
 const NOTE = 'A published deployment is a claim as its sources state it. Same sector, manufacturer or robot family does not make it transferable, and another site\'s result never validates a requirement of this project. Similarities you mark are your attributed assessments, not proof.';
 const J = (...xs) => xs.filter((x) => x !== undefined && x !== null && String(x).trim() !== '').map(String).join(' · ');
 
+// One line per described step of the task's work scope: step, who does it, what happens and the stated effort.
+const STEP_LABEL = Object.fromEntries(STEPS);
+const scopeLines = (t, steps) => (t.data.work_scope ?? []).filter((e) => steps.includes(e.step)).map((e) => `${STEP_LABEL[e.step] ?? e.step}: ${e.responsibility === 'unknown' ? 'not established' : e.responsibility === 'human' ? 'people' : e.responsibility === 'shared' ? 'robot with human assistance' : 'robot'}, ${e.description}${e.effort_value !== undefined ? ` (${e.effort_value} ${e.effort_unit})` : ''}`);
+
 // The dimensions. project(t, o, ctx, summary) gives the project's side; paid lists the subscriber fields of the case
 // records; scope lists the Deployment Scope steps read for it.
 export const DIMENSIONS = [
-  { id: 'task', label: 'Task and steps', project: (t) => J(t.data.title, t.data.process), pub: ['task_category'], paid: ['task_description', 'claim_text'],
+  { id: 'task', label: 'Task and steps', project: (t) => J(t.data.title, t.data.process, ...scopeLines(t, ['robot_subtask'])), pub: ['task_category'], paid: ['task_description', 'claim_text'],
     question: 'Which exact task, steps and acceptance criteria did the published deployment cover, and how do they differ from ours?', test: 'Run our task variant end to end in the pilot and record which steps the robot completed and which people completed.' },
   { id: 'material_input', label: 'Materials and inputs', project: (t) => J(t.data.inputs), paid: ['workflow_from'], scope: ['input'],
     question: 'Which objects or materials (size, weight, packaging, variation) were handled in the published case, and how were they presented?', test: 'Pilot test with our own materials and presentation, including the hardest variants.' },
@@ -44,7 +48,7 @@ export const DIMENSIONS = [
     question: 'Which exceptions occurred in the published case and how were they handled?', test: 'Include our documented exceptions in the pilot and record who resolved each one.' },
   { id: 'integration', label: 'Integration', project: (t, o, ctx) => J(ctx.existing_systems, t.data.constraints), paid: ['integration_dependencies'], scope: ['preparation'],
     question: 'Which systems, fixtures or site changes did the published deployment depend on?', test: 'Confirm in the pilot that the robot works with our systems and without changes we have not agreed.' },
-  { id: 'assistance', label: 'Human assistance, supervision and recovery', project: (t, o, ctx, s) => J(...[...s.retained_human, ...s.shared, ...s.unknown].filter((e) => ['preparation', 'supervision', 'recovery', 'exception'].includes(e.step)).map((e) => `${e.step_label}: ${e.responsibility === 'unknown' ? 'not established' : e.responsibility}`)), scope: ['preparation', 'supervision', 'recovery', 'exception'],
+  { id: 'assistance', label: 'Human assistance, supervision and recovery', project: (t) => J(...scopeLines(t, ['preparation', 'supervision', 'recovery', 'exception'])), scope: ['preparation', 'supervision', 'recovery', 'exception'],
     question: 'Who supervised the robot, how often did people intervene or recover errors, and how long did each take?', test: 'Count interventions, recoveries and supervision time per accepted unit during the pilot.' },
   { id: 'robot', label: 'Robot model, version and configuration', pub: ['manufacturer', 'robot_model', 'robot_version'],
     question: 'Which exact robot model, hardware version, software version and configuration did the published case use, compared with what you propose to us?', test: 'Pilot with the exact model, version and configuration that would be deployed.' },
@@ -57,30 +61,52 @@ const tokens = (s) => new Set(norm(s).split(' ').filter(Boolean));
 const includesAll = (hay, needle) => { const h = tokens(hay); const n = [...tokens(needle)]; return n.length > 0 && n.every((x) => h.has(x)); };
 const filled = (v) => v !== undefined && v !== null && String(v).trim() !== '' && !/^(unknown|not disclosed|not recorded|n\/a|na)$/i.test(String(v).trim());
 
-// Deterministic robot comparison: exact model and version named in the option's configuration. A manufacturer or family
-// match is never an exact-version relationship.
+// Deterministic, conservative robot comparison. The option's recorded configuration is the only authority: its title is
+// free text (it may name a robot being replaced, a historical name or a wish) and never makes two robots the same.
+// "Same model and version" needs the manufacturer, the model and every distinguishing token of one published version
+// in the configuration, and no other token shaped like a published version (S3 against S2) that conflicts with it. Anything less is a
+// difference or an open point: a manufacturer or family match is never the same robot.
+const versionLike = (t) => /\d/.test(t);
 export function robotState(option, records) {
-  const config = option ? J(option.data.configuration, option.data.title) : '';
   if (!option) return { status: 'project_not_stated', explanation: 'No option is selected for this comparison: name the exact model and configuration you are considering.' };
-  if (option.data.selection_scope === 'class_only' || !filled(option.data.configuration)) return { status: 'project_not_stated', explanation: 'The selected option has no exact model and configuration recorded.' };
+  if (option.data.selection_scope === 'class_only' || !filled(option.data.configuration)) return { status: 'project_not_stated', explanation: 'The selected option has no exact model and configuration recorded. Its title is not used to identify a robot.' };
+  const config = tokens(option.data.configuration);
   const models = [...new Set(records.map((r) => J(r.manufacturer, r.robot_model)).filter(Boolean))];
   if (!records.some((r) => filled(r.robot_model))) return { status: 'evidence_not_documented', explanation: 'The published records do not name a robot model.' };
-  const sameModel = records.filter((r) => filled(r.robot_model) && includesAll(config, r.robot_model));
+  const has = (v) => { const n = [...tokens(v)]; return n.length > 0 && n.every((x) => config.has(x)); };
+  const sameModel = records.filter((r) => filled(r.robot_model) && has(r.robot_model));
   if (!sameModel.length) {
-    const sameMaker = records.some((r) => filled(r.manufacturer) && includesAll(config, r.manufacturer));
-    return { status: sameMaker ? 'same_manufacturer_only' : 'different_model', explanation: sameMaker ? `Same manufacturer, different or unnamed model (published: ${models.join('; ')}). A manufacturer match is not the same robot.` : `Different robot (published: ${models.join('; ')}).` };
+    const sameMaker = records.some((r) => filled(r.manufacturer) && has(r.manufacturer));
+    return { status: sameMaker ? 'same_manufacturer_only' : 'different_model', explanation: sameMaker ? `Same manufacturer, different or unnamed model in your configuration (published: ${models.join('; ')}). A manufacturer match is not the same robot.` : `Different robot, or not named in your configuration (published: ${models.join('; ')}).` };
   }
-  const versions = [...new Set(sameModel.map((r) => r.robot_version).filter(filled))];
-  if (!versions.length) return { status: 'version_not_documented', explanation: 'Same model named; the published records do not state its version or configuration.' };
-  if (versions.some((v) => includesAll(config, v))) return { status: 'same_model_and_version_named', explanation: `Model and version named in both (published version: ${versions.join('; ')}). Configuration details still need checking.` };
-  return { status: 'version_differs_or_unstated', explanation: `Same model; published version ${versions.join('; ')} is not named in your configuration. A different version is a different robot for this purpose.` };
+  const makers = [...new Set(sameModel.map((r) => r.manufacturer).filter(filled))];
+  // The distinguishing tokens of each published version: those not already in the manufacturer or model name.
+  const versions = [...new Set(sameModel.map((r) => r.robot_version).filter(filled))].map((v) => {
+    const base = new Set(sameModel.flatMap((r) => [...tokens(r.manufacturer), ...tokens(r.robot_model)]));
+    return { text: v, own: [...tokens(v)].filter((t) => !base.has(t)) };
+  }).filter((v) => v.own.length);
+  if (!versions.length) return { status: 'version_not_documented', explanation: 'Same model named; the published records do not state a distinguishable version.' };
+  const base = new Set(sameModel.flatMap((r) => [...tokens(r.manufacturer), ...tokens(r.robot_model)]));
+  const named = versions.filter((v) => v.own.every((t) => config.has(t)));
+  const versionTokens = new Set(versions.flatMap((v) => v.own));
+  // A conflicting token has the shape of a published version token (S2 against S3, 4 against 5); an accessory code such
+  // as a gripper "G1" does not conflict with version "S2".
+  const shape = (t) => t.replace(/\d+/g, '#');
+  const shapes = new Set([...versionTokens].filter(versionLike).map(shape));
+  const conflicting = [...config].filter((t) => !base.has(t) && versionLike(t) && shapes.has(shape(t)) && !named.some((v) => v.own.includes(t)));
+  if (named.length > 1) return { status: 'ambiguous_configuration', explanation: `Your configuration matches more than one published version (${named.map((v) => v.text).join('; ')}). Record the single version you are considering.` };
+  if (named.length === 1 && conflicting.length) return { status: 'ambiguous_configuration', explanation: `Your configuration names published version ${named[0].text} and also ${conflicting.join(', ')}. Record the single version you are considering.` };
+  if (named.length === 1 && makers.length && !makers.some(has)) return { status: 'manufacturer_not_named', explanation: `Model and version match by name, but your configuration does not name the manufacturer (published: ${makers.join('; ')}). Name it to establish that it is the same robot.` };
+  if (named.length === 1) return { status: 'same_model_and_version_named', explanation: `Manufacturer, model and version named in your configuration (published version: ${named[0].text}). Hardware, software and end-effector details still need checking.` };
+  return { status: 'version_differs_or_unstated', explanation: `Same model; published version ${versions.map((v) => v.text).join('; ')} is not the one in your configuration${conflicting.length || [...config].some((t) => versionTokens.has(t)) ? '' : ' (no version stated)'}. A different version is a different robot for this purpose.` };
 }
 
 const STATE_LABEL = {
   project_not_stated: 'Not stated for your project', evidence_not_documented: 'Not documented in the published records', subscriber_detail: 'Detail comes with the Deployments subscription',
   to_review: 'Both sides documented: compare them and record your assessment', context: 'Context of the evidence',
   same_model_and_version_named: 'Same model and version named', version_differs_or_unstated: 'Version differs or is not stated', version_not_documented: 'Version not documented in the published records',
-  same_manufacturer_only: 'Same manufacturer only', different_model: 'Different robot',
+  same_manufacturer_only: 'Same manufacturer only', different_model: 'Different robot', manufacturer_not_named: 'Manufacturer not named in your configuration', ambiguous_configuration: 'Configuration ambiguous',
+  evidence_not_established: 'Reviewed sources leave this open',
   assessed_similar: 'Similar, by your assessment', assessed_partly: 'Partly similar, by your assessment', assessed_different: 'Different, by your assessment', assessed_unknown: 'Unknown, by your assessment',
 };
 const SIMILAR = new Set(['assessed_similar', 'same_model_and_version_named', 'context']);
@@ -111,7 +137,9 @@ async function evidenceFingerprint(cmpId, scope, entries, scopeRows) {
 }
 const projectValues = (task, option, ctx) => {
   const s = scopeSummary(task.data.work_scope, option ? [option] : []);
-  return DIMENSIONS.map((d) => (d.project ? d.project(task, option, ctx, s) : '')).concat([option ? J(option.data.configuration, option.data.title, option.status) : '']);
+  // Every project input a comparison rests on: the dimension texts, the whole work scope as stored (steps, people,
+  // effort, covered option, sources) and the option's selection scope, configuration and status.
+  return DIMENSIONS.map((d) => (d.project ? d.project(task, option, ctx, s) : '')).concat([JSON.stringify(task.data.work_scope ?? []), option ? JSON.stringify([option.data.selection_scope ?? null, option.data.configuration ?? null, option.data.title ?? null, option.status]) : '']);
 };
 const projectFingerprint = (task, option, ctx) => sha256Hex(`pd3-project:${JSON.stringify(projectValues(task, option, ctx))}`);
 
@@ -133,7 +161,9 @@ export async function buildComparison(db, { task, option, context, deploymentId,
     else if (d.id === 'operational_status') state = 'context';
     else if (!filled(projectText)) state = 'project_not_stated';
     else if (!access && ((d.paid ?? []).length || (d.scope ?? []).length) && !evidencePublic.length) state = 'subscriber_detail';
-    else if (!evidencePublic.length && !evidencePaid.length && !evidenceScope.some((s) => s.entries.length)) state = 'evidence_not_documented';
+    // Reviewed scope rows that leave responsibility open are not documentation of it: "not established" stays distinct
+    // from both "not documented" and documented evidence. Differing statements remain, each with its attribution.
+    else if (!evidencePublic.length && !evidencePaid.length && !evidenceScope.some((s) => ['stated', 'partly_established', 'differing_statements'].includes(s.status))) state = evidenceScope.some((s) => s.status === 'not_established') ? 'evidence_not_established' : 'evidence_not_documented';
     else state = 'to_review';
     const a = assessments[d.id];
     const effective = a && ASSESSMENTS.includes(a.value) && !['robot', 'operational_status'].includes(d.id) && state === 'to_review' ? `assessed_${a.value}` : state;
@@ -149,7 +179,7 @@ export async function buildComparison(db, { task, option, context, deploymentId,
   const by = (f) => dims.filter(f).map((d) => d.label);
   const similarities = by((d) => SIMILAR.has(d.state) && d.id !== 'operational_status');
   const differences = by((d) => ['assessed_different', 'assessed_partly', 'different_model', 'same_manufacturer_only', 'version_differs_or_unstated'].includes(d.state));
-  const unknowns = by((d) => ['project_not_stated', 'evidence_not_documented', 'subscriber_detail', 'to_review', 'assessed_unknown', 'version_not_documented'].includes(d.state));
+  const unknowns = by((d) => ['project_not_stated', 'evidence_not_documented', 'evidence_not_established', 'manufacturer_not_named', 'ambiguous_configuration', 'subscriber_detail', 'to_review', 'assessed_unknown', 'version_not_documented'].includes(d.state));
   const latest = pub.map((r) => r.publication_date).filter((x) => /^\d{4}(-\d{2}(-\d{2})?)?$/.test(x ?? '')).sort().at(-1) ?? null;
   return {
     version: COMPARISON_VERSION,
