@@ -140,6 +140,21 @@ export function breakdownTotal(breakdown) {
   return missing.length ? { status: 'not_estimable', missing, parts } : { status: 'ok', hours_per_unit: total, parts };
 }
 
+// The attribution of the aggregate support input when it is the breakdown total. A sum is a calculation of its inputs,
+// never a separate measurement: it keeps the evidence of its components and is never stronger than they are. Every
+// steady component with the same core basis keeps that basis (all measured stays measured, all quoted stays quoted);
+// any mix, or any component whose basis is unknown or not a core basis, makes the total a user assumption. The date of
+// an earlier value is dropped, and the source names the derivation and the component bases.
+const CORE_BASES = ['measured', 'quoted', 'vendor_claim', 'user_assumption'];
+export function derivedSupportAttribution(breakdown, total) {
+  const steady = (breakdown?.components ?? []).filter((c) => c.phase === 'steady');
+  const bases = steady.map((c) => (CORE_BASES.includes(c.basis) ? c.basis : 'unknown'));
+  const basis = bases.length && bases.every((x) => x === bases[0]) && bases[0] !== 'unknown' ? bases[0] : 'user_assumption';
+  const counts = Object.entries(bases.reduce((a, x) => ({ ...a, [x]: (a[x] ?? 0) + 1 }), {})).map(([k, n]) => `${k} ${n}`).join(', ');
+  const source = `Derived: sum of the steady support breakdown components (${(total?.parts ?? []).map((p) => `${p.id} ${p.formula}`).join(' + ')}); component bases: ${counts || 'none'}. A calculation of these inputs, not a separate measurement.`.slice(0, MAX_TEXT);
+  return { basis, source, date: '' };
+}
+
 // Installation hours, by who pays: kept apart from recurring support and from the cash flow.
 export function installationSummary(breakdown, labourRate) {
   const by = { existing_staff: 0, new_cash: 0, in_quote: 0, unknown: 0 };
@@ -380,8 +395,8 @@ export function propose(file, intervention, observations) {
       if (!c || !COMPONENT_UNITS[k] || k === 'hours_once' || (c.mode === 'per_unit') !== (k === 'minutes_per_accepted_unit')) { reject('no such breakdown input'); continue; }
       if (o.unit !== COMPONENT_UNITS[k]) { reject(`unit must be ${COMPONENT_UNITS[k]} (no conversion)`); continue; }
       if (o.value < 0) { reject('must be zero or more'); continue; }
-      mapping.push({ parameter: o.parameter, label: `${c.label || c.kind}: ${COMPONENT_UNITS[k]}`, from: c[k] ?? null, to: o.value, unit: o.unit, basis: o.basis ?? 'measured', source: o.source ?? null });
-      c[k] = o.value; c.basis = o.basis ?? 'measured'; if (o.source?.label) c.source = String(o.source.label).slice(0, MAX_TEXT); if (o.source?.date) c.date = o.source.date;
+      mapping.push({ parameter: o.parameter, label: `${c.label || c.kind}: ${COMPONENT_UNITS[k]}`, from: c[k] ?? null, to: o.value, unit: o.unit, basis: o.basis ?? 'unknown', source: o.source ?? null });
+      c[k] = o.value; c.basis = BASES.includes(o.basis) ? o.basis : 'unknown'; if (o.source?.label) c.source = String(o.source.label).slice(0, MAX_TEXT); if (o.source?.date) c.date = o.source.date;
     } else if (o.parameter.startsWith('scenario.')) {
       const path = o.parameter.slice('scenario.'.length);
       const spec = E.SCENARIO_FIELDS.find((s) => s.path === path);
@@ -389,8 +404,8 @@ export function propose(file, intervention, observations) {
       if (o.unit !== E.unitOf(spec, f.currency)) { reject(`unit must be ${E.unitOf(spec, f.currency)} (no conversion)`); continue; }
       const [a, k] = path.split('.');
       const prev = f.scenarios[index][a][k] ?? {};
-      mapping.push({ parameter: o.parameter, label: spec.label, from: prev.value ?? null, to: o.value, unit: o.unit, basis: o.basis ?? 'measured', source: o.source ?? null });
-      f.scenarios[index][a][k] = { ...prev, value: o.value, unit: o.unit, basis: ['measured', 'quoted', 'vendor_claim', 'user_assumption'].includes(o.basis) ? o.basis : 'measured', source: String(o.source?.label ?? '').slice(0, 2000), date: String(o.source?.date ?? '') };
+      mapping.push({ parameter: o.parameter, label: spec.label, from: prev.value ?? null, to: o.value, unit: o.unit, basis: o.basis ?? 'user_assumption', source: o.source ?? null });
+      f.scenarios[index][a][k] = { ...prev, value: o.value, unit: o.unit, basis: CORE_BASES.includes(o.basis) ? o.basis : 'user_assumption', source: String(o.source?.label ?? '').slice(0, 2000), date: String(o.source?.date ?? '') };
     } else reject('only scenario and breakdown inputs can be updated from observations');
   }
   if (!mapping.length) return { status: 'not_estimable', reason: 'No observation maps to a scenario input with the same unit.', rejected, missing: ['an accepted observation with a parameter and matching unit'], question: 'Which pilot measurement gives this input, in which unit and over which window?' };
@@ -399,9 +414,10 @@ export function propose(file, intervention, observations) {
   if (b && isNum(b.applied_value)) {
     const t = breakdownTotal(b);
     if (t.status !== 'ok') return { status: 'not_estimable', reason: 'The breakdown has unknown values after the update.', missing: t.missing, rejected };
-    mapping.push({ parameter: 'scenario.support.hours_per_unit', label: 'Support and rework hours per accepted unit (breakdown total, applied once)', from: b.applied_value, to: t.hours_per_unit, unit: 'h/unit', basis: 'derived', source: { kind: 'breakdown', label: 'Sum of the breakdown components' } });
+    const attr = derivedSupportAttribution(b, t);
+    mapping.push({ parameter: 'scenario.support.hours_per_unit', label: 'Support and rework hours per accepted unit (breakdown total, applied once)', from: b.applied_value, to: t.hours_per_unit, unit: 'h/unit', basis: attr.basis, derived: true, source: { kind: 'breakdown', label: attr.source } });
     b.applied_value = t.hours_per_unit;
-    f.scenarios[index].support.hours_per_unit = { ...(f.scenarios[index].support.hours_per_unit ?? {}), value: t.hours_per_unit, unit: 'h/unit', basis: 'measured', source: 'Support breakdown total (pilot observations mapped)' };
+    f.scenarios[index].support.hours_per_unit = { ...(f.scenarios[index].support.hours_per_unit ?? {}), value: t.hours_per_unit, unit: 'h/unit', ...attr };
   }
   const before = analyse(file, intervention ?? {}), after = analyse(f, nextIntervention);
   return { status: 'ok', label: 'Proposed update for review. The reviewed scenario is kept; saving creates a new draft scenario that records this mapping.', mapping, rejected, proposed: { economics: f, intervention: nextIntervention }, before: before.base?.outputs ?? null, after: after.base?.outputs ?? null, target_before: before.target ?? null, target_after: after.target ?? null };

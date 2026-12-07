@@ -6,7 +6,7 @@
 import { HttpError, privateJson, readJson } from '../http.js';
 import { splitManaged } from './model.js';
 import { buildComparison, confirmSuggestion, deleteComparison, saveComparison } from './applicability.js';
-import { breakdownTotal, propose } from './economics-analysis.js';
+import { breakdownTotal, derivedSupportAttribution, propose } from './economics-analysis.js';
 import { commit, entitlementOf, findCase, readableCase, writeItem } from './service.js';
 
 const CASE = '(case_[A-Za-z0-9_-]{6,64})';
@@ -134,7 +134,8 @@ export function pd3Routes({ db, config, requireSession, requireAuth, deployments
       const target = econ.scenarios?.[index];
       if (!target) throw new HttpError(422, 'no_scenario_at_index');
       const before = target.support.hours_per_unit?.value ?? null;
-      target.support.hours_per_unit = { ...(target.support.hours_per_unit ?? {}), value: total.hours_per_unit, unit: 'h/unit', source: `Support breakdown total: ${total.parts.map((p) => `${p.id} ${p.formula}`).join(' + ')}`.slice(0, 2000) };
+      // The total keeps the evidence of its components: the earlier value's basis, date and source are not inherited.
+      target.support.hours_per_unit = { ...(target.support.hours_per_unit ?? {}), value: total.hours_per_unit, unit: 'h/unit', ...derivedSupportAttribution(sc.data.intervention.breakdown, total) };
       const data = { ...sc.data, economics: econ, intervention: { ...sc.data.intervention, breakdown: { ...sc.data.intervention.breakdown, applied_value: total.hours_per_unit } } };
       const r = await writeItem(db, account, row.id, sc.id, { revision: expected, data }, now, { config });
       return privateJson(r.saved === false ? 422 : 200, { ...r, applied: { from: before, to: total.hours_per_unit, unit: 'h/unit' } });

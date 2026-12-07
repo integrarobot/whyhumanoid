@@ -7,7 +7,7 @@ import { T0, sendWebhook, setup, subscriptionEvent } from './helpers.js';
 import { ownerWithCase, write, getCase } from './planner-fixtures.js';
 import { testProtocol } from './planner-procurement-fixtures.js';
 import { parseScopeRow, scopeProblems, scopeView } from '../src/deployments/scope.js';
-import { analyse, propose, breakdownTotal } from '../src/planner/economics-analysis.js';
+import { analyse, propose, breakdownTotal, derivedSupportAttribution } from '../src/planner/economics-analysis.js';
 import { cleanScope, scopeSummary } from '../src/planner/scope.js';
 import { robotState } from '../src/planner/applicability.js';
 
@@ -539,4 +539,61 @@ test('atomicity: a proposal acceptance or a confirmed suggestion under a competi
   r = await write(ctx, sub, '/items', { kind: 'scenario', data: { title: 'Forged (fictional)', task_ref: task.id, economics: scenarioFile(), _managed: { provenance: { derived_from: sc.id } } } });
   assert.equal(r.status, 422);
   ctx.db.batch = realBatch;
+});
+
+// A sum of assumed, declared or unknown inputs is not a measurement: neither applying the breakdown nor accepting a
+// proposal promotes the aggregate support input to measured, nor keeps an earlier measured basis, date or source.
+test('provenance: the breakdown total keeps the evidence of its components; assumptions never become a measured aggregate', async () => {
+  const mk = (bases) => ({ components: bases.map((basis, i) => ({ id: `c${i}`, label: `C${i}`, kind: 'intervention', phase: 'steady', mode: 'per_event', events_per_100_accepted: 4, minutes_per_event: 9, ...(basis ? { basis } : {}) })) });
+  const attr = (bases) => derivedSupportAttribution(mk(bases), breakdownTotal(mk(bases))).basis;
+  assert.equal(attr(['measured', 'measured']), 'measured');
+  assert.equal(attr(['vendor_claim', 'vendor_claim']), 'vendor_claim');
+  assert.equal(attr(['measured', 'user_assumption']), 'user_assumption');
+  assert.equal(attr(['measured', 'vendor_claim']), 'user_assumption');
+  assert.equal(attr(['measured', null]), 'user_assumption', 'an unknown component basis is never measured');
+  assert.equal(attr(['unknown', 'unknown']), 'user_assumption');
+  assert.match(derivedSupportAttribution(mk(['measured', 'user_assumption']), breakdownTotal(mk(['measured', 'user_assumption']))).source, /component bases: measured 1, user_assumption 1\. A calculation of these inputs, not a separate measurement/);
+
+  const ctx = await setup({ workbook: workbook() });
+  const sub = await ownerWithCase(ctx, 'pd3-basis@example.com');
+  await sendWebhook(ctx, subscriptionEvent({ accountId: sub.accountId, periodEnd: T0 + 86400 * 30 }));
+  const task = sub.tasks[0];
+  const file = scenarioFile();
+  file.scenarios[0].support.hours_per_unit = { ...file.scenarios[0].support.hours_per_unit, value: 0.05, basis: 'measured', date: '2026-11-01', source: 'Old time study (fictional)' };
+  const b = BREAKDOWN(); delete b.applied_value;
+  b.components.find((c) => c.id === 'prep').basis = 'user_assumption';
+  b.components.find((c) => c.id === 'int').basis = 'user_assumption';
+  b.components.find((c) => c.id === 'rec').basis = 'vendor_claim';
+  let r = await write(ctx, sub, '/items', { kind: 'scenario', status: 'reviewed', data: { title: 'Basis (fictional)', task_ref: task.id, economics: file, intervention: { breakdown: b, target: TARGET } } });
+  const sc = r.body.item;
+  r = await write(ctx, sub, `/scenarios/${sc.id}/apply-breakdown`, {});
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  let hpu = r.body.item.data.economics.scenarios[0].support.hours_per_unit;
+  assert.ok(Math.abs(hpu.value - 0.02) < 1e-12, 'the applied number is unchanged');
+  assert.equal(hpu.unit, 'h/unit');
+  assert.equal(hpu.basis, 'user_assumption', 'apply never inherits the earlier measured basis');
+  assert.equal(hpu.date, '');
+  assert.doesNotMatch(hpu.source, /Old time study/);
+  assert.match(hpu.source, /user_assumption 2, vendor_claim 1/);
+  // A manual change of one duration, accepted: components keep their own bases, the aggregate is not measured.
+  const obs = [{ parameter: 'breakdown.int.minutes_per_event', value: 30, unit: 'min/event', source: { kind: 'manual', label: 'Supervisor estimate (fictional)' } }];
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal`, { observations: obs });
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  const agg = r.body.mapping.find((m) => m.parameter === 'scenario.support.hours_per_unit');
+  assert.equal(agg.basis, 'user_assumption');
+  assert.equal(agg.derived, true);
+  r = await write(ctx, sub, `/scenarios/${sc.id}/proposal/accept`, { observations: obs });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  const view = (await getCase(ctx, sub)).body.items;
+  const draft = view.find((i) => i.id === r.body.item_id);
+  hpu = draft.data.economics.scenarios[0].support.hours_per_unit;
+  assert.ok(Math.abs(hpu.value - 0.034) < 1e-12, 'the derived number follows the breakdown');
+  assert.equal(hpu.basis, 'user_assumption', 'the persisted draft aggregate is not measured');
+  assert.match(hpu.source, /not a separate measurement/);
+  const comps = Object.fromEntries(draft.data.intervention.breakdown.components.map((c) => [c.id, c.basis]));
+  assert.deepEqual([comps.prep, comps.int, comps.rec], ['user_assumption', 'user_assumption', 'vendor_claim']);
+  assert.equal(draft.provenance.mapping.find((m) => m.parameter === 'breakdown.int.minutes_per_event').source.label, 'Supervisor estimate (fictional)');
+  const kept = view.find((i) => i.id === sc.id);
+  assert.equal(kept.status, 'reviewed');
+  assert.equal(kept.data.intervention.breakdown.components.find((c) => c.id === 'int').minutes_per_event, 9, 'the reviewed scenario is kept');
 });
