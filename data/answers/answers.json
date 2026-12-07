@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-7b6ced6a59f6",
+ "snapshot_id": "answers-78909ed35e5f",
  "inputs": [
   {
    "id": "humanoids",
@@ -13,7 +13,7 @@
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-04",
+   "date": "2026-12-07",
    "meaning": "public preview export date"
   },
   {
@@ -2100,7 +2100,7 @@
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-04",
+     "date": "2026-12-07",
      "meaning": "public preview export date"
     }
    ],

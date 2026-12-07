@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-04T12:29:00Z",
+ "snapshot": "2026-12-07T14:44:43.124Z",
  "totals": {
   "records": 290,
   "deployments": 170,
@@ -169,11 +169,11 @@
    },
    {
     "key": "2026",
-    "records": 178
+    "records": 190
    },
    {
     "key": "other",
-    "records": 20
+    "records": 8
    }
   ]
  },
@@ -201,39 +201,6 @@
    "robot": 35,
    "level": "model",
    "sector": "pharmacy retail",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "op",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 1,
-    "pilot": 0,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_catl",
-    "name": "CATL"
-   },
-   "maker": {
-    "company": "mfr_galbot",
-    "name": "Galbot"
-   },
-   "robot_recorded": "Galbot Galbot S1",
-   "robot": null,
-   "level": null,
-   "sector": "battery_manufacturing",
    "countries": [
     "China"
    ],
@@ -403,39 +370,6 @@
    "country_notes": [
     "Not disclosed"
    ],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "op",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 1,
-    "pilot": 1,
-    "ann": 0,
-    "unc": 0
-   },
-   "records": 2,
-   "organisation": {
-    "company": "org_guoda",
-    "name": "Guoda Pharmacy"
-   },
-   "maker": {
-    "company": null,
-    "name": "Leju; Stardust; Ant (RobbyAnt)"
-   },
-   "robot_recorded": "Ant Group (Robbyant / Lingbo Technology) Wheeled humanoid (model not identified by the reporter)",
-   "robot": null,
-   "level": null,
-   "sector": "pharmacy_retail",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
    "country_multiple": false,
    "years": [
     2026,
@@ -1630,6 +1564,39 @@
    "dated": true,
    "tie": false,
    "status": {
+    "op": 1,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_guoda",
+    "name": "Guoda Pharmacy"
+   },
+   "maker": {
+    "company": null,
+    "name": "Leju; Stardust; Ant (RobbyAnt)"
+   },
+   "robot_recorded": "Ant Group (Robbyant / Lingbo Technology) Wheeled humanoid (model not identified by the reporter)",
+   "robot": null,
+   "level": null,
+   "sector": "pharmacy_retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
     "op": 0,
     "pilot": 1,
     "ann": 0,
@@ -1924,7 +1891,7 @@
   },
   {
    "stage": "pilot",
-   "dated": false,
+   "dated": true,
    "tie": false,
    "status": {
     "op": 0,
@@ -1950,7 +1917,10 @@
    ],
    "country_notes": [],
    "country_multiple": false,
-   "years": null
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "pilot",
@@ -2446,74 +2416,6 @@
    "years": [
     2024,
     2024
-   ]
-  },
-  {
-   "stage": "pilot",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 1,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 2,
-   "organisation": {
-    "company": null,
-    "name": "Not disclosed"
-   },
-   "maker": {
-    "company": "mfr_leju",
-    "name": "Leju"
-   },
-   "robot_recorded": "Leju Kuavo 5-W (excerpt also says Kuafu 5W)",
-   "robot": 49,
-   "level": "family",
-   "sector": "not_disclosed",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [
-    "Not disclosed"
-   ],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
-   ]
-  },
-  {
-   "stage": "pilot",
-   "dated": true,
-   "tie": false,
-   "status": {
-    "op": 0,
-    "pilot": 1,
-    "ann": 0,
-    "unc": 1
-   },
-   "records": 2,
-   "organisation": {
-    "company": null,
-    "name": "Not disclosed (pharmacy operator)"
-   },
-   "maker": {
-    "company": "mfr_realman",
-    "name": "RealMan"
-   },
-   "robot_recorded": "RealMan",
-   "robot": null,
-   "level": null,
-   "sector": "pharmacy_retail",
-   "countries": [
-    "China"
-   ],
-   "country_notes": [],
-   "country_multiple": false,
-   "years": [
-    2026,
-    2026
    ]
   },
   {
@@ -3511,6 +3413,39 @@
    "dated": true,
    "tie": false,
    "status": {
+    "op": 1,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_catl",
+    "name": "CATL"
+   },
+   "maker": {
+    "company": "mfr_galbot",
+    "name": "Galbot"
+   },
+   "robot_recorded": "Galbot Galbot S1",
+   "robot": null,
+   "level": null,
+   "sector": "battery_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
     "op": 0,
     "pilot": 0,
     "ann": 0,
@@ -3903,7 +3838,7 @@
   },
   {
    "stage": "unc",
-   "dated": false,
+   "dated": true,
    "tie": false,
    "status": {
     "op": 0,
@@ -3929,7 +3864,10 @@
    ],
    "country_notes": [],
    "country_multiple": false,
-   "years": null
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -3988,6 +3926,41 @@
     "China"
    ],
    "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "maker": {
+    "company": "mfr_leju",
+    "name": "Leju"
+   },
+   "robot_recorded": "Leju Kuavo 5-W (excerpt also says Kuafu 5W)",
+   "robot": 49,
+   "level": "family",
+   "sector": "not_disclosed",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [
+    "Not disclosed"
+   ],
    "country_multiple": false,
    "years": [
     2026,
@@ -4095,7 +4068,40 @@
   },
   {
    "stage": "unc",
-   "dated": false,
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 2,
+   "organisation": {
+    "company": null,
+    "name": "Not disclosed (pharmacy operator)"
+   },
+   "maker": {
+    "company": "mfr_realman",
+    "name": "RealMan"
+   },
+   "robot_recorded": "RealMan",
+   "robot": null,
+   "level": null,
+   "sector": "pharmacy_retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
    "tie": false,
    "status": {
     "op": 0,
@@ -4121,11 +4127,14 @@
    ],
    "country_notes": [],
    "country_multiple": false,
-   "years": null
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
-   "dated": false,
+   "dated": true,
    "tie": false,
    "status": {
     "op": 0,
@@ -4151,7 +4160,10 @@
    ],
    "country_notes": [],
    "country_multiple": false,
-   "years": null
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -7066,7 +7078,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -7475,7 +7490,10 @@
        "ann": 0,
        "unc": 2
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 2
      },
      {
@@ -7580,7 +7598,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      }
     ]
@@ -8118,7 +8139,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -9941,7 +9965,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -12221,7 +12248,10 @@
     "site_countries": [
      "China"
     ],
-    "years": null,
+    "years": [
+     2026,
+     2026
+    ],
     "counterparts": [
      {
       "name": "JD",
@@ -12235,7 +12265,10 @@
        "ann": 0,
        "unc": 0
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      }
     ]
@@ -12286,7 +12319,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -14817,7 +14853,10 @@
        "ann": 0,
        "unc": 0
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      }
     ]
@@ -14950,7 +14989,10 @@
     "site_countries": [
      "China"
     ],
-    "years": null,
+    "years": [
+     2026,
+     2026
+    ],
     "counterparts": [
      {
       "name": "Star Era",
@@ -14964,7 +15006,10 @@
        "ann": 0,
        "unc": 0
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      }
     ]
@@ -15020,7 +15065,10 @@
        "ann": 0,
        "unc": 1
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -22708,7 +22756,10 @@
       "ann": 0,
       "unc": 1
      },
-     "years": null,
+     "years": [
+      2026,
+      2026
+     ],
      "records": 1
     },
     {
@@ -24045,7 +24096,10 @@
       "ann": 0,
       "unc": 1
      },
-     "years": null,
+     "years": [
+      2026,
+      2026
+     ],
      "records": 1
     },
     {
