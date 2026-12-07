@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261207-1233-answers-citas",
+  "tarea": "WH-ANSWERS-CITATIONS-20261207: cinco respuestas públicas con fuentes en /answers/ y citas copiables compartidas.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T12:33:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Índice /answers/ y cinco respuestas (precio, compra o alquiler en España, despliegues con evidencia del cliente, programación del Unitree G1, compra, alquiler, RaaS y servicios) derivadas de un único modelo desde las instantáneas públicas, con filtros, denominadores, fechas separadas, lagunas, fuentes y siguiente paso; copia Markdown por respuesta y proyección data/answers/answers.json.",
+    "Componente de cita compartido (texto y Markdown, botón Copy con aviso veraz, selección manual si falla, fecha de consulta renovada en cada copia) en las respuestas y en las 253 fichas de humanoides; citas de valor para los valores vigentes del registro de verificación del G1.",
+    "Robot identificado como lo registra la fuente con la ficha del catálogo como referencia rotulada; estado del caso con el orden, empate y aviso de Deployments; historial del registro de verificación rotulado aparte.",
+    "Descubrimiento: sitemap, permalinks, llms.txt, enlace en el pie (también en la portada) y enlaces contextuales en /offers/ y el Unitree G1. Guardia pública acotada para data/answers/answers.json y pruebas en CI.",
+    "Sin Worker, D1, API, MCP, importación, precios, accesos, correos ni contactos con proveedores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Respuestas",
+      "url": "https://whyhumanoid.com/answers/"
+    },
+    {
+      "etiqueta": "Respuesta Unitree G1",
+      "url": "https://whyhumanoid.com/answers/can-the-unitree-g1-be-programmed/"
+    },
+    {
+      "etiqueta": "Proyección JSON",
+      "url": "https://whyhumanoid.com/data/answers/answers.json"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/663"
+    }
+  ],
+  "despliegue": [
+    "PR663 fusionado en fa672a5d37a6b48e757da5b1786d4677c6c9212c desde el commit aceptado 437c4124ae9516107675326261813fd72b96018e. CI47808315364 correcto y Pages47810896096 correcto."
+  ],
+  "verificaciones": [
+    "test-answers 20/20 y verify-answers 336/336 en local; build-pages, build-site, check-public, test-csp y check-csp correctos; CI completa en verde.",
+    "Revisión técnica independiente de Codex: 26/26 comprobaciones adicionales de navegador y 33 estados de caso iguales al modelo canónico.",
+    "Producción: verify-answers --base https://whyhumanoid.com 336/336 (320, 390, 768 y 1440 px, sin JavaScript, copia de texto y Markdown, fallos del portapapeles, teclado, cambio de día). answers.json y citation.js idénticos a main; el HTML solo difiere en los metadatos de descubrimiento de agentes que añade el borde. Snapshot answers-7b6ced6a59f6.",
+    "Aceptación independiente de producción por Codex: verify-answers 336/336; 26/26 comprobaciones reales de portapapeles (texto y Markdown en las cinco respuestas, fallos denegado y no disponible, cambio de día a medianoche de Madrid); 21 archivos HTTP con 200; JSON, Markdown, JS, CSS, llms.txt y sitemap exactos; HTML exacto salvo las cuatro metaetiquetas de agentes de Cloudflare; 253 citas de fichas generadas; vistas móvil y escritorio aceptadas."
+  ],
+  "pendientes": [
+    "CI de main tras la fusión (ejecución 47810896989) en curso al registrar este cierre."
+  ],
+  "siguiente_accion": "Seguir el CI de main 47810896989; mantener las respuestas al día al cambiar las instantáneas (un extracto o referencia obsoletos hacen fallar la generación)."
+}
