@@ -22,6 +22,10 @@ import { FILE as MANUFACTURING_FILE, manufacturingProblems } from './manufacturi
 import { ETF_FILE, repositoryProblems as etfRepositoryProblems } from './etf-overlap.mjs';
 import { ETF2_DIR, etf2DirectoryProblems, readEtf2Index } from './etf-overlap-schema2.mjs';
 import { GROUPS_DIR, groupsDirectoryProblems } from './etf-overlap-groups.mjs';
+import { answersPublicProblems } from './answers-guard.mjs';
+import { ANSWERS_JSON } from './answers-model.mjs';
+import { DEPLOYMENT_HEADERS } from '../server/src/deployments/records.js';
+import { paidFields } from '../server/src/access/fields.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -69,7 +73,9 @@ for (const file of tracked.filter(isText)) {
   // (dep_...) are public since 24 Nov 2026: they key the permanent case addresses (tools/permalinks.json, deployments/).
   // The public case history snapshot (1 Dec 2026) lists public record and case ids by design; its own check (rule 12)
   // proves each is a published Deployments row.
-  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE);
+  const ids = (text.match(new RegExp(premiumId.source, 'g')) ?? []).filter((x) => !(x.startsWith('dep_') && (file === 'tools/permalinks.json' || file.startsWith('deployments/'))) && file !== 'data/deployments/updates.json' && file !== PROGRAMS_FILE
+    // The answers projection (7 Dec 2026) cites public record and case ids; its own check (rule 7b) proves each is public.
+    && file !== ANSWERS_JSON);
   if (ids.length && !file.startsWith('data/preview/')) fail(file, 'contains a premium-style record id', ids[0]);
   if ((isPublished(file) || file.startsWith('server/public/')) && !file.startsWith('data/preview/')) {
     // Database values may mention column names in prose; rule 6 polices the database files themselves.
@@ -94,7 +100,7 @@ for (const old of ['data/humanoids.json', 'data/humanoids.csv', 'data/humanoids-
 }
 for (const file of tracked.filter((f) => f.startsWith('data/'))) {
   const databaseFiles = ['index', ...database.index.tabs.map((t) => t.id)].map((n) => `data/preview/${n}.json`);
-  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
+  if (!['data/humanoids-catalogue.json', 'data/humanoids-catalogue.csv', 'data/manifest.json', 'data/pages.json', 'data/public/projection.json', 'data/public/release.json', 'data/reports/atlas.json', 'data/benchmarks/atlas.json', 'data/datasets/atlas.json', 'data/integrators/atlas.json', 'data/integrators/evidence.json', ...DECISION_METHOD_FILES, 'data/integrators/decision-assessments.json', 'data/safety/atlas.json', 'data/robots/commercial-links.json', 'data/robots/hardware-facts.json', 'data/robots/history.json', 'data/other-robots/atlas.json', 'data/commercial-offers/atlas.json', 'data/software/atlas.json', 'data/software/enrichment.json', 'data/simulators/atlas.json', 'data/simulators/versioned-reviews.json', 'data/components/coverage.json', 'data/components/classification.json', 'data/components/robot-relations.json', 'data/deployments/updates.json', 'data/deployments/update-receipts.json', 'data/deployments/update-review-state.json', 'data/evolution/charts.json', 'data/investment/desk.json', 'data/investment/fundamentals.json', 'data/investment/humanoid-exposure.json', 'data/investment/funding-events.json', MANUFACTURING_FILE, 'data/companies/nvidia-robotics.json', 'data/companies/tesla-robotics.json', 'data/companies/search.json', PROGRAMS_FILE, 'data/investment/etf-overlap.json', 'data/verification/claims.json', 'data/verification/archives.json', 'data/verification/audit-cohort.json', 'data/verification/report-quarterly.json', ANSWERS_JSON, ...databaseFiles].includes(file) && !/^data\/investment\/etf-overlap\/(index|\d{4}-\d{2}-\d{2})\.json$/.test(file) && !/^data\/investment\/etf-overlap\/groups\/(index|\d{4}-\d{2}-\d{2}\/[a-z]+(-[a-z]+)+)\.json$/.test(file)) fail(file, 'unexpected public data file');
 }
 if (tracked.includes('data/verification/claims.json')) {
   try {
@@ -225,10 +231,19 @@ for (const problem of projectionProblems(JSON.parse(read('data/public/projection
 // Any hand edit, or a page for a company seen only in premium rows, fails here.
 const pageBuild = buildPages().files;
 // Every generated directory of the ten categories, Other Robots, the subscription page and Reports is checked too.
-for (const file of tracked.filter((f) => /^(robots|companies|reports|method|subscribe|humanoids|deployments|components|integrators|software|datasets|benchmarks|investment|other-robots|offers)\//.test(f) || ['sitemap.xml', '404.html', 'data/pages.json', 'data/companies/search.json'].includes(f))) {
+for (const file of tracked.filter((f) => /^(robots|companies|reports|method|subscribe|humanoids|deployments|components|integrators|software|datasets|benchmarks|investment|other-robots|offers|answers)\//.test(f) || ['sitemap.xml', '404.html', 'data/pages.json', 'data/companies/search.json'].includes(f))) {
   if (!pageBuild.has(file)) fail(file, 'is not produced by tools/build-pages.mjs');
   else if (read(file) !== pageBuild.get(file)) fail(file, 'differs from the build of public inputs (node tools/build-pages.mjs)');
 }
+
+// Rule 7b (Answers, 7 Dec 2026): data/answers/answers.json is the build of public inputs, uses only the answer model's
+// keys (never a paid Deployments field), cites only public Deployments record and case ids, and links https only.
+if (tracked.includes(ANSWERS_JSON)) {
+  const text = read(ANSWERS_JSON);
+  const rows = JSON.parse(read('data/preview/deployments.json')).rows ?? [];
+  const publicIds = new Set(rows.flatMap((r) => [r.record_id, r.deployment_id]).filter(Boolean));
+  for (const problem of answersPublicProblems(JSON.parse(text), { publicIds, paidKeys: paidFields('deployments', DEPLOYMENT_HEADERS), expected: pageBuild.get(ANSWERS_JSON) ?? '', text })) fail(ANSWERS_JSON, problem);
+} else if (pageBuild.has(ANSWERS_JSON)) fail(ANSWERS_JSON, 'is built but not tracked');
 
 // Rule 9 (Robotics Evaluation Atlas, 23 Nov 2026): the Benchmarks snapshot holds only the allowlisted public fields of
 // the Benchmarks and Benchmark Results tabs (server/src/benchmarks/atlas.js), never the workbook link or editorial history.

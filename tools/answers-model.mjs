@@ -12,6 +12,8 @@
 // - Excerpts in the review file must still appear literally in the cited public field; a stale one fails the build.
 
 import { createHash } from 'node:crypto';
+import { tieNote } from './deployments-view.mjs';
+import { buildVerificationView } from '../server/src/verification/standard.js';
 
 export const ANSWERS_PATH = '/answers/';
 export const answerPath = (a) => `${ANSWERS_PATH}${a.slug}/`;
@@ -74,7 +76,11 @@ export const ROBOT_REASONS = Object.freeze({
   maker_not_disclosed: 'maker not disclosed by the source',
   several_makers: 'several makers named',
 });
-export const SCOPE_LABELS = Object.freeze({ model: 'Exact catalogue model', family: 'Model line (family), version not identified' });
+// What the catalogue link next to a recorded robot means. The robot is identified by what its source records
+// (manufacturer, model, version); the catalogue page is a reference, and a model-line page may describe another
+// generation than the one the source deployed (Codex review, 7 Dec 2026).
+export const SCOPE_LABELS = Object.freeze({ model: 'Catalogue page for this exact model', family: 'Catalogue model-line page; it may describe another generation than the one deployed' });
+export const LEDGER_HISTORY = Object.freeze({ superseded: 'Superseded by a later ledger entry', retracted: 'Retracted by the maker', conflicting: 'Conflicting parallel claims; not shown as a value', not_in_effect: 'Not in effect on the ledger date' });
 export const CASE_STATUS = Object.freeze({ op: 'In operation', pilot: 'Pilot or trial', ann: 'Announced', unc: 'Unconfirmed' });
 
 // ---------- helpers ----------
@@ -182,7 +188,7 @@ function priceAnswer(input, review, problems) {
     filters: [
       `Catalogue denominator: ${humanoids.length} robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); ${priced.length} of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.`,
       `Listing denominator: ${humanoidLinks.length} reviewed commercial links for catalogue humanoids, ${listed.length} with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.`,
-      'Examples: chosen in the reviewed editorial file to show different inclusions; every inclusion shown is an excerpt that must still appear in the cited record, otherwise the page is not built.',
+      'Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites.',
     ],
     dates: { links_reviewed: range(examples.filter((e) => e.kind === 'link').map((e) => e.reviewed_at)) },
   };
@@ -204,7 +210,7 @@ function spainAnswer(input, review, problems) {
   // Providers: every Integrators provider whose territory tags or SERVICE COVERAGE mention Spain needs a reviewed basis.
   const reviewed = review.spain_providers ?? {};
   const mentions = input.integrators.providers.filter((p) => (p.tags?.territories ?? []).includes('spain') || /spain/i.test(p.fields?.service_coverage ?? ''));
-  for (const p of mentions) if (!reviewed[p.id]) problems.push(`spain_providers: ${p.id} mentions Spain in SERVICE COVERAGE but has no reviewed basis`);
+  for (const p of mentions) if (!reviewed[p.id]) problems.push(`spain_providers: ${p.id} mentions Spain in its service coverage but has no reviewed basis`);
   for (const id of Object.keys(reviewed)) if (!mentions.some((p) => p.id === id)) problems.push(`spain_providers: ${id} no longer mentions Spain or is not in the Integrators snapshot`);
   const providers = mentions.filter((p) => reviewed[p.id]).map((p) => {
     const r = reviewed[p.id];
@@ -252,7 +258,7 @@ function spainAnswer(input, review, problems) {
     short: `To buy: ${explicitBuy.length} reviewed store listing${explicitBuy.length === 1 ? '' : 's'} for ${explicitRobots.length} catalogue humanoid${explicitRobots.length === 1 ? '' : 's'} state${explicitBuy.length === 1 ? 's' : ''} Spain as the territory${explicitRobots.length ? ` (${explicitRobots.join(', ')})` : ''}, and ${counts.humanoid_storefront} more are Spanish or EU storefronts where delivery to Spain still has to be confirmed. A listing is not stock or authorised-reseller status. ${counts.providers_humanoid_stated} humanoid providers name Spain in their own stated coverage (${counts.providers_humanoid_stated_supply} with a distribution role); ${counts.providers_project_only} more only document a project or facility in Spain. To rent: ${rentalBoth.length ? `${rentalBoth.length} rental or RaaS offer${rentalBoth.length === 1 ? '' : 's'} for an exact humanoid model state Spain.` : 'no rental or RaaS offer for an exact humanoid model with explicit Spain coverage is established in the reviewed offers.'}`,
     filters: [
       `Listings: the ${input.links.links.length} reviewed commercial links, kept only when the robot is a catalogue humanoid and the territory text either begins with “Spain” (explicit) or is a Spanish or EU storefront (delivery to Spain not confirmed). Listings with no territory, or a territory elsewhere, are excluded: their delivery to Spain is not established.`,
-      `Providers: Integrators providers whose territory tags or SERVICE COVERAGE mention Spain (${providers.length}), each with a reviewed basis that quotes its coverage cell. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.`,
+      `Providers: Integrators providers whose recorded territories or stated service coverage mention Spain (${providers.length}), each with a reviewed basis quoted from that coverage. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.`,
       `Offers: the current version of each of the ${offers.length} commercial offers (${input.offers.offers.length} recorded offer versions). Explicit Spain means “ES” in the offer’s territories on a provider, partner or contractual basis; a project country, a European or worldwide region, or a headquarters does not count. Exact humanoid means a reference to an exact catalogue humanoid model.`,
     ],
     dates: { listings_reviewed: range(listings.map((l) => l.reviewed_at)), providers_reviewed: range(providers.map((p) => p.reviewed_at)), offers_checked: range(offers.map((o) => o.last_checked_at)) },
@@ -273,15 +279,24 @@ function customerAnswer(input) {
     const cc = rows.filter((r) => (r.deployment_id || `record:${r.record_id}`) === c.id && r.verification_status === 'customer_confirmed');
     const res = cc.map((r) => ({ r, x: resolved(r) }));
     const hit = res.filter((y) => y.x);
+    // Identity is what the customer-classified source records; the catalogue page is only a reference to it.
+    const recorded = [];
+    for (const { r, x } of res) {
+      const identity = { manufacturer: known(r.manufacturer) ? r.manufacturer : null, model: known(r.robot_model) ? r.robot_model : null, version: nz(r.robot_version) ? r.robot_version : null };
+      const ref = x ? { id: x.rb.id, name: `${x.rb.name} by ${x.rb.lab}`, path: x.rb.path, level: x.level } : null;
+      const key = JSON.stringify([identity, ref?.id ?? null, ref?.level ?? null]);
+      if (!recorded.some((y) => y.key === key)) recorded.push({ key, ...identity, text: [identity.manufacturer, identity.model].filter(Boolean).join(' ') || 'Robot not recorded', catalogue_reference: ref });
+    }
     const robots = [];
     for (const { x } of hit) if (!robots.some((y) => y.id === x.rb.id)) robots.push({ id: x.rb.id, name: `${x.rb.name} by ${x.rb.lab}`, path: x.rb.path, level: x.level });
     for (const rbt of robots) if (hit.some((y) => y.x.rb.id === rbt.id && y.x.level === 'model')) rbt.level = 'model';
     const entry = {
       id: c.id, path: input.casePath(c), records: c.records, records_customer: cc.length,
       organisations: c.organisations.map((o) => ({ name: o.name, role: o.role, path: input.companyPath(o.id) })),
-      status: { key: c.status.key, label: c.status.label, detail: c.status.detail, as_of: c.status.as_of ?? null, dated: c.status.dated },
-      robots, scope: robots.some((x) => x.level === 'model') ? 'model' : robots.length ? 'family' : null,
-      recorded_robots: uniq(cc.map((r) => [r.manufacturer, r.robot_model].filter(known).join(' ') || 'Robot not recorded')),
+      // The case status exactly as Deployments reads it (order, tie and latest sources kept), with the same caveat.
+      status: { key: c.status.key, label: c.status.label, detail: c.status.detail, as_of: c.status.as_of ?? null, dated: c.status.dated, order: c.status.order ?? null, tie: Boolean(c.status.tie), latest: (c.status.latest ?? []).map((l) => ({ date: l.date ?? null, key: l.key })), caveat: tieNote(c) },
+      catalogue_references: robots, scope: robots.some((x) => x.level === 'model') ? 'model' : robots.length ? 'family' : null,
+      recorded_robots: recorded.map(({ key: _k, ...y }) => y),
       unresolved_reasons: uniq(cc.map((r) => graph.get(r.record_id)?.robot_reason).filter(Boolean)),
       customer_sources: cc.map((r) => ({ record_id: r.record_id, publisher: r.source_publisher || null, title: r.source_title || null, url: httpsUrl(r.source_url), date: nz(r.publication_date) ? r.publication_date : null, status_recorded: r.operational_status || null, publisher_is_organisation: publisherIsOrganisation(r), organisation: r.organization_name || null, robot_level: resolved(r)?.level ?? null })).sort((a, b) => byDateDesc(a.date, b.date)),
       other_classifications: Object.entries(rows.filter((r) => (r.deployment_id || `record:${r.record_id}`) === c.id && r.verification_status !== 'customer_confirmed').reduce((m, r) => { m[r.verification_status || 'not_recorded'] = (m[r.verification_status || 'not_recorded'] ?? 0) + 1; return m; }, {})).sort(),
@@ -306,7 +321,8 @@ function customerAnswer(input) {
     short: `${counts.humanoid_cases} deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: ${counts.humanoid_cases_exact} to an exact model and ${counts.humanoid_cases_family} to a model line only. Their current status as recorded: ${Object.entries(statusCounts).filter(([, n]) => n).map(([k, n]) => `${n} ${CASE_STATUS[k].toLowerCase()}`).join(', ')}. Another ${counts.unresolved_cases} cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.`,
     filters: [
       `Universe: all ${rows.length} public Deployments records in ${cases.length} cases (one case per deployment id). ${ccRows.length} records in ${ccCaseIds.size} cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.`,
-      `Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Exact model when that record names the catalogue model; model line when it names the family only.`,
+      `Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.`,
+      'Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.',
       'Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.',
       'Order: by the date of the most recent customer-classified source, undated last. It is not a ranking.',
     ],
@@ -332,14 +348,28 @@ function g1Answer(input, review, problems) {
   const editions = Object.fromEntries(Object.keys(EDITIONS).map((k) => [k, configs.filter((c) => c.edition === k).length]));
   const quoteRoutes = configs.filter((c) => c.role !== 'marketplace');
   const software = input.software.profiles.flatMap((p) => (p.robot_relations ?? []).filter((x) => /\bunitree\s+g1\b/i.test(x.robot)).map((x) => ({ profile: p.id, name: p.name, provider: p.provider, path: input.softwarePath(p.id), version_scope: p.version_scope, robot: x.robot, relationship: x.relationship, evidence: x.evidence, reviewed_at: p.reviewed_at, sources: (x.source_ids ?? []).map((sid) => p.sources.find((s) => s.id === sid)).filter(Boolean).map((s) => ({ title: s.title, url: httpsUrl(s.url), accessed: s.accessed ?? null })) })));
-  const verification = input.verification.events.filter((e) => e.entity_id === `${rb.path.split('/')[2]}`).map((e) => ({ id: e.event_id, field: e.field, value: e.value, unit: e.unit, conditions: e.conditions, configuration: e.hardware_generation, tier: e.verification_tier, source_url: httpsUrl(e.source_url), source_locator: e.source_locator, source_kind: e.source_kind, verified_at: e.verified_at }));
+  // Attributed values follow the ledger's own effective rule (buildVerificationView, as on the robot page): only the
+  // current, non-retracted, unconflicted claim of each attribute is a present value with a citation. Superseded,
+  // retracted, conflicting or out-of-interval events are kept only as labelled history, never as a present value.
+  const ledgerView = buildVerificationView(rb.path.split('/')[2], input.verification.events, input.verification.as_of ?? '2026-11-27');
+  const ledgerValue = (e) => ({ id: e.event_id, field: e.field, value: e.value, unit: e.unit, conditions: e.conditions, configuration: e.hardware_generation, tier: e.verification_tier, source_url: httpsUrl(e.source_url), source_locator: e.source_locator, source_kind: e.source_kind, verified_at: e.verified_at, recorded_at: e.recorded_at, change_type: e.change_type });
+  const metricOf = (field) => (field === 'hrl_status' ? ledgerView.hrl_status : ledgerView.metrics[field]);
+  const verification = [];
+  const verificationHistory = [];
+  for (const e of ledgerView.changelog) {
+    const m = metricOf(e.field);
+    const supersededBy = ledgerView.changelog.find((x) => x.supersedes_event_id === e.event_id)?.event_id ?? null;
+    if (e.current && m?.status === 'source_reported' && m.event_id === e.event_id) { verification.push(ledgerValue(e)); continue; }
+    const state = supersededBy ? 'superseded' : e.current && m?.status === 'retracted' ? 'retracted' : e.current && m?.status === 'conflicting_evidence' ? 'conflicting' : 'not_in_effect';
+    verificationHistory.push({ ...ledgerValue(e), state, superseded_by: supersededBy });
+  }
   const integrators = input.integrators.providers.filter((p) => (p.tags?.platforms ?? []).includes('unitree-g1')).map((p) => ({ id: p.id, name: p.display_name ?? p.name, status: p.status, path: input.providerPath(p.id), roles: p.tags.roles, platforms_text: p.fields.humanoid_platforms }));
   const hardware = input.hardwareFacts.filter((f) => f.robot_model_id === rb.id).length;
-  const counts = { listings: configs.length, editions, quote_routes: quoteRoutes.length, software_relations: software.length, software_profiles: uniq(software.map((s) => s.profile)).length, integrators_humanoid: integrators.filter((p) => p.status === 'humanoid').length, verification_events: verification.length, hardware_facts: hardware, namesakes: namesakes.length };
+  const counts = { listings: configs.length, editions, quote_routes: quoteRoutes.length, software_relations: software.length, software_profiles: uniq(software.map((s) => s.profile)).length, integrators_humanoid: integrators.filter((p) => p.status === 'humanoid').length, verification_current: verification.length, verification_history: verificationHistory.length, hardware_facts: hardware, namesakes: namesakes.length };
   return {
     robot: { id: rb.id, name: `${rb.name} by ${rb.lab}`, path: rb.path, checked: rb.checks.date, sources: rb.checks.urls.map(httpsUrl).filter(Boolean), model_checked: rb.record['Model checked'] ?? null },
-    statements, namesakes, configs, editions, quote_routes: quoteRoutes, software, verification, integrators, counts,
-    short: `Yes for the developer (EDU) configuration, as the maker documents it; not for the base G1. The catalogue records the Unitree SDK with secondary development for the G1 EDU and that the base G1 does not support secondary development. Which configuration a listing sells matters: of ${configs.length} reviewed store and quote routes for the Unitree G1, ${editions.edu} name an EDU configuration, ${editions.base_named} name the base, and ${editions.unidentified + editions.other_named} do not say which. ${counts.software_profiles} reviewed software profiles document work with the G1 at their own scope; none of them grants a licence or SDK rights for a particular unit. Confirm the configuration, SDK rights and support with the seller before buying.`,
+    statements, namesakes, configs, editions, quote_routes: quoteRoutes, software, verification, verification_history: verificationHistory, integrators, counts,
+    short: `Secondary development (programming with the Unitree SDK) is supported on the G1 EDU configuration, as the catalogue records it from the maker’s page; the catalogue also records that the base G1 does not support secondary development. Which configuration a listing sells matters: of ${configs.length} reviewed store and quote routes for the Unitree G1, ${editions.edu} name an EDU configuration, ${editions.base_named} name the base, and ${editions.unidentified + editions.other_named} do not say which. ${counts.software_profiles} reviewed software profiles document work with the G1 at their own scope; none of them grants a licence or SDK rights for a particular unit. Confirm the configuration, SDK rights and support with the seller before buying.`,
     filters: [
       `Robot: Humanoids catalogue record ${rb.id} (${rb.name} by ${rb.lab}). ${namesakes.length ? `Separate catalogue records with a similar name are not included: ${namesakes.map((n) => n.name).join(', ')}.` : ''}`,
       `Configurations: every reviewed commercial link for record ${rb.id} (${configs.length}), classified by the configuration its listing name states: EDU named, Base or Basic named, application variant, another named configuration, not identified, or an accessory. A listing that does not name the configuration is never assumed to be EDU.`,
@@ -386,7 +416,7 @@ function modalitiesAnswer(input, review, problems) {
     filters: [
       `Offers: the current version of each of the ${counts.offers} offers in the commercial offers snapshot (${input.offers.offers.length} recorded versions; an earlier version is never counted twice), grouped by modality as the offer records it. Robot kind: humanoid when it references a catalogue humanoid, adjacent robot when it references another robot model, not disclosed otherwise.`,
       'Responsibilities: for each offer and activity, the party the offer’s responsibility rows assign (provider, customer, shared, third party), “not established” when the rows say the source does not allocate it, and “not recorded” when the offer has no row for that activity. Unknown is never counted as provider or as zero cost.',
-      'Examples: chosen in the reviewed editorial file to show each modality; adjacent robots are labelled as such.',
+      'Examples: selected to show each modality, not a sample of the market; adjacent robots are labelled as such.',
     ],
     dates: { offers_checked: range(current.map((v) => v.last_checked_at)) },
   };

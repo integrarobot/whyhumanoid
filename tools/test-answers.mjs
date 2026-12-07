@@ -8,7 +8,10 @@ import { answersModel, editionOf, listingSpain, publisherIsOrganisation } from '
 import { citationMarkdown, citationText, mdText, renderCitation } from './citation-view.mjs';
 import { renderAnswerBody, renderAnswerMarkdown } from './answers-view.mjs';
 import { offerIndex } from '../server/src/offers/service.js';
-import { DEPLOYMENTS_PUBLIC } from '../server/src/access/fields.js';
+import { DEPLOYMENTS_PUBLIC, paidFields } from '../server/src/access/fields.js';
+import { publicCases } from '../server/src/public/cases.js';
+import { DEPLOYMENT_HEADERS } from '../server/src/deployments/records.js';
+import { answersPublicProblems } from './answers-guard.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -27,7 +30,8 @@ function inputs(over = {}) {
   const offers = { exported_at: '2026-12-03T00:00:00Z', content_sha256: 'x', offers: [offer('off_onex_neo_early_access', 'equipment_purchase', { model_refs: [{ kind: 'humanoid', id: '144', scope: 'exact_model' }], model_scope: 'exact_model', territories: ['US'], territory_basis: 'provider_stated' }), ...(over.offers ?? [])], charges: [{ offer_version_id: 'ofv_onex_neo_early_access_v1', charge_kind: 'equipment', description: 'Price', price_status: 'fixed', amount: 20000, currency: 'USD', billing_unit: 'equipment_unit', tax_basis: 'unknown' }], responsibilities: [], evidence: [] };
   const rows = over.rows ?? [dep('r1', 'dep_a', 'customer_confirmed'), dep('r2', 'dep_a', 'vendor_reported'), dep('r3', 'dep_b', 'customer_confirmed', { manufacturer: 'Boston Dynamics', robot_model: 'Spot' }), dep('r4', 'dep_c', 'vendor_reported'), dep('r5', 'dep_d', 'customer_confirmed', { source_publisher: 'Acme Logistics, Inc.' })];
   const graph = over.graph ?? [{ record_id: 'r1', robot: 138, level: 'family' }, { record_id: 'r2', robot: 138, level: 'model' }, { record_id: 'r3', robot: null, robot_reason: 'maker_not_in_catalogue' }, { record_id: 'r4', robot: 138, level: 'model' }, { record_id: 'r5', robot: 138, level: 'model' }];
-  const cases = [...new Set(rows.map((r) => r.deployment_id))].map((id) => { const rs = rows.filter((r) => r.deployment_id === id); return { id, records: rs.length, organisations: [{ id: rs[0].organization_id, name: rs[0].organization_name, role: rs[0].organization_role }], status: { key: 'pilot', label: 'Pilot or trial', detail: 'Pilot', as_of: '2026-01-02', dated: true } }; });
+  // Cases are grouped and dated by the same public rule as Deployments.
+  const cases = publicCases(rows);
   return {
     catalogue: { snapshot: '2026-12-03T00:00:00Z' }, robots, robotIds: new Set(robots.map((r) => r.id)),
     deployments: { snapshot: '2026-12-04T00:00:00Z', rows }, cases, casePath: (c) => `/deployments/${c.id}/`, graphRecords: graph, companyPath: () => null,
@@ -42,7 +46,7 @@ function inputs(over = {}) {
     offers, offerIndex: offerIndex(offers), offerPath: (id) => `/offers/${id}/`,
     integrators: { snapshot: '2026-12-07', providers: over.providers ?? [provider('int_stated', 'humanoid', 'Spain; Portugal'), provider('int_project', 'humanoid', 'Named project in Spain; wider service territory not established', ['integration']), provider('int_unconf', 'unconfirmed', 'Spain (company statement)'), provider('int_fr', 'humanoid', 'France')] },
     providerPath: () => null, software: { snapshot: '2026-12-07', profiles: [{ id: 'lerobot', name: 'LeRobot', provider: 'HF', version_scope: 'v1', reviewed_at: '2026-11-30', sources: [{ id: 's', url: 'https://hf.example/g1', title: 'G1 guide' }], robot_relations: [{ robot: 'Unitree G1 (29 DoF)', relationship: 'documented-hardware-integration', evidence: 'Guide.', source_ids: ['s'] }, { robot: 'AgiBot G1', relationship: 'x', evidence: 'y', source_ids: [] }] }] },
-    softwarePath: (id) => `/software/${id}/`, verification: { as_of: '2026-11-27', events: [] }, hardwareFacts: [],
+    softwarePath: (id) => `/software/${id}/`, verification: { as_of: '2026-11-27', events: over.events ?? [] }, hardwareFacts: [],
   };
 }
 function review(over = {}) {
@@ -132,6 +136,64 @@ test('Customer evidence: a customer record whose robot the catalogue flags as un
   assert.equal(c.counts.humanoid_cases, 0);
 });
 
+test('Customer evidence: family evidence keeps the recorded robot as its identity; the catalogue page is only a model-line reference (GXO / Digit)', () => {
+  const rows = [
+    dep('rec_gxo_1', 'dep_gxo', 'customer_confirmed', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Not disclosed', operational_status: 'operational', publication_date: '2026-10-26' }),
+    dep('rec_gxo_2', 'dep_gxo', 'vendor_reported', { organization_name: 'GXO Logistics', manufacturer: 'Agility Robotics', robot_model: 'Digit', robot_version: 'Digit 4', operational_status: 'vendor_claimed_operational', publication_date: '2026-09-15' }),
+  ];
+  const inp = inputs({ rows, graph: [{ record_id: 'rec_gxo_1', robot: 144, level: 'family' }, { record_id: 'rec_gxo_2', robot: 144, level: 'family' }] });
+  inp.robots[2] = robot(144, 'Digit 5', 'Agility');
+  const m = answersModel(inp, review({ price_examples: [], modality_examples: {} }));
+  const a = get(m, 'customer-evidence');
+  const k = a.cases.find((x) => x.id === 'dep_gxo');
+  assert.equal(k.scope, 'family');
+  assert.deepEqual(k.recorded_robots.map((r) => [r.manufacturer, r.model, r.version, r.catalogue_reference.level]), [['Agility Robotics', 'Digit', 'Not disclosed', 'family']], 'only the customer-classified record names the robot');
+  const html = renderAnswerBody(a, m, SITE);
+  const row = html.slice(html.indexOf('/deployments/dep_gxo/'), html.indexOf('</tr>', html.indexOf('/deployments/dep_gxo/')));
+  assert.match(row, /<b>Agility Robotics Digit \(version as recorded: Not disclosed\)<\/b>/);
+  assert.match(row, /Catalogue model-line page; it may describe another generation than the one deployed: <\/span><a href="\/humanoids\/agility-digit 5-144\/">Digit 5 by Agility<\/a>/);
+  assert.doesNotMatch(row, /<b>Digit 5/, 'Digit 5 is never the identity of family evidence');
+  const md = renderAnswerMarkdown(a, m, SITE);
+  assert.match(md, /robot as recorded: Agility Robotics Digit \(version as recorded: Not disclosed\) \(Catalogue model-line page; it may describe another generation than the one deployed: \[Digit 5 by Agility\]/);
+});
+
+test('Customer evidence: case status keeps the Deployments order, tie and caveat (overlapping dates, same-day disagreement)', () => {
+  const rows = [
+    // Overlapping: a day inside a year; they agree.
+    dep('rec_fig_1', 'dep_fig', 'customer_confirmed', { operational_status: 'pilot', publication_date: '2026-06-25' }),
+    dep('rec_fig_2', 'dep_fig', 'media_reported', { operational_status: 'pilot', publication_date: '2026' }),
+    // Same day, different status.
+    dep('rec_tie_1', 'dep_tie', 'customer_confirmed', { operational_status: 'planned', publication_date: '2025-12-22' }),
+    dep('rec_tie_2', 'dep_tie', 'vendor_reported', { operational_status: 'vendor_claimed_operational', publication_date: '2025-12-22' }),
+  ];
+  const graph = rows.map((r) => ({ record_id: r.record_id, robot: 138, level: 'model' }));
+  const m = answersModel(inputs({ rows, graph }), review());
+  const a = get(m, 'customer-evidence');
+  const fig = a.cases.find((x) => x.id === 'dep_fig');
+  const tie = a.cases.find((x) => x.id === 'dep_tie');
+  const expected = publicCases(rows);
+  for (const k of [fig, tie]) {
+    const c = expected.find((x) => x.id === k.id);
+    assert.equal(k.status.key, c.status.key, 'status is not recalculated');
+    assert.equal(k.status.order, c.status.order);
+    assert.equal(k.status.tie, c.status.tie);
+    assert.deepEqual(k.status.latest, c.status.latest);
+  }
+  assert.equal(fig.status.order, 'ambiguous');
+  assert.match(fig.status.caveat, /order is not known/);
+  assert.equal(tie.status.tie, true);
+  assert.match(tie.status.caveat, /latest sources disagree \(2025-12-22: .+; 2025-12-22: .+\); the most advanced is shown/);
+  const html = renderAnswerBody(a, m, SITE);
+  const md = renderAnswerMarkdown(a, m, SITE);
+  for (const k of [fig, tie]) {
+    const esc = k.status.caveat.replace(/'/g, '&#39;');
+    assert.ok(html.includes(esc), `HTML shows the caveat for ${k.id}`);
+    assert.ok(md.includes(mdText(k.status.caveat)), `Markdown shows the caveat for ${k.id}`);
+  }
+  const json = JSON.parse(JSON.stringify(m.answers));
+  assert.equal(json.find((x) => x.id === 'customer-evidence').cases.find((x) => x.id === 'dep_tie').status.caveat, tie.status.caveat);
+});
+
 // ---------- Unitree G1 ----------
 test('G1 configuration identity: EDU before Standard or Plus; base only when named; accessories apart; unnamed never EDU', () => {
   const e = (s) => editionOf({ source_locator: s });
@@ -160,6 +222,33 @@ test('G1: AgiBot G1 listings and software are excluded and the namesake is named
 });
 
 // ---------- price and modalities ----------
+const ev = (id, field, value, extra = {}) => ({ event_id: id, entity_id: 'unitree-g1-138', field, value, unit: 'text', conditions: 'c', verification_tier: 'V1_OEM_Claim', source_url: 'https://maker.example/g1/', source_kind: 'oem_marketing', source_locator: 'spec table', observed_at: null, verified_at: '2026-11-27', recorded_at: '2026-11-01', valid_from: null, valid_to: null, change_type: 'initial_observation', supersedes_event_id: null, hardware_generation: 'G1 base', source_archive_url: null, archive_status: 'pending', evidence_summary: 's', evidence: {}, ...extra });
+test('G1 ledger: superseded and retracted events are labelled history, never current values with a citation', () => {
+  const events = [
+    ev('e_old', 'payload_test_conditions', 'about 2 kg'),
+    ev('e_new', 'payload_test_conditions', 'about 3 kg', { recorded_at: '2026-11-20', change_type: 'correction', supersedes_event_id: 'e_old' }),
+    ev('e_run', 'runtime_unclassified_claim_hours', 'about 2 h'),
+    ev('e_retract', 'runtime_unclassified_claim_hours', 'withdrawn', { recorded_at: '2026-11-21', change_type: 'oem_retraction', supersedes_event_id: 'e_run' }),
+    ev('e_future', 'charging_time_hours', '1', { recorded_at: '2026-12-30' }),
+  ];
+  const m = answersModel(inputs({ events }), review());
+  const g = get(m, 'unitree-g1');
+  assert.deepEqual(g.verification.map((v) => v.id), ['e_new'], 'only the effective, non-retracted claim is a present value');
+  assert.deepEqual(Object.fromEntries(g.verification_history.map((v) => [v.id, [v.state, v.superseded_by]])), { e_old: ['superseded', 'e_new'], e_run: ['superseded', 'e_retract'], e_retract: ['retracted', null] });
+  assert.ok(!g.verification_history.some((v) => v.id === 'e_future'), 'an event recorded after the ledger date is not known yet');
+  const html = renderAnswerBody(g, m, SITE);
+  assert.equal((html.match(/class="cite-value"/g) ?? []).length, 1, 'one value citation, for the current value only');
+  const hist = html.slice(html.indexOf('id="value-history"'));
+  assert.match(hist, /Superseded by a later ledger entry \(e_new\):<\/b> payload test conditions, about 2 kg/);
+  assert.match(hist, /Retracted by the maker:<\/b> runtime unclassified claim hours, withdrawn/);
+  assert.doesNotMatch(html.slice(html.indexOf('id="values"'), html.indexOf('id="value-history"')), /about 2 kg|withdrawn/);
+  assert.match(renderAnswerMarkdown(g, m, SITE), /## Ledger history, not current values\n\n- Superseded by a later ledger entry \(e\\_new\): payload test conditions, about 2 kg/);
+  // Parallel claims without supersession are a conflict: neither is a value.
+  const c = get(answersModel(inputs({ events: [ev('p1', 'payload_test_conditions', 'a'), ev('p2', 'payload_test_conditions', 'b')] }), review()), 'unitree-g1');
+  assert.equal(c.verification.length, 0);
+  assert.deepEqual(c.verification_history.map((v) => v.state), ['conflicting', 'conflicting']);
+});
+
 test('Price: unmentioned components are "not stated"; the offer tax basis unknown is never "included"', () => {
   const p = get(answersModel(inputs(), review()), 'price-includes');
   const cat = p.examples.find((e) => e.kind === 'catalogue');
@@ -232,4 +321,26 @@ test('Published projection: five answers, consistent counts, https sources and o
   assert.ok(s.listings.every((l) => l.spain === 'explicit' || l.spain === 'storefront'));
   const g = j.answers.find((a) => a.id === 'unitree-g1');
   assert.ok(g.configs.every((x) => !/agibot/i.test(x.listing ?? '')));
+});
+
+test('Public data guard: the answers projection rejects unexpected or paid keys, non-public ids and non-https links', () => {
+  const pub = read('data/answers/answers.json');
+  const rows = read('data/preview/deployments.json').rows;
+  const publicIds = new Set(rows.flatMap((r) => [r.record_id, r.deployment_id]));
+  const paidKeys = paidFields('deployments', DEPLOYMENT_HEADERS);
+  const text = readFileSync(new URL('data/answers/answers.json', root), 'utf8');
+  assert.deepEqual(answersPublicProblems(pub, { publicIds, paidKeys, expected: text, text }), []);
+  const clone = () => JSON.parse(text);
+  const caseOf = (j) => j.answers.find((a) => a.id === 'customer-evidence').cases[0];
+  let j = clone(); caseOf(j).site_name = 'Plant 4';
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /site_name: paid Deployments field/);
+  j = clone(); caseOf(j).internal_note = 'x';
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /internal_note: unexpected key/);
+  j = clone(); caseOf(j).customer_sources[0].record_id = 'rec_private_999';
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /rec_private_999 is not a public Deployments record/);
+  j = clone(); caseOf(j).customer_sources[0].title = 'see clm_secret_claim_1';
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /clm_secret_claim_1/);
+  j = clone(); caseOf(j).customer_sources[0].url = 'https://user:pw@example.com/';
+  assert.match(answersPublicProblems(j, { publicIds, paidKeys }).join(), /not an https link without credentials/);
+  assert.match(answersPublicProblems(pub, { publicIds, paidKeys, expected: text.replace('"version": 1', '"version": 2'), text }).join(), /differs from the build/);
 });

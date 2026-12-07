@@ -1,6 +1,6 @@
 # How do purchase, rental, RaaS and robotized services differ?
 
-[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-1ffa7b107af7` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-7b6ced6a59f6` · Editorial review 2026-12-07 by Claude
 
 They differ in who owns the robot, who runs it and what you pay for, but only as far as each offer says. In a purchase the customer normally ends up owning the equipment; a rental lends it for a term; RaaS bills for robot access over time; a robot-delivered service bills for work done. RaaS does not by itself mean the provider operates the robot or guarantees a result: of 13 RaaS offers in the snapshot, 4 assign day-to-day operation to the provider and 6 leave it not established. Only 2 of the 38 offers name an exact humanoid model; the rest are adjacent robots or undisclosed hardware. No offer establishes a total customer cost, and there is no winner.
 
@@ -27,7 +27,7 @@ They differ in who owns the robot, who runs it and what you pay for, but only as
 
 - Offers: the current version of each of the 38 offers in the commercial offers snapshot (40 recorded versions; an earlier version is never counted twice), grouped by modality as the offer records it. Robot kind: humanoid when it references a catalogue humanoid, adjacent robot when it references another robot model, not disclosed otherwise.
 - Responsibilities: for each offer and activity, the party the offer’s responsibility rows assign (provider, customer, shared, third party), “not established” when the rows say the source does not allocate it, and “not recorded” when the offer has no row for that activity. Unknown is never counted as provider or as zero cost.
-- Examples: chosen in the reviewed editorial file to show each modality; adjacent robots are labelled as such.
+- Examples: selected to show each modality, not a sample of the market; adjacent robots are labelled as such.
 
 ## Dates
 

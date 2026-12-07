@@ -6,7 +6,7 @@
 // the Copy buttons hidden. Copy: with clipboard permission the clipboard holds exactly the displayed text (canonical URL,
 // snapshot identity, today's retrieval date, no placeholder); with the Clipboard API rejected or absent and the legacy
 // command failing, the page says it could not copy and leaves the citation selected; never "copied" without a write.
-// Keyboard: Tab reaches a Copy button and Enter copies. Every external link on an answer page is https.
+// A page left open past midnight copies the day of the copy (browser clock). Keyboard: Tab reaches a Copy button and Enter copies. Every external link on an answer page is https.
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
@@ -117,6 +117,29 @@ const answerPage = ANSWERS.find((p) => p.includes('unitree-g1')) ?? ANSWERS[0];
   await page.goto(base + answerPage);
   const value = await page.evaluate(() => document.querySelector('#cite-v1-text')?.value ?? '');
   check(/Value citation/.test(value) && /Original source: https:\/\/www\.unitree\.com\/g1\//.test(value) && /Hardware or configuration: G1 base/.test(value) && /Conditions stated:/.test(value), 'G1 value citation keeps source, configuration and conditions');
+  await ctx.close();
+}
+
+// Day rollover: a page opened before local midnight and copied after it carries the day of the copy, from the same
+// stable template (the browser clock is installed before load, then moved past midnight without reloading).
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  const page = await ctx.newPage();
+  await page.clock.install({ time: new Date(2030, 0, 31, 23, 58, 0) });
+  await page.goto(base + answerPage);
+  const before = await page.inputValue('#cite-text');
+  check(before.includes('Retrieved 2030-01-31.'), 'rollover: retrieval date on load is the local day of loading');
+  await page.clock.setSystemTime(new Date(2030, 1, 1, 0, 3, 0));
+  await page.click('#cite-text ~ button.cite-copy');
+  await page.waitForFunction(() => document.querySelector('#cite .cite-status').textContent.length > 0);
+  const after = await page.inputValue('#cite-text');
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  check(after.includes('Retrieved 2030-02-01.') && !after.includes('2030-01-31') && clip === after, 'rollover: Copy after midnight refreshes the retrieval date from the template');
+  check(after.replace('2030-02-01', 'X') === before.replace('2030-01-31', 'X'), 'rollover: only the retrieval date changes');
+  await page.click('#cite-md ~ button.cite-copy');
+  await page.waitForFunction(() => /Markdown/.test(document.querySelector('#cite .cite-status').textContent));
+  check((await page.inputValue('#cite-md')).includes('Retrieved 2030-02-01.'), 'rollover: the Markdown format refreshes too');
   await ctx.close();
 }
 

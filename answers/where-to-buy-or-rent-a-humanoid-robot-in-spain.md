@@ -1,6 +1,6 @@
 # Where can I buy or rent a humanoid robot in Spain?
 
-[Canonical page](<https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/>) · Answer snapshot `answers-1ffa7b107af7` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/>) · Answer snapshot `answers-7b6ced6a59f6` · Editorial review 2026-12-07 by Claude
 
 To buy: 4 reviewed store listings for 4 catalogue humanoids state Spain as the territory (A3 by Agibot, G1 by Unitree, K1 by Booster, X2 by Agibot), and 14 more are Spanish or EU storefronts where delivery to Spain still has to be confirmed. A listing is not stock or authorised-reseller status. 6 humanoid providers name Spain in their own stated coverage (5 with a distribution role); 6 more only document a project or facility in Spain. To rent: no rental or RaaS offer for an exact humanoid model with explicit Spain coverage is established in the reviewed offers.
 
@@ -53,7 +53,7 @@ No rental or RaaS offer for an exact humanoid model with explicit Spain coverage
 ## How this answer is derived
 
 - Listings: the 608 reviewed commercial links, kept only when the robot is a catalogue humanoid and the territory text either begins with “Spain” (explicit) or is a Spanish or EU storefront (delivery to Spain not confirmed). Listings with no territory, or a territory elsewhere, are excluded: their delivery to Spain is not established.
-- Providers: Integrators providers whose territory tags or SERVICE COVERAGE mention Spain (16), each with a reviewed basis that quotes its coverage cell. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.
+- Providers: Integrators providers whose recorded territories or stated service coverage mention Spain (16), each with a reviewed basis quoted from that coverage. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.
 - Offers: the current version of each of the 38 commercial offers (40 recorded offer versions). Explicit Spain means “ES” in the offer’s territories on a provider, partner or contractual basis; a project country, a European or worldwide region, or a headquarters does not count. Exact humanoid means a reference to an exact catalogue humanoid model.
 
 ## Dates

@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-1ffa7b107af7",
+ "snapshot_id": "answers-7b6ced6a59f6",
  "inputs": [
   {
    "id": "humanoids",
@@ -504,7 +504,7 @@
    "filters": [
     "Catalogue denominator: 252 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 20 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.",
     "Listing denominator: 364 reviewed commercial links for catalogue humanoids, 271 with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.",
-    "Examples: chosen in the reviewed editorial file to show different inclusions; every inclusion shown is an excerpt that must still appear in the cited record, otherwise the page is not built."
+    "Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites."
    ],
    "dates": {
     "links_reviewed": {
@@ -2061,7 +2061,7 @@
    "short": "To buy: 4 reviewed store listings for 4 catalogue humanoids state Spain as the territory (A3 by Agibot, G1 by Unitree, K1 by Booster, X2 by Agibot), and 14 more are Spanish or EU storefronts where delivery to Spain still has to be confirmed. A listing is not stock or authorised-reseller status. 6 humanoid providers name Spain in their own stated coverage (5 with a distribution role); 6 more only document a project or facility in Spain. To rent: no rental or RaaS offer for an exact humanoid model with explicit Spain coverage is established in the reviewed offers.",
    "filters": [
     "Listings: the 608 reviewed commercial links, kept only when the robot is a catalogue humanoid and the territory text either begins with “Spain” (explicit) or is a Spanish or EU storefront (delivery to Spain not confirmed). Listings with no territory, or a territory elsewhere, are excluded: their delivery to Spain is not established.",
-    "Providers: Integrators providers whose territory tags or SERVICE COVERAGE mention Spain (16), each with a reviewed basis that quotes its coverage cell. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.",
+    "Providers: Integrators providers whose recorded territories or stated service coverage mention Spain (16), each with a reviewed basis quoted from that coverage. Only providers the catalogue counts as humanoid-specific are counted; unconfirmed and exception records are listed separately with their scope. A headquarters, office or single project in Spain is not counted as service coverage.",
     "Offers: the current version of each of the 38 commercial offers (40 recorded offer versions). Explicit Spain means “ES” in the offer’s territories on a provider, partner or contractual basis; a project country, a European or worldwide region, or a headquarters does not count. Exact humanoid means a reference to an exact catalogue humanoid model."
    ],
    "dates": {
@@ -2142,9 +2142,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-11-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 40,
        "name": "AEON by Hexagon",
@@ -2154,7 +2163,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Hexagon Robotics AEON"
+      {
+       "manufacturer": "Hexagon Robotics",
+       "model": "AEON",
+       "version": "Not disclosed",
+       "text": "Hexagon Robotics AEON",
+       "catalogue_reference": {
+        "id": 40,
+        "name": "AEON by Hexagon",
+        "path": "/humanoids/hexagon-aeon-40/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2190,9 +2210,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-12-01",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-01",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 136,
        "name": "CLOiD by LG",
@@ -2202,7 +2231,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "LG Electronics CLOiD"
+      {
+       "manufacturer": "LG Electronics",
+       "model": "CLOiD",
+       "version": "Not disclosed",
+       "text": "LG Electronics CLOiD",
+       "catalogue_reference": {
+        "id": 136,
+        "name": "CLOiD by LG",
+        "path": "/humanoids/lg-cloid-136/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2243,9 +2283,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-11-12",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-12",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -2255,7 +2304,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2291,9 +2351,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-11-12",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-12",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -2303,7 +2372,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2339,9 +2419,18 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-11-12",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-12",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -2351,7 +2440,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2387,9 +2487,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-11",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 138,
        "name": "G1 by Unitree",
@@ -2399,7 +2508,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Unitree G1"
+      {
+       "manufacturer": "Unitree",
+       "model": "G1",
+       "version": "G1 EDU6 (IDA)",
+       "text": "Unitree G1",
+       "catalogue_reference": {
+        "id": 138,
+        "name": "G1 by Unitree",
+        "path": "/humanoids/unitree-g1-138/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2435,9 +2555,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-10-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-26",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -2447,7 +2576,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Digit 4 initially; planned migration to Digit 5 when commercially available",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2483,9 +2623,18 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-10-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-26",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -2495,7 +2644,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2558,9 +2718,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-10-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-26",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -2570,7 +2739,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Digit 4 initially; planned migration to Digit 5 when commercially available",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2606,9 +2786,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-10-20",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-20",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -2618,7 +2807,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Digit"
+      {
+       "manufacturer": "Agility",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2654,9 +2854,22 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-10-16",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-10-16",
+        "key": "unc"
+       },
+       {
+        "date": "2026-10-16",
+        "key": "op"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-10-16: unconfirmed; 2026-10-16: in operation); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 49,
        "name": "Kuavo by Leju",
@@ -2666,7 +2879,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Leju Kuavo"
+      {
+       "manufacturer": "Leju",
+       "model": "Kuavo",
+       "version": "Not disclosed",
+       "text": "Leju Kuavo",
+       "catalogue_reference": {
+        "id": 49,
+        "name": "Kuavo by Leju",
+        "path": "/humanoids/leju-kuavo-49/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2707,9 +2931,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-10-01",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-01",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 40,
        "name": "AEON by Hexagon",
@@ -2719,7 +2952,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Hexagon Robotics AEON"
+      {
+       "manufacturer": "Hexagon Robotics",
+       "model": "AEON",
+       "version": "Not disclosed",
+       "text": "Hexagon Robotics AEON",
+       "catalogue_reference": {
+        "id": 40,
+        "name": "AEON by Hexagon",
+        "path": "/humanoids/hexagon-aeon-40/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2760,9 +3004,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-11-17",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 138,
        "name": "G1 by Unitree",
@@ -2772,7 +3025,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Unitree Robotics G1"
+      {
+       "manufacturer": "Unitree Robotics",
+       "model": "G1",
+       "version": "Not disclosed (robot named Howl)",
+       "text": "Unitree Robotics G1",
+       "catalogue_reference": {
+        "id": 138,
+        "name": "G1 by Unitree",
+        "path": "/humanoids/unitree-g1-138/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2813,9 +3077,18 @@
       "label": "Unconfirmed",
       "detail": "Operation claimed by the vendor, unconfirmed",
       "as_of": "2026-11-27",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-27",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 146,
        "name": "G2 by Agibot",
@@ -2825,7 +3098,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "AgiBot G2"
+      {
+       "manufacturer": "AgiBot",
+       "model": "G2",
+       "version": "Not disclosed",
+       "text": "AgiBot G2",
+       "catalogue_reference": {
+        "id": 146,
+        "name": "G2 by Agibot",
+        "path": "/humanoids/agibot-g2-146/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2866,9 +3150,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-06-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-26",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 97,
        "name": "Calvin-40 by Wandercraft",
@@ -2878,7 +3171,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Wandercraft Calvin"
+      {
+       "manufacturer": "Wandercraft",
+       "model": "Calvin",
+       "version": "Not disclosed",
+       "text": "Wandercraft Calvin",
+       "catalogue_reference": {
+        "id": 97,
+        "name": "Calvin-40 by Wandercraft",
+        "path": "/humanoids/wandercraft-calvin-40-97/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2914,9 +3218,22 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-06-30",
-      "dated": true
+      "dated": true,
+      "order": "ambiguous",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-30",
+        "key": "pilot"
+       },
+       {
+        "date": "2026",
+        "key": "pilot"
+       }
+      ],
+      "caveat": "The latest sources' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status."
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 30,
        "name": "Figure 03 by Figure",
@@ -2926,7 +3243,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Figure AI Figure 03"
+      {
+       "manufacturer": "Figure AI",
+       "model": "Figure 03",
+       "version": "Not disclosed",
+       "text": "Figure AI Figure 03",
+       "catalogue_reference": {
+        "id": 30,
+        "name": "Figure 03 by Figure",
+        "path": "/humanoids/figure-figure-03-30/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -2971,9 +3299,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-04-30",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-30",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 40,
        "name": "AEON by Hexagon",
@@ -2983,7 +3320,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Hexagon Robotics AEON"
+      {
+       "manufacturer": "Hexagon Robotics",
+       "model": "AEON",
+       "version": "Not disclosed",
+       "text": "Hexagon Robotics AEON",
+       "catalogue_reference": {
+        "id": 40,
+        "name": "AEON by Hexagon",
+        "path": "/humanoids/hexagon-aeon-40/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3019,9 +3367,26 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-06-18",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-18",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-06-18",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-06-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 88,
        "name": "HMND 01 by The Humanoid",
@@ -3031,7 +3396,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Humanoid HMND 01 Alpha Wheeled"
+      {
+       "manufacturer": "Humanoid",
+       "model": "HMND 01 Alpha Wheeled",
+       "version": "Alpha",
+       "text": "Humanoid HMND 01 Alpha Wheeled",
+       "catalogue_reference": {
+        "id": 88,
+        "name": "HMND 01 by The Humanoid",
+        "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3076,9 +3452,30 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-04-16",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-16",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-04-16",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-04-16",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-04-16",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 88,
        "name": "HMND 01 by The Humanoid",
@@ -3088,7 +3485,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Humanoid HMND 01 Alpha Wheeled"
+      {
+       "manufacturer": "Humanoid",
+       "model": "HMND 01 Alpha Wheeled",
+       "version": "Alpha",
+       "text": "Humanoid HMND 01 Alpha Wheeled",
+       "catalogue_reference": {
+        "id": 88,
+        "name": "HMND 01 by The Humanoid",
+        "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3157,9 +3565,18 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-06-15",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-15",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 40,
        "name": "AEON by Hexagon",
@@ -3169,7 +3586,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Hexagon Robotics AEON"
+      {
+       "manufacturer": "Hexagon Robotics",
+       "model": "AEON",
+       "version": "Not disclosed",
+       "text": "Hexagon Robotics AEON",
+       "catalogue_reference": {
+        "id": 40,
+        "name": "AEON by Hexagon",
+        "path": "/humanoids/hexagon-aeon-40/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3214,9 +3642,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-01-21",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-21",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 142,
        "name": "Walker S2 by Ubtech",
@@ -3226,7 +3663,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "UBTech Walker S2"
+      {
+       "manufacturer": "UBTech",
+       "model": "Walker S2",
+       "version": "Not disclosed",
+       "text": "UBTech Walker S2",
+       "catalogue_reference": {
+        "id": 142,
+        "name": "Walker S2 by Ubtech",
+        "path": "/humanoids/ubtech-walker-s2-142/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3262,9 +3710,18 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -3274,7 +3731,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3326,9 +3794,22 @@
       "label": "Unconfirmed",
       "detail": "Operation claimed by the vendor, unconfirmed",
       "as_of": "2025-12-22",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2025-12-22",
+        "key": "ann"
+       },
+       {
+        "date": "2025-12-22",
+        "key": "unc"
+       }
+      ],
+      "caveat": "The latest sources disagree (2025-12-22: announced; 2025-12-22: unconfirmed); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 60,
        "name": "RoBee by Oversonic",
@@ -3338,7 +3819,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Oversonic RoBee"
+      {
+       "manufacturer": "Oversonic",
+       "model": "RoBee",
+       "version": "Custom RoBee",
+       "text": "Oversonic RoBee",
+       "catalogue_reference": {
+        "id": 60,
+        "name": "RoBee by Oversonic",
+        "path": "/humanoids/oversonic-robee-60/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3379,9 +3871,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2025-12-10",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-12-10",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -3391,7 +3892,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3427,9 +3939,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2025-11-04",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-11-04",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 58,
        "name": "4NE1 by Neura",
@@ -3439,7 +3960,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "NEURA Robotics Humanoid (4NE1 programme)"
+      {
+       "manufacturer": "NEURA Robotics",
+       "model": "Humanoid (4NE1 programme)",
+       "version": "Not disclosed",
+       "text": "NEURA Robotics Humanoid (4NE1 programme)",
+       "catalogue_reference": {
+        "id": 58,
+        "name": "4NE1 by Neura",
+        "path": "/humanoids/neura-4ne1-gen-4-announced-58/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3475,9 +4007,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2025-05-14",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-05-14",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 91,
        "name": "Walker S1 by Ubtech",
@@ -3487,7 +4028,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Ubtech Walker S1"
+      {
+       "manufacturer": "Ubtech",
+       "model": "Walker S1",
+       "version": "Not disclosed",
+       "text": "Ubtech Walker S1",
+       "catalogue_reference": {
+        "id": 91,
+        "name": "Walker S1 by Ubtech",
+        "path": "/humanoids/ubtech-walker-s1-91/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3523,9 +4075,18 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2025-04-25",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-04-25",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 23,
        "name": "Moxi by Diligent",
@@ -3535,7 +4096,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Diligent Robotics Moxi"
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3587,9 +4159,18 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-11-10",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-10",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -3599,7 +4180,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3644,9 +4236,18 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2025-02-25",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-02-25",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -3656,7 +4257,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3692,9 +4304,18 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2024-12-15",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-12-15",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 23,
        "name": "Moxi by Diligent",
@@ -3704,7 +4325,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Diligent Robotics Moxi"
+      {
+       "manufacturer": "Diligent Robotics",
+       "model": "Moxi",
+       "version": "Not disclosed",
+       "text": "Diligent Robotics Moxi",
+       "catalogue_reference": {
+        "id": 23,
+        "name": "Moxi by Diligent",
+        "path": "/humanoids/diligent-moxi-23/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3756,9 +4388,18 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2024-09-18",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-09-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 73,
        "name": "Reflex by Reflex",
@@ -3768,7 +4409,18 @@
      ],
      "scope": "model",
      "recorded_robots": [
-      "Reflex Reflex"
+      {
+       "manufacturer": "Reflex",
+       "model": "Reflex",
+       "version": "Not disclosed",
+       "text": "Reflex Reflex",
+       "catalogue_reference": {
+        "id": 73,
+        "name": "Reflex by Reflex",
+        "path": "/humanoids/reflex-reflex-73/",
+        "level": "model"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3804,9 +4456,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2024-06-20",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-06-20",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 7,
        "name": "Apollo 2 by Apptronik",
@@ -3816,7 +4477,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Apptronik Apollo"
+      {
+       "manufacturer": "Apptronik",
+       "model": "Apollo",
+       "version": "Not disclosed",
+       "text": "Apptronik Apollo",
+       "catalogue_reference": {
+        "id": 7,
+        "name": "Apollo 2 by Apptronik",
+        "path": "/humanoids/apptronik-apollo-2-7/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3852,9 +4524,18 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2023-10-18",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2023-10-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [
+     "catalogue_references": [
       {
        "id": 6,
        "name": "Digit 5 by Agility",
@@ -3864,7 +4545,18 @@
      ],
      "scope": "family",
      "recorded_robots": [
-      "Agility Robotics Digit"
+      {
+       "manufacturer": "Agility Robotics",
+       "model": "Digit",
+       "version": "Not disclosed",
+       "text": "Agility Robotics Digit",
+       "catalogue_reference": {
+        "id": 6,
+        "name": "Digit 5 by Agility",
+        "path": "/humanoids/agility-digit-5-in-development-6/",
+        "level": "family"
+       }
+      }
      ],
      "unresolved_reasons": [],
      "customer_sources": [
@@ -3907,12 +4599,27 @@
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
       "as_of": "2026-12-02",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-02",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "AGIBOT A3 Ultra; G2"
+      {
+       "manufacturer": "AGIBOT",
+       "model": "A3 Ultra; G2",
+       "version": "Not disclosed",
+       "text": "AGIBOT A3 Ultra; G2",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -3950,12 +4657,27 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-11-25",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-25",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "XPeng IRON"
+      {
+       "manufacturer": "XPeng",
+       "model": "IRON",
+       "version": "Advanced version shown at XPeng AI Day 2026",
+       "text": "XPeng IRON",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -3998,12 +4720,27 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-11-24",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-24",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Robot not recorded"
+      {
+       "manufacturer": null,
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robot not recorded",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_disclosed"
@@ -4041,12 +4778,31 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-11-17",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "op"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-11-17: unconfirmed; 2026-11-17: in operation); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Boston Dynamics Spot"
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -4089,12 +4845,31 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-11-17",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "op"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-11-17: unconfirmed; 2026-11-17: in operation); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Boston Dynamics Spot"
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -4137,12 +4912,47 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-11-17",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "op"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "op"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "op"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-11-17: unconfirmed; 2026-11-17: unconfirmed; 2026-11-17: unconfirmed; 2026-11-17: in operation; 2026-11-17: in operation; 2026-11-17: in operation); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Boston Dynamics Spot"
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -4207,12 +5017,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-10-21",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-21",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Agile Robots Mobile humanoid (model not disclosed)"
+      {
+       "manufacturer": "Agile Robots",
+       "model": "Mobile humanoid (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Agile Robots Mobile humanoid (model not disclosed)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4250,12 +5075,39 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-10-20",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-10-20",
+        "key": "op"
+       },
+       {
+        "date": "2026-10-20",
+        "key": "op"
+       },
+       {
+        "date": "2026-10-20",
+        "key": "op"
+       },
+       {
+        "date": "2026-10-20",
+        "key": "pilot"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: pilot or trial); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Robot not recorded"
+      {
+       "manufacturer": null,
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robot not recorded",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_disclosed"
@@ -4326,12 +5178,27 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-07-30",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-07-30",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Dexterity Mech"
+      {
+       "manufacturer": "Dexterity",
+       "model": "Mech",
+       "version": "Not disclosed",
+       "text": "Dexterity Mech",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_in_catalogue"
@@ -4369,12 +5236,27 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-05-26",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-05-26",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Figure AI Humanoid (model not disclosed)"
+      {
+       "manufacturer": "Figure AI",
+       "model": "Humanoid (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Figure AI Humanoid (model not disclosed)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4412,12 +5294,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-04-24",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-04-24",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Robot not recorded"
+      {
+       "manufacturer": null,
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Robot not recorded",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_disclosed"
@@ -4455,12 +5352,31 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-03-19",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-19",
+        "key": "ann"
+       },
+       {
+        "date": "2026-03-19",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Nomagic Robotic picking systems"
+      {
+       "manufacturer": "Nomagic",
+       "model": "Robotic picking systems",
+       "version": "Not disclosed",
+       "text": "Nomagic Robotic picking systems",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_in_catalogue"
@@ -4509,12 +5425,27 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-03-19",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-19",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Nomagic Robotic picking system (Richard)"
+      {
+       "manufacturer": "Nomagic",
+       "model": "Robotic picking system (Richard)",
+       "version": "Not disclosed",
+       "text": "Nomagic Robotic picking system (Richard)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_in_catalogue"
@@ -4552,12 +5483,27 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-03-19",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-19",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Nomagic Robotic picking system (Richard)"
+      {
+       "manufacturer": "Nomagic",
+       "model": "Robotic picking system (Richard)",
+       "version": "Not disclosed",
+       "text": "Nomagic Robotic picking system (Richard)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_in_catalogue"
@@ -4595,12 +5541,27 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2026-03-19",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-03-19",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Nomagic Robotic picking system (Richard)"
+      {
+       "manufacturer": "Nomagic",
+       "model": "Robotic picking system (Richard)",
+       "version": "Not disclosed",
+       "text": "Nomagic Robotic picking system (Richard)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_in_catalogue"
@@ -4638,12 +5599,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-02-27",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-02-27",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Figure AI Figure 02"
+      {
+       "manufacturer": "Figure AI",
+       "model": "Figure 02",
+       "version": "Not disclosed",
+       "text": "Figure AI Figure 02",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -4686,12 +5662,27 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2026-02-05",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-02-05",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Persona Inc"
+      {
+       "manufacturer": "Persona Inc",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Persona Inc",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4729,12 +5720,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2026-01-22",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-22",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Persona Inc"
+      {
+       "manufacturer": "Persona Inc",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "Persona Inc",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4772,12 +5778,27 @@
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
       "as_of": "2025-05-14",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-05-14",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Persona AI Welding humanoid (model not disclosed)"
+      {
+       "manufacturer": "Persona AI",
+       "model": "Welding humanoid (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Persona AI Welding humanoid (model not disclosed)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4820,12 +5841,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2025-03-11",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-03-11",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Unitree Eric (Unitree quadruped; model not disclosed)"
+      {
+       "manufacturer": "Unitree",
+       "model": "Eric (Unitree quadruped; model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Unitree Eric (Unitree quadruped; model not disclosed)",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_disclosed"
@@ -4863,12 +5899,31 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2024-08-07",
-      "dated": true
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2024-08-07",
+        "key": "pilot"
+       },
+       {
+        "date": "2024-08-07",
+        "key": "unc"
+       }
+      ],
+      "caveat": "The latest sources disagree (2024-08-07: pilot or trial; 2024-08-07: unconfirmed); the most advanced is shown. This is a reading rule, not new evidence."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Figure AI Figure 02"
+      {
+       "manufacturer": "Figure AI",
+       "model": "Figure 02",
+       "version": "Not disclosed",
+       "text": "Figure AI Figure 02",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -4917,12 +5972,27 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": "2024",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024",
+        "key": "op"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery"
+      {
+       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+       "model": "Multifunctional railway heavy machinery",
+       "version": "Not disclosed",
+       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "several_makers"
@@ -4960,12 +6030,27 @@
       "label": "Pilot or trial",
       "detail": "Pilot",
       "as_of": "2025-10-29",
-      "dated": true
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-10-29",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Humanoid HMND 01 pre-alpha"
+      {
+       "manufacturer": "Humanoid",
+       "model": "HMND 01 pre-alpha",
+       "version": "Pre-alpha",
+       "text": "Humanoid HMND 01 pre-alpha",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "model_not_in_catalogue"
@@ -5008,12 +6093,22 @@
       "label": "In operation",
       "detail": "In operation",
       "as_of": null,
-      "dated": false
+      "dated": false,
+      "order": "undated",
+      "tie": false,
+      "latest": [],
+      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
      },
-     "robots": [],
+     "catalogue_references": [],
      "scope": null,
      "recorded_robots": [
-      "Multiple / not disclosed Humanoid systems"
+      {
+       "manufacturer": "Multiple / not disclosed",
+       "model": "Humanoid systems",
+       "version": "Not disclosed",
+       "text": "Multiple / not disclosed Humanoid systems",
+       "catalogue_reference": null
+      }
      ],
      "unresolved_reasons": [
       "maker_not_disclosed"
@@ -5049,7 +6144,8 @@
    "short": "33 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 18 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 18 pilot or trial, 8 announced, 2 unconfirmed. Another 24 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
     "Universe: all 290 public Deployments records in 170 cases (one case per deployment id). 73 records in 57 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
-    "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Exact model when that record names the catalogue model; model line when it names the family only.",
+    "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
+    "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
     "Order: by the date of the most recent customer-classified source, undated last. It is not a ranking."
    ],
@@ -6396,7 +7492,9 @@
      "source_url": "https://www.unitree.com/g1/",
      "source_locator": "G1 Parameter: Arm Maximum Load, Battery Life; footnotes 2, 5 and 8",
      "source_kind": "oem_marketing",
-     "verified_at": "2026-11-27"
+     "verified_at": "2026-11-27",
+     "recorded_at": "2026-11-27",
+     "change_type": "initial_observation"
     },
     {
      "id": "ver-20261127-unitree-g1-138-runtime-unclassified-claim-hours-1",
@@ -6409,9 +7507,12 @@
      "source_url": "https://www.unitree.com/g1/",
      "source_locator": "G1 Parameter: Arm Maximum Load, Battery Life; footnotes 2, 5 and 8",
      "source_kind": "oem_marketing",
-     "verified_at": "2026-11-27"
+     "verified_at": "2026-11-27",
+     "recorded_at": "2026-11-27",
+     "change_type": "initial_observation"
     }
    ],
+   "verification_history": [],
    "integrators": [
     {
      "id": "int_syntech",
@@ -6706,11 +7807,12 @@
     "software_relations": 4,
     "software_profiles": 3,
     "integrators_humanoid": 22,
-    "verification_events": 2,
+    "verification_current": 2,
+    "verification_history": 0,
     "hardware_facts": 4,
     "namesakes": 3
    },
-   "short": "Yes for the developer (EDU) configuration, as the maker documents it; not for the base G1. The catalogue records the Unitree SDK with secondary development for the G1 EDU and that the base G1 does not support secondary development. Which configuration a listing sells matters: of 85 reviewed store and quote routes for the Unitree G1, 54 name an EDU configuration, 6 name the base, and 19 do not say which. 3 reviewed software profiles document work with the G1 at their own scope; none of them grants a licence or SDK rights for a particular unit. Confirm the configuration, SDK rights and support with the seller before buying.",
+   "short": "Secondary development (programming with the Unitree SDK) is supported on the G1 EDU configuration, as the catalogue records it from the maker’s page; the catalogue also records that the base G1 does not support secondary development. Which configuration a listing sells matters: of 85 reviewed store and quote routes for the Unitree G1, 54 name an EDU configuration, 6 name the base, and 19 do not say which. 3 reviewed software profiles document work with the G1 at their own scope; none of them grants a licence or SDK rights for a particular unit. Confirm the configuration, SDK rights and support with the seller before buying.",
    "filters": [
     "Robot: Humanoids catalogue record 138 (G1 by Unitree). Separate catalogue records with a similar name are not included: G1 by Galbot, G1 by Agibot, G1+ by Unitree.",
     "Configurations: every reviewed commercial link for record 138 (85), classified by the configuration its listing name states: EDU named, Base or Basic named, application variant, another named configuration, not identified, or an accessory. A listing that does not name the configuration is never assumed to be EDU.",
@@ -7403,7 +8505,7 @@
    "filters": [
     "Offers: the current version of each of the 38 offers in the commercial offers snapshot (40 recorded versions; an earlier version is never counted twice), grouped by modality as the offer records it. Robot kind: humanoid when it references a catalogue humanoid, adjacent robot when it references another robot model, not disclosed otherwise.",
     "Responsibilities: for each offer and activity, the party the offer’s responsibility rows assign (provider, customer, shared, third party), “not established” when the rows say the source does not allocate it, and “not recorded” when the offer has no row for that activity. Unknown is never counted as provider or as zero cost.",
-    "Examples: chosen in the reviewed editorial file to show each modality; adjacent robots are labelled as such."
+    "Examples: selected to show each modality, not a sample of the market; adjacent robots are labelled as such."
    ],
    "dates": {
     "offers_checked": {
