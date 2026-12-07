@@ -307,6 +307,8 @@ export function checkCursor(c, { view, revision, window, snapshot }) {
 
 // Review token: "wr2.<revision>.<seq>.<signature>", issued only by a since_review page for the sequence of its last
 // item. parseReviewToken checks the form; the service checks the signature for this account, list and revision.
+// The longest token parseReviewToken accepts (9-digit revision, 15-digit sequence): one bound for every client.
+export const REVIEW_TOKEN_MAX = 80;
 export function parseReviewToken(raw) {
   const m = /^wr2\.(\d{1,9})\.(\d{1,15})\.([0-9a-f]{32})$/.exec(typeof raw === 'string' ? raw : '');
   if (!m || !SEQ(Number(m[2]))) fail('invalid_review_token', 'review_token is the value returned by a since_review page');

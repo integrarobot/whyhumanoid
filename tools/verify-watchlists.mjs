@@ -11,7 +11,7 @@
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -22,8 +22,8 @@ const { runImport } = await import('../server/src/import/run.js');
 const { createApp } = await import('../server/src/app.js');
 // The MCP client SDK is the server's own dependency (server/package.json).
 const serverRequire = createRequire(`${root}server/package.json`);
-const { Client } = await import(serverRequire.resolve('@modelcontextprotocol/sdk/client/index.js'));
-const { StreamableHTTPClientTransport } = await import(serverRequire.resolve('@modelcontextprotocol/sdk/client/streamableHttp.js'));
+const { Client } = await import(pathToFileURL(serverRequire.resolve('@modelcontextprotocol/sdk/client/index.js')).href);
+const { StreamableHTTPClientTransport } = await import(pathToFileURL(serverRequire.resolve('@modelcontextprotocol/sdk/client/streamableHttp.js')).href);
 
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 const shots = arg('--shots');

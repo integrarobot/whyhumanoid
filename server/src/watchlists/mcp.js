@@ -3,7 +3,7 @@
 // or an OAuth connection with watchlists:read or watchlists:write. Write tools only with write access.
 import { z } from 'zod';
 import { HttpError } from '../http.js';
-import { CRITERION_TYPES, LIMITS, MATCH_MODES } from './model.js';
+import { CRITERION_TYPES, LIMITS, MATCH_MODES, REVIEW_TOKEN_MAX } from './model.js';
 import {
   createWatchlist, deleteWatchlist, getWatchlist, listWatchlists, markReviewed, updateWatchlist, watchAccessOf, watchTargets, watchlistChanges,
 } from './service.js';
@@ -60,7 +60,7 @@ export async function registerWatchlistTools(server, { db, account, now, scope }
     ({ watchlist_id: w, ...body }) => updateWatchlist(db, account, w, body, o));
   tool('mark_watchlist_reviewed', 'Mark watchlist changes reviewed', WRITE,
     'Move the review boundary of one watchlist up to the review_token of a since_review page you read. Only that page and earlier ones are covered; later pages and new publications stay unread for every client.',
-    { watchlist_id: id, review_token: z.string().max(40) },
+    { watchlist_id: id, review_token: z.string().max(REVIEW_TOKEN_MAX).describe('The opaque review_token of a since_review page, as returned') },
     ({ watchlist_id: w, review_token }) => markReviewed(db, account, w, { review_token }, o));
   tool('delete_watchlist', 'Delete a watchlist', { ...WRITE, destructiveHint: true },
     'Delete one of your watchlists and its review state. It cannot be undone. Catalogue data is never affected.',

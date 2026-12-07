@@ -450,6 +450,35 @@ async function mcp(ctx, token, path = '/mcp') {
 const parse = (r) => JSON.parse(r.content[0].text);
 const WATCH_TOOLS = ['create_watchlist', 'delete_watchlist', 'find_watch_targets', 'get_watchlist_changes', 'list_watchlists', 'mark_watchlist_reviewed', 'update_watchlist'];
 
+test('MCP review with long server-issued tokens: a multi-digit revision and sequence are accepted end to end', async () => {
+  const ctx = await world();
+  const { session } = await subscriber(ctx);
+  const { key, id: keyId } = await keyFor(ctx, session);
+  await ctx.call('POST', `/v1/watchlists/agents/${keyId}`, { token: session, body: { access: 'write' } });
+  // Earlier ledger history: the next served product updates get four-digit sequence numbers.
+  await ctx.db.prepare("INSERT INTO watch_event_ledger (seq, update_id, first_published_at, observed_at) VALUES (1000, 'du_fx_ledger_pad', '2020-01-01T00:00:00Z', 0)").run();
+  const w = (await create(ctx, session, { name: 'Long tokens', criteria: [{ type: 'deployment', value: 'dep_fxalpha' }] })).body.watchlist;
+  // Eleven real rule edits: revision 12.
+  for (let i = 0; i < 11; i += 1) {
+    const r = await ctx.call('PATCH', `/v1/watchlists/${w.id}`, { token: session, body: { match: i % 2 ? 'any' : 'all' } });
+    assert.equal(r.status, 200);
+  }
+  await publish(ctx, [4, 5]);
+  const client = await mcp(ctx, key);
+  try {
+    const page = parse(await client.callTool({ name: 'get_watchlist_changes', arguments: { watchlist_id: w.id, limit: 1 } }));
+    assert.equal(page.watchlist.revision, 12);
+    assert.match(page.review_token, /^wr2\.12\.\d{4}\.[0-9a-f]{32}$/);
+    assert.ok(page.review_token.length > 40, `token length ${page.review_token.length}`);
+    const reviewed = await client.callTool({ name: 'mark_watchlist_reviewed', arguments: { watchlist_id: w.id, review_token: page.review_token } });
+    assert.equal(reviewed.isError, undefined, JSON.stringify(reviewed));
+    assert.equal(parse(reviewed).reviewed, true);
+    assert.equal(parse(reviewed).watchlist.counts.since_review, 1, 'the second, off-page update stays unread');
+    const rest = parse(await client.callTool({ name: 'get_watchlist_changes', arguments: { watchlist_id: w.id } }));
+    assert.deepEqual(rest.items.map((i) => i.event_id), ['du_a00000000005']);
+  } finally { await client.close(); }
+});
+
 test('MCP parity: web list read by an agent, edited by the agent, reviewed and deleted; read grants expose read tools only', async () => {
   const ctx = await world();
   const { session } = await subscriber(ctx);

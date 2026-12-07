@@ -40,7 +40,7 @@ Commands
              changes <wl_id> [--view since_review|history] [--from d] [--to d] [--limit n] [--cursor c]
              create --name text --criteria type:value[,type:value] [--match any|all]
              edit <wl_id> [--name text] [--criteria ...] [--match any|all] [--revision n]
-             review <wl_id> --token wr1... | delete <wl_id>
+             review <wl_id> --token <review_token from changes> | delete <wl_id>
                                    Your private watchlists (needs a key with a watchlist grant: read, or write
                                    for create, edit, review and delete). Types: company, robot, deployment, sector,
                                    task_category, country. Reading never marks changes reviewed.
