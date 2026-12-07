@@ -162,7 +162,7 @@ test('thesis order: explicit publication dates newest first, undated records apa
 });
 
 test('company header: the chart is offered once, beside the identity and key facts, dark, and only where TradingView offers it', () => {
-  for (const slug of ['tesla', 'schaeffler', 'intuitive-surgical']) {
+  for (const slug of ['tesla', 'nvidia', 'schaeffler', 'intuitive-surgical']) {
     const html = read(`companies/${slug}/index.html`);
     assert.equal((html.match(/data-tv-widget="advanced-chart"/g) ?? []).length, 1, `${slug}: one chart`);
     assert.equal((html.match(/data-tv-widget="symbol-info"/g) ?? []).length, 1, `${slug}: one quote`);
