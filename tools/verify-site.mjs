@@ -258,7 +258,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => cell.textContent.trim().replace(/\s+/g, '')).join('|'), 'statistics and footer differ');
   expect(text('.hero .kicker') === 'Integrarobot database' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
   expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
-  expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 2).map((a) => a.textContent).join() === 'About,Contact', 'footer links do not start with About and Contact');
+  expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 3).map((a) => a.textContent).join() === 'About,Answers,Contact', 'footer links do not start with About, Answers and Contact');
 }
 // Navigation (23 Nov 2026): the nine confirmed categories, in order, each at its own address.
 const { CATEGORIES } = await import('../server/src/access/matrix.js');

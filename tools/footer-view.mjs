@@ -1,10 +1,12 @@
 // The shared site footer links (Javier, 25 Nov 2026): one renderer for the home page (tools/build-site.mjs), every
 // generated page (tools/build-pages.mjs) and the subscriber app (tools/build-app.mjs), so the footer never differs
 // between them. Links only, and no email address (Javier, 25 Nov 2026): Blog and News (the editorial sections, Javier,
-// 27 Nov 2026), Wiki (the robotics encyclopedia, Javier, 30 Nov 2026), About, For agents, Method, Contact (the dedicated contact page) and Integrarobot.
+// 27 Nov 2026), Wiki (the robotics encyclopedia, Javier, 30 Nov 2026), About, Answers (the source-linked answers hub, next to About; Javier, 7 Dec 2026), For agents, Method, Contact (the dedicated contact page)
+// and Integrarobot.
 
 export const FOOTER_LINKS = Object.freeze([
   ['About', '/about/'],
+  ['Answers', '/answers/'],
   ['Contact', '/contact/'],
   ['Blog', '/blog/'],
   ['News', '/news/'],

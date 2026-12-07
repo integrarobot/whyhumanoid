@@ -85,8 +85,8 @@ test('live sections: Blog and News pages are indexable, in the sitemap and linke
   assert.doesNotMatch(sitemap, /\/newsletter\//, 'the former addresses are not in the sitemap');
   for (const f of ['index.html', 'about/index.html', 'method/index.html', 'blog/index.html', 'companies/tesla/index.html', 'app/index.html']) {
     const footer = read(f).match(/<nav class="site-foot"[^>]*>(.*?)<\/nav>/)?.[1] ?? '';
-    const firstLinks = [...footer.matchAll(/<a href="([^"]+)">/g)].slice(0, 5).map((match) => match[1]);
-    assert.deepEqual(firstLinks, ['/about/', '/contact/', '/blog/', '/news/', '/wiki/'], `${f}: About and Contact lead the footer, followed by the editorial links`);
+    const firstLinks = [...footer.matchAll(/<a href="([^"]+)">/g)].slice(0, 6).map((match) => match[1]);
+    assert.deepEqual(firstLinks, ['/about/', '/answers/', '/contact/', '/blog/', '/news/', '/wiki/'], `${f}: About, Answers and Contact lead the footer, followed by the editorial links`);
   }
   assert.match(read('index.html'), /Also: <a href="\/blog\/">Blog<\/a> · <a href="\/news\/">News<\/a>/, 'the home page points to both sections');
 });
