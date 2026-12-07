@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-07T05:54:37.000Z",
+ "exported_at": "2026-12-07T08:19:04.871Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -14,7 +14,7 @@
   }
  },
  "counts": {
-  "capabilities": 88,
+  "capabilities": 92,
   "projects": 25,
   "providers_with_capabilities": 63,
   "providers_in_projects": 23
@@ -415,6 +415,27 @@
    "limitations": "Optimus, NEO, Atlas and Figure are roadmap entries. Typical industry setups and fleet counts are not named humanoid customer cases."
   },
   {
+   "id": "cap_bleu_manufacturing_team_experience",
+   "provider_id": "int_bleu",
+   "service": "Manufacturing team experience",
+   "task": "Factory learning-software integration",
+   "tasks": [],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Learning-software specialist; full-system integration remains Innov8's role",
+   "delivery_kind": "specialist",
+   "interfaces": "Not established in reviewed sources",
+   "support": "Accountable field staffing and support commitments not established",
+   "evidence_stage": "customer_documented",
+   "statement": "Novares identifies Bleu co-founder Benoît Berkoukchi as a former assembly-line manager at Renault and co-founders Jean-Baptiste Mouret and Serena Ivaldi as Inria research directors.",
+   "source": {
+    "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+    "locator": "17 November 2026, About Bleu Robotics"
+   },
+   "checked_at": "2026-12-07",
+   "limitations": "Customer-published team biography, not independent employment verification or evidence of current field staffing, support capacity or reliability."
+  },
+  {
    "id": "cap_bleu_services",
    "provider_id": "int_bleu",
    "service": "Service scope",
@@ -717,6 +738,29 @@
    },
    "checked_at": "2026-12-01",
    "limitations": "Figure 02 results are historical and do not establish Figure 03 performance, current fleet availability or platform-independent integration."
+  },
+  {
+   "id": "cap_figure_bmw_failure_lessons",
+   "provider_id": "int_figure_ai",
+   "service": "Deployment failure analysis",
+   "task": "Historical sheet-metal loading",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "Figure 02 (historical BMW deployment)",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "OEM-led engineering",
+   "delivery_kind": "oem",
+   "interfaces": "Forearm and wrist electronics redesign described",
+   "support": "Field support commitments not established",
+   "evidence_stage": "provider_documented",
+   "statement": "Figure reports that forearm electronics were the main Figure 02 hardware failure point during its historical BMW deployment. It describes redesigning the wrist electronics for Figure 03. No achieved reliability gain is quantified.",
+   "source": {
+    "url": "https://www.figure.ai/news/production-at-bmw",
+    "locator": "19 November 2025, Hardware Reliability and Learnings"
+   },
+   "checked_at": "2026-12-07",
+   "limitations": "Provider-reported engineering lessons, not a measured Figure 03 reliability improvement, full-fleet MTBF or current service commitment."
   },
   {
    "id": "cap_galbot_services",
@@ -1283,6 +1327,29 @@
    "limitations": "Six minutes is the allotted cycle window. PIA targets deployment readiness in H1 2027. Sustained production performance was not reported."
   },
   {
+   "id": "cap_pia_vision_training_transfer",
+   "provider_id": "int_pia_automation",
+   "service": "Vision training and proposed model transfer",
+   "task": "Relay-line material feeding",
+   "tasks": [
+    "part_handling"
+   ],
+   "platform": "I-Bot 2.0",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "System integration proof of concept",
+   "delivery_kind": "lead",
+   "interfaces": "PIA vision system; direct line-control connection planned",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "provider_documented",
+   "statement": "PIA says it generated a dataset to train its vision system and can transfer that system to other I-Bots with minor adjustments. The Amberg proof of concept still programs each robot individually; direct line-control connection is planned.",
+   "source": {
+    "url": "https://www.piagroup.com/en/news/2026-11-26-humanoid-robots-make-their-way-onto-the-factory-floor/",
+    "locator": "26 November 2026, Reliable perception for safe operation; Feedback from the plant and next steps"
+   },
+   "checked_at": "2026-12-07",
+   "limitations": "Transfer is a provider capability claim. No second-site transfer result, engineering-hours reduction, cost reduction or measured accuracy improvement is disclosed; customer data rights remain unknown."
+  },
+  {
    "id": "cap_probot_services",
    "provider_id": "int_probot",
    "service": "Service scope",
@@ -1519,6 +1586,27 @@
    },
    "checked_at": "2026-11-24",
    "limitations": "No named completed humanoid customer deployment identified. Figure, Digit, Apollo, 1X, Reflex and Optimus references are future/availability-dependent. General robot examples do not establish humanoid production experience."
+  },
+  {
+   "id": "cap_robothaus_team_systems_experience",
+   "provider_id": "int_robothaus",
+   "service": "Systems integration team experience",
+   "task": "Industrial and enterprise systems integration",
+   "tasks": [],
+   "platform": "Not established in reviewed sources",
+   "service_territory": "Not established in reviewed sources",
+   "delivery": "Humanoid integration offering; prior experience not established as humanoid work",
+   "delivery_kind": "lead",
+   "interfaces": "PLCs; SCADA; enterprise software; networks (claimed prior team experience)",
+   "support": "Not established in reviewed sources",
+   "evidence_stage": "offered",
+   "statement": "RobotHaus says its founding team has nearly 30 years of experience integrating industrial hardware, PLCs and SCADA, enterprise software and networks across several sectors. Named humanoid deployment outcomes are not established.",
+   "source": {
+    "url": "https://robothaus.com.au/solutions/byo-robot-integration/",
+    "locator": "Why we can take any robot; Thirty years of making machines talk to systems"
+   },
+   "checked_at": "2026-12-07",
+   "limitations": "Provider-described team experience, not independently verified project history or proof of humanoid delivery. Current assigned staffing and customer references remain unknown."
   },
   {
    "id": "cap_robotlab_services",
