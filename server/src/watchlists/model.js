@@ -1,0 +1,359 @@
+// Watchlists and relevant change summaries (WH-WATCHLISTS-20261207): the pure model, shared by the HTTP routes, MCP and
+// the tests. No database access here: the service (server/src/watchlists/service.js) loads the deployment history model
+// (server/src/deployments/history.js), the public relations graph and the review ledger, and passes them in.
+//
+// Contract (ops/watchlists/README.md):
+// - A watchlist follows criteria grounded in current stable identities and public fields: a company (relations graph
+//   company id: catalogue maker or Deployments organisation), a catalogue robot model (catalogue id; only records the
+//   relations graph links at model level), a Deployments case (deployment_id), a sector, a task category and a
+//   deployment country, each as recorded in the public Deployments values. Nothing else is accepted: an unknown type,
+//   a region instead of a country or a value that does not exist is refused, never broadened.
+// - match "any": a change matches when at least one criterion matches; "all": when every criterion matches. A criterion
+//   matches a milestone when one of its records satisfies it (all records of a milestone belong to one case).
+// - Summary coverage: reviewed Deployments case history milestones only (the Deployment Updates tab). Other catalogue
+//   categories have no versioned change stream yet and are never reported as tracked.
+// - Matching reads only public values and identities, so it is the same for every account; what an item shows follows
+//   the reader's catalogue access (full or public), and a public item never holds a paid value.
+// - New since review: a product update the server's review ledger has sequenced after the list's review boundary.
+//   Historical backfill is never new. Reading never moves the boundary; only an explicit review with a server-issued
+//   token does, and only up to that token.
+
+import { CHANGE_TYPE_LABELS, ORIGIN_LABELS } from '../deployments/history.js';
+import { deploymentCountries, sourcePeriod } from '../public/status.js';
+import { caseSlug } from '../public/cases.js';
+
+export const CRITERION_TYPES = Object.freeze(['company', 'robot', 'deployment', 'sector', 'task_category', 'country']);
+export const CRITERION_LABELS = Object.freeze({ company: 'Company', robot: 'Robot model', deployment: 'Deployment case', sector: 'Sector', task_category: 'Task category', country: 'Deployment country' });
+export const MATCH_MODES = Object.freeze(['any', 'all']);
+export const LIMITS = Object.freeze({ lists: 20, criteria: 25, name: 80, page: { min: 1, max: 50, fallback: 20 }, targets: 50 });
+export const SITE = 'https://whyhumanoid.com';
+
+export const COVERAGE = Object.freeze({
+  source: 'deployment-updates',
+  tracked: 'Reviewed milestones of Deployments case histories: new evidence, stage changes, new tasks or expansions, corroboration, reported results, catalogue corrections and reported pauses or closures.',
+  not_tracked: 'Changes to robot, company, component, software, offer, integrator, dataset, benchmark, report and news pages are not tracked here yet. Deployments records without a reviewed history milestone are not tracked either.',
+  scope_note: 'A summary covers what Why Humanoid? has published. It does not claim that nothing else happened in the industry.',
+});
+
+const REGION = /^(europe|europa|european union|eu|ue|asia|africa|áfrica|oceania|oceanía|america|américa|americas|north america|norteamérica|norteamerica|south america|sudamérica|sudamerica|latin america|latinoamérica|latinoamerica|emea|apac|worldwide|global|middle east)$/i;
+const CONTROL = /[\u0000-\u001f\u007f<>]/;
+const str = (v) => (v === undefined || v === null ? '' : String(v).trim());
+const human = (v) => str(v).toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ');
+
+export class WatchInputError extends Error {
+  constructor(code, detail, status = 400) {
+    super(code);
+    this.code = code;
+    this.detail = detail;
+    this.status = status;
+  }
+}
+const fail = (code, detail, status) => { throw new WatchInputError(code, detail, status); };
+
+// ---- Targets: what can be followed, from public values only ----------------------------------------------------------
+
+// graph: the public ('preview') relations graph, or null. records: the public Deployments rows (DEPLOYMENTS_PUBLIC).
+// Returns the identity index used to validate criteria, offer choices and explain matches.
+export function buildTargets({ graph = null, records = [] } = {}) {
+  const byRecord = new Map();
+  for (const r of graph?.records ?? []) if (r?.record_id) byRecord.set(String(r.record_id), r);
+  const companies = new Map();
+  for (const c of graph?.companies ?? []) companies.set(String(c.id), { id: String(c.id), name: str(c.name) || String(c.id), identity: c.identity ?? null });
+  const robots = new Map();
+  for (const r of graph?.robots ?? []) robots.set(String(r.id), { id: String(r.id), name: [str(r.Lab), str(r.Robot)].filter(Boolean).join(' '), slug: r.slug ?? null, maker: r.maker ?? null });
+  const cases = new Map();
+  const sectors = new Map();
+  const tasks = new Map();
+  const countries = new Map();
+  const add = (map, value) => { const v = str(value); if (!v) return; const k = human(v); if (!map.has(k)) map.set(k, { id: v, name: v.replace(/_/g, ' ') }); };
+  for (const r of records ?? []) {
+    const dep = str(r.deployment_id);
+    if (dep && !cases.has(dep)) cases.set(dep, { id: dep, name: caseName([r]), url: caseUrl(dep) });
+    add(sectors, r.sector);
+    add(tasks, r.task_category);
+    for (const c of deploymentCountries(r.country).countries) add(countries, c);
+  }
+  return { graph: Boolean(graph), byRecord, companies, robots, cases, sectors, tasks, countries };
+}
+
+export const caseUrl = (dep) => `${SITE}/deployments/${caseSlug(dep)}/`;
+function caseName(records) {
+  const r = records[0] ?? {};
+  const org = str(r.organization_name);
+  const robot = [str(r.manufacturer), str(r.robot_model)].filter((x) => x && !/^not disclosed$/i.test(x)).join(' ');
+  return [org, robot].filter(Boolean).join(' · ') || str(r.deployment_id);
+}
+
+const TARGET_MAP = { company: 'companies', robot: 'robots', deployment: 'cases', sector: 'sectors', task_category: 'tasks', country: 'countries' };
+const keyOf = (type, value) => (['sector', 'task_category', 'country'].includes(type) ? human(value) : str(value));
+
+// Choices for a picker: at most LIMITS.targets, filtered by a case-insensitive substring of the name or id.
+export function findTargets(targets, { type, q = '' } = {}) {
+  if (!CRITERION_TYPES.includes(type)) fail('unsupported_predicate', `type must be one of ${CRITERION_TYPES.join(', ')}`);
+  const query = str(q).toLowerCase();
+  if (query.length > 100) fail('invalid_query', 'q is at most 100 characters');
+  if ((type === 'company' || type === 'robot') && !targets.graph) fail('identity_index_unavailable', 'Company and robot identities are not available right now.', 503);
+  const all = [...targets[TARGET_MAP[type]].values()];
+  const hits = all.filter((t) => !query || t.name.toLowerCase().includes(query) || t.id.toLowerCase().includes(query))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+  return { type, label: CRITERION_LABELS[type], q: query || null, total: hits.length, targets: hits.slice(0, LIMITS.targets).map(({ id, name, url }) => ({ id, name, ...(url ? { url } : {}) })) };
+}
+
+// ---- Validation -------------------------------------------------------------------------------------------------------
+
+export function validName(raw) {
+  if (typeof raw !== 'string') fail('invalid_name', 'name is required text');
+  const name = raw.replace(/\s+/g, ' ').trim();
+  if (!name || name.length > LIMITS.name) fail('invalid_name', `name is 1 to ${LIMITS.name} characters`);
+  if (CONTROL.test(name)) fail('invalid_name', 'name is plain text without < > or control characters');
+  return name;
+}
+export function validMatch(raw) {
+  if (raw === undefined || raw === null) return 'any';
+  if (!MATCH_MODES.includes(raw)) fail('invalid_match', 'match is "any" (at least one criterion) or "all" (every criterion)');
+  return raw;
+}
+
+// criteria: [{ type, value }]. Returns the stored form [{ type, value, label }], sorted and de-duplicated, or throws.
+export function validCriteria(raw, targets) {
+  if (!Array.isArray(raw) || !raw.length) fail('invalid_criteria', 'criteria is a non-empty list of { type, value }');
+  if (raw.length > LIMITS.criteria) fail('invalid_criteria', `at most ${LIMITS.criteria} criteria`);
+  const out = new Map();
+  raw.forEach((c, i) => {
+    if (!c || typeof c !== 'object' || Array.isArray(c)) fail('invalid_criteria', `criteria[${i}] is not an object`);
+    const extra = Object.keys(c).filter((k) => !['type', 'value', 'label'].includes(k));
+    if (extra.length) fail('invalid_criteria', `criteria[${i}] has unsupported fields: ${extra.join(', ')}`);
+    if (!CRITERION_TYPES.includes(c.type)) fail('unsupported_predicate', `criteria[${i}].type "${str(c.type)}" is not supported; use one of ${CRITERION_TYPES.join(', ')}`);
+    const value = typeof c.value === 'number' && c.type === 'robot' ? String(c.value) : c.value;
+    if (typeof value !== 'string' || !value.trim() || value.length > 200 || CONTROL.test(value)) fail('invalid_criteria', `criteria[${i}].value is required plain text of up to 200 characters`);
+    if (c.type === 'country' && REGION.test(value.trim())) fail('unsupported_predicate', `criteria[${i}]: "${value.trim()}" is a region. Watchlists match recorded deployment countries only; add each country instead.`);
+    if ((c.type === 'company' || c.type === 'robot') && !targets.graph) fail('identity_index_unavailable', 'Company and robot identities are not available right now.', 503);
+    const target = targets[TARGET_MAP[c.type]].get(keyOf(c.type, value));
+    if (!target) fail('unknown_target', `criteria[${i}]: no ${CRITERION_LABELS[c.type].toLowerCase()} "${value.trim()}" in the current catalogue. Use GET /v1/watchlists/targets?type=${c.type} to choose one.`);
+    out.set(`${c.type}|${target.id}`, { type: c.type, value: target.id, label: target.name });
+  });
+  return [...out.values()].sort((a, b) => CRITERION_TYPES.indexOf(a.type) - CRITERION_TYPES.indexOf(b.type) || a.value.localeCompare(b.value));
+}
+
+// ---- Matching ---------------------------------------------------------------------------------------------------------
+
+// Why one criterion matches one milestone: { record_ids, via } or null. records: the milestone's records (public fields
+// are all that is read). Company and robot use the relations graph identities, never names or substrings.
+function criterionMatch(c, entry, records, targets) {
+  const hit = (via, ids) => (ids.length ? { via, record_ids: ids } : null);
+  const ids = (pred) => records.filter(pred).map((r) => str(r.record_id));
+  switch (c.type) {
+    case 'deployment': return entry.deployment_id === c.value ? { via: 'deployment case', record_ids: records.map((r) => str(r.record_id)) } : null;
+    case 'sector': return hit('sector', ids((r) => human(r.sector) === human(c.value)));
+    case 'task_category': return hit('task category', ids((r) => human(r.task_category) === human(c.value)));
+    case 'country': return hit('deployment country', ids((r) => deploymentCountries(r.country).countries.some((x) => human(x) === human(c.value))));
+    case 'company': {
+      const maker = ids((r) => targets.byRecord.get(str(r.record_id))?.maker === c.value);
+      const org = ids((r) => targets.byRecord.get(str(r.record_id))?.operator === c.value);
+      if (maker.length && org.length) return { via: 'maker and organisation', record_ids: [...new Set([...maker, ...org])] };
+      return hit('maker', maker) ?? hit('organisation', org);
+    }
+    case 'robot': return hit('robot model', ids((r) => { const g = targets.byRecord.get(str(r.record_id)); return g?.level === 'model' && String(g.robot) === c.value; }));
+    default: return null;
+  }
+}
+
+// The milestones of a history model that match a list, each once, with every reason (one milestone matched by three
+// criteria is one item with three reasons; distinct milestones of one case stay distinct items).
+export function matchEntries(model, watchlist, targets) {
+  const out = [];
+  for (const e of model.entries) {
+    const view = model.views.get(e.update_id);
+    const reasons = [];
+    for (const c of watchlist.criteria) {
+      const m = criterionMatch(c, e, view.records, targets);
+      if (m) reasons.push({ type: c.type, value: c.value, label: c.label, via: m.via, record_ids: m.record_ids });
+    }
+    const ok = watchlist.match === 'all' ? reasons.length === watchlist.criteria.length : reasons.length > 0;
+    if (ok) out.push({ entry: e, view, reasons });
+  }
+  return out;
+}
+
+// Criteria with no reviewed milestone in the current history (followed, but nothing in the summary can reach them yet).
+export function followedWithoutHistory(model, watchlist, targets) {
+  return watchlist.criteria.filter((c) => !model.entries.some((e) => criterionMatch(c, e, model.views.get(e.update_id).records, targets)))
+    .map(({ type, value, label }) => ({ type, value, label }));
+}
+
+// ---- Items ------------------------------------------------------------------------------------------------------------
+
+const WHAT = {
+  additional_evidence: 'New evidence was recorded for this case.',
+  documented_stage_change: 'Sources document a change of stage for this case.',
+  new_task_or_expansion: 'Sources report a new task or an expansion.',
+  additional_corroboration: 'Another source corroborates earlier evidence.',
+  reported_results: 'Sources report results.',
+  catalogue_correction: 'Why Humanoid? corrected catalogue records of this case.',
+  reported_pause_or_closure: 'Sources report a pause or a closure.',
+};
+const ACCESS_NOTE = 'The milestone summary, limitations, event date, previous records, correction reason and open questions come with the Deployments data subscription.';
+
+// One summary item. scope 'full' adds the subscriber fields; 'public' never reads them (the model holds none).
+export function itemOf({ entry, view, reasons }, { scope, seq = null, reviewedSeq = 0 }) {
+  const e = entry;
+  const recs = view.records;
+  const full = scope === 'full';
+  const what = e.change_types.map((t) => WHAT[t]).filter(Boolean);
+  const n = e.record_ids.length;
+  what.push(`${n} evidence record${n === 1 ? '' : 's'} grouped in this milestone.`);
+  return {
+    event_id: e.update_id,
+    deployment_id: e.deployment_id,
+    case_name: caseName(recs.length ? recs : [{ deployment_id: e.deployment_id }]),
+    case_url: caseUrl(e.deployment_id),
+    change_types: e.change_types.map((t) => ({ id: t, label: CHANGE_TYPE_LABELS[t] ?? t })),
+    what_changed: what.join(' '),
+    correction: e.change_types.includes('catalogue_correction'),
+    regressive: e.change_types.includes('reported_pause_or_closure'),
+    origin: e.origin,
+    origin_label: ORIGIN_LABELS[e.origin] ?? e.origin,
+    new_since_review: seq !== null && seq > reviewedSeq,
+    dates: {
+      source_publication_dates: e.source_publication_dates,
+      first_published_at: e.first_published_at ?? null,
+      first_published_note: e.origin === 'historical_backfill' ? 'Historical backfill: recorded when the case history was first reviewed, not a new event.' : e.first_published_at ? 'When Why Humanoid? first published this milestone.' : 'Not yet published by an import.',
+      event_date: full ? e.event_date ?? null : null,
+      event_date_basis: full ? e.event_date_basis ?? null : null,
+      order: e.order ?? null,
+    },
+    evidence: recs.map((r) => ({
+      record_id: str(r.record_id) || null,
+      source_title: str(r.source_title) || null,
+      source_url: /^https:\/\//.test(str(r.source_url)) ? str(r.source_url) : null,
+      source_publisher: str(r.source_publisher) || null,
+      publication_date: str(r.publication_date) || null,
+      verification_status: str(r.verification_status) || null,
+      operational_status: str(r.operational_status) || null,
+      ...(full ? { open_questions: str(r.open_questions_notes) || null } : {}),
+    })),
+    before_after: {
+      established: false,
+      note: 'This milestone adds or groups evidence records. It does not state the previous values, so no before-and-after transition is shown.',
+      ...(full ? { previous_record_ids: e.previous_record_ids ?? [] } : {}),
+    },
+    ...(full ? {
+      summary: e.summary ?? null,
+      limitations: e.limitations ?? null,
+      supersedes_event_id: e.supersedes_update_id ?? null,
+      correction_reason: e.correction_reason ?? null,
+    } : { subscriber_detail: ACCESS_NOTE }),
+    evidence_status: 'Records are claims as recorded from public sources, not verified facts.',
+    matched_because: reasons.map((r) => ({ type: r.type, value: r.value, label: r.label, via: r.via, record_ids: r.record_ids })),
+  };
+}
+
+// ---- Ordering, windows, cursors and review tokens ----------------------------------------------------------------------
+
+// History order: newest source interval first, undated last, then update_id (total, so pages never overlap).
+const histKey = (e) => ({ d: e.source_interval ? 0 : 1, s: e.source_interval?.start ?? '', t: e.source_interval?.end ?? '', id: e.update_id });
+export function histCompare(a, b) {
+  return a.d - b.d || b.s.localeCompare(a.s) || b.t.localeCompare(a.t) || a.id.localeCompare(b.id);
+}
+
+// from/to: YYYY, YYYY-MM or YYYY-MM-DD on source publication dates (history only). A milestone is in the window when
+// one of its source dates overlaps it; partial when none lies wholly inside. Undated milestones are only in an
+// unbounded window.
+export function windowOf({ from, to }, today) {
+  const f = str(from);
+  const t = str(to);
+  const pf = f ? sourcePeriod(f) : null;
+  const pt = t ? sourcePeriod(t) : null;
+  if ((f && (!pf || !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(f))) || (t && (!pt || !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(t)))) fail('invalid_window', 'from and to are YYYY, YYYY-MM or YYYY-MM-DD');
+  if (pf && pt && pf.start > pt.end) fail('invalid_window', 'from is after to');
+  return { basis: 'source_publication_date', from: f || null, to: t || null, lo: pf?.start ?? null, hi: pt?.end ?? null, as_of: today };
+}
+export function inWindow(entry, w) {
+  if (!w.lo && !w.hi) return 'in';
+  const lo = w.lo ?? '0000-01-01';
+  const hi = w.hi ?? '9999-12-31';
+  const periods = entry.source_periods ?? [];
+  if (periods.some((p) => p.start >= lo && p.end <= hi)) return 'in';
+  if (periods.some((p) => p.end >= lo && p.start <= hi)) return 'partial';
+  return null;
+}
+
+const enc = (obj) => btoa(JSON.stringify(obj)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const dec = (s) => {
+  if (typeof s !== 'string' || s.length > 600 || !/^[A-Za-z0-9_-]+$/.test(s)) return null;
+  try { return JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; }
+};
+export const encodeCursor = enc;
+// A cursor belongs to one list revision, one view and one window; anything else is refused, so a page never mixes two
+// matching rules.
+export function decodeCursor(raw, { view, revision, window }) {
+  if (raw === undefined || raw === null || raw === '') return null;
+  const c = dec(raw);
+  if (!c || c.v !== view || (view === 'history' && (c.f !== window.from || c.t !== window.to))) fail('invalid_cursor', 'The cursor does not belong to this view and window; start again without a cursor.');
+  if (c.r !== revision) fail('watchlist_changed', 'The watchlist criteria changed since this page; start again without a cursor.', 409);
+  return c;
+}
+
+// Review tokens: "wr1.<revision>.<seq>". Issued only by a since_review page (the sequence of its last item).
+export const reviewToken = (revision, seq) => `wr1.${revision}.${seq}`;
+export function parseReviewToken(raw) {
+  const m = /^wr1\.(\d{1,9})\.(\d{1,12})$/.exec(typeof raw === 'string' ? raw : '');
+  if (!m) fail('invalid_review_token', 'review_token is the value returned by a since_review page');
+  return { revision: Number(m[1]), seq: Number(m[2]) };
+}
+
+export function pageLimit(raw) {
+  const { min, max, fallback } = LIMITS.page;
+  if (raw === undefined || raw === null || raw === '') return fallback;
+  const n = typeof raw === 'number' ? raw : /^\d+$/.test(String(raw)) ? Number(raw) : NaN;
+  if (!Number.isInteger(n) || n < min || n > max) fail('invalid_limit', `limit is an integer from ${min} to ${max}`);
+  return n;
+}
+
+// ---- The summary ------------------------------------------------------------------------------------------------------
+
+// matched: matchEntries output. seqOf: Map update_id -> ledger sequence (product updates only). watchlist: the stored
+// list ({ revision, reviewed_seq, ... }). Returns the response body without the watchlist header.
+export function summarise({ matched, seqOf, watchlist, scope, view, window, limit, cursor, today }) {
+  const reviewed = Number(watchlist.reviewed_seq ?? 0);
+  const unread = matched.filter((m) => seqOf.has(m.entry.update_id) && seqOf.get(m.entry.update_id) > reviewed)
+    .map((m) => ({ ...m, seq: seqOf.get(m.entry.update_id) }))
+    .sort((a, b) => a.seq - b.seq);
+  let items = [];
+  let next = null;
+  let token = null;
+  let total;
+  if (view === 'since_review') {
+    total = unread.length;
+    const after = cursor ? Number(cursor.s) : 0;
+    const rest = unread.filter((m) => m.seq > after);
+    const page = rest.slice(0, limit);
+    items = page.map((m) => itemOf(m, { scope, seq: m.seq, reviewedSeq: reviewed }));
+    if (page.length) token = reviewToken(watchlist.revision, page.at(-1).seq);
+    if (rest.length > limit) next = encodeCursor({ v: view, r: watchlist.revision, s: page.at(-1).seq });
+  } else {
+    const inside = matched.map((m) => ({ ...m, w: inWindow(m.entry, window), k: histKey(m.entry) })).filter((m) => m.w).sort((a, b) => histCompare(a.k, b.k));
+    total = inside.length;
+    const rest = cursor ? inside.filter((m) => histCompare(m.k, cursor.k) > 0) : inside;
+    const page = rest.slice(0, limit);
+    items = page.map((m) => ({ ...itemOf(m, { scope, seq: seqOf.get(m.entry.update_id) ?? null, reviewedSeq: reviewed }), ...(m.w === 'partial' ? { window_match: 'partial' } : {}) }));
+    if (rest.length > limit) next = encodeCursor({ v: view, r: watchlist.revision, f: window.from, t: window.to, k: page.at(-1).k });
+  }
+  const span = window.from || window.to ? `source dates ${window.from ?? 'from the earliest'} to ${window.to ?? today}` : `all source dates up to ${today}`;
+  const empty = view === 'since_review'
+    ? `No matching published changes since your last review (as of ${today}). Earlier matching changes are in the history view.`
+    : `No matching published changes in this window (${span}). This covers reviewed Deployments case histories only; it does not mean nothing happened in the industry.`;
+  return {
+    view,
+    scope,
+    window: view === 'history' ? { basis: window.basis, from: window.from, to: window.to, as_of: today } : { basis: 'review_ledger', as_of: today },
+    counts: { matched: matched.length, since_review: unread.length, in_view: total },
+    items,
+    next_cursor: next,
+    review_token: view === 'since_review' ? token : null,
+    review_token_note: view === 'since_review'
+      ? 'Marking reviewed with this token covers the items of this page and earlier pages only. Changes that arrive later, or that are on later pages, stay unread.'
+      : 'History pages do not mark anything reviewed. Use the since_review view to review new changes.',
+    ...(items.length ? {} : { empty_message: empty }),
+  };
+}
