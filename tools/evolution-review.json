@@ -159,6 +159,11 @@
         "id": "CMP-TAC-010",
         "excerpt": "SP version later (exact year Not available)",
         "reason": "The recorded year is the original BioTac's; the SP version is undated."
+      },
+      {
+        "id": "CMP-TAC-021",
+        "excerpt": "Not available",
+        "reason": "No product year recorded."
       }
     ]
   },

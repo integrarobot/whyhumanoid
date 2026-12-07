@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 84,
-   "source_rows_total": 84,
-   "preview_entries": 84,
-   "preview_source_rows": 83,
+   "entries_total": 122,
+   "source_rows_total": 122,
+   "preview_entries": 122,
+   "preview_source_rows": 121,
    "fields": [
     "name",
     "group",
@@ -628,6 +628,54 @@
       "CMP-CMU-018"
      ],
      "snapshot": null
+    },
+    {
+     "ids": [
+      "CMP-CMU-005",
+      "CMP-CMU-006",
+      "CMP-CMU-007",
+      "CMP-CMU-008",
+      "CMP-CMU-009",
+      "CMP-CMU-010",
+      "CMP-CTL-002",
+      "CMP-CMU-011",
+      "CMP-VIS-010",
+      "CMP-VIS-011",
+      "CMP-VIS-012",
+      "CMP-VIS-013",
+      "CMP-VIS-014",
+      "CMP-VIS-015",
+      "CMP-TAC-021",
+      "CMP-ACT-006",
+      "CMP-DRV-004",
+      "CMP-RED-005",
+      "CMP-HND-007",
+      "CMP-HND-008",
+      "CMP-GRP-007",
+      "CMP-PWR-013",
+      "CMP-PWR-014",
+      "CMP-PWR-015",
+      "CMP-PWR-016",
+      "CMP-CTL-003",
+      "CMP-PWR-017",
+      "CMP-VIS-016"
+     ],
+     "snapshot": "2026-12-07T06:19:00Z"
+    },
+    {
+     "ids": [
+      "CMP-MAT-001",
+      "CMP-MAT-002",
+      "CMP-MAT-003",
+      "CMP-THM-001",
+      "CMP-MAT-004",
+      "CMP-MAT-005",
+      "CMP-MAT-006",
+      "CMP-MAT-007",
+      "CMP-MAT-008",
+      "CMP-MAT-009"
+     ],
+     "snapshot": "2026-12-07T06:36:00Z"
     }
    ],
    "public": "all"
@@ -692,12 +740,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-04T12:29:00Z",
+   "snapshot": "2026-12-07T06:19:00Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 566,
+   "entries_total": 572,
    "source_rows_total": 488,
-   "preview_entries": 566,
+   "preview_entries": 572,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -716,12 +764,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 78
+    "other_robot": 84
    },
    "reconciliation": {
-    "source_entries": 566,
-    "rows": 566,
-    "entries": 566,
+    "source_entries": 572,
+    "rows": 572,
+    "entries": 572,
     "excluded": [],
     "merged": [],
     "memberships": [],

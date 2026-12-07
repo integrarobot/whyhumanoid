@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261207-0822-nvidia-robotics-hub",
+  "tarea": "Publicar la ficha NVIDIA de robótica y ampliar el catálogo de cómputo.",
+  "origen": "Javier",
+  "fecha": "2026-12-07T08:22:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "35 altas: siete productos físicos, 22 recursos de software, cuatro recursos de datos, PhysX y RoboLab-120. Clasificación de cómputo de cuatro productos existentes.",
+    "Ficha NVIDIA con cinco capas técnicas, 19 fuentes principales, 69 ediciones pertinentes de Integrarobot y acceso destacado en Companies."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha NVIDIA",
+      "url": "https://whyhumanoid.com/companies/nvidia/"
+    },
+    {
+      "etiqueta": "Catálogo de cómputo",
+      "url": "https://whyhumanoid.com/components/?fam=compute_module#catalogue"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/640"
+    }
+  ],
+  "despliegue": [
+    "PR640 fusionado en 6e6e55285e150df64cf3ec98819d0f189ebc58dd; CI47768855268 y Pages47770635903 correctos.",
+    "Cuatro importaciones acotadas correctas, sin bajas. Lector de software171f1d24-b763-46bf-8a16-c61d4fea5103, configuración y secretos conservados."
+  ],
+  "verificaciones": [
+    "Maestro: 912 celdas nuevas y cuatro especificaciones releídas sin diferencias; tras el encabezado concurrente se revalida el bloque de software.",
+    "603 pruebas de servidor y pruebas dirigidas correctas. Producción a 320, 390, 768 y 1440 píxeles sin desbordamiento; filtros de cómputo correctos.",
+    "Ocho archivos públicos iguales a la versión revisada, salvo cuatro metadatos de búsqueda añadidos por Cloudflare al HTML. HTTP y MCP: once productos, 22 recursos de software y cuatro atlas comprobados.",
+    "Conservados 2717 resultados de benchmarks, 66 métricas de datos y el producto histórico CMP-TAC-005."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las fuentes y señales de revisión de la ficha con futuras novedades."
+}

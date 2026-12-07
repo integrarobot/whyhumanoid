@@ -206,3 +206,31 @@ test('export downloads the selected engine plan as JSON with current scene and r
   assert.deepEqual(h.revocations, ['blob:task-engine-test']);
   h.close();
 });
+
+test('Unity and Unreal have explicit provider-only configuration plans, never the generic fallback or a hosted runtime', () => {
+  for (const slug of ['unity-robotics', 'unreal-engine']) {
+    const r = atlas.simulators.find((x) => x.slug === slug);
+    assert.ok(r, `${slug} is in the published-source atlas`);
+    assert.deepEqual(r.availability, { mode: 'Provider access', path: null }, `${slug}: provider access only, no page of ours runs it`);
+    assert.ok(Object.hasOwn(engineWorkflows, slug), `${slug} has an explicit workflow`);
+    const w = engineWorkflows[slug];
+    assert.notEqual(w.focus, 'Provider task configuration', `${slug} does not use the generic fallback`);
+    assert.ok(w.steps.length >= 2);
+    for (const [, , options] of w.fields) assert.ok(Array.isArray(options) && options.length >= 1, `${slug}: every option list is explicit`);
+    assert.ok(!('route' in w), `${slug}: no in-browser route`);
+  }
+  assert.match(engineWorkflows['unity-robotics'].format, /^Unity project/u);
+  assert.match(engineWorkflows['unreal-engine'].format, /^Unreal Engine project/u);
+  // One definition per engine (merge of PR 640): a repeated key would silently replace the reviewed plan.
+  const source = readFileSync(new URL('../simulators/assets/task-engine-config.js', import.meta.url), 'utf8');
+  for (const slug of ['unity-robotics', 'unreal-engine', 'physx']) assert.equal(source.match(new RegExp(`^\\s*'?${slug}'?: \\{`, 'gmu'))?.length, 1, `${slug} is defined once`);
+  const dom = new JSDOM(rendered());
+  for (const slug of ['unity-robotics', 'unreal-engine']) {
+    const button = dom.window.document.querySelector(`[data-task-engine="${slug}"]`);
+    assert.ok(button, `${slug} is selectable`);
+    const panel = dom.window.document.querySelector(`[data-engine-panel="${slug}"]`);
+    assert.match(panel.textContent, /runtime for this task is not connected here/u);
+    assert.doesNotMatch(panel.textContent, /Run the task here|recorded task runs/iu);
+  }
+  dom.window.close();
+});
