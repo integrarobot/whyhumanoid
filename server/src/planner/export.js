@@ -32,7 +32,7 @@ export async function exportJson(db, row, now, config = null) {
 
 // Acceptance-trial drafts (WH-EVAL3): the owner's fields and the frozen evidence reference as stored. The reference status
 // against the current published Atlas is checked by the acceptance-trial export (/acceptance-trials.json), not here.
-const TRIALS_NOTE = 'Acceptance-trial drafts with the evidence reference frozen when each draft started. A draft never accepts or validates a task; the current status of each reference is in the acceptance-trial export.';
+const TRIALS_NOTE = 'Acceptance-trial drafts with the evidence reference and task context as frozen (when each draft started, or when a task change was acknowledged). Current statuses are not computed here: the acceptance-trial export reports whether each reference and task is unchanged, changed, withdrawn or removed. A draft never accepts or validates a task.';
 async function frozenAcceptanceTrials(db, caseId) {
   let rows;
   try { rows = (await db.prepare('SELECT * FROM planner_acceptance_trials WHERE case_id = ? AND deleted_at IS NULL ORDER BY created_at, rowid').bind(caseId).all()).results ?? []; } catch (e) {

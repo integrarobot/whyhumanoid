@@ -100,10 +100,12 @@ additive, dry run first, TEST before production); without the table the routes a
 
 - HTTP: `GET`/`POST /v1/planner/cases/<case>/acceptance-trials`, `POST …/<pat_id>` (edit), `POST …/<pat_id>/delete`,
   private export `GET …/acceptance-trials.json` (no-store). The full case export `export.json` carries the drafts with
-  their frozen reference.
+  their frozen reference and task context, without current statuses.
 - MCP (`/mcp` and `/mcp/planner`): `get_acceptance_trial_drafts`; with write access `create_acceptance_trial_draft`,
   `update_acceptance_trial_draft` (with `acknowledge_task_change`), `delete_acceptance_trial_draft`. Same service as HTTP.
-- The draft export and the full case export carry every field, the frozen evidence and task context, and both statuses.
+- The dedicated draft export (`/acceptance-trials.json`) carries every field, the frozen evidence and task context, and
+  both current statuses (evidence and task), computed at download. The full case export (`export.json`) carries every
+  field and the frozen evidence and task context only, as recorded; it does not compute current statuses and says so.
 - App: the Planner tab "Acceptance trials" (`#planner/<case>/acceptance`); the public link from each configured result
   is `/app/#planner/acceptance/<result_id>` (only the public id; nothing private in any URL), which chooses a case.
 - Tests: `server/test/planner-acceptance.test.js`; browser: `node tools/verify-acceptance.mjs` (set `WH_CHROMIUM` to
