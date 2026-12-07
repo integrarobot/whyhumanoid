@@ -366,14 +366,14 @@
 </div>
 <div data-engine-panel="unity-robotics" hidden>
 <p>Adds robot import, simulated sensors and ROS messaging workflows to Unity. <a href="https://github.com/Unity-Technologies/Unity-Robotics-Hub">[source]</a></p>
-<ol class="task-engine-steps"><li>Read the simulator profile and confirm the task and robot are supported.</li><li>Build and validate a model before interpreting a task outcome.</li></ol>
+<ol class="task-engine-steps"><li>Specify the exact Unity and Simulation Pro package versions, then import a supported URDF robot model.</li><li>Configure the simulated sensors and the ROS interfaces the task needs; ROS setup is separate.</li><li>Validate contacts and the controller separately: a rendered scene or an imported robot is not a validated physical model.</li></ol>
 <p><strong>This task is a configuration plan for Unity Robotics / Simulation Pro.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
 
 <p class="task-engine-links"><a href="/simulators/unity-robotics/">Full profile, requirements and licences</a></p>
 </div>
 <div data-engine-panel="unreal-engine" hidden>
 <p>Provides rendering, physics and environment tooling used in robotics simulation platforms. <a href="https://www.unrealengine.com/spotlights/ue5-is-becoming-the-platform-of-choice-for-robotics-simulation">[source]</a></p>
-<ol class="task-engine-steps"><li>Read the simulator profile and confirm the task and robot are supported.</li><li>Build and validate a model before interpreting a task outcome.</li></ol>
+<ol class="task-engine-steps"><li>Check the exact robot model, integration plugin and engine version before building the project.</li><li>Add physics, control and sensing through a separate, task-specific integration and validate it.</li><li>Rendering quality does not validate robot dynamics or transfer to a real robot.</li></ol>
 <p><strong>This task is a configuration plan for Unreal Engine for robotics simulation.</strong> A runtime for this task is not connected here. Change the task parameters above, choose the workflow below and export a plan to implement in its own environment.</p>
 
 <p class="task-engine-links"><a href="/simulators/unreal-engine/">Full profile, requirements and licences</a></p>
