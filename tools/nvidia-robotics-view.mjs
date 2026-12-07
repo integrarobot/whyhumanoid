@@ -3,6 +3,14 @@ const ROOT = new URL('../', import.meta.url);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const https = u => { try { const x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password && !/^(docs|drive)\.google\.com$/.test(x.hostname); } catch { return false; } };
 export const nvidiaCompany = c => c.path === '/companies/nvidia/';
+// Short entry points into the same sourced research map, without treating platform availability as deployment.
+export function nvidiaKeyFacts() {
+  return [
+    ['Role in robotics', 'Computing, simulation and robot-learning platforms <a href="#nv-source-robotics">Source ↓</a>'],
+    ['Main robotics platforms', '<a href="#nv-hardware">Jetson</a> · <a href="#nv-software">Isaac, GR00T and Cosmos</a>'],
+    ['Robotics research reviewed', `<a href="#nv-sources">${esc(loadNvidiaRobotics().reviewed_at)} · sources and review scope</a>`],
+  ];
+}
 const ICONS = {
   capture: '<rect x="3" y="9" width="26" height="19" rx="4"/><path d="m9 9 2-5h10l2 5M24 13h.01"/><circle cx="16" cy="18.5" r="5.5"/>',
   models: '<circle cx="16" cy="6" r="3"/><circle cx="7" cy="16" r="3"/><circle cx="25" cy="16" r="3"/><circle cx="16" cy="26" r="3"/><path d="m14 8-5 5m9-5 5 5M9 19l5 5m9-5-5 5M10 16h12"/>',

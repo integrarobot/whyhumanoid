@@ -3,7 +3,7 @@ import { teslaCompany, loadTeslaRobotics, renderTeslaRobotics, teslaResearchFeat
 import { companyDocs } from '../server/src/search/index.js';
 import { norm } from '../server/src/search/normalize.js';
 import { tagLabel, tagsFor } from '../server/src/search/vocabulary.js';
-import { nvidiaCompany, loadNvidiaRobotics, renderNvidiaRobotics, nvidiaResearchFeature } from './nvidia-robotics-view.mjs';
+import { nvidiaCompany, loadNvidiaRobotics, renderNvidiaRobotics, nvidiaResearchFeature, nvidiaKeyFacts } from './nvidia-robotics-view.mjs';
 import { renderProgrammes } from './deployment-programs-view.mjs';
 import { readProgrammes } from './deployment-programs.mjs';
 import { communityBody } from './community-view.mjs';
@@ -280,6 +280,7 @@ export function publicModel(registry = readRegistry(), opts = {}) {
       companies.push(c);
       remember(c);
     } else if (h && !c.hosts.includes(h)) { c.hosts.push(h); byHost.set(h, c); }
+    if (/^https?:\/\//.test(url ?? '')) (c.companyUrls ??= []).push(url);
     return c;
   };
   const stocks = englishRows('stocks', read('data/preview/stocks.json').rows);
@@ -656,19 +657,39 @@ function publicRobotMarkdown(rb, model) {
 }
 
 // ---------- company page ----------
-// Company facts come from its robots' catalogue rows; when they differ between robots, each value names its robot.
-function companyFacts(c) {
+// Reuse the company's public records across categories. Preserve differing robot values and provider qualifiers.
+export function companyFacts(c) {
   const out = [];
   for (const [l, f] of COMPANY_FIELDS) {
     // A listed company's page leaves out a bare-number valuation: its market data comes from the provider widgets.
     const bare = (v) => f === 'Valuation' && BARE_AMOUNT.test(String(v)) && /\d/.test(String(v));
-    const vals = c.robotList.map((rb) => [rb, rb.record[f]]).filter(([, v]) => nz(v) && !(c.listings?.length && bare(v)));
+    const vals = c.robotList.map((rb) => [rb, rb.record[f]]).filter(([, v]) => known(v) && !(c.listings?.length && bare(v)));
     const distinct = [...new Set(vals.map(([, v]) => v))];
     if (!vals.length) continue;
     const show = (v) => (f === 'Valuation' ? fundingValue(v) : text(v));
     out.push([l, distinct.length === 1 ? show(distinct[0]) : vals.map(([rb, v]) => `${show(v)} <span class="dim">(row for ${esc(rb.name)})</span>`).join('<br>')]);
   }
-  return out;
+  const listings = c.listings ?? [];
+  const countries = [...new Set(listings.map((l) => l.country).filter(known))];
+  if (!out.some(([label]) => label === 'Company country') && !c.countries?.length && countries.length) out.push(['Company country', esc(countries.join('; '))]);
+  if (listings.length) {
+    out.push(['Stock listing', listings.filter((l) => known(l.ticker) || known(l.exchange)).map((l) => esc([l.ticker, l.exchange].filter(known).join(' · '))).join('<br>')]);
+    const segments = [...new Set(listings.map((l) => DESK_INDEX.byKey.get(l.gf_symbol)?.segment).filter(known))];
+    if (segments.length) out.push(['Business segment', esc(segments.join('; '))]);
+  }
+  if (c.integrator) {
+    for (const [label, field] of [['Provider roles as stated', 'roles'], ['Location as stated', 'evidenced_location'], ['Stated service coverage', 'service_coverage']]) {
+      const value = c.integrator.fields[field];
+      if (known(value) && !c.integrator.unknown?.includes(field)) out.push([label, `${text(value)} <a href="#integrator">Profile and limitations ↓</a>`]);
+    }
+  }
+  if (c.components?.length) {
+    const roles = [...new Set(c.components.map((r) => r.role).filter(known))];
+    out.push(['Component catalogue', `<a href="#components">${c.components.length} linked product${c.components.length === 1 ? '' : 's'}</a>${roles.length ? ` · roles as recorded: ${esc(roles.join('; '))}` : ''}`]);
+  }
+  if (c.orMaker?.models.length) out.push(['Other robot models', esc(c.orMaker.models.join('; '))]);
+  if (nvidiaCompany(c)) out.push(...nvidiaKeyFacts());
+  return out.filter(([, value]) => nz(value));
 }
 function companySummary(c) {
   const parts = [];
@@ -693,8 +714,8 @@ function companySummary(c) {
   if (!parts.length) parts.push(`${c.name} is in the Why Humanoid? database.`);
   return parts.join(' ');
 }
-// Key facts with their links. An integrator page whose company has no other public facts skips the empty section.
-const keyFacts = (pairs, links, skipEmpty = false) => (pairs.length || links.length || !skipEmpty ? `<section><h2>Key facts</h2>${pairs.length || !skipEmpty ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
+// Never publish an empty summary or definition list, including companies without a humanoid catalogue row.
+export const keyFacts = (pairs, links) => (pairs.length || links.length ? `<section><h2>Key facts</h2>${pairs.length ? kv(pairs) : ''}${links.length ? `<p class="links">${links.join(' ')}</p>` : ''}</section>` : '');
 function companyPage(c, model) {
   const summary = teslaCompany(c) ? loadTeslaRobotics().summary : nvidiaCompany(c) ? loadNvidiaRobotics().summary : companySummary(c);
   const manufacturingHtml = renderManufacturing(c, readManufacturing(), { maker: c.robotList.length > 0 || Boolean(c.orMaker) });
@@ -704,11 +725,14 @@ function companyPage(c, model) {
   const news = model.news?.byCompany.get(c.path) ?? [];
   const facts = companyFacts(c);
   const link = (f) => [...new Set(c.robotList.map((rb) => rb.record[f]).filter((u) => /^https?:\/\//.test(u ?? '')))];
-  const links = [...LINK_FIELDS.flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`))), ...(c.orMaker ? [ext(c.orMaker.url, 'Website ↗')] : []), ...(c.manufacturingIdentity ? [ext(c.manufacturingIdentity.company_url, 'Website ↗')] : [])];
+  const websites = [...new Set([...link('Web'), ...(c.listings ?? []).map(l => l.url), c.integrator?.url, c.orMaker?.url, c.manufacturingIdentity?.company_url].filter((u) => /^https?:\/\//.test(u ?? '')))];
+  const resource = !websites.length ? c.companyUrls?.[0] : null;
+  const links = [...LINK_FIELDS.filter(([, f]) => f !== 'Web').flatMap(([l, f]) => link(f).map((u) => ext(u, `${l} ↗`))), ...websites.map((u) => ext(u, 'Website ↗')), ...(resource ? [ext(resource, new URL(resource).pathname === '/' ? 'Website ↗' : 'Company resource ↗')] : [])];
   // Robots in its records, from the projection: each with its statuses as recorded, never as robots "in use".
   const used = (c.as_organisation?.counterparts ?? []).filter((x) => x.robot !== null && x.robot !== undefined && model.robotById.get(x.robot));
   const e = c.entity;
   const sources = [...new Set([
+    ...(c.companyUrls ?? []),
     ...readManufacturing().claims.filter((f) => f.company_id === c.id && f.company_path === c.path).map((f) => f.source_url),
     ...c.robotList.flatMap((rb) => rb.facet.chk.urls),
     ...[...c.asOrg, ...c.asMaker].map((r) => firstUrl(r.source_url)).filter(Boolean),
@@ -737,7 +761,7 @@ ${keyFacts([
     ...(c.countries?.length && !c.robotList.length ? [['Country as recorded', esc(c.countries.join(', '))]] : []),
     ...facts,
     ...(e ? [['Identity record', `${esc(e.canonical_name || c.name)}${nz(e.entity_type) ? ` · ${esc(human(e.entity_type))}` : ''}${nz(e.reviewed_at) ? ` · reviewed ${esc(e.reviewed_at)}` : ''}`]] : []),
-  ], links, Boolean(c.integrator))}
+  ], [...links, ...(sources.length ? ['<a href="#company-sources">Sources ↓</a>'] : [])])}
 </div></div>
 ${teslaCompany(c) ? renderTeslaRobotics() : ''}${nvidiaCompany(c) ? renderNvidiaRobotics(model) : ''}${manufacturingHtml ? `${manufacturingHtml}\n` : ''}${renderCompanyNews(c, news)}
 ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); return `<section><h2>Listing</h2>${kv([
@@ -748,14 +772,14 @@ ${(c.listings || []).map((l) => { const x = DESK_INDEX.byKey.get(l.gf_symbol); r
     ...(nz(l.url) ? [['Website', ext(l.url)]] : []),
   ])}<p class="key">From the Investment category (listed companies, snapshot ${esc(String(model.previewSnapshot).slice(0, 10))}). The business description is our research note, translated into English; the theses below are publishers' opinions; deployment records are claims from public sources, with those sources.</p></section>
 ${x ? `${renderListingResearch(l, x, DESK_INDEX.thesesOf(l.gf_symbol), { apiOrigin: API_ORIGIN, snapshot: model.previewSnapshot, chartAtTop: l === top, exposure: EXPOSURE_INDEX.of(l.gf_symbol).length, etf: etfProfileKey(l.gf_symbol) })}\n${renderTheses(l.name, DESK_INDEX.thesesOf(l.gf_symbol), DESK)}` : ''}`; }).join('\n')}
-${exposureSection(c)}${etfSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
+${exposureSection(c)}${etfSection(c)}${c.listings?.some((l) => l.gf_symbol === 'NASDAQ:AGLT') ? renderAgilityThesisSample() + '\n' : ''}${c.listings?.length ? `<p class="cta"><a href="/investment/#investment-thesis">Explore the investment thesis service</a></p>\n` : ''}${c.components?.length ? `<section id="components"><h2>Components</h2><ul class="links">${c.components.map((r) => `<li><a href="/components/${esc(r.id.toLowerCase())}/">${esc(r.name)}</a> <span class="dim">${esc(r.role)}${r.software ? ' · related software' : ''}</span></li>`).join('')}</ul><p class="key">Public products of the <a href="/components/">Components</a> category, with the role their record states${c.directoryOnly ? '; the database records this name, not a legal name' : ''}.</p></section>` : ''}
 ${c.integrator ? renderIntegratorProfile(c.integrator, model.integrators, { ...integratorLinks(model), assessmentHtml: renderProfileAssessment(assessmentsCache ??= readAssessments(), c.integrator.id) }) : ''}${renderNamedBy(model.integrators.providers.filter((p) => p.links.makers.some((m) => model.companyByName(m) === c)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name its robots', intro: `Providers in the Integrators category whose platform cell names ${c.name} robots.` })}
 ${c.robotList.length ? `<section><h2>Robots</h2><ul class="cards">${c.robotList.map((rb) => `<li><a href="${rb.path}"><b>${esc(rb.name)}</b></a><span>${esc(robotSummary(rb))}</span></li>`).join('')}</ul></section>` : ''}${makerModels ? `\n${makerModels}` : ''}
 <section id="deployment-records"><h2>Deployment records</h2>${c.directoryOnly ? '<p>No deployment record is linked to this company page. Records are linked to a company by the organisation identifier in our research or by the maker\'s name as recorded, so a record that names it differently is not linked here.</p>' : c.as_organisation || c.as_maker ? `${c.as_organisation ? summaryHtml(c.as_organisation, model, { head: `As organisation: ${c.as_organisation.records} record${c.as_organisation.records === 1 ? '' : 's'}.`, otherLabel: 'Maker' }) : ''}${c.as_maker ? summaryHtml(c.as_maker, model, { head: `As maker: ${c.as_maker.records} record${c.as_maker.records === 1 ? '' : 's'}.`, otherLabel: 'Organisation' }) : ''}${RECORDS_NOTE}` : '<p>No deployment record in the database names this company. The database records only deployments with a public source reviewed by Integrarobot, so this is not evidence that it has none.</p>'}</section>
 ${evidenceHtml(c.evidence)}
 ${casesHtml(c.cases ?? [], model.caseLinks, { heading: 'Deployment cases that name this company' })}
 ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta"><a href="${APP}#company/${encodeURIComponent(c.id)}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
-<section><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
+<section id="company-sources"><h2>Sources</h2>${sources.length ? `<ul class="sources">${sources.map((u) => `<li>${ext(u, u)}</li>`).join('')}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 <p class="meta">Only what the public data say: the free Humanoids catalogue (snapshot ${esc(model.snapshot)}), the public summary of every deployment case (snapshot ${esc(model.projSnapshot)}), the public identity register and the free Investment and Integrators categories${c.integrator ? ` (Integrators snapshot ${esc(String(model.integrators.snapshot ?? '').slice(0, 10))})` : ''}.${readManufacturing().claims.some((f) => f.company_id === c.id && f.company_path === c.path) ? ' Manufacturing evidence is separately sourced and dated above.' : teslaCompany(c) ? ' The Tesla robotics research map is separately sourced and dated above.' : nvidiaCompany(c) ? ' The NVIDIA robotics research map is separately sourced and dated above.' : ' No corporate data is added.'}</p>
 </article>`;
   return page({ head: `${(nvidiaCompany(c) || teslaCompany(c)) ? `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` : ''}${manufacturingHtml ? manufacturingHead() : ''}${news.length ? `<link rel="stylesheet" href="/assets/editorial.css?v=${assetVersion('assets/editorial.css')}">\n<link rel="stylesheet" href="/assets/company-news.css?v=${assetVersion('assets/company-news.css')}">\n` : ''}${c.integrator ? `<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n` : ''}${c.listings?.length ? investmentHead() : ''}${c.listings?.some((l) => Object.hasOwn(ETF_PROFILES.profile_weights, l.gf_symbol)) ? etfHead() : ''}${companySafetyHtml(safetySnapshot(), c.path) ? safetyHead() : ''}${makerModels ? orHead() : ''}`, tail: c.listings?.length ? investmentTail(true) : '', title: teslaCompany(c) ? 'Tesla in robotics: Optimus, learning, manufacturing and evidence · Why Humanoid?' : nvidiaCompany(c) ? 'NVIDIA in robotics: hardware, models, simulation and evidence · Why Humanoid?' : `${c.name}: ${c.robotList.length ? (makerModels ? 'humanoid and other robots, facts and sources' : 'humanoid robots, facts and sources') : makerModels ? 'robots, facts and sources' : c.integrator ? 'integrator profile, services and sources' : c.directoryOnly ? 'company facts and sources' : 'robot deployment records'} · Why Humanoid?`, description: clip(`${summary}${makerModelCount ? ` Also lists ${makerModelCount} other robot model${makerModelCount === 1 ? '' : 's'} from Other Robots.` : ''} Public facts and sources.`), path: c.path, body, type: 'article' });

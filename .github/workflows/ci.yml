@@ -119,8 +119,8 @@ jobs:
         run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-robot-history.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
       - name: NVIDIA and Tesla research maps, public links and source scope
         run: node --no-warnings --test tools/test-nvidia-robotics.mjs tools/test-tesla-robotics.mjs
-      - name: Company search leads to the current public profiles, including names and tickers
-        run: node --no-warnings --test tools/test-company-search.mjs
+      - name: Company search and populated key facts across the public profiles
+        run: node --no-warnings --test tools/test-company-search.mjs tools/test-company-key-facts.mjs
       - name: Deployment Scope source links (HTTP label, escaping) in the rendered app
         run: node --no-warnings --test tools/test-deployment-scope-source.mjs
       - name: API tests
