@@ -1,0 +1,15 @@
+# Operational scope source review, 7 December 2026
+
+This review covers the 170 existing cases and their 290 evidence records. The native optional Deployment Scope table contains 1,362 rows, retaining the original 16 rows and their identifiers and adding 1,346. The storage and access rules remain those of [the scope contract](scope-contract.md).
+
+Each case has source-attributed entries or explicit unknowns for inputs, preparation, the robot subtask, output checking, exceptions, supervision, recovery and maintenance. One additional preparation statement and one other statement preserve the reviewed evidence. Every row cites evidence records from that same case and the exact source URL of at least one of those records.
+
+The final responsibility counts are 1,196 unknown, 136 robot, 23 human and seven shared. These count statements in the available accounts, not verified autonomous tasks, automation shares or completeness. In 39 cases the selected evidence does not establish a sufficiently concrete robot subtask. Unknown does not mean that people are absent. Plans, pilots, manufacturer claims and aggregate fleet results retain their original scope and qualifications.
+
+The review boundary is the case-specific extracts retained in the catalogue and available source passages. Some originals could not be retrieved completely; this is neither a complete audit of every original publication nor independent physical validation. Source locators, attribution, conditions, limitations and the review date travel with each row. A capability to stop or take over does not by itself establish an error-recovery protocol or an observed intervention rate.
+
+Fourteen incomplete source references were identified and restored while retaining the historical notes. Their original operational and verification statuses are unchanged. Restoring source dates changes derived latest-source groupings: 164 cases have dated sources, 17 have the latest reported in-operation status and 28 have manufacturer-declared operation. This is a recalculation from existing claims with recovered metadata, not new operation.
+
+Planner uses the selected case, task and option. Reviewed unknown responsibilities remain `not_established`; missing scope stays distinct as `not_documented`. A changed evidence scope invalidates a saved comparison with `evidence_changed`. A comparison never validates project requirements and creates questions or pilot tests only after explicit owner confirmation. The economics flow remains based on the project's stated observations and assumptions.
+
+The full scope table stays subscriber-only and is not statically exported. The public projection contains only the existing public allowlist. Public HTTP citations retain their exact recorded address and carry the Source (HTTP) label; this does not change the HTTPS-only rule for project work-scope URLs. Native data, subscriber field-parity results and fictional test projects stay outside Git. Live publication and verification receipts are recorded in the separate delivery close after production checks.
