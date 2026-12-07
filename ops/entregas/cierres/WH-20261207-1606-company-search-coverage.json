@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261207-1606-company-search-coverage",
+  "tarea": "Comprobar que cualquier empresa aparece primero mediante su ficha principal de Companies en la búsqueda general",
+  "origen": "Javier, petición en este chat",
+  "fecha": "2026-12-07T16:06:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Corregidos cinco fallos reales: nombres de Investment de Hexagon, Dobot, Geek+ y XPENG ausentes como alias, y ticker DE de Deere eliminado como palabra común.",
+    "El generador incorpora los nombres de Investment ya asociados a cada empresa; el buscador conserva una identidad conocida descartada por completo como palabras comunes. Nueva prueba del catálogo completo en ambos ámbitos de acceso."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Búsqueda de Hexagon",
+      "url": "https://whyhumanoid.com/app/#search?q=Hexagon"
+    },
+    {
+      "etiqueta": "Implementación publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/672"
+    }
+  ],
+  "despliegue": [
+    "PR672, head fbc315ea53361cee3e08aa0dad3821b13036b767, merge 352c80ea87a19580cd08dce23c2703cdbfe100d4. CI47845801277 y Pages47848461201 correctos.",
+    "TEST4808ae92-3ecf-4376-b1dc-e4668a2b5204 y producción6e656313-e4bc-4a36-ba66-e1ef8a054895: mismo bundle 8c4b0042c4943612324ed6ac825c68c662ce8f3beeabd2f96b11c15eca8b43d3, runtime y bindings conservados. Sin importación, migración ni cambios comerciales."
+  ],
+  "verificaciones": [
+    "Las 700 empresas, incluidos alias y nombres y tickers de las 277 cotizadas: 1.007 consultas distintas, todas correctas en TEST y producción. Los cinco fallos se confirmaron antes de corregir. Ticker compartido 6526: ambas fichas de Companies antes de Investment.",
+    "650 pruebas de servidor y 2.014 controles locales para visitantes y suscriptores correctos; filtros explícitos y paginación conservados. Paridad de generadores, datos públicos y CSP correctos.",
+    "36 comprobaciones de navegador en producción a cuatro anchos, siete comparaciones HTTP/MCP idénticas y siete respuestas de servicios idénticas antes y después; detalle de pago anónimo sigue en 401. Snapshot público idéntico al candidato."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes para esta corrección de la búsqueda general.",
+  "corrige": "WH-20261207-1122-company-search-results"
+}
