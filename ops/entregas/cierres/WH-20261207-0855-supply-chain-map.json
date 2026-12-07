@@ -1,0 +1,71 @@
+{
+  "id": "WH-20261207-0855-supply-chain-map",
+  "tarea": "WH-20261207-SUPPLY-CHAIN-MAP: mapa de la cadena de suministro en seis bloques en /components/, con 38 productos físicos nuevos (incluidos materiales e interfaz térmica), cuatro recursos de Software, dos simuladores y seis fabricantes de robots completos en Other Robots",
+  "origen": "Javier (encargo y autorización de publicación) y Codex (revisión independiente, escritura del maestro, despliegue e importaciones)",
+  "fecha": "2026-12-07T08:55:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Components agrupa el catálogo en seis bloques funcionales (Perception & feedback, Hands & manipulation, Motion & transmission, Compute, Energy & power, Materials & thermal interfaces) con iconos de contorno, propósito, recuentos derivados de las filas publicadas, filtros por familia y fabricantes de ejemplo enlazados a sus pasaportes. Function es además un filtro visible del catálogo. El mapa se lee sin JavaScript y se conservan Anatomy, Explore, Catalogue y la comparación.",
+    "Clases aditivas MAT (material) y THM (material de interfaz térmica) por compatibilidad (PR 637), sin cambiar las clases existentes.",
+    "38 registros nuevos de producto físico (28 adiciones previas y diez materiales), cuatro recursos de Software, dos simuladores y seis fabricantes de robots completos en Other Robots: 50 adiciones al alcance auditado. No afirma que cada nombre de la imagen de partida sea nuevo ni proveedor cualificado de humanoides.",
+    "Los fabricantes de ejemplo son ejemplos del catálogo, sin clasificación ni instalación implícita en un humanoide; grados, formas de suministro y límites de cualificación de los materiales quedan explícitos en sus pasaportes.",
+    "Ámbito acotado software-other-robots en el flujo de importación (solo esos dos directorios). Los enlaces de fuente con ampersand conservan su dirección completa.",
+    "Se conservan los 77 IDs de componentes anteriores (incluido el publicado CMP-TAC-005/PX-6AX), los 566 registros previos de Other Robots, el filtro de ubicación del cómputo, el mapa de investigación de NVIDIA y sus cuatro enriquecimientos de especificación revisados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Components (mapa en seis bloques)",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Other Robots",
+      "url": "https://whyhumanoid.com/other-robots/"
+    },
+    {
+      "etiqueta": "PR 638",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/638"
+    },
+    {
+      "etiqueta": "PR 637 (clases MAT y THM)",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/637"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/52a332633cdbe212fd2187324f94fd5723f7010f"
+    },
+    {
+      "etiqueta": "CI de la PR 638",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47771657370"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47773605489"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/47773606621"
+    }
+  ],
+  "despliegue": [
+    "PR 637 (compatibilidad MAT/THM), fusión 7a3902efaff0a0069e4c41e5e92c67f37ff8f651; CI 47762801592 en verde.",
+    "PR 638, cabeza revisada 283a4c9973fde6bdf915171e5e45d4a1c894a68e, CI 47771657370 en verde; fusión 52a332633cdbe212fd2187324f94fd5723f7010f; Pages 47773605489 completado con éxito; CI de main sobre la fusión 47773606621 en verde.",
+    "Components: simulación 47765184919 y aplicación 47765402532, con 38 añadidos, 0 cambiados o retirados y 77 sin cambios.",
+    "Worker compatible reutilizado de la PR 640, sin despliegue duplicado: TEST 5ff8205e-0699-4bf8-adaf-763a2da24006 y producción 171f1d24-b763-46bf-8a16-c61d4fea5103, mismo paquete revisado 68f0d2cda7fb7fa2a57e5e27dd7e6e97c364764c6a8445fb92bacd683d70638c. Se conservaron runtime, assets, bindings, variables y secretos.",
+    "Software: aplicación reutilizada 47770914815, con 26 añadidos (los cuatro de este encargo y 22 de NVIDIA) y 149 sin cambios; los dos simuladores publicados y ningún registro fantasma de cabecera.",
+    "Other Robots: simulación 47773661533 y aplicación 47774541530, con 6 añadidos, 0 retirados, 402 cambios de metadatos de orden (no de contenido) y 164 sin cambios; Software sin cambios adicionales."
+  ],
+  "verificaciones": [
+    "Codex, 07:48:53 UTC: los conjuntos web publicados, la API y el cliente MCP oficial coinciden (122 registros de hardware, 175 pertenencias de Software y 572 entradas de Other Robots), con 25.444 campos comparados. Los 42 perfiles de Software y los 21 simuladores coinciden con sus proyecciones web y MCP. Los 38 componentes nuevos coinciden con 1.634 campos de fuente. Se conservan los 77 IDs originales de componentes, los 566 IDs y campos de cliente originales de Other Robots y los cuatro enriquecimientos de cómputo de NVIDIA.",
+    "Codex: las 50 páginas de detalle generadas responden HTTP 200 con sus enlaces a fuentes primarias, y su contenido revisado coincide con los blobs de git en 283a4c997, salvo las cuatro etiquetas meta para agentes que añade Cloudflare.",
+    "Codex, 07:49:46 UTC: el mapa en vivo pasa a 320, 390, 768 y 1440 px, sin desbordamiento horizontal, con todos los filtros de grupo y familia, borrado, navegación por teclado y comprobación sin JavaScript a 390 px. Recuentos 40 + 16 + 21 + 18 + 17 + 10 = 122. El filtro de ubicación del cómputo se combina con Function y el borrado vuelve a 122.",
+    "Codex, relectura nativa final a las 07:32:32 UTC: 1.828 celdas comparadas con 0 diferencias, incluidas las 38 adiciones de hardware, los cuatro perfiles de Software, los seis fabricantes y los dos simuladores; la celda restaurada de la cabecera de Software se releyó y ya no está pendiente.",
+    "Antes de fusionar: comprobaciones independientes de diseño, teclado, filtros y sin JavaScript a 320, 390, 768 y 1440 px; los 5.246 campos de hardware del candidato coinciden con lo ya publicado en API y MCP; pruebas de Components, importación acotada, Software, Anatomy, normalizador e identidad en verde.",
+    "Límites: los registros son investigación tal como consta en sus fuentes, no hechos verificados de forma independiente; un fabricante de ejemplo no implica instalación en un humanoide ni cualificación como proveedor."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa y fusiona este cierre, confirma su aviso e informa a Javier; Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
