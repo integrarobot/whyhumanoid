@@ -37,10 +37,11 @@
   "verificaciones": [
     "test-answers 20/20 y verify-answers 336/336 en local; build-pages, build-site, check-public, test-csp y check-csp correctos; CI completa en verde.",
     "Revisión técnica independiente de Codex: 26/26 comprobaciones adicionales de navegador y 33 estados de caso iguales al modelo canónico.",
-    "Producción: verify-answers --base https://whyhumanoid.com 336/336 (320, 390, 768 y 1440 px, sin JavaScript, copia de texto y Markdown, fallos del portapapeles, teclado, cambio de día). answers.json y citation.js idénticos a main; el HTML solo difiere en los metadatos de descubrimiento de agentes que añade el borde. Snapshot answers-7b6ced6a59f6."
+    "Producción: verify-answers --base https://whyhumanoid.com 336/336 (320, 390, 768 y 1440 px, sin JavaScript, copia de texto y Markdown, fallos del portapapeles, teclado, cambio de día). answers.json y citation.js idénticos a main; el HTML solo difiere en los metadatos de descubrimiento de agentes que añade el borde. Snapshot answers-7b6ced6a59f6.",
+    "Aceptación independiente de producción por Codex: verify-answers 336/336; 26/26 comprobaciones reales de portapapeles (texto y Markdown en las cinco respuestas, fallos denegado y no disponible, cambio de día a medianoche de Madrid); 21 archivos HTTP con 200; JSON, Markdown, JS, CSS, llms.txt y sitemap exactos; HTML exacto salvo las cuatro metaetiquetas de agentes de Cloudflare; 253 citas de fichas generadas; vistas móvil y escritorio aceptadas."
   ],
   "pendientes": [
-    "Verificación independiente de producción por Codex."
+    "CI de main tras la fusión (ejecución 47810896989) en curso al registrar este cierre."
   ],
-  "siguiente_accion": "Mantener las respuestas al día al cambiar las instantáneas; una cita o extracto obsoleto hace fallar la generación."
+  "siguiente_accion": "Seguir el CI de main 47810896989; mantener las respuestas al día al cambiar las instantáneas (un extracto o referencia obsoletos hacen fallar la generación)."
 }
