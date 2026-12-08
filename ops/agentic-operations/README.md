@@ -1,6 +1,6 @@
 # Agent roles, outcome verification and lifecycle economics (WH-AGENTIC3-20261208)
 
-Status: **implemented on branch, pending release**. This document records the contract as validated by
+Status: **published and independently verified in production (9 Dec 2026, Europe/Madrid)**. This document records the contract as validated by
 `server/src/benchmarks/operations.js` and `server/src/planner/acceptance/service.js`; the exact native headers and cell
 types below are the ones Codex wrote and read back on 8 Dec 2026, so future master updates reuse them unchanged. It extends WH-EVAL3 (`ops/evaluated-configurations/README.md`); nothing in WH-EVAL3 changes
 meaning, and every existing record, id, field and consumer keeps working.
@@ -314,9 +314,9 @@ agentic3-20261208` (unsealed until the Pages publication is verified, then `seal
 
 ## 6. Release order
 
-Production serves `evaluated-configurations/1` today. The new Worker reads both contracts (version 1 is upgraded on read
-with no operations, methods or derived metrics), proven by the tests above against the real version 1 file. The
-candidate already carries the version 2 snapshot with the pilot rows. Order:
+The release began with production serving `evaluated-configurations/1`. The new Worker reads both contracts (version 1 is upgraded on read
+with no operations, methods or derived metrics), proven against the real version 1 file and then on production before
+Pages published version 2. The following release sequence was used; the genuine receipts are recorded below:
 
 1. Codex accepts the exact candidate; CI green.
 2. Deploy the Worker to TEST, verify both snapshots, then deploy the Worker to production while Pages still serves
@@ -324,3 +324,36 @@ candidate already carries the version 2 snapshot with the pilot rows. Order:
 3. Only then merge, so Pages publishes the version 2 snapshot, the ENPIRE benchmark page and the lifecycle editor;
    verify production again (page, HTTP, MCP, CLI, Planner).
 4. Seal the `agentic3-20261208` events batch with the verified Pages run and commit, by its own PR.
+
+
+## 7. Verified production release
+
+The three features are published. Feature PR [689](https://github.com/integrarobot/whyhumanoid/pull/689) merged as
+`71a21c6829fa80c84621a3d54f5502928b12ad86`. Candidate CI 48183601836 and merge CI 48186262672 passed. The first
+Pages v2 publication, [48186261396](https://github.com/integrarobot/whyhumanoid/actions/runs/48186261396), completed
+at 2026-12-08T23:27:29Z (deploy job 147902572690); that actual receipt seals `agentic3-20261208`.
+
+An id-scoped native import at the full production volume exposed an existing performance problem: every unchanged
+search document was rebuilt. The failed dry run wrote nothing. Follow-up PR [692](https://github.com/integrarobot/whyhumanoid/pull/692),
+accepted head `b900922cbc0b26aa2bcd7bf8d325f422fbfbd616`, changes only the scoped importer and its full-corpus regression.
+It preserves whole-corpus validation and untouched rows/documents, and rebuilds search only for selected rows.
+Candidate [CI 48188323016](https://github.com/integrarobot/whyhumanoid/actions/runs/48188323016) passed; merge
+`315dd50b28d59d72ba0ae7a47942d901047ba717` has the identical tree. Its [Pages run 48190642240](https://github.com/integrarobot/whyhumanoid/actions/runs/48190642240) passed.
+
+Production Worker `db1ed812-c02a-4f32-ba93-938bc924b341` serves 100% of traffic. Runtime, assets routing, headers and
+bindings are preserved. No CPU/resource limit, access, price or quota was changed. The actual scoped production
+[DRY 48190809751](https://github.com/integrarobot/whyhumanoid/actions/runs/48190809751) passed at 401 ms CPU and
+[APPLY 48191009707](https://github.com/integrarobot/whyhumanoid/actions/runs/48191009707) at 336 ms CPU, both HTTP 200.
+The apply added one resource and five observations, changing/removing none of the 29 prior resources or 2731 prior
+observations. [POSTDRY 48191170199](https://github.com/integrarobot/whyhumanoid/actions/runs/48191170199) has zero
+content, search and identity deltas; its 2768 estimated row writes are snapshot metadata, not content changes.
+Every one of the 161 native fields of the pilot matches the independent master read-back.
+
+Independent checks: 707/707 server tests, the full-corpus import dry/apply/no-op and out-of-scope preservation, seven
+real public HTTP/MCP/CLI checks in each environment, six PAW browser variants, and 15 private production checks through
+normal own-account sign-in. The private checks cover criterion versions/history/clears, source retries versus owner
+criteria, stale/read-only/anonymous refusals, actual browser downloads, lifecycle provenance and calculations
+(0.155 subtotal versus 2.42 core total), HTTP/MCP/export parity and 320/390/1440 layouts. Disposable keys were revoked
+and their 401 refusal verified; the fictional trial was removed, the fictional case archived and the session logged out.
+No payment, order, model call or physical acceptance was performed. These software tests do not establish a robot's
+physical performance.

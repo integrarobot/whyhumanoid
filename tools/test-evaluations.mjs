@@ -170,10 +170,10 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   const pilotBatch = upd.filter((m) => m.batch.id === 'eval3-pilot-2026-12-07');
   assert.deepEqual(pilotBatch.map((m) => m.benchmark_id).sort(), ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
   assert.ok(pilotBatch.every((m) => m.change_class === 'coverage_expansion'));
-  // AGENTIC3 (8 Dec 2026): a separate product-update batch, unsealed until its own Pages publication is verified.
+  // AGENTIC3: a separate product-update batch, now sealed with its verified first Pages v2 publication.
   const agentic = upd.filter((m) => m.batch.id === 'agentic3-20261208');
   assert.deepEqual(agentic.map((m) => [m.benchmark_id, m.change_class]).sort(), [['bm-enpire', 'coverage_expansion'], ['bm-paw', 'coverage_expansion'], ['bm-robodojo-rc-tier1', 'revision']]);
-  assert.ok(agentic.every((m) => m.first_published_at === null && m.receipt === null));
+  assert.ok(agentic.every((m) => m.first_published_at === '2026-12-08T23:27:29.000Z' && m.receipt?.kind === 'github_pages_publication' && m.receipt.pages_run === '48186261396' && m.receipt.commit === '71a21c6829fa80c84621a3d54f5502928b12ad86'));
   assert.equal(upd.length, pilotBatch.length + agentic.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
