@@ -117,6 +117,11 @@ test('HTTP and a real MCP client serve the same snapshot and filters; discovery 
     assert.equal(prof.isError, true);
     const wrong = await c.callTool({ name: 'get_atlas', arguments: { name: 'manufacturing', node: 'tsc_n_print' } });
     assert.equal(wrong.isError, true);
+    // Unknown arguments are rejected, never stripped: the advertised inputSchema says additionalProperties:false.
+    const extra = await c.callTool({ name: 'get_atlas', arguments: { name: 'tactile-sensing-supply-chain', extra: 'x' } });
+    assert.equal(extra.isError, true); assert.match(extra.content[0].text, /extra|unrecognized/i); assert.ok(!(/"branches"/.test(extra.content[0].text)));
+    const extraNode = await c.callTool({ name: 'get_atlas', arguments: { name: 'tactile-sensing-supply-chain', node: 'tsc_n_print', extra: 'x' } });
+    assert.equal(extraNode.isError, true);
     assert.equal((await c.callTool({ name: 'get_atlas', arguments: { name: 'actuation-supply-chain', node: 'asc_n_gear_cutting' } })).isError, undefined);
     assert.ok(parse(await c.callTool({ name: 'list_categories', arguments: {} })).atlases.some((a) => a.id === 'tactile-sensing-supply-chain'));
     ctx.publicFiles.set(TACTILE_PATH, JSON.stringify({ ...s, private_notes: 'must never leak' }));
