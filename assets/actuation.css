@@ -55,6 +55,7 @@
 .asc-rel-hyp{border-left:3px dotted var(--bone-3);border-style:dashed}
 .asc-verb{color:var(--bone-3)}
 .asc-lim{color:var(--bone-3);font-size:12.5px}
+.tsc-cond{color:var(--bone-2);font-size:12.5px}
 .asc-src{font-size:12.5px;color:var(--bone-3)}
 .asc-q li{padding-left:16px;position:relative;font-size:13.5px;color:var(--bone-2)}
 .asc-q li::before{content:"?";position:absolute;left:0;color:var(--amber-hi);font-family:var(--f-mono)}

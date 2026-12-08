@@ -8,11 +8,16 @@ import { loadWiki } from './wiki-model.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
 import { entryHref } from './actuation-view.mjs';
 import { FILE as ACTUATION_FILE } from '../server/src/actuation/contract.js';
+import { entryHref as tactileHref } from './tactile-view.mjs';
+import { FILE as TACTILE_FILE } from '../server/src/tactile/contract.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 // The actuation supply chain pilot (8 Dec 2026): entry links appear only once its public snapshot exists.
 export const actuationSnapshot = () => (existsSync(new URL(ACTUATION_FILE, root)) ? read(ACTUATION_FILE) : null);
+// The tactile sensing supply chain pilot (8 Dec 2026): same pattern, for the perception and manipulation blocks.
+export const tactileSnapshot = () => (existsSync(new URL(TACTILE_FILE, root)) ? read(TACTILE_FILE) : null);
+const TACTILE_ENTRY = { perception: ['Tactile sensing supply chain', 'Follow DIGIT and AnySkin back to their parts, materials, processes and checks.'], manipulation: ['Where fingertip touch sensors come from', 'Optical and magnetic reference designs in the tactile sensing supply chain pilot.'] };
 const ACTUATION_ENTRY = { motion: ['Actuation supply chain', 'Follow a motor and a reducer back to their materials, processes and equipment.'], materials: ['Magnet and electrical-steel routes', 'See where these materials sit in the actuation supply chain pilot.'] };
 const W = componentsCore();
 const esc = W.esc;
@@ -228,7 +233,9 @@ const ECOSYSTEM = [['/software/', 'AI & software'], ['/simulators/', 'Simulators
 
 function actuationEntry(key) {
   const href = ACTUATION_ENTRY[key] ? entryHref(actuationSnapshot(), key) : null;
-  return href ? `<p class="sc-asc"><a href="${href}"><b>${esc(ACTUATION_ENTRY[key][0])} <span aria-hidden="true">→</span></b><span>${esc(ACTUATION_ENTRY[key][1])}</span></a></p>` : '';
+  const t = TACTILE_ENTRY[key] ? tactileHref(tactileSnapshot(), key) : null;
+  const link = (h, [title, text]) => `<p class="sc-asc"><a href="${h}"><b>${esc(title)} <span aria-hidden="true">→</span></b><span>${esc(text)}</span></a></p>`;
+  return `${href ? link(href, ACTUATION_ENTRY[key]) : ''}${t ? link(t, TACTILE_ENTRY[key]) : ''}`;
 }
 function supplyStack(cm) {
   const counts = famCounts(cm);
@@ -298,6 +305,8 @@ export function anatomyOf(cm) {
   const robots = robotPages();
   const snap = actuationSnapshot();
   const supply = snap ? { motor: entryHref(snap, 'motor'), reducer: entryHref(snap, 'reducer') } : {};
+  const tsc = tactileSnapshot();
+  if (tsc) supply.manipulation = tactileHref(tsc, 'touch');
   return anatomyContent({ wiki: loadWiki(), counts: famCounts(cm), families: W.FAMILIES, areas: EXPLORER_AREAS, facts: cm.hardwareFacts ?? [], relations: cm.relations ?? [], robotPath: (id) => robots[String(id)] ?? null, supply });
 }
 function explorer(cm) {

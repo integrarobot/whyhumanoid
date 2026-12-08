@@ -1,6 +1,8 @@
 // Actuation supply chain (8 Dec 2026, WH-20261208-ACTUATION-SUPPLY-CHAIN): the pure contract shared by the exporter,
 // the web generator, the HTTP API and the MCP tool. Four optional native master tabs; one public snapshot. No
-// filesystem, database, network or conversion. Contract: ops/actuation-supply-chain/master-contract.md.
+// filesystem, database, network or conversion. Contract: ops/actuation-supply-chain/master-contract.md. The generic
+// checks, tab reader and neighbourhood query are shared with the tactile pilot (server/src/supply-chain/common.js).
+import { isDate, isUrl, text, optText, readTabs, neighbourhood } from '../supply-chain/common.js';
 
 export const FILE = 'data/components/actuation-supply-chain.json';
 export const ATLAS_ID = 'actuation-supply-chain';
@@ -55,34 +57,11 @@ export const NODE_ID = ID.nodes;
 export const COMPONENT_ID = /^CMP-[A-Z]{3}-\d{3}$/;
 const KEY = { branches: 'branch_id', nodes: 'node_id', relations: 'relation_id', metrics: 'metric_id' };
 
-const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v;
-const isUrl = (v) => {
-  try {
-    const u = new URL(v);
-    return u.protocol === 'https:' && !u.username && !u.password && !/[\s<>"'`]/.test(v) && !/(^|\.)(docs|drive|sheets)\.google\.com$/.test(u.hostname);
-  } catch { return false; }
-};
-const text = (v, max = 2000) => typeof v === 'string' && v.trim() === v && v.length > 0 && v.length <= max && !/[<>\u0000-\u0008]/.test(v);
-const optText = (v, max = 2000) => v === '' || text(v, max);
-
 // Parse the tab rows of a private workbook export into the public snapshot. Returns null when none of the four tabs
 // exists; throws when only some exist, or on any problem. `componentIds`: the published Components ids.
 export function fromWorkbook(book, exportedAt, { componentIds } = {}) {
-  const present = Object.entries(TABS).filter(([, t]) => Object.hasOwn(book, t));
-  if (!present.length) return null;
-  if (present.length !== 4) throw new Error(`Actuation supply chain: all four tabs are required (found ${present.map(([, t]) => t).join(', ')})`);
-  const rows = {};
-  for (const [k, tab] of Object.entries(TABS)) {
-    const table = book[tab];
-    if (!Array.isArray(table) || !table.length) throw new Error(`${tab}: empty tab`);
-    const head = table[0].map((h) => String(h ?? '').trim());
-    while (head.length > HEADERS[k].length && head.at(-1) === '') head.pop();
-    if (JSON.stringify(head) !== JSON.stringify(HEADERS[k])) throw new Error(`${tab}: headers differ from the contract`);
-    rows[k] = table.slice(1).map((r) => r.map((v) => (v === null || v === undefined ? '' : typeof v === 'number' ? v : String(v)))).filter((r) => r.some((v) => String(v).trim() !== '')).map((r, i) => {
-      if (r.slice(HEADERS[k].length).some((v) => String(v).trim() !== '')) throw new Error(`${tab} row ${i + 2}: value outside the contract columns`);
-      return Object.fromEntries(HEADERS[k].map((h, j) => [h, r[j] ?? '']));
-    });
-  }
+  const rows = readTabs(book, TABS, HEADERS, 'Actuation supply chain');
+  if (!rows) return null;
   const problems = [];
   const parse = (tab, id, field, v) => { try { return JSON.parse(v); } catch { problems.push(`${tab} ${id}: ${field} is not strict JSON`); return null; } };
   const num = (v) => (typeof v === 'number' ? v : /^-?\d+(\.\d+)?$/.test(String(v).trim()) ? Number(v) : NaN);
@@ -210,16 +189,6 @@ export function actuationProblems(s, { componentIds, source = false } = {}) {
   }
   if (JSON.stringify(s.counts) !== JSON.stringify(countsOf(s))) problems.push('counts do not match the rows');
   return problems;
-}
-
-// The neighbourhood of a set of nodes: the nodes, every relation touching them, the nodes at the other end, the
-// metrics of all those nodes and their branches. Same order as the snapshot.
-function neighbourhood(s, seeds) {
-  const rel = s.relations.filter((r) => seeds.has(r.from_node_id) || seeds.has(r.to_node_id));
-  const keep = new Set([...seeds, ...rel.flatMap((r) => [r.from_node_id, r.to_node_id])]);
-  const nodes = s.nodes.filter((n) => keep.has(n.node_id));
-  const branches = new Set(nodes.flatMap((n) => n.branch_ids));
-  return { branches: s.branches.filter((b) => branches.has(b.branch_id)), nodes, relations: rel, metrics: s.metrics.filter((m) => keep.has(m.node_id)) };
 }
 
 export class ActuationQueryError extends Error {
