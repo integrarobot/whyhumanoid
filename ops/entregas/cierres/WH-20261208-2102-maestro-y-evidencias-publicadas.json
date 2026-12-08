@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261208-2102-maestro-y-evidencias-publicadas",
+  "tarea": "Conciliar el maestro completo y publicar sus novedades verificadas en web, API y MCP",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid; autorización de Javier",
+  "fecha": "2026-12-08T21:02:45+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex, coordinación con las sesiones existentes de Claude Code",
+  "cambios": [
+    "Recuperado PR677 tras restablecerse la cuota D1: dos fuentes históricas, siete entradas de alcance en cuatro casos y dos hitos, sin cambiar los 170 casos.",
+    "Conservados los 290 registros, 1362 entradas de alcance y 72 hitos previos.",
+    "Reutilizados los resultados de PR680/683 y DART PR681 sin repetir sus importaciones; maestro sin escrituras propias."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación de evidencias",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/677"
+    },
+    {
+      "etiqueta": "Siemens Erlangen",
+      "url": "https://whyhumanoid.com/deployments/humanoid-siemens-erlangen-2026/"
+    },
+    {
+      "etiqueta": "CHLA / Moxi",
+      "url": "https://whyhumanoid.com/deployments/diligent-moxi-chla/"
+    }
+  ],
+  "despliegue": [
+    "PR677, head5ee6a6da27182f00c7d02075fdc8c0e8d157f4da; CI48144129936 completa correcta en el intento2, sin modificar los controles.",
+    "Fusión 393f556d5ca5e2df33bbb77fc1cdb749e91e66cd; Pages48148126475, deploy147768232801, correcto a las2026-12-08T19:58:44Z.",
+    "Aplicaciones TEST48135770717/48136463557/48136968861 y producción48139741083/48140387467/48141509349, HTTP200; cuota real y cola libre verificadas antes de escribir."
+  ],
+  "verificaciones": [
+    "47 cabeceras nativas y contratos activos revisados; cuatro archivos ocultos excluidos.",
+    "17 tablas públicas API/MCP, 107634 campos, sin registros esperados ausentes ni diferencias editoriales sin explicar; cotizaciones de fórmula y precisión histórica diferenciadas.",
+    "TEST y producción reales: todas las columnas de 292 evidencias y 1369 entradas de alcance; ocho comparaciones, cuatro casos en ambas interfaces; casos ficticios archivados y sesiones revocadas.",
+    "Nuevos registros encontrados en búsqueda pública; hitos históricos conservan primera publicación del producto nula.",
+    "Preservados el componente publicado CMP-TAC-005, las fuentes y las restricciones de acceso.",
+    "42 JSON públicos exactos y diez páginas con texto completo, títulos, canónicas y fuentes iguales al candidato; búsqueda pública encuentra ambas evidencias.",
+    "74 hitos de suscriptor y1258 campos nativos exactos, incluidos resúmenes y límites; sin fecha inventada de publicación y sesión revocada."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Continuar la revisión diaria del maestro y mantener separado el flujo de newsletter de los miércoles."
+}
