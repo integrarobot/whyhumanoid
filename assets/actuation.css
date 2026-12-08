@@ -1,0 +1,79 @@
+/* Actuation supply chain pilot (/components/actuation-supply-chain/, 8 Dec 2026). Loaded after components.css.
+   Static and complete without JavaScript; .asc-js (assets/actuation.js) shows one node detail at a time. */
+.asc-page{overflow-wrap:anywhere}
+.asc-dim{color:var(--bone-3)}
+.asc-legend,.asc-method{margin:26px 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.asc-legend h2,.asc-method h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 12px;color:var(--bone)}
+.asc-legend ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.asc-legend li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:14px;color:var(--bone-2)}
+.asc-legend li>span:not(.asc-ev){flex:1 1 280px;min-width:0}
+.asc-n{font-family:var(--f-mono);color:var(--bone)}
+.asc-method p{max-width:84ch;color:var(--bone-2);font-size:14.5px}
+/* Evidence badges: a mark shape and a label, never colour alone. */
+.asc-ev{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid var(--line-2);border-radius:3px;font-family:var(--f-mono);font-size:11px;letter-spacing:.03em;color:var(--bone);white-space:nowrap}
+.asc-ev-mark{display:inline-block;width:20px;height:0;border-top:2px solid currentColor}
+.asc-ev-doc{border-color:var(--amber-hi)}.asc-ev-doc .asc-ev-mark{border-top-style:solid;color:var(--amber-hi)}
+.asc-ev-gen .asc-ev-mark{border-top-style:dashed;color:var(--bone-2)}
+.asc-ev-hyp{border-style:dashed;color:var(--bone-2)}.asc-ev-hyp .asc-ev-mark{border-top-style:dotted;color:var(--bone-3)}
+.asc-type{display:inline-block;padding:1px 7px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
+.asc-type-component_reference{border-color:var(--amber-hi);color:var(--amber-hi)}
+.asc-tools{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.asc-reset{font:inherit;font-size:13px;padding:7px 12px;background:transparent;color:var(--bone);border:1px solid var(--line-2);border-radius:4px;cursor:pointer}
+.asc-reset:hover,.asc-reset:focus-visible{border-color:var(--amber-hi);color:var(--amber-hi)}
+.asc-branch{margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line-2);scroll-margin-top:80px}
+.asc-branch h3{font-family:var(--f-serif);font-weight:400;font-size:clamp(24px,2.8vw,32px);margin:0 0 8px;color:var(--bone)}
+.asc-sum{max-width:80ch;color:var(--bone-2);margin:0 0 12px}
+.asc-kv{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:6px 16px;margin:0 0 14px;font-size:14px}
+.asc-kv dt{color:var(--bone-3);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
+.asc-kv dd{margin:0;color:var(--bone-2)}
+.asc-scope{max-width:96ch}
+.asc-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start;margin:18px 0}
+.asc-map ol{list-style:none;margin:0;padding:0;counter-reset:asc}
+.asc-map li{position:relative;padding:0 0 12px 0}
+.asc-map li:not(:last-child)::after{content:"";position:absolute;left:18px;bottom:0;height:12px;border-left:1px solid var(--line-2)}
+.asc-node{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:6px;background:var(--ink-1);color:var(--bone);text-decoration:none}
+.asc-node-n{font-size:14px;font-weight:600}
+.asc-node-c{font-family:var(--f-mono);font-size:11px;color:var(--bone-3)}
+.asc-node:hover,.asc-node:focus-visible{border-color:var(--amber-hi)}
+.asc-node[aria-current="true"]{border-color:var(--amber-hi);box-shadow:inset 3px 0 0 var(--amber-hi)}
+.asc-node.is-link{border-style:dashed;border-color:var(--bone-3)}
+.asc-node-process,.asc-node-equipment{background:var(--ink-0)}
+.asc-details{min-width:0}
+.asc-detail{padding:16px 18px;border:1px solid var(--line-2);border-radius:6px;background:var(--ink-1);margin:0 0 14px;scroll-margin-top:80px}
+.asc-detail h4{font-family:var(--f-serif);font-weight:400;font-size:24px;margin:6px 0 8px;color:var(--bone)}
+.asc-detail h4:focus{outline:none}
+.asc-detail h5{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-3);margin:16px 0 8px;font-weight:500}
+.asc-eye{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
+.asc-fn{margin:0 0 12px;color:var(--bone)}
+.asc-rels,.asc-srcs,.asc-q{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.asc-rel,.asc-metric{padding:10px 12px;border:1px solid var(--line);border-radius:4px;font-size:13.5px;color:var(--bone-2);scroll-margin-top:80px}
+.asc-rel p,.asc-metric p{margin:0 0 4px}
+.asc-rel-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--bone)}
+.asc-rel-doc{border-left:3px solid var(--amber-hi)}
+.asc-rel-gen{border-left:3px dashed var(--bone-3)}
+.asc-rel-hyp{border-left:3px dotted var(--bone-3);border-style:dashed}
+.asc-verb{color:var(--bone-3)}
+.asc-lim{color:var(--bone-3);font-size:12.5px}
+.asc-src{font-size:12.5px;color:var(--bone-3)}
+.asc-q li{padding-left:16px;position:relative;font-size:13.5px;color:var(--bone-2)}
+.asc-q li::before{content:"?";position:absolute;left:0;color:var(--amber-hi);font-family:var(--f-mono)}
+.asc-srcs li{font-size:13px;color:var(--bone-3)}
+.asc-back{margin:14px 0 0;font-size:13px}
+.asc-gap{margin:8px 0 0;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--amber) 45%,var(--line));border-radius:6px;max-width:96ch}
+.asc-gap h4{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-hi);margin:0 0 6px;font-weight:500}
+.asc-gap p{margin:0 0 12px;color:var(--bone-2);font-size:14px}
+.asc-gap p:last-child{margin:0}
+.asc-hint{color:var(--bone-3);font-size:13.5px;padding:16px 18px;border:1px dashed var(--line-2);border-radius:6px}
+/* With JavaScript: one detail at a time per branch, beside the map on wide screens. */
+.asc-js .asc-detail{display:none}
+.asc-js .asc-detail.is-on{display:block}
+@media (min-width:900px){.asc-js .asc-details{position:sticky;top:76px}}
+@media (max-width:899px){
+  .asc-grid{grid-template-columns:minmax(0,1fr)}
+  .asc-kv{grid-template-columns:minmax(0,1fr)}
+  .asc-kv dt{padding-top:6px}
+}
+@media (max-width:420px){
+  .asc-detail{padding:14px 12px}
+  .asc-ev{white-space:normal}
+}

@@ -1,0 +1,998 @@
+{
+ "version": 1,
+ "exported_at": "2026-12-08T19:55:22.000Z",
+ "branches": [
+  {
+   "branch_id": "asc_b_pm_motor",
+   "display_order": 1,
+   "name": "Permanent-magnet motor",
+   "summary": "How the rotor magnets of a permanent-magnet motor trace back through magnet finishing, pressing and sintering, alloy, rare-earth metal and separated oxide, and how the stator core depends on electrical steel.",
+   "applies_to": "Brushless permanent-magnet motors whose rotor uses sintered NdFeB (neodymium-iron-boron) magnets, including frameless motor kits and the motors inside integrated actuators.",
+   "not_universal": "Not every robot motor uses rare-earth magnets: induction, switched-reluctance and ferrite-magnet motors follow other material routes, and bonded magnets are made differently from sintered ones. This branch is one illustrative route, not a universal serial chain.",
+   "knowledge_gap": "None of the catalogue motors or actuators linked here states its magnet material, magnet grade, magnet supplier or lamination supplier in the sources checked, so the branch cannot be traced for any named product.",
+   "qualification_question": "For a candidate magnet or lamination supplier: which grade, temperature class, dimensional tolerance, coating and magnetisation does the motor specification require, and how are incoming lots inspected, traced and requalified after a process change?",
+   "entry_node_id": "asc_n_pm_rotor_magnets",
+   "checked_at": "2026-12-08",
+   "status": "published"
+  },
+  {
+   "branch_id": "asc_b_geared_transmission",
+   "display_order": 2,
+   "name": "Geared transmission",
+   "summary": "How the gear parts of a reducer (strain-wave or planetary) are cut and measured, and which machines a gear-equipment maker documents for those steps.",
+   "applies_to": "Geared joints that place a reducer between motor and output: strain-wave component sets and planetary stages with small internal and external gears.",
+   "not_universal": "Direct-drive joints need no reducer, and screw or tendon transmissions follow other routes. The process route depends on gear geometry, material, heat treatment and tolerance: not every precision gear is ground, and a machine that cuts gears is not a gear grinder.",
+   "knowledge_gap": "The catalogue reducer and actuator sources do not state how their gear parts are cut, heat-treated or finished, or which machines or suppliers make them. The equipment shown is documented process capability, not the route of any catalogued product.",
+   "qualification_question": "For a candidate gear supplier: which tooth geometry, material, heat treatment, accuracy grade and surface finish does the drawing require, which process route reaches it repeatably at volume, and how is every lot measured and traced?",
+   "entry_node_id": "asc_n_gear_cutting",
+   "checked_at": "2026-12-08",
+   "status": "published"
+  }
+ ],
+ "nodes": [
+  {
+   "node_id": "asc_n_ak80_9_actuator",
+   "branch_ids": [
+    "asc_b_pm_motor",
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 1,
+   "node_type": "component_reference",
+   "name": "AK80-9 V3.0 KV100 integrated actuator",
+   "function": "Integrated rotary actuator. Its catalogue record states a brushless motor, planetary reduction, encoder and drive in one unit.",
+   "component_ids": [
+    "CMP-ACT-001"
+   ],
+   "organisation": "CubeMars",
+   "architecture_scope": "This one catalogue product, as listed by its maker.",
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+     "publisher": "CubeMars",
+     "locator": "AK80-9 V3.0 KV100 product page",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The checked sources do not state the magnet material or grade, or how the planetary gears are made. A listing does not establish use in any named humanoid, and this product is not assembled with the other products shown here.",
+   "open_questions": [
+    "Which magnet material and grade does the rotor use?",
+    "Which process route and accuracy grade do the planetary gears use?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_tbm2g_frameless_motor",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 2,
+   "node_type": "component_reference",
+   "name": "Kollmorgen TBM2G-07613 frameless motor",
+   "function": "Frameless brushless torque motor: a rotor and stator set that an integrator builds into a joint.",
+   "component_ids": [
+    "CMP-DRV-003"
+   ],
+   "organisation": "Kollmorgen",
+   "architecture_scope": "Frame and stack only; winding and options are not fixed in the catalogue record.",
+   "sources": [
+    {
+     "url": "https://www.kollmorgen.com/en-us/products/motors/direct-drive/tbm2g-series-frameless",
+     "publisher": "Kollmorgen",
+     "locator": "TBM2G series frameless motors page",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The catalogue record does not state the magnet material, grade or lamination material. A listing does not establish use in any named humanoid.",
+   "open_questions": [
+    "Which magnet grade and lamination material does the selected winding and option set use?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_pm_rotor_magnets",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 3,
+   "node_type": "part_family",
+   "name": "Rotor permanent magnets (sintered NdFeB)",
+   "function": "Provide the rotor magnetic field of a brushless permanent-magnet motor.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Only motors whose design uses sintered NdFeB magnets.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Magnetics products",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A part family, not a product record. Magnet grade, shape and coating depend on the motor design.",
+   "open_questions": [
+    "Is the magnet grade set by the motor maker or left to the magnet supplier?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_stator_laminations",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 4,
+   "node_type": "part_family",
+   "name": "Stator lamination stack",
+   "function": "Stacked electrical-steel sheets that form the stator core around which the windings sit.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Laminated stator cores of electric motors in general.",
+   "sources": [
+    {
+     "url": "https://industry.arcelormittal.com/products-solutions/Products_in_the_spotlight/electricalsteels",
+     "publisher": "ArcelorMittal",
+     "locator": "Electrical steels page",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A part family, not a product record. Sheet thickness, grade and stacking method depend on the motor design.",
+   "open_questions": [
+    "Which grade and sheet thickness does a given stator use, and who cuts and stacks the laminations?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_no_electrical_steel",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 5,
+   "node_type": "material_family",
+   "name": "Non-oriented electrical steel",
+   "function": "Soft-magnetic sheet steel for motor cores.",
+   "component_ids": [
+    "CMP-MAT-008"
+   ],
+   "organisation": "ArcelorMittal",
+   "architecture_scope": "Electrical steel for motor cores; CMP-MAT-008 is one listed grade shown as a catalogue example of the family.",
+   "sources": [
+    {
+     "url": "https://industry.arcelormittal.com/products-solutions/Products_in_the_spotlight/electricalsteels",
+     "publisher": "ArcelorMittal",
+     "locator": "Electrical steels page",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "CMP-MAT-008 is not established in any catalogued motor. Magnetic losses depend on grade, thickness and test conditions.",
+   "open_questions": [
+    "Which grade and thickness does a robot-joint motor need at its operating frequency?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_magnet_finishing",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 6,
+   "node_type": "process",
+   "name": "Magnet finishing",
+   "function": "Turn sintered magnet blocks into finished magnets: the maker names final processing and finishing as the step after pressing and sintering, and sells both magnet blocks and finished magnets.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "Sintered NdFeB magnets, as described by one magnet maker.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Our Process",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process described by the maker; the individual machining, coating and magnetising steps and their equipment are not itemised here.",
+   "open_questions": [
+    "Which machining, coating and magnetising steps does the motor drawing require, and who performs them?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_press_sinter",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 7,
+   "node_type": "process",
+   "name": "Pressing and sintering",
+   "function": "Press alloy powder into shape and sinter it into dense magnet blocks.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "Sintered NdFeB magnets, as described by one magnet maker.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Our Process",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process described by the maker, not independently observed. Equipment is not itemised here.",
+   "open_questions": [
+    "What block size, density and magnetic properties does the process hold from lot to lot?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_ndfeb_alloy",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 8,
+   "node_type": "material_family",
+   "name": "NdFeB alloy flake",
+   "function": "Intermediate alloy of rare-earth metal with iron and boron, supplied as flake for magnet making.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "Input to sintered NdFeB magnet making.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Magnetics products",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A material family as one maker sells it; composition varies by magnet grade. Conversion of alloy flake into powder is not mapped in this pilot.",
+   "open_questions": [
+    "Which composition does a given magnet grade require?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_alloying",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 9,
+   "node_type": "process",
+   "name": "Alloying",
+   "function": "Combine rare-earth metal with iron, boron and other elements into magnet alloy; the maker names strip casting for this step.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "NdFeB magnet alloy, as described by one magnet maker.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Our Process",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process described by the maker; furnace and casting equipment are not itemised here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_rare_earth_metal",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 10,
+   "node_type": "material_family",
+   "name": "Rare-earth metal input",
+   "function": "Rare-earth metal input for NdFeB magnet alloy; the exact composition depends on the alloy grade.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "Rare-earth metal for NdFeB magnets.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Integrated from metal to magnet",
+     "source_date": ""
+    },
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Our Process",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A material family; purity and composition requirements depend on the alloy.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_metal_reduction",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 11,
+   "node_type": "process",
+   "name": "Metal making (reduction)",
+   "function": "Reduce refined rare-earth material to metal; the maker names molten-salt electrolysis for this step.",
+   "component_ids": [],
+   "organisation": "MP Materials",
+   "architecture_scope": "Rare-earth metal for NdFeB magnets, as described by one magnet maker.",
+   "sources": [
+    {
+     "url": "https://www.mpmaterials.com/magnetics/",
+     "publisher": "MP Materials",
+     "locator": "Our Process",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process described by the maker; equipment is not itemised here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_separation_refining",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 12,
+   "node_type": "process",
+   "name": "Separation and refining",
+   "function": "Separate and refine mined rare-earth elements into individual high-purity products.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Rare-earth supply in general, all end uses.",
+   "sources": [
+    {
+     "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+     "publisher": "International Energy Agency",
+     "locator": "Executive summary, supply-chain concentration paragraph",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Described at industry level; no refinery or supplier of a catalogued product is identified.",
+   "open_questions": [
+    "Which refinery supplied the material in a given magnet lot, and can that be traced?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_separated_oxides",
+   "branch_ids": [
+    "asc_b_pm_motor"
+   ],
+   "display_order": 13,
+   "node_type": "material_family",
+   "name": "Separated rare-earth oxides",
+   "function": "Refined, separated rare-earth oxides are inputs to metal making before alloy and magnet manufacture.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Rare-earth processing for magnet materials; not a traced input of any catalogued motor.",
+   "sources": [
+    {
+     "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+     "publisher": "International Energy Agency",
+     "locator": "Rare-earth value-chain stages: separation into oxides, metal refining and alloying",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A material family at industry level. Separation yields oxides; it does not directly produce the metal used in magnet alloy.",
+   "open_questions": [
+    "Which separated oxides and purity specifications are required by the chosen metal-making route?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_csg20_component_set",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 2,
+   "node_type": "component_reference",
+   "name": "Harmonic Drive CSG-20-100-2A-GR component set",
+   "function": "Strain-wave reducer component set: reduces motor speed and transmits torque.",
+   "component_ids": [
+    "CMP-RED-001"
+   ],
+   "organisation": "Harmonic Drive",
+   "architecture_scope": "This one catalogue product, as listed by its maker. A component set, not a complete actuator.",
+   "sources": [
+    {
+     "url": "https://www.harmonicdrive.net/products/component-sets/cup-type/csg-2a/csg-20-100-2a-gr",
+     "publisher": "Harmonic Drive LLC",
+     "locator": "CSG-20-100-2A-GR product page",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The checked sources do not state how its parts are cut, heat-treated or finished, or which machines make them. A listing does not establish use in any named humanoid.",
+   "open_questions": [
+    "Which process route and inspection plan does the maker use for its flexspline and circular spline?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_strain_wave_parts",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 3,
+   "node_type": "part_family",
+   "name": "Strain-wave gear parts",
+   "function": "Internal and external toothed parts used in strain-wave gearboxes.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Strain-wave reducers in general.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+     "publisher": "Gleason",
+     "locator": "Product overview",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A part family, not a product record. Tooth profile, material and tolerances depend on the design.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_planetary_parts",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 4,
+   "node_type": "part_family",
+   "name": "Planetary gear parts",
+   "function": "Internal and external toothed parts used in planetary reduction stages.",
+   "component_ids": [],
+   "organisation": "",
+   "architecture_scope": "Planetary reducers in general.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+     "publisher": "Gleason",
+     "locator": "Product overview",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A part family, not a product record.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_gear_cutting",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 5,
+   "node_type": "process",
+   "name": "Gear cutting: power skiving, hobbing and profile milling",
+   "function": "Generate the teeth of small internal and external gears.",
+   "component_ids": [],
+   "organisation": "Gleason",
+   "architecture_scope": "Small gears for strain-wave, planetary and cycloidal gearboxes, as named by the machine maker.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+     "publisher": "Gleason",
+     "locator": "Product overview",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process capability described by a machine maker. Heat treatment and any hard finishing (grinding or honing) are separate steps and are not shown here.",
+   "open_questions": [
+    "Does the drawing require hard finishing after heat treatment, or can the cut gear meet the accuracy grade?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_gleason_80ps",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 6,
+   "node_type": "equipment",
+   "name": "Gleason 80PS",
+   "function": "Machine for power skiving, hobbing and profile milling of small gears; its maker names strain-wave, planetary and cycloidal gearbox gears.",
+   "component_ids": [],
+   "organisation": "Gleason",
+   "architecture_scope": "One machine model, as described by its maker.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+     "publisher": "Gleason",
+     "locator": "Product overview",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Not a gear grinder. Maker statements, not independent tests. Buying a machine does not make a qualified gear supplier.",
+   "open_questions": [
+    "Which accuracy grade does it hold on a given part, material and lot size?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_cutting_tools_workholding",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 7,
+   "node_type": "equipment",
+   "name": "Cutting tools and workholding",
+   "function": "Tools that cut the teeth and fixtures that hold small gears during machining; the equipment maker discusses them alongside its machines.",
+   "component_ids": [],
+   "organisation": "Gleason",
+   "architecture_scope": "Small gear machining, as described by one equipment maker.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+     "publisher": "Gleason",
+     "locator": "Workholding and Tool Systems",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No specific tool or fixture model is identified here. Tool life and part accuracy depend on material, geometry and process settings.",
+   "open_questions": [
+    "Which tools and fixtures hold the required accuracy over a production lot, and how often are they requalified?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_gear_metrology",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 8,
+   "node_type": "process",
+   "name": "Gear inspection and metrology",
+   "function": "Inspect and measure the geometry of small fine-pitch gears; inspection can support process correction.",
+   "component_ids": [],
+   "organisation": "Gleason",
+   "architecture_scope": "Small precision gears, as described by a metrology maker.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+     "publisher": "Gleason",
+     "locator": "Inspection and Analysis of Robotic Parts",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Process capability described by an equipment maker; inspection plans of catalogued products are not established.",
+   "open_questions": [
+    "Which characteristics are measured on every part, which on samples, and how are results fed back to the process?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_gleason_175gms_nano",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 9,
+   "node_type": "equipment",
+   "name": "Gleason 175GMS nano",
+   "function": "Gear measuring system its maker presents for inspecting small fine-pitch gears.",
+   "component_ids": [],
+   "organisation": "Gleason",
+   "architecture_scope": "One measuring system model, as described by its maker.",
+   "sources": [
+    {
+     "url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+     "publisher": "Gleason",
+     "locator": "Inspection and Analysis of Robotic Parts",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Maker statements, not independent tests. A measuring system does not establish the accuracy of any catalogued product.",
+   "open_questions": [],
+   "status": "published"
+  }
+ ],
+ "relations": [
+  {
+   "relation_id": "asc_r_ak80_magnets",
+   "from_node_id": "asc_n_ak80_9_actuator",
+   "to_node_id": "asc_n_pm_rotor_magnets",
+   "relation_type": "contains",
+   "evidence_status": "hypothesis",
+   "claim": "A brushless motor of this kind may use rotor permanent magnets; the checked source does not state the magnet material or grade.",
+   "scope": "This product only.",
+   "source_url": "",
+   "source_publisher": "",
+   "source_locator": "",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Not established. Shown so the gap is visible; never read as supply or as a magnet grade.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_tbm2g_magnets",
+   "from_node_id": "asc_n_tbm2g_frameless_motor",
+   "to_node_id": "asc_n_pm_rotor_magnets",
+   "relation_type": "contains",
+   "evidence_status": "hypothesis",
+   "claim": "A frameless brushless motor may use rotor permanent magnets; the catalogue record does not state the magnet material or grade.",
+   "scope": "This product only.",
+   "source_url": "",
+   "source_publisher": "",
+   "source_locator": "",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Not established. Never read as supply or as a magnet grade.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_tbm2g_laminations",
+   "from_node_id": "asc_n_tbm2g_frameless_motor",
+   "to_node_id": "asc_n_stator_laminations",
+   "relation_type": "contains",
+   "evidence_status": "general_dependency",
+   "claim": "Motor stators are generally built on laminated electrical-steel cores.",
+   "scope": "Electric motor stators in general, not this motor's documented bill of materials.",
+   "source_url": "https://industry.arcelormittal.com/products-solutions/Products_in_the_spotlight/electricalsteels",
+   "source_publisher": "ArcelorMittal",
+   "source_locator": "Electrical steels page",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the motor family; the lamination grade and supplier of this motor are not established.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_magnets_finishing",
+   "from_node_id": "asc_n_pm_rotor_magnets",
+   "to_node_id": "asc_n_magnet_finishing",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "Finished sintered NdFeB magnets come from a finishing step after pressing and sintering.",
+   "scope": "Sintered NdFeB magnets in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the family; not the route of any catalogued motor's magnets.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_magnets_sinter",
+   "from_node_id": "asc_n_pm_rotor_magnets",
+   "to_node_id": "asc_n_press_sinter",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "Sintered NdFeB magnets are pressed and sintered before finishing.",
+   "scope": "Sintered NdFeB magnets in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Bonded magnets follow a different route.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_magnets_alloy",
+   "from_node_id": "asc_n_pm_rotor_magnets",
+   "to_node_id": "asc_n_ndfeb_alloy",
+   "relation_type": "requires_material",
+   "evidence_status": "general_dependency",
+   "claim": "Sintered NdFeB magnets are made from NdFeB alloy.",
+   "scope": "Sintered NdFeB magnets in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Magnetics products",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Alloy composition depends on the magnet grade.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_alloy_alloying",
+   "from_node_id": "asc_n_ndfeb_alloy",
+   "to_node_id": "asc_n_alloying",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "NdFeB alloy is made by alloying rare-earth metal with other elements.",
+   "scope": "NdFeB magnet alloy in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the family only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_alloy_metal",
+   "from_node_id": "asc_n_ndfeb_alloy",
+   "to_node_id": "asc_n_rare_earth_metal",
+   "relation_type": "requires_material",
+   "evidence_status": "general_dependency",
+   "claim": "NdFeB alloy requires rare-earth metal.",
+   "scope": "NdFeB magnet alloy in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the family only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_metal_reduction",
+   "from_node_id": "asc_n_rare_earth_metal",
+   "to_node_id": "asc_n_metal_reduction",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "The maker describes converting refined rare-earth input into metal by reduction.",
+   "scope": "Rare-earth metal for magnets in general.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the family only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_metal_separation",
+   "from_node_id": "asc_n_separated_oxides",
+   "to_node_id": "asc_n_separation_refining",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "Separation and refining produce separated rare-earth oxides before the distinct metal-making stage.",
+   "scope": "Rare-earth value-chain stages in general.",
+   "source_url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+   "source_publisher": "International Energy Agency",
+   "source_locator": "Rare-earth value-chain stages: separation into oxides, metal refining and alloying",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Industry-level description; no refinery or material lot is linked to a catalogued product.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_reduction_oxides",
+   "from_node_id": "asc_n_metal_reduction",
+   "to_node_id": "asc_n_separated_oxides",
+   "relation_type": "requires_material",
+   "evidence_status": "general_dependency",
+   "claim": "Metal making reduces separated rare-earth oxides into metals before alloying.",
+   "scope": "The metal-making route described by MP Materials, not a catalogued motor material lot.",
+   "source_url": "https://www.mpmaterials.com/magnetics/",
+   "source_publisher": "MP Materials",
+   "source_locator": "Our Process: Metal Reduction",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Manufacturer-described route. Exact oxide mix, purity, process yield and equipment are not established for a catalogued motor.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_laminations_steel",
+   "from_node_id": "asc_n_stator_laminations",
+   "to_node_id": "asc_n_no_electrical_steel",
+   "relation_type": "requires_material",
+   "evidence_status": "general_dependency",
+   "claim": "Stator lamination stacks are made from electrical steel.",
+   "scope": "Electric motor stators in general.",
+   "source_url": "https://industry.arcelormittal.com/products-solutions/Products_in_the_spotlight/electricalsteels",
+   "source_publisher": "ArcelorMittal",
+   "source_locator": "Electrical steels page",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "CMP-MAT-008 is a catalogue example of the material family, not a documented input of any catalogued motor.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_ak80_planetary",
+   "from_node_id": "asc_n_ak80_9_actuator",
+   "to_node_id": "asc_n_planetary_parts",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The product record states an integrated planetary reduction.",
+   "scope": "This product only.",
+   "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+   "source_publisher": "CubeMars",
+   "source_locator": "AK80-9 V3.0 KV100 product page",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "The maker's statement; gear materials, accuracy and makers are not stated.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_csg20_parts",
+   "from_node_id": "asc_n_csg20_component_set",
+   "to_node_id": "asc_n_strain_wave_parts",
+   "relation_type": "contains",
+   "evidence_status": "general_dependency",
+   "claim": "A strain-wave component set consists of strain-wave gear parts.",
+   "scope": "Strain-wave component sets in general.",
+   "source_url": "https://www.harmonicdrive.net/products/component-sets/cup-type/csg-2a/csg-20-100-2a-gr",
+   "source_publisher": "Harmonic Drive LLC",
+   "source_locator": "CSG-20-100-2A-GR product page",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Explains the product family; the part makers and processes of this set are not established.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_csg20_cutting",
+   "from_node_id": "asc_n_csg20_component_set",
+   "to_node_id": "asc_n_gear_cutting",
+   "relation_type": "made_by_process",
+   "evidence_status": "hypothesis",
+   "claim": "The parts of this set may be cut by skiving or hobbing; the sources do not state the route.",
+   "scope": "This product only.",
+   "source_url": "",
+   "source_publisher": "",
+   "source_locator": "",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Not established. Never read as a supplier or machine relationship.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_sw_cutting",
+   "from_node_id": "asc_n_strain_wave_parts",
+   "to_node_id": "asc_n_gear_cutting",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "A gear-machine maker names strain-wave gearbox gears among the parts its skiving, hobbing and profile-milling machine cuts.",
+   "scope": "Small strain-wave gears in general.",
+   "source_url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+   "source_publisher": "Gleason",
+   "source_locator": "Product overview",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Process capability, not the route of any catalogued reducer; other routes exist.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_pl_cutting",
+   "from_node_id": "asc_n_planetary_parts",
+   "to_node_id": "asc_n_gear_cutting",
+   "relation_type": "made_by_process",
+   "evidence_status": "general_dependency",
+   "claim": "A gear-machine maker names planetary gearbox gears among the parts its skiving, hobbing and profile-milling machine cuts.",
+   "scope": "Small planetary gears in general.",
+   "source_url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+   "source_publisher": "Gleason",
+   "source_locator": "Product overview",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Process capability, not the route of any catalogued actuator; other routes exist.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_cutting_80ps",
+   "from_node_id": "asc_n_gear_cutting",
+   "to_node_id": "asc_n_gleason_80ps",
+   "relation_type": "process_supported_by_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Gleason presents the 80PS for power skiving, hobbing and profile milling of internal and external gears, including strain-wave, planetary and cycloidal gear geometries.",
+   "scope": "This machine model, as described by its maker.",
+   "source_url": "https://www.gleason.com/en/products/machines/cylindrical/power-skiving/80ps-power-skiving-hobbing-and-profile-milling-of-robotic-gears",
+   "source_publisher": "Gleason",
+   "source_locator": "Product overview",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Maker statement, not an independent test. Not a gear grinder.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_cutting_tooling",
+   "from_node_id": "asc_n_gear_cutting",
+   "to_node_id": "asc_n_cutting_tools_workholding",
+   "relation_type": "process_supported_by_equipment",
+   "evidence_status": "general_dependency",
+   "claim": "Gear cutting needs cutting tools and workholding; an equipment maker discusses them together with its skiving, hobbing and milling machine.",
+   "scope": "Small gear machining in general.",
+   "source_url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+   "source_publisher": "Gleason",
+   "source_locator": "Workholding and Tool Systems",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "No tool or fixture model, maker or supply relationship is identified.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_sw_metrology",
+   "from_node_id": "asc_n_strain_wave_parts",
+   "to_node_id": "asc_n_gear_metrology",
+   "relation_type": "inspected_by",
+   "evidence_status": "general_dependency",
+   "claim": "Precision gear parts are measured to accept or correct the process.",
+   "scope": "Small precision gears in general.",
+   "source_url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+   "source_publisher": "Gleason",
+   "source_locator": "Inspection and Analysis of Robotic Parts",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Inspection plans of catalogued products are not established.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_pl_metrology",
+   "from_node_id": "asc_n_planetary_parts",
+   "to_node_id": "asc_n_gear_metrology",
+   "relation_type": "inspected_by",
+   "evidence_status": "general_dependency",
+   "claim": "Precision gear parts are measured to accept or correct the process.",
+   "scope": "Small precision gears in general.",
+   "source_url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+   "source_publisher": "Gleason",
+   "source_locator": "Inspection and Analysis of Robotic Parts",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Inspection plans of catalogued products are not established.",
+   "status": "published"
+  },
+  {
+   "relation_id": "asc_r_metrology_175gms",
+   "from_node_id": "asc_n_gear_metrology",
+   "to_node_id": "asc_n_gleason_175gms_nano",
+   "relation_type": "process_supported_by_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Gleason presents the 175GMS nano for inspection of small fine-pitch gears.",
+   "scope": "This measuring system model, as described by its maker.",
+   "source_url": "https://www.gleason.com/en/products/trends/humanoid-robots",
+   "source_publisher": "Gleason",
+   "source_locator": "Inspection and Analysis of Robotic Parts",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Maker statement, not an independent test.",
+   "status": "published"
+  }
+ ],
+ "metrics": [
+  {
+   "metric_id": "asc_m_iea_china_sintered_2024",
+   "node_id": "asc_n_press_sinter",
+   "metric_kind": "geographic_concentration",
+   "value": 94,
+   "unit": "percent",
+   "qualifier": "exact",
+   "period": "2024",
+   "geography": "China",
+   "denominator": "Global production of sintered permanent magnets",
+   "method": "Public-authority report: share reported by the IEA",
+   "source_url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+   "source_publisher": "International Energy Agency",
+   "source_locator": "Executive summary, supply-chain concentration paragraph",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "All end uses, not a robot-specific dependency. Not a share of rare-earth mining or refining.",
+   "status": "published"
+  }
+ ],
+ "counts": {
+  "branches": 2,
+  "nodes": 21,
+  "nodes_by_type": {
+   "component_reference": 3,
+   "material_family": 4,
+   "part_family": 4,
+   "process": 7,
+   "equipment": 3
+  },
+  "relations": 22,
+  "relations_by_evidence": {
+   "documented_relationship": 3,
+   "general_dependency": 16,
+   "hypothesis": 3
+  },
+  "metrics": 1
+ }
+}

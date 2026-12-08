@@ -25,7 +25,7 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <deployment-programs|software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing>
+  atlas <deployment-programs|software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing|actuation-supply-chain>
                                    A published atlas (public)
   offers [--task id] [--modality m] [--territory CC] [--provider ref] [--model ref] [--query words] [--limit n]
                                    Commercial offers: purchase, rental, RaaS and robot-delivered services (public)
@@ -55,12 +55,14 @@ Commands
 Options
   --api <url>     API origin (default https://whyhumanoid-premium.javier-198.workers.dev)
   --profile <id> Exact software profile, with atlas software
+  --node <id>    Exact node asc_n_..., with atlas actuation-supply-chain
+  --component <id> Exact Components id CMP-..., with atlas actuation-supply-chain
   --site <url>    Site origin for atlases (default https://whyhumanoid.com)
   --key <key>     API key (default: the WHYHUMANOID_API_KEY environment variable)
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { 'deployment-programs': '/data/deployments/programs.json', software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json' };
+const ATLASES = { 'deployment-programs': '/data/deployments/programs.json', software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json', 'actuation-supply-chain': '/data/components/actuation-supply-chain.json' };
 
 function parse(argv) {
   const positional = [];
@@ -124,8 +126,16 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
       const p = new URLSearchParams();
       if (opts.profile !== undefined) p.set('profile', opts.profile);
       result = await call(api, `/v1/atlases/software${p.size ? '?' + p : ''}`, key);
+    } else if (name === 'actuation-supply-chain') {
+      if (opts.profile !== undefined) throw new Error('--profile is for atlas software only');
+      if (opts.node !== undefined && opts.component !== undefined) throw new Error('use --node or --component, not both');
+      const p = new URLSearchParams();
+      if (opts.node !== undefined) p.set('node', opts.node);
+      if (opts.component !== undefined) p.set('component', opts.component);
+      result = await call(api, `/v1/atlases/actuation-supply-chain${p.size ? '?' + p : ''}`, key);
     } else {
       if (opts.profile !== undefined) throw new Error('--profile is for atlas software only');
+      if (opts.node !== undefined || opts.component !== undefined) throw new Error('--node and --component are for atlas actuation-supply-chain only');
       const response = await fetch(new URL(ATLASES[name], site));
       if (!response.ok) throw new Error(`The site answered ${response.status}`);
       result = await response.json();

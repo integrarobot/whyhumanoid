@@ -6,9 +6,14 @@ import { componentsCore } from './export-components.mjs';
 import { anatomyContent, renderAnatomy } from './anatomy-view.mjs';
 import { loadWiki } from './wiki-model.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
+import { entryHref } from './actuation-view.mjs';
+import { FILE as ACTUATION_FILE } from '../server/src/actuation/contract.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
+// The actuation supply chain pilot (8 Dec 2026): entry links appear only once its public snapshot exists.
+export const actuationSnapshot = () => (existsSync(new URL(ACTUATION_FILE, root)) ? read(ACTUATION_FILE) : null);
+const ACTUATION_ENTRY = { motion: ['Actuation supply chain', 'Follow a motor and a reducer back to their materials, processes and equipment.'], materials: ['Magnet and electrical-steel routes', 'See where these materials sit in the actuation supply chain pilot.'] };
 const W = componentsCore();
 const esc = W.esc;
 
@@ -221,6 +226,10 @@ function supplyExamples(cm) {
 
 const ECOSYSTEM = [['/software/', 'AI & software'], ['/simulators/', 'Simulators'], ['/humanoids/', 'Humanoids'], ['/other-robots/', 'Other robots'], ['/deployments/', 'Deployments'], ['/integrators/', 'Integrators']];
 
+function actuationEntry(key) {
+  const href = ACTUATION_ENTRY[key] ? entryHref(actuationSnapshot(), key) : null;
+  return href ? `<p class="sc-asc"><a href="${href}"><b>${esc(ACTUATION_ENTRY[key][0])} <span aria-hidden="true">→</span></b><span>${esc(ACTUATION_ENTRY[key][1])}</span></a></p>` : '';
+}
 function supplyStack(cm) {
   const counts = famCounts(cm);
   const n = cm.coverage.counts;
@@ -233,7 +242,7 @@ function supplyStack(cm) {
     const eye = `<span class="sc-eye">${String(i + 1).padStart(2, '0')} · Function</span>`;
     if (!total) return `<li class="sc-gap" id="sc-${b.key}">${icon(b)}<div class="sc-mean">${eye}<h3>${esc(b.label)}</h3><p>${esc(b.purpose)}</p></div><p class="sc-tag">Not yet catalogued</p></li>`;
     const ex = examples[b.key];
-    return `<li class="sc-layer" id="sc-${b.key}">${icon(b)}<div class="sc-mean">${eye}<h3>${esc(b.label)}</h3><p>${esc(b.purpose)}</p></div>
+    return `<li class="sc-layer" id="sc-${b.key}">${icon(b)}<div class="sc-mean">${eye}<h3>${esc(b.label)}</h3><p>${esc(b.purpose)}</p>${actuationEntry(b.key)}</div>
 <div class="sc-cov"><a class="sc-total" href="/components/?grp=${b.key}#catalogue" aria-label="${total} ${total === 1 ? 'product' : 'products'} in ${esc(b.label)}"><b>${total}</b><span>${total === 1 ? 'product' : 'products'}</span></a>
 <ul class="sc-fams">${fams.map(([k, label]) => `<li><a href="/components/?fam=${k}#catalogue"><span>${esc(label)}</span><b>${counts[k]}</b></a></li>`).join('')}</ul></div>
 ${ex.length ? `<div class="sc-ex"><span class="sc-eye">Examples in the catalogue</span><ul class="sc-makers">${ex.map((e) => `<li><a href="/components/${e.id.toLowerCase()}/">${esc(e.maker)}<small>${esc(e.name)}</small></a></li>`).join('')}</ul></div>` : ''}</li>`;
@@ -287,7 +296,9 @@ ${side((s) => poly([[36, 78], [62, 78], [59, 168], [39, 168]], s)
 const robotPages = () => JSON.parse(readFileSync(new URL('data/pages.json', root), 'utf8')).robots;
 export function anatomyOf(cm) {
   const robots = robotPages();
-  return anatomyContent({ wiki: loadWiki(), counts: famCounts(cm), families: W.FAMILIES, areas: EXPLORER_AREAS, facts: cm.hardwareFacts ?? [], relations: cm.relations ?? [], robotPath: (id) => robots[String(id)] ?? null });
+  const snap = actuationSnapshot();
+  const supply = snap ? { motor: entryHref(snap, 'motor'), reducer: entryHref(snap, 'reducer') } : {};
+  return anatomyContent({ wiki: loadWiki(), counts: famCounts(cm), families: W.FAMILIES, areas: EXPLORER_AREAS, facts: cm.hardwareFacts ?? [], relations: cm.relations ?? [], robotPath: (id) => robots[String(id)] ?? null, supply });
 }
 function explorer(cm) {
   return renderAnatomy(anatomyOf(cm), { bodySvg: explorerSvg() });
