@@ -80,13 +80,15 @@ export function addFromReceipt(atlas, receipt, { receiptName, builtAt }) {
   const known = new Set([...prior.catalogue.map((b) => b.benchmark_id), ...prior.results.map((r) => r.result_id)]);
   const clash = [...addCat.map((b) => b.benchmark_id), ...addRes.map((r) => r.result_id)].filter((id) => known.has(id));
   if (clash.length) throw new Error(`already published, refused (a correction needs a full export): ${clash.join(', ')}`);
-  for (const r of addRes) if (!addCat.some((b) => b.benchmark_id === r.benchmark_id)) throw new Error(`result ${r.result_id} belongs to ${r.benchmark_id}, which is not in this receipt`);
+  // A new result belongs to a benchmark of this receipt or to one already published (new rows only; a change to a
+  // published row still needs a full export).
+  for (const r of addRes) if (!addCat.some((b) => b.benchmark_id === r.benchmark_id) && !prior.catalogue.some((b) => b.benchmark_id === r.benchmark_id)) throw new Error(`result ${r.result_id} belongs to ${r.benchmark_id}, which is neither in this receipt nor published`);
   const catalogue = [...prior.catalogue, ...addCat];
   const results = [...prior.results, ...addRes];
   const problems = atlasProblems(catalogue, results, prior.datasets);
   if (problems.length) throw new Error(`atlas validation failed:\n- ${problems.join('\n- ')}`);
   const out = buildAtlas({ catalogue, results, datasets: prior.datasets, exportedAt: atlas.snapshot.exported_at, builtAt });
-  out.snapshot.added_by_id = [...(atlas.snapshot.added_by_id ?? []), { receipt: receiptName, benchmark_ids: addCat.map((b) => b.benchmark_id), results: addRes.length, added_at: builtAt }];
+  out.snapshot.added_by_id = [...(atlas.snapshot.added_by_id ?? []), { receipt: receiptName, benchmark_ids: addCat.map((b) => b.benchmark_id), results: addRes.length, ...(addRes.some((r) => !addCat.some((b) => b.benchmark_id === r.benchmark_id)) ? { result_ids: addRes.map((r) => r.result_id) } : {}), added_at: builtAt }];
   const snap = snapshotProblems(out);
   if (snap.length) throw new Error(`snapshot outside the allowlist:\n- ${snap.join('\n- ')}`);
   return out;

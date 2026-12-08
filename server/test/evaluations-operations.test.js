@@ -305,3 +305,45 @@ test('the new runtime reads the real version 1 snapshot and the version 2 snapsh
   const old = structuredClone(V2); old.contract = CONFIG_CONTRACT_V1;
   assert.ok(configurationSnapshotProblems(old).length);
 });
+
+// ---- The native-write pilot payload (proposal; Codex writes the master) ----------------------------------------------
+
+test('pilot payload: the proposed rows validate against the contract and give the confirmed figures', async () => {
+  const { addFromReceipt } = await import('../../tools/export-benchmarks.mjs');
+  const payload = read('ops/agentic-operations/pilot/2026-12-08-native-write-payload.json');
+  const atlas = addFromReceipt(realAtlas, payload, { receiptName: 'pilot', builtAt: '2026-12-08T09:00:00.000Z' });
+  // Additive: every earlier benchmark and result unchanged, the 24 PAW rows included.
+  for (const r of realAtlas.results) assert.deepEqual(atlas.results.find((x) => x.id === r.id), r);
+  assert.equal(atlas.results.filter((r) => r.benchmark_id === 'bm-paw').length, 28);
+  const v = structuredClone(readback);
+  for (const [tab, rows] of Object.entries(payload.tabs)) {
+    if (rows.append) { assert.deepEqual(rows.append[0], v[tab][0]); v[tab].push(...rows.append.slice(1)); } else v[tab] = rows;
+  }
+  const tabs = readConfigurationTabs(v);
+  assert.deepEqual(configurationProblems(tabs, atlas), []);
+  const s = buildConfigurations(tabs, atlas, { exportedAt: '2026-12-08T09:00:00.000Z', builtAt: '2026-12-08T09:00:00.000Z' });
+  assert.deepEqual(configurationSnapshotProblems(s), []);
+  const d = s.derived_metrics.find((x) => x.id === 'dm-paw-agentic-false-done-share');
+  assert.deepEqual([d.status, d.numerator, d.denominator, d.value, d.population_size], ['computed', 226, 1917, 11.79, 3787]);
+  // The pooled counts belong to no agent, and no agent query returns them.
+  for (const id of d.partition_result_ids) assert.equal(s.results.find((r) => r.id === id).configuration_id, null);
+  assert.deepEqual(queryEvaluations(s, { configuration: 'cfg-paw-agentic-claude-fable-5-2' }).derived_metrics, []);
+  // Two PAW agents: same measure and required factors; verification not established, so never comparable within scope.
+  const paw = compareResults(s, 'res-paw-agentic-d10-1-1', 'res-paw-agentic-d10-6-1');
+  assert.equal(paw.status, 'comparable_measure_verification_unknown');
+  assert.equal(paw.causal_attribution, null);
+  // RC: still a source contrast, with the verification reason; mean score never full success.
+  const rc = compareResults(s, 'res-robodojo-rc-tier1-astra-inspect-20261122-mean', 'res-robodojo-rc-tier1-astra-codex-20261122-mean');
+  assert.equal(rc.status, 'source_contrast');
+  assert.equal(rc.verification.status, 'not_established');
+  assert.equal(s.results.find((r) => r.id === 'res-robodojo-rc-tier1-astra-codex-20261122-mean').measure_kind, 'mean_score');
+  // ENPIRE pass@8 is retries within a rollout, never first attempt; evaluations unknown stays null.
+  const e = s.verification_methods.find((m) => m.id === 'vm-enpire-pass-at-8');
+  assert.equal(e.fields.attempt_policy.kind, 'retries_within_rollout');
+  assert.equal(e.fields.metric_denominator.basis, 'not_established');
+  assert.equal(s.results.find((r) => r.id === 'res-enpire-pass-at-8').n_evals, null);
+  // Original RoboDojo is untouched.
+  assert.deepEqual(s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map((c) => c.operations), s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map(() => null));
+  // Public content only.
+  assert.doesNotMatch(JSON.stringify(payload), /docs\.google|drive\.google|spreadsheets\/d|@[a-z0-9-]+\.[a-z]/i);
+});
