@@ -1,0 +1,75 @@
+{
+  "id": "WH-20261208-2207-actuation-supply-chain",
+  "tarea": "WH-20261208-ACTUATION-SUPPLY-CHAIN: piloto público en inglés «Actuation supply chain» en /components/actuation-supply-chain/, con dos ramas ilustrativas (motor de imanes permanentes y transmisión con engranajes), servido también por API, MCP get_atlas y CLI",
+  "origen": "Javier (encargo y aprobación del piloto) y Codex (contrato, escritura del maestro, revisión independiente y despliegue del Worker)",
+  "fecha": "2026-12-08T22:07:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Página estática /components/actuation-supply-chain/, completa sin JavaScript: dos ramas ilustrativas, motor de imanes permanentes (imán, aleación, conversión del metal, refino y separación, fabricación y acabado del imán) y transmisión con engranajes (piezas, mecanizado y acabado, herramientas, equipos y metrología). No es una cadena universal: el accionamiento directo no necesita reductor, no todo motor usa imanes de tierras raras y la 80PS no es una rectificadora de engranajes.",
+    "Cada relación se presenta como relación documentada, dependencia técnica general o hipótesis; ninguna es un proveedor documentado de una pieza (cero documented_supplier_of). Sin muro de logos, puntuación ni clasificación.",
+    "El nodo AK80-9, común a las dos ramas, tiene un solo detalle y un solo id en el DOM, con tarjeta en cada rama; los recuentos por rama son 13 + 9 y el total, 21 nodos distintos. Los nodos genéricos de familia, proceso y equipo se cuentan aparte de los 122 productos del catálogo, que no cambian.",
+    "Accesibilidad e interacción: teclado, enlaces profundos por nodo y rama, restablecer (oculto sin JavaScript), desplazamiento al detalle cuando está en otra rama y sin conectores implícitos entre tarjetas; responsive a 320, 390, 768 y 1440 px sin desbordamiento.",
+    "Entradas desde los bloques Motion & transmission y Materials & thermal interfaces del mapa de seis bloques y desde el detalle de la articulación de Anatomy, que sigue siendo ilustrativa: ningún producto se presenta como instalado en Calvin, G1 u Optimus. Los pasaportes enlazados (cmp-act-001, cmp-red-001, cmp-drv-003 y cmp-mat-008) enlazan de vuelta al piloto.",
+    "Fuente canónica: cuatro pestañas nativas opcionales del maestro (Branches, Nodes, Relations y Metrics, IDs asc_b_, asc_n_, asc_r_ y asc_m_), escritas por Codex. Validador puro y lector público cerrado ante fallos en server/src/actuation/; los borradores se validan en forma y se descartan. Instantánea data/components/actuation-supply-chain.json (2 ramas, 21 nodos, 22 relaciones: 3 documentadas, 16 generales y 3 hipótesis; 1 métrica) solo con tools/export-actuation-supply-chain.mjs. Sin migración ni importación de D1.",
+    "GET /v1/atlases/actuation-supply-chain con filtros node y component (400 ante parámetros no admitidos, 404 ante nodo o componente desconocido), descubrimiento en /v1/atlases, MCP get_atlas con name=actuation-supply-chain y CLI atlas actuation-supply-chain. Manifiesto tools/mcp-public-tools.json y .well-known/mcp.json regenerados desde tools/list real.",
+    "Pruebas: tools/test-actuation.mjs (9, en CI con export-actuation-supply-chain.mjs --check), server/test/actuation-public.test.js (5) y verificador de navegador tools/verify-actuation.mjs (65 comprobaciones, en CI tras la instalación de Chromium)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Actuation supply chain",
+      "url": "https://whyhumanoid.com/components/actuation-supply-chain/"
+    },
+    {
+      "etiqueta": "Instantánea pública",
+      "url": "https://whyhumanoid.com/data/components/actuation-supply-chain.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/actuation-supply-chain"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "PR 685",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/685"
+    },
+    {
+      "etiqueta": "CI de la PR 685",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48154235785"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/542b901b97bf6cd43233bac6c668f7b6221f1c9b"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48157647051"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48157644294"
+    }
+  ],
+  "despliegue": [
+    "PR 685, cabeza aceptada por Codex a46697766e83503825fcc0fa3f1935353d65f747, CI 48154235785 en verde; fusión 542b901b97bf6cd43233bac6c668f7b6221f1c9b; CI de main 48157647051 y Pages 48157644294 completados con éxito.",
+    "Worker TEST (Codex): versión 36d250dd-b584-49c0-88e1-90154def25de, despliegue c6703eda-8823-47b7-a944-6251a5bb9d24, fuente a4669776; comprobación superada a las 20:47:42 UTC.",
+    "Worker de producción (Codex): versión d2b00538-2ee2-4703-a11d-8ccac4f75cb6, despliegue 1908a2e1-1eaa-4a19-8cb1-9627247c888f al 100 %, fuente main 542b901b. La subida no movió tráfico y la activación seleccionó esa versión exacta. Se conservaron runtime 2026-11-01 con nodejs_compat, rutas y cabeceras de assets, bindings y variables; sin migración, importación ni escritura en D1, ni cambios de secretos o facturación. Solo cambió a propósito la versión fijada de TEST."
+  ],
+  "verificaciones": [
+    "Codex, producción a las 21:05:07 UTC con HTTP anónimo y el SDK oficial de MCP: la instantánea publicada mantiene el SHA-256 aa4ce9d05c93f2e37f5e3922c5e53d0a18efb23e667bdd5513440a4ef7ec33a0 y las colecciones nativas canónicas; la API y get_atlas devuelven la misma salida completa, con los 641 campos de fuente por superficie iguales (2 ramas, 21 nodos, 22 relaciones con 3 documentadas, 16 generales y 3 hipótesis, 1 métrica, cero documented_supplier_of).",
+    "Codex: los filtros node=asc_n_metal_reduction y component=CMP-DRV-003 coinciden entre API y MCP, conservan la separación de óxidos y mantienen la hipótesis. Cinco consultas HTTP no válidas devuelven 400 o 404 y tres consultas MCP no válidas devuelven isError. El tools/list real descubre atlas, node y component, y nombre, título, descripción, inputSchema y anotaciones de todas las herramientas coinciden con https://whyhumanoid.com/.well-known/mcp.json.",
+    "Codex, 21:05:06 UTC: los 122 productos originales y todos sus campos de referencia se conservan (web 5.368 campos, API 5.380 y MCP 5.380; API y MCP idénticas, sin altas, bajas ni cambios). Relectura nativa: 697 celdas del piloto exactas y 5.625 celdas originales de Components sin cambios.",
+    "Codex, web en vivo: navegador a cuatro anchos, nodo compartido, enlaces profundos, restablecer, sin JavaScript, bloques de Components y enlaces de vuelta, superado a las 20:48:56 UTC.",
+    "Claude, web en vivo tras Pages: la instantánea de producción coincide con el SHA-256 aa4ce9d0…; node tools/verify-actuation.mjs --base https://whyhumanoid.com pasa 65 de 65; los enlaces de vuelta de cmp-act-001, cmp-red-001, cmp-drv-003 y cmp-mat-008 aparecen una vez cada uno; /components/ enlaza la página y las dos ramas.",
+    "Antes de fusionar: npm test del servidor 675 de 675, tools/test-agents.mjs 11 de 11, test-actuation 9 de 9 y la regresión del verificador de navegador falla con el JavaScript y CSS anteriores (60 de 65) y pasa con los nuevos.",
+    "Límites: el piloto es ilustrativo y no describe una cadena universal ni la de un robot concreto; una dependencia general o una hipótesis no es una relación documentada, y un producto enlazado no está instalado en ningún humanoide por figurar aquí."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa este cierre, informa a Javier y añade su confirmación de aviso en esta rama; después Claude abre la PR conjunta, sigue su CI y la fusiona con la cabeza revisada. Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
