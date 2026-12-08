@@ -6,7 +6,9 @@ editable source. `data/components/tactile-sensing-supply-chain.json` is their pu
 `--check [--from <export>]` in CI. The validator is `server/src/tactile/contract.js`, shared by the exporter, the web
 generator, the HTTP API and the MCP tool; generic checks, the tab reader, the neighbourhood query and the bounded public
 reader are shared with the actuation pilot (`server/src/supply-chain/`). `ops/tactile-supply-chain/intended-rows.json`
-is the reviewed write plan for the native writer; it is not a maintained source and is never published.
+is the reviewed write plan for the native writer, updated on 8 Dec 2026 to equal Codex's exact native read-back
+(canonical input of 98421 bytes, SHA-256 `516ee583cfd4f342e0d2ce4bfa23907668cf66110f5ee714d261907c4454d78d`, after the label correction of `tsc_n_anyskin_flux`). The read-back
+is canonical; the plan is not a maintained source, is never published and serves the tests as an in-memory workbook.
 
 Without the three tabs the exporter writes nothing and the page is not built. Components A:AS and the four Actuation
 tabs are not touched; no D1 table, migration or import is involved; access, prices and quotas do not change. No new

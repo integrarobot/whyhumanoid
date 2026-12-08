@@ -209,7 +209,7 @@
         {
           "name": "get_atlas",
           "title": "Read a published atlas",
-          "description": "Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. A published snapshot: evaluated-configurations (benchmark protocols, evaluated configurations and source contrasts; filters and comparison in get_evaluated_configurations and compare_evaluated_results), benchmark-evidence-events (published changes to benchmark evidence), deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets), or actuation-supply-chain (two illustrative branches, permanent-magnet motor and geared transmission: nodes for catalogue products, material and part families, processes and equipment; relations labelled documented_relationship, general_dependency or hypothesis; optional exact node or component filter). A general dependency explains a family, not a product bill of materials or supplier; a hypothesis is not established; its generic family, process and equipment nodes are counted separately from catalogue product records, and linked product or material examples keep their catalogue record. Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
+          "description": "Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. A published snapshot: evaluated-configurations (benchmark protocols, evaluated configurations and source contrasts; filters and comparison in get_evaluated_configurations and compare_evaluated_results), benchmark-evidence-events (published changes to benchmark evidence), deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets), or actuation-supply-chain (two illustrative branches, permanent-magnet motor and geared transmission: nodes for catalogue products, material and part families, processes and equipment; relations labelled documented_relationship, general_dependency or hypothesis; optional exact node or component filter), or tactile-sensing-supply-chain (two frozen reference designs, DIGIT optical and AnySkin magnetic, each with its revision, licence and source revision: parts, materials, processes, equipment, firmware and signal outputs; same evidence labels and optional exact node or component filter; a context-only product returns its branch marked context_only, never the bill of materials of another design). A general dependency explains a family, not a product bill of materials or supplier; a hypothesis is not established; its generic family, process and equipment nodes are counted separately from catalogue product records, and linked product or material examples keep their catalogue record. Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
           "inputSchema": {
             "type": "object",
             "properties": {
@@ -228,11 +228,12 @@
                   "deployment-data-pilot",
                   "manufacturing",
                   "actuation-supply-chain",
+                  "tactile-sensing-supply-chain",
                   "commercial-offers",
                   "evaluated-configurations",
                   "benchmark-evidence-events"
                 ],
-                "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, software, deployment-programs, deployment-data-pilot, manufacturing, actuation-supply-chain, commercial-offers, evaluated-configurations, benchmark-evidence-events"
+                "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, software, deployment-programs, deployment-data-pilot, manufacturing, actuation-supply-chain, tactile-sensing-supply-chain, commercial-offers, evaluated-configurations, benchmark-evidence-events"
               },
               "program": {
                 "description": "deployment-programs only: exact program filter; omit for all reviewed programmes",
@@ -256,12 +257,12 @@
                 "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
               },
               "node": {
-                "description": "actuation-supply-chain only: exact node id asc_n_..., returns the node, its relations, the nodes at the other end, their metrics and branches",
+                "description": "actuation-supply-chain or tactile-sensing-supply-chain only: exact node id (asc_n_... or tsc_n_...), returns the node, its relations, the nodes at the other end and their branches (and metrics, for actuation)",
                 "type": "string",
                 "maxLength": 80
               },
               "component": {
-                "description": "actuation-supply-chain only: exact Components id CMP-..., returns the nodes that reference it and their neighbourhood",
+                "description": "actuation-supply-chain or tactile-sensing-supply-chain only: exact Components id CMP-..., returns the nodes that reference it and their neighbourhood",
                 "type": "string",
                 "maxLength": 20
               }

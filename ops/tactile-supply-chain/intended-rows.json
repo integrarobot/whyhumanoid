@@ -1,5 +1,5 @@
 {
- "note": "Write plan for the three optional native master tabs of the Tactile sensing supply chain pilot (WH-20261208-TACTILE-SUPPLY-CHAIN), 8 Dec 2026. Codex reviews the primary evidence, writes these rows, rereads them exactly and sends the export. The native master is the maintained source; the public snapshot is exported only from the native read-back. Public graph rows only, no workbook identifiers.",
+ "note": "Reviewed write plan for the three optional native master tabs of the Tactile sensing supply chain pilot (WH-20261208-TACTILE-SUPPLY-CHAIN), 8 Dec 2026, updated to agree with Codex's exact native read-back of the same day (canonical input 98421 bytes, SHA-256 516ee583cfd4f342e0d2ce4bfa23907668cf66110f5ee714d261907c4454d78d, after the label correction of node tsc_n_anyskin_flux; 2 branches, 55 nodes, 55 relations: 54 documented, 1 hypothesis, 0 documented suppliers). The native master is the maintained source and its read-back is canonical; the public snapshot is exported only from that read-back. Public graph rows only, no workbook identifiers.",
  "tabs": {
   "Tactile Supply Chain Branches": [
    [
@@ -47,9 +47,9 @@
     "How AnySkin separates a replaceable magnetic elastomer skin from its magnetometer electronics: the skin compound, moulding, curing and pulse magnetisation, the five-magnetometer board and microcontroller, and what is done with the signal.",
     "CMP-TAC-012",
     "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
-    "MIT (interface software); hardware and CAD licence not stated in the reviewed sources",
+    "MIT at repository level; sketch has a Beerware notice; hardware/CAD rights not established",
     "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/LICENSE",
-    "The MIT licence covers the interface software repository. The reviewed sources do not state a licence for the skin moulds, board or other hardware design files, so nothing here implies a right to manufacture them.",
+    "The interface repository declares MIT, while its embedded board sketch carries its own Beerware notice. Hardware and external CAD rights are not established by these sources. This page records source statements and grants no manufacturing rights.",
     "Magnetic skins that follow the AnySkin description in its paper and project page, with a magnetometer board of the same circuitry.",
     "Not a route for all magnetic tactile sensors: ReSkin uses different particles and silicone, and products such as uSkin are shown only as context. A published laboratory procedure is not a qualified production process.",
     "[\"CMP-TAC-004\"]",
@@ -178,21 +178,37 @@
     "[\"tsc_b_digit_optical\"]",
     7,
     "part",
-    "FT900 microcontroller (BOM: FT900Q-R)",
+    "FT900Q-R microcontroller (BOM rev 2020-1)",
     "The microcontroller on the main PCB that streams the camera image over USB.",
     "[]",
     "FTDI (as listed in the BOM)",
     "BOM rev 2020-1, designator U1.",
     "[{\"url\":\"https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf\",\"publisher\":\"Meta AI Research (digit-design repository)\",\"locator\":\"DIGIT Bill of Materials rev 2020-1, line 17, U1\",\"revision\":\"commit de292229d43e; BOM rev 2020-1\",\"source_date\":\"\"},{\"url\":\"https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md\",\"publisher\":\"Meta AI Research (digit-design repository)\",\"locator\":\"README, Design Notes\",\"revision\":\"commit de292229d43e\",\"source_date\":\"2024-03-11\"}]",
     "2026-12-08",
-    "The README names the original part as FT900-R while the BOM rev 2020-1 lists FT900Q-R; the difference is kept as published.",
+    "BOM rev 2020-1 lists FT900Q-R. The README instead names FT900-R; their identity or equivalence is not established.",
     "[\"Which of FT900-R and FT900Q-R was fitted on built boards?\"]",
+    "published"
+   ],
+   [
+    "tsc_n_digit_mcu_readme",
+    "[\"tsc_b_digit_optical\"]",
+    8,
+    "part",
+    "FT900-R (original MCU name in README)",
+    "Identifier used for the original main-board MCU in the README substitution note; its mapping to the BOM part is unresolved.",
+    "[]",
+    "",
+    "README Design Notes at commit de292229; distinct from the BOM rev 2020-1 identifier.",
+    "[{\"url\":\"https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md\",\"publisher\":\"Meta AI Research (digit-design repository)\",\"locator\":\"README, Design Notes\",\"revision\":\"commit de292229d43e\",\"source_date\":\"2024-03-11\"}]",
+    "2026-12-08",
+    "The README names FT900-R, not the FT900Q-R listed at U1 in the BOM. No equivalence or installed-part identity is inferred.",
+    "[\"Does the README name refer to the FT900Q-R BOM part, or to a different part?\"]",
     "published"
    ],
    [
     "tsc_n_digit_mcu_alt",
     "[\"tsc_b_digit_optical\"]",
-    8,
+    9,
     "part",
     "Microcontroller FT900Q-C-T (substitute)",
     "The microcontroller the repository recommends as a substitute because of shortages.",
@@ -208,7 +224,7 @@
    [
     "tsc_n_digit_flex",
     "[\"tsc_b_digit_optical\"]",
-    9,
+    10,
     "subassembly",
     "Lighting flex PCB",
     "A two-layer polyimide flex board with RGB LEDs that lights the gel from its perimeter; it connects to the main PCB through a board connector.",
@@ -224,7 +240,7 @@
    [
     "tsc_n_digit_led",
     "[\"tsc_b_digit_optical\"]",
-    10,
+    11,
     "part",
     "RGB LEDs ARGB1313HS-TR",
     "The RGB LEDs of flex revision 2020-1.",
@@ -240,7 +256,7 @@
    [
     "tsc_n_digit_led_alt",
     "[\"tsc_b_digit_optical\"]",
-    11,
+    12,
     "part",
     "LEDs 19-337C/RSBHGHC-A88/4T (flex rev 2021-2)",
     "The LED part number of flex revision 2021-2, which the README recommends as a substitute.",
@@ -256,7 +272,7 @@
    [
     "tsc_n_digit_housings",
     "[\"tsc_b_digit_optical\"]",
-    12,
+    13,
     "part",
     "Printed housings: rear, main and acrylic clip",
     "Three 3D-printed housing parts that hold the boards, the gel and the window, closed with M2 hex socket screws.",
@@ -272,7 +288,7 @@
    [
     "tsc_n_digit_firmware",
     "[\"tsc_b_digit_optical\"]",
-    13,
+    14,
     "firmware_software",
     "DIGIT firmware and programmer",
     "The firmware binary flashed over USB in DFU mode with the repository programmer, which also assigns a serial number.",
@@ -288,7 +304,7 @@
    [
     "tsc_n_solaris",
     "[\"tsc_b_digit_optical\"]",
-    14,
+    15,
     "material",
     "Smooth-On Solaris silicone (gel body)",
     "The silicone cast in the mould to form the gel body; the guide calls it Solaris Shore 10A.",
@@ -304,10 +320,10 @@
    [
     "tsc_n_digit_coat",
     "[\"tsc_b_digit_optical\"]",
-    15,
+    16,
     "composite",
     "White reflective coating",
-    "The sprayed coat on the gel surface: equal parts A and B of EcoFlex 00-10 with white silicone pigment at 3% of that weight, thinned with NOVOCS.",
+    "Reflective coating based on EcoFlex 00-10, white silicone pigment and NOVOCS thinner, as described in the 2020 guide.",
     "[]",
     "",
     "Quick Start Guide of 6 June 2020, section 6.1.",
@@ -320,7 +336,7 @@
    [
     "tsc_n_silpoxy",
     "[\"tsc_b_digit_optical\"]",
-    16,
+    17,
     "material",
     "Smooth-On Sil-Poxy optically clear adhesive",
     "The adhesive that bonds the coated gel to the acrylic window.",
@@ -336,7 +352,7 @@
    [
     "tsc_n_inhibit_x",
     "[\"tsc_b_digit_optical\"]",
-    17,
+    18,
     "material",
     "Smooth-On Inhibit X",
     "A layer sprayed on the cured gels before the white coat.",
@@ -352,7 +368,7 @@
    [
     "tsc_n_ipa",
     "[\"tsc_b_digit_optical\"]",
-    18,
+    19,
     "material",
     "Isopropyl alcohol (99%)",
     "Cleaning agent for the moulds and the removed gels.",
@@ -368,7 +384,7 @@
    [
     "tsc_n_acrylic",
     "[\"tsc_b_digit_optical\"]",
-    19,
+    20,
     "material",
     "Optically clear acrylic sheet, 4 mm",
     "The sheet the window is laser cut from.",
@@ -384,7 +400,7 @@
    [
     "tsc_n_vero",
     "[\"tsc_b_digit_optical\"]",
-    20,
+    21,
     "material",
     "Vero Black Plus (recommended print material)",
     "The photopolymer the guide recommends for the printed housings, with a glossy finish.",
@@ -400,7 +416,7 @@
    [
     "tsc_n_pcba",
     "[\"tsc_b_digit_optical\"]",
-    21,
+    22,
     "process",
     "PCB fabrication and assembly",
     "Fabrication of the main and flex boards from the Gerber files to the stated specifications, by a turnkey assembly service or by hand population.",
@@ -416,7 +432,7 @@
    [
     "tsc_n_print",
     "[\"tsc_b_digit_optical\",\"tsc_b_anyskin_magnetic\"]",
-    22,
+    23,
     "process",
     "3D printing",
     "Additive manufacturing of the DIGIT housings and of the fingertip that an AnySkin skin is pulled over.",
@@ -432,7 +448,7 @@
    [
     "tsc_n_laser",
     "[\"tsc_b_digit_optical\"]",
-    23,
+    24,
     "process",
     "Laser cutting",
     "Cutting the window from acrylic sheet.",
@@ -448,7 +464,7 @@
    [
     "tsc_n_digit_cast",
     "[\"tsc_b_digit_optical\"]",
-    24,
+    25,
     "process",
     "Gel casting and curing",
     "Cleaning the mould, filling it with Solaris silicone, curing on a flat surface in still air and removing and cleaning the gels.",
@@ -464,7 +480,7 @@
    [
     "tsc_n_digit_coating",
     "[\"tsc_b_digit_optical\"]",
-    25,
+    26,
     "process",
     "Airbrush coating",
     "Spraying Inhibit X and then two or more coats of the white mixture, each quickly heat-set, and drying in an enclosed area.",
@@ -480,7 +496,7 @@
    [
     "tsc_n_digit_bond",
     "[\"tsc_b_digit_optical\"]",
-    26,
+    27,
     "process",
     "Bonding the gel to the window",
     "Pressing the gel onto a small amount of optically clear adhesive on the window and wiping away the excess.",
@@ -496,7 +512,7 @@
    [
     "tsc_n_digit_assembly",
     "[\"tsc_b_digit_optical\"]",
-    27,
+    28,
     "process",
     "Sensor assembly",
     "Press-fitting the main PCB and housings, connecting the flex board, snap-fitting the gel holder and fastening four M2 screws with a 1.5 mm hex driver.",
@@ -512,7 +528,7 @@
    [
     "tsc_n_digit_stream",
     "[\"tsc_b_digit_optical\"]",
-    28,
+    29,
     "process",
     "Live image stream check",
     "Connecting the sensor with the digit-interface Python package and displaying its live output.",
@@ -528,7 +544,7 @@
    [
     "tsc_n_digit_mould",
     "[\"tsc_b_digit_optical\"]",
-    29,
+    30,
     "equipment",
     "Gel mould (3 x 3)",
     "The mould for nine gels, with its CAD file in the repository; the guide recommends machining it from aluminium, or sanding it if 3D printed.",
@@ -544,7 +560,7 @@
    [
     "tsc_n_airbrush",
     "[\"tsc_b_digit_optical\"]",
-    30,
+    31,
     "equipment",
     "Airbrush (two systems or one with two heads)",
     "Applies Inhibit X and the white coating.",
@@ -560,7 +576,7 @@
    [
     "tsc_n_j750",
     "[\"tsc_b_digit_optical\"]",
-    31,
+    32,
     "equipment",
     "Stratasys J750 (recommended printer)",
     "The 3D printer the guide recommends for the housings.",
@@ -576,7 +592,7 @@
    [
     "tsc_n_digit_image",
     "[\"tsc_b_digit_optical\"]",
-    32,
+    33,
     "signal_output",
     "Camera image stream",
     "Images of the inside of the gel streamed over USB; contact appears as deformation of the coated surface.",
@@ -704,7 +720,7 @@
    [
     "tsc_n_anyskin_tip",
     "[\"tsc_b_anyskin_magnetic\"]",
-    21,
+    22,
     "part",
     "Printed fingertip",
     "The 3D-printed tip with a slot for the board, over which the skin is pulled.",
@@ -720,7 +736,7 @@
    [
     "tsc_n_anyskin_firmware",
     "[\"tsc_b_anyskin_magnetic\"]",
-    23,
+    24,
     "firmware_software",
     "Board sketch and MLX90393 library",
     "Arduino code that reads the five chips in burst mode and streams their readings, with a forked MLX90393 library included as a submodule; the Python package reads and visualises the stream.",
@@ -736,7 +752,7 @@
    [
     "tsc_n_dragonskin",
     "[\"tsc_b_anyskin_magnetic\"]",
-    24,
+    25,
     "material",
     "Dragon Skin 10 Slow (material base)",
     "The platinum-cure silicone used as the matrix of the AnySkin skin compound.",
@@ -752,7 +768,7 @@
    [
     "tsc_n_mqfp",
     "[\"tsc_b_anyskin_magnetic\"]",
-    25,
+    26,
     "material",
     "MQFP-15-7 magnetic particles (25 µm)",
     "The magnetic powder mixed into the silicone; magnetised after curing.",
@@ -768,7 +784,7 @@
    [
     "tsc_n_anyskin_compound",
     "[\"tsc_b_anyskin_magnetic\"]",
-    26,
+    27,
     "composite",
     "Magnetic elastomer compound",
     "Dragon Skin 10 Slow parts A and B mixed with MQFP-15-7 particles in a 1:1:2 ratio.",
@@ -784,12 +800,12 @@
    [
     "tsc_n_mqp",
     "[\"tsc_b_anyskin_magnetic\"]",
-    27,
+    28,
     "material",
     "MQP-15-7 magnetic particles (ReSkin, not AnySkin)",
     "The particles ReSkin uses; the AnySkin paper distinguishes them from AnySkin's MQFP-15-7.",
     "[]",
-    "Magnequench (as named in the paper)",
+    "Magnequench (as listed on the ReSkin project page)",
     "ReSkin as described on reskin.dev and in the AnySkin paper.",
     "[{\"url\":\"https://arxiv.org/abs/2409.08276v3\",\"publisher\":\"Bhirangi et al., arXiv\",\"locator\":\"Sections III and IV-B\",\"revision\":\"arXiv:2409.08276v3 (2024-09-27)\",\"source_date\":\"2024-09-27\"},{\"url\":\"https://reskin.dev/\",\"publisher\":\"ReSkin authors (project page)\",\"locator\":\"Design and Fabrication (read by Codex 2026-12-08)\",\"revision\":\"page as read on 2026-12-08\",\"source_date\":\"\"}]",
     "2026-12-08",
@@ -800,7 +816,7 @@
    [
     "tsc_n_anyskin_casting",
     "[\"tsc_b_anyskin_magnetic\"]",
-    28,
+    29,
     "process",
     "Mixing, moulding and curing the skin",
     "Mixing the compound and curing it in a two-part mould designed for the end-effector.",
@@ -816,7 +832,7 @@
    [
     "tsc_n_anyskin_magnetising",
     "[\"tsc_b_anyskin_magnetic\"]",
-    29,
+    30,
     "process",
     "Pulse magnetisation",
     "Magnetising the cured skin with a pulse magnetiser.",
@@ -832,7 +848,7 @@
    [
     "tsc_n_anyskin_fitting",
     "[\"tsc_b_anyskin_magnetic\"]",
-    30,
+    31,
     "process",
     "Fitting and replacing the skin",
     "Pulling a skin over the printed tip with the board in its slot, without adhesive; a damaged skin is replaced by another.",
@@ -848,7 +864,7 @@
    [
     "tsc_n_anyskin_mould",
     "[\"tsc_b_anyskin_magnetic\"]",
-    31,
+    32,
     "equipment",
     "Two-part skin mould",
     "The mould that shapes the skin, designed with the authors' design tool.",
@@ -864,7 +880,7 @@
    [
     "tsc_n_pulse_magnetiser",
     "[\"tsc_b_anyskin_magnetic\"]",
-    32,
+    33,
     "equipment",
     "Pulse magnetiser",
     "Equipment that magnetises the particles in the cured skin.",
@@ -880,9 +896,9 @@
    [
     "tsc_n_anyskin_flux",
     "[\"tsc_b_anyskin_magnetic\"]",
-    33,
+    34,
     "signal_output",
-    "Raw magnetic flux readings",
+    "Raw magnetic field readings",
     "Magnetic flux density in three axes from each of five magnetometers; the library drops the chips' temperature readings by default.",
     "[]",
     "",
@@ -896,7 +912,7 @@
    [
     "tsc_n_anyskin_zero",
     "[\"tsc_b_anyskin_magnetic\"]",
-    34,
+    35,
     "signal_processing",
     "Zero (baseline) re-adjustment",
     "Re-setting the zero measurement when drift shows a non-zero reading with no load.",
@@ -912,7 +928,7 @@
    [
     "tsc_n_anyskin_learned",
     "[\"tsc_b_anyskin_magnetic\"]",
-    35,
+    36,
     "signal_processing",
     "Learned models on the signal",
     "Models trained on the raw signal, such as slip detection (an LSTM trained on 30 everyday objects, reported at 92% accuracy) and behaviour-cloning policies.",
@@ -928,7 +944,7 @@
    [
     "tsc_n_anyskin_force",
     "[\"tsc_b_anyskin_magnetic\"]",
-    36,
+    37,
     "signal_processing",
     "Calibrated force measurement (not established)",
     "A force output in physical units traceable to a reference.",
@@ -1107,13 +1123,13 @@
    ],
    [
     "tsc_r_mcu_sub",
-    "tsc_n_digit_mcu",
+    "tsc_n_digit_mcu_readme",
     "tsc_n_digit_mcu_alt",
     "substitutes_with",
     "documented_relationship",
     "Because of shortages, the README recommends replacing the main PCB MCU FT900-R with FT900Q-C-T.",
     "README design note at commit de292229, main PCB.",
-    "Recommended when the original is out of stock; the README names the original FT900-R while BOM rev 2020-1 lists FT900Q-R. No test of equivalence is published.",
+    "The recommendation concerns the original named FT900-R in the README. Its mapping to the FT900Q-R BOM part is unresolved; no equivalence or drop-in substitution for the BOM part is asserted.",
     "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
     "Meta AI Research (digit-design repository)",
     "README, Design Notes",
