@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { fromWorkbook, actuationProblems, TABS, HEADERS, FILE, PAGE_PATH } from '../server/src/actuation/contract.js';
 import { renderActuationPage, entryHref, componentNodes, componentBacklink } from './actuation-view.mjs';
 import { publishedComponentIds } from './export-actuation-supply-chain.mjs';
@@ -91,7 +92,7 @@ test('the exporter rejects a malformed draft and keeps the previous snapshot', (
   try {
     const from = join(dir, 'export.json');
     writeFileSync(from, JSON.stringify(malformedDraft()));
-    assert.throws(() => execFileSync(process.execPath, ['--no-warnings', new URL('export-actuation-supply-chain.mjs', import.meta.url).pathname, '--from', from, '--exported-at', AT], { stdio: 'pipe' }), (e) => /asc_n_invalid_draft/.test(String(e.stderr)));
+    assert.throws(() => execFileSync(process.execPath, ['--no-warnings', fileURLToPath(new URL('export-actuation-supply-chain.mjs', import.meta.url)), '--from', from, '--exported-at', AT], { stdio: 'pipe' }), (e) => /asc_n_invalid_draft/.test(String(e.stderr)));
   } finally { rmSync(dir, { recursive: true, force: true }); }
   assert.equal(hash(), before);
   assert.equal(existsSync(new URL(`${FILE}.tmp`, root)), false);
