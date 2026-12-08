@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261208-2013-dart-representacion",
+  "tarea": "Publicar la representación geográfica aprobada de DART, separada de la cobertura de instalación y mantenimiento",
+  "origen": "Javier; revisión autorizada de contenido de integradores",
+  "fecha": "2026-12-08T20:13:41+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "DART declara representantes en Bélgica, Luxemburgo y Marruecos. Publicado como representación, sin ampliar la cobertura de servicios registrada para Francia.",
+    "Cuatro campos canónicos escritos y releídos. Actualizados el perfil, atlas y revisión de fuentes de DART, sin nuevos casos ni cambios de fase a las referencias anteriores.",
+    "Conservadas las actualizaciones concurrentes mediante integración de main y regeneración. Sin correspondencia privada, permisos originales, contactos o exportaciones del libro en Git."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública DART",
+      "url": "https://whyhumanoid.com/companies/dart-solutions/"
+    },
+    {
+      "etiqueta": "PR681",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/681"
+    },
+    {
+      "etiqueta": "CI del PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48136317189"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48138780308"
+    }
+  ],
+  "despliegue": [
+    "PR681 fusionado como ed876aa90e61d2f1cd2b3c565f1ec8f7c8feca76. CI 48136317189 correcto sobre 7b6283e709f886510300d060d69094325805c775. Pages 48138780308 correcto. Ficha pública, atlas HTTP y MCP comprobados el 8/12/2026."
+  ],
+  "verificaciones": [
+    "29 pruebas locales correctas; guardia pública, reservados y CSP correctos. CI completo correcto antes de fusionar.",
+    "La ficha y el atlas público muestran representantes y el límite de servicio; los territorios de servicio conservan Francia.",
+    "La API tabular conserva cuatro campos antiguos: descripción, revisión, verificación y límites. No se repite la importación de producción previamente rechazada por revisión automática."
+  ],
+  "pendientes": [
+    "Sincronizar los cuatro campos de DART en la API tabular por el flujo de producción autorizado, con su verificación. Publicación web y atlas MCP ya comprobadas."
+  ],
+  "siguiente_accion": "Esperar autorización explícita solicitada a Javier para la importación acotada de Integrators o verificar una actualización independiente. Después comprobar los 26 campos y, si falta, enviar al proveedor el enlace de esta ampliación."
+}
