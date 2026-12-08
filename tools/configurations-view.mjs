@@ -46,6 +46,19 @@ function verificationBlock(m, vocab) {
   return `<details><summary>How the outcome was verified</summary><dl class="cfg-dates">${items}</dl><p class="dim">${esc(m.scope)}. ${esc(m.limitations)} <a href="${esc(m.source_url)}" rel="noopener">Source</a> ${esc(m.source_locator)}.</p></details>`;
 }
 
+// The verification method named by the derived metric: who decided each outcome, over which population, with which
+// attempt policy, shown next to the ratio (a short visible line, then every field).
+function derivedVerification(d, snapshot) {
+  const ov = snapshot.vocabulary.operations;
+  const m = (snapshot.verification_methods ?? []).find((x) => x.id === d.verification_id) ?? null;
+  if (!m) return '<p class="dim">How the outcomes behind these counts were verified is not documented here.</p>';
+  const f = m.fields;
+  const said = (key, vocab) => (f[key].basis === 'source_stated' ? `${vocab && f[key].kind ? `${esc(vocab[f[key].kind])}: ` : ''}${esc(f[key].value)}` : `not established${f[key].missing_reason ? ` (${esc(f[key].missing_reason)})` : ''}`);
+  return `<p><b>Outcome verification</b> <code>${esc(m.id)}</code>: ${esc(m.scope)}.</p>
+<ul><li>Who decided each outcome: ${said('assessor', ov.assessor_kinds)}</li><li>Counted over: ${said('metric_denominator')}</li><li>First attempt or retries: ${said('attempt_policy', ov.attempt_policies)}</li></ul>
+${verificationBlock(m, snapshot.vocabulary)}`;
+}
+
 function derivedBlock(d, snapshot) {
   const cell = (id) => snapshot.results.find((r) => r.id === id);
   const sum = (ids) => ids.map((id) => `${esc(cell(id)?.metric ?? id)} (${esc(cell(id) ? fmtValue(cell(id)) : 'not published')})`).join(' + ');
@@ -53,6 +66,7 @@ function derivedBlock(d, snapshot) {
 <h4>${esc(d.label)}: ${d.status === 'computed' ? `${esc(d.value)} %` : 'not computable'}</h4>
 <p>${d.status === 'computed' ? `${esc(d.numerator)} of ${esc(d.denominator)}.` : esc(d.reason)} ${esc(d.formula_label)}.</p>
 <ul><li>Numerator: ${sum(d.numerator_result_ids)}</li><li>Denominator: ${sum(d.denominator_result_ids)}</li><li>Population, N = ${esc(d.population_size)}: ${esc(d.population)}. ${esc(d.partition_basis_label)} <span class="dim">(${esc(d.partition_locator)})</span></li></ul>
+${derivedVerification(d, snapshot)}
 <details><summary>All ${d.partition_result_ids.length} cells of the population</summary><ul class="cfg-results">${d.partition_result_ids.map((id) => { const r = cell(id); return r ? `<li id="${esc(r.id)}"><b>${esc(r.metric)}: ${esc(fmtValue(r))}</b> <span class="dim">${esc(r.model)}; ${r.configuration_id ? `configuration <code>${esc(r.configuration_id)}</code>` : 'not attributed to any configuration'}. ${esc(r.limitations ?? '')}</span></li>` : `<li>${esc(id)}: not published</li>`; }).join('')}</ul></details>
 <p class="dim">${esc(d.limitations)} Computed by Why Humanoid? from the source counts; the counts are the source's. <a href="${esc(d.source_url)}" rel="noopener">Source</a> ${esc(d.source_locator)}; checked ${esc(d.checked_at)}.</p>
 </article>`;

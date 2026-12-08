@@ -360,6 +360,10 @@ test('native read-back: the written rows validate against the contract and give 
   const { renderConfigurations } = await import('../../tools/configurations-view.mjs');
   const html = renderConfigurations(s);
   for (const x of ['What the agent does, and what the run depends on', 'How the outcome was verified', 'Metrics computed from source counts', '11.79 %', '226 of 1917', 'not attributed to any configuration', 'Population, N = 3787']) assert.ok(html.includes(x), x);
+  // The derived share names its own verification method next to the ratio: who decided failure, over what, attempts unknown.
+  const derived = html.slice(html.indexOf('id="dm-paw-agentic-false-done-share"'));
+  const block = derived.slice(0, derived.indexOf('</article>'));
+  for (const x of ['Outcome verification', 'vm-paw-agentic-done-verdicts', 'Human assessor: A teleoperator rates each trial', '3787 of 5400', 'First attempt or retries: not established', 'How the outcome was verified']) assert.ok(block.includes(x), `derived block: ${x}`);
   assert.ok(!/226 of 5400(?!\))/.test(html.replace('never 226 of 5400', '')), 'never 226 of 5400 as a value');
   // Original RoboDojo is untouched.
   assert.deepEqual(s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map((c) => c.operations), s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map(() => null));

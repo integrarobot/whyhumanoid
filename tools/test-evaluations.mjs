@@ -15,7 +15,8 @@ const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url),
 const atlas = read('data/benchmarks/atlas.json');
 const snapshot = read('data/benchmarks/configurations.json');
 const events = read('data/benchmarks/evidence-events.json');
-const readback = read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json');
+// The master read-back of record: AGENTIC3's full native read-back (8 Dec 2026), a superset of the 7 Dec tabs.
+const readback = read('ops/agentic-operations/pilot/2026-12-08-native-readback.json').tabs;
 const tabs = () => structuredClone(readConfigurationTabs(readback));
 const RC_I = 'res-robodojo-rc-tier1-astra-inspect-20261122-mean';
 const RC_C = 'res-robodojo-rc-tier1-astra-codex-20261122-mean';
@@ -46,10 +47,13 @@ test('original RoboDojo, RoboDojo-RC Tier 1 and SET are distinct protocol identi
 
 test('the atlas addition is additive: every earlier benchmark and result is unchanged', () => {
   const before = read('ops/evaluated-configurations/pilot/2026-12-07-benchmarks-master-receipt.json');
+  const agentic = read('ops/agentic-operations/pilot/2026-12-08-native-readback.json');
   assert.equal(before.results.length, 14);
-  const ids = new Set(before.results.map((r) => r[0]));
+  assert.equal(agentic.results.length, 5);
+  const ids = new Set([...before.results, ...agentic.results].map((r) => r[0]));
   const others = atlas.results.filter((r) => !ids.has(r.id));
   assert.equal(others.length, 2717);
+  assert.throws(() => addFromReceipt(atlas, agentic, { receiptName: 'x', builtAt: '2026-12-08T00:00:00Z' }), /already published/);
   assert.ok(atlas.benchmarks.some((b) => b.id === 'bm-nvidia-robolab-120'));
   // A second addition of the same ids is refused.
   assert.throws(() => addFromReceipt(atlas, before, { receiptName: 'x', builtAt: '2026-12-07T00:00:00Z' }), /already published/);
@@ -163,20 +167,27 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   const upd = events.milestones.filter((m) => m.origin === 'product_update');
   assert.equal(base.length, 27);
   assert.ok(base.every((m) => m.first_published_at === null && m.change_class === 'baseline'));
-  assert.deepEqual(upd.map((m) => m.benchmark_id).sort(), ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
-  assert.ok(upd.every((m) => m.change_class === 'coverage_expansion'));
-  const rc = upd.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
+  const pilotBatch = upd.filter((m) => m.batch.id === 'eval3-pilot-2026-12-07');
+  assert.deepEqual(pilotBatch.map((m) => m.benchmark_id).sort(), ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
+  assert.ok(pilotBatch.every((m) => m.change_class === 'coverage_expansion'));
+  // AGENTIC3 (8 Dec 2026): a separate product-update batch, unsealed until its own Pages publication is verified.
+  const agentic = upd.filter((m) => m.batch.id === 'agentic3-20261208');
+  assert.deepEqual(agentic.map((m) => [m.benchmark_id, m.change_class]).sort(), [['bm-enpire', 'coverage_expansion'], ['bm-paw', 'coverage_expansion'], ['bm-robodojo-rc-tier1', 'revision']]);
+  assert.ok(agentic.every((m) => m.first_published_at === null && m.receipt === null));
+  assert.equal(upd.length, pilotBatch.length + agentic.length);
+  const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');
   // The backfilled protocol records of already-published benchmarks are history, not new.
   assert.deepEqual(events.milestones.find((m) => m.benchmark_id === 'bm-robodojo').protocol_ids, ['bp-robodojo']);
   assert.equal(events.milestones.find((m) => m.benchmark_id === 'bm-robodojo').origin, 'historical_baseline');
   // The committed pilot batch carries the real first Pages publication of merge 9f20920c (deploy job 147721967885).
-  assert.ok(upd.every((m) => m.first_published_at === '2026-12-08T18:52:24.538Z' && m.receipt?.kind === 'github_pages_publication' && m.receipt.pages_run === '48135068368' && m.receipt.commit === '9f20920cb8c7f914cb71551e4a277b91abe7ae6b'));
+  assert.ok(pilotBatch.every((m) => m.first_published_at === '2026-12-08T18:52:24.538Z' && m.receipt?.kind === 'github_pages_publication' && m.receipt.pages_run === '48135068368' && m.receipt.commit === '9f20920cb8c7f914cb71551e4a277b91abe7ae6b'));
   // Sealing itself, on an unsealed copy: only product updates get the receipt, and a batch is sealed once.
   const unsealed = { ...events, milestones: events.milestones.map((m) => (m.origin === 'product_update' ? { ...m, first_published_at: null, receipt: null } : m)) };
   const sealed = sealBatch(unsealed, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) });
-  assert.ok(sealed.milestones.filter((m) => m.origin === 'product_update').every((m) => m.first_published_at === '2026-12-08T10:00:00.000Z' && m.receipt.pages_run === '123456789'));
+  assert.ok(sealed.milestones.filter((m) => m.batch.id === 'eval3-pilot-2026-12-07').every((m) => m.first_published_at === '2026-12-08T10:00:00.000Z' && m.receipt.pages_run === '123456789'));
+  assert.ok(sealed.milestones.filter((m) => m.batch.id === 'agentic3-20261208').every((m) => m.first_published_at === null && m.receipt === null), 'sealing one batch never seals another');
   assert.ok(sealed.milestones.filter((m) => m.origin === 'historical_baseline').every((m) => m.first_published_at === null));
   assert.throws(() => sealBatch(sealed, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) }), /already sealed/);
 });
@@ -354,9 +365,9 @@ test('CLI (Codex regression): both exporters execute their check from a path wit
   const base = mkdtempSync(join(tmpdir(), 'wh-entry-'));
   const dir = join(base, 'Why Humanoid? #1');
   try {
-    for (const p of ['tools/export-evaluations.mjs', 'tools/export-benchmarks.mjs', 'server/src', 'data/benchmarks', 'ops/evaluated-configurations']) cpSync(join(repo, p), join(dir, p), { recursive: true });
+    for (const p of ['tools/export-evaluations.mjs', 'tools/export-benchmarks.mjs', 'server/src', 'data/benchmarks', 'ops/evaluated-configurations', 'ops/agentic-operations']) cpSync(join(repo, p), join(dir, p), { recursive: true });
     const run = (script, args) => spawnSync(process.execPath, [join(dir, script), ...args], { cwd: dir, encoding: 'utf8' });
-    const ev = run('tools/export-evaluations.mjs', ['--check', '--from', join(dir, 'ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json')]);
+    const ev = run('tools/export-evaluations.mjs', ['--check', '--from', join(dir, 'ops/agentic-operations/pilot/2026-12-08-native-readback.json')]);
     assert.equal(ev.status, 0, ev.stderr);
     assert.match(ev.stdout, /equal to the workbook export/, 'the check ran (a silent zero exit is not a pass)');
     const bm = run('tools/export-benchmarks.mjs', ['--check']);
