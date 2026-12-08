@@ -349,3 +349,79 @@ test('agents through actual routes and MCP: stale revision, removed task, read-o
   assert.notEqual(revokedDelete.status, 200);
   assert.equal((await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials.length, 1, 'nothing removed by a revoked key');
 });
+
+test('criterion versions (WH-AGENTIC3): every semantic change, clearing included, makes a new version with history; notes do not', async () => {
+  const { ctx, o } = await world();
+  const made = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: SET_A } }));
+  const id = made.body.trial.id;
+  assert.equal(made.body.trial.criterion.version, 0);
+  assert.ok(!('_criterion' in made.body.trial.data), 'the version record is never part of the owner data');
+  let rev = made.body.revision;
+  const put = async (data, token = o.session) => { const r = await json(await ctx.call('POST', `${base(o.caseId)}/${id}`, { token, body: { revision: rev, data } })); if (r.status === 200) rev = r.body.revision; return r; };
+  const steps = [
+    [{ threshold: { comparator: 'at_least', value: 90, unit: '%' } }, 1, ['threshold']],
+    [{ notes: 'not part of the criterion' }, 1, null],
+    [{ attempt_policy: 'first_attempt_only', assessor_kind: 'human' }, 2, ['assessor_kind', 'attempt_policy']],
+    [{ conditions: 'Night shift lighting' }, 3, ['conditions']],
+    [{ required_output: 'Tote placed in bay' }, 4, ['required_output']],
+    [{ threshold: null }, 5, ['threshold']],
+    [{ attempt_policy: 'retries_allowed', max_retries: 2, retry_scope: 'per_trial' }, 6, ['attempt_policy', 'max_retries', 'retry_scope']],
+  ];
+  for (const [data, version, changed] of steps) {
+    const r = await put(data);
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.equal(r.body.trial.criterion.version, version, JSON.stringify(data));
+    if (changed) assert.deepEqual(r.body.trial.criterion.changed, changed);
+  }
+  const t = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0];
+  assert.equal(t.criterion.history.length, 5);
+  assert.deepEqual(t.criterion.history.map((h) => h.version), [1, 2, 3, 4, 5]);
+  assert.deepEqual(t.criterion.history[0].fields, { threshold: { comparator: 'at_least', value: 90, unit: '%' } });
+  assert.equal(t.criterion.history[4].fields.threshold, undefined, 'version 5 had the threshold cleared');
+  assert.equal(t.criterion.legacy_unversioned, false);
+  // First attempt only with a retry budget is refused, and so is a client-sent version record.
+  assert.equal((await put({ attempt_policy: 'first_attempt_only' })).status, 422);
+  for (const data of [{ _criterion: { version: 99, history: [] } }]) {
+    const r = await put(data);
+    assert.equal(r.status, 422);
+  }
+  const forged = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: rev, task_item_id: o.tasks[1]?.id ?? o.tasks[0].id, result_id: RC_C, data: { _criterion: { version: 7 } } } }));
+  assert.notEqual(forged.status, 201);
+  // The source comparison never says comparable: the SET source result has no documented verification method yet.
+  assert.equal(t.criterion.source.comparable_to_source, null);
+  // A read-only key never writes and never moves the version.
+  const reader = await agent(ctx, o, {});
+  rev = await revisionOf(ctx, o);
+  assert.equal((await put({ threshold: { comparator: 'at_least', value: 1, unit: '%' } }, reader.key)).status, 403);
+  assert.equal((await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0].criterion.version, 6);
+  // A wrong owner and a stale revision fail without writes.
+  const stranger = await signIn(ctx, 'stranger2@example.com');
+  assert.equal((await ctx.call('POST', `${base(o.caseId)}/${id}`, { token: stranger.session, body: { revision: rev, data: { threshold: null } } })).status, 404);
+  assert.equal((await ctx.call('POST', `${base(o.caseId)}/${id}`, { token: o.session, body: { revision: rev - 1, data: { conditions: 'stale' } } })).status, 409);
+  assert.equal((await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0].criterion.version, 6);
+  // Delete is soft: the stored criterion history stays with the removed row.
+  assert.equal((await ctx.call('POST', `${base(o.caseId)}/${id}/delete`, { token: o.session, body: { revision: rev } })).status, 200);
+  const kept = await ctx.db.prepare('SELECT data_json, deleted_at FROM planner_acceptance_trials WHERE id = ?').bind(id).first();
+  assert.ok(kept.deleted_at);
+  assert.equal(JSON.parse(kept.data_json)._criterion.version, 6);
+  assert.equal(JSON.parse(kept.data_json)._criterion.history.length, 5);
+  // A deleted draft cannot be edited.
+  assert.equal((await ctx.call('POST', `${base(o.caseId)}/${id}`, { token: o.session, body: { revision: rev + 1, data: { conditions: 'after delete' } } })).status, 404);
+});
+
+test('criterion versions: a draft saved before versioning reads as version 1 and its first change keeps that version in history', async () => {
+  const { ctx, o } = await world();
+  const made = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: SET_A } }));
+  const id = made.body.trial.id;
+  await ctx.db.prepare('UPDATE planner_acceptance_trials SET data_json = ? WHERE id = ?').bind(JSON.stringify({ threshold: { comparator: 'at_least', value: 80, unit: '%' }, notes: 'legacy' }), id).run();
+  const legacy = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body.trials[0];
+  assert.equal(legacy.criterion.version, 1);
+  assert.equal(legacy.criterion.legacy_unversioned, true);
+  assert.deepEqual(legacy.criterion.history, []);
+  const r = await json(await ctx.call('POST', `${base(o.caseId)}/${id}`, { token: o.session, body: { revision: made.body.revision, data: { threshold: { comparator: 'at_least', value: 85, unit: '%' } } } }));
+  assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.trial.criterion.version, 2);
+  assert.equal(r.body.trial.criterion.legacy_unversioned, false);
+  assert.deepEqual(r.body.trial.criterion.history[0].fields, { threshold: { comparator: 'at_least', value: 80, unit: '%' } });
+  assert.equal(r.body.trial.data.notes, 'legacy');
+});

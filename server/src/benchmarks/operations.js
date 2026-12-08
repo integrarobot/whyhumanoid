@@ -11,10 +11,13 @@
 //   attempt policy, retry budget and scope, time window, preparation and reset, verdict quality), scoped to explicit
 //   result ids. Each result has at most one published method, so applicability is deterministic.
 // - Derived Metrics: a share computed from source counts kept as Benchmark Results rows (never typed here), with its
-//   formula, numerator and denominator, scope and population. Inputs must be compatible counts of one protocol and one
-//   comparability group, the denominator inputs distinct, the numerator a subset of them, and all owned by the same
-//   configuration or by none (a pooled count never belongs to one agent). Zero, missing or withdrawn inputs make the
-//   metric not computable, never zero.
+//   formula, numerator and denominator, scope and population. The inputs are cells of one reviewed partition: the source
+//   reports them as mutually exclusive categories of one population of stated size (distinct ids alone never prove
+//   that). Each cell keeps its own atlas comparability group and metric (the atlas group contract is unchanged); the
+//   partition requires one protocol, benchmark version and unit, whole counts, the same owner (one configuration or
+//   none: a pooled count never belongs to one agent) and cells that add up to the population. The numerator is a subset
+//   of the denominator, which is a subset of the partition. Zero, missing or withdrawn inputs make the metric not
+//   computable, never zero.
 
 export const OPERATIONS_CONTRACT_VERSION = 1;
 export const OPERATIONS_TAB = 'Configuration Operations';
@@ -23,7 +26,7 @@ export const DERIVED_TAB = 'Derived Metrics';
 
 export const OPERATIONS_HEADERS = Object.freeze(['CONFIGURATION_ID', 'ROLES', 'DEPENDENCIES', 'SOURCE_URL', 'SOURCE_LOCATOR', 'CHECKED_AT', 'LIMITATIONS', 'STATUS']);
 export const VERIFICATION_HEADERS = Object.freeze(['VERIFICATION_ID', 'PROTOCOL_ID', 'RESULT_IDS', 'SCOPE', 'FIELDS', 'SOURCE_URL', 'SOURCE_LOCATOR', 'CHECKED_AT', 'LIMITATIONS', 'STATUS']);
-export const DERIVED_HEADERS = Object.freeze(['DERIVED_ID', 'PROTOCOL_ID', 'VERIFICATION_ID', 'LABEL', 'FORMULA', 'NUMERATOR_RESULT_IDS', 'DENOMINATOR_RESULT_IDS', 'POPULATION', 'SOURCE_URL', 'SOURCE_LOCATOR', 'CHECKED_AT', 'LIMITATIONS', 'STATUS']);
+export const DERIVED_HEADERS = Object.freeze(['DERIVED_ID', 'PROTOCOL_ID', 'VERIFICATION_ID', 'LABEL', 'FORMULA', 'NUMERATOR_RESULT_IDS', 'DENOMINATOR_RESULT_IDS', 'PARTITION_RESULT_IDS', 'POPULATION', 'POPULATION_SIZE', 'PARTITION_BASIS', 'PARTITION_LOCATOR', 'SOURCE_URL', 'SOURCE_LOCATOR', 'CHECKED_AT', 'LIMITATIONS', 'STATUS']);
 
 export const ROLES = Object.freeze([
   { key: 'code_generation', label: 'Generates code or programs' },
@@ -72,6 +75,34 @@ export const ATTEMPT_POLICIES = Object.freeze({
 // The verification fields that must match before two results are compared directly. Unknown on either side is not a match.
 export const VERIFICATION_COMPARE_KEYS = Object.freeze(['assessor', 'attempt_policy', 'retry_budget', 'metric_denominator']);
 export const FORMULAS = Object.freeze({ share: 'Share: sum of numerator counts divided by sum of denominator counts, as a percentage' });
+export const PARTITION_BASES = Object.freeze({ source_joint_distribution: 'The source reports these counts as mutually exclusive categories of one population' });
+
+// The shared partition semantics, applied to the master rows and to the served snapshot alike. look(id) returns the
+// input as { protocol_id, measure_kind, value, unit, benchmark_version, n_evals, owner } or null when not published.
+export function partitionProblems(at, d, look, coveredBy) {
+  const problems = [];
+  const { numerator: num, denominator: den, partition: part, population_size: size } = d;
+  if (!Array.isArray(num) || !num.length || !Array.isArray(den) || !den.length || !Array.isArray(part) || part.length < 2) return [`${at}: numerator, denominator and a partition of at least two cells are required`];
+  for (const [name, xs] of [['numerator', num], ['denominator', den], ['partition', part]]) if (new Set(xs).size !== xs.length) problems.push(`${at}: the ${name} lists a result twice`);
+  if (num.some((x) => !den.includes(x))) problems.push(`${at}: the numerator must be a subset of the denominator`);
+  if (num.length >= den.length) problems.push(`${at}: the denominator must include counts outside the numerator`);
+  if (den.some((x) => !part.includes(x))) problems.push(`${at}: the denominator must be a subset of the partition`);
+  if (!Number.isSafeInteger(size) || size <= 0) problems.push(`${at}: the population size must be a positive whole number`);
+  const rows = part.map((id) => [id, look(id)]);
+  const present = rows.filter(([, r]) => r);
+  for (const [id, r] of present) {
+    if (r.protocol_id !== d.protocol_id) problems.push(`${at}: input ${id} belongs to another protocol`);
+    if (r.measure_kind !== 'count') problems.push(`${at}: input ${id} is not a count`);
+    if (r.value !== null && !(Number.isSafeInteger(r.value) && r.value >= 0)) problems.push(`${at}: input ${id} is not a whole count`);
+    if (r.n_evals !== null && r.n_evals !== undefined && r.n_evals !== size) problems.push(`${at}: input ${id} states a population of ${r.n_evals}, not ${size}`);
+    if (coveredBy && !coveredBy.includes(id)) problems.push(`${at}: input ${id} is not covered by its verification method`);
+  }
+  const same = (k) => new Set(present.map(([, r]) => r[k] ?? null)).size <= 1;
+  if (!same('benchmark_version')) problems.push(`${at}: inputs come from different benchmark versions`);
+  if (!same('unit')) problems.push(`${at}: inputs have different units`);
+  if (!same('owner')) problems.push(`${at}: inputs belong to different configurations (or some to none); a pooled count never belongs to one configuration`);
+  return problems;
+}
 export const OP_BASES = Object.freeze({ source_stated: 'Stated by the source', not_established: 'Not established', not_applicable: 'Not applicable' });
 
 const ID = { configuration: /^cfg-[a-z0-9]+(-[a-z0-9]+)*$/, verification: /^vm-[a-z0-9]+(-[a-z0-9]+)*$/, derived: /^dm-[a-z0-9]+(-[a-z0-9]+)*$/, protocol: /^bp-[a-z0-9]+(-[a-z0-9]+)*$/, result: /^res-[a-z0-9]+(-[a-z0-9]+)*$/ };
@@ -249,6 +280,9 @@ export function operationProblems({ operations, verification_methods: methods, d
     if (!plain(text(d.label), 160)) problems.push(`${at}: LABEL is required plain text of up to 160 characters`);
     if (!Object.hasOwn(FORMULAS, text(d.formula))) problems.push(`${at}: FORMULA must be one of ${Object.keys(FORMULAS).join(', ')}`);
     if (!plain(text(d.population), 600)) problems.push(`${at}: POPULATION is required plain text (what is counted, and over which agents, runs or episodes)`);
+    if (!Object.hasOwn(PARTITION_BASES, text(d.partition_basis))) problems.push(`${at}: PARTITION_BASIS must be one of ${Object.keys(PARTITION_BASES).join(', ')} (a reviewed statement that the cells are mutually exclusive)`);
+    if (!plain(text(d.partition_locator), 300)) problems.push(`${at}: PARTITION_LOCATOR is required (where the source gives the categories and the population)`);
+    const size = /^\d+$/.test(text(d.population_size)) ? Number(text(d.population_size)) : NaN;
     const num = jsonCell(d.numerator_result_ids);
     const den = jsonCell(d.denominator_result_ids);
     const list = (c, name) => {
@@ -258,22 +292,15 @@ export function operationProblems({ operations, verification_methods: methods, d
     };
     const n = list(num, 'NUMERATOR_RESULT_IDS');
     const dn = list(den, 'DENOMINATOR_RESULT_IDS');
-    if (!n || !dn) continue;
-    if (n.some((x) => !dn.includes(x))) problems.push(`${at}: a share's numerator must be a subset of its denominator`);
-    if (n.length === dn.length) problems.push(`${at}: the denominator must include counts outside the numerator`);
+    const pt = list(jsonCell(d.partition_result_ids), 'PARTITION_RESULT_IDS');
+    if (!n || !dn || !pt) continue;
+    const look = (rid) => { const r = ctx.results.get(rid); return r ? { protocol_id: ctx.protocolOfResult(r), measure_kind: ctx.measureKind(ctx.protocolOfResult(r), r.metric), value: r.value, unit: r.unit ?? null, benchmark_version: r.benchmark_version, n_evals: r.n_evals ?? null, owner: ctx.ownerOf.get(rid) ?? null } : null; };
+    const covered = vid && vIds.has(vid) ? (jsonCell(vIds.get(vid).result_ids).value ?? []) : null;
+    problems.push(...partitionProblems(at, { protocol_id: pid, numerator: n, denominator: dn, partition: pt, population_size: size }, look, covered));
     if (!live(d)) continue;
-    const rows = dn.map((rid) => [rid, ctx.results.get(rid)]);
-    for (const [rid, r] of rows) {
-      if (!r) { problems.push(`${at}: result ${rid} is not in the published atlas`); continue; }
-      if (ctx.protocolOfResult(r) !== pid) problems.push(`${at}: result ${rid} is not a result of protocol ${pid}`);
-      if (ctx.measureKind(pid, r.metric) !== 'count') problems.push(`${at}: result ${rid} is not a count (its protocol measure kind must be count)`);
-      if (r.value !== null && !(Number.isSafeInteger(r.value) && r.value >= 0)) problems.push(`${at}: result ${rid} is not a whole count`);
-    }
-    const present = rows.map(([, r]) => r).filter(Boolean);
-    if (new Set(present.map((r) => r.comparability_group)).size > 1) problems.push(`${at}: inputs come from different comparability groups (different populations)`);
-    if (new Set(present.map((r) => r.unit ?? '')).size > 1) problems.push(`${at}: inputs have different units`);
-    const owners = new Set(dn.map((rid) => ctx.ownerOf.get(rid) ?? null));
-    if (owners.size > 1) problems.push(`${at}: inputs belong to different configurations (or some to none); a pooled count never belongs to one configuration`);
+    const missing = pt.filter((rid) => !ctx.results.get(rid));
+    for (const rid of missing) problems.push(`${at}: result ${rid} is not in the published atlas`);
+    if (!missing.length && pt.every((rid) => Number.isSafeInteger(ctx.results.get(rid).value)) && pt.reduce((a, rid) => a + ctx.results.get(rid).value, 0) !== size) problems.push(`${at}: the partition cells add up to ${pt.reduce((a, rid) => a + ctx.results.get(rid).value, 0)}, not the population size ${size}`);
   }
   return problems;
 }
@@ -314,10 +341,13 @@ const NOT_COMPUTABLE = 'not_computable';
 export function computeDerived(d, resultsById) {
   const num = d.numerator_result_ids;
   const den = d.denominator_result_ids;
-  const missing = den.filter((id) => !resultsById.has(id));
+  const part = d.partition_result_ids;
+  const missing = part.filter((id) => !resultsById.has(id));
   if (missing.length) return { status: NOT_COMPUTABLE, value: null, numerator: null, denominator: null, reason: `Input not published: ${missing.join(', ')}.` };
-  const unknown = den.filter((id) => !Number.isSafeInteger(resultsById.get(id).value));
+  const unknown = part.filter((id) => !Number.isSafeInteger(resultsById.get(id).value));
   if (unknown.length) return { status: NOT_COMPUTABLE, value: null, numerator: null, denominator: null, reason: `Input value not reported: ${unknown.join(', ')}.` };
+  const total = part.reduce((a, id) => a + resultsById.get(id).value, 0);
+  if (total !== d.population_size) return { status: NOT_COMPUTABLE, value: null, numerator: null, denominator: null, reason: `The partition cells add up to ${total}, not the stated population of ${d.population_size}.` };
   const sum = (ids) => ids.reduce((s, id) => s + resultsById.get(id).value, 0);
   const n = sum(num);
   const dn = sum(den);
@@ -335,7 +365,12 @@ export function normDerived(d, resultsById) {
     formula_label: FORMULAS[text(d.formula)],
     numerator_result_ids: jsonCell(d.numerator_result_ids).value,
     denominator_result_ids: jsonCell(d.denominator_result_ids).value,
+    partition_result_ids: jsonCell(d.partition_result_ids).value,
     population: text(d.population),
+    population_size: Number(text(d.population_size)),
+    partition_basis: text(d.partition_basis),
+    partition_basis_label: PARTITION_BASES[text(d.partition_basis)],
+    partition_locator: text(d.partition_locator),
     unit: '%',
   };
   return { ...out, ...computeDerived(out, resultsById), source_url: text(d.source_url), source_locator: text(d.source_locator), checked_at: text(d.checked_at), limitations: text(d.limitations) };
@@ -343,7 +378,7 @@ export function normDerived(d, resultsById) {
 
 export const OPERATIONS_VOCABULARY = Object.freeze({
   roles: ROLES, phases: PHASES, dependencies: DEPENDENCIES, verification_fields: VERIFICATION_FIELDS,
-  assessor_kinds: ASSESSOR_KINDS, attempt_policies: ATTEMPT_POLICIES, verification_compare_keys: VERIFICATION_COMPARE_KEYS, formulas: FORMULAS, bases: OP_BASES,
+  assessor_kinds: ASSESSOR_KINDS, attempt_policies: ATTEMPT_POLICIES, verification_compare_keys: VERIFICATION_COMPARE_KEYS, formulas: FORMULAS, partition_bases: PARTITION_BASES, bases: OP_BASES,
 });
 
 // ---- Strict public shape ----------------------------------------------------------------------------------------------
@@ -368,7 +403,8 @@ export const VERIFICATION_SPEC = {
 export const DERIVED_SPEC = {
   obj: {
     id: 'derived', protocol_id: 'protocol', verification_id: 'verification?', label: 'str', formula: { enum: Object.keys(FORMULAS) }, formula_label: 'str',
-    numerator_result_ids: { list: 'result' }, denominator_result_ids: { list: 'result' }, population: 'str', unit: { equals: '%' },
+    numerator_result_ids: { list: 'result' }, denominator_result_ids: { list: 'result' }, partition_result_ids: { list: 'result' },
+    population: 'str', population_size: 'int', partition_basis: { enum: Object.keys(PARTITION_BASES) }, partition_basis_label: 'str', partition_locator: 'str', unit: { equals: '%' },
     status: { enum: ['computed', NOT_COMPUTABLE] }, value: 'num?', numerator: 'int?', denominator: 'int?', reason: 'str?',
     source_url: 'https', source_locator: 'str', checked_at: 'day', limitations: 'str',
   },
@@ -394,6 +430,7 @@ export function operationSnapshotProblems(s) {
   if (new Set(s.verification_methods.map((m) => m.id)).size !== s.verification_methods.length) problems.push('duplicate verification method id');
   for (const m of s.verification_methods) {
     if (!protocols.has(m.protocol_id)) problems.push(`verification ${m.id}: unknown protocol`);
+    if (!m.result_ids.length || new Set(m.result_ids).size !== m.result_ids.length) problems.push(`verification ${m.id}: result ids must be a non-empty list of distinct ids`);
     for (const rid of m.result_ids) {
       if (results.get(rid)?.protocol_id !== m.protocol_id) problems.push(`verification ${m.id}: result ${rid} is not a result of its protocol`);
       if (methodOf.has(rid)) problems.push(`verification ${m.id}: result ${rid} is covered twice`);
@@ -406,10 +443,19 @@ export function operationSnapshotProblems(s) {
     }
   }
   if (new Set(s.derived_metrics.map((d) => d.id)).size !== s.derived_metrics.length) problems.push('duplicate derived metric id');
+  const measureKind = (pid, metric) => s.protocols.find((p) => p.id === pid)?.measures.find((m) => m.metric === metric)?.kind ?? null;
   for (const d of s.derived_metrics) {
+    // The same partition semantics as the master validation, on what is served: inputs are whole counts of this
+    // protocol, one benchmark version and unit, owned by one configuration or by none, and covered by the named method
+    // (each cell keeps its own comparability group). An input that is no longer published only makes the value not
+    // computable; it never admits an unrelated input.
     if (!protocols.has(d.protocol_id)) problems.push(`derived ${d.id}: unknown protocol`);
-    if (d.verification_id && !s.verification_methods.some((m) => m.id === d.verification_id)) problems.push(`derived ${d.id}: unknown verification method`);
-    if (new Set(d.denominator_result_ids).size !== d.denominator_result_ids.length || d.numerator_result_ids.some((x) => !d.denominator_result_ids.includes(x))) problems.push(`derived ${d.id}: numerator must be a subset of distinct denominator inputs`);
+    const method = d.verification_id ? s.verification_methods.find((m) => m.id === d.verification_id) : null;
+    if (d.verification_id && !method) problems.push(`derived ${d.id}: unknown verification method`);
+    if (method && method.protocol_id !== d.protocol_id) problems.push(`derived ${d.id}: its verification method belongs to another protocol`);
+    const look = (id) => { const r = results.get(id); return r ? { protocol_id: r.protocol_id, measure_kind: r.measure_kind === 'count' && measureKind(r.protocol_id, r.metric) === 'count' ? 'count' : r.measure_kind, value: r.value, unit: r.unit ?? null, benchmark_version: r.benchmark_version, n_evals: r.n_evals ?? null, owner: r.configuration_id ?? null } : null; };
+    problems.push(...partitionProblems(`derived ${d.id}`, { protocol_id: d.protocol_id, numerator: d.numerator_result_ids, denominator: d.denominator_result_ids, partition: d.partition_result_ids, population_size: d.population_size }, look, method ? method.result_ids : null));
+    if (d.partition_basis_label !== PARTITION_BASES[d.partition_basis]) problems.push(`derived ${d.id}: partition label differs from the vocabulary`);
     if (d.formula_label !== FORMULAS[d.formula]) problems.push(`derived ${d.id}: formula label differs from the vocabulary`);
     // The served value must be the one recomputed from the served counts.
     const again = computeDerived(d, results);
@@ -429,8 +475,12 @@ export function verificationMatch(snapshot, a, b) {
   const mb = methodForResult(snapshot, b.id);
   const summary = (m) => (m ? { verification_id: m.id, ...Object.fromEntries(VERIFICATION_COMPARE_KEYS.map((k) => [k, { basis: m.fields[k].basis, value: m.fields[k].value, ...(m.fields[k].kind !== undefined ? { kind: m.fields[k].kind } : {}) }])) } : null);
   const base = { a: summary(ma), b: summary(mb) };
-  if (ma && mb && ma.id === mb.id) return { status: 'same_method', ...base, differences: [], unknown: [] };
   if (!ma || !mb) return { status: 'not_established', ...base, differences: [], unknown: [...VERIFICATION_COMPARE_KEYS] };
+  // One shared method establishes only what it states: its unknown fields stay unknown for both results.
+  if (ma.id === mb.id) {
+    const unknown = VERIFICATION_COMPARE_KEYS.filter((k) => ma.fields[k].basis === 'not_established');
+    return { status: unknown.length ? 'not_established' : 'same_method', same_method_id: ma.id, ...base, differences: [], unknown };
+  }
   const differences = [];
   const unknown = [];
   for (const k of VERIFICATION_COMPARE_KEYS) {

@@ -119,25 +119,34 @@ Every count stays a Benchmark Results row with its own denominator (`n_evals`), 
 First-attempt and after-retry success are separate results with different `metric` and comparability groups. A derived
 metric is declared in a second optional tab, never hard-coded:
 
-`Derived Metrics` (contract `derived-metrics/1`):
+`Derived Metrics` (contract 1, as implemented in `server/src/benchmarks/operations.js`):
 
 ```
-DERIVED_ID | PROTOCOL_ID | LABEL | FORMULA | NUMERATOR_RESULT_IDS | DENOMINATOR_RESULT_IDS | SCOPE | SOURCE_URL |
-SOURCE_LOCATOR | CHECKED_AT | LIMITATIONS | STATUS
+DERIVED_ID | PROTOCOL_ID | VERIFICATION_ID | LABEL | FORMULA | NUMERATOR_RESULT_IDS | DENOMINATOR_RESULT_IDS |
+PARTITION_RESULT_IDS | POPULATION | POPULATION_SIZE | PARTITION_BASIS | PARTITION_LOCATOR | SOURCE_URL | SOURCE_LOCATOR |
+CHECKED_AT | LIMITATIONS | STATUS
 ```
 
-- `FORMULA`: only `ratio` in version 1: `sum(numerator values) / sum(denominator values)`. The value is computed by the
-  exporter and by the Worker from the published result values, with numerator, denominator and formula returned next to
-  it. If any referenced result is missing, withdrawn or has a non-count unit, the derived metric is `not_computable` with
-  the reason.
-- `SCOPE` is mandatory text that states the population (for example "pooled across six agents, episodes with a
-  recorded verdict").
+- `FORMULA`: only `share` in version 1: sum of numerator counts over sum of denominator counts, as a percentage. The
+  exporter computes it and the Worker recomputes it from the served counts before serving; a served value that differs
+  from the recomputation makes the snapshot unavailable.
+- The inputs are cells of one reviewed partition. `PARTITION_BASIS` is `source_joint_distribution` (the source reports
+  the cells as mutually exclusive categories of one population) and `PARTITION_LOCATOR` says where. Distinct ids alone
+  never prove that. Numerator ⊂ denominator ⊂ partition; the cells are whole counts (measure kind `count`) of one
+  protocol, benchmark version and unit; `n_evals` is empty or equal to `POPULATION_SIZE`; the cells must add up to
+  `POPULATION_SIZE`; every cell is covered by the named verification method.
+- Each cell keeps its own atlas comparability group and metric: the atlas group contract is not weakened, and a
+  category is never disguised as a model or configuration.
+- Ownership: all cells belong to one configuration or to none. A pooled count never belongs to one agent, and a query
+  for one configuration never returns a pooled derived metric.
+- Missing, withdrawn or unreported inputs and a zero denominator give `not_computable` with the reason, never zero. The
+  export refuses a published method or derived metric whose input left the atlas.
 
-Worked example (values to be confirmed by Codex's native read): Poke and Wiggle done declarations. Results
-`res-paw-verdict-true-done` (1691), `res-paw-verdict-false-done` (226), `res-paw-verdict-false-failed` (22),
-`res-paw-verdict-true-failed` (1848). Derived `dm-paw-false-done-share` =
-226 / (1691 + 226) ≈ 11.79 %, scope "share of done declarations that were incorrect, pooled across the agents with a
-recorded verdict". It is not a failure rate of all trials, not a per-agent rate and not a safety rate.
+Worked example (values confirmed by Codex on 8 Dec 2026; rows to be written natively): Poke and Wiggle verdicts. Four
+count cells with their own groups, done-and-correct 1691, done-but-wrong 226, failed-but-would-have-succeeded 22,
+failed-and-correct 1848, population 3787 episodes with a recorded verdict out of 5400, pooled over six agents and owned by
+no configuration. `dm-paw-false-done-share` = 226 / (1691 + 226) = 11.79 %: the share of done declarations that were
+wrong. It is never 226 / 5400, not a per-agent rate, not a failure rate of all trials and not a safety rate.
 
 ENPIRE: pass@8 is a result with `metric` "Success after up to 8 failure-conditioned retries per subtask (pass@8)" and its
 own comparability group; it is never placed in a first-attempt group and never read as eight independent samples.
@@ -152,28 +161,28 @@ which.
 
 ### 2.4 Private acceptance-trial criterion (Planner)
 
-New owner field `criterion` (kind `criterion`, one object, no new table):
+As implemented (contract `whyhumanoid.acceptance-trial-draft/2`, no migration):
 
-```json
-{ "version": 2, "measure": "…", "threshold": { "comparator": "at_least", "value": 95, "unit": "%" },
-  "denominator": "accepted outputs out of trials", "assessor": "human", "evidence": "…",
-  "attempt_policy": "first_attempt", "retry_budget": null, "retry_scope": null,
-  "reset_preparation": "…", "time_window": { "value": 60, "unit": "seconds" } }
-```
-
-- The server owns `version`: any change to measure, threshold, denominator, assessor, attempt policy, retry budget or
-  scope increments it and appends the previous criterion to `criterion_history` (kept, exported, never rewritten). The
-  write uses the existing case revision guard; a stale revision is 409 with no write.
-- The existing `measure` and `threshold` fields stay valid; when both exist, the response lists the difference and
-  never merges them silently.
-- Source suggestions (from the frozen verification method) are shown beside the criterion with provenance and are never
-  copied into it.
-- The frozen evidence context includes the verification method and the derived metrics of the selected result. If the
-  source assessor, retry allowance, denominator or version changes, the draft shows `changed` with the paths and
-  `comparable_to_source: false` with reasons.
-- A criterion never accepts, validates or passes the customer's task. Read-only grants stay read-only; wrong owner,
-  wrong project and stale revision fail without writes. Exports (`acceptance-trials.json`, the frozen case export) and
-  the assistant context carry the criterion and its history; nothing private reaches public files, URLs or logs.
+- New owner fields: `assessor_kind` (human, instrument, model, self_declaration, other), `assessor`, `attempt_policy`
+  (`first_attempt_only` or `retries_allowed`), `max_retries`, `retry_scope` (`per_trial` or `per_step`),
+  `reset_policy` and `time_window`. `first_attempt_only` with a retry budget or scope is refused (422).
+- The criterion is the set of outcome and condition fields: required output, objects and variations, action sequence,
+  conditions, measure, threshold, target time, trials planned, assessor, attempt policy, retries, reset, time window,
+  human preparation, allowed interventions, recovery, damage or rejection criteria and stop criteria. Notes and other
+  plan fields are not part of it.
+- The server owns the version record, stored as `_criterion` inside the draft data: any semantic change, clearing
+  included, increments the version and appends the previous criterion with its validity window and author to the
+  history (at most 100 entries, then 409 `criterion_history_full`). A client-sent `_criterion` is refused as an unknown
+  field. A draft saved before versioning reads as version 1 (`legacy_unversioned`) and its first change keeps that
+  version in history. Delete is soft and keeps the history in the stored row.
+- `criterion.source` compares the owner's attempt policy and assessor with the frozen verification method of the
+  source result. `comparable_to_source` is `false` (with reasons) or `null`, never `true`: a draft cannot establish
+  comparability. A pass@k source is described as counting outcomes after retries, never as a first-attempt rate.
+- The frozen evidence context adds the configuration's operations, the result's verification method (without its
+  growing result list) and the derived metrics that use the result, only when documented, so earlier drafts are
+  unchanged. A change to any of them shows `changed` with the paths.
+- Writes use the case revision guard: stale revision 409, read-only keys 403, wrong owner 404, all without writes. A
+  criterion never accepts, validates or passes the customer's task.
 
 ## 3. Preparation, adaptation and recurring execution in Planner economics
 
@@ -229,10 +238,13 @@ more recovery is visible.
 
 ### 3.3 Development-heavy versus runtime-heavy comparison
 
-For two scenarios of the same task with lifecycle data, the response places them side by side: one-time preparation,
-adaptation per year, execution per accepted unit and, only when all are estimable in the same currency and unit, the
-accepted volume at which their lifecycle costs per accepted unit are equal. No vendor prices, traffic or forecasts are
-invented; no winner is named.
+As implemented in `server/src/planner/lifecycle.js` (`whyhumanoid.lifecycle-costs/1`): each category (preparation,
+adaptation, execution) has an explicit state, `provided`, `declared_none` (the user states there is none) or
+`not_provided` (blocks the subtotal). Mapped lines are checked jointly per scenario input, in that input's unit; an
+intervention reference must come from the same scenario and, for assistance, from a current applied aggregate. The
+response places scenarios side by side with their category states and whether each subtotal is complete. The subtotal
+is labelled incomplete (it is not the scenario total, which stays the economics core's). No break-even or crossover
+volume is computed (dropped at Codex's review), and no winner is named.
 
 ### 3.4 Surfaces
 
@@ -271,13 +283,28 @@ readback. Nothing is published from this proposal.
 Import: by id (`benchmark_ids` for the new results; a new bounded scope for the four tabs), dry run, apply, dry run,
 with byte and field comparison against the master receipt. No full master import.
 
-## 5. Tests (planned)
+## 5. Tests
 
-- Roles: multi-role, empty roles, phase split, `not_established` versus `no`, no inference between keys.
-- Verification: assessor kinds, self-declaration label, first-attempt versus after-retries groups, comparison refusal on
-  verifier, retry or denominator differences, derived ratio with missing or withdrawn inputs.
-- Acceptance criterion: version increments, history retention, stale 409, read-only 403, wrong owner, frozen
-  verification context changes, export and assistant parity, privacy guard.
-- Lifecycle: arithmetic, missing inputs, currency mismatch, horizon, breakdown-exceeds-field, no double counting with
-  the intervention breakdown, modelled versus measured yield, two-scenario comparison without a winner.
-- HTTP/MCP/UI parity and the page at 320, 390 and 1440 px.
+- `server/test/evaluations-operations.test.js`: synthetic rows on a synthetic benchmark (never published); roles and
+  dependencies without inference; verification policy rules; partition rules; Codex probe 1 (tampered derived metric
+  refused by the reader, HTTP and MCP) and probe 2 (a shared method with unknown fields stays not established);
+  differing verification blocks comparison; pooled metrics never travel with a configuration; not computable inputs;
+  the real version 1 snapshot (`server/test/fixtures/evaluated-configurations-v1-21a703ad.json`, from main `21a703ad`)
+  and the version 2 snapshot over HTTP, MCP and compare with the same verdicts.
+- `server/test/planner-acceptance.test.js`: criterion versions, clearing, history, client `_criterion` refused, legacy
+  drafts, soft delete keeps history, read-only, wrong owner and stale revision without writes.
+- `server/test/planner-lifecycle.test.js`: arithmetic by hand, unknowns, joint mapping, assistance, cross-scenario
+  references, attempts, empty categories, impossible dates, strict validation and HTTP.
+- `tools/test-evaluations.mjs`: the committed snapshots and the SET pair as `comparable_measure_verification_unknown`.
+
+## 6. Release order
+
+Production serves `evaluated-configurations/1` today. The new Worker reads both contracts (version 1 is upgraded on read
+with no operations, methods or derived metrics), proven by the tests above against the real version 1 file. Order:
+
+1. Codex accepts the exact candidate; CI green.
+2. Deploy the Worker to TEST, verify both snapshots, then deploy the Worker to production while Pages still serves
+   version 1, and verify production reads it unchanged (HTTP, MCP, compare, Planner drafts).
+3. Only then merge, so Pages publishes the version 2 snapshot; verify production again.
+4. Codex writes the pilot rows natively; a bounded export by id, its events record and a second Pages publication follow
+   the same verification.

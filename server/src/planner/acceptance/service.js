@@ -74,8 +74,8 @@ const PLAN_FIELDS = ['required_output', 'objects_variations', 'action_sequence',
 // WH-AGENTIC3: the one canonical acceptance criterion of a draft is this set of owner fields (no parallel threshold).
 // The server versions it: every change of any of them (including clearing one) starts a new version and keeps the
 // previous one in the history. A client can neither send nor clear the version or the history.
-export const CRITERION_FIELDS = Object.freeze(['measure', 'threshold', 'target_time', 'trials_planned', 'assessor_kind', 'assessor', 'attempt_policy', 'max_retries', 'retry_scope', 'reset_policy', 'time_window', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria']);
-export const CRITERION_NOTE = 'Your acceptance criterion: the measure, threshold, evidence and assessor, attempt and retry rules, preparation and reset, time window, interventions, recovery, rejection and stop rules. Every change starts a new version and the previous one is kept. It is still a draft: nothing is accepted.';
+export const CRITERION_FIELDS = Object.freeze(['required_output', 'objects_variations', 'action_sequence', 'conditions', 'measure', 'threshold', 'target_time', 'trials_planned', 'assessor_kind', 'assessor', 'attempt_policy', 'max_retries', 'retry_scope', 'reset_policy', 'time_window', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria']);
+export const CRITERION_NOTE = 'Your acceptance criterion: the required output, objects and variations, action sequence and site conditions, the measure, threshold, evidence and assessor, attempt and retry rules, preparation and reset, time window, interventions, recovery, rejection and stop rules. Every change starts a new version and the previous one is kept. It is still a draft: nothing is accepted.';
 const MAX_CRITERION_HISTORY = 100;
 const COMPARATORS = ['at_least', 'at_most'];
 const TIME_UNITS = ['seconds', 'minutes', 'hours'];

@@ -6,6 +6,7 @@
 
 import { cleanScope, EFFORT_UNITS, EXPECTED_STEPS, PILOT, RESPONSIBILITY, SCOPE_BASIS, STEPS } from './scope.js';
 import { BASES as I_BASES, COMPONENT_KINDS, COMPONENT_UNITS, MODES as I_MODES, PAID_BY, PHASES as I_PHASES, TARGET_OUTPUTS, validateIntervention } from './economics-analysis.js';
+import { ADAPTATION_KINDS, ADAPTATION_TARGETS, ATTEMPT_BASES, EXECUTION_TARGETS, LINE_BASES, PREPARATION_KINDS, PREPARATION_TARGETS, validateLifecycle } from './lifecycle.js';
 
 // Managed fields (WH-PD3-20261207): server-written state kept inside a record's data under MANAGED (evidence comparisons
 // of a task, the provenance of a scenario created from a proposal). No client or agent writes it: a write that names it
@@ -109,7 +110,9 @@ export const KINDS = Object.freeze({
       // WH-PD3-20261207: the task and option a scenario is for, so a scenario is never silently reused for another task,
       // and the intervention analysis (support breakdown, target, threshold input).
       { id: 'task_ref', label: 'Task this scenario is for', kind: 'ref', refKind: 'task' }, { id: 'option_ref', label: 'Option this scenario is for', kind: 'ref', refKind: 'option' },
-      { id: 'economics', label: 'Scenario inputs', kind: 'economics' }, { id: 'intervention', label: 'Intervention and support analysis', kind: 'intervention', component_kinds: COMPONENT_KINDS, phases: I_PHASES, modes: I_MODES, paid_by: PAID_BY, bases: I_BASES, component_units: COMPONENT_UNITS, targets: Object.entries(TARGET_OUTPUTS).map(([k, t]) => [k, t.label, t.unit('C')]) }],
+      { id: 'economics', label: 'Scenario inputs', kind: 'economics' }, { id: 'intervention', label: 'Intervention and support analysis', kind: 'intervention', component_kinds: COMPONENT_KINDS, phases: I_PHASES, modes: I_MODES, paid_by: PAID_BY, bases: I_BASES, component_units: COMPONENT_UNITS, targets: Object.entries(TARGET_OUTPUTS).map(([k, t]) => [k, t.label, t.unit('C')]) },
+        // WH-AGENTIC3: lifecycle costs (preparation, adaptation, execution) of up to four scenarios of the file.
+        { id: 'lifecycle', label: 'Lifecycle costs', kind: 'lifecycle', preparation_kinds: PREPARATION_KINDS, adaptation_kinds: ADAPTATION_KINDS, preparation_targets: PREPARATION_TARGETS, adaptation_targets: ADAPTATION_TARGETS, execution_targets: EXECUTION_TARGETS, bases: LINE_BASES, attempt_bases: ATTEMPT_BASES }],
   },
   pilot: {
     label: 'Pilot', single: true, statusOptions: opts([['draft', 'Draft'], ['agreed', 'Agreed'], ['running', 'Running'], ['reviewed', 'Reviewed'], ['stopped', 'Stopped']]), defaultStatus: 'draft',
@@ -177,6 +180,10 @@ function cleanField(f, v, { economics } = {}) {
       const r = validateIntervention(v, null);
       return r.problem ? { problem: r.problem } : { value: r.value };
     }
+    case 'lifecycle': {
+      const r = validateLifecycle(v);
+      return r.problem ? { problem: r.problem } : { value: r.value };
+    }
     case 'economics': {
       const checked = economics ? economics(v) : { problem: 'economics_unavailable' };
       return checked.problem ? { problem: checked.problem } : { value: checked.value };
@@ -201,6 +208,8 @@ export function validateItem(kind, raw, options = {}) {
   }
   // A target must be in the scenario's own currency and unit (no implicit conversion).
   if (kind === 'scenario' && data.intervention?.target && data.economics && validateIntervention({ target: data.intervention.target }, data.economics).problem) problems.push({ field: 'intervention', problem: 'target_incompatible_with_scenario_currency_or_unit' });
+  if (kind === 'scenario' && data.lifecycle && !data.economics) problems.push({ field: 'lifecycle', problem: 'needs_scenario_inputs' });
+  if (kind === 'scenario' && data.lifecycle && data.economics && data.lifecycle.scenarios.some((x) => x.scenario_index >= (data.economics.scenarios?.length ?? 0))) problems.push({ field: 'lifecycle', problem: 'scenario_index_not_in_file' });
   if (JSON.stringify(data).length > (kind === 'scenario' ? MAX_SCENARIO_BYTES : MAX_ITEM_BYTES)) problems.push({ field: 'data', problem: 'too_large' });
   return problems.length ? { error: 'invalid_data', problems } : { data };
 }

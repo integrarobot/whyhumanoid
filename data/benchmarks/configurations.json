@@ -195,6 +195,9 @@
    "formulas": {
     "share": "Share: sum of numerator counts divided by sum of denominator counts, as a percentage"
    },
+   "partition_bases": {
+    "source_joint_distribution": "The source reports these counts as mutually exclusive categories of one population"
+   },
    "bases": {
     "source_stated": "Stated by the source",
     "not_established": "Not established",

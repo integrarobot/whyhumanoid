@@ -2344,6 +2344,7 @@
     else if (f.kind === 'economics') return plEconomicsHtml(v, err);
     else if (f.kind === 'scope') return plScopeHtml(f, v).replace('</fieldset>', err + '</fieldset>');
     else if (f.kind === 'intervention') return plInterventionHtml(f, v).replace(/<\/fieldset>$/, err + '</fieldset>');
+    else if (f.kind === 'lifecycle') return plLifecycleHtml(f, v).replace(/<\/fieldset>$/, err + '</fieldset>');
     else return '';
     return `<div class="q-f">${label}${hint}${input}${err}</div>`;
   }
@@ -2397,6 +2398,7 @@
       }
       if (f.kind === 'economics') { const box = form.querySelector('[data-economics]'); if (box) data[f.id] = plCollectEconomics(box, item?.data?.economics); continue; }
       if (f.kind === 'scope') { const box = form.querySelector(`[data-rows="${f.id}"]`); const v = box ? plCollectScope(box) : item?.data?.[f.id]; if (v?.length) data[f.id] = v; continue; }
+      if (f.kind === 'lifecycle') { const box = form.querySelector('[data-lifecycle]'); const v = box ? plCollectLifecycle(box) : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
       if (f.kind === 'intervention') { const box = form.querySelector('[data-intervention]'); const v = box ? plCollectIntervention(box, item, data.economics?.currency || item?.data?.economics?.currency || 'EUR') : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
       // The server replaces a record's data on every save: a field this form does not draw is sent back as stored, so
       // an edit never drops it.
@@ -2697,10 +2699,105 @@
     if (val('threshold_parameter')) out.threshold_parameter = val('threshold_parameter');
     return out.breakdown || out.target || out.threshold_parameter || out.scenario_index ? out : undefined;
   }
+  // WH-AGENTIC3: lifecycle costs per scenario of the file: preparation (once), adaptation (per year) and execution.
+  function plLifecycleHtml(f, v) {
+    const it = pdItem(PL.open);
+    const econ = it?.data?.economics;
+    const cur = econ?.currency || 'EUR';
+    const scen = econ?.scenarios || [];
+    const comps = (it?.data?.intervention?.breakdown?.components || []);
+    const inst = comps.filter((c) => c.phase === 'installation').map((c) => [c.id, c.label || c.id]);
+    const steady = comps.map((c) => [c.id, `${c.label || c.id} (${c.kind})`]);
+    const entries = new Map((v?.scenarios || []).map((e) => [e.scenario_index, e]));
+    const T = (xs) => xs.map((k) => [k, k === 'not_in_scenario' ? 'Not in the scenario inputs' : k === 'unknown' ? 'Unknown' : k]);
+    const prepRow = (c = {}) => `<div class="pl-row pl-lc-prep" role="group" aria-label="Preparation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.preparation_kinds.map((k) => [k, human(k)]), c.kind || 'engineering')}</select></label><label>Amount, once (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount" value="${c.amount ?? ''}"></label><label>Hours, once <input type="number" min="0" step="any" data-l="hours" value="${c.hours ?? ''}"></label><label>Same as installation component <select data-l="same_as_intervention_component">${pdOpts(inst, c.same_as_intervention_component || '', 'None')}</select></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.preparation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><label>Date <input type="date" data-l="date" value="${esc(c.date || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
+    const adaptRow = (c = {}) => `<div class="pl-row pl-lc-adapt" role="group" aria-label="Adaptation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.adaptation_kinds.map((k) => [k, human(k)]), c.kind || 'changeover')}</select></label><label>Events per year <input type="number" min="0" step="any" data-l="events_per_year" value="${c.events_per_year ?? ''}"></label><label>Amount per event (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount_per_event" value="${c.amount_per_event ?? ''}"></label><label>Hours per event <input type="number" min="0" step="any" data-l="hours_per_event" value="${c.hours_per_event ?? ''}"></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.adaptation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
+    const block = (sc, i) => {
+      const e = entries.get(i) || {};
+      const x = e.execution || {};
+      const on = entries.has(i);
+      return `<details class="pl-lc" data-lc-index="${i}"${on ? ' open' : ''}><summary>${esc(sc.label || 'Scenario ' + (i + 1))}</summary><label><input type="checkbox" data-lc-on${on ? ' checked' : ''}> Record lifecycle costs for this scenario</label>
+        <fieldset class="q-multi"><legend>Categories with no cost in this scenario</legend><p class="q-hint">Tick only what you know is zero. A category left empty and unticked is unknown, and the subtotal stays not estimable.</p>${[['preparation', 'No preparation costs'], ['adaptation', 'No adaptation costs'], ['execution', 'No execution charges']].map(([k, l]) => `<label><input type="checkbox" data-lc-none value="${k}"${(e.declared_none || []).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>
+        ${pdRows(`lcprep${i}`, 'Preparation (once)', 'Initial engineering, calibration, demonstrations and trials. Say which scenario input already holds each line, so it is never counted twice.', e.preparation || [], prepRow, 'Add a preparation line')}
+        ${pdRows(`lcadapt${i}`, 'Adaptation (per year)', 'Changeovers, new variants, recalibration or retraining: how often, and the cost or hours each time.', e.adaptation || [], adaptRow, 'Add an adaptation line')}
+        <fieldset class="q-f"><legend>Execution</legend><p class="q-hint">Model, token or compute charges per attempt become a yearly amount only with attempts per year. Attempts per accepted unit is measured or a labelled assumption, never a benchmark pass@k. Assistance, resets and recovery are referenced from the support breakdown, never charged again.</p><div class="pl-grid2">
+          <label>Model charge per attempt (${esc(cur)}) <input type="number" min="0" step="any" data-x="model_charge_per_attempt" value="${x.model_charge_per_attempt ?? ''}"></label>
+          <label>Charge already held in <select data-x="charge_maps_to">${pdOpts(T(f.execution_targets), x.charge_maps_to || '', 'Not set')}</select></label>
+          <label>Charge basis <select data-x="charge_basis">${pdOpts(f.bases.map((k) => [k, human(k)]), x.charge_basis, 'Not set')}</select></label>
+          <label>Attempts per year <input type="number" min="0" step="any" data-x="apy" value="${x.attempts_per_year?.value ?? ''}"></label>
+          <label>Its basis <select data-x="apy_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_year?.basis || 'user_assumption')}</select></label>
+          <label>Attempts per accepted unit <input type="number" min="1" step="any" data-x="apa" value="${x.attempts_per_accepted?.value ?? ''}"></label>
+          <label>Its basis <select data-x="apa_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_accepted?.basis || 'user_assumption')}</select></label>
+          <label>Cycle time per attempt (s) <input type="number" min="0" step="any" data-x="cycle_seconds_per_attempt" value="${x.cycle_seconds_per_attempt ?? ''}"></label></div>
+          ${steady.length ? `<fieldset class="q-multi"><legend>Retained assistance, resets and recovery (from the support breakdown)</legend>${steady.map(([id, l]) => `<label><input type="checkbox" data-x-ref value="${esc(id)}"${(x.assistance_refs || []).includes(id) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</fieldset>` : '<p class="lbl">Add the support breakdown above to reference assistance, resets and recovery.</p>'}
+        </fieldset></details>`;
+    };
+    return `<fieldset class="q-f pl-lcs" data-lifecycle><legend>${esc(f.label)}</legend><p class="q-hint">Optional. A subtotal of preparation, adaptation and execution costs per accepted unit, shown only when everything it needs is known. The scenario results stay the totals.</p>${scen.length ? scen.map(block).join('') : '<p class="lbl">Enter the scenario inputs first.</p>'}</fieldset>`;
+  }
+  function plCollectLifecycle(box) {
+    const out = [];
+    for (const d of box.querySelectorAll('[data-lc-index]')) {
+      if (!d.querySelector('[data-lc-on]')?.checked) continue;
+      const i = Number(d.dataset.lcIndex);
+      const used = new Set();
+      const lines = (sel, numKeys, textKeys) => [...d.querySelectorAll(sel)].map((r) => {
+        const g = (k) => r.querySelector(`[data-l="${k}"]`)?.value.trim() ?? '';
+        let id = r.dataset.id || '';
+        if (!/^[a-z0-9_]{1,24}$/.test(id) || used.has(id)) { let n = 1; while (used.has('l' + n)) n += 1; id = 'l' + n; r.dataset.id = id; }
+        used.add(id);
+        const c = { id };
+        for (const k of numKeys) if (g(k) !== '') c[k] = Number(g(k));
+        for (const k of textKeys) if (g(k)) c[k] = g(k);
+        return c;
+      });
+      const preparation = lines('.pl-lc-prep', ['amount', 'hours'], ['label', 'kind', 'maps_to', 'basis', 'source', 'date', 'same_as_intervention_component']);
+      const adaptation = lines('.pl-lc-adapt', ['events_per_year', 'amount_per_event', 'hours_per_event'], ['label', 'kind', 'maps_to', 'basis', 'source']);
+      const xv = (k) => d.querySelector(`[data-x="${k}"]`)?.value.trim() ?? '';
+      const execution = {};
+      if (xv('model_charge_per_attempt') !== '') execution.model_charge_per_attempt = Number(xv('model_charge_per_attempt'));
+      for (const k of ['charge_maps_to', 'charge_basis']) if (xv(k)) execution[k] = xv(k);
+      if (xv('apy') !== '') execution.attempts_per_year = { value: Number(xv('apy')), basis: xv('apy_basis') || 'user_assumption' };
+      if (xv('apa') !== '') execution.attempts_per_accepted = { value: Number(xv('apa')), basis: xv('apa_basis') || 'user_assumption' };
+      if (xv('cycle_seconds_per_attempt') !== '') execution.cycle_seconds_per_attempt = Number(xv('cycle_seconds_per_attempt'));
+      const refs = [...d.querySelectorAll('[data-x-ref]:checked')].map((c) => c.value);
+      if (refs.length) execution.assistance_refs = refs;
+      const none = [...d.querySelectorAll('[data-lc-none]:checked')].map((c) => c.value);
+      out.push({ scenario_index: i, preparation, adaptation, execution, ...(none.length ? { declared_none: none } : {}) });
+    }
+    return out.length ? { scenarios: out } : undefined;
+  }
+  function plLifecycleOutHtml(item) {
+    const a = item?.lifecycle_analysis;
+    if (!a) return '';
+    if (!a.scenarios) return `<h4>Lifecycle costs</h4><p><b>Not estimable.</b> ${esc(a.reason || '')}</p>`;
+    const val = (v, u) => (v === null || v === undefined ? 'not estimable' : `${pdNum(v)} ${esc(u)}`);
+    let h = `<h4>Lifecycle costs</h4><p class="rel-note">${esc(a.label)}</p>`;
+    for (const s of a.scenarios) {
+      if (!s.categories) { h += `<p><b>Not estimable.</b> ${esc(s.reason || '')}</p>`; continue; }
+      const c = s.categories;
+      h += `<h5>${esc(s.scenario_label || 'Scenario ' + (s.scenario_index + 1))}</h5><dl class="db-kv">
+        <dt>Preparation, once</dt><dd>${c.preparation.state === 'not_provided' ? 'not provided' : c.preparation.state === 'declared_none' ? 'none (declared)' : ''} ${val(c.preparation.once_known, s.currency)}${c.preparation.lines.some((l) => l.amount_once === null) ? ' (some lines unknown)' : ''}; ${pdNum(c.preparation.hours_once)} h</dd>
+        <dt>Adaptation, per year</dt><dd>${c.adaptation.state === 'not_provided' ? 'not provided' : c.adaptation.state === 'declared_none' ? 'none (declared)' : ''} ${val(c.adaptation.annual_known, s.currency + '/year')}${c.adaptation.lines.some((l) => l.annual === null) ? ' (some lines unknown)' : ''}; ${pdNum(c.adaptation.hours_per_year)} h/year</dd>
+        <dt>Execution charges, per year</dt><dd>${c.execution.state === 'not_provided' ? 'not provided' : c.execution.state === 'declared_none' ? 'none (declared)' : ''} ${val(c.execution.annual, s.currency + '/year')}</dd>
+        ${c.execution.seconds_per_accepted !== null ? `<dt>Execution time per accepted unit</dt><dd>${pdNum(c.execution.seconds_per_accepted)} s</dd>` : ''}
+        <dt>Lifecycle subtotal</dt><dd>${s.subtotal.status === 'ok' ? `<b>${val(s.subtotal.value, s.subtotal.unit)}</b>` : `<b>Not estimable.</b> Partial (known lines only): ${val(s.subtotal.partial?.annual_known, s.subtotal.partial?.unit || '')}`}</dd>
+        <dt>Scenario total per accepted task</dt><dd>${s.core_totals.total_cost_per_accepted_task.status === 'ok' ? `${pdNum(s.core_totals.total_cost_per_accepted_task.value)} ${esc(s.currency)}` : 'not estimable'} <span class="lbl">${esc(s.core_totals.note)}</span></dd></dl>`;
+      if (c.execution.yield_note) h += `<p class="lbl">${esc(c.execution.yield_note)}</p>`;
+      if (s.subtotal.status !== 'ok') h += `<ul class="lbl">${[...(s.subtotal.missing || []).map((m) => `Missing: ${m}`), ...(s.subtotal.blockers || [])].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      if (s.mapping.length) h += `<details><summary>How the lines relate to the scenario inputs (${s.mapping.length})</summary><ul>${s.mapping.map((m) => `<li><b>${esc(m.label)}</b>: ${esc(m.note)}</li>`).join('')}</ul></details>`;
+      if (s.outside_core_totals.length) h += `<p class="lbl">Not in the scenario totals: ${s.outside_core_totals.map((o) => esc(o.label || o.line)).join(', ')}.</p>`;
+      if (c.execution.retained_assistance.length) h += `<p class="lbl">Assistance counted once in the support input: ${c.execution.retained_assistance.map((r) => esc(r.label || r.component_id)).join(', ')}.</p>`;
+      h += `<p class="lbl">${esc(s.period || '')} ${esc(s.tax)} ${esc(s.hours_note)}</p>`;
+    }
+    if (a.side_by_side) h += `<h5>Side by side</h5><p class="rel-note">${esc(a.side_by_side.note)}</p><div class="pl-tbl-wrap"><table class="pl-tbl"><thead><tr><th scope="col">Category</th>${a.scenarios.map((s) => `<th scope="col">${esc(s.scenario_label || 'Scenario ' + (s.scenario_index + 1))}</th>`).join('')}</tr></thead><tbody>${a.side_by_side.rows.map((r) => `<tr><th scope="row">${esc(human(r.category))}</th>${r.values.map((v) => `<td>${v.state === 'not_provided' ? 'not provided' : v.value === null ? 'not estimable' : pdNum(v.value)}${v.state === 'declared_none' ? ' (declared none)' : ''}${v.value !== null && !v.complete ? ' (partial)' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return h;
+  }
   function plAnalysisHtml(item) {
     const checks = item?.scenario_checks || [];
     const a = item?.intervention_analysis;
     const prov = item?.provenance;
+    const lc = plLifecycleOutHtml(item);
+    if (lc) return `${a || prov || checks.length ? plAnalysisHtml({ ...item, lifecycle_analysis: null }) : ''}<div class="pl-iv-out">${lc}</div>`;
     let h = '';
     if (prov) h += `<div class="notice"><p><b>Created from a proposal</b> based on “${esc(prov.derived_from_title || prov.derived_from)}” (kept as it was). Mapped inputs:</p><ul>${(prov.mapping || []).map((m) => `<li>${esc(m.label)}: ${pdNum(m.from)} → ${pdNum(m.to)} ${esc(m.unit)} · ${esc(human(m.basis))}${pdSourceText(m)}</li>`).join('')}</ul>${prov.rejected?.length ? `<p class="lbl">Not used: ${prov.rejected.map((r) => esc(`${r.parameter || '?'} (${r.reason})`)).join('; ')}</p>` : ''}</div>`;
     if (checks.length) h += `<div class="notice error">${checks.map((c) => `<p>${esc(typeof c === 'string' ? c : c.message || human(c.problem || ''))}</p>`).join('')}</div>`;

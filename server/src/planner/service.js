@@ -16,6 +16,7 @@ import { accessOfAccountId } from '../entitlements.js';
 import { intakeQuestionnaireFor, validateIntakeAnswers } from '../orders/questionnaire.js';
 import E from '../../../assets/economics-core.js';
 import { analyse } from './economics-analysis.js';
+import { analyseLifecycle } from './lifecycle.js';
 import { scopeSummary } from './scope.js';
 import { decorateComparisons } from './applicability.js';
 import { FREE_KINDS, KINDS, MAX_CASES_PER_ACCOUNT, MAX_ITEMS_PER_CASE, PHASES, LIMITS, splitManaged, validDate, validStatus, validateItem, withManaged } from './model.js';
@@ -296,11 +297,14 @@ export function itemFromRow(r) {
     // from a reviewed proposal (managed, read-only).
     ...(r.kind === 'scenario' && data.economics && data.intervention ? { intervention_analysis: interventionAnalysis(data) } : {}),
     ...(r.kind === 'scenario' && managed?.provenance ? { provenance: managed.provenance } : {}),
+    // WH-AGENTIC3: the lifecycle subtotal (preparation, adaptation, execution) from the same economics core.
+    ...(r.kind === 'scenario' && data.economics && data.lifecycle ? { lifecycle_analysis: lifecycleAnalysis(data) } : {}),
   };
   // Managed state stays on the server: non-enumerable, so no response, export or agent view serialises it.
   Object.defineProperty(item, 'managed', { value: managed ?? null, enumerable: false });
   return item;
 }
+const lifecycleAnalysis = (data) => { try { return analyseLifecycle(data.economics, data.lifecycle, data.intervention); } catch { return { status: 'not_estimable', reason: 'calculation_failed' }; } };
 const interventionAnalysis = (data) => { try { return analyse(data.economics, data.intervention); } catch { return { status: 'not_estimable', reason: 'calculation_failed' }; } };
 
 // WH-PD3-20261207: per-case decorations that need other records. Tasks get their work-scope summary (with what each
@@ -314,7 +318,12 @@ export async function decorateItems(db, items, contextJson) {
     for (const c of s.data.intervention?.breakdown?.components ?? []) if (c.scope_ref && c.scope_ref.task_ref !== s.data.task_ref) problems.push(`Component "${c.label || c.id}" comes from another task's work scope; it is not reused here.`);
     if (s.data.task_ref && !items.some((i) => i.id === s.data.task_ref)) problems.push('The task of this scenario was removed.');
     if (s.data.option_ref && !items.some((i) => i.id === s.data.option_ref)) problems.push('The option of this scenario was removed.');
-    if (problems.length) { s.scenario_checks = problems; if (s.intervention_analysis) s.intervention_analysis = { ...s.intervention_analysis, status: 'not_estimable', reason: problems[0] }; }
+    if (s.data.lifecycle && !s.data.task_ref) problems.push('Name the task this scenario is for: lifecycle costs are never reused across tasks.');
+    if (problems.length) {
+      s.scenario_checks = problems;
+      if (s.intervention_analysis) s.intervention_analysis = { ...s.intervention_analysis, status: 'not_estimable', reason: problems[0] };
+      if (s.lifecycle_analysis?.scenarios) s.lifecycle_analysis = { ...s.lifecycle_analysis, scenarios: s.lifecycle_analysis.scenarios.map((x) => (x.subtotal ? { ...x, subtotal: { ...x.subtotal, status: 'not_estimable', value: null, blockers: [problems[0], ...(x.subtotal.blockers ?? [])], missing: x.subtotal.missing ?? [], partial: x.subtotal.partial ?? null } } : x)) };
+    }
   }
   await decorateComparisons(db, items, contextJson);
 }

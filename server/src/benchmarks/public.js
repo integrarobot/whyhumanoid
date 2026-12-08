@@ -99,7 +99,7 @@ export function queryEvaluations(snapshot, params = {}) {
     // The verification methods and derived metrics of the returned results only (a pooled derived metric travels with
     // its inputs, never with a configuration that does not own them).
     verification_methods: snapshot.verification_methods.filter((m) => m.result_ids.some((id) => results.some((r) => r.id === id))),
-    derived_metrics: snapshot.derived_metrics.filter((d) => d.denominator_result_ids.some((id) => results.some((r) => r.id === id))),
+    derived_metrics: snapshot.derived_metrics.filter((d) => d.partition_result_ids.some((id) => results.some((r) => r.id === id))),
   };
 }
 
@@ -174,7 +174,7 @@ export function evidenceReference(snapshot, resultId) {
       // growing result list) and the derived metrics that use this result.
       ...(c?.operations ? { operations: c.operations } : {}),
       ...(() => { const m = methodForResult(snapshot, r.id); return m ? { verification: (({ result_ids: _ids, ...rest }) => rest)(m) } : {}; })(),
-      ...(() => { const d = (snapshot.derived_metrics ?? []).filter((x) => x.denominator_result_ids.includes(r.id)); return d.length ? { derived: d } : {}; })(),
+      ...(() => { const d = (snapshot.derived_metrics ?? []).filter((x) => x.partition_result_ids.includes(r.id)); return d.length ? { derived: d } : {}; })(),
     },
   };
   return ref;

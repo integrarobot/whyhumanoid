@@ -21,6 +21,7 @@
 // - Two or more scenarios are shown side by side by category. No winner, no break-even and no invented price.
 
 import E from '../../../assets/economics-core.js';
+import { breakdownTotal } from './economics-analysis.js';
 
 export const LIFECYCLE_VERSION = 'whyhumanoid.lifecycle-costs/1';
 export const LIFECYCLE_LABEL = 'Lifecycle subtotal of the categories entered here, not a total cost. The scenario totals above remain the totals; equipment, energy, maintenance, insurance, support time and anything not entered here are outside this subtotal.';
@@ -31,13 +32,17 @@ export const ATTEMPT_BASES = ['measured', 'user_assumption'];
 export const PREPARATION_TARGETS = ['purchase.setup', 'purchase.other_initial', 'raas.setup_fee', 'not_in_scenario', 'unknown'];
 export const ADAPTATION_TARGETS = ['operation.other', 'operation.software', 'operation.maintenance', 'not_in_scenario', 'unknown'];
 export const EXECUTION_TARGETS = ['operation.software', 'operation.other', 'not_in_scenario', 'unknown'];
+// A category is provided (lines, or an execution charge, entered), declared none by the user (an explicit zero), or not
+// provided (unknown, never zero).
+export const CATEGORIES = ['preparation', 'adaptation', 'execution'];
 const ONCE_FIELDS = new Set(['purchase.setup', 'purchase.other_initial', 'raas.setup_fee']);
 const MAX_LINES = 20;
 const MAX_TEXT = 500;
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const okNum = (v) => v === undefined || v === null || (isNum(v) && v >= 0 && v <= 1e12);
 const okText = (v, max = MAX_TEXT) => v === undefined || v === null || (typeof v === 'string' && v.length <= max);
-const okDate = (v) => v === undefined || v === null || v === '' || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)));
+// A calendar date that exists (2026-02-30 is refused), by a round trip.
+const okDate = (v) => v === undefined || v === null || v === '' || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v);
 const get = (o, p) => p.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
 const round = (v, d = 4) => (v === null ? null : Math.round(v * 10 ** d) / 10 ** d);
 const compact = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ''));
@@ -66,7 +71,9 @@ export function validateLifecycle(raw) {
   const out = [];
   for (const [i, s] of raw.scenarios.entries()) {
     const at = `scenarios[${i}]`;
-    if (!s || typeof s !== 'object' || Object.keys(s).some((k) => !['scenario_index', 'preparation', 'adaptation', 'execution'].includes(k))) { problems.push(at); continue; }
+    if (!s || typeof s !== 'object' || Object.keys(s).some((k) => !['scenario_index', 'preparation', 'adaptation', 'execution', 'declared_none'].includes(k))) { problems.push(at); continue; }
+    const none = s.declared_none == null ? [] : s.declared_none;
+    if (!Array.isArray(none) || none.some((c) => !CATEGORIES.includes(c)) || new Set(none).size !== none.length) { problems.push(`${at}.declared_none`); continue; }
     if (!Number.isInteger(s.scenario_index) || s.scenario_index < 0 || s.scenario_index > 3 || seen.has(s.scenario_index)) { problems.push(`${at}.scenario_index`); continue; }
     seen.add(s.scenario_index);
     const ids = new Set();
@@ -100,7 +107,10 @@ export function validateLifecycle(raw) {
         assistance_refs: Array.isArray(refs) && refs.length ? refs : undefined,
       });
     }
-    out.push({ scenario_index: s.scenario_index, preparation, adaptation, execution });
+    if (none.includes('preparation') && preparation.length) problems.push(`${at}.declared_none.preparation_has_lines`);
+    if (none.includes('adaptation') && adaptation.length) problems.push(`${at}.declared_none.adaptation_has_lines`);
+    if (none.includes('execution') && isNum(execution.model_charge_per_attempt)) problems.push(`${at}.declared_none.execution_has_a_charge`);
+    out.push({ scenario_index: s.scenario_index, preparation, adaptation, execution, ...(none.length ? { declared_none: CATEGORIES.filter((c) => none.includes(c)) } : {}) });
   }
   return problems.length ? { problem: 'invalid_lifecycle', details: problems } : { value: { scenarios: out } };
 }
@@ -119,12 +129,23 @@ function analyseOne(file, entry, intervention) {
   const Q = cap.status === 'ok' && cap.value > 0 ? cap.value : null;
   const missing = [];
   const blockers = [];
-  const components = new Map((intervention?.breakdown?.components ?? []).map((c) => [c.id, c]));
+  // The intervention breakdown belongs to one scenario of the file (intervention.scenario_index, 0 by default): its
+  // components are referenced only from the lifecycle entry of that same scenario, never borrowed by another.
+  const ivIndex = intervention?.scenario_index ?? 0;
+  const sameScenario = !!intervention?.breakdown && ivIndex === entry.scenario_index;
+  const components = new Map(sameScenario ? intervention.breakdown.components.map((c) => [c.id, c]) : []);
+  const otherScenario = !!intervention?.breakdown && !sameScenario;
+  // Assistance counted in the support input needs the breakdown applied and still current: its applied value equals
+  // its total now, and the scenario's support input equals the applied value.
+  const total = sameScenario ? breakdownTotal(intervention.breakdown) : null;
+  const applied = sameScenario ? intervention.breakdown.applied_value : null;
+  const supportInput = get(sc, 'support.hours_per_unit.value');
+  const supportCurrent = !!total && total.status === 'ok' && isNum(applied) && Math.abs(applied - total.hours_per_unit) < 1e-9 && isNum(supportInput) && Math.abs(supportInput - applied) < 1e-9;
 
   // Preparation (once).
   const prep = entry.preparation.map((c) => {
     const linked = c.same_as_intervention_component ? components.get(c.same_as_intervention_component) : null;
-    if (c.same_as_intervention_component && !linked) blockers.push(`Preparation "${c.label || c.id}" points to intervention component ${c.same_as_intervention_component}, which this scenario's breakdown does not have.`);
+    if (c.same_as_intervention_component && !linked) blockers.push(otherScenario ? `Preparation "${c.label || c.id}" points to intervention component ${c.same_as_intervention_component}, but the support breakdown belongs to another scenario; it is not reused here.` : `Preparation "${c.label || c.id}" points to intervention component ${c.same_as_intervention_component}, which this scenario's breakdown does not have.`);
     if (linked && linked.phase !== 'installation') blockers.push(`Preparation "${c.label || c.id}" points to a steady-operation component; only installation components are one-off preparation.`);
     if (!isNum(c.amount)) missing.push(`preparation.${c.id}.amount`);
     return { id: c.id, label: c.label ?? null, kind: c.kind, amount_once: isNum(c.amount) ? c.amount : null, hours_once: linked ? null : (isNum(c.hours) ? c.hours : null), hours_counted_in: linked ? `intervention component ${linked.id}` : null, basis: c.basis ?? 'unknown', maps_to: c.maps_to, annual: isNum(c.amount) && horizon ? c.amount / horizon : null };
@@ -139,7 +160,16 @@ function analyseOne(file, entry, intervention) {
   // Execution (per year), only with an explicit attempts per year.
   const x = entry.execution ?? {};
   const charge = isNum(x.model_charge_per_attempt) ? x.model_charge_per_attempt : null;
-  let execAnnual = 0;
+  // What each category is: entered, declared none (an explicit zero) or not provided (unknown, blocks the subtotal).
+  const declared = new Set(entry.declared_none ?? []);
+  const state = {
+    preparation: prep.length ? 'provided' : declared.has('preparation') ? 'declared_none' : 'not_provided',
+    adaptation: adapt.length ? 'provided' : declared.has('adaptation') ? 'declared_none' : 'not_provided',
+    execution: charge !== null ? 'provided' : declared.has('execution') ? 'declared_none' : 'not_provided',
+  };
+  for (const c of CATEGORIES) if (state[c] === 'not_provided') missing.push(c === 'execution' ? 'execution.model_charge_per_attempt (enter it, or declare no execution charges)' : `${c} (enter its lines, or declare none)`);
+  let execAnnual = state.execution === 'declared_none' ? 0 : null;
+  if (charge !== null) execAnnual = 0;
   if (charge !== null) {
     if (!x.attempts_per_year) { missing.push('execution.attempts_per_year'); execAnnual = null; } else execAnnual = charge * x.attempts_per_year.value;
   }
@@ -149,10 +179,11 @@ function analyseOne(file, entry, intervention) {
   }
   const assistance = (x.assistance_refs ?? []).map((id) => {
     const c = components.get(id);
-    if (!c) blockers.push(`Assistance reference ${id} is not a component of this scenario's intervention breakdown.`);
+    if (!c) blockers.push(otherScenario ? `Assistance reference ${id}: the support breakdown belongs to another scenario; it is not reused here.` : `Assistance reference ${id} is not a component of this scenario's intervention breakdown.`);
+    else if (c.phase !== 'steady') blockers.push(`Assistance reference ${id} is a one-off installation component, not recurring assistance.`);
     return { component_id: id, label: c?.label ?? null, kind: c?.kind ?? null, counted_in: 'Support and rework hours per accepted unit, through the intervention breakdown (counted once there, never charged here).' };
   });
-  if (assistance.length && !isNum(intervention?.breakdown?.applied_value)) blockers.push('The intervention breakdown that holds the referenced assistance is not applied to the scenario yet, so the core support input may not include it.');
+  if (assistance.length && sameScenario && !supportCurrent) blockers.push('The support breakdown that holds the referenced assistance is not applied to this scenario as it stands now (its applied value, its current total and the scenario support input must agree), so the support input may not include it.');
 
   // Mapping check: all lines mapped to one input, together, in that input's unit.
   const mapped = new Map();
@@ -196,6 +227,7 @@ function analyseOne(file, entry, intervention) {
   const prepAnnualKnown = horizon ? prepOnceKnown / horizon : null;
   const adaptKnown = sum(adapt.map((a) => a.annual).filter(isNum));
   const execKnown = isNum(execAnnual) ? execAnnual : 0;
+  const catValue = (c, v) => (state[c] === 'not_provided' ? null : v);
   const complete = !missing.length && !blockers.length;
   const annualKnown = (prepAnnualKnown ?? 0) + adaptKnown + execKnown;
   const perAccepted = complete ? round(annualKnown / Q, 4) : null;
@@ -209,9 +241,10 @@ function analyseOne(file, entry, intervention) {
     tax: 'Amounts as entered in the scenario currency; VAT, taxes, financing and discounting are excluded, as in the scenario.',
     denominator: Q === null ? null : { accepted_units_per_year: round(Q, 4), from: 'supported_capacity of this scenario (economics core)' },
     categories: {
-      preparation: { lines: prep, once_known: round(prepOnceKnown, 2), annual_known: round(prepAnnualKnown, 2), hours_once: round(sum(prep.map((p) => p.hours_once).filter(isNum)), 2) },
-      adaptation: { lines: adapt, annual_known: round(adaptKnown, 2), hours_per_year: round(sum(adapt.map((a) => a.hours_per_year).filter(isNum)), 2) },
+      preparation: { state: state.preparation, lines: prep, once_known: catValue('preparation', round(prepOnceKnown, 2)), annual_known: catValue('preparation', round(prepAnnualKnown, 2)), hours_once: catValue('preparation', round(sum(prep.map((p) => p.hours_once).filter(isNum)), 2)) },
+      adaptation: { state: state.adaptation, lines: adapt, annual_known: catValue('adaptation', round(adaptKnown, 2)), hours_per_year: catValue('adaptation', round(sum(adapt.map((a) => a.hours_per_year).filter(isNum)), 2)) },
       execution: {
+        state: state.execution,
         model_charge_per_attempt: charge, charge_basis: x.charge_basis ?? null, charge_maps_to: x.charge_maps_to ?? null,
         attempts_per_year: x.attempts_per_year ?? null, attempts_per_accepted: x.attempts_per_accepted ?? null, yield_note: yieldNote,
         annual: isNum(execAnnual) ? round(execAnnual, 2) : null,
@@ -253,7 +286,8 @@ export function analyseLifecycle(file, lifecycle, intervention) {
           subtotal_per_accepted: s.subtotal.value,
           core_total_per_accepted: s.core_totals.total_cost_per_accepted_task.status === 'ok' ? round(s.core_totals.total_cost_per_accepted_task.value, 4) : null,
         }[k] : null,
-        complete: k === 'subtotal_per_accepted' ? s.subtotal?.status === 'ok' : k === 'preparation_once' ? !!s.categories && s.categories.preparation.lines.every((l) => l.amount_once !== null) : k === 'adaptation_per_year' ? !!s.categories && s.categories.adaptation.lines.every((l) => l.annual !== null) : k === 'execution_per_year' ? !!s.categories && s.categories.execution.annual !== null : s.core_totals?.total_cost_per_accepted_task.status === 'ok',
+        state: s.categories ? ({ preparation_once: s.categories.preparation.state, adaptation_per_year: s.categories.adaptation.state, execution_per_year: s.categories.execution.state }[k] ?? null) : null,
+        complete: k === 'subtotal_per_accepted' ? s.subtotal?.status === 'ok' : k === 'preparation_once' ? !!s.categories && s.categories.preparation.state !== 'not_provided' && s.categories.preparation.lines.every((l) => l.amount_once !== null) : k === 'adaptation_per_year' ? !!s.categories && s.categories.adaptation.state !== 'not_provided' && s.categories.adaptation.lines.every((l) => l.annual !== null) : k === 'execution_per_year' ? !!s.categories && s.categories.execution.state !== 'not_provided' && s.categories.execution.annual !== null : s.core_totals?.total_cost_per_accepted_task.status === 'ok',
       })),
     })),
   } : null;
