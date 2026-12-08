@@ -19,6 +19,7 @@ const RULES = {
   text: (v) => typeof v === 'string' && v.length <= MAX_TEXT,
   num: (v) => typeof v === 'number' && Number.isFinite(v),
   int: (v) => Number.isSafeInteger(v) && v >= 0,
+  bool: (v) => typeof v === 'boolean',
   day: validDay,
   iso: (v) => typeof v === 'string' && ISO.test(v) && !Number.isNaN(Date.parse(v)),
   https: (v) => {
@@ -32,6 +33,8 @@ const RULES = {
   configuration: (v) => typeof v === 'string' && /^cfg-[a-z0-9]+(-[a-z0-9]+)*$/.test(v),
   comparison: (v) => typeof v === 'string' && /^ccmp-[a-z0-9]+(-[a-z0-9]+)*$/.test(v),
   result: (v) => typeof v === 'string' && /^res-[a-z0-9-]+$/.test(v) && v.length <= 200,
+  verification: (v) => typeof v === 'string' && /^vm-[a-z0-9]+(-[a-z0-9]+)*$/.test(v) && v.length <= 120,
+  derived: (v) => typeof v === 'string' && /^dm-[a-z0-9]+(-[a-z0-9]+)*$/.test(v) && v.length <= 120,
   // A source publication date at the precision the source gives: a year, a month or a day.
   pubDate: (v) => typeof v === 'string' && (/^\d{4}$/.test(v) || (/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) || validDay(v)),
   batch: (v) => typeof v === 'string' && /^[a-z0-9][a-z0-9-]{2,60}$/.test(v),

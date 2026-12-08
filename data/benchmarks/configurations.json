@@ -1,5 +1,5 @@
 {
- "contract": "evaluated-configurations/1",
+ "contract": "evaluated-configurations/2",
  "title": "Evaluated configurations",
  "note": "Protocol lineage, evaluated configurations and source-documented comparisons for selected benchmarks. Results are source-reported and not replicated by Why Humanoid?. Compare only within one protocol, comparability group and measure kind; a difference is described, not attributed to a factor unless the source isolates that factor; nothing here transfers to another robot, establishes industrial readiness or ranks models.",
  "snapshot": {
@@ -65,7 +65,8 @@
    "success_rate": "Success rate as the source defines it",
    "progress": "Progress score (partial completion)",
    "preference_rating": "Preference rating between runs",
-   "other": "Other measure"
+   "other": "Other measure",
+   "count": "Count of episodes in one category"
   },
   "lineage_relations": {
    "original": "Original protocol",
@@ -76,6 +77,129 @@
   "isolations": {
    "single_factor_isolated": "The source isolates one factor",
    "not_isolated": "Several factors change; the source does not isolate one"
+  },
+  "operations": {
+   "roles": [
+    {
+     "key": "code_generation",
+     "label": "Generates code or programs"
+    },
+    {
+     "key": "policy_training",
+     "label": "Trains or improves a policy"
+    },
+    {
+     "key": "online_orchestration",
+     "label": "Orchestrates skills or tools online"
+    },
+    {
+     "key": "action_production",
+     "label": "Produces robot actions directly"
+    }
+   ],
+   "phases": {
+    "development": "Development (before the evaluated runs)",
+    "runtime": "Runtime (during the evaluated runs)"
+   },
+   "dependencies": [
+    {
+     "key": "runtime_models",
+     "label": "Models running at runtime"
+    },
+    {
+     "key": "compute_placement",
+     "label": "Where compute runs (robot, edge, cloud)"
+    },
+    {
+     "key": "frontier_model_at_runtime",
+     "label": "Frontier model called at runtime"
+    },
+    {
+     "key": "network_offline",
+     "label": "Network needed or offline operation"
+    },
+    {
+     "key": "skills_tools_planner",
+     "label": "Skills, tools and planner"
+    },
+    {
+     "key": "sensors_calibration",
+     "label": "Sensors and calibration"
+    },
+    {
+     "key": "human_setup_supervision_reset",
+     "label": "Human setup, supervision and reset"
+    },
+    {
+     "key": "tested_variation",
+     "label": "Variation actually tested"
+    }
+   ],
+   "verification_fields": [
+    {
+     "key": "assessor",
+     "label": "Who or what decides the outcome"
+    },
+    {
+     "key": "signal",
+     "label": "Signal the decision is based on"
+    },
+    {
+     "key": "criterion",
+     "label": "Success criterion"
+    },
+    {
+     "key": "metric_denominator",
+     "label": "Metric and denominator"
+    },
+    {
+     "key": "attempt_policy",
+     "label": "First attempt or retries"
+    },
+    {
+     "key": "retry_budget",
+     "label": "Retry budget and scope"
+    },
+    {
+     "key": "time_window",
+     "label": "Time window"
+    },
+    {
+     "key": "preparation_reset",
+     "label": "Preparation and reset"
+    },
+    {
+     "key": "verdict_quality",
+     "label": "Agreement or false-positive and false-negative measures"
+    }
+   ],
+   "assessor_kinds": {
+    "human": "Human assessor",
+    "instrument": "Instrument or scripted check",
+    "model": "Model-based judge",
+    "self_declaration": "The agent declares its own outcome",
+    "other": "Other assessor"
+   },
+   "attempt_policies": {
+    "first_attempt": "First attempt only",
+    "retries_within_rollout": "Retries allowed within one rollout",
+    "independent_samples": "Best of several independent samples",
+    "other": "Other attempt policy"
+   },
+   "verification_compare_keys": [
+    "assessor",
+    "attempt_policy",
+    "retry_budget",
+    "metric_denominator"
+   ],
+   "formulas": {
+    "share": "Share: sum of numerator counts divided by sum of denominator counts, as a percentage"
+   },
+   "bases": {
+    "source_stated": "Stated by the source",
+    "not_established": "Not established",
+    "not_applicable": "Not applicable"
+   }
   }
  },
  "counts": {
@@ -83,7 +207,10 @@
   "configurations": 4,
   "comparisons": 1,
   "results": 332,
-  "results_with_configuration": 14
+  "results_with_configuration": 14,
+  "configurations_with_operations": 0,
+  "verification_methods": 0,
+  "derived_metrics": 0
  },
  "protocols": [
   {
@@ -374,7 +501,8 @@
    "source_locator": "Opening paragraph; Inspect Robots tools vs Codex handwritten tools",
    "limitations": "Harness comparison, not an isolated tool ablation. Several execution conditions differ; the cause of the score difference is not isolated.",
    "supersedes": null,
-   "correction_reason": null
+   "correction_reason": null,
+   "operations": null
   },
   {
    "id": "cfg-rc-t1-astra-inspect-robots",
@@ -464,7 +592,8 @@
    "source_locator": "Opening paragraph; Inspect Robots tools vs Codex handwritten tools",
    "limitations": "Harness comparison, not an isolated tool ablation. Several execution conditions differ; the cause of the score difference is not isolated.",
    "supersedes": null,
-   "correction_reason": null
+   "correction_reason": null,
+   "operations": null
   },
   {
    "id": "cfg-set-astra-codex",
@@ -559,7 +688,8 @@
    "source_locator": "Agent results; agent footnotes; Caveats",
    "limitations": "Six trials per task on one bimanual setup; zero observed completion is not proof of impossibility, and this is not humanoid or deployment validation.",
    "supersedes": null,
-   "correction_reason": null
+   "correction_reason": null,
+   "operations": null
   },
   {
    "id": "cfg-set-fable-claude-code",
@@ -654,7 +784,8 @@
    "source_locator": "Agent results; agent footnotes; Caveats",
    "limitations": "Six trials per task on one bimanual setup; zero observed completion is not proof of impossibility, and this is not humanoid or deployment validation.",
    "supersedes": null,
-   "correction_reason": null
+   "correction_reason": null,
+   "operations": null
   }
  ],
  "comparisons": [
@@ -9321,5 +9452,7 @@
    "limitations": "Small selected-task samples on one bimanual setup, not humanoid or deployment validation. Expert teleoperator practiced and had a different view. End-state image grading may not verify force, mechanical quality or sequence. Zero observed completion is not proof of universal impossibility.",
    "conditions": "Six-minute time limit per trial; two YAM arms with grippers. Agent has overhead and wrist camera views. End-to-end completion judged from end-state images with task rubric; partial progress is not completion."
   }
- ]
+ ],
+ "verification_methods": [],
+ "derived_metrics": []
 }

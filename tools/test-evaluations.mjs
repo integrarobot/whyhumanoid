@@ -79,9 +79,11 @@ test('comparison: the RC pair is a source contrast, never a controlled compariso
   assert.match(v.ranking, /No ranking/);
 });
 
-test('comparison: the SET pair on one task is comparable within scope, with differences not attributed', () => {
+test('comparison: the SET pair on one task is comparable in measure, verification not known to match, differences not attributed', () => {
   const v = compareResults(snapshot, SET_A, SET_F);
-  assert.equal(v.status, 'comparable_within_scope');
+  // WH-AGENTIC3: without a documented verification method the outcomes are not known to be decided the same way.
+  assert.equal(v.status, 'comparable_measure_verification_unknown');
+  assert.equal(v.verification.status, 'not_established');
   assert.equal(v.causal_attribution, null);
   assert.deepEqual(v.differences.map((d) => d.factor).sort(), ['harness_runtime', 'model_policy', 'reasoning_settings']);
   assert.deepEqual(v.unknown_factors.sort(), ['adaptation_practice', 'model_call_budget']);

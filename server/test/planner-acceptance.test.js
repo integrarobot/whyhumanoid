@@ -106,7 +106,7 @@ test('owner: one draft per case and task, evidence resolved and frozen by the se
   assert.equal(exp.status, 200);
   assert.match(exp.headers.get('cache-control'), /no-store/);
   const ex = await exp.json();
-  assert.equal(ex.schema_version, 'whyhumanoid.acceptance-trial-draft/1');
+  assert.equal(ex.schema_version, 'whyhumanoid.acceptance-trial-draft/2');
   assert.equal(ex.trials[0].data.notes, PRIVATE);
   // The full case export carries the drafts with their frozen reference.
   const full = await json(await ctx.call('GET', `/v1/planner/cases/${o.caseId}/export.json`, { token: o.session }));
@@ -219,7 +219,7 @@ test('structured plan fields: every field of the brief is saved, validated and e
   const { ctx, o } = await world();
   const made = await json(await ctx.call('POST', base(o.caseId), { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: SET_A } }));
   const t = made.body.trial;
-  assert.equal(t.open_fields.length, 12, 'every plan field starts open');
+  assert.equal(t.open_fields.length, 14, 'every plan field starts open');
   assert.ok(!('target_time' in t.data), 'no target time until the owner enters one');
   const list = (await json(await ctx.call('GET', base(o.caseId), { token: o.session }))).body;
   assert.deepEqual(list.fields.map((f) => f.id), FIELD_GUIDE.map((f) => f.id), 'the field guide is served with the drafts');
@@ -233,6 +233,7 @@ test('structured plan fields: every field of the brief is saved, validated and e
     target_time: { value: 45, unit: 'seconds' }, measure: 'Accepted bottles per trial', threshold: { comparator: 'at_least', value: 19, unit: 'of 20' }, trials_planned: 20,
     human_preparation: 'Tray reset by an operator between trials.', allowed_interventions: 'None counted as success; any touch fails the trial.', recovery: 'One regrasp allowed.',
     damage_rejection_criteria: 'Spill, crushed bottle or tray contact rejects the trial.', stop_criteria: 'Three consecutive failures.', unanswered_questions: PRIVATE,
+    assessor_kind: 'human', attempt_policy: 'first_attempt_only',
   };
   const saved = await bad(full);
   assert.equal(saved.status, 200, JSON.stringify(saved.body));

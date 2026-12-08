@@ -2913,7 +2913,7 @@
   // A private draft per task, from a published benchmark result. The server resolves and freezes the reference; the
   // owner's fields (threshold, conditions, notes) are never filled from the source. Nothing here accepts a task.
   const PAT_STATUS = { unchanged: 'Reference unchanged', changed: 'Published result changed', withdrawn: 'Result withdrawn', unavailable: 'Evidence unavailable now' };
-  const PAT_ERR = { acceptance_trial_exists: 'This task already has a draft. Edit it below.', result_not_found: 'No published evaluated-configuration result has this identifier.', task_not_found: 'Choose one of this case\'s tasks.', benchmark_evidence_unavailable: 'The published evidence cannot be read right now, so nothing was saved. Try again later.', acceptance_trials_unavailable: 'Acceptance-trial drafts are not available yet.', revision_conflict: 'The case changed meanwhile. It has been reloaded; check and save again.', invalid_data: 'Check these values:', task_removed: 'The task of this draft was removed: the draft can be read, exported or removed, but no longer edited.', planner_entitlement_required: 'Acceptance-trial drafts open with an active Planner.' };
+  const PAT_ERR = { acceptance_trial_exists: 'This task already has a draft. Edit it below.', result_not_found: 'No published evaluated-configuration result has this identifier.', task_not_found: 'Choose one of this case\'s tasks.', benchmark_evidence_unavailable: 'The published evidence cannot be read right now, so nothing was saved. Try again later.', acceptance_trials_unavailable: 'Acceptance-trial drafts are not available yet.', revision_conflict: 'The case changed meanwhile. It has been reloaded; check and save again.', invalid_data: 'Check these values:', task_removed: 'The task of this draft was removed: the draft can be read, exported or removed, but no longer edited.', planner_entitlement_required: 'Acceptance-trial drafts open with an active Planner.', criterion_history_full: 'This draft has reached its criterion history limit. Start a new draft to keep revising.' };
   const patAmount = (v, unit) => (v === null || v === undefined ? 'not reported' : unit === '%' ? `${v}%` : `${v}${unit ? ' ' + unit : ''}`);
   function patValue(ref) {
     const count = ref.measure_kind === 'full_success' && ref.unit !== '%' && Number.isInteger(ref.n_evals);
@@ -2941,6 +2941,7 @@
         const lbl = `<span class="lbl">${esc(g.label)}</span><span class="pat-prompt">${esc(g.prompt)}</span>`;
         if (g.kind === 'text') return `<label>${lbl}${g.max > 300 ? `<textarea name="${g.id}" maxlength="${g.max}" rows="3"${dis}>${esc(v || '')}</textarea>` : `<input name="${g.id}" type="text" maxlength="${g.max}" value="${esc(v || '')}"${dis}>`}</label>`;
         if (g.kind === 'count') return `<label>${lbl}<input name="${g.id}" type="number" min="1" max="1000000" step="1" value="${v ?? ''}"${dis}></label>`;
+        if (g.kind === 'choice') return `<label>${lbl}<select name="${g.id}"${dis}>${pdOpts(g.options, v, 'Not set')}</select></label>`;
         if (g.kind === 'duration') return `<fieldset class="pl-grid2"><legend>${lbl}</legend><label><span class="lbl">Value</span><input name="target_time_value" type="number" min="0" step="any" value="${v?.value ?? ''}"${dis}></label><label><span class="lbl">Unit</span><select name="target_time_unit"${dis}>${pdOpts([['seconds', 'Seconds'], ['minutes', 'Minutes'], ['hours', 'Hours']], v?.unit, 'Not set')}</select></label></fieldset>`;
         if (g.kind === 'threshold') return `<fieldset class="pl-grid2"><legend>${lbl}</legend><label><span class="lbl">Comparator</span><select name="comparator"${dis}>${pdOpts([['at_least', 'At least'], ['at_most', 'At most']], th.comparator, 'Not set')}</select></label><label><span class="lbl">Value</span><input name="value" type="number" step="any" value="${th.value ?? ''}"${dis}></label><label><span class="lbl">Unit</span><input name="unit" type="text" maxlength="40" value="${esc(th.unit || '')}"${dis}></label></fieldset>`;
         return '';
@@ -2951,6 +2952,9 @@
         : task.status === 'changed'
           ? `<div class="notice"><p><b>Task changed since this draft was planned.</b> ${esc(task.note)}${task.current_title && task.current_title !== t.task_title ? ` Now: “${esc(task.current_title)}”.` : ''}${task.differences?.length ? ` Changed: ${esc(task.differences.map(human).join(', '))}.` : ''}</p><p><button class="btn ghost" type="button" data-pat-ack="${esc(t.id)}">I have reviewed this draft against the task as it is now</button></p></div>`
           : '';
+      // WH-AGENTIC3: the one versioned acceptance criterion, its history and how it relates to the source verification.
+      const cr = t.criterion;
+      const crit = cr ? `<p><span class="state">Criterion ${cr.version ? `version ${esc(cr.version)}` : 'not set'}</span> <span class="lbl">${cr.since ? `Since ${esc(cr.since.slice(0, 10))}${cr.set_by ? ` (${esc(cr.set_by)})` : ''}. ` : ''}${cr.legacy_unversioned ? 'Recorded before criterion versions: this is version 1; your next change starts version 2. ' : ''}${esc(cr.note)}</span></p>${cr.source?.reasons?.length ? `<ul class="lbl">${cr.source.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${cr.history?.length ? `<details><summary>Earlier criterion versions (${cr.history.length})</summary><ol>${cr.history.map((h) => `<li value="${esc(h.version)}">${esc((h.from || '').slice(0, 10))} to ${esc((h.to || '').slice(0, 10))}: ${esc(Object.entries(h.fields).map(([k, x]) => `${(PL.pat.fields.find((g) => g.id === k) || { label: human(k) }).label}: ${typeof x === 'object' ? Object.values(x).join(' ') : x}`).join('; ') || 'empty')}</li>`).join('')}</ol></details>` : ''}` : '';
       const open = t.open_fields?.length ? `<p class="lbl">Still open: ${esc(t.open_fields.map((k) => (PL.pat.fields.find((g) => g.id === k) || { label: human(k) }).label).join(', '))}. A complete plan is still not an acceptance.</p>` : '<p class="lbl">Every plan field has an entry. Still a draft: nothing is accepted.</p>';
       return `<li class="panel pat" data-pat="${esc(t.id)}"><h4>${esc(t.task_title || 'Task not recorded')}${d.title ? ` · ${esc(d.title)}` : ''}</h4>
         <p><span class="state">Draft</span> <span class="lbl">${esc(t.acceptance.note)}</span></p>
@@ -2959,6 +2963,7 @@
         <p>${esc(ref.protocol)} · ${esc(ref.model)}${ref.model_configuration ? ` (${esc(ref.model_configuration)})` : ''} · ${esc(ref.task_scope || ref.task || '')}<br>${esc(ref.metric)}: <b>${esc(patValue(ref))}</b> <span class="lbl">${esc(human(ref.measure_kind || ''))}</span> · <a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> <span class="lbl">${esc(ref.source_locator || '')}</span></p>
         ${status}
         <details><summary>Suggested starting points (${t.suggestions.length})</summary><ul>${sugg}</ul><p class="rel-note">Suggestions describe how the source measured. None is a threshold or a recommendation.</p></details>
+        ${crit}
         ${open}
         <form class="pl-form pat-form" data-pat-form="${esc(t.id)}">
           ${PL.pat.fields.map(fieldHtml).join('')}
@@ -2989,6 +2994,7 @@
       for (const g of PL.pat.fields) {
         if (g.kind === 'text') data[g.id] = el[g.id].value.trim();
         else if (g.kind === 'count') data[g.id] = num(el[g.id].value);
+        else if (g.kind === 'choice') data[g.id] = el[g.id].value || null;
         else if (g.kind === 'duration') { const value = num(el.target_time_value.value), unit = el.target_time_unit.value || null; data[g.id] = value !== null || unit ? { value, unit } : null; }
         else if (g.kind === 'threshold') { const comparator = el.comparator.value || null, value = num(el.value.value), unit = el.unit.value.trim() || null; data[g.id] = comparator || value !== null || unit ? { comparator, value, unit } : null; }
       }
