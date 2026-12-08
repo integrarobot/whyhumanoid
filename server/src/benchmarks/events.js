@@ -58,7 +58,8 @@ export function stateOf(atlas, configurations) {
     benchmarks: Object.fromEntries(atlas.benchmarks.map((b) => [b.id, fingerprint(strip(b))])),
     results: Object.fromEntries(atlas.results.map((r) => [r.id, fingerprint(r)])),
     protocols: Object.fromEntries((configurations?.protocols ?? []).map((p) => [p.id, fingerprint(p)])),
-    configurations: Object.fromEntries((configurations?.configurations ?? []).map((c) => [c.id, fingerprint(c)])),
+    // A configuration without documented operations fingerprints as before WH-AGENTIC3 (operations: null is not a change).
+    configurations: Object.fromEntries((configurations?.configurations ?? []).map(({ operations, ...c }) => [c.id, fingerprint(operations ? { ...c, operations } : c)])),
     comparisons: Object.fromEntries((configurations?.comparisons ?? []).map((c) => [c.id, fingerprint(c)])),
   };
 }

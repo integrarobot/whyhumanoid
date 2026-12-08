@@ -19,7 +19,9 @@ const FILE = new URL('data/benchmarks/configurations.json', root);
 const ATLAS = new URL('data/benchmarks/atlas.json', root);
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
 
-export function snapshotFromValues(values, atlas, { exportedAt, builtAt }) {
+export function snapshotFromValues(input, atlas, { exportedAt, builtAt }) {
+  // A workbook export or tabs receipt (tab name -> rows), or a native read-back that holds them under `tabs`.
+  const values = input && typeof input === 'object' && input.tabs && !Array.isArray(input.tabs) ? input.tabs : input;
   const tabs = readConfigurationTabs(values);
   const problems = configurationProblems(tabs, atlas);
   if (problems.length) throw new Error(`configuration validation failed:\n- ${problems.join('\n- ')}`);

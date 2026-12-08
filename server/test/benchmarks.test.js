@@ -123,16 +123,19 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed snapshot covers 29 resources (27 plus the WH-EVAL3 pilot added by id), including one awaiting results, and preserves the original 34 values', () => {
+test('the committed snapshot covers 30 resources (27, the WH-EVAL3 pilot and the AGENTIC3 batch added by id), including one awaiting results, and preserves the original 34 values', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(atlas), []);
   const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [29, 28, 2731, 1]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [30, 29, 2736, 1]);
+  // The AGENTIC3 batch (added by id on 2026-12-08 from the native read-back): ENPIRE and four pooled PAW verdict counts.
+  const agentic = (r) => r.benchmark_id === 'bm-enpire' || r.id.startsWith('res-paw-agentic-verdict-');
+  assert.deepEqual(atlas.results.filter(agentic).map((r) => [r.id, r.value, r.n_evals, r.checked_at]), [['res-paw-agentic-verdict-done-success', 1691, 3787, '2026-12-08'], ['res-paw-agentic-verdict-done-failure', 226, 3787, '2026-12-08'], ['res-paw-agentic-verdict-failed-success', 22, 3787, '2026-12-08'], ['res-paw-agentic-verdict-failed-failure', 1848, 3787, '2026-12-08'], ['res-enpire-pass-at-8', 99, null, '2026-12-08']]);
   const ids = atlas.benchmarks.map((b) => b.id);
   for (const id of ['bm-libero', 'bm-calvin', 'bm-roboeval', 'bm-roboarena', 'bm-polaris', 'bm-realm', 'bm-physics-iq', 'bm-robodojo', 'bm-paw', 'bm-robocolosseum', 'bm-molmospaces', 'bm-spatialbench', 'bm-rlbench', 'bm-simpler', 'bm-maniskill3', 'bm-vlabench', 'bm-robotwin2', 'bm-behavior1k', 'bm-gensim2', 'bm-openeqa', 'bm-humanoidbench', 'bm-arnold', 'bm-wgo-bench', 'bm-robometerbench', 'bm-roborewardbench', 'bm-aa-robotics-sim', 'bm-robodojo-rc-tier1', 'bm-six-easy-tasks']) assert.ok(ids.includes(id), id);
   assert.equal(atlas.benchmarks.find(b => b.id === 'bm-nvidia-robolab-120').observations, 0);
   assert.equal(atlas.results.filter(r => r.benchmark_id === 'bm-nvidia-robolab-120').length, 0, 'a listed evaluation resource has no invented measurements');
-  const paw = atlas.results.filter((r) => r.benchmark_id === 'bm-paw');
+  const paw = atlas.results.filter((r) => r.benchmark_id === 'bm-paw' && !agentic(r));
   const piq = atlas.results.filter((r) => r.benchmark_id === 'bm-physics-iq');
   assert.equal(paw.length, 24);
   assert.equal(new Set(paw.map((r) => r.model)).size, 6);
@@ -148,7 +151,7 @@ test('the committed snapshot covers 29 resources (27 plus the WH-EVAL3 pilot add
     if (r.unit.startsWith('fraction') || r.unit === 'score [0,1]') assert.ok(r.value >= 0 && r.value <= 1, `${r.id}: native fraction is not converted to percent`);
   }
   const pilot = ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks'];
-  const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq', 'bm-nvidia-robolab-120', ...pilot].includes(id));
+  const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq', 'bm-nvidia-robolab-120', 'bm-enpire', ...pilot].includes(id));
   assert.equal(newResources.length, 24);
   for (const id of newResources) {
     assert.ok(atlas.benchmarks.find((b) => b.id === id).observations > 0, `${id}: pending resource now has numerical results`);
@@ -158,8 +161,9 @@ test('the committed snapshot covers 29 resources (27 plus the WH-EVAL3 pilot add
   const pilotRows = atlas.results.filter((r) => pilot.includes(r.benchmark_id));
   assert.equal(pilotRows.length, 14);
   assert.ok(pilotRows.every((r) => r.checked_at === '2026-12-07'));
-  assert.equal(new Set(atlas.results.filter((r) => !pilot.includes(r.benchmark_id)).map((r) => r.comparability_group)).size, 430);
-  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 437);
+  assert.equal(new Set(atlas.results.filter((r) => !pilot.includes(r.benchmark_id) && !agentic(r)).map((r) => r.comparability_group)).size, 430);
+  assert.equal(new Set(atlas.results.filter((r) => !agentic(r)).map((r) => r.comparability_group)).size, 437);
+  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 442, 'each AGENTIC3 row has its own group');
   const originalValues = {
   "res-paw-agentic-d10-1-1": 65,
   "res-paw-agentic-d10-1-2": 73,

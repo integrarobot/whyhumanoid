@@ -3,7 +3,8 @@
 // never a partial or stale answer. Shared by HTTP (app.js), MCP (mcp.js), Watchlists and the Planner evidence resolver.
 
 import { HttpError } from '../http.js';
-import { CompareInputError, compareResults, configurationSnapshotProblems, FACTOR_KEYS } from './configurations.js';
+import { CompareInputError, compareResults, configurationSnapshotProblems, FACTOR_KEYS, upgradeSnapshot } from './configurations.js';
+import { methodForResult } from './operations.js';
 import { eventsProblems, servedMilestones } from './events.js';
 
 export const CONFIGURATIONS_PATH = '/data/benchmarks/configurations.json';
@@ -55,7 +56,8 @@ async function readBounded(fetchPublic, path, validate) {
   }
 }
 
-export const readEvaluations = (fetchPublic) => readBounded(fetchPublic, CONFIGURATIONS_PATH, configurationSnapshotProblems);
+// Read as contract version 2 whatever version the site serves (a version 1 snapshot has no operations or verification).
+export const readEvaluations = async (fetchPublic) => upgradeSnapshot(await readBounded(fetchPublic, CONFIGURATIONS_PATH, configurationSnapshotProblems));
 export const readEvidenceEvents = (fetchPublic) => readBounded(fetchPublic, EVENTS_PATH, (f) => eventsProblems(f));
 
 export class EvaluationInputError extends Error {
@@ -71,7 +73,7 @@ export function queryEvaluations(snapshot, params = {}) {
   if (bad.length) throw new EvaluationInputError('unsupported_parameter', `use one of ${Object.keys(ID).join(', ')}`);
   if (keys.length > 1) throw new EvaluationInputError('one_filter_only', 'pass at most one of benchmark, protocol, configuration, result');
   const head = { contract: snapshot.contract, note: snapshot.note, snapshot: snapshot.snapshot, vocabulary: snapshot.vocabulary };
-  if (!keys.length) return { ...head, counts: snapshot.counts, protocols: snapshot.protocols, configurations: snapshot.configurations, comparisons: snapshot.comparisons, results: snapshot.results };
+  if (!keys.length) return { ...head, counts: snapshot.counts, protocols: snapshot.protocols, configurations: snapshot.configurations, comparisons: snapshot.comparisons, results: snapshot.results, verification_methods: snapshot.verification_methods, derived_metrics: snapshot.derived_metrics };
   const [k] = keys;
   const v = String(params[k]);
   if (!ID[k].test(v)) throw new EvaluationInputError('invalid_id', `${k} is not a valid id`);
@@ -94,6 +96,10 @@ export function queryEvaluations(snapshot, params = {}) {
     configurations,
     comparisons: snapshot.comparisons.filter((c) => c.configuration_ids.some((id) => cfgIds.has(id))),
     results,
+    // The verification methods and derived metrics of the returned results only (a pooled derived metric travels with
+    // its inputs, never with a configuration that does not own them).
+    verification_methods: snapshot.verification_methods.filter((m) => m.result_ids.some((id) => results.some((r) => r.id === id))),
+    derived_metrics: snapshot.derived_metrics.filter((d) => d.partition_result_ids.some((id) => results.some((r) => r.id === id))),
   };
 }
 
@@ -161,8 +167,16 @@ export function evidenceReference(snapshot, resultId) {
     context: {
       result: r,
       protocol: (({ benchmark_versions: _versions, ...rest }) => rest)(p),
-      configuration: c ? (({ result_ids: _ids, ...rest }) => rest)(c) : null,
+      configuration: c ? (({ result_ids: _ids, operations: _ops, ...rest }) => rest)(c) : null,
       comparisons: c ? snapshot.comparisons.filter((k) => k.comparability_group === r.comparability_group && k.configuration_ids.includes(c.id)) : [],
+      // WH-AGENTIC3, only when documented, so a draft frozen before them is unchanged until its own result's context
+      // changes: the configuration's roles and dependencies, the verification method of this result (without its
+      // growing result list) and the derived metrics that use this result.
+      ...(c?.operations ? { operations: c.operations } : {}),
+      ...(() => { const m = methodForResult(snapshot, r.id); return m ? { verification: (({ result_ids: _ids, ...rest }) => rest)(m) } : {}; })(),
+      // Each derived metric travels with the records of all its partition inputs, so a change to any input (its value,
+      // source, locator or limitations), not only to this result, makes the frozen reference changed.
+      ...(() => { const d = (snapshot.derived_metrics ?? []).filter((x) => x.partition_result_ids.includes(r.id)); return d.length ? { derived: d.map((x) => ({ ...x, inputs: x.partition_result_ids.map((id) => snapshot.results.find((y) => y.id === id) ?? { id, withdrawn: true }) })) } : {}; })(),
     },
   };
   return ref;

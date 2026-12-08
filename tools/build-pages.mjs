@@ -1396,10 +1396,11 @@ ${emailOff(renderConfigurations(evaluated))}
         title: `${res.name} benchmark results${paged}: source-reported observations · Why Humanoid?`,
         description: clip(`${res.total} source-reported ${res.name} benchmark observations${res.pages.length > 1 ? ` (${p.first} to ${p.last} on this page)` : ''}, with values on the source's scale, conditions, comparability groups and citations. Free.`),
         path: p.path, section: 'benchmarks', wide: true, head,
-        body: `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
+        // The breadcrumb carries the benchmark name (for example "pass@8"), so the marker covers it too.
+        body: emailOff(`${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], ['/benchmarks/results/', 'Results'], [null, res.pages.length > 1 ? `${res.name}, page ${p.n}` : res.name]])}
 <article class="entity atlas-page results-page">
-${configuredNote(p)}${emailOff(renderResultsPage(atlas, res, p, profiles))}
-</article>`,
+${configuredNote(p)}${renderResultsPage(atlas, res, p, profiles)}
+</article>`),
       }));
     }
   }
@@ -1419,10 +1420,10 @@ function benchmarkProfilePages() {
     const { html, description } = renderBenchmarkProfile(atlas, spec);
     const path = benchmarkProfilePath(spec.slug);
     const name = atlas.benchmarks.find((b) => b.id === spec.benchmark_id).name;
-    const body = `${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
+    const body = emailOff(`${crumbs([['/', 'Why Humanoid?'], ['/benchmarks/', 'Benchmarks'], [null, name]])}
 <article class="entity bp-page">
-${emailOff(html)}
-</article>`;
+${html}
+</article>`);
     out.set(`${path.slice(1)}index.html`, page({ title: `${name} ${spec.version ? `(${spec.version.replace(`${name} `, '')}) ` : ''}benchmark profile: protocol, results and failures · Why Humanoid?`, description, path, body, section: 'benchmarks', wide: true,
       head: `<link rel="stylesheet" href="/assets/benchmark-profile.css?v=${assetVersion('assets/benchmark-profile.css')}">\n`,
       tail: `\n<script src="/assets/benchmark-profile.js?v=${assetVersion('assets/benchmark-profile.js')}" defer></script>` }));

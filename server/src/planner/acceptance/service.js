@@ -20,7 +20,7 @@ import { intakeAccess } from '../intake/service.js';
 import { evidenceReference, readEvaluations } from '../../benchmarks/public.js';
 import { fingerprint } from '../../benchmarks/events.js';
 
-export const ACCEPTANCE_CONTRACT = 'whyhumanoid.acceptance-trial-draft/1';
+export const ACCEPTANCE_CONTRACT = 'whyhumanoid.acceptance-trial-draft/2';
 export const ACCEPTANCE_LIMITS = Object.freeze({ perCase: 50 });
 const missingTable = (e) => /no such table/i.test(String(e?.message ?? e));
 const unavailable = () => Object.assign(new HttpError(503, 'acceptance_trials_unavailable'), { body: { detail: 'Acceptance-trial drafts are not available yet.' } });
@@ -51,6 +51,14 @@ export const FIELD_GUIDE = Object.freeze([
   { id: 'measure', label: 'Your measure', kind: 'text', max: 300, prompt: 'What you will count or measure in each trial.' },
   { id: 'threshold', label: 'Acceptance threshold', kind: 'threshold', prompt: 'Your own criterion (at least or at most, value, unit). Not the source value.' },
   { id: 'trials_planned', label: 'Trials planned', kind: 'count', prompt: 'How many trials you plan to run.' },
+  // WH-AGENTIC3: how each trial's outcome is decided, and the attempt, reset and time rules of the criterion.
+  { id: 'assessor_kind', label: 'Who decides each outcome', kind: 'choice', options: [['human', 'A person'], ['instrument', 'An instrument or scripted check'], ['model', 'A model-based judge'], ['other', 'Other']], prompt: 'Who or what decides whether a trial passed.' },
+  { id: 'assessor', label: 'Evidence and assessor', kind: 'text', max: 1000, prompt: 'Who checks, with which evidence (count, scan, photo, log), and how a disagreement is settled.' },
+  { id: 'attempt_policy', label: 'Attempts', kind: 'choice', options: [['first_attempt_only', 'First attempt only'], ['retries_allowed', 'Retries allowed']], prompt: 'Whether only the first attempt counts, or a retry can still pass the trial.' },
+  { id: 'max_retries', label: 'Retry budget', kind: 'count', prompt: 'The most retries allowed, if retries are allowed.' },
+  { id: 'retry_scope', label: 'Retry scope', kind: 'choice', options: [['per_trial', 'Per trial'], ['per_step', 'Per step of a trial']], prompt: 'Whether the retry budget applies to the whole trial or to each step.' },
+  { id: 'reset_policy', label: 'Reset between trials', kind: 'text', max: 2000, prompt: 'How the scene is reset between trials, by whom, and whether reset time counts.' },
+  { id: 'time_window', label: 'Time window', kind: 'text', max: 300, prompt: 'The period the trials cover (for example one 8-hour shift on three days).' },
   { id: 'human_preparation', label: 'Human preparation', kind: 'text', max: 2000, prompt: 'What people prepare before each trial: staging, resets, calibration, materials.' },
   { id: 'allowed_interventions', label: 'Allowed interventions', kind: 'text', max: 2000, prompt: 'Which human interventions are allowed during a trial, and how each one is counted.' },
   { id: 'recovery', label: 'Recovery', kind: 'text', max: 2000, prompt: 'How the robot must recover from a failed grasp, drop or fault, and whether a recovered trial still counts.' },
@@ -62,7 +70,13 @@ export const FIELD_GUIDE = Object.freeze([
 ]);
 const GUIDE = new Map(FIELD_GUIDE.map((f) => [f.id, f]));
 // The structured plan fields; an empty one is listed as open (a planning aid, never an acceptance test).
-const PLAN_FIELDS = ['required_output', 'objects_variations', 'action_sequence', 'target_time', 'measure', 'threshold', 'trials_planned', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria'];
+const PLAN_FIELDS = ['required_output', 'objects_variations', 'action_sequence', 'target_time', 'measure', 'threshold', 'trials_planned', 'assessor_kind', 'attempt_policy', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria'];
+// WH-AGENTIC3: the one canonical acceptance criterion of a draft is this set of owner fields (no parallel threshold).
+// The server versions it: every change of any of them (including clearing one) starts a new version and keeps the
+// previous one in the history. A client can neither send nor clear the version or the history.
+export const CRITERION_FIELDS = Object.freeze(['required_output', 'objects_variations', 'action_sequence', 'conditions', 'measure', 'threshold', 'target_time', 'trials_planned', 'assessor_kind', 'assessor', 'attempt_policy', 'max_retries', 'retry_scope', 'reset_policy', 'time_window', 'human_preparation', 'allowed_interventions', 'recovery', 'damage_rejection_criteria', 'stop_criteria']);
+export const CRITERION_NOTE = 'Your acceptance criterion: the required output, objects and variations, action sequence and site conditions, the measure, threshold, evidence and assessor, attempt and retry rules, preparation and reset, time window, interventions, recovery, rejection and stop rules. Every change starts a new version and the previous one is kept. It is still a draft: nothing is accepted.';
+const MAX_CRITERION_HISTORY = 100;
 const COMPARATORS = ['at_least', 'at_most'];
 const TIME_UNITS = ['seconds', 'minutes', 'hours'];
 export const DATA_FIELDS = Object.freeze(FIELD_GUIDE.map((f) => f.id));
@@ -79,6 +93,9 @@ function validData(raw, prev = {}) {
     if (g.kind === 'text') {
       if (typeof v !== 'string' || !v.trim() || v.trim().length > g.max || CONTROL.test(v)) problems.push({ field: k, problem: `text_up_to_${g.max}` });
       else out[k] = v.trim();
+    } else if (g.kind === 'choice') {
+      if (!g.options.some(([o]) => o === v)) problems.push({ field: k, problem: `one_of_${g.options.map(([o]) => o).join('_')}` });
+      else out[k] = v;
     } else if (g.kind === 'count') {
       if (!Number.isInteger(v) || v < 1 || v > 1_000_000) problems.push({ field: k, problem: 'whole_number_1_to_1000000' });
       else out[k] = v;
@@ -97,8 +114,47 @@ function validData(raw, prev = {}) {
       if (Object.keys(t).length) out[k] = t; else delete out[k];
     }
   }
+  if (out.attempt_policy === 'first_attempt_only' && (out.max_retries !== undefined || out.retry_scope !== undefined)) problems.push({ field: 'attempt_policy', problem: 'first_attempt_only_has_no_retry_budget_or_scope' });
   if (problems.length) fail('invalid_data', 422, { problems });
   return out;
+}
+
+// ---- The versioned criterion -----------------------------------------------------------------------------------------
+const criterionOf = (data) => Object.fromEntries(CRITERION_FIELDS.filter((k) => data[k] !== undefined).map((k) => [k, data[k]]));
+const splitStored = (json) => { const { _criterion: meta = null, ...fields } = JSON.parse(json); return { meta, fields }; };
+// A draft saved before criterion versioning has no meta: its criterion, if any, is version 1 since the draft was created.
+const baseMeta = (meta, fields, createdAt) => meta ?? (Object.keys(criterionOf(fields)).length ? { version: 1, since: Number(createdAt), by: null, history: [], legacy: true } : { version: 0, since: null, by: null, history: [] });
+function nextCriterion(meta, before, after, now, by) {
+  const a = criterionOf(before);
+  const b = criterionOf(after);
+  if (JSON.stringify(a) === JSON.stringify(b)) return meta;
+  const changed = CRITERION_FIELDS.filter((k) => JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null));
+  const history = meta.version > 0 ? [...meta.history, { version: meta.version, fields: a, from: meta.since, to: now, by: meta.by ?? null }] : meta.history;
+  if (history.length > MAX_CRITERION_HISTORY) fail('criterion_history_full', 409, { detail: 'This draft has reached its criterion history limit. Start a new draft to keep revising.' });
+  return { version: meta.version + 1, since: now, by, changed, history };
+}
+const iso = (t) => (t == null ? null : new Date(Number(t) * 1000).toISOString());
+
+// How the owner's criterion relates to how the frozen source result was verified. Never "comparable": a draft cannot
+// establish that; it can only show where they differ or what is not established.
+export function criterionVersusSource(data, ref) {
+  const v = ref?.context?.verification ?? null;
+  const reasons = [];
+  if (!v) return { comparable_to_source: null, status: 'source_verification_not_established', reasons: ['The source result has no documented verification method, so how its outcomes were decided is not established.'] };
+  const ap = v.fields.attempt_policy;
+  const rb = v.fields.retry_budget;
+  const as = v.fields.assessor;
+  if (data.attempt_policy && ap.basis === 'source_stated') {
+    const sourceRetries = ap.kind !== 'first_attempt';
+    const ownerRetries = data.attempt_policy === 'retries_allowed';
+    if (sourceRetries && !ownerRetries) reasons.push(`The source counts outcomes after retries (${ap.value}${rb.basis === 'source_stated' ? `; ${rb.value}` : ''}); your criterion counts the first attempt only. The source value is not a first-attempt rate.`);
+    if (!sourceRetries && ownerRetries) reasons.push(`The source counts the first attempt only (${ap.value}); your criterion allows retries.`);
+    if (sourceRetries && ownerRetries) reasons.push(`Both allow retries: the source ${rb.basis === 'source_stated' ? rb.value : 'with a retry budget that is not established'}; yours ${data.max_retries ? `up to ${data.max_retries} ${data.retry_scope === 'per_step' ? 'per step' : data.retry_scope === 'per_trial' ? 'per trial' : '(scope not set)'}` : 'with no budget set'}. Different budgets or scopes are not comparable.`);
+  } else if (data.attempt_policy) reasons.push('The source attempt policy is not established.');
+  if (data.assessor_kind && as.basis === 'source_stated' && as.kind && as.kind !== data.assessor_kind && !(as.kind === 'self_declaration')) reasons.push(`The source outcome is decided by ${as.value}; yours by ${data.assessor_kind.replace(/_/g, ' ')}.`);
+  if (data.assessor_kind && as.basis === 'source_stated' && as.kind === 'self_declaration') reasons.push(`The source outcome is the agent's own declaration (${as.value}); a self-declared outcome is not an independent check.`);
+  const differs = reasons.some((r) => !/not established/.test(r));
+  return { comparable_to_source: differs ? false : null, status: differs ? 'differs_from_source' : 'not_established', reasons: reasons.length ? reasons : ['Set your attempt policy and assessor to see how they differ from the source.'] };
 }
 
 // The task context frozen with the draft: the task's recorded fields at creation (or at an explicit acknowledgement).
@@ -131,6 +187,12 @@ export function suggestions(ref) {
     { field: 'task_scope', value: ref.task_scope ?? ref.task, provenance: prov(['task', 'task_scope']), note: 'The source task. It is not your task; record how yours differs.' },
   ];
   if (ref.n_evals != null) out.push({ field: 'source_evaluations', value: ref.n_evals, provenance: prov(['n_evals']), note: 'Evaluations in the source. Not a recommended sample size for your trial.' });
+  const v = ref.context?.verification;
+  if (v) {
+    const vp = { source: 'benchmark-verification', result_id: ref.result_id, verification_id: v.id, fields: ['assessor', 'attempt_policy', 'retry_budget', 'metric_denominator'] };
+    const cell = (f) => (f.basis === 'source_stated' ? f.value : `not established (${f.missing_reason})`);
+    out.push({ field: 'source_verification', value: { assessor: cell(v.fields.assessor), attempt_policy: cell(v.fields.attempt_policy), retry_budget: cell(v.fields.retry_budget), metric_denominator: cell(v.fields.metric_denominator) }, provenance: vp, note: 'How the source decided outcomes. Not a threshold: a value counted after retries is not a first-attempt rate, and a self-declared outcome is not an independent check.' });
+  }
   if (ref.factors) {
     const stated = Object.entries(ref.factors).filter(([, f]) => f.basis === 'source_stated').map(([k, f]) => `${k}: ${f.value}`);
     const unknown = Object.entries(ref.factors).filter(([, f]) => f.basis === 'not_established').map(([k]) => k);
@@ -152,12 +214,28 @@ export function evidenceStatus(stored, snapshot) {
   // fields of the reference are derived from it.
   const differences = [];
   const was = stored.ref.context ?? {};
-  for (const part of ['result', 'protocol', 'configuration']) {
+  for (const part of ['result', 'protocol', 'configuration', 'operations', 'verification']) {
     const a = was[part] ?? null, b = now.context[part] ?? null;
     if (!a || !b) { if (!same(a, b)) differences.push(part); continue; }
     for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])]) if (!same(a[k], b[k])) differences.push(`${part}.${k}`);
   }
   if (!same(was.comparisons, now.context.comparisons)) differences.push('comparisons');
+  // Derived metrics, metric by metric and input by input (an input's own source change is reported by its path).
+  const wasD = new Map((was.derived ?? []).map((d) => [d.id, d]));
+  const nowD = new Map((now.context.derived ?? []).map((d) => [d.id, d]));
+  for (const id of [...new Set([...wasD.keys(), ...nowD.keys()])]) {
+    const a = wasD.get(id), b = nowD.get(id);
+    if (!a || !b) { differences.push(`derived.${id}`); continue; }
+    const { inputs: ai = [], ...ra } = a;
+    const { inputs: bi = [], ...rb } = b;
+    for (const k of [...new Set([...Object.keys(ra), ...Object.keys(rb)])]) if (!same(ra[k], rb[k])) differences.push(`derived.${id}.${k}`);
+    const ia = new Map(ai.map((x) => [x.id, x])), ib = new Map(bi.map((x) => [x.id, x]));
+    for (const rid of [...new Set([...ia.keys(), ...ib.keys()])]) {
+      const x = ia.get(rid), y = ib.get(rid);
+      if (!x || !y) { differences.push(`derived.${id}.inputs.${rid}`); continue; }
+      for (const k of [...new Set([...Object.keys(x), ...Object.keys(y)])]) if (!same(x[k], y[k])) differences.push(`derived.${id}.inputs.${rid}.${k}`);
+    }
+  }
   return { status: 'changed', note: STATUS_NOTE.changed, current: now, differences };
 }
 
@@ -181,7 +259,8 @@ function view(r, snapshot, tasks) {
   const stored = JSON.parse(r.evidence_json);
   const frozenTask = r.task_json ? JSON.parse(r.task_json) : null;
   const task = taskStatus(frozenTask, tasks.get(r.task_item_id));
-  const data = JSON.parse(r.data_json);
+  const { meta, fields: data } = splitStored(r.data_json);
+  const crit = baseMeta(meta, data, r.created_at);
   return {
     id: r.id,
     task_item_id: r.task_item_id,
@@ -194,6 +273,18 @@ function view(r, snapshot, tasks) {
     acceptance: { established: false, note: DRAFT_NOTE },
     data,
     open_fields: PLAN_FIELDS.filter((k) => data[k] === undefined),
+    criterion: {
+      version: crit.version,
+      since: iso(crit.since),
+      set_by: crit.by ?? null,
+      changed: crit.changed ?? [],
+      fields: criterionOf(data),
+      field_ids: CRITERION_FIELDS,
+      legacy_unversioned: !meta && crit.version > 0,
+      history: crit.history.map((h) => ({ version: h.version, fields: h.fields, from: iso(h.from), to: iso(h.to), by: h.by ?? null })),
+      note: CRITERION_NOTE,
+      source: criterionVersusSource(data, stored.ref),
+    },
     evidence: { reference: stored.ref, frozen_at: new Date(Number(r.created_at) * 1000).toISOString(), ...evidenceStatus(stored, snapshot) },
     suggestions: suggestions(stored.ref),
     created_by: r.created_by,
@@ -228,7 +319,8 @@ export async function createTrial(db, config, account, caseId, body, now, { fetc
   const expected = expect(body);
   if (typeof body.task_item_id !== 'string' || !ITEM_ID.test(body.task_item_id)) fail('invalid_task');
   if (typeof body.result_id !== 'string' || !RESULT_ID.test(body.result_id)) fail('invalid_result');
-  const data = body.data === undefined ? {} : validData(body.data);
+  const fields = body.data === undefined ? {} : validData(body.data);
+  const data = { ...fields, _criterion: nextCriterion({ version: 0, since: null, by: null, history: [] }, {}, fields, now, actorOf(account)) };
   // Another case's task answers like a missing one.
   const task = await taskOf(db, row.id, body.task_item_id);
   if (!task) fail('task_not_found', 404);
@@ -272,12 +364,16 @@ export async function updateTrial(db, config, account, caseId, trialId, body, no
   const r = (await rowsOf(db, row.id)).find((x) => x.id === trialId) ?? fail('acceptance_trial_not_found', 404);
   const task = await taskOf(db, row.id, r.task_item_id);
   if (!task) fail('task_removed', 409, { detail: 'The task of this draft was removed. The draft can be read, exported or removed, but no longer edited. Start a new draft from a current task.' });
-  const data = body.data === undefined ? JSON.parse(r.data_json) : validData(body.data, JSON.parse(r.data_json));
+  const stored = splitStored(r.data_json);
+  const fields = body.data === undefined ? stored.fields : validData(body.data, stored.fields);
+  const meta = nextCriterion(baseMeta(stored.meta, stored.fields, r.created_at), stored.fields, fields, now, actorOf(account));
+  const data = { ...fields, _criterion: meta };
   let frozenTask = r.task_json;
   if (body.acknowledge_task_change) { const ctx = taskContext(task); frozenTask = JSON.stringify({ ctx, fp: taskFingerprint(ctx), at: now }); }
   if (row.revision !== expected) throw conflict(row.revision);
   const events = [];
-  if (body.data !== undefined) events.push({ kind: 'acceptance_trial_updated', summary: `Acceptance-trial draft edited${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id });
+  const revised = meta.version !== baseMeta(stored.meta, stored.fields, r.created_at).version;
+  if (body.data !== undefined) events.push({ kind: 'acceptance_trial_updated', summary: `Acceptance-trial draft edited${revised ? `; acceptance criterion now version ${meta.version}` : ''}${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id });
   if (body.acknowledge_task_change) events.push({ kind: 'acceptance_trial_task_acknowledged', summary: `Acceptance-trial draft reviewed against the task as it is now${actorOf(account) === 'agent' ? ' (agent draft)' : ''}.`, itemId: r.task_item_id });
   const { revision } = await commit(db, {
     caseId: row.id, accountId: account.accountId, expected, now, events,

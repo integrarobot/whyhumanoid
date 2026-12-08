@@ -17,8 +17,12 @@
 // source isolates one factor; nothing transfers to another robot, to industrial readiness or to a ranking.
 
 import { shapeProblems } from './shape.js';
+import { DERIVED_SPEC, OPERATIONS_SPEC, OPERATIONS_VOCABULARY, VERIFICATION_SPEC, methodForResult, normDerived, normOperations, normVerification, operationProblems, operationSnapshotProblems, readOperationTabs, verificationMatch } from './operations.js';
 
-export const CONFIG_CONTRACT = 'evaluated-configurations/1';
+// Version 2 (WH-AGENTIC3) adds operations per configuration, verification methods and derived metrics; a version 1
+// snapshot is still read (as having none of them) so a Worker and a site published at different moments agree.
+export const CONFIG_CONTRACT = 'evaluated-configurations/2';
+export const CONFIG_CONTRACT_V1 = 'evaluated-configurations/1';
 export const PROTOCOL_TAB = 'Benchmark Protocols';
 export const CONFIGURATION_TAB = 'Evaluated Configurations';
 export const COMPARISON_TAB = 'Configuration Comparisons';
@@ -54,7 +58,7 @@ export const FACTORS = Object.freeze([
 export const FACTOR_KEYS = Object.freeze(FACTORS.map((f) => f.key));
 export const FACTOR_LABELS = Object.freeze(Object.fromEntries(FACTORS.map((f) => [f.key, f.label])));
 export const BASES = Object.freeze({ source_stated: 'Stated by the source', not_established: 'Not established', not_applicable: 'Not applicable' });
-export const MEASURE_KINDS = Object.freeze({
+const MEASURE_KINDS_V1 = Object.freeze({
   mean_score: 'Mean score with partial credit',
   full_success: 'Full completions (end-to-end successes)',
   success_rate: 'Success rate as the source defines it',
@@ -62,6 +66,8 @@ export const MEASURE_KINDS = Object.freeze({
   preference_rating: 'Preference rating between runs',
   other: 'Other measure',
 });
+// count (version 2): a source count of episodes or verdicts in one category, used as a derived-metric input.
+export const MEASURE_KINDS = Object.freeze({ ...MEASURE_KINDS_V1, count: 'Count of episodes in one category' });
 export const LINEAGE_RELATIONS = Object.freeze({ original: 'Original protocol', adaptation: 'Adaptation of another protocol', revision: 'Revision of another protocol', independent: 'Independent protocol' });
 export const ISOLATIONS = Object.freeze({ single_factor_isolated: 'The source isolates one factor', not_isolated: 'Several factors change; the source does not isolate one' });
 export const STATUSES = Object.freeze(['published', 'draft', 'withdrawn']);
@@ -101,14 +107,16 @@ export function readTab(values, tab, headers) {
   return rows.slice(1).filter((r) => (r ?? []).some((c) => text(c))).map((r) => Object.fromEntries(headers.map((h, i) => [h.toLowerCase(), r[i] ?? ''])));
 }
 
-// The three tabs of a workbook export (or a receipt holding only them). Absent tabs are empty.
+// The six tabs of a workbook export (or a receipt holding only them). Absent tabs are empty.
 export function readConfigurationTabs(values) {
   return {
     protocols: readTab(values, PROTOCOL_TAB, PROTOCOL_HEADERS) ?? [],
     configurations: readTab(values, CONFIGURATION_TAB, CONFIGURATION_HEADERS) ?? [],
     comparisons: readTab(values, COMPARISON_TAB, COMPARISON_HEADERS) ?? [],
+    ...readOperationTabs(values, readTab),
   };
 }
+const withOperationTabs = (tabs) => ({ operations: [], verification_methods: [], derived_metrics: [], ...tabs });
 
 // ---- Validation and normalisation ---------------------------------------------------------------------------------------
 
@@ -142,7 +150,8 @@ const normFactors = (factors) => Object.fromEntries(FACTOR_KEYS.map((k) => {
 
 // atlas: the public Robotics Evaluation Atlas snapshot (data/benchmarks/atlas.json), already validated. Every problem
 // that must stop an export. Draft and withdrawn rows are validated too but never published.
-export function configurationProblems({ protocols, configurations, comparisons }, atlas) {
+export function configurationProblems(allTabs, atlas) {
+  const { protocols, configurations, comparisons } = allTabs;
   const problems = [];
   const benchmarks = new Map((atlas?.benchmarks ?? []).map((b) => [b.id, b]));
   const results = new Map((atlas?.results ?? []).map((r) => [r.id, r]));
@@ -315,6 +324,15 @@ export function configurationProblems({ protocols, configurations, comparisons }
     if (!validDate(text(k.checked_at))) problems.push(`${at}: CHECKED_AT must be YYYY-MM-DD`);
     if (!text(k.limitations)) problems.push(`${at}: LIMITATIONS is required`);
   }
+
+  // WH-AGENTIC3: operations, verification methods and derived metrics, against the protocols, configurations and
+  // published results above.
+  const protocolOfResult = (r) => {
+    const p = protocols.find((x) => text(x.status) === 'published' && text(x.benchmark_id) === r.benchmark_id && (jsonCell(x.benchmark_versions).value ?? []).includes(r.benchmark_version));
+    return p ? text(p.protocol_id) : null;
+  };
+  const measureKind = (pid, metric) => (jsonCell(pIds.get(pid)?.measures).value ?? []).find?.((m) => m?.metric === metric)?.kind ?? null;
+  problems.push(...operationProblems(withOperationTabs(allTabs), { protocols: pIds, configurations: cIds, results, protocolOfResult, measureKind, ownerOf: resultOwner }));
   return problems;
 }
 
@@ -337,7 +355,8 @@ const RESULT_FIELDS = ['benchmark_id', 'benchmark_version', 'model', 'model_conf
 // The public snapshot: published protocols, configurations and comparisons only, and the atlas results of every
 // published protocol (copied from the master-exported atlas, never typed by hand), each with its protocol, measure
 // kind and configuration. Draft and withdrawn rows never leave the workbook.
-export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
+export function buildConfigurations(rawTabs, atlas, { exportedAt, builtAt } = {}) {
+  const tabs = withOperationTabs(rawTabs);
   const pub = (rows) => rows.filter((r) => text(r.status) === 'published');
   const protocols = pub(tabs.protocols).map((p) => ({
     id: text(p.protocol_id),
@@ -377,6 +396,7 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
     limitations: text(c.limitations),
     supersedes: orNull(c.supersedes_configuration_id),
     correction_reason: orNull(c.correction_reason),
+    operations: (() => { const o = pub(tabs.operations).find((x) => text(x.configuration_id) === text(c.configuration_id)); return o ? normOperations(o) : null; })(),
   })).sort((a, b) => a.id.localeCompare(b.id));
   const cfgOf = new Map(configurations.flatMap((c) => c.result_ids.map((rid) => [rid, c.id])));
   const protocolOf = (r) => protocols.find((p) => p.benchmark_id === r.benchmark_id && p.benchmark_versions.includes(r.benchmark_version));
@@ -401,35 +421,44 @@ export function buildConfigurations(tabs, atlas, { exportedAt, builtAt } = {}) {
     checked_at: text(k.checked_at),
     limitations: text(k.limitations),
   })).sort((a, b) => a.id.localeCompare(b.id));
+  const resultsById = new Map(results.map((r) => [r.id, r]));
+  const verification_methods = pub(tabs.verification_methods).filter((m) => byProtocol.has(text(m.protocol_id))).map(normVerification).sort((a, b) => a.id.localeCompare(b.id));
+  const vmIds = new Set(verification_methods.map((m) => m.id));
+  const derived_metrics = pub(tabs.derived_metrics).filter((d) => byProtocol.has(text(d.protocol_id)) && (!text(d.verification_id) || vmIds.has(text(d.verification_id)))).map((d) => normDerived(d, resultsById)).sort((a, b) => a.id.localeCompare(b.id));
+  const lists = { protocols, configurations, comparisons, results, verification_methods, derived_metrics };
   return {
     contract: CONFIG_CONTRACT,
     title: CONFIG_TITLE,
     note: CONFIG_NOTE,
     snapshot: { exported_at: exportedAt ?? null, built_at: builtAt ?? null, atlas_exported_at: atlas.snapshot?.exported_at ?? null },
     vocabulary: VOCABULARY,
-    counts: derivedCounts({ protocols, configurations, comparisons, results }),
+    counts: derivedCounts(lists),
     protocols,
     configurations,
     comparisons,
     results,
+    verification_methods,
+    derived_metrics,
   };
 }
 
-export const VOCABULARY = Object.freeze({ factors: FACTORS, bases: BASES, measure_kinds: MEASURE_KINDS, lineage_relations: LINEAGE_RELATIONS, isolations: ISOLATIONS });
-const derivedCounts = ({ protocols, configurations, comparisons, results }) => ({ protocols: protocols.length, configurations: configurations.length, comparisons: comparisons.length, results: results.length, results_with_configuration: results.filter((r) => r.configuration_id).length });
+const VOCABULARY_V1 = Object.freeze({ factors: FACTORS, bases: BASES, measure_kinds: MEASURE_KINDS_V1, lineage_relations: LINEAGE_RELATIONS, isolations: ISOLATIONS });
+export const VOCABULARY = Object.freeze({ factors: FACTORS, bases: BASES, measure_kinds: MEASURE_KINDS, lineage_relations: LINEAGE_RELATIONS, isolations: ISOLATIONS, operations: OPERATIONS_VOCABULARY });
+const derivedCountsV1 = ({ protocols, configurations, comparisons, results }) => ({ protocols: protocols.length, configurations: configurations.length, comparisons: comparisons.length, results: results.length, results_with_configuration: results.filter((r) => r.configuration_id).length });
+const derivedCounts = (s) => ({ ...derivedCountsV1(s), configurations_with_operations: s.configurations.filter((c) => c.operations).length, verification_methods: s.verification_methods.length, derived_metrics: s.derived_metrics.length });
 
 // Exact public shape of the committed snapshot (used by CI and by the Worker before serving). Every container is closed
 // and every field typed: a private key, an object in place of text or a list item, an unknown enum value, a malformed date
 // or a non-https link makes the reader fail closed.
 const factorKeyList = { list: { enum: FACTOR_KEYS }, max: FACTOR_KEYS.length };
 const factorSpec = (key) => ({ obj: { label: { equals: FACTOR_LABELS[key] }, basis: { enum: Object.keys(BASES) }, value: 'str?', missing_reason: 'str', locator: 'str' }, optional: ['missing_reason', 'locator'] });
-export const CONFIGURATION_SNAPSHOT_SPEC = {
+const SPEC_V1 = {
   obj: {
-    contract: { equals: CONFIG_CONTRACT },
+    contract: { equals: CONFIG_CONTRACT_V1 },
     title: { equals: CONFIG_TITLE },
     note: { equals: CONFIG_NOTE },
     snapshot: { obj: { exported_at: 'iso?', built_at: 'iso?', atlas_exported_at: 'iso?' } },
-    vocabulary: { equals: VOCABULARY },
+    vocabulary: { equals: VOCABULARY_V1 },
     counts: { obj: { protocols: 'int', configurations: 'int', comparisons: 'int', results: 'int', results_with_configuration: 'int' } },
     protocols: { list: { obj: {
       id: 'protocol', benchmark_id: 'benchmark', benchmark_name: 'str?', name: 'str', version: 'str',
@@ -461,10 +490,32 @@ export const CONFIGURATION_SNAPSHOT_SPEC = {
     } } },
   },
 };
+const v1Results = SPEC_V1.obj.results.list.obj;
+const v1Configurations = SPEC_V1.obj.configurations.list.obj;
+export const CONFIGURATION_SNAPSHOT_SPEC = {
+  obj: {
+    ...SPEC_V1.obj,
+    contract: { equals: CONFIG_CONTRACT },
+    vocabulary: { equals: VOCABULARY },
+    counts: { obj: { ...SPEC_V1.obj.counts.obj, configurations_with_operations: 'int', verification_methods: 'int', derived_metrics: 'int' } },
+    configurations: { list: { obj: { ...v1Configurations, operations: OPERATIONS_SPEC } } },
+    results: { list: { obj: { ...v1Results, measure_kind: { enum: Object.keys(MEASURE_KINDS) } } } },
+    verification_methods: { list: VERIFICATION_SPEC },
+    derived_metrics: { list: DERIVED_SPEC },
+  },
+};
+export const CONFIGURATION_SNAPSHOT_SPEC_V1 = SPEC_V1;
+
+// A version 1 snapshot read as version 2 with no operations, verification methods or derived metrics.
+export function upgradeSnapshot(s) {
+  if (s?.contract !== CONFIG_CONTRACT_V1) return s;
+  return { ...s, contract: CONFIG_CONTRACT, vocabulary: VOCABULARY, configurations: s.configurations.map((c) => ({ ...c, operations: null })), verification_methods: [], derived_metrics: [], counts: { ...s.counts, configurations_with_operations: 0, verification_methods: 0, derived_metrics: 0 } };
+}
 
 export function configurationSnapshotProblems(s) {
-  if (!s || typeof s !== 'object' || s.contract !== CONFIG_CONTRACT) return ['contract is not evaluated-configurations/1'];
-  const problems = shapeProblems(s, CONFIGURATION_SNAPSHOT_SPEC);
+  if (!s || typeof s !== 'object' || ![CONFIG_CONTRACT, CONFIG_CONTRACT_V1].includes(s.contract)) return [`contract is not ${CONFIG_CONTRACT} or ${CONFIG_CONTRACT_V1}`];
+  const v1 = s.contract === CONFIG_CONTRACT_V1;
+  const problems = shapeProblems(s, v1 ? SPEC_V1 : CONFIGURATION_SNAPSHOT_SPEC);
   if (problems.length) return problems;
   const p = new Set(s.protocols.map((x) => x.id));
   const c = new Map(s.configurations.map((x) => [x.id, x]));
@@ -498,7 +549,8 @@ export function configurationSnapshotProblems(s) {
     for (const id of x.configuration_ids) if (!c.has(id)) problems.push(`comparison ${x.id}: unknown configuration ${id}`);
   }
   if (PRIVATE_LINK.test(JSON.stringify(s))) problems.push('holds a private Google link');
-  if (JSON.stringify(s.counts) !== JSON.stringify(derivedCounts(s))) problems.push('counts are not the counts derived from the lists');
+  if (JSON.stringify(s.counts) !== JSON.stringify(v1 ? derivedCountsV1(s) : derivedCounts(s))) problems.push('counts are not the counts derived from the lists');
+  if (!v1) problems.push(...operationSnapshotProblems(s));
   return problems;
 }
 
@@ -512,6 +564,7 @@ const NOT_TRANSFERABLE = 'Applies only to this protocol, setup and task; it does
 // A value on the source's scale: "x of n unit" only for a count of full successes; a percentage keeps its sign attached.
 export const fmtValue = (r) => {
   if (r.value === null) return 'not reported';
+  if (r.measure_kind === 'count') return `${r.value}${r.unit ? ` ${r.unit}` : ''}`;
   if (r.measure_kind === 'full_success' && r.unit !== '%' && Number.isInteger(r.n_evals)) return `${r.value} of ${r.n_evals}${r.unit ? ` ${r.unit}` : ''}`;
   return r.unit === '%' ? `${r.value}%` : `${r.value}${r.unit ? ` ${r.unit}` : ''}`;
 };
@@ -529,7 +582,8 @@ export function compareResults(snapshot, aId, bId) {
   const pa = protocols.get(a.protocol_id);
   const pb = protocols.get(b.protocol_id);
   const view = (r, p) => ({ result_id: r.id, protocol_id: p.id, protocol: `${p.name} (${p.version})`, configuration_id: r.configuration_id, model: r.model, model_configuration: r.model_configuration, task: r.track, metric: r.metric, measure_kind: r.measure_kind, value: r.value, unit: r.unit, n_evals: r.n_evals, reported: fmtValue(r), direction: r.direction, comparability_group: r.comparability_group, source_url: r.source_url, source_locator: r.source_locator });
-  const base = { a: view(a, pa), b: view(b, pb), causal_attribution: null, transfer: NOT_TRANSFERABLE, ranking: 'No ranking or winner is produced.' };
+  const verification = verificationMatch(snapshot, a, b);
+  const base = { a: view(a, pa), b: view(b, pb), verification, causal_attribution: null, transfer: NOT_TRANSFERABLE, ranking: 'No ranking or winner is produced.' };
   const reasons = [];
   if (pa.id !== pb.id) {
     const lineage = (x, y) => (x.lineage.parent_id === y.id ? `${x.name} is an ${x.lineage.relation} of ${y.name}` : null);
@@ -539,12 +593,16 @@ export function compareResults(snapshot, aId, bId) {
   }
   if (a.measure_kind !== b.measure_kind) reasons.push(`Different measures: ${MEASURE_KINDS[a.measure_kind] ?? a.measure_kind} and ${MEASURE_KINDS[b.measure_kind] ?? b.measure_kind}. ${a.measure_kind === 'progress' || b.measure_kind === 'progress' ? 'Progress is not completion. ' : ''}${a.measure_kind === 'preference_rating' || b.measure_kind === 'preference_rating' ? 'A preference rating is not a success. ' : ''}`.trim());
   if (a.comparability_group !== b.comparability_group) reasons.push('Different comparability groups: version, track, task, metric or unit differ.');
+  // WH-AGENTIC3: a different assessor, attempt policy, retry budget or denominator prevents a direct comparison.
+  if (verification.status === 'differs') reasons.push(`Different verification: ${verification.differences.map((d) => `${d.label} (${d.a} / ${d.b})`).join('; ')}.`);
   if (reasons.length) return { status: 'not_comparable', status_label: 'Not comparable', reasons, ...base };
+  const verified = verification.status === 'same_method' || verification.status === 'same_declared';
+  const verificationReason = verified ? null : 'How the outcomes were verified (assessor, attempt policy, retry budget or denominator) is not established for one or both results, so it is not known to match.';
 
   const ca = a.configuration_id ? cfgs.get(a.configuration_id) : null;
   const cb = b.configuration_id ? cfgs.get(b.configuration_id) : null;
   if (!ca || !cb) {
-    return { status: 'comparable_measure_configuration_unknown', status_label: 'Same measure; configurations not documented', reasons: ['Both results are in one comparability group, but at least one configuration is not documented here, so the conditions behind any difference are unknown.'], differences: [], unknown_factors: FACTOR_KEYS, ...base };
+    return { status: 'comparable_measure_configuration_unknown', status_label: 'Same measure; configurations not documented', reasons: ['Both results are in one comparability group, but at least one configuration is not documented here, so the conditions behind any difference are unknown.', ...(verificationReason ? [verificationReason] : [])], differences: [], unknown_factors: FACTOR_KEYS, ...base };
   }
   const differences = [];
   const unknown = [];
@@ -559,10 +617,10 @@ export function compareResults(snapshot, aId, bId) {
   const documented = snapshot.comparisons.find((k) => k.comparability_group === a.comparability_group && k.configuration_ids.includes(ca.id) && k.configuration_ids.includes(cb.id));
   const differenceText = `${a.model} (${ca.label}): ${fmtValue(a)}; ${b.model} (${cb.label}): ${fmtValue(b)}. ${a.direction === 'lower' ? 'Lower' : 'Higher'} is better on this measure.`;
   if (documented) {
-    const isolated = documented.isolation === 'single_factor_isolated' && !unknown.length && differences.length === 1 && differences[0].factor === documented.changed_factors[0];
+    const isolated = verified && documented.isolation === 'single_factor_isolated' && !unknown.length && differences.length === 1 && differences[0].factor === documented.changed_factors[0];
     return {
       status: isolated ? 'controlled_comparison' : 'source_contrast', status_label: isolated ? 'Controlled comparison documented by the source' : 'Source contrast, not a controlled comparison',
-      reasons: [documented.summary, differences.length ? `Different: ${differences.map((d) => d.label).join(', ')}.` : 'No stated factor differs.', unknown.length ? `Not established for one or both configurations, so not known to be equal: ${unknown.map((k) => FACTOR_LABELS[k]).join(', ')}.` : 'Every factor is stated for both configurations.'],
+      reasons: [documented.summary, differences.length ? `Different: ${differences.map((d) => d.label).join(', ')}.` : 'No stated factor differs.', unknown.length ? `Not established for one or both configurations, so not known to be equal: ${unknown.map((k) => FACTOR_LABELS[k]).join(', ')}.` : 'Every factor is stated for both configurations.', ...(verificationReason ? [verificationReason] : [])],
       comparison_id: documented.id, isolation: documented.isolation, isolation_label: documented.isolation_label,
       differences, unknown_factors: unknown, observed_difference: differenceText,
       ...base,
@@ -573,6 +631,15 @@ export function compareResults(snapshot, aId, bId) {
   }
   if (blocking.length) {
     return { status: 'not_comparable', status_label: 'Not comparable', reasons: [`The protocol requires ${blocking.map((k) => FACTOR_LABELS[k]).join(', ')} to match, and ${blocking.length === 1 ? 'it differs or is not established' : 'they differ or are not established'}; no source documents this comparison.`], differences, unknown_factors: unknown, ...base };
+  }
+  if (!verified) {
+    return {
+      status: 'comparable_measure_verification_unknown', status_label: 'Same measure; verification not known to match',
+      reasons: ['Same protocol, comparability group and measure, and the factors the protocol requires to match are the same.', verificationReason, ...(differences.length ? [`The configurations differ in ${differences.map((d) => d.label).join(', ')}; the difference is not attributed to any of them.`] : [])],
+      differences, unknown_factors: unknown, observed_difference: differenceText,
+      attribution_note: 'Observed difference only: no factor is isolated by the source.',
+      ...base,
+    };
   }
   return {
     status: 'comparable_within_scope', status_label: 'Comparable within this protocol and group',
