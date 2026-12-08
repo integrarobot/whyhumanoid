@@ -2,17 +2,17 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-03T22:48:40.479Z",
+ "exported_at": "2026-12-08T18:49:18.611Z",
  "counts": {
-  "updates": 72,
+  "updates": 74,
   "cases": 45,
   "product_updates": 0,
   "published": 0,
   "withheld": 0
  },
  "review_state": {
-  "import_run": "imp_1O4GMFki34d9ENBz",
-  "at": "2026-12-03T22:44:01.000Z",
+  "import_run": "imp_QHjDElOPBCkdE30R",
+  "at": "2026-12-08T19:18:24.000Z",
   "under_review_deployment_ids": []
  },
  "updates": [
@@ -614,6 +614,21 @@
    "first_published_at": null
   },
   {
+   "update_id": "du_32c2805e8cfe",
+   "deployment_id": "dep_diligent_moxi_chla",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_diligent_chla_005"
+   ],
+   "source_publication_dates": [
+    "2023"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
    "update_id": "du_2d28dbf810d0",
    "deployment_id": "dep_diligent_moxi_chla",
    "change_types": [
@@ -839,6 +854,22 @@
    ],
    "source_publication_dates": [
     "2026-06-15"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_a4bbb6fa23ef",
+   "deployment_id": "dep_humanoid_siemens_erlangen_2026",
+   "change_types": [
+    "additional_evidence",
+    "reported_results"
+   ],
+   "record_ids": [
+    "rec_humanoid_siemens_005"
+   ],
+   "source_publication_dates": [
+    "2026-01-15"
    ],
    "origin": "historical_backfill",
    "first_published_at": null
