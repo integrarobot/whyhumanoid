@@ -79,7 +79,7 @@ const SECTORS = { general: 'Northgate Workplace Services', manufacturing: 'Aster
 const COMPANY_RE = new RegExp(Object.values(SECTORS).join('|'));
 const FACTORY = /interlock|fixture|\bbench|production|\bshifts?\b|\bvariants?\b|deburr|cobot|\bparts?\b|\boperators?\b/i;
 const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`FAIL ${label}`); };
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.WH_CHROMIUM ? { executablePath: process.env.WH_CHROMIUM } : {});
 const errors = [];
 async function signedIn(email, viewport, init, initArg) {
   const context = await browser.newContext({ viewport });

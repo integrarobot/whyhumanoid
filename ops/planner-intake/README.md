@@ -60,3 +60,7 @@ PR 561 was incorporated into PR 553, preserving its history through `357d7b3e1` 
 TEST `2c4e516f` and production `bb555da3` passed 15 HTTP checks each, including the actual authorization endpoint, discovery/PKCE, registration, consent authentication boundary and reviewed app bytes. Production activation kept report enrolment separate while its scheduler propagated. The first publication used coordinated active Workers; the isolated preview mechanism remains available and was not needed for this publication.
 
 The full private intake path was verified using synthetic data on the canonical server and Chromium, with the official MCP SDK; completed original bytes also round-tripped through local workerd/D1, including a 20 MiB native-file import. Counts: 917 Planner regression, 30 intake browser and 24 physics browser checks. These are not a live session inside ChatGPT or Claude. Clients without chat-file transfer use the web form. No real purchase, customer file or diagnostic request was created by this delivery's remote probes.
+
+## Acceptance-trial drafts (WH-EVAL3, 7 December 2026)
+
+The agent tools `get_acceptance_trial_drafts` (read grant) and `create_acceptance_trial_draft`, `update_acceptance_trial_draft`, `delete_acceptance_trial_draft` (intake write grant and, for OAuth, `planner:write`) reuse these grants and scopes unchanged; no new scope. Contract: `ops/evaluated-configurations/README.md`, section 2.

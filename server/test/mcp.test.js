@@ -30,7 +30,7 @@ test('MCP: a real client lists the read-only tools and reads public values witho
   const ctx = await setup();
   const client = await connect(ctx, null);
   const tools = (await client.listTools()).tools.map((t) => t.name).sort();
-  assert.deepEqual(tools, ['account_status', 'compare_offers', 'find_offers', 'get_atlas', 'get_offer', 'get_relations', 'get_rows', 'list_categories', 'offer_changes', 'query_evidence', 'search_catalogue']);
+  assert.deepEqual(tools, ['account_status', 'benchmark_evidence_events', 'compare_evaluated_results', 'compare_offers', 'find_offers', 'get_atlas', 'get_evaluated_configurations', 'get_offer', 'get_relations', 'get_rows', 'list_categories', 'offer_changes', 'query_evidence', 'search_catalogue']);
   const status = parse(await client.callTool({ name: 'account_status', arguments: {} }));
   assert.equal(status.subscription_active, false);
   assert.equal(status.limits.perMinute, 60);
@@ -81,7 +81,7 @@ test('MCP: published atlases (Reports included) come from the public site files'
   ctx.publicFiles.set('/data/simulators/atlas.json', JSON.stringify(simulatorAtlas));
   assert.deepEqual(parse(await client.callTool({ name: 'get_atlas', arguments: { name: 'simulators' } })), simulatorAtlas);
   const cats = parse(await client.callTool({ name: 'list_categories', arguments: {} }));
-  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'simulators', 'reports', 'integrators', 'evolution', 'other-robots', 'software', 'deployment-programs', 'deployment-data-pilot', 'manufacturing', 'commercial-offers']);
+  assert.deepEqual(cats.atlases.map((a) => a.id), ['datasets', 'benchmarks', 'simulators', 'reports', 'integrators', 'evolution', 'other-robots', 'software', 'deployment-programs', 'deployment-data-pilot', 'manufacturing', 'commercial-offers', 'evaluated-configurations', 'benchmark-evidence-events']);
   await client.close();
 });
 

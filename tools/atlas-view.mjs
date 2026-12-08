@@ -196,7 +196,7 @@ function compareSection(atlas) {
   const def = groups[0];
   const opts = groups.map((g) => `<option value="${esc(g)}"${g === def ? ' selected' : ''}>${esc(groupLabel(atlas, g))}</option>`).join('');
   return `<section class="atlas-sec" id="compare" aria-labelledby="cmp-h">
-<div class="sec-h"><h2 id="cmp-h">Compare</h2><p>Model configurations side by side only where the benchmark, version, track and metric are the same. Comparability groups are an editorial aid, not proof of equal compute, data or statistical significance. Success percentages from different benchmarks are never compared, and there is no cross-benchmark score: the data does not overlap enough for one.</p></div>
+<div class="sec-h"><h2 id="cmp-h">Compare</h2><p>Model configurations side by side only where the benchmark, version, track and metric are the same. Comparability groups are an editorial aid, not proof of equal compute, data or statistical significance. Success percentages from different benchmarks are never compared, and there is no cross-benchmark score: the data does not overlap enough for one.</p><p>For selected benchmarks, <a href="/benchmarks/configurations/">evaluated configurations</a> record the eleven factors behind a result (robot, hands, sensors, model, reasoning, harness, tools, adaptation, budgets, task and objects) and what it can and cannot be compared with.</p></div>
 <label class="pick">Comparison <select id="cmp-group">${opts}</select></label>
 <div id="cmp-out" aria-live="polite">${compareGroup(atlas, def)}</div>
 <p class="fine cmp-all">All ${groups.length} comparability groups, each with its observations, conditions and sources, are listed on the <a href="${core.RESULTS_PATH}#groups">results pages</a>.</p></section>`;
