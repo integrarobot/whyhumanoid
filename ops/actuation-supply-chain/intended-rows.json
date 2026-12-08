@@ -254,7 +254,7 @@
    [
     "asc_n_csg20_component_set",
     "[\"asc_b_geared_transmission\"]",
-    1,
+    2,
     "component_reference",
     "Harmonic Drive CSG-20-100-2A-GR component set",
     "Strain-wave reducer component set: reduces motor speed and transmits torque.",
@@ -270,7 +270,7 @@
    [
     "asc_n_strain_wave_parts",
     "[\"asc_b_geared_transmission\"]",
-    2,
+    3,
     "part_family",
     "Strain-wave gear parts",
     "The toothed parts of a strain-wave reducer: a flexible externally toothed part and a rigid internally toothed ring, driven by a wave generator.",
@@ -286,7 +286,7 @@
    [
     "asc_n_planetary_parts",
     "[\"asc_b_geared_transmission\"]",
-    3,
+    4,
     "part_family",
     "Planetary gear parts",
     "Sun, planet and ring gears of a planetary reduction stage.",
@@ -302,7 +302,7 @@
    [
     "asc_n_gear_cutting",
     "[\"asc_b_geared_transmission\"]",
-    4,
+    5,
     "process",
     "Gear cutting: power skiving, hobbing and profile milling",
     "Generate the teeth of small internal and external gears.",
@@ -318,7 +318,7 @@
    [
     "asc_n_gleason_80ps",
     "[\"asc_b_geared_transmission\"]",
-    5,
+    6,
     "equipment",
     "Gleason 80PS",
     "Machine for power skiving, hobbing and profile milling of small gears; its maker names strain-wave, planetary and cycloidal gearbox gears.",
@@ -334,7 +334,7 @@
    [
     "asc_n_cutting_tools_workholding",
     "[\"asc_b_geared_transmission\"]",
-    6,
+    7,
     "equipment",
     "Cutting tools and workholding",
     "Tools that cut the teeth and fixtures that hold small gears during machining; the equipment maker discusses them alongside its machines.",
@@ -350,7 +350,7 @@
    [
     "asc_n_gear_metrology",
     "[\"asc_b_geared_transmission\"]",
-    7,
+    8,
     "process",
     "Gear inspection and metrology",
     "Measure tooth geometry and surface quality to accept or correct a gear process.",
@@ -366,7 +366,7 @@
    [
     "asc_n_gleason_175gms_nano",
     "[\"asc_b_geared_transmission\"]",
-    8,
+    9,
     "equipment",
     "Gleason 175GMS nano",
     "Gear measuring system its maker presents for inspecting small fine-pitch gears.",
