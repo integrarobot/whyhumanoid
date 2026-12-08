@@ -52,6 +52,7 @@ import { queryUpdates } from './deployments/service.js';
 import { paramsFromSearch } from './deployments/history.js';
 import { runHistorySchema, validSchemaRequest } from './deployments/schema.js';
 import { OTHER_ROBOTS_API_PATH, readPublicOtherRobots } from './other-robots/public.js';
+import { COMPARE_API_PATH, CONFIGURATIONS_API_PATH, EVENTS_API_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 import { OFFERS_API_PATH, readPublicOffers } from './offers/public.js';
 import { SOFTWARE_API_PATH, readPublicSoftware } from './catalogue/software-public.js';
 import { MANUFACTURING_API_PATH, readPublicManufacturing } from './manufacturing/public.js';
@@ -67,6 +68,8 @@ import { visionRoutes } from './planner/vision/routes.js';
 import { runVisionSchema, validVisionSchemaRequest } from './planner/vision/schema.js';
 import { procurementRoutes } from './planner/procurement/routes.js';
 import { runProcurementSchema, validProcurementSchemaRequest } from './planner/procurement/schema.js';
+import { acceptanceRoutes } from './planner/acceptance/routes.js';
+import { runAcceptanceSchema, validAcceptanceSchemaRequest } from './planner/acceptance/schema.js';
 import { assistantRoutes } from './planner/assistant/routes.js';
 import { automationView,acceptScope,automaticDiagnostic } from './reports/automation.js';
 import { runReportSchema,validReportSchemaRequest } from './reports/schema.js';
@@ -204,11 +207,34 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     }
   }
 
+  async function evaluationRoute(request, now, run) {
+    if (request.headers.has('authorization')) await requireAuth(request, now);
+    try {
+      return json(200, await run(), { 'cache-control': 'public, max-age=0, must-revalidate', vary: 'Authorization, Cookie' });
+    } catch (e) {
+      if (e instanceof EvaluationInputError || e instanceof OfferInputError) return json(e.code === 'not_found' ? 404 : 400, { error: e.code, detail: e.detail ?? null });
+      throw e;
+    }
+  }
+
   const routes = [
     ['GET', /^\/v1\/atlases$/, async (request, now) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
-      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
+      return json(200, { atlases: [{ id: 'other-robots', title: 'Other Robots atlas', access: 'public', path: OTHER_ROBOTS_API_PATH, collections: ['families', 'models', 'cases', 'providers', 'links', 'scenarios'] }, { id: 'commercial-offers', title: 'Commercial offers atlas', access: 'public', path: OFFERS_API_PATH, collections: ['offers', 'charges', 'responsibilities', 'evidence'] }, { id: 'manufacturing', title: 'Manufacturing capacity, reported output and targets', access: 'public', path: MANUFACTURING_API_PATH, collections: ['claims'] }, { id: 'software', title: 'Reviewed robot software and model profiles', access: 'public', path: SOFTWARE_API_PATH, collections: ['profiles'] }, { id: 'deployment-programs', title: 'Reviewed deployment programmes and progress markers', access: 'public', path: PROGRAMS_API_PATH, collections: ['programs'] }, { id: 'evaluated-configurations', title: 'Benchmark protocols, evaluated configurations and source contrasts', access: 'public', path: CONFIGURATIONS_API_PATH, collections: ['protocols', 'configurations', 'comparisons', 'results'], parameters: ['benchmark', 'protocol', 'configuration', 'result'], compare: COMPARE_API_PATH }, { id: 'benchmark-evidence-events', title: 'Published changes to benchmark evidence', access: 'public', path: EVENTS_API_PATH, collections: ['milestones'], parameters: ['benchmark'] }, DEPLOYMENT_DATA_PILOT_ATLAS] }, { 'cache-control': 'public, max-age=60', vary: 'Authorization, Cookie' });
     }],
+    // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the validated public snapshot, one optional filter; comparisons
+    // explain whether two results may be compared and never rank or attribute a cause the source does not isolate.
+    ['GET', new RegExp(`^${CONFIGURATIONS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => queryEvaluations(await readEvaluations(fetchPublic), singleParams(url)))],
+    ['GET', new RegExp(`^${COMPARE_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
+      const p = singleParams(url);
+      if (Object.keys(p).some((k) => !['a', 'b'].includes(k))) throw new EvaluationInputError('unsupported_parameter', 'use a and b (result ids)');
+      return compareEvaluations(await readEvaluations(fetchPublic), p.a, p.b);
+    })],
+    ['GET', new RegExp(`^${EVENTS_API_PATH.replace(/\//g, '\\/')}$`), async (request, now, _match, url) => evaluationRoute(request, now, async () => {
+      const p = singleParams(url);
+      if (Object.keys(p).some((k) => k !== 'benchmark')) throw new EvaluationInputError('unsupported_parameter', 'use benchmark');
+      return queryEvents(await readEvidenceEvents(fetchPublic), p);
+    })],
     ['GET', /^\/v1\/atlases\/other-robots$/, async (request, now, _match, url) => {
       if (request.headers.has('authorization')) await requireAuth(request, now);
       if ([...url.searchParams].length) throw new HttpError(400, 'unsupported_atlas_parameters');
@@ -712,6 +738,15 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
       const receipt = await runProcurementSchema(db, { dryRun: body.dry_run === true, now });
       return privateJson(receipt.ok ? 200 : 500, receipt);
     }],
+    // Schema-only operation for Planner acceptance-trial drafts (WH-EVAL3, migration 0018): { "operation": "schema-0018" }
+    // with an optional boolean "dry_run"; anything else is refused. A dry run only reads.
+    ['POST', /^\/v1\/admin\/schema\/planner-acceptance-trials$/, async (request, now) => {
+      await requireImportAuth(request, now);
+      const body = await readJson(request, 2000);
+      if (!validAcceptanceSchemaRequest(body)) throw new HttpError(400, 'invalid_schema_request');
+      const receipt = await runAcceptanceSchema(db, { dryRun: body.dry_run === true, now });
+      return privateJson(receipt.ok ? 200 : 500, receipt);
+    }],
     ['POST', /^\/v1\/admin\/schema\/planner-vision$/, async (request, now) => {
       await requireImportAuth(request, now);
       const body = await readJson(request, 2000);
@@ -981,11 +1016,13 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
     // The planning assistant (3 Dec 2026): owner browser session only; the provider is injected (null: unavailable).
     ...visionRoutes({ db, config, provider: assistantProvider, requireSession }),
     ...procurementRoutes({ db, config, requireSession }),
+    // WH-EVAL3: acceptance-trial drafts from a published benchmark result (owner session, or an agent with the write scope).
+    ...acceptanceRoutes({ db, config, requireAuth, fetchPublic }),
     ...assistantRoutes({ db, config, provider: assistantProvider, requireSession, fetchPublic, log, catalogueAccess: (accountId, now) => accessOfAccountId(db, config, accountId, now) }),
 
     // ---- Watchlists (WH-WATCHLISTS-20261207, server/src/watchlists/): account-owned lists and change summaries. Content
     // follows the one catalogue access decision; an OAuth connection reads full detail only with catalogue:read.
-    ...watchlistRoutes({ db, requireAuth, requireSession, contentScope }),
+    ...watchlistRoutes({ db, requireAuth, requireSession, contentScope, fetchPublic }),
 
     // ---- MCP (Model Context Protocol, Streamable HTTP, official SDK): the same catalogue, credentials, entitlement
     // and fair-use limits as the HTTP API. Read-only tools.

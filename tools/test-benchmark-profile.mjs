@@ -117,8 +117,9 @@ test('integration: the Atlas links the profile, the sitemap and the registry lis
   assert.equal(atlasPage.querySelector('#bm-robocolosseum .bp-link').getAttribute('href'), G1_PATH);
   assert.equal(atlasPage.querySelector('.bp-featured-link').getAttribute('href'), G1_PATH);
   assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${PATH}</loc>`));
-  // The registry holds the profile and, since 1 Dec 2026, the Atlas results pages, nothing else.
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, ...atlasCore.resultsPaths(atlas)].sort());
+  // The registry holds the profiles, since 1 Dec 2026 the Atlas results pages and, since 7 Dec 2026 (WH-EVAL3), the
+  // evaluated-configurations page, nothing else.
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, '/benchmarks/configurations/', ...atlasCore.resultsPaths(atlas)].sort());
   // The Atlas keeps its observation views, filters, comparison and deep links; every observation is on a results page.
   assert.ok(atlasPage.querySelectorAll('#obs tbody tr').length > 0);
   for (const id of ['obs-bm', 'cmp-group', 'results', 'compare', 'observations', 'resources']) assert.ok(atlasPage.getElementById(id), id);
