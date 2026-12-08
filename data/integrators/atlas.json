@@ -1,7 +1,7 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-07T05:54:37Z",
+ "snapshot": "2026-12-08T18:51:00Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
@@ -1527,7 +1527,7 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-07T08:31:58.185Z",
+  "exported_at": "2026-12-08T18:51:00.000Z",
   "present": {
    "capabilities": true,
    "projects": true
@@ -3613,7 +3613,7 @@
    "fields": {
     "name": "DART Solutions",
     "url": "https://dartsolutions.tech/en/",
-    "description": "DART Solutions integrates Unitree humanoids and quadrupeds with application software, custom sensors, commissioning and maintenance. It reports an Anima voice-interaction demonstration on Wallia's G1 in Belgium. Two anonymous security-sector A2-W and Go2-W projects in France are in delivery, not yet in operation.",
+    "description": "DART Solutions integrates Unitree humanoids and quadrupeds with application software, custom sensors, commissioning and maintenance. It reports an Anima voice-interaction demonstration on Wallia's G1 in Belgium. Two anonymous security-sector A2-W and Go2-W projects in France are in delivery, not yet in operation. DART also reports representatives in Belgium, Luxembourg and Morocco; representation does not establish installation or maintenance coverage there.",
     "provider_id": "int_dart",
     "canonical_name": "DART Solutions",
     "roles": "System integrator; distributor; fleet software; maintenance",
@@ -3632,9 +3632,9 @@
     "pricing": "Humanoid integration project price not published in reviewed sources",
     "source_urls": "https://dartsolutions.tech/en/\nhttps://dartsolutions.tech/en/custom-robotics-integration/\nhttps://dartsolutions.tech/dart-anima/",
     "source_dates": "Provider statement approved for publication in December 2026; public product pages undated",
-    "reviewed_at": "2026-12-07",
-    "verification": "DART supplied and approved the case descriptions for publication. The DevDay identity is cross-referenced to Wallia's announcement. Technical functions and project stages remain provider-reported.",
-    "limitations": "Wallia is an event demonstration, not evidence of continuous operation, autonomous locomotion or measured performance. The two French quadruped projects are in delivery, not in operation; clients and project dates remain confidential.",
+    "reviewed_at": "2026-12-08",
+    "verification": "DART supplied and approved the case descriptions for publication. The DevDay identity is cross-referenced to Wallia's announcement. Technical functions and project stages remain provider-reported. DART also approved publication of its geographic representation, kept separate from field-service coverage.",
+    "limitations": "Wallia is an event demonstration, not evidence of continuous operation, autonomous locomotion or measured performance. The two French quadruped projects are in delivery, not in operation; clients and project dates remain confidential. Representatives in Belgium, Luxembourg and Morocco do not establish installation or maintenance availability in those countries.",
     "catalog_status": "Humanoid-specific provider",
     "selection_basis": "Explicit humanoid platforms and a named G1 event demonstration; independent operating performance not established"
    },

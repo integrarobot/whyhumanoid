@@ -1538,7 +1538,7 @@
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
    },
    "rows": [
     {
@@ -1906,7 +1906,7 @@
    "status_note": "14 of 66 providers have dated evidence; 52 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-07",
+     "label": "Integrators atlas, snapshot 2026-12-08",
      "url": "/data/integrators/atlas.json"
     }
    ],

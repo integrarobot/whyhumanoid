@@ -3,21 +3,21 @@
  "version": "1.0.0",
  "framework_version": "1.0.0",
  "note": "The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue's existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by Why Humanoid?. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.",
- "cutoff": "2026-12-07",
- "reviewed_at": "2026-12-07",
+ "cutoff": "2026-12-08",
+ "reviewed_at": "2026-12-08",
  "source_review_dates": "Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.",
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
    "providers": 66,
-   "snapshot": "2026-12-07T05:54:37Z"
+   "snapshot": "2026-12-08T18:51:00Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-07T08:31:58.185Z",
+   "exported_at": "2026-12-08T18:51:00.000Z",
    "capabilities": 93,
    "projects": 25
   }
@@ -12073,8 +12073,8 @@
    "group": "provider_project",
    "group_label": "Named project, provider-reported",
    "catalogue_status": "Humanoid-specific provider",
-   "catalogue_reviewed_at": "2026-12-07",
-   "source_sha256": "94217ce44bacde6fada0d0a57ef6e4af70f3351b27987c74d934c8855220ebd3",
+   "catalogue_reviewed_at": "2026-12-08",
+   "source_sha256": "3e6f75a960109ef646d3af8418e50528e427f14cfdcc4262874e0e1a4aeacbab",
    "criteria": [
     {
      "criterion": "paid_repetition",
@@ -12173,7 +12173,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "catalogue",
        "claim": "boundary",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12198,7 +12198,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "catalogue",
        "claim": "boundary",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12514,7 +12514,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "offer",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12539,7 +12539,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "catalogue",
        "claim": "boundary",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12625,7 +12625,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12735,7 +12735,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "reported_activity",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12760,7 +12760,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12785,7 +12785,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12807,7 +12807,7 @@
     {
      "criterion": "continuity_exit",
      "coverage": "stated_only",
-     "summary": "DART's humanoid work depends on Unitree platforms (G1, R1, H2) and on its own Anima software, with service declared for France. Updates, maintenance and insurance are offered; version support and exit terms are not.",
+     "summary": "DART's humanoid work depends on Unitree platforms and its Anima software, with service scope declared for France. It reports representatives in Belgium, Luxembourg and Morocco, which does not establish installation or maintenance coverage there. Version support and exit terms are not reported.",
      "addressed": [
       {
        "sub": "dependencies",
@@ -12824,10 +12824,11 @@
        "sub": "service_capacity",
        "label": "Service capacity",
        "basis": "stated",
-       "note": "Service scope is France; the Wallia event was in Belgium, and capacity outside France is not stated.",
-       "remaining": "Capacity in France and outside it is unknown.",
+       "note": "France is the declared service scope. DART reports representatives in Belgium, Luxembourg and Morocco, without establishing installation or maintenance coverage there.",
+       "remaining": "Service capacity, staffing, response times and field support outside France remain unknown.",
        "evidence": [
-        2
+        2,
+        5
        ]
       },
       {
@@ -12864,7 +12865,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12889,7 +12890,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12914,7 +12915,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "description",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12939,7 +12940,7 @@
        "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
        "attribution": "assessed_provider",
        "claim": "offer",
-       "record_checked_at": "2026-12-07",
+       "record_checked_at": "2026-12-08",
        "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
        "sources": [
         {
@@ -12971,6 +12972,31 @@
         {
          "url": "https://dartsolutions.tech/en/",
          "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+        }
+       ]
+      },
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_dart",
+       "field": "description",
+       "excerpt": "DART also reports representatives in Belgium, Luxembourg and Morocco; representation does not establish installation or maintenance coverage there.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-08",
+       "record_dates": "Provider statement approved for publication in December 2026; public product pages undated",
+       "sources": [
+        {
+         "url": "https://dartsolutions.tech/en/",
+         "locator": null
+        },
+        {
+         "url": "https://dartsolutions.tech/en/custom-robotics-integration/",
+         "locator": null
+        },
+        {
+         "url": "https://dartsolutions.tech/dart-anima/",
+         "locator": null
         }
        ]
       }
