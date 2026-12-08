@@ -45,6 +45,16 @@ const inView = (p, id) => p.evaluate((x) => {
   const r = d.getBoundingClientRect();
   return r.top < innerHeight - 40 && r.bottom > 40 && r.height > 0;
 }, id);
+// The selected detail heading itself is in the viewport and not covered by the sticky site header.
+const headingInView = (p, id) => p.evaluate((x) => {
+  const d = document.getElementById(x);
+  const h = d?.querySelector('h4');
+  if (!h || !d.classList.contains('is-on')) return false;
+  const r = h.getBoundingClientRect();
+  if (!(r.height > 0 && r.top >= 0 && r.bottom <= innerHeight)) return false;
+  const hit = document.elementFromPoint(Math.min(r.left + 8, innerWidth - 1), r.top + r.height / 2);
+  return !!hit && h.contains(hit);
+}, id);
 const onIds = (p) => p.evaluate(() => [...document.querySelectorAll('.asc-detail.is-on')].map((d) => d.id));
 
 for (const width of [320, 390, 768, 1440]) {
@@ -67,9 +77,9 @@ for (const width of [320, 390, 768, 1440]) {
   for (const [branch, id] of cards) {
     await p.evaluate(() => scrollTo(0, 0));
     await p.click(`#${branch}-map a[data-asc-node="${id}"]`);
-    if (!(await inView(p, id)) || (await onIds(p)).join() !== id || await p.evaluate((x) => !document.getElementById(x).contains(document.activeElement), id)) bad.push(`${branch}/${id}`);
+    if (!(await inView(p, id)) || !(await headingInView(p, id)) || (await onIds(p)).join() !== id || await p.evaluate((x) => !document.getElementById(x).contains(document.activeElement), id)) bad.push(`${branch}/${id}`);
   }
-  check(bad.length === 0, `${width}px: each of ${cards.length} cards shows its detail in view with focus (${bad.slice(0, 3).join(', ')})`);
+  check(bad.length === 0, `${width}px: each of ${cards.length} cards shows its detail heading in view with focus (${bad.slice(0, 3).join(', ')})`);
   for (const id of shared) {
     for (const from of snapshot.branches.map((b) => b.branch_id)) {
       await p.goto(`${page}#asc_n_separated_oxides`, { waitUntil: 'load' });

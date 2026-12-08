@@ -1,0 +1,2748 @@
+{
+ "version": 1,
+ "exported_at": "2026-12-08T22:10:44.000Z",
+ "branches": [
+  {
+   "branch_id": "tsc_b_digit_optical",
+   "display_order": 1,
+   "name": "Optical reference design: DIGIT",
+   "summary": "How the published DIGIT reference design is put together: a coated elastomer gel bonded to an acrylic window, a camera board, a lighting flex board and printed housings, with the fabrication, assembly, programming and checking steps its 2020 guide documents.",
+   "reference_component_id": "CMP-TAC-001",
+   "design_revision": "DIGIT design: repository commit de292229 (2024-03-11), Quick Start Guide of 6 June 2020, hardware BOM rev 2020-1 and flex rev 2020-1 or 2021-2 as stated per row.",
+   "licence": "CC BY-NC 4.0 (design files in the repository)",
+   "licence_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/LICENSE",
+   "rights_note": "The design files are published under a non-commercial licence. Publication documents the design; it does not grant permission to manufacture or sell it commercially, and it does not describe any current commercial DIGIT unit.",
+   "applies_to": "Camera-based (vision-based) tactile sensors built from this archived reference design, within the revisions stated on each row.",
+   "not_universal": "Not a route for all tactile sensors: magnetic, resistive, capacitive and piezoresistive sensors use different parts. Not the bill of materials or stock of a current commercial unit such as GelSight Mini, or of DIGIT 360; those are shown only as context.",
+   "context_component_ids": [
+    "CMP-TAC-002",
+    "CMP-TAC-003"
+   ],
+   "knowledge_gap": "Which parts and processes a current commercial DIGIT unit uses, who supplies them and in what volumes is not documented by these sources. The guide gives no inspection criteria, yield or force calibration.",
+   "qualification_question": "Can your process reproduce the gel, coating and bonding steps consistently, within the licence terms, and how would you check optical and mechanical consistency between units?",
+   "entry_node_id": "tsc_n_digit",
+   "checked_at": "2026-12-08",
+   "status": "published"
+  },
+  {
+   "branch_id": "tsc_b_anyskin_magnetic",
+   "display_order": 2,
+   "name": "Magnetic reference design: AnySkin",
+   "summary": "How AnySkin separates a replaceable magnetic elastomer skin from its magnetometer electronics: the skin compound, moulding, curing and pulse magnetisation, the five-magnetometer board and microcontroller, and what is done with the signal.",
+   "reference_component_id": "CMP-TAC-012",
+   "design_revision": "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
+   "licence": "MIT at repository level; sketch has a Beerware notice; hardware/CAD rights not established",
+   "licence_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/LICENSE",
+   "rights_note": "The interface repository declares MIT, while its embedded board sketch carries its own Beerware notice. Hardware and external CAD rights are not established by these sources. This page records source statements and grants no manufacturing rights.",
+   "applies_to": "Magnetic skins that follow the AnySkin description in its paper and project page, with a magnetometer board of the same circuitry.",
+   "not_universal": "Not a route for all magnetic tactile sensors: ReSkin uses different particles and silicone, and products such as uSkin are shown only as context. A published laboratory procedure is not a qualified production process.",
+   "context_component_ids": [
+    "CMP-TAC-004"
+   ],
+   "knowledge_gap": "No hardware revision, board PCB revision, production yield, unit cost or calibrated force output is documented. The particle supplier relationship and the skin-to-skin consistency beyond the published replacement study are not established.",
+   "qualification_question": "Can you hold particle loading, magnetisation and skin geometry consistent enough that a replacement skin behaves like the one a model was trained on, and how would you check it?",
+   "entry_node_id": "tsc_n_anyskin",
+   "checked_at": "2026-12-08",
+   "status": "published"
+  }
+ ],
+ "nodes": [
+  {
+   "node_id": "tsc_n_digit",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 1,
+   "node_type": "component_reference",
+   "name": "DIGIT reference design",
+   "function": "The published reference design of the DIGIT camera-based tactile sensor: housings, gel, camera board, lighting flex board and firmware.",
+   "component_ids": [
+    "CMP-TAC-001"
+   ],
+   "organisation": "Meta AI Research",
+   "revision_scope": "DIGIT design: repository commit de292229 (2024-03-11), Quick Start Guide of 6 June 2020, hardware BOM rev 2020-1 and flex rev 2020-1 or 2021-2 as stated per row.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Content and Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 2, section 3.1",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The repository was archived in 2026 and documents a 2020 design. The catalogue record also names a commercial manufacturer; this pilot does not establish that a commercial unit uses these files, parts or processes.",
+   "open_questions": [
+    "Which revision does a commercially sold DIGIT unit follow?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_gel",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 2,
+   "node_type": "subassembly",
+   "name": "Gel sensing interface",
+   "function": "The deformable contact surface: a cast silicone gel with a white reflective coating, bonded with optically clear adhesive to the acrylic window and held in the acrylic clip housing.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, sections 5 and 6.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 2, components list item 7; pp. 8-10, section 6",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The guide documents a procedure for a small batch scaled up by adding moulds; it gives no acceptance criteria, yield or lifetime.",
+   "open_questions": [
+    "The gel sits in a snap-fit holder fixed by one screw; the guide does not describe replacing a worn gel."
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_window",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 3,
+   "node_type": "part",
+   "name": "Acrylic window",
+   "function": "The clear window the gel is bonded to, laser cut from 4 mm optically clear acrylic sheet.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020; mechanical file Acrylic_Final in the repository.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 2, item 6; p. 4, section 4.2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No acrylic grade or supplier is named.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_main_pcb",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 4,
+   "node_type": "subassembly",
+   "name": "Main PCB with camera system",
+   "function": "A four-layer board carrying the image sensor, the microcontroller and the USB connector.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Main PCB as specified in the Quick Start Guide and BOM rev 2020-1.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 3, section 4.1",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, main PCB lines 1-21",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The board files define this revision only; substitutions are listed separately with their conditions.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_camera",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 5,
+   "node_type": "part",
+   "name": "Image sensor OVM7692-RAAA",
+   "function": "The CMOS camera that images the inside of the gel (640 x 480 pixels as described in the BOM).",
+   "component_ids": [],
+   "organisation": "OmniVision Technologies (as listed in the BOM)",
+   "revision_scope": "BOM rev 2020-1, designator U2.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, line 18, U2",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Listed as the original part; the README recommends a substitute because of shortages.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_camera_alt",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 6,
+   "node_type": "part",
+   "name": "Image sensor OVM7692-RYAA (substitute)",
+   "function": "The image sensor the repository recommends in place of OVM7692-RAAA when the original is out of stock.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "README design note at commit de292229.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation, not a published test of equivalence.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_mcu",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 7,
+   "node_type": "part",
+   "name": "FT900Q-R microcontroller (BOM rev 2020-1)",
+   "function": "The microcontroller on the main PCB that streams the camera image over USB.",
+   "component_ids": [],
+   "organisation": "FTDI (as listed in the BOM)",
+   "revision_scope": "BOM rev 2020-1, designator U1.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, line 17, U1",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "BOM rev 2020-1 lists FT900Q-R. The README instead names FT900-R; their identity or equivalence is not established.",
+   "open_questions": [
+    "Which of FT900-R and FT900Q-R was fitted on built boards?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_mcu_readme",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 8,
+   "node_type": "part",
+   "name": "FT900-R (original MCU name in README)",
+   "function": "Identifier used for the original main-board MCU in the README substitution note; its mapping to the BOM part is unresolved.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "README Design Notes at commit de292229; distinct from the BOM rev 2020-1 identifier.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The README names FT900-R, not the FT900Q-R listed at U1 in the BOM. No equivalence or installed-part identity is inferred.",
+   "open_questions": [
+    "Does the README name refer to the FT900Q-R BOM part, or to a different part?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_mcu_alt",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 9,
+   "node_type": "part",
+   "name": "Microcontroller FT900Q-C-T (substitute)",
+   "function": "The microcontroller the repository recommends as a substitute because of shortages.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "README design note at commit de292229.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation, not a published test of equivalence.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_flex",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 10,
+   "node_type": "subassembly",
+   "name": "Lighting flex PCB",
+   "function": "A two-layer polyimide flex board with RGB LEDs that lights the gel from its perimeter; it connects to the main PCB through a board connector.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Flex rev 2020-1 (BOM) and rev 2021-2 (fabrication files and CHANGELOG).",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 3, section 4.1; p. 5, step 2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, flex lines 1-2",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/CHANGELOG.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "CHANGELOG, 2021-06-28",
+     "revision": "commit de292229d43e",
+     "source_date": "2021-06-28"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The flex BOM lists designators D1-D5 with a quantity of 3; the inconsistency is kept as published.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_led",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 11,
+   "node_type": "part",
+   "name": "RGB LEDs ARGB1313HS-TR",
+   "function": "The RGB LEDs of flex revision 2020-1.",
+   "component_ids": [],
+   "organisation": "Stanley Electric (as listed in the BOM)",
+   "revision_scope": "Flex BOM rev 2020-1, designators D1-D5.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, flex line 1, D1-D5",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Applies to flex rev 2020-1.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_led_alt",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 12,
+   "node_type": "part",
+   "name": "LEDs 19-337C/RSBHGHC-A88/4T (flex rev 2021-2)",
+   "function": "The LED part number of flex revision 2021-2, which the README recommends as a substitute.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Flex rev 2021-2 (CHANGELOG 2021-06-28) and README design note.",
+   "sources": [
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "README, Design Notes",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/CHANGELOG.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "CHANGELOG, 2021-06-28",
+     "revision": "commit de292229d43e",
+     "source_date": "2021-06-28"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Only compatible with flex rev 2021-2 according to the README; not a drop-in part for rev 2020-1.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_housings",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 13,
+   "node_type": "part",
+   "name": "Printed housings: rear, main and acrylic clip",
+   "function": "Three 3D-printed housing parts that hold the boards, the gel and the window, closed with M2 hex socket screws.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020; mechanical files in the repository.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 2; p. 4, section 4.2; p. 7, step 5",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The printer and material are recommendations of the guide, not requirements or a supplier.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_firmware",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 14,
+   "node_type": "firmware_software",
+   "name": "DIGIT firmware and programmer",
+   "function": "The firmware binary flashed over USB in DFU mode with the repository programmer, which also assigns a serial number.",
+   "component_ids": [],
+   "organisation": "Meta AI Research",
+   "revision_scope": "Firmware binaries 2020-1b and 2021-2a in the repository at commit de292229.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 11, section 7",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/firmware/digit-programmer/README.md",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "digit-programmer README",
+     "revision": "commit de292229d43e",
+     "source_date": "2024-03-11"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The guide describes flashing; it gives no test of the flashed unit beyond the live stream example.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_solaris",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 15,
+   "node_type": "material",
+   "name": "Smooth-On Solaris silicone (gel body)",
+   "function": "The silicone cast in the mould to form the gel body; the guide calls it Solaris Shore 10A.",
+   "component_ids": [],
+   "organisation": "Smooth-On",
+   "revision_scope": "As named in the Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, item 4; p. 9, step 2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://www.smooth-on.com/products/solaris/",
+     "publisher": "Smooth-On",
+     "locator": "Product page, Overview and Features (read by Codex 2026-12-08)",
+     "revision": "page as read on 2026-12-08",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The 2020 label is the guide's wording, not a current measured hardness. The maker's product page describes the base material, not the DIGIT gel.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_coat",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 16,
+   "node_type": "composite",
+   "name": "White reflective coating",
+   "function": "Reflective coating based on EcoFlex 00-10, white silicone pigment and NOVOCS thinner, as described in the 2020 guide.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 6.1.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, section 6.1",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The guide ties the number of coats to spatial resolution; it gives no thickness or reflectance specification. EcoFlex 00-10 is the coat base, not the gel body.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_silpoxy",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 17,
+   "node_type": "material",
+   "name": "Smooth-On Sil-Poxy optically clear adhesive",
+   "function": "The adhesive that bonds the coated gel to the acrylic window.",
+   "component_ids": [],
+   "organisation": "Smooth-On",
+   "revision_scope": "As named in the Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, item 8; p. 10, step 9",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Named in the guide; no bond strength or ageing data.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_inhibit_x",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 18,
+   "node_type": "material",
+   "name": "Smooth-On Inhibit X",
+   "function": "A layer sprayed on the cured gels before the white coat.",
+   "component_ids": [],
+   "organisation": "Smooth-On",
+   "revision_scope": "As named in the Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, item 5; p. 9, step 5",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Used in the coating process; the guide does not say what remains in the finished gel.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_ipa",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 19,
+   "node_type": "material",
+   "name": "Isopropyl alcohol (99%)",
+   "function": "Cleaning agent for the moulds and the removed gels.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, item 10; p. 9, steps 1 and 3",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A process consumable, not a constituent of the sensor.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_acrylic",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 20,
+   "node_type": "material",
+   "name": "Optically clear acrylic sheet, 4 mm",
+   "function": "The sheet the window is laser cut from.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No grade, maker or optical specification is given.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_vero",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 21,
+   "node_type": "material",
+   "name": "Vero Black Plus (recommended print material)",
+   "function": "The photopolymer the guide recommends for the printed housings, with a glossy finish.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 4, section 4.2, printer table",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation; other materials are not excluded or tested in the guide.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_pcba",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 22,
+   "node_type": "process",
+   "name": "PCB fabrication and assembly",
+   "function": "Fabrication of the main and flex boards from the Gerber files to the stated specifications, by a turnkey assembly service or by hand population.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020 and fabrication releases 2020-1 and 2020-2.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 3, section 4.1",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No assembly house is named; the guide gives board specifications, not inspection criteria.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_print",
+   "branch_ids": [
+    "tsc_b_digit_optical",
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 23,
+   "node_type": "process",
+   "name": "3D printing",
+   "function": "Additive manufacturing of the DIGIT housings and of the fingertip that an AnySkin skin is pulled over.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "DIGIT: Quick Start Guide of 6 June 2020. AnySkin: interface README at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 2",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "One generic process for two different parts: the DIGIT guide recommends a printer and material; the AnySkin README states only that the tip is printed.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_laser",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 24,
+   "node_type": "process",
+   "name": "Laser cutting",
+   "function": "Cutting the window from acrylic sheet.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No machine or settings are stated.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_cast",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 25,
+   "node_type": "process",
+   "name": "Gel casting and curing",
+   "function": "Cleaning the mould, filling it with Solaris silicone, curing on a flat surface in still air and removing and cleaning the gels.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 6.2, steps 1-3.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 9, steps 1-3",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No cure time, temperature or degassing step is given in the guide.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_coating",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 26,
+   "node_type": "process",
+   "name": "Airbrush coating",
+   "function": "Spraying Inhibit X and then two or more coats of the white mixture, each quickly heat-set, and drying in an enclosed area.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 6.2, steps 4-8.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 9, steps 4-8",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Coat count depends on the application; no thickness control is specified.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_bond",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 27,
+   "node_type": "process",
+   "name": "Bonding the gel to the window",
+   "function": "Pressing the gel onto a small amount of optically clear adhesive on the window and wiping away the excess.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 6.2, step 9.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 10, step 9",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No cure time or bond test is given.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_assembly",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 28,
+   "node_type": "process",
+   "name": "Sensor assembly",
+   "function": "Press-fitting the main PCB and housings, connecting the flex board, snap-fitting the gel holder and fastening four M2 screws with a 1.5 mm hex driver.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 5.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, pp. 5-7, steps 1-5",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The guide estimates assembly at 5 minutes once parts are made; it is not a time study.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_stream",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 29,
+   "node_type": "process",
+   "name": "Live image stream check",
+   "function": "Connecting the sensor with the digit-interface Python package and displaying its live output.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020, section 8.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 11, section 8",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A functional check of the stream, not an inspection procedure, acceptance test or force calibration.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_mould",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 30,
+   "node_type": "equipment",
+   "name": "Gel mould (3 x 3)",
+   "function": "The mould for nine gels, with its CAD file in the repository; the guide recommends machining it from aluminium, or sanding it if 3D printed.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Gel mould file at commit de292229; Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, section 6",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/gel/Digit%20Gel%20Mold.stp",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "gel/Digit Gel Mold.stp",
+     "revision": "commit de292229d43e",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Tooling, not a catalogue product. Its CAD file is linked, not redistributed.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_airbrush",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 31,
+   "node_type": "equipment",
+   "name": "Airbrush (two systems or one with two heads)",
+   "function": "Applies Inhibit X and the white coating.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 8, item 2; p. 9, steps 5-6",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No model is named.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_j750",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 32,
+   "node_type": "equipment",
+   "name": "Stratasys J750 (recommended printer)",
+   "function": "The 3D printer the guide recommends for the housings.",
+   "component_ids": [],
+   "organisation": "Stratasys",
+   "revision_scope": "Quick Start Guide of 6 June 2020.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 4, section 4.2, printer table",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation of a 2020 guide, not a requirement, a supplier relationship or an endorsement.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_digit_image",
+   "branch_ids": [
+    "tsc_b_digit_optical"
+   ],
+   "display_order": 33,
+   "node_type": "signal_output",
+   "name": "Camera image stream",
+   "function": "Images of the inside of the gel streamed over USB; contact appears as deformation of the coated surface.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Quick Start Guide of 6 June 2020; BOM rev 2020-1.",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Quick Start Guide, p. 11, section 8",
+     "revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+     "source_date": "2020-06-06"
+    },
+    {
+     "url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+     "publisher": "Meta AI Research (digit-design repository)",
+     "locator": "DIGIT Bill of Materials rev 2020-1, line 18, U2 description",
+     "revision": "commit de292229d43e; BOM rev 2020-1",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The output is an image. Forces or contact geometry require separate processing that the guide does not document.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 1,
+   "node_type": "component_reference",
+   "name": "AnySkin",
+   "function": "A magnetic tactile sensor whose replaceable magnetic elastomer skin is physically separate from its magnetometer electronics.",
+   "component_ids": [
+    "CMP-TAC-012"
+   ],
+   "organisation": "New York University and co-authors",
+   "revision_scope": "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Abstract and overview",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section III",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Third parties sell ready-made versions according to the catalogue record; this pilot does not establish what they contain or who makes their parts.",
+   "open_questions": [
+    "Which board and skin revision does a purchased kit follow?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_reskin",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 2,
+   "node_type": "component_reference",
+   "name": "ReSkin (lineage)",
+   "function": "The earlier magnetic skin sensor that AnySkin builds on; shown as background only.",
+   "component_ids": [
+    "CMP-TAC-011"
+   ],
+   "organisation": "Meta AI and Carnegie Mellon University",
+   "revision_scope": "ReSkin as described on reskin.dev and in the AnySkin paper, as background to AnySkin.",
+   "sources": [
+    {
+     "url": "https://reskin.dev/",
+     "publisher": "ReSkin authors (project page)",
+     "locator": "Design and Fabrication (read by Codex 2026-12-08)",
+     "revision": "page as read on 2026-12-08",
+     "source_date": ""
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section III",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "ReSkin uses Dragon Skin 10 NV and MQP-15-7 particles: its recipe is not AnySkin's and is not transplanted here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_skin",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 3,
+   "node_type": "subassembly",
+   "name": "Magnetic elastomer skin",
+   "function": "The replaceable sensing interface: a cured, magnetised silicone and particle sleeve that fits over a fingertip like a phone case.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Abstract; Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 2",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The skin geometry is designed per end-effector; no dimensional or magnetic tolerance is published.",
+   "open_questions": [
+    "How consistent are skins from different batches?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_board",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 4,
+   "node_type": "subassembly",
+   "name": "Magnetometer circuit board",
+   "function": "The board with five three-axis magnetometers that sits in the fingertip slot under the skin; the paper says AnySkin reuses ReSkin's five-magnetometer circuitry.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Board as addressed by the interface sketch dated 22 Oct 2021 and described in the paper; no PCB revision is published.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, steps 1-2",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section III",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    },
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Raw Signal Visualization",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No board files or PCB revision were reviewed; nothing here names a board supplier.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_mlx90393",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 5,
+   "node_type": "part",
+   "name": "MLX90393 magnetometers (five per board)",
+   "function": "Three-axis magnetometer chips; the board sketch addresses five of them on one I2C bus.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Interface sketch 5X_burst_stream, dated 22 Oct 2021, at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/5X_burst_stream/5X_burst_stream.ino",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "arduino/5X_burst_stream/5X_burst_stream.ino, header and chip address list",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2021-10-22"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Identified from the sketch that drives the board, not from a board BOM; the chip maker is not stated in the reviewed sources.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_qtpy",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 6,
+   "node_type": "part",
+   "name": "Adafruit QT Py microcontroller board",
+   "function": "The microcontroller of the startup kit, connected to the magnetometer board with a Qwiic cable and to the computer by USB-C; it ships with pre-loaded code.",
+   "component_ids": [],
+   "organisation": "Adafruit (as named in the README)",
+   "revision_scope": "Interface README at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, steps 1 and 3",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    },
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "arduino/README.md, Parts",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Named as used in the startup kit, not as a qualified or exclusive part.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_trinket",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 7,
+   "node_type": "part",
+   "name": "Adafruit Trinket M0 microcontroller board",
+   "function": "An alternative microcontroller board the authors tested.",
+   "component_ids": [],
+   "organisation": "Adafruit (as named in the README)",
+   "revision_scope": "arduino README at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "arduino/README.md, Parts",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Tested by the authors; the README recommends the QT Py because it needs no soldering.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_tip",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 22,
+   "node_type": "part",
+   "name": "Printed fingertip",
+   "function": "The 3D-printed tip with a slot for the board, over which the skin is pulled.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Interface README at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 2",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The tip design depends on the end-effector; its files were not reviewed here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_firmware",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 24,
+   "node_type": "firmware_software",
+   "name": "Board sketch and MLX90393 library",
+   "function": "Arduino code that reads the five chips in burst mode and streams their readings, with a forked MLX90393 library included as a submodule; the Python package reads and visualises the stream.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Interface repository at commit cb13b5b0; sketch dated 22 Oct 2021.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "arduino/README.md",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    },
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/5X_burst_stream/5X_burst_stream.ino",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "sketch header",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2021-10-22"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The sketch header carries its own Beerware licence notice; the repository is MIT.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_dragonskin",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 25,
+   "node_type": "material",
+   "name": "Dragon Skin 10 Slow (material base)",
+   "function": "The platinum-cure silicone used as the matrix of the AnySkin skin compound.",
+   "component_ids": [],
+   "organisation": "Smooth-On",
+   "revision_scope": "As named on the AnySkin project page and in the paper; maker page as read on 2026-12-08.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-B",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    },
+    {
+     "url": "https://www.smooth-on.com/products/dragon-skin-10-slow/",
+     "publisher": "Smooth-On",
+     "locator": "Product page, Features and Instructions (read by Codex 2026-12-08)",
+     "revision": "page as read on 2026-12-08",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The maker's mixing, curing and degassing instructions are for the base material, not a specification or guarantee of the magnetic composite; the maker does not claim AnySkin as a customer.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_mqfp",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 26,
+   "node_type": "material",
+   "name": "MQFP-15-7 magnetic particles (25 µm)",
+   "function": "The magnetic powder mixed into the silicone; magnetised after curing.",
+   "component_ids": [],
+   "organisation": "Magnequench (as named in the paper)",
+   "revision_scope": "As named on the project page and in the paper, Section IV-B.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-B",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Particle chemistry and supply terms are not stated here; this is not a supplier relationship.",
+   "open_questions": [
+    "Is the grade still produced, and are substitutes equivalent for this compound?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_compound",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 27,
+   "node_type": "composite",
+   "name": "Magnetic elastomer compound",
+   "function": "Dragon Skin 10 Slow parts A and B mixed with MQFP-15-7 particles in a 1:1:2 ratio.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "As stated on the project page and in the paper, Section IV-B.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-B",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The project page does not say whether the ratio is by weight or volume. A published laboratory recipe, not a qualified production specification.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_mqp",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 28,
+   "node_type": "material",
+   "name": "MQP-15-7 magnetic particles (ReSkin, not AnySkin)",
+   "function": "The particles ReSkin uses; the AnySkin paper distinguishes them from AnySkin's MQFP-15-7.",
+   "component_ids": [],
+   "organisation": "Magnequench (as listed on the ReSkin project page)",
+   "revision_scope": "ReSkin as described on reskin.dev and in the AnySkin paper.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Sections III and IV-B",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    },
+    {
+     "url": "https://reskin.dev/",
+     "publisher": "ReSkin authors (project page)",
+     "locator": "Design and Fabrication (read by Codex 2026-12-08)",
+     "revision": "page as read on 2026-12-08",
+     "source_date": ""
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Background only. Not an input of AnySkin and not a substitute for MQFP-15-7.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_casting",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 29,
+   "node_type": "process",
+   "name": "Mixing, moulding and curing the skin",
+   "function": "Mixing the compound and curing it in a two-part mould designed for the end-effector.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "As described on the project page and in the paper, Section IV.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Sections IV-A to IV-C",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A laboratory procedure. Cure schedule, degassing settings and tolerances are not normalised here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_magnetising",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 30,
+   "node_type": "process",
+   "name": "Pulse magnetisation",
+   "function": "Magnetising the cured skin with a pulse magnetiser.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "As described on the project page and in the paper, Section IV-D.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-D",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No field strength or equipment setting is given here; the pilot does not reproduce one.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_fitting",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 31,
+   "node_type": "process",
+   "name": "Fitting and replacing the skin",
+   "function": "Pulling a skin over the printed tip with the board in its slot, without adhesive; a damaged skin is replaced by another.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 2",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    },
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Abstract; Policy Learning and Skin Replacability",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section V-C",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "The paper's replacement study is small; it is not a lifetime figure or proof that every skin is interchangeable.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_mould",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 32,
+   "node_type": "equipment",
+   "name": "Two-part skin mould",
+   "function": "The mould that shapes the skin, designed with the authors' design tool.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "As described on the project page and in the paper, Section IV-A.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-A",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Tooling, not a catalogue product. The CAD files are not linked or redistributed here; their licence is not stated in the reviewed sources.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_pulse_magnetiser",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 33,
+   "node_type": "equipment",
+   "name": "Pulse magnetiser",
+   "function": "Equipment that magnetises the particles in the cured skin.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "As described on the project page and in the paper, Section IV-D.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Fabrication Process",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section IV-D",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No model or maker is named here.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_flux",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 34,
+   "node_type": "signal_output",
+   "name": "Raw magnetic field readings",
+   "function": "Magnetic flux density in three axes from each of five magnetometers; the library drops the chips' temperature readings by default.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Project page source e209f508; interface repository at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Raw Signal Visualization",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/anyskin/sensor.py",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "anyskin/sensor.py, AnySkinBase temp_filtered",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "A physical sensor output, not a force.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_zero",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 35,
+   "node_type": "signal_processing",
+   "name": "Zero (baseline) re-adjustment",
+   "function": "Re-setting the zero measurement when drift shows a non-zero reading with no load.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Interface README at commit cb13b5b0.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 6",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "An offset correction. It is not a force calibration.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_learned",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 36,
+   "node_type": "signal_processing",
+   "name": "Learned models on the signal",
+   "function": "Models trained on the raw signal, such as slip detection (an LSTM trained on 30 everyday objects, reported at 92% accuracy) and behaviour-cloning policies.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "Project page source e209f508; paper.",
+   "sources": [
+    {
+     "url": "https://any-skin.github.io/",
+     "publisher": "AnySkin authors (project page)",
+     "locator": "Slip Detection; Policy Learning and Skin Replacability",
+     "revision": "page source commit e209f508b923 (2025-06-06)",
+     "source_date": "2025-06-06"
+    },
+    {
+     "url": "https://arxiv.org/abs/2409.08276v3",
+     "publisher": "Bhirangi et al., arXiv",
+     "locator": "Section V",
+     "revision": "arXiv:2409.08276v3 (2024-09-27)",
+     "source_date": "2024-09-27"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "Results are the authors' and specific to their tasks and data; a learned estimate is not a calibrated measurement.",
+   "open_questions": [],
+   "status": "published"
+  },
+  {
+   "node_id": "tsc_n_anyskin_force",
+   "branch_ids": [
+    "tsc_b_anyskin_magnetic"
+   ],
+   "display_order": 37,
+   "node_type": "signal_processing",
+   "name": "Calibrated force measurement (not established)",
+   "function": "A force output in physical units traceable to a reference.",
+   "component_ids": [],
+   "organisation": "",
+   "revision_scope": "AnySkin as described by its project page (source e209f508), the arXiv v3 paper and the interface repository (cb13b5b0); no hardware revision number is published.",
+   "sources": [
+    {
+     "url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+     "publisher": "AnySkin authors (anyskin interface repository)",
+     "locator": "README, Usage: Quick Setup, step 6",
+     "revision": "commit cb13b5b08943 (interface software)",
+     "source_date": "2024-11-06"
+    }
+   ],
+   "checked_at": "2026-12-08",
+   "limitations": "No reviewed source documents a calibrated force output for AnySkin.",
+   "open_questions": [],
+   "status": "published"
+  }
+ ],
+ "relations": [
+  {
+   "relation_id": "tsc_r_digit_gel",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_gel",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The gel is one of the seven components of the DIGIT design and is fitted in the acrylic holder housing.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 2, section 3.1; p. 6, step 4",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition of this reference design only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_main_pcb",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_main_pcb",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The DIGIT design contains a main PCB carrying the camera system.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 2, section 3.1; p. 3, section 4.1",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition of this reference design only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_flex",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_flex",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The DIGIT design contains a lighting flex PCB connected to the main PCB.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 2, section 3.1; p. 6, step 3",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition of this reference design only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_housings",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_housings",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The DIGIT body consists of a rear, a main and an acrylic clip housing.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 2, section 3.1; p. 4, section 4.2",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition of this reference design only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_window",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_digit_window",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The coated gel is bonded to the acrylic window.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2; p. 10, step 9",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The window and gel are listed as separate components and joined by adhesive.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_main_camera",
+   "from_node_id": "tsc_n_digit_main_pcb",
+   "to_node_id": "tsc_n_digit_camera",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "BOM rev 2020-1 lists the OmniVision OVM7692-RAAA image sensor at U2 of the main PCB.",
+   "revision_scope": "BOM rev 2020-1 at commit de292229.",
+   "condition": "",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Bill of Materials rev 2020-1, line 18, U2",
+   "source_revision": "commit de292229d43e; BOM rev 2020-1",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "A bill of materials of this revision, not of a commercial unit.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_main_mcu",
+   "from_node_id": "tsc_n_digit_main_pcb",
+   "to_node_id": "tsc_n_digit_mcu",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "BOM rev 2020-1 lists an FTDI FT900Q-R microcontroller at U1 of the main PCB.",
+   "revision_scope": "BOM rev 2020-1 at commit de292229.",
+   "condition": "",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Bill of Materials rev 2020-1, line 17, U1",
+   "source_revision": "commit de292229d43e; BOM rev 2020-1",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "The README names the original as FT900-R; the BOM text is kept as published.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_camera_sub",
+   "from_node_id": "tsc_n_digit_camera",
+   "to_node_id": "tsc_n_digit_camera_alt",
+   "relation_type": "substitutes_with",
+   "evidence_status": "documented_relationship",
+   "claim": "Because of shortages, the README recommends replacing the main PCB camera OVM7692-RAAA with OVM7692-RYAA.",
+   "revision_scope": "README design note at commit de292229, main PCB.",
+   "condition": "Recommended when the original is out of stock; the README states no revision limit for this change and publishes no test of equivalence.",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "README, Design Notes",
+   "source_revision": "commit de292229d43e",
+   "source_date": "2024-03-11",
+   "checked_at": "2026-12-08",
+   "limitations": "A repository recommendation, not a qualification.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_mcu_sub",
+   "from_node_id": "tsc_n_digit_mcu_readme",
+   "to_node_id": "tsc_n_digit_mcu_alt",
+   "relation_type": "substitutes_with",
+   "evidence_status": "documented_relationship",
+   "claim": "Because of shortages, the README recommends replacing the main PCB MCU FT900-R with FT900Q-C-T.",
+   "revision_scope": "README design note at commit de292229, main PCB.",
+   "condition": "The recommendation concerns the original named FT900-R in the README. Its mapping to the FT900Q-R BOM part is unresolved; no equivalence or drop-in substitution for the BOM part is asserted.",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "README, Design Notes",
+   "source_revision": "commit de292229d43e",
+   "source_date": "2024-03-11",
+   "checked_at": "2026-12-08",
+   "limitations": "A repository recommendation, not a qualification.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_flex_led",
+   "from_node_id": "tsc_n_digit_flex",
+   "to_node_id": "tsc_n_digit_led",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The flex BOM rev 2020-1 lists Stanley Electric ARGB1313HS-TR RGB LEDs at D1-D5.",
+   "revision_scope": "Flex BOM rev 2020-1 at commit de292229.",
+   "condition": "",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/hardware/Digit%20BOM%20-%20rev%202020-1.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Bill of Materials rev 2020-1, flex line 1",
+   "source_revision": "commit de292229d43e; BOM rev 2020-1",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Flex rev 2020-1 only. The BOM quantity (3) and designators (D1-D5) differ as published.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_led_sub",
+   "from_node_id": "tsc_n_digit_led",
+   "to_node_id": "tsc_n_digit_led_alt",
+   "relation_type": "substitutes_with",
+   "evidence_status": "documented_relationship",
+   "claim": "The README recommends replacing ARGB1313HS-TR with 19-337C/RSBHGHC-A88/4T, and the CHANGELOG records that flex rev 2021-2 changed the D1-D5 part number to it.",
+   "revision_scope": "Flex rev 2021-2: README design note and CHANGELOG 2021-06-28 at commit de292229.",
+   "condition": "Only compatible with Digit Flex rev 2021-2; not a drop-in change on a rev 2020-1 flex board.",
+   "source_url": "https://github.com/facebookresearch/digit-design/blob/de292229d43eed1deba58b856b2fe1ee04097631/README.md",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "README, Design Notes",
+   "source_revision": "commit de292229d43e",
+   "source_date": "2024-03-11",
+   "checked_at": "2026-12-08",
+   "limitations": "A revision change, not a test of equivalent optical output.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_main_pcba",
+   "from_node_id": "tsc_n_digit_main_pcb",
+   "to_node_id": "tsc_n_pcba",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The main PCB is made from the Gerber files as a four-layer 1.6 mm board, by turnkey assembly or hand population.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 3, section 4.1",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Specifications for fabrication; no assembly house or inspection criteria.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_flex_pcba",
+   "from_node_id": "tsc_n_digit_flex",
+   "to_node_id": "tsc_n_pcba",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The lighting flex PCB is made from the Gerber files as a two-layer polyimide flex board.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 3, section 4.1",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Specifications for fabrication; no assembly house or inspection criteria.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_housings_print",
+   "from_node_id": "tsc_n_digit_housings",
+   "to_node_id": "tsc_n_print",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The three housing parts are 3D printed.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Printing is the guide's method; it does not exclude other methods.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_print_j750",
+   "from_node_id": "tsc_n_print",
+   "to_node_id": "tsc_n_j750",
+   "relation_type": "process_uses_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "The guide recommends a Stratasys J750 printer for the DIGIT housings.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2, printer table",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation for DIGIT housings only, not for the AnySkin tip; not a supplier relationship.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_housings_vero",
+   "from_node_id": "tsc_n_digit_housings",
+   "to_node_id": "tsc_n_vero",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The guide recommends Vero Black Plus with a glossy finish for the housings.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2, printer table",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A recommendation, not a requirement.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_window_laser",
+   "from_node_id": "tsc_n_digit_window",
+   "to_node_id": "tsc_n_laser",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The window is laser cut.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No machine or settings are given.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_window_acrylic",
+   "from_node_id": "tsc_n_digit_window",
+   "to_node_id": "tsc_n_acrylic",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The window is cut from 4 mm optically clear acrylic sheet.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 4, section 4.2",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No grade or maker is named.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_cast",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_digit_cast",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The gels are cast and cured in the mould.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 9, steps 1-3",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A procedure, not a qualified process.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_solaris",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_solaris",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The gel body is Solaris silicone, named Solaris Shore 10A in the guide.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 8, item 4; p. 9, step 2",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The 2020 wording, not a current material specification.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_cast_mould",
+   "from_node_id": "tsc_n_digit_cast",
+   "to_node_id": "tsc_n_digit_mould",
+   "relation_type": "process_uses_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Casting uses the 3 x 3 gel mould from the repository, best machined from aluminium.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 8, section 6",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The mould can also be 3D printed and sanded, according to the guide.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_cast_ipa",
+   "from_node_id": "tsc_n_digit_cast",
+   "to_node_id": "tsc_n_ipa",
+   "relation_type": "process_uses_material",
+   "evidence_status": "documented_relationship",
+   "claim": "Moulds and removed gels are cleaned with 99% isopropyl alcohol.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 9, steps 1 and 3",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A cleaning consumable, not a constituent.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_coating",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_digit_coating",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The gels are airbrush coated after casting.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 9, steps 4-8",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Coat count depends on the application.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_coat",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_digit_coat",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The gel surface carries two or more coats of the white EcoFlex 00-10 and pigment mixture.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 8, section 6.1; p. 9, steps 6-7",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No coat thickness is specified.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_coating_inhibit",
+   "from_node_id": "tsc_n_digit_coating",
+   "to_node_id": "tsc_n_inhibit_x",
+   "relation_type": "process_uses_material",
+   "evidence_status": "documented_relationship",
+   "claim": "An even layer of Inhibit X is sprayed on the gels before the white coat.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 9, step 5",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Whether it remains in the finished gel is not stated.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_coating_airbrush",
+   "from_node_id": "tsc_n_digit_coating",
+   "to_node_id": "tsc_n_airbrush",
+   "relation_type": "process_uses_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Two airbrushes, or one with two heads, apply Inhibit X and the white mixture.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 8, item 2; p. 9, steps 5-6",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No model is named.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_bond",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_digit_bond",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The coated gel is bonded to the acrylic window.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 10, step 9",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No bond test is given.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_gel_silpoxy",
+   "from_node_id": "tsc_n_digit_gel",
+   "to_node_id": "tsc_n_silpoxy",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The bond uses Smooth-On Sil-Poxy optically clear adhesive.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 8, item 8; p. 10, step 9",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No strength or ageing data.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_assembly",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_assembly",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The sensor is assembled by press-fit, snap-fit and four M2 screws.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, pp. 5-7, steps 1-5",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Assembly of this reference design only.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_firmware",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_firmware",
+   "relation_type": "programmed_with",
+   "evidence_status": "documented_relationship",
+   "claim": "The assembled sensor is flashed in DFU mode with the repository firmware and given a serial number.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 11, section 7",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Firmware binaries are distributed in the repository; versions are named per file.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_stream",
+   "from_node_id": "tsc_n_digit",
+   "to_node_id": "tsc_n_digit_stream",
+   "relation_type": "checked_by",
+   "evidence_status": "documented_relationship",
+   "claim": "The guide's quick start connects the sensor and displays its live output.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 11, section 8",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A functional check, not an acceptance test or calibration.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_digit_image",
+   "from_node_id": "tsc_n_digit_main_pcb",
+   "to_node_id": "tsc_n_digit_image",
+   "relation_type": "produces_output",
+   "evidence_status": "documented_relationship",
+   "claim": "The camera system streams images of the gel to a host computer over USB.",
+   "revision_scope": "Quick Start Guide of 6 June 2020 at commit de292229.",
+   "condition": "",
+   "source_url": "https://raw.githubusercontent.com/facebookresearch/digit-design/de292229d43eed1deba58b856b2fe1ee04097631/DIGIT/DIGIT_Quick_Start_Guide.pdf",
+   "source_publisher": "Meta AI Research (digit-design repository)",
+   "source_locator": "DIGIT Quick Start Guide, p. 11, section 8",
+   "source_revision": "commit de292229d43e; Quick Start Guide dated 2020-06-06",
+   "source_date": "2020-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "An image output; no force output is documented.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_anyskin_skin",
+   "from_node_id": "tsc_n_anyskin",
+   "to_node_id": "tsc_n_anyskin_skin",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "AnySkin's flexible sensing surface is physically separated from its electronics.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Overview",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition as described by the authors.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_anyskin_board",
+   "from_node_id": "tsc_n_anyskin",
+   "to_node_id": "tsc_n_anyskin_board",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The startup kit connects a magnetometer circuit board, inserted in the fingertip slot, to the microcontroller.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "README, Usage: Quick Setup, steps 1-2",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Startup kit as described in the README.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_anyskin_qtpy",
+   "from_node_id": "tsc_n_anyskin",
+   "to_node_id": "tsc_n_qtpy",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The startup kit uses an Adafruit QT Py with pre-loaded code, connected by a Qwiic cable and USB-C.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "README, Usage: Quick Setup, steps 1 and 3",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The microcontroller is part of the startup kit, not of the skin.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_qtpy_trinket",
+   "from_node_id": "tsc_n_qtpy",
+   "to_node_id": "tsc_n_trinket",
+   "relation_type": "substitutes_with",
+   "evidence_status": "documented_relationship",
+   "claim": "The authors tested the code on the Trinket M0 as well as the QT Py.",
+   "revision_scope": "arduino README at commit cb13b5b0.",
+   "condition": "Needs a Qwiic-to-breadboard cable and micro-USB, and soldering, according to the README; the code must be uploaded, unlike the pre-loaded QT Py of the kit.",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "arduino/README.md, introduction and Parts",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Tested by the authors; no other boards are covered.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_anyskin_tip",
+   "from_node_id": "tsc_n_anyskin",
+   "to_node_id": "tsc_n_anyskin_tip",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The skin is pulled over a printed tip that holds the board.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "README, Usage: Quick Setup, step 2",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Tip geometry depends on the end-effector.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_tip_print",
+   "from_node_id": "tsc_n_anyskin_tip",
+   "to_node_id": "tsc_n_print",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "The tip is 3D printed.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "README, Usage: Quick Setup, step 2",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No printer or material is stated.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_board_mlx",
+   "from_node_id": "tsc_n_anyskin_board",
+   "to_node_id": "tsc_n_mlx90393",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The board sketch reads five MLX90393 chips that share one I2C bus.",
+   "revision_scope": "Sketch 5X_burst_stream dated 22 Oct 2021, at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/5X_burst_stream/5X_burst_stream.ino",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "sketch header and chip address list",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2021-10-22",
+   "checked_at": "2026-12-08",
+   "limitations": "From the firmware that drives the board, not from a board BOM.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_qtpy_firmware",
+   "from_node_id": "tsc_n_qtpy",
+   "to_node_id": "tsc_n_anyskin_firmware",
+   "relation_type": "programmed_with",
+   "evidence_status": "documented_relationship",
+   "claim": "The microcontroller runs the Arduino sketch that reads the magnetometers; the kit ships it pre-loaded.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/arduino/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "arduino/README.md",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Uploading other code is the user's choice.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_skin_compound",
+   "from_node_id": "tsc_n_anyskin_skin",
+   "to_node_id": "tsc_n_anyskin_compound",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The skin is made of the cured magnetic compound.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Composition as described by the authors.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_compound_dragonskin",
+   "from_node_id": "tsc_n_anyskin_compound",
+   "to_node_id": "tsc_n_dragonskin",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The compound mixes Smooth-On Dragon Skin 10 Slow with the magnetic particles in a 1:1:2 ratio.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The basis of the ratio is not stated on the page. The maker's base-material instructions are not a specification of the compound.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_compound_mqfp",
+   "from_node_id": "tsc_n_anyskin_compound",
+   "to_node_id": "tsc_n_mqfp",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "The compound uses MQFP-15-7 (25 µm) magnetic particles.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Use in this recipe, not a supplier relationship.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_skin_casting",
+   "from_node_id": "tsc_n_anyskin_skin",
+   "to_node_id": "tsc_n_anyskin_casting",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "Skins are cured in two-part moulds.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A laboratory procedure.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_casting_mould",
+   "from_node_id": "tsc_n_anyskin_casting",
+   "to_node_id": "tsc_n_anyskin_mould",
+   "relation_type": "process_uses_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Curing takes place in a two-part mould designed for the skin shape.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://arxiv.org/abs/2409.08276v3",
+   "source_publisher": "Bhirangi et al., arXiv",
+   "source_locator": "Section IV-A",
+   "source_revision": "arXiv:2409.08276v3 (2024-09-27)",
+   "source_date": "2024-09-27",
+   "checked_at": "2026-12-08",
+   "limitations": "Mould files not reviewed here.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_skin_magnetising",
+   "from_node_id": "tsc_n_anyskin_skin",
+   "to_node_id": "tsc_n_anyskin_magnetising",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "Cured skins are magnetised.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No setting is given here.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_magnetising_equipment",
+   "from_node_id": "tsc_n_anyskin_magnetising",
+   "to_node_id": "tsc_n_pulse_magnetiser",
+   "relation_type": "process_uses_equipment",
+   "evidence_status": "documented_relationship",
+   "claim": "Magnetisation uses a pulse magnetiser.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Fabrication Process",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "No model or maker is named.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_skin_fitting",
+   "from_node_id": "tsc_n_anyskin_skin",
+   "to_node_id": "tsc_n_anyskin_fitting",
+   "relation_type": "serviced_by",
+   "evidence_status": "documented_relationship",
+   "claim": "The skin is fitted without adhesive and can be replaced when damaged because it is separate from the electronics.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "Replacement means fitting another skin of the same design; in the authors' videos, learned policies stayed successful on three tasks after replacement. Drop-in interchangeability of every skin is not established.",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Overview; Policy Learning and Skin Replacability",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "The paper's replacement study (Section V-C) is small and is not a lifetime figure.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_board_flux",
+   "from_node_id": "tsc_n_anyskin_board",
+   "to_node_id": "tsc_n_anyskin_flux",
+   "relation_type": "produces_output",
+   "evidence_status": "documented_relationship",
+   "claim": "The sensing electronics consist of five magnetometers measuring magnetic flux density in three axes.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Raw Signal Visualization",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "A physical sensor output, not a force.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_flux_zero",
+   "from_node_id": "tsc_n_anyskin_flux",
+   "to_node_id": "tsc_n_anyskin_zero",
+   "relation_type": "processed_by",
+   "evidence_status": "documented_relationship",
+   "claim": "When drift shows a non-zero reading without load, the zero measurement is re-set from the visualiser.",
+   "revision_scope": "AnySkin interface repository at commit cb13b5b0.",
+   "condition": "",
+   "source_url": "https://github.com/raunaqbhirangi/anyskin/blob/cb13b5b08943e60a28eecacbb7a1b7d1d28c7015/README.md",
+   "source_publisher": "AnySkin authors (anyskin interface repository)",
+   "source_locator": "README, Usage: Quick Setup, step 6",
+   "source_revision": "commit cb13b5b08943 (interface software)",
+   "source_date": "2024-11-06",
+   "checked_at": "2026-12-08",
+   "limitations": "An offset correction, not a force calibration.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_flux_learned",
+   "from_node_id": "tsc_n_anyskin_flux",
+   "to_node_id": "tsc_n_anyskin_learned",
+   "relation_type": "processed_by",
+   "evidence_status": "documented_relationship",
+   "claim": "The authors train slip-detection and policy models on the raw signal.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Slip Detection; Policy Learning and Skin Replacability",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Task- and data-specific results; not a calibrated measurement.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_flux_force",
+   "from_node_id": "tsc_n_anyskin_flux",
+   "to_node_id": "tsc_n_anyskin_force",
+   "relation_type": "processed_by",
+   "evidence_status": "hypothesis",
+   "claim": "Converting the flux readings into calibrated force is not documented by the reviewed sources, which describe only zero re-adjustment and learned models.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "",
+   "source_publisher": "",
+   "source_locator": "",
+   "source_revision": "",
+   "source_date": "",
+   "checked_at": "2026-12-08",
+   "limitations": "Not established. Do not treat the sensor output or a learned estimate as a calibrated force.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_anyskin_reskin",
+   "from_node_id": "tsc_n_anyskin",
+   "to_node_id": "tsc_n_reskin",
+   "relation_type": "derived_from",
+   "evidence_status": "documented_relationship",
+   "claim": "AnySkin builds on the design of ReSkin and decouples the sensing electronics from the sensing interface.",
+   "revision_scope": "AnySkin project page (source e209f508) and paper v3.",
+   "condition": "",
+   "source_url": "https://any-skin.github.io/",
+   "source_publisher": "AnySkin authors (project page)",
+   "source_locator": "Abstract",
+   "source_revision": "page source commit e209f508b923 (2025-06-06)",
+   "source_date": "2025-06-06",
+   "checked_at": "2026-12-08",
+   "limitations": "Lineage, not shared materials: the particles and silicone differ.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_reskin_board",
+   "from_node_id": "tsc_n_reskin",
+   "to_node_id": "tsc_n_anyskin_board",
+   "relation_type": "contains",
+   "evidence_status": "documented_relationship",
+   "claim": "The paper states that AnySkin reuses the same five-magnetometer circuitry as ReSkin.",
+   "revision_scope": "Paper v3, Section III.",
+   "condition": "",
+   "source_url": "https://arxiv.org/abs/2409.08276v3",
+   "source_publisher": "Bhirangi et al., arXiv",
+   "source_locator": "Section III",
+   "source_revision": "arXiv:2409.08276v3 (2024-09-27)",
+   "source_date": "2024-09-27",
+   "checked_at": "2026-12-08",
+   "limitations": "The shared circuitry is stated by the authors; no board revision is named.",
+   "status": "published"
+  },
+  {
+   "relation_id": "tsc_r_reskin_mqp",
+   "from_node_id": "tsc_n_reskin",
+   "to_node_id": "tsc_n_mqp",
+   "relation_type": "made_from_material",
+   "evidence_status": "documented_relationship",
+   "claim": "ReSkin uses MQP-15-7 particles, which the AnySkin paper distinguishes from AnySkin's MQFP-15-7.",
+   "revision_scope": "Paper v3, Sections III and IV-B; reskin.dev as read on 2026-12-08.",
+   "condition": "",
+   "source_url": "https://arxiv.org/abs/2409.08276v3",
+   "source_publisher": "Bhirangi et al., arXiv",
+   "source_locator": "Sections III and IV-B",
+   "source_revision": "arXiv:2409.08276v3 (2024-09-27)",
+   "source_date": "2024-09-27",
+   "checked_at": "2026-12-08",
+   "limitations": "Background only; not an AnySkin input.",
+   "status": "published"
+  }
+ ],
+ "counts": {
+  "branches": 2,
+  "nodes": 55,
+  "nodes_by_type": {
+   "component_reference": 3,
+   "subassembly": 5,
+   "part": 13,
+   "material": 9,
+   "composite": 2,
+   "process": 11,
+   "equipment": 5,
+   "firmware_software": 2,
+   "signal_output": 2,
+   "signal_processing": 3
+  },
+  "relations": 55,
+  "relations_by_evidence": {
+   "documented_relationship": 54,
+   "general_dependency": 0,
+   "hypothesis": 1
+  },
+  "relations_by_type": {
+   "contains": 14,
+   "made_from_material": 9,
+   "process_uses_material": 2,
+   "made_by_process": 11,
+   "process_uses_equipment": 5,
+   "substitutes_with": 4,
+   "serviced_by": 1,
+   "checked_by": 1,
+   "programmed_with": 2,
+   "produces_output": 2,
+   "processed_by": 3,
+   "derived_from": 1,
+   "documented_supplier_of": 0
+  }
+ }
+}

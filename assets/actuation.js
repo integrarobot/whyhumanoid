@@ -32,7 +32,16 @@
     const where = away ? ` Described in the ${d.closest('.asc-branch')?.querySelector(':scope > h3')?.textContent ?? 'other'} branch.` : '';
     if (status) status.textContent = `Selected: ${name(id)}. ${links.size} linked ${links.size === 1 ? 'node' : 'nodes'} marked with a dashed border.${where}`;
     if (scroll) d.scrollIntoView({ block: away ? 'start' : 'nearest' });
-    if (focus) d.querySelector('h4')?.focus({ preventScroll: !scroll });
+    // A tall detail beside a low card can sit with its heading above the viewport or under the site header (the
+    // sticky column is pushed up at the end of a long branch): bring the heading in, and only then.
+    const h = d.querySelector('h4');
+    if (h) {
+      const bar = document.querySelector('body > header');
+      const top = bar && ['fixed', 'sticky'].includes(getComputedStyle(bar).position) ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+      const r = h.getBoundingClientRect();
+      if (r.top < top + 4 || r.bottom > innerHeight) { scrollBy(0, r.top - top - 16); scroll = true; }
+    }
+    if (focus) h?.focus({ preventScroll: !scroll });
     return true;
   }
   function fromHash({ focus = false } = {}) {
