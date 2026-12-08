@@ -129,7 +129,8 @@ test('the page is complete without JavaScript: every branch, node, relation, sou
   assert.ok(html.includes('data-asc-reset') && html.includes('hidden'), 'reset exists and is hidden without JavaScript');
   assert.doesNotMatch(html, /<script|style="|onclick=|docs\.google|drive\.google/);
   assert.doesNotMatch(html, / — | crucial /i);
-  assert.match(html, /not counted among the \d+ products/);
+  assert.match(html, /generic family, process and equipment nodes are counted separately from the \d+ product records/);
+  assert.doesNotMatch(html, /families are not Components products/);
 });
 
 test('entry links land on the right branch and fail when a named branch is missing', () => {
