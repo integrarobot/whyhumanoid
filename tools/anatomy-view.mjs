@@ -78,7 +78,7 @@ export function wikiQuote(wiki, [slug, opening, n = 1]) {
 // documented examples. counts: products per family; robotPath(id) -> current robot page or null.
 // The catalogue entry the exterior is drawn after: exact identity, by robot ID (Calvin-40 by Wandercraft).
 export const CALVIN_ROBOT_ID = '97';
-export function anatomyContent({ wiki, counts, families, areas, facts, relations, robotPath }) {
+export function anatomyContent({ wiki, counts, families, areas, facts, relations, robotPath, supply = {} }) {
   const slugs = new Set(wiki.articles.map((a) => a.slug));
   const wikiLinks = (list) => list.map((s) => { if (!slugs.has(s)) throw new Error(`anatomy: Wiki article ${s} does not exist`); return { slug: s, path: articlePath(s), title: wiki.articles.find((a) => a.slug === s).title }; });
   const fams = (list) => list.map((k) => { if (!families[k]) throw new Error(`anatomy: unknown Components family ${k}`); return { key: k, n: counts[k] ?? 0, label: families[k][(counts[k] ?? 0) === 1 ? 'label' : 'plural'], plural: families[k].plural, href: `/components/?fam=${k}#catalogue` }; });
@@ -87,7 +87,7 @@ export function anatomyContent({ wiki, counts, families, areas, facts, relations
     if (!w) throw new Error(`anatomy: no Wiki mapping for area ${a.key}`);
     return { ...a, families: fams(a.families), wiki: wikiLinks(w.slugs), quote: w.quote ? wikiQuote(wiki, w.quote) : null };
   });
-  const joint = JOINT_PARTS.map((p) => ({ ...p, families: fams(p.families), wiki: wikiLinks(p.slugs), quote: wikiQuote(wiki, p.quote), extra: p.extra ? wikiQuote(wiki, p.extra) : null }));
+  const joint = JOINT_PARTS.map((p) => ({ ...p, families: fams(p.families), wiki: wikiLinks(p.slugs), quote: wikiQuote(wiki, p.quote), extra: p.extra ? wikiQuote(wiki, p.extra) : null, supply: supply[p.key] ?? null }));
   // Documented examples: the robots with published hardware facts, and every published robot relation.
   const robots = [...new Set(facts.map((f) => f.robot_model_id))].map((id) => {
     const own = facts.filter((f) => f.robot_model_id === id);
@@ -114,7 +114,7 @@ function panel(item, mode) {
 ${item.text ? `<p>${esc(item.text)}</p>` : ''}${quoteHtml(item.quote)}${item.extra ? quoteHtml(item.extra) : ''}
 ${item.key === 'encoder' ? '<p class="an-nb">In this illustration the encoder reads the motor shaft at the back of the motor and sends its measurement to the drive electronics: an information path, not a part that carries torque. Real joints may measure at the motor, at the output, at both or elsewhere, and direct-drive, tendon or linear designs need not use this arrangement at all.</p>' : ''}
 ${famList(item.families)}
-${wikiList(item.wiki)}</div>`;
+${wikiList(item.wiki)}${item.supply ? `\n<p class="an-asc"><a href="${esc(item.supply)}">Where ${item.key === 'motor' ? 'permanent-magnet motor parts' : 'reducer gears'} come from: the actuation supply chain pilot</a>. A family-level route, not the parts of this illustrative joint or of any named robot.</p>` : ''}</div>`;
 }
 const buttons = (items, mode, label) => `<div class="hx-ctl" role="group" aria-label="${esc(label)}">
 ${items.map((a) => `<button type="button" class="hx-b" data-area="${a.key}" data-mode="${mode}" aria-controls="hx-p-${a.key}" aria-pressed="false"><span class="hx-bl">${esc(a.label)}</span><span class="hx-bs">${esc(a.sub)}</span></button>`).join('\n')}
