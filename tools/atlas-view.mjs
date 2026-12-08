@@ -82,11 +82,27 @@ ${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${
 }
 
 // ---------- results: PAW and Physics-IQ panels ----------
+// The source's done declarations against recorded verdicts: counts of episodes pooled over the six agents, with their
+// population. They are not success rates and belong to no model; each opens its own conditions and source.
+function verdictCounts(counts) {
+  if (!counts.length) return '';
+  const c0 = counts[0];
+  const cells = counts.map((r) => `<li><button type="button" class="v" data-res="${esc(r.id)}" aria-label="${esc(r.metric)}: ${esc(fmtValue(r))}, conditions and source">${esc(fmtValue(r))}</button> ${esc(r.metric)}</li>`).join('');
+  return `<li class="paw-verdicts"><b>Done declarations against recorded verdicts</b>: counts of episodes, ${esc(c0.model.toLowerCase())}, over the ${esc(c0.n_evals ?? 'unstated number of')} episodes with a recorded verdict (${esc(c0.benchmark_version)}). Not success rates and not attributable to any one model.<ul>${cells}</ul>The share of done declarations with a failure verdict is computed on the <a href="/benchmarks/configurations/#dm-paw-agentic-false-done-share">evaluated configurations</a> page, with how each outcome was verified. ${ext(c0.source_url, 'Source')}</li>
+`;
+}
+
 function pawPanel(atlas) {
   const b = atlas.benchmarks.find((x) => x.id === PAW.id);
-  const rows = atlas.results.filter((r) => r.benchmark_id === PAW.id);
-  if (!b || !rows.length) return '';
+  // The chart holds the leaderboard's success rows (%); the pooled verdict counts (episodes) are a separate table below,
+  // never a model row and never a success rate.
   const cond = (r) => String(r.track ?? '').split(' / ').pop();
+  const placement = new Set([PAW.overall, ...PAW.conditions.map(([name]) => name)]);
+  const all = atlas.results.filter((r) => r.benchmark_id === PAW.id);
+  const rows = all.filter((r) => r.unit === '%' && placement.has(cond(r)));
+  const counts = all.filter((r) => !rows.includes(r) && r.unit !== '%');
+  const others = all.filter((r) => !rows.includes(r) && !counts.includes(r));
+  if (!b || !rows.length) return '';
   const models = [...new Set(rows.map((r) => r.model))].map((m) => {
     const of = (name) => rows.find((r) => r.model === m && cond(r) === name) ?? null;
     return { model: m, overall: of(PAW.overall), by: Object.fromEntries(PAW.conditions.map(([name]) => [name, of(name)])) };
@@ -123,7 +139,7 @@ ${overall ? `<button type="button" class="v ovr" data-res="${esc(overall.id)}" a
 <li><b>Overall</b> is the source's separate summary over n = ${esc(any?.n_evals ?? 'not recorded')} episodes. It is not another dataset to add; the conditions' own sample counts are not published.</li>
 <li>The source mentions 95% confidence intervals. Their bounds were not extracted, so no error bars are drawn.</li>
 <li>Leaderboard export ${esc(fmtDate(any?.result_date))} (${esc(any?.date_meaning ?? '')}); transcribed ${esc(fmtDate(any?.checked_at))}. ${any?.source_url ? ext(any.source_url, 'Source') : ''}</li>
-</ul></article>`;
+${verdictCounts(counts)}${others.length ? `<li class="paw-other"><b>Other observations</b>, outside the placement chart: <ul>${others.map((r) => `<li><button type="button" class="v" data-res="${esc(r.id)}" aria-label="${esc(r.metric)}: ${esc(fmtValue(r))}, conditions and source">${esc(fmtValue(r))}</button> ${esc(r.model)} · ${esc(r.track ?? '')} · ${esc(r.metric)}</li>`).join('')}</ul></li>` : ''}</ul></article>`;
 }
 
 function piqPanel(atlas) {

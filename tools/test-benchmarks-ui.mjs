@@ -455,3 +455,30 @@ test('benchmark notation with "@" is excluded from edge e-mail obfuscation on ev
   const locators = atlas.results.filter((r) => r.benchmark_id === atlas.benchmarks.find((b) => /robocolosseum/i.test(b.name) || /robocolosseum/i.test(b.id))?.id && /@/.test(JSON.stringify(r)));
   for (const r of locators) for (const v of Object.values(r)) if (typeof v === 'string' && v.includes('@')) assert.ok(rc.includes(v.replace(/&/g, '&amp;')) || rc.includes(v), `RoboColosseum keeps ${v}`);
 });
+
+test('PAW panel: the six-agent success plot holds only % success rows; pooled verdict counts are a separate labelled block', () => {
+  const d = new JSDOM(html).window.document;
+  const pawRes = atlas.results.filter((r) => r.benchmark_id === 'bm-paw');
+  const success = pawRes.filter((r) => r.unit === '%');
+  const counts = pawRes.filter((r) => r.unit !== '%');
+  assert.ok(counts.length >= 4, 'the pooled verdict counts are published');
+  const plotted = [...d.querySelectorAll('#panel-paw .prs .pr')].map((li) => li.getAttribute('data-model'));
+  assert.deepEqual(plotted.sort(), [...new Set(success.map((r) => r.model))].sort(), 'one plot row per leaderboard model, no pooled row');
+  assert.equal(plotted.length, 6);
+  for (const r of counts) {
+    assert.equal(d.querySelectorAll(`#panel-paw .prs [data-res="${r.id}"]`).length, 0, `${r.id} is never a dot or Overall value in the success plot`);
+    const btn = d.querySelector(`#panel-paw .paw-verdicts [data-res="${r.id}"]`);
+    assert.ok(btn, `${r.id} has its own stable entry in the verdict block`);
+    assert.ok(!btn.textContent.includes('%'), `${r.id} is shown as a count, not a percentage`);
+  }
+  const block = d.querySelector('#panel-paw .paw-verdicts').textContent;
+  assert.match(block, /Not success rates and not attributable to any one model/);
+  assert.match(block, /3787 episodes with a recorded verdict/);
+  // A synthetic pooled % row that is not on a placement track still never creates a seventh model.
+  const synthetic = structuredClone(atlas);
+  synthetic.results.push({ ...counts[0], id: 'res-paw-synthetic-pooled-pct', unit: '%', value: 50, track: 'Final evaluation / Done declarations' });
+  const d2 = new JSDOM(renderAtlas(synthetic, { index: 7, total: 10, badge: ' Free', dataUrl: DATA_URL })).window.document;
+  assert.equal(d2.querySelectorAll('#panel-paw .prs .pr').length, 6, 'a row off the placement tracks never becomes a plot row');
+  assert.ok(d2.querySelector('#panel-paw .paw-other [data-res="res-paw-synthetic-pooled-pct"]'), 'it stays reachable, outside the chart and outside the count block');
+  assert.ok(!d2.querySelector('#panel-paw .paw-verdicts [data-res="res-paw-synthetic-pooled-pct"]'), 'a percentage is never labelled as a count');
+});
