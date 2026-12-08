@@ -20,10 +20,10 @@ const single = (url, allowed) => {
 
 // requireAuth: the app's credential check (session cookie with CSRF checks, Bearer session, API key with fair use).
 // contentScope(account, now): 'full' or 'public' from the one access decision.
-export function watchlistRoutes({ db, requireAuth, requireSession, contentScope }) {
+export function watchlistRoutes({ db, requireAuth, requireSession, contentScope, fetchPublic = null }) {
   const read = async (request, now) => { const account = await requireAuth(request, now); await requireWatch(db, account, 'read'); return account; };
   const write = async (request, now) => { const account = await requireAuth(request, now); await requireWatch(db, account, 'write'); return account; };
-  const opts = async (account, now) => ({ scope: await contentScope(account, now), now });
+  const opts = async (account, now) => ({ scope: await contentScope(account, now), now, fetchPublic });
   return [
     ['GET', /^\/v1\/watchlists$/, async (request, now, _m, url) => {
       const account = await read(request, now);
@@ -37,7 +37,7 @@ export function watchlistRoutes({ db, requireAuth, requireSession, contentScope 
     ['GET', /^\/v1\/watchlists\/targets$/, async (request, now, _m, url) => {
       await read(request, now);
       const p = single(url, ['type', 'q']);
-      return privateJson(200, await watchTargets(db, p));
+      return privateJson(200, await watchTargets(db, p, { fetchPublic }));
     }],
     // Agent access to watchlists, per API key (browser session only): none, read or write. Default none.
     ['GET', /^\/v1\/watchlists\/agents$/, async (request, now) => privateJson(200, await listAgentAccess(db, await requireSession(request, now)))],

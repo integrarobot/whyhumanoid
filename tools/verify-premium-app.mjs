@@ -327,7 +327,31 @@ for (const session of [null, 'whs_fake']) {
   if (w.localStorage.getItem('wh_report_login_return')) failures.push('reports: consumed return destination remains in storage');
   dom.window.close();
 }
-for (const saved of [{ hash: '#reports', expires: 0 }, { hash: 'https://example.com/', expires: Date.now() + 60000 }]) {
+// WH-EVAL3: the Atlas link into an acceptance-trial draft and the case's acceptance tab survive the email tab; nothing else
+// does (extra parameters, other result shapes, other tabs with a query, expired hints).
+for (const hash of ['#planner/acceptance/res-set-bottle-astra-20261125-success', '#planner/case_fx1234/acceptance?result=res-set-bottle-astra-20261125-success']) {
+  const { w, dom } = app({ url: 'https://test.example/app/#login=whl_fake', loginDestination: { hash, expires: Date.now() + 60000 } });
+  await wait(300);
+  if (w.location.hash !== hash) failures.push(`acceptance: email return loses ${hash} (${w.location.hash})`);
+  if (w.localStorage.getItem('wh_report_login_return')) failures.push('acceptance: consumed return destination remains in storage');
+  dom.window.close();
+}
+{
+  const { w, d, dom } = app({ url: 'https://test.example/app/#planner/acceptance/res-set-bottle-astra-20261125-success' });
+  await wait(300);
+  d.getElementById('email').value = 'a@example.com';
+  d.getElementById('signin-form').dispatchEvent(new w.Event('submit', { cancelable: true }));
+  await wait(100);
+  if (JSON.parse(w.localStorage.getItem('wh_report_login_return') || 'null')?.hash !== '#planner/acceptance/res-set-bottle-astra-20261125-success') failures.push('acceptance: sign-in does not remember the result link');
+  dom.window.close();
+}
+for (const hash of ['#planner/acceptance/res-x?next=https://example.com/', '#planner/acceptance/RES-X', '#planner/acceptance/res-x/extra', '#planner/case_fx1234/acceptance?result=res-x&task=itm_x', '#planner/case_fx1234/acceptance?result=https://example.com/', '#planner/case_fx1234/tasks?result=res-x', '#planner/compare/dep_x?result=res-x']) {
+  const { w, dom } = app({ url: 'https://test.example/app/#login=whl_fake', loginDestination: { hash, expires: Date.now() + 60000 } });
+  await wait(300);
+  if (w.location.hash === hash) failures.push(`acceptance: unexpected return destination accepted: ${hash}`);
+  dom.window.close();
+}
+for (const saved of [{ hash: '#reports', expires: 0 }, { hash: '#planner/acceptance/res-set-bottle-astra-20261125-success', expires: Date.now() - 1 }, { hash: 'https://example.com/', expires: Date.now() + 60000 }]) {
   const { w, dom } = app({ url: 'https://test.example/app/#login=whl_fake', loginDestination: saved });
   await wait(300);
   if (w.location.hash !== '#deployments') failures.push('reports: expired or non-report return destination accepted');

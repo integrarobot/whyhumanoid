@@ -104,7 +104,7 @@ test('CLI and MCP: the same reviewed software profile, with exact-id selection a
 
 // What directories read from tools/list (25 Nov 2026): the seven tools, each with its title and the read-only
 // annotations, the same for visitors and subscribers.
-test('MCP tools/list: eleven read-only tools with their titles and annotations, for visitors and subscribers', async () => {
+test('MCP tools/list: fourteen read-only tools with their titles and annotations, for visitors and subscribers', async () => {
   const expected = {
     list_categories: 'List categories',
     search_catalogue: 'Search the catalogue',
@@ -117,6 +117,9 @@ test('MCP tools/list: eleven read-only tools with their titles and annotations, 
     get_offer: 'Read one commercial offer',
     compare_offers: 'Compare commercial offers',
     offer_changes: 'Commercial offer changes',
+    get_evaluated_configurations: 'Read evaluated configurations',
+    compare_evaluated_results: 'Compare two evaluated results',
+    benchmark_evidence_events: 'Benchmark evidence changes',
   };
   for (const credential of [null, key]) {
     const client = await mcp(credential);

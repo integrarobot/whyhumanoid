@@ -54,7 +54,10 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://localhost:${server.address().port}`;
 ctx.config.allowedOrigins.push(base);
 ctx.config.appUrl = `${base}/`;
-const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base] }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} }, fetchPublic: async () => new Response('not found', { status: 404 }) });
+// Public snapshots served to the Worker (benchmark evidence events); none by default.
+const publicFiles = new Map();
+const fetchPublic = async (path) => (publicFiles.has(path) ? new Response(publicFiles.get(path), { headers: { 'content-type': 'application/json' } }) : new Response('not found', { status: 404 }));
+const browserApp = createApp({ db: ctx.db, config: { ...ctx.config, premiumUrl: `${base}/`, allowedOrigins: [base] }, gateway: ctx.gateway, mailer: ctx.mailer, clock: () => ctx.now(), log: { error() {} }, fetchPublic });
 const call = (method, path, token, body) => browserApp(new Request(`${base}${path}`, { method, headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined }));
 async function mcp(token) {
   const client = new Client({ name: 'watchlists-browser-check', version: '1.0.0' });
@@ -270,6 +273,39 @@ try {
   const html = await free.content();
   check(!html.includes(MARK) && /come with the Deployments data subscription/.test(await panelText(free)), 'public scope: no paid value reaches the browser, and the page says what the subscription adds');
   check(await overflow(free) <= 1, 'public history fits at 390px');
+  // Benchmark evidence rendering (Codex 7491697977): a synthetic sealed milestone with a source-reported percentage, a
+  // documented full-success count and a partial-progress score. The values keep their unit and measure kind.
+  {
+    const { EVENTS_PATH } = await import('../server/src/benchmarks/public.js');
+    const file = JSON.parse(readFileSync(`${root}data/benchmarks/evidence-events.json`, 'utf8'));
+    const obs = (id, metric, kind, value, unit, n) => ({ result_id: id, protocol_id: 'bp-six-easy-tasks', configuration_id: null, measure_kind: kind, fp: null, model: 'Synthetic model', model_configuration: null, track: 'Synthetic task', task_scope: 'synthetic-task', metric, value, unit, n_evals: n, direction: 'higher', comparability_group: 'synthetic-group', result_date: null, date_meaning: null, source_url: 'https://example.com/synthetic-source', source_locator: 'Synthetic table' });
+    const o = [obs('res-synthetic-rate', 'Success', 'success_rate', 65, '%', 900), obs('res-synthetic-count', 'Full successes', 'full_success', 0, 'episodes', 6), obs('res-synthetic-progress', 'Mean progress', 'progress', 21.71, '%', 25)];
+    o.forEach((x, i) => { x.fp = `${'abcdef0123456789'.slice(i, i + 4)}${'0'.repeat(12)}`; file.state.results[x.result_id] = x.fp; });
+    const milestone = { event_id: 'be_00000000000000aa', benchmark_id: 'bm-six-easy-tasks', origin: 'product_update', change_class: 'coverage_expansion', batch: { id: 'synthetic-render', detected_at: new Date(ctx.now() * 1000).toISOString(), atlas_exported_at: null }, first_published_at: null, receipt: null, changes: [{ kind: 'observation_added', ids: o.map((x) => x.result_id) }], observations: o, measured_changes: [], protocol_ids: ['bp-six-easy-tasks'], configuration_ids: [], task_keys: ['bm-six-easy-tasks|synthetic-task'], source_publication_dates: [], summary: 'Observations added: 3.' };
+    file.milestones.push(milestone);
+    publicFiles.set(EVENTS_PATH, JSON.stringify(file));
+    const made = await free.evaluate(async () => (await fetch('/v1/watchlists', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Synthetic benchmark', criteria: [{ type: 'benchmark', value: 'bm-six-easy-tasks' }] }) })).json());
+    const benchId = made.watchlist?.id;
+    check(Boolean(benchId), 'a benchmark list is created');
+    ctx.setNow(ctx.now() + 60);
+    milestone.first_published_at = new Date(ctx.now() * 1000).toISOString();
+    milestone.receipt = { pages_run: '1234567890', commit: 'b'.repeat(40), kind: 'github_pages_publication' };
+    publicFiles.set(EVENTS_PATH, JSON.stringify(file));
+    ctx.setNow(ctx.now() + 60);
+    await go(free, `#watchlists/${benchId}`);
+    await free.waitForTimeout(300);
+    await free.locator('#db-panel details summary', { hasText: 'Observations' }).first().click();
+    check(await free.locator('#db-panel details[open] li', { hasText: '65%' }).first().isVisible(), 'the observations are visible when opened');
+    const t = (await panelText(free)).replace(/\s+/g, ' ');
+    check(/Success: 65% \(n = 900\)/.test(t), 'a source-reported percentage stays a percentage with its n apart');
+    check(!/65 of 900/.test(t), 'a rate is never turned into a completion count');
+    check(/Full successes: 0 of 6 episodes/.test(t), 'a documented full-success count reads "0 of 6 episodes"');
+    check(/Mean progress: 21\.71% \(n = 25; progress score, partial credit; not completion\)/.test(t), 'a progress score says it is partial credit, not completion');
+    check(await overflow(free) <= 1, 'the benchmark item fits at 390px');
+    await shot(free, 'watchlists-benchmark-values-390');
+    await free.evaluate(async (id) => { await fetch(`/v1/watchlists/${id}`, { method: 'DELETE' }); }, benchId);
+    publicFiles.delete(EVENTS_PATH);
+  }
   const freeId = (await free.evaluate(() => location.hash)).split('/')[1];
   await free.click('#wl-del');
   await free.click('#wl-del-box [data-d="yes"]');

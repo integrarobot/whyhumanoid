@@ -105,7 +105,7 @@ export function atlasProblems(catalogue, results, datasets = null) {
     if (!DIRECTIONS.includes(r.direction)) problems.push(`${at}: DIRECTION must be higher or lower`);
     const n = parseValue(r.n_evals);
     if (!n.ok || (n.value !== null && (!Number.isInteger(n.value) || n.value <= 0))) problems.push(`${at}: N_EVALS must be a positive whole number or empty`);
-    if (!(r.display_status in DISPLAY_STATUSES)) problems.push(`${at}: DISPLAY_STATUS "${r.display_status}" is not one of ${Object.keys(DISPLAY_STATUSES).join(', ')}`);
+    if (!Object.hasOwn(DISPLAY_STATUSES, r.display_status ?? "")) problems.push(`${at}: DISPLAY_STATUS "${r.display_status}" is not one of ${Object.keys(DISPLAY_STATUSES).join(', ')}`);
     for (const f of ['result_date', 'checked_at']) if (r[f] && !isDate(r[f])) problems.push(`${at}: ${f.toUpperCase()} must be YYYY-MM-DD`);
     if (r.result_date && !r.date_meaning) problems.push(`${at}: RESULT_DATE without DATE_MEANING`);
     if (!isUrl(r.source_url)) problems.push(`${at}: SOURCE_URL must be an https link`);

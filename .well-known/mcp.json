@@ -209,9 +209,8 @@
         {
           "name": "get_atlas",
           "title": "Read a published atlas",
-          "description": "Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. A published snapshot: deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
+          "description": "Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. A published snapshot: evaluated-configurations (benchmark protocols, evaluated configurations and source contrasts; filters and comparison in get_evaluated_configurations and compare_evaluated_results), benchmark-evidence-events (published changes to benchmark evidence), deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.",
           "inputSchema": {
-            "$schema": "http://json-schema.org/draft-07/schema#",
             "type": "object",
             "properties": {
               "name": {
@@ -228,9 +227,11 @@
                   "deployment-programs",
                   "deployment-data-pilot",
                   "manufacturing",
-                  "commercial-offers"
+                  "commercial-offers",
+                  "evaluated-configurations",
+                  "benchmark-evidence-events"
                 ],
-                "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, software, deployment-programs, deployment-data-pilot, manufacturing, commercial-offers"
+                "description": "Atlas to read: datasets, benchmarks, simulators, reports, integrators, evolution, other-robots, software, deployment-programs, deployment-data-pilot, manufacturing, commercial-offers, evaluated-configurations, benchmark-evidence-events"
               },
               "program": {
                 "description": "deployment-programs only: exact program filter; omit for all reviewed programmes",
@@ -256,10 +257,113 @@
             },
             "required": [
               "name"
-            ]
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
           },
           "annotations": {
             "title": "Read a published atlas",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "execution": {
+            "taskSupport": "forbidden"
+          }
+        },
+        {
+          "name": "get_evaluated_configurations",
+          "title": "Read evaluated configurations",
+          "description": "Benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "benchmark": {
+                "description": "Benchmark id bm-...",
+                "type": "string",
+                "maxLength": 90
+              },
+              "protocol": {
+                "description": "Protocol id bp-...",
+                "type": "string",
+                "maxLength": 90
+              },
+              "configuration": {
+                "description": "Configuration id cfg-...",
+                "type": "string",
+                "maxLength": 90
+              },
+              "result": {
+                "description": "Result id res-...",
+                "type": "string",
+                "maxLength": 130
+              }
+            },
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          },
+          "annotations": {
+            "title": "Read evaluated configurations",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "execution": {
+            "taskSupport": "forbidden"
+          }
+        },
+        {
+          "name": "compare_evaluated_results",
+          "title": "Compare two evaluated results",
+          "description": "Whether two published results may be compared, and on what terms: not_comparable (different protocol, measure, task scope or comparability group, with reasons), comparable_measure_configuration_unknown, source_contrast (a source shows both, but it is not a controlled comparison), comparable_within_scope, or controlled_comparison only when a reviewed single-factor isolation holds and nothing else differs or is unknown. Lists the differing and unknown factors. Never a ranking, a cause the source does not isolate, transfer to another robot or readiness. Progress is not completion; preference is not success. Same as GET /v1/evaluations/compare.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "string",
+                "maxLength": 130,
+                "description": "First result id res-..."
+              },
+              "b": {
+                "type": "string",
+                "maxLength": 130,
+                "description": "Second result id res-..."
+              }
+            },
+            "required": [
+              "a",
+              "b"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          },
+          "annotations": {
+            "title": "Compare two evaluated results",
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "openWorldHint": false
+          },
+          "execution": {
+            "taskSupport": "forbidden"
+          }
+        },
+        {
+          "name": "benchmark_evidence_events",
+          "title": "Benchmark evidence changes",
+          "description": "Published changes to benchmark evidence, newest first: coverage expansion, measured change (same protocol, configuration and task; no cause attributed), correction, revision and withdrawal. Historical baseline milestones are history, never new; a product update counts from its publication receipt (first_published_at). Withdrawn values disappear from earlier milestones. Same as GET /v1/atlases/benchmark-evidence-events.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "benchmark": {
+                "description": "Benchmark id bm-...; omit for all",
+                "type": "string",
+                "maxLength": 90
+              }
+            },
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          },
+          "annotations": {
+            "title": "Benchmark evidence changes",
             "readOnlyHint": true,
             "destructiveHint": false,
             "idempotentHint": true,

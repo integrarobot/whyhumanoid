@@ -32,9 +32,11 @@ import { OfferInputError, COMPARE_SIZE, FIND_LIMIT, CHANGES_LIMIT, compareOffers
 import { MODALITIES, OFFER_STATUS, PARTY_ROLES } from './offers/contract.js';
 import { caseView, readableCase } from './planner/service.js';
 import { registerIntakeTools } from './planner/intake/mcp.js';
+import { registerAcceptanceTools } from './planner/acceptance/mcp.js';
 import { plannerModel } from './planner/routes.js';
 import { agentPlan, planGaps } from './planner/export.js';
 import { registerWatchlistTools } from './watchlists/mcp.js';
+import { CONFIGURATIONS_PATH, EVENTS_PATH, EvaluationInputError, compareEvaluations, queryEvaluations, queryEvents, readEvaluations, readEvidenceEvents } from './benchmarks/public.js';
 
 // Published public snapshots that are not database tables.
 export const ATLASES = Object.freeze({
@@ -50,9 +52,19 @@ export const ATLASES = Object.freeze({
   [DEPLOYMENT_DATA_PILOT_ATLAS.id]: DEPLOYMENT_DATA_PILOT_ATLAS,
   manufacturing: { title: 'Manufacturing capacity, reported output and targets', path: MANUFACTURING_PATH },
   'commercial-offers': { title: 'Commercial offers atlas (purchase, rental, RaaS and robot-delivered services)', path: OFFERS_PATH },
+  'evaluated-configurations': { title: 'Benchmark protocols, evaluated configurations and source contrasts', path: CONFIGURATIONS_PATH },
+  'benchmark-evidence-events': { title: 'Published changes to benchmark evidence', path: EVENTS_PATH },
 });
 
 const text = (value) => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
+// A loader failure is atlas_unavailable; a bad id or filter is its own bounded error, never a partial answer.
+async function evaluationTool(run) {
+  try { return text(await run()); } catch (e) {
+    if (e instanceof EvaluationInputError) return { ...text({ error: e.code, detail: e.detail ?? null }), isError: true };
+    if (e instanceof HttpError) return { ...text({ error: 'atlas_unavailable' }), isError: true };
+    throw e;
+  }
+}
 
 // Input bounds (security CY-02, 1 Dec 2026), applied by the official SDK before any schema validation, for every caller
 // with or without a credential. MAX_TOOL_INPUT_ELEMENTS counts every key and array item of one tool call's arguments,
@@ -160,7 +172,7 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   server.registerTool('get_atlas', {
     ...readOnly('Read a published atlas'),
     description: 'Use deployment-data-pilot to read six reviewed cases, their evidence status, sources and what remains open for each. ' +
-      'A published snapshot: deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.',
+      'A published snapshot: evaluated-configurations (benchmark protocols, evaluated configurations and source contrasts; filters and comparison in get_evaluated_configurations and compare_evaluated_results), benchmark-evidence-events (published changes to benchmark evidence), deployment-programs (reviewed programme-to-case grouping, robot families, attributed operational/commercial/lifecycle markers; optional program, family and phase filters; marker dates are source dates, not assumed start dates; source records are available through get_rows), software (reviewed model/tool profiles with version, requirements, claim kinds, robot relations and sources; optional exact profile id), datasets, benchmarks, simulators, reports (research conclusions), integrators, evolution (the seven charts) other-robots (structured models, cases, providers, links, families and workflows with sources and limitations) commercial-offers (offers, charges, responsibilities and evidence), or manufacturing (company/factory/model-scoped claims: stated capacity, reported production and shipments, cadence and targets). Manufacturing metric and evidence fields distinguish plans from reported results; these are source claims, not independently audited output. Keep original units and dates; never annualise or sum capacities. Public for everyone. Legacy Other Robots rows remain in get_rows.',
     inputSchema: { name: z.enum(Object.keys(ATLASES)).describe(`Atlas to read: ${Object.keys(ATLASES).join(', ')}`), program: z.string().max(80).optional().describe('deployment-programs only: exact program filter; omit for all reviewed programmes'), family: z.string().max(80).optional().describe('deployment-programs only: exact family filter; omit for all reviewed programmes'), phase: z.string().max(80).optional().describe('deployment-programs only: exact phase filter; omit for all reviewed programmes'), profile: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80).optional().describe('software only: exact profile id, e.g. helix-02, openvla, v-jepa-2; omit for all reviewed profiles') },
   }, async ({ name, profile, program, family, phase }) => {
     if ([program,family,phase].some(v=>v!==undefined) && name!=='deployment-programs') return { ...text({ error: 'unsupported_atlas_parameters' }), isError: true };
@@ -187,11 +199,35 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
       try { return text(await readPublicOffers(fetchPublic)); }
       catch { return { ...text({ error: 'atlas_unavailable' }), isError: true }; }
     }
+    if (name === 'evaluated-configurations') return evaluationTool(async () => queryEvaluations(await readEvaluations(fetchPublic), {}));
+    if (name === 'benchmark-evidence-events') return evaluationTool(async () => queryEvents(await readEvidenceEvents(fetchPublic), {}));
     if (!fetchPublic) return text({ error: 'atlas_unavailable' });
     const response = await fetchPublic(ATLASES[name].path);
     if (!response.ok) return text({ error: 'atlas_unavailable', status: response.status });
     return { content: [{ type: 'text', text: await response.text() }] };
   });
+
+  // Evaluated configurations (WH-EVAL3, 7 Dec 2026): the same validated snapshot and service as the HTTP routes.
+  server.registerTool('get_evaluated_configurations', {
+    ...readOnly('Read evaluated configurations'),
+    description: 'Benchmark protocols (with lineage: an adaptation is never its original), the evaluated configurations behind published results (robot/embodiment, hands/grippers, sensors, model/policy, reasoning settings, harness/runtime, tools/controller, adaptation/practice, time budget, model-call budget, task/objects; each with basis source_stated, not_established or not_applicable, its locator and missing reason) and reviewed source contrasts. Run date, source publication date, checked date and product publication are separate. A not_established factor is unknown, never equal and never zero. At most one filter. Public for everyone; same as GET /v1/atlases/evaluated-configurations.',
+    inputSchema: {
+      benchmark: z.string().max(90).optional().describe('Benchmark id bm-...'),
+      protocol: z.string().max(90).optional().describe('Protocol id bp-...'),
+      configuration: z.string().max(90).optional().describe('Configuration id cfg-...'),
+      result: z.string().max(130).optional().describe('Result id res-...'),
+    },
+  }, async (args) => evaluationTool(async () => queryEvaluations(await readEvaluations(fetchPublic), drop(args))));
+  server.registerTool('compare_evaluated_results', {
+    ...readOnly('Compare two evaluated results'),
+    description: 'Whether two published results may be compared, and on what terms: not_comparable (different protocol, measure, task scope or comparability group, with reasons), comparable_measure_configuration_unknown, source_contrast (a source shows both, but it is not a controlled comparison), comparable_within_scope, or controlled_comparison only when a reviewed single-factor isolation holds and nothing else differs or is unknown. Lists the differing and unknown factors. Never a ranking, a cause the source does not isolate, transfer to another robot or readiness. Progress is not completion; preference is not success. Same as GET /v1/evaluations/compare.',
+    inputSchema: { a: z.string().max(130).describe('First result id res-...'), b: z.string().max(130).describe('Second result id res-...') },
+  }, async ({ a, b }) => evaluationTool(async () => compareEvaluations(await readEvaluations(fetchPublic), a, b)));
+  server.registerTool('benchmark_evidence_events', {
+    ...readOnly('Benchmark evidence changes'),
+    description: 'Published changes to benchmark evidence, newest first: coverage expansion, measured change (same protocol, configuration and task; no cause attributed), correction, revision and withdrawal. Historical baseline milestones are history, never new; a product update counts from its publication receipt (first_published_at). Withdrawn values disappear from earlier milestones. Same as GET /v1/atlases/benchmark-evidence-events.',
+    inputSchema: { benchmark: z.string().max(90).optional().describe('Benchmark id bm-...; omit for all') },
+  }, async (args) => evaluationTool(async () => queryEvents(await readEvidenceEvents(fetchPublic), drop(args))));
 
   // Commercial offers (2 Dec 2026): the same deterministic service as /v1/offers, over the validated public snapshot.
   const offerTool = async (run) => {
@@ -296,9 +332,11 @@ export async function handleMcp(request, { db, now, authed, accessOfAccount, pla
   }
 
   // Watchlists (WH-WATCHLISTS-20261207): private list tools only for a connection with explicit watchlist access.
-  await registerWatchlistTools(server, { db, account, now, scope: contentScope ? await contentScope(account) : scope });
+  await registerWatchlistTools(server, { db, account, now, fetchPublic, scope: contentScope ? await contentScope(account) : scope });
 
   await registerIntakeTools(server,{db,config,account,now,cases:granted,model:()=>plannerModel(config),mailer,notify,plannerFileFetch});
+  // WH-EVAL3: acceptance-trial drafts of granted cases (read with planner:read; write tools only with the write scope).
+  await registerAcceptanceTools(server, { db, config, account, now, cases: granted, fetchPublic });
 
   const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true, maxRequestBodySize: MAX_REQUEST_BODY_BYTES });
   await server.connect(transport);

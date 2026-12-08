@@ -38,18 +38,26 @@ A criterion is `{ "type", "value" }`. Values are chosen from `GET /v1/watchlists
 | `sector` | recorded sector | has that sector |
 | `task_category` | recorded task category | has that task category |
 | `country` | recorded deployment country | names that country |
+| `benchmark` | benchmark id `bm-…` | (benchmark evidence milestone) is about that benchmark |
+| `benchmark_protocol` | protocol id `bp-…` | lists that protocol (an adaptation is never its parent: following `bp-robodojo` never matches RoboDojo-RC) |
+| `evaluated_configuration` | configuration id `cfg-…` | lists that configuration |
+| `evaluation_task` | task key `<bm-id>|<task scope>` | lists that benchmark task |
 
-- `match: "any"` (default): at least one criterion matches. `match: "all"`: every criterion matches (each through any record of the same milestone).
+Benchmark criteria (WH-EVAL3, 7 Dec 2026) take their targets only from the published `data/benchmarks/evidence-events.json` catalogue (`server/src/benchmarks/events.js`). They match benchmark evidence milestones only, and Deployments criteria match Deployments milestones only.
+
+- `match: "any"` (default): at least one criterion matches. `match: "all"`: every criterion matches (each through any record of the same milestone). `all` across the two families is refused with 400 `incompatible_criteria` (no milestone is both); a mixed `any` list keeps its Deployments and benchmark items in one review ledger.
 - Refused, never broadened: unknown types (`unsupported_predicate`), regions instead of countries (`unsupported_predicate`), values that do not exist in the current catalogue (`unknown_target`). No substring, name or topical matching; knowing only the maker never matches a robot model; a family-level link is not a model.
 - One milestone matched by several criteria is one item with several `matched_because` reasons. Distinct milestones stay distinct.
 
 ## Coverage
 
-Summaries cover **reviewed milestones of Deployments case histories** (the Deployment Updates tab, `server/src/deployments/history.js`), with the same withholding as every reader: draft, withdrawn and review-held milestones are never served. Every response repeats the coverage and lists `followed_without_history` criteria. Robot, company, component, software, offer, integrator, dataset, benchmark, report and news pages have no versioned change stream yet and are never reported as tracked.
+Summaries cover **reviewed milestones of Deployments case histories** (the Deployment Updates tab, `server/src/deployments/history.js`), with the same withholding as every reader: draft, withdrawn and review-held milestones are never served. Every response repeats the coverage and lists `followed_without_history` criteria. They also cover **published benchmark evidence milestones** (`data/benchmarks/evidence-events.json`, read with the bounded validated reader of `server/src/benchmarks/public.js`): coverage expansion, measured change (same protocol, measure, task, model and recorded configuration factors; ordered only with equal denominators and no unknown factor), correction, revision and withdrawal. Baseline milestones are history. A product-update milestone enters the review ledger only once its batch carries a publication receipt (`node tools/benchmark-events.mjs seal`). Served values follow the current snapshot, so a withdrawn observation or measured change disappears on the next read. If the events file cannot be read, a list with benchmark criteria answers 503 `benchmark_evidence_unavailable` (counts `null`), never "no changes"; Deployments-only lists are unaffected. Robot, company, component, software, offer, integrator, dataset, report and news pages have no versioned change stream yet and are never reported as tracked.
 
 At 7 December 2026 production serves 72 milestones, all `historical_backfill`, and no product-update receipt. A new list therefore shows that history and an honest empty "since your last review" view. No production event is created to test notifications.
 
 ## Items
+
+Benchmark items (`source: "benchmark-evidence-events"`) carry the benchmark, change class and kinds, `what_changed`, the observations as reported (value, unit, denominator, task, model, result date with its stated meaning, source), measured changes with `limits`, `superseded_result_ids`, source publication dates and `first_published_at`, and the evidence note (not replicated; never a ranking, cause, transfer or readiness claim). They are public data and identical for every scope.
 
 Each item: `event_id` (the stable `update_id`), case id, name and permanent `case_url`, change types, a deterministic `what_changed` sentence, `correction` and `regressive` flags, origin, three separate times (source publication dates; product publication time `first_published_at`; event date for full access only), the evidence records with source title, URL, publisher, date and recorded statuses, `before_after.established: false` (a milestone adds evidence; previous values are not invented), `evidence_status` and `matched_because`. Full access adds summary, limitations, previous records, superseded event, correction reason and open questions. Public access says these come with the subscription.
 
@@ -76,6 +84,7 @@ Web app: **Watchlists** in the account navigation (`/app/#watchlists`, one list 
 ## Tests
 
 - `cd server && node --test test/watchlists.test.js` (in `npm test`): schema, grants, ownership, validation, matching, baseline, pagination, signed review tokens and cursors (forged, altered, cross-list, stale snapshot), filter edits, redaction, withholding, CSRF, MCP parity.
+- `cd server && node --test test/watchlists-benchmarks.test.js` (in `npm test`): benchmark targets, baseline and unsealed batches as history, sealing, exact protocol/configuration/task matching without lineage inheritance, mixed lists through one ledger with pagination and stale cursors, `incompatible_criteria`, withdrawal on the next read, unavailable evidence as 503, MCP parity.
 - `node tools/verify-watchlists.mjs [--shots <dir>]` (real browser against a local server with synthetic data; `WH_CHROMIUM=<path>` to use an installed Chromium): create, edit by an agent through MCP, reload, new items, review, read-only and revoked grants, error and empty states, public-scope redaction, delete, keyboard focus, 320, 390 and 1280 px.
 
 ## Release

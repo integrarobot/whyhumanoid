@@ -775,6 +775,8 @@
     // Deployment Planner (2 Dec 2026): #planner, #planner/<case>[/<tab>][?f=overdue|blocked], and the operator's release.
     // A published case's link into the Planner comparison (WH-PD3-20261207): #planner/compare/<deployment_id>.
     if ((m = /^planner\/compare\/(dep_[a-z0-9_]{1,80})$/.exec(h))) return { view: 'planner', id: null, tab: null, compareDep: m[1] };
+    // WH-EVAL3: a published benchmark result's link into an acceptance-trial draft: #planner/acceptance/<result_id>.
+    if ((m = /^planner\/acceptance\/(res-[a-z0-9-]{1,200})$/.exec(h))) return { view: 'planner', id: null, tab: null, acceptanceResult: m[1] };
     if ((m = /^planner(?:\/(case_[A-Za-z0-9_-]{6,64})(?:\/([a-z]+))?)?(?:\?.*)?$/.exec(h))) return { view: 'planner', id: m[1] ?? null, tab: m[2] ?? null };
     if ((m = /^ops\/planner\/(ord_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'opsPlanner', id: m[1] };
     if ((m = /^oauth\/(moa_[A-Za-z0-9_-]+)$/.exec(h))) return { view: 'oauth', id: m[1] };
@@ -1308,7 +1310,8 @@
   // #watchlists: the account's lists and the form to create one. #watchlists/<id>: one list, with its changes since the
   // last explicit review (default) or its history. Choices come from the server's target lists, never typed ids. Reading
   // never marks anything reviewed; only the review button does, with the token of the page on screen.
-  const WL_TYPES = [['company', 'Company'], ['robot', 'Robot model'], ['deployment', 'Deployment case'], ['sector', 'Sector'], ['task_category', 'Task category'], ['country', 'Deployment country']];
+  const WL_TYPES = [['company', 'Company'], ['robot', 'Robot model'], ['deployment', 'Deployment case'], ['sector', 'Sector'], ['task_category', 'Task category'], ['country', 'Deployment country'], ['benchmark', 'Benchmark'], ['benchmark_protocol', 'Benchmark protocol'], ['evaluated_configuration', 'Evaluated configuration'], ['evaluation_task', 'Benchmark task']];
+  const WL_BENCH = new Set(['benchmark', 'benchmark_protocol', 'evaluated_configuration', 'evaluation_task']);
   const WL_TYPE = Object.fromEntries(WL_TYPES);
   const WL_ERR = {
     unsupported_predicate: 'That kind of criterion is not supported. Regions are not accepted: choose countries one by one.',
@@ -1323,6 +1326,8 @@
     watchlist_not_found: 'This watchlist does not exist or belongs to another account.',
     watchlists_unavailable: 'Watchlists are not available right now. Please try again later.',
     identity_index_unavailable: 'Companies and robot models cannot be listed right now. Other kinds of criteria still work.',
+    incompatible_criteria: '“All of these” cannot mix Deployments criteria with benchmark criteria: no single update is both. Choose “Any of these”, or make two lists.',
+    benchmark_evidence_unavailable: 'Benchmark evidence cannot be read right now, so this list shows nothing rather than an incomplete summary. Please try again later.',
   };
   const wlError = (d, fallback) => WL_ERR[d?.error] || fallback;
   const WL = { draft: null };
@@ -1338,7 +1343,7 @@
     const t = claim('Watchlists');
     if (!state.session) {
       loaded();
-      panel.innerHTML = '<h2 id="db-title">Watchlists</h2><p>Sign in to follow companies, robot models, deployment cases, sectors, task categories or countries, and to see what Why Humanoid? has published about them since you last looked.</p><p><button class="btn" type="button" id="wl-signin">Sign in</button></p>';
+      panel.innerHTML = '<h2 id="db-title">Watchlists</h2><p>Sign in to follow companies, robot models, deployment cases, sectors, task categories, countries, benchmarks, protocols, evaluated configurations or benchmark tasks, and to see what Why Humanoid? has published about them since you last looked.</p><p><button class="btn" type="button" id="wl-signin">Sign in</button></p>';
       $('wl-signin').addEventListener('click', () => $('nav-signin')?.click());
       return;
     }
@@ -1349,10 +1354,10 @@
     if (r.status !== 200) { panel.innerHTML = `<h2 id="db-title">Watchlists</h2><p class="db-empty" role="alert">${esc(wlError(r.data, 'Your watchlists could not be loaded. Please try again.'))}</p>`; return; }
     const lists = r.data.watchlists;
     const cov = r.data.coverage;
-    const intro = `<p>Follow the deployment cases you care about. A watchlist shows the reviewed case-history updates Why Humanoid? publishes that match it, with their sources and dates, and keeps track of what you have already reviewed. Your agents can use the same lists if you allow them under <a href="#keys">Agent access</a>.</p>` +
+    const intro = `<p>Follow the deployment cases and benchmark evidence you care about. A watchlist shows the reviewed case-history updates and benchmark evidence changes Why Humanoid? publishes that match it, with their sources and dates, and keeps track of what you have already reviewed. Your agents can use the same lists if you allow them under <a href="#keys">Agent access</a>.</p>` +
       `<details class="wl-cov"><summary>What is covered</summary><p>${esc(cov.tracked)}</p><p>${esc(cov.not_tracked)}</p><p>${esc(cov.scope_note)}</p><p>${esc(r.data.policy.baseline)}</p></details>`;
     const rows = lists.length
-      ? `<ul class="wl-lists">${lists.map((l) => `<li><a class="wl-name" href="#watchlists/${esc(l.id)}">${esc(l.name)}</a><span class="wl-new${l.counts.since_review ? ' on' : ''}">${l.counts.since_review ? `${l.counts.since_review} new` : 'Nothing new'}</span><p class="lbl">${wlCriteriaText(l)}</p><p class="lbl">${l.counts.matched} matching update${l.counts.matched === 1 ? '' : 's'} in history${l.review.reviewed_at ? ` · last reviewed ${esc(day(Date.parse(l.review.reviewed_at) / 1000))}` : ' · not reviewed yet'}</p></li>`).join('')}</ul>`
+      ? `<ul class="wl-lists">${lists.map((l) => `<li><a class="wl-name" href="#watchlists/${esc(l.id)}">${esc(l.name)}</a><span class="wl-new${l.counts.since_review ? ' on' : ''}">${l.counts.unavailable ? 'Not available now' : l.counts.since_review ? `${l.counts.since_review} new` : 'Nothing new'}</span><p class="lbl">${wlCriteriaText(l)}</p><p class="lbl">${l.counts.unavailable ? 'Benchmark evidence cannot be read right now' : `${l.counts.matched} matching update${l.counts.matched === 1 ? '' : 's'} in history`}${l.review.reviewed_at ? ` · last reviewed ${esc(day(Date.parse(l.review.reviewed_at) / 1000))}` : ' · not reviewed yet'}</p></li>`).join('')}</ul>`
       : '<div class="wl-empty"><p><b>You have no watchlists yet.</b> Start with a company, a robot model or a case you want to follow. You can add more criteria later.</p></div>';
     panel.innerHTML = `<h2 id="db-title">Watchlists</h2>${intro}<h3>Your lists <span class="lbl">(${lists.length} of ${r.data.limit})</span></h3>${rows}` +
       (lists.length < r.data.limit ? `<h3 id="wl-new-h">Create a watchlist</h3>${wlForm({ name: '', match: 'any', criteria: [] }, 'create')}` : `<p>${esc(WL_ERR.watchlist_limit_reached)}</p>`);
@@ -1373,7 +1378,7 @@
       `<p class="lbl" id="wl-chosen-h">Following</p><ul class="wl-chosen" id="wl-chosen" aria-labelledby="wl-chosen-h"></ul></fieldset>` +
       `<fieldset class="wl-match"><legend>Match rule</legend>` +
       `<label><input type="radio" name="wl-match" value="any"${draft.match !== 'all' ? ' checked' : ''}> <span>Any of these (at least one matches)</span></label>` +
-      `<label><input type="radio" name="wl-match" value="all"${draft.match === 'all' ? ' checked' : ''}> <span>All of these (every one matches the same update)</span></label></fieldset>` +
+      `<label><input type="radio" name="wl-match" value="all"${draft.match === 'all' ? ' checked' : ''}> <span>All of these (every one matches the same update; Deployments and benchmark criteria cannot be combined this way)</span></label></fieldset>` +
       (mode === 'edit' ? `<p class="lbl">${esc('Changing what a list follows keeps your review point: matching updates published after your last review appear as new; earlier ones stay in history. A new name changes nothing else.')}</p>` : '<p class="lbl">Updates already published become history; only later ones appear as new.</p>') +
       `<div class="row wl-act"><button class="btn" type="submit">${mode === 'create' ? 'Create watchlist' : 'Save changes'}</button>${mode === 'edit' ? ' <button class="btn ghost" type="button" id="wl-cancel">Cancel</button>' : ''}</div>` +
       `<p id="wl-form-msg" role="status"></p></form>`;
@@ -1401,7 +1406,7 @@
     const hits = r.data.targets;
     box.innerHTML = hits.length
       ? hits.map((h) => `<li><button type="button" class="wl-add" data-v="${esc(h.id)}" data-l="${esc(h.name)}"${chosen.has(`${type}|${h.id}`) ? ' disabled aria-disabled="true"' : ''}>${esc(h.name)}${chosen.has(`${type}|${h.id}`) ? ' <span class="lbl">(added)</span>' : ''}</button></li>`).join('') + (r.data.total > hits.length ? `<li class="lbl">${r.data.total - hits.length} more: type to narrow the list.</li>` : '')
-      : `<li class="lbl">No ${esc(WL_TYPE[type].toLowerCase())} matches${q ? ` “${esc(q)}”` : ''} in the published Deployments data.</li>`;
+      : `<li class="lbl">No ${esc(WL_TYPE[type].toLowerCase())} matches${q ? ` “${esc(q)}”` : ''} in the published ${WL_BENCH.has(type) ? 'benchmark evidence' : 'Deployments data'}.</li>`;
     box.querySelectorAll('.wl-add').forEach((b) => b.addEventListener('click', () => {
       if (WL.draft.criteria.length >= 25) { $('wl-form-msg').textContent = WL_ERR.invalid_criteria; return; }
       WL.draft.criteria.push({ type, value: b.dataset.v, label: b.dataset.l });
@@ -1472,7 +1477,8 @@
       $('wl-name').focus();
       return;
     }
-    const tabs = `<div class="wl-tabs" role="group" aria-label="Which changes to show"><button type="button" class="btn${view === 'since_review' ? '' : ' ghost'}" data-view="since_review" aria-pressed="${view === 'since_review'}">New since your last review (${list.counts.since_review})</button><button type="button" class="btn${view === 'history' ? '' : ' ghost'}" data-view="history" aria-pressed="${view === 'history'}">History (${list.counts.matched})</button></div>`;
+    const n = (x) => (x === null || x === undefined ? '?' : x);
+    const tabs = `<div class="wl-tabs" role="group" aria-label="Which changes to show"><button type="button" class="btn${view === 'since_review' ? '' : ' ghost'}" data-view="since_review" aria-pressed="${view === 'since_review'}">New since your last review (${n(list.counts.since_review)})</button><button type="button" class="btn${view === 'history' ? '' : ' ghost'}" data-view="history" aria-pressed="${view === 'history'}">History (${n(list.counts.matched)})</button></div>`;
     let body = '';
     if (c.status !== 200) body = `<p class="db-empty" role="alert">${esc(wlError(c.data, 'The changes could not be loaded. Please try again.'))}</p>`;
     else {
@@ -1536,7 +1542,39 @@
     return Number.isNaN(t) ? s : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   }
 
+  // A benchmark evidence change (public data): what changed, observations as reported, measured changes with limits.
+  function wlBenchItem(i) {
+    const flags = [i.new_since_review ? '<span class="wl-flag new">New</span>' : '', i.correction ? '<span class="wl-flag">Correction</span>' : '', i.regressive ? '<span class="wl-flag warn">Evidence withdrawn</span>' : '', i.window_match === 'partial' ? '<span class="wl-flag">Partly in the date window</span>' : ''].join('');
+    const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
+    const pub = i.origin === 'historical_backfill' ? 'Published before change tracking began (history, not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
+    const why = i.matched_because.map((m) => `${esc(WL_TYPE[m.type] || m.type)}: ${esc(m.label || m.value)}`).join('; ');
+    // Values keep the source's unit and measure kind: a percentage stays a percentage (its n is shown apart, never turned
+    // into a count); "x of n" only for a documented full-success count; progress and preference say what they are not.
+    const amount = (v, unit) => (unit === '%' ? `${v}%` : `${v}${unit ? ` ${unit}` : ''}`);
+    const KIND_NOTE = { progress: 'progress score, partial credit; not completion', preference_rating: 'preference rating; not success', mean_score: 'mean score with partial credit' };
+    const val = (o) => {
+      if (o.value === null) return 'not reported';
+      const count = o.measure_kind === 'full_success' && o.unit !== '%' && Number.isInteger(o.n_evals);
+      const main = count ? `${o.value} of ${o.n_evals}${o.unit ? ` ${o.unit}` : ''}` : amount(o.value, o.unit);
+      const extra = [!count && o.n_evals ? `n = ${o.n_evals}` : '', KIND_NOTE[o.measure_kind] || ''].filter(Boolean).join('; ');
+      return extra ? `${main} (${extra})` : main;
+    };
+    const point = (x) => `${amount(x.value, x.unit)}${x.n_evals ? ` (n = ${x.n_evals})` : ''}`;
+    const obs = i.observations.map((o) => `<li>${esc(o.model)}${o.model_configuration ? ` (${esc(o.model_configuration)})` : ''} · ${esc(o.task_scope || o.track || '')} · ${esc(o.metric)}: <b>${esc(val(o))}</b> ${o.source_url ? link(o.source_url, 'source') : ''}${o.result_date ? ` <span class="lbl">${esc(wlDate(o.result_date))}${o.date_meaning ? `, ${esc(o.date_meaning)}` : ''}</span>` : ''}</li>`).join('');
+    const mv = { improved: 'better in the source’s stated direction', declined: 'worse in the source’s stated direction', unchanged: 'unchanged', not_ordered: 'not ordered' };
+    const measured = i.measured_changes.map((m) => `<li>${esc(point(m.before))} → ${esc(point(m.after))}: ${esc(mv[m.movement] || m.movement)}${m.limits?.length ? ` <span class="lbl">${esc(m.limits.join(' '))}</span>` : ''}</li>`).join('');
+    return `<li class="wl-item"><h4 tabindex="-1">${esc(i.benchmark_name)}</h4><p class="wl-flags">${flags}<span class="wl-flag">${esc(i.change_class.label)}</span></p>` +
+      `<p>${esc(i.what_changed)}</p>` +
+      (measured ? `<p>Measured within one protocol, configuration and task (no cause attributed):</p><ul class="ord-list">${measured}</ul>` : '') +
+      `<p class="lbl">Source publication ${esc(src)} · ${pub}</p>` +
+      `<p class="lbl">Matched because: ${why}</p>` +
+      (obs ? `<details><summary>Observations (${i.observations.length})</summary><ul class="ord-list">${obs}</ul></details>` : '') +
+      (i.superseded_result_ids?.length ? `<p class="lbl">${i.superseded_result_ids.length} observation${i.superseded_result_ids.length === 1 ? ' was' : 's were'} later revised or withdrawn and ${i.superseded_result_ids.length === 1 ? 'is' : 'are'} no longer shown.</p>` : '') +
+      `<p class="lbl">${esc(i.evidence_status)}</p><p>${link(i.benchmark_url, 'Robotics Evaluation Atlas')}</p></li>`;
+  }
+
   function wlItem(i) {
+    if (i.source === 'benchmark-evidence-events') return wlBenchItem(i);
     const flags = [i.new_since_review ? '<span class="wl-flag new">New</span>' : '', i.correction ? '<span class="wl-flag">Correction</span>' : '', i.regressive ? '<span class="wl-flag warn">Pause or closure reported</span>' : '', i.window_match === 'partial' ? '<span class="wl-flag">Partly in the date window</span>' : ''].join('');
     const src = i.dates.source_publication_dates?.length ? i.dates.source_publication_dates.map(wlDate).join(', ') : 'not stated';
     const pub = i.origin === 'historical_backfill' ? 'Part of the reviewed case history (not a new event)' : i.dates.first_published_at ? `Published on Why Humanoid? ${esc(wlDate(i.dates.first_published_at))}` : 'Not yet published';
@@ -1750,11 +1788,12 @@
   const plCase = (id) => { if (!PLC.has(id)) PLC.set(id, { queue: Promise.resolve(), revision: null, conflict: false, failed: new Map(), pending: 0, seq: 0 }); return PLC.get(id); };
   const plActive = (id) => PL.id === id && PL.view?.case?.id === id;
   const plBusy = () => [...PL.timers.keys()].some((k) => !k.startsWith('ui:')) || [...PLC.values()].some((c) => c.pending > 0 || c.failed.size > 0);
-  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['physics', 'Physical simulation'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['suppliers', 'Suppliers and tests'], ['pilot', 'Pilot and decisions'], ['history', 'History'], ['export', 'Export and agents']];
-  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'export', 'evidence', 'physics', 'suppliers']);
+  const PL_TABS = [['overview', 'Overview'], ['context', 'Context'], ['tasks', 'Tasks'], ['requirements', 'Requirements'], ['evidence', 'Operation evidence'], ['physics', 'Physical simulation'], ['diagnostic', 'Diagnostic'], ['plan', 'Plan'], ['options', 'Options and costs'], ['suppliers', 'Suppliers and tests'], ['pilot', 'Pilot and decisions'], ['acceptance', 'Acceptance trials'], ['history', 'History'], ['export', 'Export and agents']];
+  const PL_ENTITLED = new Set(['plan', 'options', 'pilot', 'acceptance', 'export', 'evidence', 'physics', 'suppliers']);
   // Section icons (outline, decorative: the text label always shows).
   const plIco = (d) => `<svg class="pl-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
   const PL_ICONS = {
+    acceptance: plIco('<path d="M9 3h6v4H9z"/><path d="M6 5h3M15 5h3v16H6V5"/><path d="M9 13l2 2 4-4"/>'),
     physics: plIco('<path d="M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/>'),
     evidence: plIco('<rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-3v10l-4-3"/>'),
     overview: plIco('<path d="M3 14a9 9 0 0 1 18 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.5"/><path d="M5 19h14"/>'),
@@ -1782,6 +1821,7 @@
     diagnostic: { lead: 'Request the Robot integration diagnostic from this case: it is built from your context, tasks and requirements, with no second form. We first check that the information is sufficient and may ask questions here. Once approved and paid, the scope is fixed, and you receive a private PDF together with this plan, populated from the same professional analysis.', prompts: ['Review “What will be sent” before submitting.', 'Answer our questions in this section, then submit again.'] },
     plan: { lead: 'The work that moves the project forward: actions with an owner, a due date, a status and a priority, and dated milestones. Use the list for detail, the board to move work between states and the timeline to see what is coming.', prompts: ['Give every action a responsible role and a date.', 'When an action is blocked, say what it is waiting for.', 'Filter overdue or blocked work before each review.'] },
     options: { lead: 'The approaches you are weighing, the assumptions behind them and simple cost scenarios. Options are not ranked or scored; each cost value states what it covers, its basis and its date. Scenarios use the shared economics calculator and show a result only when its inputs are known.', prompts: ['Keep internal budget assumptions apart from supplier quotes.', 'Leave unknown throughput or support time unknown: a result that needs them stays not estimable.', 'Hours released are capacity, not cash, unless you say how they become cash.'] },
+    acceptance: { lead: 'Draft how you will run your own acceptance trial for a task, starting from a published benchmark result. The reference is frozen and checked against the published Atlas each time you open it; your thresholds, conditions and notes are yours. A draft never accepts or validates the task, and a benchmark result does not transfer to your robot or site.', prompts: ['Write the threshold your team will accept, in your own units.', 'Record how your site, objects and conditions differ from the source.', 'Progress is not completion, and preference is not success.'] },
     pilot: { lead: 'The first pilot, defined before it starts: its scope, what you will measure, provisional targets, acceptance, review and stop criteria, and the next decisions. During the pilot, record progress as your team reports it, and log each decision with its date and rationale.', prompts: ['Agree the stop criteria before the pilot starts.', 'Record measured results only once they are measured.'] },
     compare: { lead: 'Compare one task, and the option you are considering, with a published deployment: what is similar, what differs and what is not known, each with its source. There is no score: a published case never validates a requirement of your project.', prompts: ['Pick the task and the option, then the published case.', 'Record your own assessment of each dimension; it is attributed to you.', 'Turn a gap into an open question or a pilot test only when you confirm it.'] },
     history: { lead: 'Every dated change to this case and who made it. The professional diagnosis stays exactly as it was delivered: compare it with your current plan at any time. Your edits are working changes; they are not reviewed by us and do not start a new review.', prompts: ['Read the delivered diagnosis, or download its PDF.', 'Compare it with the current plan before a steering meeting.'] },
@@ -2793,7 +2833,7 @@
   }
 
   // The applicability comparison of one task (and option) with one published case. A tab of the case, not in the nav.
-  function pdQuery() { const q = new URLSearchParams((location.hash.split('?')[1] || '')); return { task: q.get('task') || '', option: q.get('option') || '', dep: q.get('dep') || '' }; }
+  function pdQuery() { const q = new URLSearchParams((location.hash.split('?')[1] || '')); return { task: q.get('task') || '', option: q.get('option') || '', dep: q.get('dep') || '', result: q.get('result') || '' }; }
   async function plCompareTabHtml() {
     const q = pdQuery();
     const tasks = plItems('task'), options = plItems('option');
@@ -2869,6 +2909,115 @@
     loaded();
     const cases = r.status === 200 ? r.data.cases.filter((c) => !c.archived) : [];
     $('db-panel').innerHTML = `<h2 id="db-title">Compare ${esc(dep)} with your project</h2><p>Choose the case and then the task (and option) to compare. The comparison lists similarities, differences and unknowns with their sources; it has no score and validates nothing.</p>${cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><a href="#planner/${esc(c.id)}/compare?dep=${encodeURIComponent(dep)}">${esc(c.name)}</a></li>`).join('')}</ul>` : '<p class="db-empty">No open case yet. <a href="#planner">Create one</a>, describe the task, then come back to this case.</p>'}`;
+  }
+  // ---- Acceptance-trial drafts (WH-EVAL3) ------------------------------------------------------------------------------
+  // A private draft per task, from a published benchmark result. The server resolves and freezes the reference; the
+  // owner's fields (threshold, conditions, notes) are never filled from the source. Nothing here accepts a task.
+  const PAT_STATUS = { unchanged: 'Reference unchanged', changed: 'Published result changed', withdrawn: 'Result withdrawn', unavailable: 'Evidence unavailable now' };
+  const PAT_ERR = { acceptance_trial_exists: 'This task already has a draft. Edit it below.', result_not_found: 'No published evaluated-configuration result has this identifier.', task_not_found: 'Choose one of this case\'s tasks.', benchmark_evidence_unavailable: 'The published evidence cannot be read right now, so nothing was saved. Try again later.', acceptance_trials_unavailable: 'Acceptance-trial drafts are not available yet.', revision_conflict: 'The case changed meanwhile. It has been reloaded; check and save again.', invalid_data: 'Check these values:', task_removed: 'The task of this draft was removed: the draft can be read, exported or removed, but no longer edited.', planner_entitlement_required: 'Acceptance-trial drafts open with an active Planner.' };
+  const patAmount = (v, unit) => (v === null || v === undefined ? 'not reported' : unit === '%' ? `${v}%` : `${v}${unit ? ' ' + unit : ''}`);
+  function patValue(ref) {
+    const count = ref.measure_kind === 'full_success' && ref.unit !== '%' && Number.isInteger(ref.n_evals);
+    const main = count ? `${ref.value} of ${ref.n_evals}${ref.unit ? ' ' + ref.unit : ''}` : patAmount(ref.value, ref.unit);
+    return `${main}${!count && ref.n_evals ? ` (n = ${ref.n_evals})` : ''}`;
+  }
+  async function patTabHtml() {
+    const q = pdQuery();
+    const r = await api(`/v1/planner/cases/${PL.id}/acceptance-trials`);
+    if (r.status !== 200) return `<p class="q-err">${esc(PAT_ERR[r.data.error] || 'The drafts could not be loaded. Reload to try again.')}</p>`;
+    PL.pat = r.data;
+    const used = new Set(r.data.trials.map((t) => t.task_item_id));
+    const free = plItems('task').filter((t) => !used.has(t.id));
+    const start = `<form id="pat-new" class="pl-form pl-grid2"><label>Task <select name="task" required>${pdOpts(free.map((t) => [t.id, plTitle(t)]), q.task, 'Choose a task')}</select></label><label>Published result <input name="result" type="text" maxlength="210" required pattern="res-[a-z0-9-]{1,200}" placeholder="res-…" value="${esc(q.result || '')}"></label><div class="row"><button class="btn" type="submit">Start a draft</button></div></form>${plItems('task').length ? '' : `<p><a href="${plUrl('tasks')}">Add a task first</a>.</p>`}<p class="lbl">Result identifiers are on the <a href="https://whyhumanoid.com/benchmarks/">Robotics Evaluation Atlas</a> result pages (“Plan an acceptance trial”). One draft per task.</p>`;
+    const cards = r.data.trials.map((t) => {
+      const ref = t.evidence.reference;
+      const d = t.data;
+      const th = d.threshold || {};
+      const status = `<p><span class="state${t.evidence.status === 'unchanged' ? '' : ' warn'}">${esc(PAT_STATUS[t.evidence.status] || t.evidence.status)}</span> <span class="lbl">${esc(t.evidence.note)}${t.evidence.differences?.length ? ` Changed: ${esc(t.evidence.differences.map((x) => human(x.replace(/\./g, ' '))).join(', '))}.` : ''}</span></p>`;
+      const sugg = t.suggestions.map((x) => `<li><b>${esc(human(x.field))}</b>: ${esc(typeof x.value === 'object' ? [x.value.stated?.length ? 'stated: ' + x.value.stated.join('; ') : '', x.value.not_established?.length ? 'not established: ' + x.value.not_established.map(human).join(', ') : ''].filter(Boolean).join(' · ') : String(x.value))} <span class="lbl">From ${esc(x.provenance.result_id)} (${esc(x.provenance.fields.join(', '))}). ${esc(x.note)}</span></li>`).join('');
+      const ro = t.editable === false;
+      const dis = ro ? ' disabled' : '';
+      const fieldHtml = (g) => {
+        const v = d[g.id];
+        const lbl = `<span class="lbl">${esc(g.label)}</span><span class="pat-prompt">${esc(g.prompt)}</span>`;
+        if (g.kind === 'text') return `<label>${lbl}${g.max > 300 ? `<textarea name="${g.id}" maxlength="${g.max}" rows="3"${dis}>${esc(v || '')}</textarea>` : `<input name="${g.id}" type="text" maxlength="${g.max}" value="${esc(v || '')}"${dis}>`}</label>`;
+        if (g.kind === 'count') return `<label>${lbl}<input name="${g.id}" type="number" min="1" max="1000000" step="1" value="${v ?? ''}"${dis}></label>`;
+        if (g.kind === 'duration') return `<fieldset class="pl-grid2"><legend>${lbl}</legend><label><span class="lbl">Value</span><input name="target_time_value" type="number" min="0" step="any" value="${v?.value ?? ''}"${dis}></label><label><span class="lbl">Unit</span><select name="target_time_unit"${dis}>${pdOpts([['seconds', 'Seconds'], ['minutes', 'Minutes'], ['hours', 'Hours']], v?.unit, 'Not set')}</select></label></fieldset>`;
+        if (g.kind === 'threshold') return `<fieldset class="pl-grid2"><legend>${lbl}</legend><label><span class="lbl">Comparator</span><select name="comparator"${dis}>${pdOpts([['at_least', 'At least'], ['at_most', 'At most']], th.comparator, 'Not set')}</select></label><label><span class="lbl">Value</span><input name="value" type="number" step="any" value="${th.value ?? ''}"${dis}></label><label><span class="lbl">Unit</span><input name="unit" type="text" maxlength="40" value="${esc(th.unit || '')}"${dis}></label></fieldset>`;
+        return '';
+      };
+      const task = t.task || {};
+      const taskWarn = task.status === 'removed'
+        ? `<p class="notice error"><b>Task removed.</b> ${esc(task.note)}</p>`
+        : task.status === 'changed'
+          ? `<div class="notice"><p><b>Task changed since this draft was planned.</b> ${esc(task.note)}${task.current_title && task.current_title !== t.task_title ? ` Now: “${esc(task.current_title)}”.` : ''}${task.differences?.length ? ` Changed: ${esc(task.differences.map(human).join(', '))}.` : ''}</p><p><button class="btn ghost" type="button" data-pat-ack="${esc(t.id)}">I have reviewed this draft against the task as it is now</button></p></div>`
+          : '';
+      const open = t.open_fields?.length ? `<p class="lbl">Still open: ${esc(t.open_fields.map((k) => (PL.pat.fields.find((g) => g.id === k) || { label: human(k) }).label).join(', '))}. A complete plan is still not an acceptance.</p>` : '<p class="lbl">Every plan field has an entry. Still a draft: nothing is accepted.</p>';
+      return `<li class="panel pat" data-pat="${esc(t.id)}"><h4>${esc(t.task_title || 'Task not recorded')}${d.title ? ` · ${esc(d.title)}` : ''}</h4>
+        <p><span class="state">Draft</span> <span class="lbl">${esc(t.acceptance.note)}</span></p>
+        ${taskWarn}
+        <h5>Reference from the published Atlas</h5>
+        <p>${esc(ref.protocol)} · ${esc(ref.model)}${ref.model_configuration ? ` (${esc(ref.model_configuration)})` : ''} · ${esc(ref.task_scope || ref.task || '')}<br>${esc(ref.metric)}: <b>${esc(patValue(ref))}</b> <span class="lbl">${esc(human(ref.measure_kind || ''))}</span> · <a href="${esc(ref.source_url)}" target="_blank" rel="noopener noreferrer">Source</a> <span class="lbl">${esc(ref.source_locator || '')}</span></p>
+        ${status}
+        <details><summary>Suggested starting points (${t.suggestions.length})</summary><ul>${sugg}</ul><p class="rel-note">Suggestions describe how the source measured. None is a threshold or a recommendation.</p></details>
+        ${open}
+        <form class="pl-form pat-form" data-pat-form="${esc(t.id)}">
+          ${PL.pat.fields.map(fieldHtml).join('')}
+          <div class="row">${ro ? '' : '<button class="btn" type="submit">Save draft</button> '}<button class="btn ghost" type="button" data-pat-del="${esc(t.id)}">Remove draft</button></div>
+          <p class="lbl" role="status" aria-live="polite" data-pat-msg></p>
+        </form></li>`;
+    }).join('');
+    return `<h3>Acceptance-trial drafts</h3>${start}${r.data.evidence === 'unavailable' ? '<p class="notice">The published evidence cannot be read right now: reference statuses are unknown, not unchanged.</p>' : ''}${cards ? `<ul class="pl-cases">${cards}</ul><p><button class="btn ghost" type="button" id="pat-export">Download the drafts (JSON)</button></p>` : '<p class="db-empty">No draft yet.</p>'}`;
+  }
+  function patWire(panel, caseId) {
+    const reload = async (focusSel) => { const g = plGuard(caseId); await plLoad(caseId, g); if (!plActive(caseId)) return; delete $('db-panel').dataset.where; await plRenderTab(); if (focusSel) document.querySelector(focusSel)?.focus(); };
+    $('pat-new')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const result = f.elements.result.value.trim();
+      if (!/^res-[a-z0-9-]{1,200}$/.test(result)) { notice('Enter a published result identifier: it begins with res- and is shown on each Atlas result page.', true); return; }
+      f.querySelector('button').disabled = true;
+      const r = await api(`/v1/planner/cases/${caseId}/acceptance-trials`, { method: 'POST', body: { revision: PL.view.case.revision, task_item_id: f.elements.task.value, result_id: result } });
+      f.querySelector('button').disabled = false;
+      if (r.status === 201) { notice('Draft started. The reference is frozen; your fields are empty until you fill them.'); setHash(plUrl('acceptance').slice(1), false); await reload(`[data-pat="${r.data.trial.id}"] input[name=title]`); return; }
+      notice(PAT_ERR[r.data.error] || 'The draft could not be started.', true);
+      if (r.status === 409 && r.data.error === 'revision_conflict') await reload();
+    });
+    panel.querySelectorAll('[data-pat-form]').forEach((form) => form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const el = form.elements, num = (v) => (v === '' ? null : Number(v));
+      const data = {};
+      for (const g of PL.pat.fields) {
+        if (g.kind === 'text') data[g.id] = el[g.id].value.trim();
+        else if (g.kind === 'count') data[g.id] = num(el[g.id].value);
+        else if (g.kind === 'duration') { const value = num(el.target_time_value.value), unit = el.target_time_unit.value || null; data[g.id] = value !== null || unit ? { value, unit } : null; }
+        else if (g.kind === 'threshold') { const comparator = el.comparator.value || null, value = num(el.value.value), unit = el.unit.value.trim() || null; data[g.id] = comparator || value !== null || unit ? { comparator, value, unit } : null; }
+      }
+      const msg = form.querySelector('[data-pat-msg]');
+      const r = await api(`/v1/planner/cases/${caseId}/acceptance-trials/${form.dataset.patForm}`, { method: 'POST', body: { revision: PL.view.case.revision, data } });
+      if (r.status === 200) { await reload(`[data-pat-form="${form.dataset.patForm}"] button[type=submit]`); const m = document.querySelector(`[data-pat-form="${form.dataset.patForm}"] [data-pat-msg]`); if (m) m.textContent = 'Saved. Still a draft: nothing is accepted.'; return; }
+      msg.textContent = (PAT_ERR[r.data.error] || 'Not saved.') + (r.data.problems ? ' ' + r.data.problems.map((p) => human(p.field)).join(', ') : '');
+      if (r.data.error === 'revision_conflict') await reload();
+    }));
+    panel.querySelectorAll('[data-pat-ack]').forEach((b) => b.addEventListener('click', async () => {
+      const r = await api(`/v1/planner/cases/${caseId}/acceptance-trials/${b.dataset.patAck}`, { method: 'POST', body: { revision: PL.view.case.revision, acknowledge_task_change: true } });
+      if (r.status === 200) { notice('Recorded: the draft now refers to the task as it is now.'); await reload(`[data-pat="${b.dataset.patAck}"] h4`); }
+      else { notice(PAT_ERR[r.data.error] || 'Not recorded.', true); if (r.data.error === 'revision_conflict') await reload(); }
+    }));
+    panel.querySelectorAll('[data-pat-del]').forEach((b) => b.addEventListener('click', async () => {
+      if (!confirm('Remove this acceptance-trial draft? The task and its other records stay.')) return;
+      const r = await api(`/v1/planner/cases/${caseId}/acceptance-trials/${b.dataset.patDel}/delete`, { method: 'POST', body: { revision: PL.view.case.revision } });
+      if (r.status === 200) await reload('#pat-new select'); else notice(PAT_ERR[r.data.error] || 'Not removed.', true);
+    }));
+    $('pat-export')?.addEventListener('click', () => plDownload(`/v1/planner/cases/${caseId}/acceptance-trials.json`, 'acceptance-trial-drafts.json'));
+  }
+  // #planner/acceptance/<result>: the link from an Atlas result. Choose a case; nothing is created until you start a draft.
+  async function patChooser(result, t) {
+    const r = await api('/v1/planner/cases');
+    if (stale(t)) return;
+    loaded();
+    const cases = r.status === 200 ? r.data.cases.filter((c) => !c.archived) : [];
+    $('db-panel').innerHTML = `<h2 id="db-title">Plan an acceptance trial from ${esc(result)}</h2><p>Choose the case, then the task. The draft keeps a frozen reference to this published result and checks it each time you open it. Your threshold and conditions are your own; nothing accepts or validates the task.</p>${cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><a href="#planner/${esc(c.id)}/acceptance?result=${encodeURIComponent(result)}">${esc(c.name)}</a>${c.planner === 'active' ? '' : ' <span class="lbl">Drafts open with an active Planner</span>'}</li>`).join('')}</ul>` : '<p class="db-empty">No open case yet. <a href="#planner">Create one</a>, describe the task, then come back to this result.</p>'}`;
   }
   const PD_RETURN = 'wh-pd3-compare';
   const pdStore = (v) => { try { if (v) sessionStorage.setItem(PD_RETURN, v); else sessionStorage.removeItem(PD_RETURN); } catch { /* storage unavailable: the link still works after sign-in */ } };
@@ -3453,10 +3602,11 @@
     const panel = $('db-panel');
     mark('planner');
     const t = claim('Deployment Planner');
-    if (!state.session) { if (r.compareDep) pdStore(r.compareDep); loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2>' + (r.compareDep ? `<p>Sign in with your email to compare <b>${esc(r.compareDep)}</b> with one of your projects. No subscription is needed; the comparison uses the evidence your access allows. After signing in, you return here.</p>` : '') + '<p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
+    if (!state.session) { if (r.compareDep) pdStore(r.compareDep); loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2>' + (r.acceptanceResult ? `<p>Sign in with your email to plan an acceptance trial from the published result <b>${esc(r.acceptanceResult)}</b> in one of your projects. Drafts open with an active Planner.</p>` : '') + (r.compareDep ? `<p>Sign in with your email to compare <b>${esc(r.compareDep)}</b> with one of your projects. No subscription is needed; the comparison uses the evidence your access allows. After signing in, you return here.</p>` : '') + '<p>Lead a robot deployment for your company or a client in a private workspace: context, tasks, requirements, actions, options, costs and a first pilot. Sign in with your email to start; no subscription is needed.</p><p><a href="https://whyhumanoid.com/deployment-planner/">How the Planner works</a></p>'; return; }
     if (!(await plModel())) { loaded(); panel.innerHTML = '<h2 id="db-title">Deployment Planner</h2><p class="db-empty">The Planner could not be loaded. Reload the page to try again.</p>'; return; }
     if (stale(t)) return;
     if (r.compareDep) { pdStore(null); return plCompareChooser(r.compareDep, t); }
+    if (r.acceptanceResult) return patChooser(r.acceptanceResult, t);
     if (!r.id && pdStored()) { const dep = pdStored(); pdStore(null); setHash(`planner/compare/${dep}`, false); return plCompareChooser(dep, t); }
     if (!r.id) return plShowList(t);
     // Every view of a case is drawn from the server's current state (render has already sent and awaited every pending
@@ -3496,7 +3646,7 @@
     const nav = `<nav class="pl-tabs" aria-label="Case sections">${PL_TABS.filter(([k]) => (k !== 'evidence' || PL.model.operation_evidence_enabled) && (k !== 'physics' || PL.model.physical_simulation_enabled) && (k !== 'suppliers' || PL.model.procurement_enabled)).map(([k, l]) => `<a href="${plUrl(k)}"${k === tab ? ' aria-current="page"' : ''}>${PL_ICONS[k]}<span>${esc(l)}</span></a>`).join('')}</nav>`;
     const head = `<p class="lbl"><a href="#planner">Your cases</a> / ${esc(c.name)}</p><div class="db-panel-head"><div><h2 id="db-title">${esc(c.name)}</h2><p><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${open ? (v.planner.source === 'internal' ? 'Planner open · internal access' : 'Planner open') : v.planner.status === 'pending' ? 'Diagnostic paid · the plan opens at delivery' : 'Free workspace'}${c.archived ? ' · archived' : ''} · revision ${c.revision}</span></p>${PL.model.agent_intake_enabled ? '<button class="btn ghost" type="button" id="pl-refresh-agent">Refresh saved project</button>' : ''}</div></div>${nav}`;
     const guide = PL_GUIDE[tab] || PL_GUIDE.overview;
-    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc(tab === 'compare' ? 'Compare with a published deployment' : (PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence', 'physics', 'suppliers', 'compare'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
+    const sec = `<div class="pl-sec">${PL_ICONS[tab] || ''}<div><h3 class="pl-sec-h">${esc(tab === 'compare' ? 'Compare with a published deployment' : (PL_TABS.find(([k]) => k === tab) || [, 'Overview'])[1])}</h3><p class="pl-sec-p">${esc(guide.lead)}</p><div id="pl-asst-slot"></div>${guide.prompts?.length ? `<ul class="pl-sec-l">${guide.prompts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${['evidence', 'physics', 'suppliers', 'compare', 'acceptance'].includes(tab) ? '' : '<button type="button" class="pl-ex-jump pl-ex-to" data-ex-jump="ex">See the example</button>'}</div></div>`;
     const save = `<p id="pl-save" class="lbl pl-save${PL.saveText?.[1] ? ' bad' : ''}" role="status" aria-live="polite">${esc(PL.saveText?.[0] || '')}</p>`;
     const flags = v.review.length ? `<div class="notice" role="note">${v.review.map((f) => `<p>${esc(f.message)}</p>`).join('')}</div>` : '';
     let body;
@@ -3514,6 +3664,7 @@
     else if (tab === 'history') body = plHistoryHtml();
     else if (tab === 'export') body = plExportHtml();
     else if (tab === 'compare') body = await plCompareTabHtml();
+    else if (tab === 'acceptance') body = await patTabHtml();
     else body = plOverviewHtml();
     // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
@@ -3525,7 +3676,7 @@
     // controls: compact and closed until opened, so help is found on the first screen of the step, even on a phone.
     // Reading and keyboard order are that same order; the assistant is the same element across redraws.
     phStop();
-    $('db-panel').innerHTML = head + `<div class="pl-split${tab === 'suppliers' ? ' pl-wide' : ''}"><div class="pl-guide">${sec}</div>${['evidence', 'physics', 'suppliers', 'compare'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
+    $('db-panel').innerHTML = head + `<div class="pl-split${tab === 'suppliers' ? ' pl-wide' : ''}"><div class="pl-guide">${sec}</div>${['evidence', 'physics', 'suppliers', 'compare', 'acceptance'].includes(tab) ? '' : plExampleHtml(tab, { caseId: id })}<div class="pl-body" id="pl-body" tabindex="-1">${save}${tab === 'overview' || tab === 'history' ? flags : ''}${body}</div></div>`;
     document.getElementById('pl-refresh-agent')?.addEventListener('click',async()=>{
       const g=plGuard(id);
       if(document.querySelector('#pl-media-form [name=media_file]')?.files.length){notice('Finish the selected upload before refreshing the project.',true);return;}
@@ -3810,6 +3961,7 @@
     const caseId = PL.id; // every control of this drawing writes to this case only
     plWireAdds(panel, caseId);
     if (tab === 'compare') plWireCompare(panel, caseId);
+    if (tab === 'acceptance') patWire(panel, caseId);
     plExWire($('pl-ex'), caseId);
     // Narrow screens: move between the guidance, the example and the section's own controls (no address change).
     panel.querySelectorAll('[data-ex-jump]').forEach((b) => b.addEventListener('click', () => {
@@ -4130,7 +4282,8 @@
   }
 
   // Keep the report destination when the email link opens another tab in this browser.
-  // Only local report routes are accepted, and the hint expires with the sign-in link.
+  // Only local report routes are accepted, and the hint expires with the sign-in link. WH-EVAL3: also the typed
+  // acceptance-trial returns, #planner/acceptance/<result> and #planner/<case>/acceptance?result=<result>, exactly.
   function rememberReportDestination() {
     try {
       if (['reports', 'order', 'request', 'planner', 'oauth'].includes(parseHash()?.view)) localStorage.setItem('wh_report_login_return', JSON.stringify({ hash: location.hash, expires: Date.now() + 15 * 60 * 1000 }));
@@ -4141,7 +4294,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem('wh_report_login_return') || 'null');
       localStorage.removeItem('wh_report_login_return');
-      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?)$/.test(saved.hash)) return saved.hash;
+      if (typeof saved?.hash === 'string' && saved.expires > Date.now() && /^#(?:reports(?:\?service=(?:investment-thesis|humanoid-adoption-assessment|component-manufacturing-study)|\/ord_[A-Za-z0-9_-]+)?|requests\/req_[A-Za-z0-9_-]+|oauth\/moa_[A-Za-z0-9_-]+|planner(?:\/case_[A-Za-z0-9_-]{6,64}(?:\/[a-z]+)?)?|planner\/acceptance\/res-[a-z0-9-]{1,200}|planner\/case_[A-Za-z0-9_-]{6,64}\/acceptance\?result=res-[a-z0-9-]{1,200})$/.test(saved.hash)) return saved.hash;
     } catch { /* ignore invalid or unavailable storage */ }
     return '';
   }

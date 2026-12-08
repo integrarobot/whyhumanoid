@@ -19,25 +19,25 @@ const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true,
 const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false };
 const id = z.string().regex(/^wl_[A-Za-z0-9_-]{6,64}$/).describe('Watchlist id, from list_watchlists');
 const criterion = z.object({
-  type: z.enum(CRITERION_TYPES).describe('company, robot (catalogue robot model), deployment (case), sector, task_category or country (deployment country)'),
-  value: z.string().max(200).describe('The id from find_watch_targets (companies, robots and cases) or the exact recorded value (sectors, task categories, countries). Regions are not accepted.'),
+  type: z.enum(CRITERION_TYPES).describe('Deployments: company, robot (catalogue robot model), deployment (case), sector, task_category or country (deployment country). Benchmark evidence: benchmark, benchmark_protocol, evaluated_configuration or evaluation_task. match all cannot mix the two families.'),
+  value: z.string().max(200).describe('The id from find_watch_targets (companies, robots, cases, benchmarks, protocols, configurations and benchmark tasks) or the exact recorded value (sectors, task categories, countries). Regions are not accepted.'),
 }).strict();
 
 // scope: 'full' or 'public' content for this connection (the catalogue access decision).
-export async function registerWatchlistTools(server, { db, account, now, scope }) {
+export async function registerWatchlistTools(server, { db, account, now, scope, fetchPublic = null }) {
   if (!account) return;
   const access = await watchAccessOf(db, account);
   if (access === 'none') return;
-  const o = { scope, now };
+  const o = { scope, now, fetchPublic };
   const tool = (name, title, annotations, description, inputSchema, fn) => server.registerTool(name, { title, annotations: { title, ...annotations }, description, inputSchema }, run(fn));
 
   tool('list_watchlists', 'List my watchlists', READ,
-    `Your saved watchlists (at most ${LIMITS.lists}), with their criteria, match rule, review state and counts of matched and unread changes. Coverage: reviewed Deployments case history milestones only. Reading never marks anything reviewed.`,
+    `Your saved watchlists (at most ${LIMITS.lists}), with their criteria, match rule, review state and counts of matched and unread changes. Coverage: reviewed Deployments case history milestones and published benchmark evidence milestones. Reading never marks anything reviewed.`,
     {}, () => listWatchlists(db, account, o));
   tool('find_watch_targets', 'Find things to follow', READ,
-    'Choices for a watchlist criterion, from public catalogue values: companies and robot models (stable ids from the Deployments relations graph), deployment cases, sectors, task categories and deployment countries. Use the returned id as the criterion value.',
+    'Choices for a watchlist criterion, from public catalogue values: companies and robot models (stable ids from the Deployments relations graph), deployment cases, sectors, task categories and deployment countries; benchmarks, benchmark protocols, evaluated configurations and benchmark tasks (ids from the published benchmark evidence). Use the returned id as the criterion value.',
     { type: z.enum(CRITERION_TYPES), query: z.string().max(100).optional().describe('Optional text to filter names') },
-    ({ type, query }) => watchTargets(db, { type, q: query ?? '' }));
+    ({ type, query }) => watchTargets(db, { type, q: query ?? '' }, { fetchPublic }));
   tool('get_watchlist_changes', 'Read watchlist changes', READ,
     'Matched changes of one watchlist. view since_review (default): changes published after your last explicit review, oldest first, with a review_token for the page. view history: every matched milestone including historical backfill, newest source date first, optional from/to on source publication dates. Each item says what changed, its sources and dates, its evidence status and why it matched. Never marks anything reviewed.',
     {
