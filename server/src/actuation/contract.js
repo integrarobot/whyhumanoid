@@ -100,7 +100,10 @@ export function fromWorkbook(book, exportedAt, { componentIds } = {}) {
   for (const k of Object.keys(all)) for (const r of all[k]) if (!STATUSES.includes(r.status)) problems.push(`${TABS[k]} ${r[KEY[k]]}: unknown status`);
   const pub = Object.fromEntries(Object.entries(all).map(([k, list]) => [k, list.filter((r) => r.status === 'published')]));
   const snapshot = { version: 1, exported_at: exportedAt, ...pub, counts: countsOf(pub) };
-  problems.push(...actuationProblems(snapshot, { componentIds, drafts: all }));
+  problems.push(...actuationProblems(snapshot, { componentIds }));
+  // Draft rows get the same shape checks (types, vocabularies, dates, sources, unique ids) over the whole source,
+  // without requiring their products to be published yet or their order to differ from the published rows.
+  for (const x of actuationProblems({ version: 1, exported_at: exportedAt, ...all, counts: countsOf(all) }, { source: true })) if (!problems.includes(x)) problems.push(`source rows: ${x}`);
   if (problems.length) throw new Error(problems.join('\n'));
   return snapshot;
 }
@@ -111,7 +114,7 @@ export function countsOf({ branches, nodes, relations, metrics }) {
 }
 
 // Every problem of a public snapshot (empty when valid). Used by the exporter, CI, the generator and the Worker.
-export function actuationProblems(s, { componentIds, drafts } = {}) {
+export function actuationProblems(s, { componentIds, source = false } = {}) {
   const problems = [];
   if (!s || typeof s !== 'object' || Array.isArray(s) || s.version !== 1) return ['Invalid actuation supply chain snapshot'];
   if (Object.keys(s).sort().join() !== ['branches', 'counts', 'exported_at', 'metrics', 'nodes', 'relations', 'version'].sort().join()) problems.push('Unexpected snapshot fields');
@@ -128,7 +131,7 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
   };
   const shape = (k, r) => {
     if (!r || typeof r !== 'object' || Array.isArray(r) || Object.keys(r).sort().join() !== [...HEADERS[k]].sort().join()) { problems.push(`${TABS[k]} ${r?.[KEY[k]] ?? '?'}: unexpected or missing fields`); return false; }
-    if (r.status !== 'published') problems.push(`${TABS[k]} ${r[KEY[k]]}: only published rows are public`);
+    if (source ? !STATUSES.includes(r.status) : r.status !== 'published') problems.push(`${TABS[k]} ${r[KEY[k]]}: ${source ? 'unknown status' : 'only published rows are public'}`);
     if (!isDate(r.checked_at) || (s.exported_at && r.checked_at > s.exported_at.slice(0, 10))) problems.push(`${TABS[k]} ${r[KEY[k]]}: invalid checked_at`);
     return true;
   };
@@ -138,7 +141,7 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
   for (const b of s.branches) {
     if (!shape('branches', b) || !seen('branches', b)) continue;
     branchIds.add(b.branch_id);
-    if (!Number.isInteger(b.display_order) || b.display_order < 1 || b.display_order > 20 || orders.has(b.display_order)) p('branches', b, 'display_order must be a unique integer 1-20');
+    if (!Number.isInteger(b.display_order) || b.display_order < 1 || b.display_order > 20 || (!source && orders.has(b.display_order))) p('branches', b, 'display_order must be a unique integer 1-20');
     orders.add(b.display_order);
     for (const f of ['name', 'summary', 'applies_to', 'not_universal', 'knowledge_gap', 'qualification_question']) if (!text(b[f])) p('branches', b, `invalid ${f}`);
   }
@@ -150,7 +153,7 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
     if (!Object.hasOwn(NODE_TYPES, n.node_type)) p('nodes', n, 'unknown node_type');
     if (!Array.isArray(n.branch_ids) || n.branch_ids.length < 1 || n.branch_ids.length > 2 || new Set(n.branch_ids).size !== n.branch_ids.length || n.branch_ids.some((b) => !branchIds.has(b))) p('nodes', n, 'branch_ids must list 1-2 published branches');
     if (!Number.isInteger(n.display_order) || n.display_order < 1 || n.display_order > 50) p('nodes', n, 'display_order must be an integer 1-50');
-    for (const b of Array.isArray(n.branch_ids) ? n.branch_ids : []) { const key = `${b}:${n.display_order}`; if (nodeOrder.has(key)) p('nodes', n, 'display_order repeated in its branch'); nodeOrder.add(key); }
+    for (const b of Array.isArray(n.branch_ids) ? n.branch_ids : []) { const key = `${b}:${n.display_order}`; if (!source && nodeOrder.has(key)) p('nodes', n, 'display_order repeated in its branch'); nodeOrder.add(key); }
     for (const f of ['name', 'function', 'architecture_scope', 'limitations']) if (!text(f === 'name' ? n[f] : n[f], f === 'name' ? 160 : 2000)) p('nodes', n, `invalid ${f}`);
     if (!optText(n.organisation, 160)) p('nodes', n, 'invalid organisation');
     const cids = n.component_ids;
@@ -158,7 +161,7 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
     else {
       if (n.node_type === 'component_reference' && cids.length !== 1) p('nodes', n, 'a component_reference names exactly one component');
       if (['part_family', 'process', 'equipment'].includes(n.node_type) && cids.length) p('nodes', n, `a ${n.node_type} node is never a Components product`);
-      if (componentIds) for (const c of cids) if (!componentIds.has(c)) p('nodes', n, `${c} is not a published Components product`);
+      if (componentIds && !source) for (const c of cids) if (!componentIds.has(c)) p('nodes', n, `${c} is not a published Components product`);
     }
     if (!Array.isArray(n.sources) || n.sources.length < 1 || n.sources.length > 6) p('nodes', n, 'sources must list 1-6 sources');
     else for (const src of n.sources) {
@@ -179,7 +182,7 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
     if (!from || !to) { p('relations', r, 'both ends must be published nodes'); continue; }
     if (r.from_node_id === r.to_node_id) p('relations', r, 'self-relation');
     const t = `${r.from_node_id}|${r.to_node_id}|${r.relation_type}`;
-    if (triples.has(t)) p('relations', r, 'duplicate relation'); triples.add(t);
+    if (!source && triples.has(t)) p('relations', r, 'duplicate relation'); triples.add(t);
     if (!Object.hasOwn(RELATION_TYPES, r.relation_type)) p('relations', r, 'unknown relation_type');
     if (!Object.hasOwn(EVIDENCE, r.evidence_status)) p('relations', r, 'unknown evidence_status');
     if (r.relation_type === 'documented_supplier_of' && r.evidence_status !== 'documented_relationship') p('relations', r, 'a supplier relationship must be documented; a hypothesis or general dependency never asserts supply');
@@ -205,7 +208,6 @@ export function actuationProblems(s, { componentIds, drafts } = {}) {
     if (!isUrl(m.source_url)) p('metrics', m, 'invalid source_url');
     if (m.source_date !== '' && !isDate(m.source_date)) p('metrics', m, 'invalid source_date');
   }
-  if (drafts) for (const k of Object.keys(drafts)) for (const r of drafts[k]) if (r.status === 'draft' && !ID[k].test(r[KEY[k]] ?? '')) problems.push(`${TABS[k]}: invalid draft id`);
   if (JSON.stringify(s.counts) !== JSON.stringify(countsOf(s))) problems.push('counts do not match the rows');
   return problems;
 }

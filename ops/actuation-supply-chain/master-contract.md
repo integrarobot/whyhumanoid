@@ -14,7 +14,7 @@ table, migration or import is involved; access, prices and quotas do not change.
 
 Headers are exact, lowercase, in this order. Every cell is text unless stated. JSON cells are strict JSON. Dates are
 `YYYY-MM-DD`. URLs are https, with no credentials and no Google Docs or Drive host. Text cells contain no `<` or `>`.
-Only rows with `status = published` reach a reader; `draft` rows are validated for shape and dropped.
+Only rows with `status = published` reach a reader. `draft` rows are validated for shape like published ones (types, closed vocabularies, dates, sources, text, ids unique across the whole tab) and then dropped; a draft may name a product that is not yet published, and its display order and relation triple may repeat a published row it is meant to replace.
 
 ### Actuation Supply Chain Branches (A:K, native table `ActuationBranches`)
 

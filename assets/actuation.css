@@ -18,6 +18,8 @@
 .asc-type{display:inline-block;padding:1px 7px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
 .asc-type-component_reference{border-color:var(--amber-hi);color:var(--amber-hi)}
 .asc-tools{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+/* The hidden attribute wins over any display rule above: the reset and hints are inert without JavaScript. */
+[data-asc] [hidden]{display:none!important}
 .asc-reset{font:inherit;font-size:13px;padding:7px 12px;background:transparent;color:var(--bone);border:1px solid var(--line-2);border-radius:4px;cursor:pointer}
 .asc-reset:hover,.asc-reset:focus-visible{border-color:var(--amber-hi);color:var(--amber-hi)}
 .asc-branch{margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line-2);scroll-margin-top:80px}
@@ -30,7 +32,6 @@
 .asc-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start;margin:18px 0}
 .asc-map ol{list-style:none;margin:0;padding:0;counter-reset:asc}
 .asc-map li{position:relative;padding:0 0 12px 0}
-.asc-map li:not(:last-child)::after{content:"";position:absolute;left:18px;bottom:0;height:12px;border-left:1px solid var(--line-2)}
 .asc-node{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line-2);border-radius:6px;background:var(--ink-1);color:var(--bone);text-decoration:none}
 .asc-node-n{font-size:14px;font-weight:600}
 .asc-node-c{font-family:var(--f-mono);font-size:11px;color:var(--bone-3)}

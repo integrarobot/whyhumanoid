@@ -2,7 +2,11 @@
 // node --no-warnings --test tools/test-actuation.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fromWorkbook, actuationProblems, TABS, HEADERS, FILE, PAGE_PATH } from '../server/src/actuation/contract.js';
 import { renderActuationPage, entryHref, componentNodes, componentBacklink } from './actuation-view.mjs';
 import { publishedComponentIds } from './export-actuation-supply-chain.mjs';
@@ -49,6 +53,48 @@ test('draft rows are dropped, and a published relation to a draft node fails clo
   const target = d[TABS.nodes].findIndex((r) => r[0] === 'asc_n_gleason_175gms_nano');
   d[TABS.nodes][target][HEADERS.nodes.indexOf('status')] = 'draft';
   assert.throws(() => fromWorkbook(d, AT, { componentIds: ids }), /both ends must be published/);
+});
+
+// Codex review 06: a malformed draft row (unique id, but invalid type, date and text) must fail, not be dropped.
+const malformedDraft = () => {
+  const b = book();
+  const row = [...b[TABS.nodes][1]];
+  const set = (f, v) => { row[HEADERS.nodes.indexOf(f)] = v; };
+  set('node_id', 'asc_n_invalid_draft'); set('status', 'draft'); set('node_type', 'invalid_type'); set('checked_at', 'invalid-date'); set('function', '<script>');
+  b[TABS.nodes].push(row);
+  return b;
+};
+
+test('draft rows are validated for shape: a malformed draft fails the export', () => {
+  assert.throws(() => fromWorkbook(malformedDraft(), AT, { componentIds: ids }), (e) => /asc_n_invalid_draft: unknown node_type/.test(e.message) && /asc_n_invalid_draft: invalid checked_at/.test(e.message) && /asc_n_invalid_draft: invalid function/.test(e.message));
+  const dup = book(); const row = [...dup[TABS.nodes][1]]; row[HEADERS.nodes.indexOf('status')] = 'draft'; dup[TABS.nodes].push(row);
+  assert.throws(() => fromWorkbook(dup, AT, { componentIds: ids }), /duplicate id/);
+  const badSource = book(); const r2 = [...badSource[TABS.nodes][1]];
+  r2[0] = 'asc_n_draft_source'; r2[HEADERS.nodes.indexOf('status')] = 'draft'; r2[HEADERS.nodes.indexOf('sources')] = '[{"url":"http://example.com/"}]';
+  badSource[TABS.nodes].push(r2);
+  assert.throws(() => fromWorkbook(badSource, AT, { componentIds: ids }), /asc_n_draft_source: each source needs exactly/);
+  // A well-formed draft may name a product that is not yet published and is left out of the public rows.
+  const ok = book(); const r3 = [...ok[TABS.nodes][1]];
+  r3[0] = 'asc_n_valid_draft'; r3[HEADERS.nodes.indexOf('status')] = 'draft'; r3[HEADERS.nodes.indexOf('component_ids')] = '["CMP-ZZZ-999"]';
+  ok[TABS.nodes].push(r3);
+  const s = fromWorkbook(ok, AT, { componentIds: ids });
+  assert.equal(s.nodes.some((n) => n.node_id === 'asc_n_valid_draft'), false);
+  assert.equal(JSON.stringify(s), JSON.stringify(fromWorkbook(book(), AT, { componentIds: ids })));
+});
+
+test('the exporter rejects a malformed draft and keeps the previous snapshot', () => {
+  const file = new URL(FILE, root);
+  if (!existsSync(file)) return;
+  const hash = () => createHash('sha256').update(readFileSync(file)).digest('hex');
+  const before = hash();
+  const dir = mkdtempSync(join(tmpdir(), 'asc-'));
+  try {
+    const from = join(dir, 'export.json');
+    writeFileSync(from, JSON.stringify(malformedDraft()));
+    assert.throws(() => execFileSync(process.execPath, ['--no-warnings', new URL('export-actuation-supply-chain.mjs', import.meta.url).pathname, '--from', from, '--exported-at', AT], { stdio: 'pipe' }), (e) => /asc_n_invalid_draft/.test(String(e.stderr)));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+  assert.equal(hash(), before);
+  assert.equal(existsSync(new URL(`${FILE}.tmp`, root)), false);
 });
 
 test('unknown is null, never zero; a supply edge needs documentation', () => {

@@ -18,7 +18,7 @@
     cards.forEach((c) => { c.removeAttribute('aria-current'); c.classList.remove('is-link'); });
     root.querySelectorAll('[data-asc-hint]').forEach((h) => { h.hidden = false; });
   }
-  function select(id, { focus = false, scroll = false } = {}) {
+  function select(id, { focus = false, scroll = false, away = false } = {}) {
     const d = byNode.get(id);
     if (!d) return false;
     clear();
@@ -29,8 +29,9 @@
     const links = new Set((own[0]?.dataset.links ?? '').split(' ').filter(Boolean));
     own.forEach((c) => c.setAttribute('aria-current', 'true'));
     cards.forEach((c) => { if (links.has(c.dataset.ascNode)) c.classList.add('is-link'); });
-    if (status) status.textContent = `Selected: ${name(id)}. ${links.size} linked ${links.size === 1 ? 'node' : 'nodes'} marked with a dashed border.`;
-    if (scroll) d.scrollIntoView({ block: 'nearest' });
+    const where = away ? ` Described in the ${d.closest('.asc-branch')?.querySelector(':scope > h3')?.textContent ?? 'other'} branch.` : '';
+    if (status) status.textContent = `Selected: ${name(id)}. ${links.size} linked ${links.size === 1 ? 'node' : 'nodes'} marked with a dashed border.${where}`;
+    if (scroll) d.scrollIntoView({ block: away ? 'start' : 'nearest' });
     if (focus) d.querySelector('h4')?.focus({ preventScroll: !scroll });
     return true;
   }
@@ -49,8 +50,10 @@
     if (!byNode.has(id) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     history.replaceState(null, '', `#${id}`);
-    // On narrow screens the detail sits below the map: move there. On wide screens it is beside the map.
-    select(id, { focus: true, scroll: !matchMedia('(min-width: 900px)').matches || a.dataset.ascGo !== undefined });
+    // On narrow screens the detail sits below the map: move there. On wide screens it is beside the map, unless the
+    // node is described in another branch (a shared node has one detail and one id), so move there too.
+    const away = a.closest('.asc-branch') !== byNode.get(id).closest('.asc-branch');
+    select(id, { focus: true, scroll: away || !matchMedia('(min-width: 900px)').matches || a.dataset.ascGo !== undefined, away });
   });
   root.querySelector('[data-asc-reset]')?.addEventListener('click', () => {
     clear();
