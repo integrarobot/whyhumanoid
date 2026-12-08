@@ -1,10 +1,10 @@
 {
  "version": "1.0.0",
  "framework_version": "1.0.0",
- "cutoff": "2026-12-07",
- "reviewed_at": "2026-12-07",
- "reviewer": "Claude",
- "nota": "Revisión de fuentes del catálogo, no hoja de proyecto. Cita IDs inmutables y extractos literales del corpus público; no añade hechos. Cada proveedor guarda la huella de sus registros fuente.",
+ "cutoff": "2026-12-08",
+ "reviewed_at": "2026-12-08",
+ "reviewer": "Claude; Codex (DART update)",
+ "nota": "Revisión de fuentes del catálogo, no hoja de proyecto. Cita IDs inmutables y extractos literales del corpus público; no añade hechos. Cada proveedor guarda la huella de sus registros fuente. La actualización del 08/12 revisa solo los datos y la interpretación afectados de DART; conserva las revisiones anteriores de los demás proveedores.",
  "providers": {
   "int_1x_dynamics": {
    "source_sha256": "2e1bc9d755e1f260a2f533f5d1db082be21dd3e8819aba373fba02d858842d81",
@@ -6571,12 +6571,12 @@
    }
   },
   "int_dart": {
-   "source_sha256": "94217ce44bacde6fada0d0a57ef6e4af70f3351b27987c74d934c8855220ebd3",
+   "source_sha256": "3e6f75a960109ef646d3af8418e50528e427f14cfdcc4262874e0e1a4aeacbab",
    "considered": [
     "cap_dart_services",
     "proj_dart_wallia_devday_g1"
    ],
-   "nota_interna": "El caso Wallia lo redactó y aprobó DART; la identidad del evento se cruza con el anuncio de Wallia. Se atribuye todo al proveedor por prudencia. Los proyectos de cuadrúpedos en Francia no son evidencia humanoide y solo se citan como límite.",
+   "nota_interna": "El caso Wallia lo redactó y aprobó DART; la identidad del evento se cruza con el anuncio de Wallia. Se atribuye todo al proveedor por prudencia. Los proyectos de cuadrúpedos en Francia no son evidencia humanoide y solo se citan como límite. Revisado el 08/12: representantes en tres países aprobados por DART, sin ampliar cobertura de instalación y mantenimiento; se mantienen los ocho criterios y sus límites.",
    "criteria": {
     "paid_repetition": {
      "coverage": "limited",
@@ -6977,7 +6977,7 @@
     },
     "continuity_exit": {
      "coverage": "stated_only",
-     "summary": "DART's humanoid work depends on Unitree platforms (G1, R1, H2) and on its own Anima software, with service declared for France. Updates, maintenance and insurance are offered; version support and exit terms are not.",
+     "summary": "DART's humanoid work depends on Unitree platforms and its Anima software, with service scope declared for France. It reports representatives in Belgium, Luxembourg and Morocco, which does not establish installation or maintenance coverage there. Version support and exit terms are not reported.",
      "evidence": [
       {
        "src": "catalogue",
@@ -7018,6 +7018,14 @@
        "excerpt": "Official integrator status is company-declared in reviewed sources.",
        "attribution": "catalogue",
        "claim": "boundary"
+      },
+      {
+       "src": "catalogue",
+       "id": "int_dart",
+       "field": "description",
+       "excerpt": "DART also reports representatives in Belgium, Luxembourg and Morocco; representation does not establish installation or maintenance coverage there.",
+       "attribution": "assessed_provider",
+       "claim": "description"
       }
      ],
      "addressed": [
@@ -7032,10 +7040,11 @@
       },
       {
        "sub": "service_capacity",
-       "note": "Service scope is France; the Wallia event was in Belgium, and capacity outside France is not stated.",
-       "remaining": "Capacity in France and outside it is unknown.",
+       "note": "France is the declared service scope. DART reports representatives in Belgium, Luxembourg and Morocco, without establishing installation or maintenance coverage there.",
+       "remaining": "Service capacity, staffing, response times and field support outside France remain unknown.",
        "refs": [
-        2
+        2,
+        5
        ]
       },
       {

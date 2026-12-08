@@ -635,7 +635,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2022-01-01",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
    },
    "series": [
     {
@@ -901,8 +901,8 @@
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-12-07)",
-     "t": "2026-12-07",
+     "long": "Q4 2026 (to 2026-12-08)",
+     "t": "2026-12-08",
      "value": 164,
      "segments": {
       "ann": 41,
@@ -939,7 +939,7 @@
      "op": 18
     }
    },
-   "summary": "By 2026-12-07, 164 of 170 cases have a dated source: 17 in operation, 74 pilot or trial, 32 unconfirmed, 41 announced.",
+   "summary": "By 2026-12-08, 164 of 170 cases have a dated source: 17 in operation, 74 pilot or trial, 32 unconfirmed, 41 announced.",
    "coverage": {
     "included": 164,
     "total": 170,
@@ -960,7 +960,7 @@
    "status_note": "164 of 170 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-12-07",
+     "label": "Deployments public summaries, snapshot 2026-12-08",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -1111,7 +1111,7 @@
       "112"
      ],
      [
-      "Q4 2026 (to 2026-12-07)",
+      "Q4 2026 (to 2026-12-08)",
       "17",
       "74",
       "32",
@@ -1538,7 +1538,7 @@
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-07"
+    "end": "2026-12-08"
    },
    "rows": [
     {
@@ -1906,7 +1906,7 @@
    "status_note": "14 of 66 providers have dated evidence; 52 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-07",
+     "label": "Integrators atlas, snapshot 2026-12-08",
      "url": "/data/integrators/atlas.json"
     }
    ],

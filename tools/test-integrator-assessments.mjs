@@ -97,7 +97,7 @@ test('dates: impossible dates and a future cut-off or review date fail; future t
   has(exportSchemaProblems(out, src), /cut-off must be a real ISO date, not in the future/);
   // A target date such as H1 2027 or late 2027 inside a cited excerpt is source prose, not a check date.
   assert.ok(JSON.stringify(read(OUT)).includes('2027'));
-  assert.deepEqual(validateReview(review, src, { today: '2026-12-07' }), []);
+  assert.deepEqual(validateReview(review, src, { today: review.reviewed_at }), []);
 });
 
 test('coverage follows reviewed claim classification', () => {
