@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-08T20:02:45.647657+00:00",
+  "source_cut": "2026-12-08T18:49:18.611Z",
+  "active_tabs": 47,
+  "hidden_archives_excluded": 4,
+  "sheets_written": false,
+  "publication": {
+    "pr": 677,
+    "head": "5ee6a6da27182f00c7d02075fdc8c0e8d157f4da",
+    "ci_run": 48144129936,
+    "successful_attempt": 2,
+    "merge": "393f556d5ca5e2df33bbb77fc1cdb749e91e66cd",
+    "run": 48148126475,
+    "job": 147768232801,
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-08T19:58:26Z",
+    "completed_at": "2026-12-08T19:58:44Z"
+  },
+  "production_imports": {
+    "deployments": {
+      "workflow_run": 48139741083,
+      "workflow_head": "ed876aa90e61d2f1cd2b3c565f1ec8f7c8feca76",
+      "observed_http": 200,
+      "success": true,
+      "dry_run": false,
+      "counts": {
+        "deployments": 292,
+        "entities": 32,
+        "evidence-links": 15
+      },
+      "changes": {
+        "deployments": {
+          "added": 2,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 290
+        },
+        "entities": {
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 32
+        },
+        "evidence-links": {
+          "added": 0,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 15
+        }
+      },
+      "snapshot": "2026-12-08T19:15:01.000Z",
+      "run_id": "imp_5vFo8TfN2C8o39rR",
+      "estimated_rows_written": 409
+    },
+    "deployment-updates": {
+      "workflow_run": 48140387467,
+      "workflow_head": "ed876aa90e61d2f1cd2b3c565f1ec8f7c8feca76",
+      "observed_http": 200,
+      "success": true,
+      "dry_run": false,
+      "counts": {
+        "deployment-updates": 74
+      },
+      "changes": {
+        "deployment-updates": {
+          "added": 2,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 72
+        }
+      },
+      "snapshot": "2026-12-08T19:18:24.000Z",
+      "run_id": "imp_QHjDElOPBCkdE30R",
+      "estimated_rows_written": 86
+    },
+    "deployment-scope": {
+      "workflow_run": 48141509349,
+      "workflow_head": "ed876aa90e61d2f1cd2b3c565f1ec8f7c8feca76",
+      "observed_http": 200,
+      "success": true,
+      "dry_run": false,
+      "counts": {
+        "deployment-scope": 1369
+      },
+      "changes": {
+        "deployment-scope": {
+          "added": 7,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 1362
+        }
+      },
+      "snapshot": "2026-12-08T19:24:03.000Z",
+      "run_id": "imp_VoQLhs6sbK10ZU_e",
+      "estimated_rows_written": 1392
+    }
+  },
+  "QA": {
+    "test": {
+      "environment": "test",
+      "synthetic": true,
+      "started_at": "2026-12-08T19:03:54.652Z",
+      "checks": [
+        "Existing subscriber rights unchanged",
+        "All 1369 scope rows match every native field",
+        "All 292 evidence records match all 47 native columns",
+        "New historical source milestone retains its origin without invented product publication time",
+        "Eight priority comparisons retain exact evidence, actor, limits and case boundaries; four enriched cases checked in both UIs",
+        "Reading and comparing creates no question or requirement",
+        "No script errors or paid endpoint calls"
+      ],
+      "errors": [],
+      "paid_calls": 0,
+      "permission_changes": 0,
+      "scope_rows": 1369,
+      "scope_cohort_verified": true,
+      "case_coverage": 8,
+      "catalogue_case_count": 170,
+      "native_scope_file_sha256": "c42d57eaffcf2251e2364c9f09c3e88ef3b5a88f0347e8eb6a87ce218c706314",
+      "success": true,
+      "synthetic_case_archived": true,
+      "session_revoked": true,
+      "finished_at": "2026-12-08T19:05:10.800Z"
+    },
+    "production": {
+      "environment": "production",
+      "synthetic": true,
+      "started_at": "2026-12-08T19:25:22.117Z",
+      "checks": [
+        "Existing subscriber rights unchanged",
+        "All 1369 scope rows match every native field",
+        "All 292 evidence records match all 47 native columns",
+        "New historical source milestone retains its origin without invented product publication time",
+        "Eight priority comparisons retain exact evidence, actor, limits and case boundaries; four enriched cases checked in both UIs",
+        "Reading and comparing creates no question or requirement",
+        "No script errors or paid endpoint calls"
+      ],
+      "errors": [],
+      "paid_calls": 0,
+      "permission_changes": 0,
+      "scope_rows": 1369,
+      "scope_cohort_verified": true,
+      "case_coverage": 8,
+      "catalogue_case_count": 170,
+      "native_scope_file_sha256": "c42d57eaffcf2251e2364c9f09c3e88ef3b5a88f0347e8eb6a87ce218c706314",
+      "success": true,
+      "synthetic_case_archived": true,
+      "session_revoked": true,
+      "finished_at": "2026-12-08T19:31:38.023Z"
+    },
+    "private_history": {
+      "started_at": "2026-12-08T20:01:22.315Z",
+      "read_only": true,
+      "paid_calls": 0,
+      "permission_changes": 0,
+      "success": true,
+      "rows": 74,
+      "native_fields": 17,
+      "compared_fields": 1258,
+      "private_summaries_and_limits_exact": true,
+      "session_revoked": true,
+      "finished_at": "2026-12-08T20:01:54.844Z"
+    }
+  },
+  "public_api": {
+    "checked_at": "2026-12-08T19:38:39.536910+00:00",
+    "live_public_tables": 17,
+    "compared_fields": 107634,
+    "missing_expected_records": 0,
+    "unexplained_changes": 0,
+    "previous_benchmark_rows_identical": 2717,
+    "previous_deployment_rows_identical": 290,
+    "previous_history_rows_identical": 72,
+    "known_exclusions": {
+      "humanoids": {
+        "count": 3,
+        "fields": [
+          "Valuation"
+        ]
+      },
+      "benchmark-results": {
+        "count": 162,
+        "fields": [
+          "value"
+        ]
+      }
+    },
+    "preserved_master_absence": "CMP-TAC-005",
+    "source_modified_time": "2026-12-08T18:49:18.611Z",
+    "new_history_has_no_invented_product_publication": true
+  },
+  "public_web": {
+    "json_files": 42,
+    "exact_pages": 10,
+    "checks": [
+      {
+        "path": "data/humanoids-catalogue.json",
+        "sha256": "9a43e9657bfa2075013f1326d2a3d6f9b7a462e6d8e76cb3a1ecfa139a0f08f6"
+      },
+      {
+        "path": "data/preview/deployments.json",
+        "sha256": "af269a6981ceee6abc4f7cc577318146c09a82ff134ac1e85f81b1bbfc15f30e"
+      },
+      {
+        "path": "data/preview/integrators.json",
+        "sha256": "a10d53a166bb9d53f4fc3562fa8568b2ec484573f495a91ed7ea3c922f987988"
+      },
+      {
+        "path": "data/preview/hardware.json",
+        "sha256": "9f6f3fb76df217c397d751b749c5fc55067d682f758de9a52a8028f7741711f5"
+      },
+      {
+        "path": "data/preview/container-handling.json",
+        "sha256": "d2c0b3986176594898b1866272110720f9c5d24e32e8ae392cbbd18ef88f707d"
+      },
+      {
+        "path": "data/preview/data-space.json",
+        "sha256": "7dbec280ca31a83e8c40b0192b706a0085f00ee21bdf3dcf05eb4a9fe4bb30c9"
+      },
+      {
+        "path": "data/preview/task-evaluations.json",
+        "sha256": "3bfecf67e74ace7e2d3cae0032bbaed5a21940d6753b42a6f1b44eceba8a9fe5"
+      },
+      {
+        "path": "data/preview/entities.json",
+        "sha256": "8b2367ea9ef42c1ccb8d63b2795c69668905009f16c8f7b97d77fd9659a5344d"
+      },
+      {
+        "path": "data/preview/other-robots.json",
+        "sha256": "b563f904530847cd51cc38c293093c4ea5cee633335e379c30d36ebdbde7c8f1"
+      },
+      {
+        "path": "data/preview/stocks.json",
+        "sha256": "e4a82842a0844c3b36183f47be74c4a25036571baf6ed7df28f4c45931ccb7be"
+      },
+      {
+        "path": "data/preview/evidence-links.json",
+        "sha256": "734ad6000b561c2c44432ce6308ba86578a16cf09ce1e53cc6bd58f071d73f5c"
+      },
+      {
+        "path": "data/preview/index.json",
+        "sha256": "795e44fe2ec2aa527802e6b388e16941e60ec3a7a128820d6e179197fa6a9da2"
+      },
+      {
+        "path": "data/preview/software.json",
+        "sha256": "41dc97aa7fde3f81c4f3fcacb27b2d6b12e539a3b8e95c9f8f7ecba4c7339fc9"
+      },
+      {
+        "path": "data/preview/component-software.json",
+        "sha256": "04e8736a78d42489f629ebf15b297f3953d7a82bd2c4fa303d1e50e2fd941ca3"
+      },
+      {
+        "path": "data/reports/atlas.json",
+        "sha256": "15db01c803f8b7138ebb90c2121ac2bfbcf77cf8fc79f46521696a9a4dcda03a"
+      },
+      {
+        "path": "data/datasets/atlas.json",
+        "sha256": "1692bf9bc07898a6d850a6b0b130a09227da0bf49e952ea228a01305ba2b14d7"
+      },
+      {
+        "path": "data/benchmarks/atlas.json",
+        "sha256": "18d9bc0c46e7165da6b5c9272972ebaf079066f18a32088053423de519d36996"
+      },
+      {
+        "path": "data/components/coverage.json",
+        "sha256": "c328ea8ead34606a3c278d5b88ff95c06a152e93b6ba1b6e5810acc5094d500a"
+      },
+      {
+        "path": "data/components/classification.json",
+        "sha256": "e701b9491a4d92bb88e442df409390d579c829d8eb81ae5413df9f377a706005"
+      },
+      {
+        "path": "data/components/robot-relations.json",
+        "sha256": "b76391adadff1a5598717dc0518e1bb46a0557a437803e0092ecc99cc708e6cc"
+      },
+      {
+        "path": "data/integrators/atlas.json",
+        "sha256": "5dd3b7297509334ad823242675e2c6c0193cbc16dbc2433a7d82c78a3b8a03b6"
+      },
+      {
+        "path": "data/integrators/evidence.json",
+        "sha256": "81868e62d076774a4eb12687a631d265da26d54c4eaf96888c70544a3adf7a1f"
+      },
+      {
+        "path": "data/software/atlas.json",
+        "sha256": "974029ba8b6198938a483071716c55af3425bba36aa896e4a74b96c54601d4a7"
+      },
+      {
+        "path": "data/software/enrichment.json",
+        "sha256": "13e583f966251c77c3433f2cdb62eec5e8eb7fbc4348e6baa015763c3b931b9a"
+      },
+      {
+        "path": "data/simulators/atlas.json",
+        "sha256": "6a9d807d97d9776ba3ad5c306cbb45d738fc9359b2f29c6744bf48af32b0199b"
+      },
+      {
+        "path": "data/safety/atlas.json",
+        "sha256": "236b082d317d2498efd8b0a573c354bab247cf9b39fddb281b06126e5cd4761e"
+      },
+      {
+        "path": "data/verification/claims.json",
+        "sha256": "ae5641f57f71c0d389b6ed9887f2cb71702aae1a7ef73939fa2a67d2887de5d0"
+      },
+      {
+        "path": "data/investment/desk.json",
+        "sha256": "82d2161a4df1fc001269d2a555f3af7885cdadc49576d7fcee50498a7995ae63"
+      },
+      {
+        "path": "data/commercial-offers/atlas.json",
+        "sha256": "34d499015fc21c66cc66b88b2f82b7f95c920799a3f1f9fc2f35640d050e4395"
+      },
+      {
+        "path": "data/companies/manufacturing.json",
+        "sha256": "5de3a76cd9493e39005ad91f3d1b86e18928a869f4d482a3b4aa9b3fb095a468"
+      },
+      {
+        "path": "data/robots/commercial-links.json",
+        "sha256": "67414b748dab810cdb0992b1b4b2ae446f2e45d4e97ad73d3e18b94742b2b434"
+      },
+      {
+        "path": "data/robots/hardware-facts.json",
+        "sha256": "35311ce2bba67c2b247b2f8f02a4fc01d60661080bb36d6e28068237923db73e"
+      },
+      {
+        "path": "data/deployments/programs.json",
+        "sha256": "fc6acc33ac83be3c4343b73faa9b74a0d189252af2482a9a30be5a6b61bc6cbc"
+      },
+      {
+        "path": "data/deployments/updates.json",
+        "sha256": "3a6b1f33d73b3e4ce27d6987b57297fd68c33d6f1cc24e0d9cb3c1bf178b2f88"
+      },
+      {
+        "path": "data/other-robots/atlas.json",
+        "sha256": "2788c87dadcaaa4b1fcdb76b160c421738625e8afdf818c2698d781fd65eac63"
+      },
+      {
+        "path": "data/robots/history.json",
+        "sha256": "e51b2cd82fcb57a8063338f0b75907b00669572985e29a90ca4309231ec4dada"
+      },
+      {
+        "path": "data/evolution/charts.json",
+        "sha256": "da9ff2550df50499e02abb5dec57b2358ade8f6347eb94dbac6f2d75022e1e66"
+      },
+      {
+        "path": "data/benchmarks/configurations.json",
+        "sha256": "7597c909e351971003810fa746543978d553be6a909a0f720db2acb5768b9643"
+      },
+      {
+        "path": "data/benchmarks/evidence-events.json",
+        "sha256": "f2ae6004ab1fa618ad18a79253d72a509f7a8bcee6fde467e8700aa6e3bf7978"
+      },
+      {
+        "path": "data/integrators/decision-assessments.json",
+        "sha256": "4bfaf29c1de435e9681b974d96a95dba2f78e8f31fb7fc1633a0f0c36d741657"
+      },
+      {
+        "path": "data/public/release.json",
+        "sha256": "d1f8d27647313c9889b1df453e8ae4977aa830928032807c9404a77f54003898"
+      },
+      {
+        "path": "data/companies/search.json",
+        "sha256": "373f92271de233ad3ac10c0a554f6e240c02b349dd099b1260597b604346aa3e"
+      }
+    ]
+  },
+  "benchmark_publication_reused": {
+    "pr": 680,
+    "seal_pr": 683,
+    "real_import": 48138298863,
+    "post_no_change": 48138511728
+  },
+  "DART_reused": {
+    "pr": 681,
+    "real_import": 48141102659,
+    "providers": 66,
+    "fields_exact": 1716
+  },
+  "prior_block_recovered": "WH-20261207-1806-desconocidos-planner-fuentes-primarias",
+  "newsletter_pause_observed": true,
+  "billing_access_permission_changes": 0
+}
