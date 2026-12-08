@@ -1,0 +1,7 @@
+{
+  "id": "WH-20261208-2052-eval3-configuraciones-ensayos-avisos",
+  "tipo": "aviso-codex",
+  "fecha": "2026-12-08T20:54:40+01:00",
+  "por": "codex",
+  "evidencia": "Canal commentary de este chat: se informó a Javier de que el sello estaba publicado, el histórico combinado y paginado y la paridad MCP pasaban en producción, se rechazaban firmas falsas y se habían limpiado listas y clave de prueba; posteriormente se informó de la CI de main verde y del cierre del registro. Es aviso de Codex, no confirmación de recepción de Javier."
+}
