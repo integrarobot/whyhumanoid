@@ -15,7 +15,10 @@ import { BASE, more, moreRec, relationsConfig, workbook } from './watchlist-fixt
 const read = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 const atlas = read('data/benchmarks/atlas.json');
 const configurations = read('data/benchmarks/configurations.json');
-const unsealed = read('data/benchmarks/evidence-events.json');
+// The committed file carries the pilot's genuine Pages receipt (sealed 8 Dec 2026); these scenarios start from its
+// unsealed form so that list creation, late seals and corrections can be replayed in order.
+const committed = read('data/benchmarks/evidence-events.json');
+const unsealed = { ...committed, milestones: committed.milestones.map((m) => (m.origin === 'product_update' ? { ...m, first_published_at: null, receipt: null } : m)) };
 const PILOT = 'eval3-pilot-2026-12-07';
 const sealed = (file = unsealed, batchId = PILOT, publishedAt = '2026-12-08T10:00:00Z') => sealBatch(file, { batchId, publishedAt, pagesRun: '1234567890', commit: 'a'.repeat(40) });
 const isoOf = (ctx, d = 0) => new Date((ctx.now() + d) * 1000).toISOString();
