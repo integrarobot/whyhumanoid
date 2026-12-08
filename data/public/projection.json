@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-07T14:44:43.124Z",
+ "snapshot": "2026-12-07T17:12:58.577Z",
  "totals": {
-  "records": 290,
+  "records": 292,
   "deployments": 170,
   "organisations": 117
  },
@@ -10,7 +10,7 @@
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 127,
+   "pilot": 129,
    "ann": 55,
    "unc": 77
   },
@@ -41,6 +41,10 @@
    },
    {
     "key": "healthcare",
+    "records": 11
+   },
+   {
+    "key": "electronics_manufacturing",
     "records": 10
    },
    {
@@ -49,10 +53,6 @@
    },
    {
     "key": "domestic_services",
-    "records": 9
-   },
-   {
-    "key": "electronics_manufacturing",
     "records": 9
    },
    {
@@ -107,11 +107,11 @@
    },
    {
     "key": "United States",
-    "records": 66
+    "records": 67
    },
    {
     "key": "Germany",
-    "records": 34
+    "records": 35
    },
    {
     "key": "Multiple countries (not named)",
@@ -157,7 +157,7 @@
    },
    {
     "key": "2023",
-    "records": 9
+    "records": 10
    },
    {
     "key": "2024",
@@ -169,7 +169,7 @@
    },
    {
     "key": "2026",
-    "records": 190
+    "records": 191
    },
    {
     "key": "other",
@@ -217,11 +217,11 @@
    "tie": false,
    "status": {
     "op": 2,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 2
    },
-   "records": 4,
+   "records": 5,
    "organisation": {
     "company": "org_chla",
     "name": "Children's Hospital Los Angeles"
@@ -2886,11 +2886,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 4,
+    "pilot": 5,
     "ann": 0,
     "unc": 0
    },
-   "records": 4,
+   "records": 5,
    "organisation": {
     "company": "org_siemens",
     "name": "Siemens"
@@ -6855,7 +6855,7 @@
    "name": "Diligent Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 7
+    "maker": 8
    },
    "countries": [],
    "robots": [
@@ -6864,10 +6864,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 7,
+    "records": 8,
     "status": {
      "op": 4,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 0,
      "unc": 3
     },
@@ -6890,7 +6890,7 @@
       "level": "model",
       "status": {
        "op": 2,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -6898,7 +6898,7 @@
        2022,
        2025
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "Northwestern Medicine",
@@ -9567,7 +9567,7 @@
    "name": "Humanoid (The Humanoid)",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 26
+    "maker": 27
    },
    "countries": [],
    "robots": [
@@ -9581,10 +9581,10 @@
     "reviewed_at": "2026-10-28"
    },
    "as_maker": {
-    "records": 26,
+    "records": 27,
     "status": {
      "op": 0,
-     "pilot": 20,
+     "pilot": 21,
      "ann": 4,
      "unc": 2
     },
@@ -9648,7 +9648,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 5,
        "ann": 0,
        "unc": 0
       },
@@ -9656,7 +9656,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "Bosch",
@@ -14478,7 +14478,7 @@
    "name": "Siemens",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 5
+    "customer_operator": 6
    },
    "countries": [
     "Germany"
@@ -14495,10 +14495,10 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 5,
+    "records": 6,
     "status": {
      "op": 0,
-     "pilot": 5,
+     "pilot": 6,
      "ann": 0,
      "unc": 0
     },
@@ -14521,7 +14521,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 5,
        "ann": 0,
        "unc": 0
       },
@@ -14529,7 +14529,7 @@
        2026,
        2026
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "AgiBot",
@@ -15443,7 +15443,7 @@
    "name": "Children's Hospital Los Angeles",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 4
+    "customer_operator": 5
    },
    "countries": [
     "United States"
@@ -15455,10 +15455,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 4,
+    "records": 5,
     "status": {
      "op": 2,
-     "pilot": 0,
+     "pilot": 1,
      "ann": 0,
      "unc": 2
     },
@@ -15481,7 +15481,7 @@
       "level": "model",
       "status": {
        "op": 2,
-       "pilot": 0,
+       "pilot": 1,
        "ann": 0,
        "unc": 2
       },
@@ -15489,7 +15489,7 @@
        2022,
        2025
       ],
-      "records": 4
+      "records": 5
      }
     ]
    },
@@ -22252,10 +22252,10 @@
    }
   },
   "23": {
-   "records": 7,
+   "records": 8,
    "status": {
     "op": 4,
-    "pilot": 0,
+    "pilot": 1,
     "ann": 0,
     "unc": 3
    },
@@ -22278,7 +22278,7 @@
      "level": "model",
      "status": {
       "op": 2,
-      "pilot": 0,
+      "pilot": 1,
       "ann": 0,
       "unc": 2
      },
@@ -22286,7 +22286,7 @@
       2022,
       2025
      ],
-     "records": 4
+     "records": 5
     },
     {
      "name": "Northwestern Medicine",
@@ -23112,10 +23112,10 @@
    }
   },
   "88": {
-   "records": 24,
+   "records": 25,
    "status": {
     "op": 0,
-    "pilot": 18,
+    "pilot": 19,
     "ann": 4,
     "unc": 2
    },
@@ -23179,7 +23179,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 4,
+      "pilot": 5,
       "ann": 0,
       "unc": 0
      },
@@ -23187,7 +23187,7 @@
       2026,
       2026
      ],
-     "records": 4
+     "records": 5
     },
     {
      "name": "Bosch",
