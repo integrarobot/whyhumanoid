@@ -38,7 +38,7 @@ test('the validator rejects unknown ids, enums, dates, URLs, dangling references
     (s) => { s.nodes.push({ ...s.nodes[0] }); },
     (s) => { s.nodes[0].checked_at = '2026-13-01'; },
     (s) => { s.nodes[0].sources[0].url = 'http://example.com/'; },
-    (s) => { s.nodes[0].sources[0].url = 'https://docs.google.com/spreadsheets/d/synthetic'; },
+    (s) => { s.nodes[0].sources[0].url = 'https://user:secret@example.com/'; },
     (s) => { s.nodes[0].component_ids = ['CMP-XYZ-1']; },
     (s) => { s.nodes.find((n) => n.node_type === 'process').component_ids = ['CMP-ACT-001']; },
     (s) => { s.relations[0].to_node_id = 'asc_n_missing'; },
