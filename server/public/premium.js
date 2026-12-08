@@ -2398,7 +2398,7 @@
       }
       if (f.kind === 'economics') { const box = form.querySelector('[data-economics]'); if (box) data[f.id] = plCollectEconomics(box, item?.data?.economics); continue; }
       if (f.kind === 'scope') { const box = form.querySelector(`[data-rows="${f.id}"]`); const v = box ? plCollectScope(box) : item?.data?.[f.id]; if (v?.length) data[f.id] = v; continue; }
-      if (f.kind === 'lifecycle') { const box = form.querySelector('[data-lifecycle]'); const v = box ? plCollectLifecycle(box) : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
+      if (f.kind === 'lifecycle') { const box = form.querySelector('[data-lifecycle]'); const v = box ? plCollectLifecycle(box, item?.data?.[f.id]) : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
       if (f.kind === 'intervention') { const box = form.querySelector('[data-intervention]'); const v = box ? plCollectIntervention(box, item, data.economics?.currency || item?.data?.economics?.currency || 'EUR') : item?.data?.[f.id]; if (v) data[f.id] = v; continue; }
       // The server replaces a record's data on every save: a field this form does not draw is sent back as stored, so
       // an edit never drops it.
@@ -2700,22 +2700,35 @@
     return out.breakdown || out.target || out.threshold_parameter || out.scenario_index ? out : undefined;
   }
   // WH-AGENTIC3: lifecycle costs per scenario of the file: preparation (once), adaptation (per year) and execution.
+  const LC_TARGETS = { 'purchase.setup': 'Purchase: integration, setup and commissioning', 'purchase.other_initial': 'Purchase: training, safety work and site changes', 'raas.setup_fee': 'RaaS: setup fee', 'operation.software': 'Operation: software and AI', 'operation.other': 'Operation: insurance and other operating costs', 'operation.maintenance': 'Operation: maintenance and support contracts', not_in_scenario: 'Not in the scenario inputs', unknown: 'Unknown' };
   function plLifecycleHtml(f, v) {
     const it = pdItem(PL.open);
     const econ = it?.data?.economics;
     const cur = econ?.currency || 'EUR';
     const scen = econ?.scenarios || [];
-    const comps = (it?.data?.intervention?.breakdown?.components || []);
-    const inst = comps.filter((c) => c.phase === 'installation').map((c) => [c.id, c.label || c.id]);
-    const steady = comps.map((c) => [c.id, `${c.label || c.id} (${c.kind})`]);
+    // The support breakdown belongs to one scenario of the file (intervention.scenario_index, 0 by default): only that
+    // scenario's lifecycle entry may reference its components (the server refuses any other).
+    const iv = it?.data?.intervention;
+    const ivIndex = Number.isInteger(iv?.scenario_index) ? iv.scenario_index : 0;
+    const comps = (iv?.breakdown?.components || []);
     const entries = new Map((v?.scenarios || []).map((e) => [e.scenario_index, e]));
-    const T = (xs) => xs.map((k) => [k, k === 'not_in_scenario' ? 'Not in the scenario inputs' : k === 'unknown' ? 'Unknown' : k]);
-    const prepRow = (c = {}) => `<div class="pl-row pl-lc-prep" role="group" aria-label="Preparation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.preparation_kinds.map((k) => [k, human(k)]), c.kind || 'engineering')}</select></label><label>Amount, once (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount" value="${c.amount ?? ''}"></label><label>Hours, once <input type="number" min="0" step="any" data-l="hours" value="${c.hours ?? ''}"></label><label>Same as installation component <select data-l="same_as_intervention_component">${pdOpts(inst, c.same_as_intervention_component || '', 'None')}</select></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.preparation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><label>Date <input type="date" data-l="date" value="${esc(c.date || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
-    const adaptRow = (c = {}) => `<div class="pl-row pl-lc-adapt" role="group" aria-label="Adaptation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.adaptation_kinds.map((k) => [k, human(k)]), c.kind || 'changeover')}</select></label><label>Events per year <input type="number" min="0" step="any" data-l="events_per_year" value="${c.events_per_year ?? ''}"></label><label>Amount per event (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount_per_event" value="${c.amount_per_event ?? ''}"></label><label>Hours per event <input type="number" min="0" step="any" data-l="hours_per_event" value="${c.hours_per_event ?? ''}"></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.adaptation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
+    const T = (xs) => xs.map((k) => [k, LC_TARGETS[k] || human(k)]);
+    // A stored value that is no longer offered stays visible and selected until the user changes it: never dropped.
+    const keep = (opts, val, note) => (val && !opts.some(([k]) => k === val) ? [...opts, [val, `${val} (${note})`]] : opts);
+    let inst = [];
+    const prepRow = (c = {}) => `<div class="pl-row pl-lc-prep" role="group" aria-label="Preparation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.preparation_kinds.map((k) => [k, human(k)]), c.kind || 'engineering')}</select></label><label>Amount, once (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount" value="${c.amount ?? ''}"></label><label>Hours, once <input type="number" min="0" step="any" data-l="hours" value="${c.hours ?? ''}"></label><label>Same as installation component <select data-l="same_as_intervention_component">${pdOpts(keep(inst, c.same_as_intervention_component, 'not in this scenario\'s support breakdown'), c.same_as_intervention_component || '', 'None')}</select></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.preparation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><label>Date <input type="date" data-l="date" value="${esc(c.date || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
+    const adaptRow = (c = {}) => `<div class="pl-row pl-lc-adapt" role="group" aria-label="Adaptation line" data-id="${esc(c.id || '')}"><label>Name <input type="text" maxlength="120" data-l="label" value="${esc(c.label || '')}"></label><label>Kind <select data-l="kind">${pdOpts(f.adaptation_kinds.map((k) => [k, human(k)]), c.kind || 'changeover')}</select></label><label>Events per year <input type="number" min="0" step="any" data-l="events_per_year" value="${c.events_per_year ?? ''}"></label><label>Amount per event (${esc(cur)}) <input type="number" min="0" step="any" data-l="amount_per_event" value="${c.amount_per_event ?? ''}"></label><label>Hours per event <input type="number" min="0" step="any" data-l="hours_per_event" value="${c.hours_per_event ?? ''}"></label><label>Already held in <select data-l="maps_to">${pdOpts(T(f.adaptation_targets), c.maps_to || 'unknown')}</select></label><label>Basis <select data-l="basis">${pdOpts(f.bases.map((k) => [k, human(k)]), c.basis, 'Not set')}</select></label><label>Source <input type="text" maxlength="500" data-l="source" value="${esc(c.source || '')}"></label><label>Date <input type="date" data-l="date" value="${esc(c.date || '')}"></label><button type="button" class="btn ghost" data-rows-del>Remove line</button></div>`;
     const block = (sc, i) => {
       const e = entries.get(i) || {};
       const x = e.execution || {};
       const on = entries.has(i);
+      const own = i === ivIndex ? comps : [];
+      inst = own.filter((c) => c.phase === 'installation').map((c) => [c.id, c.label || c.id]);
+      const steady = own.map((c) => [c.id, `${c.label || c.id} (${human(c.kind)})`]);
+      // References kept from before (component removed, or the breakdown now belongs to another scenario) stay listed.
+      const stale = (x.assistance_refs || []).filter((r) => !steady.some(([k]) => k === r)).map((r) => [r, `${r} (not in this scenario's support breakdown; untick to remove)`]);
+      const refs = [...steady, ...stale];
+      const ivNote = comps.length && i !== ivIndex ? `<p class="lbl">The support breakdown belongs to ${esc(scen[ivIndex]?.label || 'scenario ' + (ivIndex + 1))}; its components can be referenced only from that scenario.</p>` : '<p class="lbl">Add the support breakdown above to reference assistance, resets and recovery.</p>';
       return `<details class="pl-lc" data-lc-index="${i}"${on ? ' open' : ''}><summary>${esc(sc.label || 'Scenario ' + (i + 1))}</summary><label><input type="checkbox" data-lc-on${on ? ' checked' : ''}> Record lifecycle costs for this scenario</label>
         <fieldset class="q-multi"><legend>Categories with no cost in this scenario</legend><p class="q-hint">Tick only what you know is zero. A category left empty and unticked is unknown, and the subtotal stays not estimable.</p>${[['preparation', 'No preparation costs'], ['adaptation', 'No adaptation costs'], ['execution', 'No execution charges']].map(([k, l]) => `<label><input type="checkbox" data-lc-none value="${k}"${(e.declared_none || []).includes(k) ? ' checked' : ''}> ${l}</label>`).join('')}</fieldset>
         ${pdRows(`lcprep${i}`, 'Preparation (once)', 'Initial engineering, calibration, demonstrations and trials. Say which scenario input already holds each line, so it is never counted twice.', e.preparation || [], prepRow, 'Add a preparation line')}
@@ -2724,18 +2737,26 @@
           <label>Model charge per attempt (${esc(cur)}) <input type="number" min="0" step="any" data-x="model_charge_per_attempt" value="${x.model_charge_per_attempt ?? ''}"></label>
           <label>Charge already held in <select data-x="charge_maps_to">${pdOpts(T(f.execution_targets), x.charge_maps_to || '', 'Not set')}</select></label>
           <label>Charge basis <select data-x="charge_basis">${pdOpts(f.bases.map((k) => [k, human(k)]), x.charge_basis, 'Not set')}</select></label>
+          <label>Charge source <input type="text" maxlength="500" data-x="charge_source" value="${esc(x.charge_source || '')}"></label>
           <label>Attempts per year <input type="number" min="0" step="any" data-x="apy" value="${x.attempts_per_year?.value ?? ''}"></label>
-          <label>Its basis <select data-x="apy_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_year?.basis || 'user_assumption')}</select></label>
+          <label>Attempts per year: basis <select data-x="apy_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_year?.basis || 'user_assumption')}</select></label>
+          <label>Attempts per year: source <input type="text" maxlength="500" data-x="apy_source" value="${esc(x.attempts_per_year?.source || '')}"></label>
           <label>Attempts per accepted unit <input type="number" min="1" step="any" data-x="apa" value="${x.attempts_per_accepted?.value ?? ''}"></label>
-          <label>Its basis <select data-x="apa_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_accepted?.basis || 'user_assumption')}</select></label>
+          <label>Attempts per accepted unit: basis <select data-x="apa_basis">${pdOpts(f.attempt_bases.map((k) => [k, human(k)]), x.attempts_per_accepted?.basis || 'user_assumption')}</select></label>
+          <label>Attempts per accepted unit: source <input type="text" maxlength="500" data-x="apa_source" value="${esc(x.attempts_per_accepted?.source || '')}"></label>
           <label>Cycle time per attempt (s) <input type="number" min="0" step="any" data-x="cycle_seconds_per_attempt" value="${x.cycle_seconds_per_attempt ?? ''}"></label></div>
-          ${steady.length ? `<fieldset class="q-multi"><legend>Retained assistance, resets and recovery (from the support breakdown)</legend>${steady.map(([id, l]) => `<label><input type="checkbox" data-x-ref value="${esc(id)}"${(x.assistance_refs || []).includes(id) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</fieldset>` : '<p class="lbl">Add the support breakdown above to reference assistance, resets and recovery.</p>'}
+          ${refs.length ? `<fieldset class="q-multi"><legend>Retained assistance, resets and recovery (from the support breakdown)</legend>${refs.map(([id, l]) => `<label><input type="checkbox" data-x-ref value="${esc(id)}"${(x.assistance_refs || []).includes(id) ? ' checked' : ''}> ${esc(l)}</label>`).join('')}</fieldset>` : ivNote}
         </fieldset></details>`;
     };
-    return `<fieldset class="q-f pl-lcs" data-lifecycle><legend>${esc(f.label)}</legend><p class="q-hint">Optional. A subtotal of preparation, adaptation and execution costs per accepted unit, shown only when everything it needs is known. The scenario results stay the totals.</p>${scen.length ? scen.map(block).join('') : '<p class="lbl">Enter the scenario inputs first.</p>'}</fieldset>`;
+    // Entries for scenario positions the file no longer has are kept as they are (not editable here, never dropped).
+    const orphan = [...entries.keys()].filter((i) => i >= scen.length);
+    const orphanNote = orphan.length ? `<p class="lbl" data-lc-orphans="${esc(JSON.stringify(orphan))}">Lifecycle costs are kept for scenario position${orphan.length > 1 ? 's' : ''} ${orphan.map((i) => i + 1).join(', ')}, which the scenario inputs no longer have. Add the scenario back to edit ${orphan.length > 1 ? 'them' : 'it'}.</p>` : '';
+    return `<fieldset class="q-f pl-lcs" data-lifecycle><legend>${esc(f.label)}</legend>${orphanNote}<p class="q-hint">Optional. A subtotal of preparation, adaptation and execution costs per accepted unit, shown only when everything it needs is known. The scenario results stay the totals.</p>${scen.length ? scen.map(block).join('') : '<p class="lbl">Enter the scenario inputs first.</p>'}</fieldset>`;
   }
-  function plCollectLifecycle(box) {
+  // stored: the saved value, so entries of scenario positions without an editor block are kept unchanged.
+  function plCollectLifecycle(box, stored) {
     const out = [];
+    const shown = new Set([...box.querySelectorAll('[data-lc-index]')].map((d) => Number(d.dataset.lcIndex)));
     for (const d of box.querySelectorAll('[data-lc-index]')) {
       if (!d.querySelector('[data-lc-on]')?.checked) continue;
       const i = Number(d.dataset.lcIndex);
@@ -2751,19 +2772,21 @@
         return c;
       });
       const preparation = lines('.pl-lc-prep', ['amount', 'hours'], ['label', 'kind', 'maps_to', 'basis', 'source', 'date', 'same_as_intervention_component']);
-      const adaptation = lines('.pl-lc-adapt', ['events_per_year', 'amount_per_event', 'hours_per_event'], ['label', 'kind', 'maps_to', 'basis', 'source']);
+      const adaptation = lines('.pl-lc-adapt', ['events_per_year', 'amount_per_event', 'hours_per_event'], ['label', 'kind', 'maps_to', 'basis', 'source', 'date']);
       const xv = (k) => d.querySelector(`[data-x="${k}"]`)?.value.trim() ?? '';
       const execution = {};
       if (xv('model_charge_per_attempt') !== '') execution.model_charge_per_attempt = Number(xv('model_charge_per_attempt'));
-      for (const k of ['charge_maps_to', 'charge_basis']) if (xv(k)) execution[k] = xv(k);
-      if (xv('apy') !== '') execution.attempts_per_year = { value: Number(xv('apy')), basis: xv('apy_basis') || 'user_assumption' };
-      if (xv('apa') !== '') execution.attempts_per_accepted = { value: Number(xv('apa')), basis: xv('apa_basis') || 'user_assumption' };
+      for (const k of ['charge_maps_to', 'charge_basis', 'charge_source']) if (xv(k)) execution[k] = xv(k);
+      if (xv('apy') !== '') execution.attempts_per_year = { value: Number(xv('apy')), basis: xv('apy_basis') || 'user_assumption', ...(xv('apy_source') ? { source: xv('apy_source') } : {}) };
+      if (xv('apa') !== '') execution.attempts_per_accepted = { value: Number(xv('apa')), basis: xv('apa_basis') || 'user_assumption', ...(xv('apa_source') ? { source: xv('apa_source') } : {}) };
       if (xv('cycle_seconds_per_attempt') !== '') execution.cycle_seconds_per_attempt = Number(xv('cycle_seconds_per_attempt'));
       const refs = [...d.querySelectorAll('[data-x-ref]:checked')].map((c) => c.value);
       if (refs.length) execution.assistance_refs = refs;
       const none = [...d.querySelectorAll('[data-lc-none]:checked')].map((c) => c.value);
       out.push({ scenario_index: i, preparation, adaptation, execution, ...(none.length ? { declared_none: none } : {}) });
     }
+    for (const e of stored?.scenarios || []) if (!shown.has(e.scenario_index)) out.push(e);
+    out.sort((a, b) => a.scenario_index - b.scenario_index);
     return out.length ? { scenarios: out } : undefined;
   }
   function plLifecycleOutHtml(item) {

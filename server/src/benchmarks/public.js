@@ -174,7 +174,9 @@ export function evidenceReference(snapshot, resultId) {
       // growing result list) and the derived metrics that use this result.
       ...(c?.operations ? { operations: c.operations } : {}),
       ...(() => { const m = methodForResult(snapshot, r.id); return m ? { verification: (({ result_ids: _ids, ...rest }) => rest)(m) } : {}; })(),
-      ...(() => { const d = (snapshot.derived_metrics ?? []).filter((x) => x.partition_result_ids.includes(r.id)); return d.length ? { derived: d } : {}; })(),
+      // Each derived metric travels with the records of all its partition inputs, so a change to any input (its value,
+      // source, locator or limitations), not only to this result, makes the frozen reference changed.
+      ...(() => { const d = (snapshot.derived_metrics ?? []).filter((x) => x.partition_result_ids.includes(r.id)); return d.length ? { derived: d.map((x) => ({ ...x, inputs: x.partition_result_ids.map((id) => snapshot.results.find((y) => y.id === id) ?? { id, withdrawn: true }) })) } : {}; })(),
     },
   };
   return ref;

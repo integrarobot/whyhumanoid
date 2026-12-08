@@ -180,9 +180,13 @@ function verificationFieldsProblems(at, fields) {
   if (!isObj(fields)) return [`${at}: FIELDS must be a JSON object keyed by ${VERIFICATION_KEYS.join(', ')}`];
   const problems = Object.keys(fields).filter((k) => !VERIFICATION_KEYS.includes(k)).map((k) => `${at}: unknown verification field "${k}"`);
   for (const k of VERIFICATION_KEYS) problems.push(...cellProblems(`${at}: ${k}`, fields[k], { extra: VERIFICATION_EXTRA[k] ?? {}, valueMax: 800 }));
-  // A first-attempt policy has no retry budget to state; a retry policy needs its budget stated or explicitly unknown.
-  const ap = fields.attempt_policy;
-  const rb = fields.retry_budget;
+  problems.push(...attemptPolicyProblems(at, fields.attempt_policy, fields.retry_budget));
+  return problems;
+}
+// Shared by the master validation and the served snapshot: a first-attempt policy has no retry budget to state; a retry
+// policy needs its budget stated or explicitly unknown.
+export function attemptPolicyProblems(at, ap, rb) {
+  const problems = [];
   if (ap?.basis === 'source_stated' && ap.kind === 'first_attempt' && rb?.basis === 'source_stated') problems.push(`${at}: a first-attempt policy has no retry budget (use not_applicable)`);
   if (ap?.basis === 'source_stated' && ap.kind !== 'first_attempt' && rb?.basis === 'not_applicable') problems.push(`${at}: a retry policy needs its retry budget stated or not_established, never not_applicable`);
   return problems;
@@ -441,6 +445,7 @@ export function operationSnapshotProblems(s) {
       if (f.basis === 'source_stated' ? (f.value === null || !f.locator) : (f.value !== null || !f.missing_reason)) problems.push(`verification ${m.id}: ${k} is inconsistent with its basis`);
       if ((k === 'assessor' || k === 'attempt_policy') && (f.basis === 'source_stated') !== (f.kind !== null)) problems.push(`verification ${m.id}: ${k} kind is inconsistent with its basis`);
     }
+    problems.push(...attemptPolicyProblems(`verification ${m.id}`, m.fields.attempt_policy, m.fields.retry_budget));
   }
   if (new Set(s.derived_metrics.map((d) => d.id)).size !== s.derived_metrics.length) problems.push('duplicate derived metric id');
   const measureKind = (pid, metric) => s.protocols.find((p) => p.id === pid)?.measures.find((m) => m.metric === metric)?.kind ?? null;

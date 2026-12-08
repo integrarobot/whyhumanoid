@@ -14,7 +14,8 @@ import {
   DEPENDENCY_KEYS, DERIVED_HEADERS, DERIVED_TAB, OPERATIONS_HEADERS, OPERATIONS_TAB, PHASE_KEYS, ROLE_KEYS, VERIFICATION_HEADERS, VERIFICATION_KEYS, VERIFICATION_TAB,
 } from '../src/benchmarks/operations.js';
 import { CONFIGURATIONS_PATH, EVENTS_PATH, evidenceReference, queryEvaluations, readEvaluations } from '../src/benchmarks/public.js';
-import { setup } from './helpers.js';
+import { sendWebhook, setup, subscriptionEvent } from './helpers.js';
+import { FIXTURES, ownerWithCase } from './planner-fixtures.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 const realAtlas = read('data/benchmarks/atlas.json');
@@ -176,6 +177,9 @@ test('Codex probe 1: a tampered derived metric is refused by the reader, over HT
     (s) => { const d = s.derived_metrics[0]; d.numerator_result_ids = ['res-robodojo-rc-tier1-astra-inspect-20261122-mean']; d.denominator_result_ids = ['res-robodojo-rc-tier1-astra-inspect-20261122-mean', 'res-robodojo-rc-tier1-astra-codex-20261122-mean']; d.partition_result_ids = [...d.denominator_result_ids]; },
     (s) => { s.derived_metrics[0].partition_basis_label = 'Distinct ids'; },
     (s) => { s.verification_methods.find((m) => m.id === 'vm-syn-pool').result_ids.pop(); },
+    // Codex 7533022055: a first-attempt policy with stated retries, or a retry policy marked not applicable.
+    (s) => { const f = s.verification_methods.find((m) => m.id === 'vm-syn-b').fields; f.retry_budget = { label: f.retry_budget.label, basis: 'source_stated', value: 'Up to 8 retries', locator: 'Synthetic section' }; },
+    (s) => { const f = s.verification_methods.find((m) => m.id === 'vm-syn-a').fields; f.retry_budget = { label: f.retry_budget.label, basis: 'not_applicable', value: null, missing_reason: 'None.' }; },
   ];
   for (const t of tampers) { const s = structuredClone(good); t(s); assert.ok(configurationSnapshotProblems(s).length, t.toString()); await unavailable(() => readEvaluations(async () => response(s))); }
   const ctx = await setup();
@@ -342,8 +346,53 @@ test('pilot payload: the proposed rows validate against the contract and give th
   assert.equal(e.fields.attempt_policy.kind, 'retries_within_rollout');
   assert.equal(e.fields.metric_denominator.basis, 'not_established');
   assert.equal(s.results.find((r) => r.id === 'res-enpire-pass-at-8').n_evals, null);
+  // Codex source review of 9aeb40d: PAW outcomes are rated by people; runtime orchestration is a stated design with
+  // unknown per-episode occurrence; runtime code generation stays unknown; pooled counts do not borrow FR3.
+  const done = s.verification_methods.find((m) => m.id === 'vm-paw-agentic-done-verdicts');
+  assert.equal(done.fields.assessor.kind, 'human');
+  assert.equal(done.fields.attempt_policy.basis, 'not_established');
+  const pawOps = s.configurations.find((c) => c.id === 'cfg-paw-agentic-gpt-6-astra').operations;
+  assert.equal(pawOps.roles.online_orchestration.runtime.performs, true);
+  assert.match(pawOps.roles.online_orchestration.runtime.value, /not established/);
+  assert.equal(pawOps.roles.code_generation.runtime.basis, 'not_established');
+  for (const id of d.partition_result_ids) assert.match(atlas.results.find((r) => r.id === id).embodiment, /exact model not stated/);
+  assert.equal(e.fields.assessor.basis, 'not_established');
   // Original RoboDojo is untouched.
   assert.deepEqual(s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map((c) => c.operations), s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map(() => null));
   // Public content only.
   assert.doesNotMatch(JSON.stringify(payload), /docs\.google|drive\.google|spreadsheets\/d|@[a-z0-9-]+\.[a-z]/i);
+});
+
+test('Codex 7533022055: a frozen derived share changes when any partition input changes, not only its own result', async () => {
+  const snap = build();
+  const ctx = await setup({ plannerIntakeEnabled: true });
+  ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(snap));
+  const o = await ownerWithCase(ctx, 'derived-context@example.com', FIXTURES.healthcare);
+  await sendWebhook(ctx, subscriptionEvent({ accountId: o.accountId }));
+  const base = `/v1/planner/cases/${o.caseId}/acceptance-trials`;
+  const made = await ctx.call('POST', base, { token: o.session, body: { revision: o.revision, task_item_id: o.tasks[0].id, result_id: 'res-syn-done-bad' } });
+  assert.equal(made.status, 201, await made.clone().text());
+  const t = (await made.json()).trial;
+  assert.equal(t.evidence.status, 'unchanged');
+  assert.deepEqual(t.evidence.reference.context.derived[0].inputs.map((x) => x.id), POOL);
+  const status = async () => (await (await ctx.call('GET', base, { token: o.session })).json()).trials[0].evidence;
+  // Another denominator input's source changes; the computed share does not.
+  const moved = structuredClone(snap);
+  moved.results.find((r) => r.id === 'res-syn-done-ok').source_url = 'https://example.org/synthetic-benchmark-v2';
+  assert.deepEqual(configurationSnapshotProblems(moved), []);
+  ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(moved));
+  let e = await status();
+  assert.equal(e.status, 'changed');
+  assert.ok(e.differences.includes('derived.dm-syn-false-done.inputs.res-syn-done-ok.source_url'), JSON.stringify(e.differences));
+  // The verifier of the inputs changes: reported on the verification part.
+  const vm = structuredClone(snap);
+  vm.verification_methods.find((m) => m.id === 'vm-syn-pool').fields.signal = { label: vm.verification_methods.find((m) => m.id === 'vm-syn-pool').fields.signal.label, basis: 'source_stated', value: 'Video review', locator: 'Synthetic section' };
+  assert.deepEqual(configurationSnapshotProblems(vm), []);
+  ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(vm));
+  e = await status();
+  assert.equal(e.status, 'changed');
+  assert.ok(e.differences.includes('verification.fields'), JSON.stringify(e.differences));
+  // Back to the frozen state: unchanged again.
+  ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(snap));
+  assert.equal((await status()).status, 'unchanged');
 });

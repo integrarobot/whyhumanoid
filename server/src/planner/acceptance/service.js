@@ -220,7 +220,22 @@ export function evidenceStatus(stored, snapshot) {
     for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])]) if (!same(a[k], b[k])) differences.push(`${part}.${k}`);
   }
   if (!same(was.comparisons, now.context.comparisons)) differences.push('comparisons');
-  if (!same(was.derived, now.context.derived)) differences.push('derived');
+  // Derived metrics, metric by metric and input by input (an input's own source change is reported by its path).
+  const wasD = new Map((was.derived ?? []).map((d) => [d.id, d]));
+  const nowD = new Map((now.context.derived ?? []).map((d) => [d.id, d]));
+  for (const id of [...new Set([...wasD.keys(), ...nowD.keys()])]) {
+    const a = wasD.get(id), b = nowD.get(id);
+    if (!a || !b) { differences.push(`derived.${id}`); continue; }
+    const { inputs: ai = [], ...ra } = a;
+    const { inputs: bi = [], ...rb } = b;
+    for (const k of [...new Set([...Object.keys(ra), ...Object.keys(rb)])]) if (!same(ra[k], rb[k])) differences.push(`derived.${id}.${k}`);
+    const ia = new Map(ai.map((x) => [x.id, x])), ib = new Map(bi.map((x) => [x.id, x]));
+    for (const rid of [...new Set([...ia.keys(), ...ib.keys()])]) {
+      const x = ia.get(rid), y = ib.get(rid);
+      if (!x || !y) { differences.push(`derived.${id}.inputs.${rid}`); continue; }
+      for (const k of [...new Set([...Object.keys(x), ...Object.keys(y)])]) if (!same(x[k], y[k])) differences.push(`derived.${id}.inputs.${rid}.${k}`);
+    }
+  }
   return { status: 'changed', note: STATUS_NOTE.changed, current: now, differences };
 }
 
