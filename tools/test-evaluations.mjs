@@ -156,7 +156,7 @@ test('validation: a guessed value for an unknown factor, an unlisted metric or a
   assert.ok(configurationProblems(s, atlas).some((p) => /saturation statement needs its attributed primary source/.test(p)));
 });
 
-test('events: the baseline is history; the pilot batch is a product update without receipt until sealed', () => {
+test('events: the baseline is history; the pilot batch is a product update, sealed only with its genuine Pages receipt', () => {
   const base = events.milestones.filter((m) => m.origin === 'historical_baseline');
   const upd = events.milestones.filter((m) => m.origin === 'product_update');
   assert.equal(base.length, 27);
@@ -169,7 +169,11 @@ test('events: the baseline is history; the pilot batch is a product update witho
   // The backfilled protocol records of already-published benchmarks are history, not new.
   assert.deepEqual(events.milestones.find((m) => m.benchmark_id === 'bm-robodojo').protocol_ids, ['bp-robodojo']);
   assert.equal(events.milestones.find((m) => m.benchmark_id === 'bm-robodojo').origin, 'historical_baseline');
-  const sealed = sealBatch(events, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) });
+  // The committed pilot batch carries the real first Pages publication of merge 9f20920c (deploy job 147721967885).
+  assert.ok(upd.every((m) => m.first_published_at === '2026-12-08T18:52:24.538Z' && m.receipt?.kind === 'github_pages_publication' && m.receipt.pages_run === '48135068368' && m.receipt.commit === '9f20920cb8c7f914cb71551e4a277b91abe7ae6b'));
+  // Sealing itself, on an unsealed copy: only product updates get the receipt, and a batch is sealed once.
+  const unsealed = { ...events, milestones: events.milestones.map((m) => (m.origin === 'product_update' ? { ...m, first_published_at: null, receipt: null } : m)) };
+  const sealed = sealBatch(unsealed, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) });
   assert.ok(sealed.milestones.filter((m) => m.origin === 'product_update').every((m) => m.first_published_at === '2026-12-08T10:00:00.000Z' && m.receipt.pages_run === '123456789'));
   assert.ok(sealed.milestones.filter((m) => m.origin === 'historical_baseline').every((m) => m.first_published_at === null));
   assert.throws(() => sealBatch(sealed, { batchId: 'eval3-pilot-2026-12-07', publishedAt: '2026-12-08T10:00:00Z', pagesRun: '123456789', commit: 'a'.repeat(40) }), /already sealed/);
