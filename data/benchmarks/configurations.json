@@ -3,8 +3,8 @@
  "title": "Evaluated configurations",
  "note": "Protocol lineage, evaluated configurations and source-documented comparisons for selected benchmarks. Results are source-reported and not replicated by Why Humanoid?. Compare only within one protocol, comparability group and measure kind; a difference is described, not attributed to a factor unless the source isolates that factor; nothing here transfers to another robot, establishes industrial readiness or ranks models.",
  "snapshot": {
-  "exported_at": "2026-12-07T19:00:00.000Z",
-  "built_at": "2026-12-07T17:48:58.536Z",
+  "exported_at": "2026-12-08T22:24:29.727Z",
+  "built_at": "2026-12-08T22:33:37.074Z",
   "atlas_exported_at": "2026-12-07T06:31:05.291Z"
  },
  "vocabulary": {
@@ -206,16 +206,116 @@
   }
  },
  "counts": {
-  "protocols": 5,
-  "configurations": 4,
+  "protocols": 7,
+  "configurations": 11,
   "comparisons": 1,
-  "results": 332,
-  "results_with_configuration": 14,
-  "configurations_with_operations": 0,
-  "verification_methods": 0,
-  "derived_metrics": 0
+  "results": 361,
+  "results_with_configuration": 21,
+  "configurations_with_operations": 9,
+  "verification_methods": 4,
+  "derived_metrics": 1
  },
  "protocols": [
+  {
+   "id": "bp-enpire",
+   "benchmark_id": "bm-enpire",
+   "benchmark_name": "NVIDIA ENPIRE (pass@8 evaluation)",
+   "name": "NVIDIA ENPIRE pass@8 evaluation",
+   "version": "Project page checked 2026-12-08",
+   "benchmark_versions": [
+    "ENPIRE project page; checked 2026-12-08"
+   ],
+   "lineage": {
+    "parent_id": null,
+    "relation": "original",
+    "relation_label": "Original protocol",
+    "note": "The project evaluation by its authors."
+   },
+   "measures": [
+    {
+     "metric": "Success after up to 8 failure-conditioned retries per subtask (pass@8)",
+     "kind": "success_rate",
+     "kind_label": "Success rate as the source defines it",
+     "unit": "%",
+     "denominator": "Not stated"
+    }
+   ],
+   "comparison_factors": [
+    "task_objects"
+   ],
+   "saturation": null,
+   "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+   "source_locator": "Learned Manipulation Policy; What pass@8 means",
+   "source_publication_date": null,
+   "checked_at": "2026-12-08",
+   "limitations": "One bounded project evaluation. pass@8 counts success after retries; it is not a first-attempt rate."
+  },
+  {
+   "id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "benchmark_name": "Poke and Wiggle",
+   "name": "Poke and Wiggle PAW-GEN-10-Agentic",
+   "version": "Final evaluation published November 2026",
+   "benchmark_versions": [
+    "PAW-GEN-10-Agentic; export 2026-11-20",
+    "PAW-GEN-10-Agentic; agentic robotics article 2026-11-12"
+   ],
+   "lineage": {
+    "parent_id": null,
+    "relation": "original",
+    "relation_label": "Original protocol",
+    "note": "The agentic evaluation of the PAW-10 task suite by its authors, as reported in the article of 2026-11-12 and the leaderboard export of 2026-11-20 (same six models, overall success and 900 trials each). Grouped as one reported evaluation family; the two dated reports are not shown to contain identical episodes."
+   },
+   "measures": [
+    {
+     "metric": "Success",
+     "kind": "success_rate",
+     "kind_label": "Success rate as the source defines it",
+     "unit": "%",
+     "denominator": "Final evaluation trials per model (900 for the overall placement condition)"
+    },
+    {
+     "metric": "Episodes declared done, verdict success",
+     "kind": "count",
+     "kind_label": "Count of episodes in one category",
+     "unit": "episodes",
+     "denominator": "3787 episodes with a recorded verdict, pooled over six agents"
+    },
+    {
+     "metric": "Episodes declared done, verdict failure",
+     "kind": "count",
+     "kind_label": "Count of episodes in one category",
+     "unit": "episodes",
+     "denominator": "3787 episodes with a recorded verdict, pooled over six agents"
+    },
+    {
+     "metric": "Episodes declared failed, verdict success",
+     "kind": "count",
+     "kind_label": "Count of episodes in one category",
+     "unit": "episodes",
+     "denominator": "3787 episodes with a recorded verdict, pooled over six agents"
+    },
+    {
+     "metric": "Episodes declared failed, verdict failure",
+     "kind": "count",
+     "kind_label": "Count of episodes in one category",
+     "unit": "episodes",
+     "denominator": "3787 episodes with a recorded verdict, pooled over six agents"
+    }
+   ],
+   "comparison_factors": [
+    "robot_embodiment",
+    "tools_controller",
+    "adaptation_practice",
+    "task_objects"
+   ],
+   "saturation": null,
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Method; final evaluation; done declarations",
+   "source_publication_date": "2026-11-12",
+   "checked_at": "2026-12-08",
+   "limitations": "Ten bounded bimanual tasks on Franka FR3 arms. Success is rated per episode as the source defines it; first-attempt success is not established. Nothing here transfers to another robot or establishes industrial readiness."
+  },
   {
    "id": "bp-robocolosseum-g1-finetune",
    "benchmark_id": "bm-robocolosseum",
@@ -417,6 +517,1518 @@
  ],
  "configurations": [
   {
+   "id": "cfg-enpire-pass-at-8",
+   "protocol_id": "bp-enpire",
+   "benchmark_id": "bm-enpire",
+   "label": "ENPIRE policy with up to 8 retries per subtask",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not established in the selected section."
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not established in the selected section."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not established in the selected section."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Learned manipulation policy improved by coding agents",
+     "locator": "Learned Manipulation Policy"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "source_stated",
+     "value": "ENPIRE environment module with reset, safety, verification and logging",
+     "locator": "Environment module"
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not established in the selected section."
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "Policy improved through repeated physical trials and code refinement",
+     "locator": "Overview"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The exact task set of the pass@8 figure is not established in the selected section."
+    }
+   },
+   "result_ids": [
+    "res-enpire-pass-at-8"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the trials were run.",
+    "source_publication_date": null,
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+   "source_locator": "Overview; Environment module; Learned Manipulation Policy",
+   "limitations": "See the software profile of NVIDIA ENPIRE (/software/enpire/) for the framework itself; this row records only the evaluated configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "Coding agents refine the policy code between physical trials",
+       "performs": true,
+       "locator": "Overview"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The policy is improved through repeated physical trials",
+       "performs": true,
+       "locator": "Overview"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "source_stated",
+      "value": "Learned manipulation policy",
+      "locator": "Learned Manipulation Policy"
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "Reset, safety, verification and logging are built by the environment module",
+      "locator": "Environment module"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     }
+    },
+    "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+    "source_locator": "Overview; Environment module",
+    "checked_at": "2026-12-08",
+    "limitations": "Development and runtime roles are separate; a coding agent in development does not establish an agent at runtime."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-claude-fable-5-2",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "Claude Fable 5.2, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Claude Fable 5.2",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-1-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-claude-opus-5-5",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "Claude Opus 5.5, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Claude Opus 5.5",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-3-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-gemini-4-argon",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "Gemini 4 Argon, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Gemini 4 Argon",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-4-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-gemini-4-carbon",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "Gemini 4 Carbon, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Gemini 4 Carbon",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-2-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-gpt-6-astra",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "GPT-6 Astra, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "GPT-6 Astra",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-5-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
+   "id": "cfg-paw-agentic-mistral-large-4",
+   "protocol_id": "bp-paw-agentic",
+   "benchmark_id": "bm-paw",
+   "label": "Mistral Large 4, agentic code generation",
+   "factors": {
+    "robot_embodiment": {
+     "label": "Robot or embodiment",
+     "basis": "source_stated",
+     "value": "Franka FR3 arms; bimanual tasks included",
+     "locator": "Leaderboard: benchmark description"
+    },
+    "end_effectors": {
+     "label": "Hands or grippers",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "sensors": {
+     "label": "Sensors and views",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated per configuration in the selected sections."
+    },
+    "model_policy": {
+     "label": "Model or policy and version",
+     "basis": "source_stated",
+     "value": "Mistral Large 4",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "reasoning_settings": {
+     "label": "Reasoning settings",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "harness_runtime": {
+     "label": "Agent harness or runtime",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The agent harness of each model is not stated in the selected sections."
+    },
+    "tools_controller": {
+     "label": "Tools and controller",
+     "basis": "source_stated",
+     "value": "Robot API, skill library, motion planner and task simulator",
+     "locator": "Article: method"
+    },
+    "adaptation_practice": {
+     "label": "Adaptation, training or practice",
+     "basis": "source_stated",
+     "value": "10 teleoperated demonstrations per task; up to 30 simulation and 10 physical adaptation trials",
+     "locator": "Article: method"
+    },
+    "time_budget": {
+     "label": "Time budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "model_call_budget": {
+     "label": "Model-call budget",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "task_objects": {
+     "label": "Task and objects",
+     "basis": "source_stated",
+     "value": "Ten bimanual tasks (e01 to e10), overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    }
+   },
+   "result_ids": [
+    "res-paw-agentic-d10-6-1"
+   ],
+   "dates": {
+    "run_date": null,
+    "run_date_precision": null,
+    "run_date_note": "The source does not state when the final evaluation trials were run.",
+    "source_publication_date": "2026-11-12",
+    "checked_at": "2026-12-08",
+    "product_publication": "See evidence events: the time Why Humanoid? first published this configuration comes from a publication receipt."
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; article method",
+   "limitations": "Owns only its overall success result. The pooled done-declaration counts are not attributable to this configuration.",
+   "supersedes": null,
+   "correction_reason": null,
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The agent writes robot programs against the robot API and skill library",
+       "performs": true,
+       "locator": "Article: method"
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether code is generated during the evaluated episodes is not stated."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "By design, the generated code calls the model at coded decision and recovery points to select what to do next; how often, and in which episodes, is not established",
+       "performs": true,
+       "locator": "Article: Part 1 definition; Findings 4 and 8"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "The generated code calls the model at coded decision and recovery points; per-episode call counts and occurrence are not established",
+      "locator": "Article: Part 1 definition; Findings 4 and 8"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Robot API, skill library, motion planner and task simulator",
+      "locator": "Article: method"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "source_stated",
+      "value": "10 teleoperated demonstrations per task before adaptation",
+      "locator": "Article: method"
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "source_stated",
+      "value": "Nominal, interpolation and extrapolation placement conditions",
+      "locator": "Leaderboard: Spatial Generalization"
+     }
+    },
+    "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+    "source_locator": "Method",
+    "checked_at": "2026-12-08",
+    "limitations": "Roles and dependencies as the article states them for the agentic evaluation; nothing is inferred per model."
+   }
+  },
+  {
    "id": "cfg-rc-t1-astra-codex",
    "protocol_id": "bp-robodojo-rc-tier1",
    "benchmark_id": "bm-robodojo-rc-tier1",
@@ -505,7 +2117,132 @@
    "limitations": "Harness comparison, not an isolated tool ablation. Several execution conditions differ; the cause of the score difference is not isolated.",
    "supersedes": null,
    "correction_reason": null,
-   "operations": null
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated for the aggregate."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "Control tools written by Codex during the attempts",
+       "performs": true,
+       "locator": "Inspect Robots tools vs Codex handwritten tools"
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The model controls the robot through Codex, several movements per turn possible",
+       "performs": true,
+       "locator": "Inspect Robots tools vs Codex handwritten tools"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether the model output is treated as direct robot actions is not established."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "GPT-6.2 Astra is called during the evaluated attempts",
+      "locator": "Opening paragraph"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Control tools written by Codex",
+      "locator": "Inspect Robots tools vs Codex handwritten tools"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     }
+    },
+    "source_url": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+    "source_locator": "Opening paragraph; Inspect Robots tools vs Codex handwritten tools",
+    "checked_at": "2026-12-08",
+    "limitations": "Harness comparison, not an isolated tool ablation."
+   }
   },
   {
    "id": "cfg-rc-t1-astra-inspect-robots",
@@ -596,7 +2333,132 @@
    "limitations": "Harness comparison, not an isolated tool ablation. Several execution conditions differ; the cause of the score difference is not isolated.",
    "supersedes": null,
    "correction_reason": null,
-   "operations": null
+   "operations": {
+    "roles": {
+     "code_generation": {
+      "label": "Generates code or programs",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated for the aggregate."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated for the Inspect Robots harness."
+      }
+     },
+     "policy_training": {
+      "label": "Trains or improves a policy",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      }
+     },
+     "online_orchestration": {
+      "label": "Orchestrates skills or tools online",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "source_stated",
+       "value": "The model acts through Inspect Robots tools and ends each turn with a control action",
+       "performs": true,
+       "locator": "Inspect Robots tools vs Codex handwritten tools"
+      }
+     },
+     "action_production": {
+      "label": "Produces robot actions directly",
+      "development": {
+       "label": "Development (before the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Not stated."
+      },
+      "runtime": {
+       "label": "Runtime (during the evaluated runs)",
+       "basis": "not_established",
+       "value": null,
+       "performs": null,
+       "missing_reason": "Whether the model output is treated as direct robot actions is not established."
+      }
+     }
+    },
+    "dependencies": {
+     "runtime_models": {
+      "label": "Models running at runtime",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "compute_placement": {
+      "label": "Where compute runs (robot, edge, cloud)",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "frontier_model_at_runtime": {
+      "label": "Frontier model called at runtime",
+      "basis": "source_stated",
+      "value": "GPT-6.2 Astra is called during the evaluated attempts",
+      "locator": "Opening paragraph"
+     },
+     "network_offline": {
+      "label": "Network needed or offline operation",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "skills_tools_planner": {
+      "label": "Skills, tools and planner",
+      "basis": "source_stated",
+      "value": "Inspect Robots tools including move_to",
+      "locator": "Inspect Robots tools vs Codex handwritten tools"
+     },
+     "sensors_calibration": {
+      "label": "Sensors and calibration",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "human_setup_supervision_reset": {
+      "label": "Human setup, supervision and reset",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     },
+     "tested_variation": {
+      "label": "Variation actually tested",
+      "basis": "not_established",
+      "value": null,
+      "missing_reason": "Not stated in the selected sections."
+     }
+    },
+    "source_url": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+    "source_locator": "Opening paragraph; Inspect Robots tools vs Codex handwritten tools",
+    "checked_at": "2026-12-08",
+    "limitations": "Harness comparison, not an isolated tool ablation."
+   }
   },
   {
    "id": "cfg-set-astra-codex",
@@ -823,6 +2685,760 @@
   }
  ],
  "results": [
+  {
+   "id": "res-enpire-pass-at-8",
+   "protocol_id": "bp-enpire",
+   "configuration_id": "cfg-enpire-pass-at-8",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-enpire",
+   "benchmark_version": "ENPIRE project page; checked 2026-12-08",
+   "model": "NVIDIA ENPIRE learned manipulation policy",
+   "model_configuration": "Policy improved by coding agents; up to 8 failure-conditioned retries per subtask",
+   "track": "Learned Manipulation Policy",
+   "task_scope": "Bounded tasks of the project evaluation",
+   "metric": "Success after up to 8 failure-conditioned retries per subtask (pass@8)",
+   "value": 99,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "enpire-pass-at-8",
+   "result_date": null,
+   "date_meaning": null,
+   "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+   "source_locator": "Learned Manipulation Policy; What pass@8 means",
+   "checked_at": "2026-12-08",
+   "evidence_status": "Reported by the project authors; Why Humanoid? did not rerun these trials.",
+   "limitations": "Not first-attempt success, not 8 independent samples, not production yield or availability. Number of evaluations not stated.",
+   "conditions": "Up to 8 in-context retries per subtask within one long-horizon rollout; reset, safety, verification and logging provided by the environment module."
+  },
+  {
+   "id": "res-paw-agentic-d10-1-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-claude-fable-5-2",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Fable 5.2",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 65,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-1-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Fable 5.2",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 73,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-1-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Fable 5.2",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 69,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-1-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Fable 5.2",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 52,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-2-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-gemini-4-carbon",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Carbon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 45,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-2-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Carbon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 47,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-2-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Carbon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 49,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-2-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Carbon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 38,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-3-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-claude-opus-5-5",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Opus 5.5",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 39,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-3-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Opus 5.5",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 44,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-3-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Opus 5.5",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 48,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-3-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Claude Opus 5.5",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 26,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-4-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-gemini-4-argon",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Argon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 35,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-4-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Argon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 41,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-4-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Argon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 40,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-4-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Gemini 4 Argon",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 23,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-5-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-gpt-6-astra",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "GPT-6 Astra",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 34,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-5-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "GPT-6 Astra",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 35,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-5-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "GPT-6 Astra",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 41,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-5-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "GPT-6 Astra",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 25,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-6-1",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": "cfg-paw-agentic-mistral-large-4",
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Mistral Large 4",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Overall",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 7,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": 900,
+   "comparability_group": "paw-agentic-d10-success-overall",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Overall placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-6-2",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Mistral Large 4",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Nominal",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 8,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-nominal",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Nominal placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-6-3",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Mistral Large 4",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Interpolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 11,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-interpolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Interpolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-d10-6-4",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "success_rate",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; export 2026-11-20",
+   "model": "Mistral Large 4",
+   "model_configuration": "Agentic robot-code generation",
+   "track": "D10 / Extrapolation",
+   "task_scope": "e01-e10",
+   "metric": "Success",
+   "value": 2,
+   "unit": "%",
+   "direction": "higher",
+   "n_evals": null,
+   "comparability_group": "paw-agentic-d10-success-extrapolation",
+   "result_date": "2026-11-20",
+   "date_meaning": "Leaderboard export date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "PAW-GEN-10-Agentic: Success table; metric definitions; changelog",
+   "checked_at": "2026-11-23",
+   "evidence_status": "Primary leaderboard transcribed; not independently replicated",
+   "limitations": "Per-condition sample counts unavailable; percentages rounded; do not infer significance or VLA results.",
+   "conditions": "Success = episodes rated Ok or Excellent; Extrapolation placement condition"
+  },
+  {
+   "id": "res-paw-agentic-verdict-done-failure",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "count",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; agentic robotics article 2026-11-12",
+   "model": "Six agents, pooled",
+   "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+   "track": "Final evaluation / Done declarations",
+   "task_scope": "Ten bimanual tasks",
+   "metric": "Episodes declared done, verdict failure",
+   "value": 226,
+   "unit": "episodes",
+   "direction": "lower",
+   "n_evals": 3787,
+   "comparability_group": "paw-agentic-verdicts-done-failure",
+   "result_date": "2026-11-12",
+   "date_meaning": "Article publication date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "evidence_status": "Reported by the Poke and Wiggle authors; Why Humanoid? did not rerun these trials.",
+   "limitations": "Pooled over six agents; not attributable to any one agent. Counts episodes with a recorded verdict only (3787 of 5400). The direction is formal; counts are not ranked.",
+   "conditions": "One cell of the source confusion table of done declarations against recorded verdicts; 3787 of 5400 final evaluation episodes have a recorded verdict."
+  },
+  {
+   "id": "res-paw-agentic-verdict-done-success",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "count",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; agentic robotics article 2026-11-12",
+   "model": "Six agents, pooled",
+   "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+   "track": "Final evaluation / Done declarations",
+   "task_scope": "Ten bimanual tasks",
+   "metric": "Episodes declared done, verdict success",
+   "value": 1691,
+   "unit": "episodes",
+   "direction": "higher",
+   "n_evals": 3787,
+   "comparability_group": "paw-agentic-verdicts-done-success",
+   "result_date": "2026-11-12",
+   "date_meaning": "Article publication date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "evidence_status": "Reported by the Poke and Wiggle authors; Why Humanoid? did not rerun these trials.",
+   "limitations": "Pooled over six agents; not attributable to any one agent. Counts episodes with a recorded verdict only (3787 of 5400). The direction is formal; counts are not ranked.",
+   "conditions": "One cell of the source confusion table of done declarations against recorded verdicts; 3787 of 5400 final evaluation episodes have a recorded verdict."
+  },
+  {
+   "id": "res-paw-agentic-verdict-failed-failure",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "count",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; agentic robotics article 2026-11-12",
+   "model": "Six agents, pooled",
+   "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+   "track": "Final evaluation / Done declarations",
+   "task_scope": "Ten bimanual tasks",
+   "metric": "Episodes declared failed, verdict failure",
+   "value": 1848,
+   "unit": "episodes",
+   "direction": "higher",
+   "n_evals": 3787,
+   "comparability_group": "paw-agentic-verdicts-failed-failure",
+   "result_date": "2026-11-12",
+   "date_meaning": "Article publication date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "evidence_status": "Reported by the Poke and Wiggle authors; Why Humanoid? did not rerun these trials.",
+   "limitations": "Pooled over six agents; not attributable to any one agent. Counts episodes with a recorded verdict only (3787 of 5400). The direction is formal; counts are not ranked.",
+   "conditions": "One cell of the source confusion table of done declarations against recorded verdicts; 3787 of 5400 final evaluation episodes have a recorded verdict."
+  },
+  {
+   "id": "res-paw-agentic-verdict-failed-success",
+   "protocol_id": "bp-paw-agentic",
+   "configuration_id": null,
+   "measure_kind": "count",
+   "benchmark_id": "bm-paw",
+   "benchmark_version": "PAW-GEN-10-Agentic; agentic robotics article 2026-11-12",
+   "model": "Six agents, pooled",
+   "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+   "track": "Final evaluation / Done declarations",
+   "task_scope": "Ten bimanual tasks",
+   "metric": "Episodes declared failed, verdict success",
+   "value": 22,
+   "unit": "episodes",
+   "direction": "lower",
+   "n_evals": 3787,
+   "comparability_group": "paw-agentic-verdicts-failed-success",
+   "result_date": "2026-11-12",
+   "date_meaning": "Article publication date; not experiment date",
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "evidence_status": "Reported by the Poke and Wiggle authors; Why Humanoid? did not rerun these trials.",
+   "limitations": "Pooled over six agents; not attributable to any one agent. Counts episodes with a recorded verdict only (3787 of 5400). The direction is formal; counts are not ranked.",
+   "conditions": "One cell of the source confusion table of done declarations against recorded verdicts; 3787 of 5400 final evaluation episodes have a recorded verdict."
+  },
   {
    "id": "res-robocolosseum-g1-carry-box-v1-g05-g1-progress",
    "protocol_id": "bp-robocolosseum-g1-finetune",
@@ -9456,6 +12072,333 @@
    "conditions": "Six-minute time limit per trial; two YAM arms with grippers. Agent has overhead and wrist camera views. End-to-end completion judged from end-state images with task rubric; partial progress is not completion."
   }
  ],
- "verification_methods": [],
- "derived_metrics": []
+ "verification_methods": [
+  {
+   "id": "vm-enpire-pass-at-8",
+   "protocol_id": "bp-enpire",
+   "result_ids": [
+    "res-enpire-pass-at-8"
+   ],
+   "scope": "The pass@8 figure of the learned manipulation policy",
+   "fields": {
+    "assessor": {
+     "label": "Who or what decides the outcome",
+     "basis": "not_established",
+     "value": null,
+     "kind": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "signal": {
+     "label": "Signal the decision is based on",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "criterion": {
+     "label": "Success criterion",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "metric_denominator": {
+     "label": "Metric and denominator",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "The number of evaluations is not stated in the selected section."
+    },
+    "attempt_policy": {
+     "label": "First attempt or retries",
+     "basis": "source_stated",
+     "value": "Up to 8 failure-conditioned in-context retries per subtask within one long-horizon rollout",
+     "kind": "retries_within_rollout",
+     "locator": "What pass@8 means"
+    },
+    "retry_budget": {
+     "label": "Retry budget and scope",
+     "basis": "source_stated",
+     "value": "8 per subtask",
+     "locator": "What pass@8 means"
+    },
+    "time_window": {
+     "label": "Time window",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "preparation_reset": {
+     "label": "Preparation and reset",
+     "basis": "source_stated",
+     "value": "Reset, safety, verification and logging provided by the environment module",
+     "locator": "Environment module"
+    },
+    "verdict_quality": {
+     "label": "Agreement or false-positive and false-negative measures",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    }
+   },
+   "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+   "source_locator": "What pass@8 means; Environment module",
+   "checked_at": "2026-12-08",
+   "limitations": "Not first-attempt success and not 8 independent samples."
+  },
+  {
+   "id": "vm-paw-agentic-done-verdicts",
+   "protocol_id": "bp-paw-agentic",
+   "result_ids": [
+    "res-paw-agentic-verdict-done-success",
+    "res-paw-agentic-verdict-done-failure",
+    "res-paw-agentic-verdict-failed-success",
+    "res-paw-agentic-verdict-failed-failure"
+   ],
+   "scope": "Done and failed declarations of six agents against recorded verdicts, pooled; 3787 of 5400 final evaluation episodes",
+   "fields": {
+    "assessor": {
+     "label": "Who or what decides the outcome",
+     "basis": "source_stated",
+     "value": "A teleoperator rates each trial; the agent's declaration is compared with that rating",
+     "kind": "human",
+     "locator": "Article: Introduction; Finding 3 table"
+    },
+    "signal": {
+     "label": "Signal the decision is based on",
+     "basis": "source_stated",
+     "value": "The agent's own done or failed declaration, compared with the teleoperator rating",
+     "locator": "Article: Finding 3 table"
+    },
+    "criterion": {
+     "label": "Success criterion",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "metric_denominator": {
+     "label": "Metric and denominator",
+     "basis": "source_stated",
+     "value": "Counts of episodes with a recorded verdict: 3787 of 5400, pooled over six agents",
+     "locator": "Article: done declarations"
+    },
+    "attempt_policy": {
+     "label": "First attempt or retries",
+     "basis": "not_established",
+     "value": null,
+     "kind": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "retry_budget": {
+     "label": "Retry budget and scope",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "time_window": {
+     "label": "Time window",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "preparation_reset": {
+     "label": "Preparation and reset",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "verdict_quality": {
+     "label": "Agreement or false-positive and false-negative measures",
+     "basis": "source_stated",
+     "value": "Of 1917 done declarations, 226 had a failure verdict; of 1870 failed declarations, 22 had a success verdict (pooled)",
+     "locator": "Article: done declarations"
+    }
+   },
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "limitations": "Pooled over six agents; never a per-agent rate. Episodes without a recorded verdict are outside the population."
+  },
+  {
+   "id": "vm-paw-agentic-overall-success",
+   "protocol_id": "bp-paw-agentic",
+   "result_ids": [
+    "res-paw-agentic-d10-1-1",
+    "res-paw-agentic-d10-2-1",
+    "res-paw-agentic-d10-3-1",
+    "res-paw-agentic-d10-4-1",
+    "res-paw-agentic-d10-5-1",
+    "res-paw-agentic-d10-6-1"
+   ],
+   "scope": "Overall success of each of the six agents over 900 final evaluation trials",
+   "fields": {
+    "assessor": {
+     "label": "Who or what decides the outcome",
+     "basis": "source_stated",
+     "value": "People rate every final evaluation trial",
+     "kind": "human",
+     "locator": "Article (agentic robotics): Introduction; Finding 11"
+    },
+    "signal": {
+     "label": "Signal the decision is based on",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "criterion": {
+     "label": "Success criterion",
+     "basis": "source_stated",
+     "value": "Episode rated Ok or Excellent",
+     "locator": "Leaderboard: metric definitions"
+    },
+    "metric_denominator": {
+     "label": "Metric and denominator",
+     "basis": "source_stated",
+     "value": "Share of 900 final evaluation trials per model, overall placement condition",
+     "locator": "Leaderboard: PAW-GEN-10-Agentic success table"
+    },
+    "attempt_policy": {
+     "label": "First attempt or retries",
+     "basis": "not_established",
+     "value": null,
+     "kind": null,
+     "missing_reason": "First-attempt success is not established in the selected sections."
+    },
+    "retry_budget": {
+     "label": "Retry budget and scope",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "time_window": {
+     "label": "Time window",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "preparation_reset": {
+     "label": "Preparation and reset",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "verdict_quality": {
+     "label": "Agreement or false-positive and false-negative measures",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    }
+   },
+   "source_url": "https://pokeandwiggle.com/leaderboard",
+   "source_locator": "Metric definitions; Success table; article Introduction and Finding 11",
+   "checked_at": "2026-12-08",
+   "limitations": "Whether retries were allowed, and any retry budget, are not established."
+  },
+  {
+   "id": "vm-rc-t1-mean-score",
+   "protocol_id": "bp-robodojo-rc-tier1",
+   "result_ids": [
+    "res-robodojo-rc-tier1-astra-inspect-20261122-mean",
+    "res-robodojo-rc-tier1-astra-codex-20261122-mean"
+   ],
+   "scope": "Six-task Tier 1 mean scores of the two harnesses, 120 real-world attempts each",
+   "fields": {
+    "assessor": {
+     "label": "Who or what decides the outcome",
+     "basis": "not_established",
+     "value": null,
+     "kind": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "signal": {
+     "label": "Signal the decision is based on",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "criterion": {
+     "label": "Success criterion",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "metric_denominator": {
+     "label": "Metric and denominator",
+     "basis": "source_stated",
+     "value": "Mean score with partial credit, averaged over 120 real-world attempts per configuration",
+     "locator": "Opening paragraph"
+    },
+    "attempt_policy": {
+     "label": "First attempt or retries",
+     "basis": "not_established",
+     "value": null,
+     "kind": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "retry_budget": {
+     "label": "Retry budget and scope",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "time_window": {
+     "label": "Time window",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "preparation_reset": {
+     "label": "Preparation and reset",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    },
+    "verdict_quality": {
+     "label": "Agreement or false-positive and false-negative measures",
+     "basis": "not_established",
+     "value": null,
+     "missing_reason": "Not stated in the selected sections."
+    }
+   },
+   "source_url": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+   "source_locator": "Opening paragraph",
+   "checked_at": "2026-12-08",
+   "limitations": "A mean score with partial credit is never full success. Assessor and attempt policy are not established for the aggregate."
+  }
+ ],
+ "derived_metrics": [
+  {
+   "id": "dm-paw-agentic-false-done-share",
+   "protocol_id": "bp-paw-agentic",
+   "verification_id": "vm-paw-agentic-done-verdicts",
+   "label": "Share of done declarations with a failure verdict (pooled over six agents)",
+   "formula": "share",
+   "formula_label": "Share: sum of numerator counts divided by sum of denominator counts, as a percentage",
+   "numerator_result_ids": [
+    "res-paw-agentic-verdict-done-failure"
+   ],
+   "denominator_result_ids": [
+    "res-paw-agentic-verdict-done-success",
+    "res-paw-agentic-verdict-done-failure"
+   ],
+   "partition_result_ids": [
+    "res-paw-agentic-verdict-done-success",
+    "res-paw-agentic-verdict-done-failure",
+    "res-paw-agentic-verdict-failed-success",
+    "res-paw-agentic-verdict-failed-failure"
+   ],
+   "population": "Final evaluation episodes with a recorded verdict, pooled over six agents (3787 of 5400)",
+   "population_size": 3787,
+   "partition_basis": "source_joint_distribution",
+   "partition_basis_label": "The source reports these counts as mutually exclusive categories of one population",
+   "partition_locator": "Article: done declarations, confusion table",
+   "unit": "%",
+   "status": "computed",
+   "value": 11.79,
+   "numerator": 226,
+   "denominator": 1917,
+   "reason": null,
+   "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+   "source_locator": "Done declarations: confusion table",
+   "checked_at": "2026-12-08",
+   "limitations": "226 of 1917 done declarations. Not a per-agent rate, not a failure rate of all trials (never 226 of 5400) and not a safety rate."
+  }
+ ]
 }

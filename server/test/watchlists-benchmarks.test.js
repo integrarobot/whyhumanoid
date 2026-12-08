@@ -62,7 +62,8 @@ test('baseline and the unsealed pilot are history; the sealed pilot is new once,
   assert.equal(before.coverage.benchmark_evidence, 'available');
   const hist = (await changes(ctx, session, w.id, '?view=history')).body;
   const ids = hist.items.map((i) => i.benchmark_id).sort();
-  assert.deepEqual(ids, ['bm-robodojo', 'bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
+  // RC appears twice: its pilot milestone and the unsealed AGENTIC3 revision (operations documented), both history.
+  assert.deepEqual(ids, ['bm-robodojo', 'bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
   const base = hist.items.find((i) => i.benchmark_id === 'bm-robodojo');
   assert.equal(base.origin, 'historical_backfill');
   assert.match(base.dates.first_published_note, /not a new event/);
@@ -91,7 +92,7 @@ test('baseline and the unsealed pilot are history; the sealed pilot is new once,
   // A list created after the seal starts at the current baseline.
   const w2 = (await create(ctx, session, { name: 'Later', criteria: [{ type: 'evaluation_task', value: TASK_RC }] })).body.watchlist;
   assert.equal(w2.counts.since_review, 0);
-  assert.equal(w2.counts.matched, 1);
+  assert.equal(w2.counts.matched, 2, 'the RC pilot and the AGENTIC3 revision');
 });
 
 test('protocol, configuration and task criteria match exactly; lineage is not inheritance', async () => {
@@ -101,10 +102,10 @@ test('protocol, configuration and task criteria match exactly; lineage is not in
     const w = (await create(ctx, session, { name: c.type, criteria: [c] })).body.watchlist;
     return (await changes(ctx, session, w.id, '?view=history')).body.items.map((i) => i.benchmark_id);
   };
-  assert.deepEqual(await one({ type: 'benchmark_protocol', value: 'bp-robodojo-rc-tier1' }), ['bm-robodojo-rc-tier1']);
+  assert.deepEqual(await one({ type: 'benchmark_protocol', value: 'bp-robodojo-rc-tier1' }), ['bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1'], 'the pilot and the AGENTIC3 revision');
   assert.deepEqual(await one({ type: 'benchmark_protocol', value: 'bp-robodojo' }), ['bm-robodojo'], 'following the original never pulls in its adaptation');
   assert.deepEqual(await one({ type: 'evaluated_configuration', value: 'cfg-set-astra-codex' }), ['bm-six-easy-tasks']);
-  assert.deepEqual(await one({ type: 'evaluation_task', value: TASK_RC }), ['bm-robodojo-rc-tier1']);
+  assert.deepEqual(await one({ type: 'evaluation_task', value: TASK_RC }), ['bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1']);
 });
 
 test('mixed lists: "any" pages Deployments and benchmark changes through one ledger; "all" across families is refused', async () => {
@@ -153,7 +154,7 @@ test('withdrawn evidence leaves the summary on the next read; the withdrawal is 
   const ctx = await world(s1);
   const { session } = await signIn(ctx);
   const w = (await create(ctx, session, { name: 'SET', criteria: [{ type: 'evaluated_configuration', value: 'cfg-set-astra-codex' }] })).body.watchlist;
-  const t = readConfigurationTabs(read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json'));
+  const t = readConfigurationTabs(read('ops/agentic-operations/pilot/2026-12-08-native-readback.json').tabs);
   const row = t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex');
   row.status = 'withdrawn';
   const hidden = new Set(JSON.parse(row.result_ids));
@@ -186,7 +187,7 @@ test('late seal (Codex regression): a first publication before list creation sta
   const hist = (await changes(ctx, session, w.id, '?view=history')).body.items.find((i) => i.batch_id === PILOT || i.dates.first_published_at);
   assert.equal(hist.new_since_review, false);
   // A genuinely later publication stays unread, whatever the review time.
-  const t = readConfigurationTabs(read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json'));
+  const t = readConfigurationTabs(read('ops/agentic-operations/pilot/2026-12-08-native-readback.json').tabs);
   t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex').limitations += ' Synthetic later note.';
   const cfg2 = buildConfigurations(t, atlas, {});
   advance(ctx);
@@ -207,7 +208,7 @@ test('configuration-only correction (Codex regression): protocol and task follow
   for (const [name, c] of [['cfg', { type: 'evaluated_configuration', value: 'cfg-set-astra-codex' }], ['protocol', { type: 'benchmark_protocol', value: 'bp-six-easy-tasks' }], ['task', { type: 'evaluation_task', value: bottle }], ['rc', { type: 'benchmark_protocol', value: 'bp-robodojo-rc-tier1' }]]) {
     lists[name] = (await create(ctx, session, { name, criteria: [c] })).body.watchlist.id;
   }
-  const t = readConfigurationTabs(read('ops/evaluated-configurations/pilot/2026-12-07-configuration-tabs.master-readback.json'));
+  const t = readConfigurationTabs(read('ops/agentic-operations/pilot/2026-12-08-native-readback.json').tabs);
   const row = t.configurations.find((c) => c.configuration_id === 'cfg-set-astra-codex');
   const f = JSON.parse(row.factors);
   f.tools_controller = { ...f.tools_controller, value: `${f.tools_controller.value ?? 'Controller'} (corrected)` };

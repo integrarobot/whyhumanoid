@@ -1,7 +1,8 @@
 # Agent roles, outcome verification and lifecycle economics (WH-AGENTIC3-20261208)
 
-Status: **design for review**. No code, master write or publication yet. This document is the contract Codex reviews before
-any native master write. It extends WH-EVAL3 (`ops/evaluated-configurations/README.md`); nothing in WH-EVAL3 changes
+Status: **implemented on branch, pending release**. This document records the contract as validated by
+`server/src/benchmarks/operations.js` and `server/src/planner/acceptance/service.js`; the exact native headers and cell
+types below are the ones Codex wrote and read back on 8 Dec 2026, so future master updates reuse them unchanged. It extends WH-EVAL3 (`ops/evaluated-configurations/README.md`); nothing in WH-EVAL3 changes
 meaning, and every existing record, id, field and consumer keeps working.
 
 The question the three features answer, for one task and one cycle time: which evaluated configuration has relevant
@@ -36,20 +37,23 @@ One row per evaluated configuration (`CONFIGURATION_ID` must exist in Evaluated 
 CONFIGURATION_ID | ROLES | DEPENDENCIES | SOURCE_URL | SOURCE_LOCATOR | CHECKED_AT | LIMITATIONS | STATUS
 ```
 
-`ROLES`: a JSON array (possibly empty, never guessed). Roles compose; the list is not a maturity ladder and has no order.
+`ROLES`: a JSON object with exactly the four role keys, each with exactly the two phase keys `development` (before or
+between evaluated runs: generation, training, adaptation) and `runtime` (during an evaluated attempt). Every phase cell
+is `{basis, value, locator | missing_reason, performs}`. Roles compose; they are not a maturity ladder and have no order.
 
 ```json
-[{ "role": "code_generation", "phase": "development", "basis": "source_stated", "value": "…", "locator": "…" }]
+{ "code_generation": {
+    "development": { "basis": "source_stated", "value": "…", "locator": "…", "performs": true },
+    "runtime": { "basis": "not_established", "value": null, "missing_reason": "…", "performs": null } },
+  "policy_training": { … }, "online_orchestration": { … }, "action_production": { … } }
 ```
 
-- `role`: `code_generation` (writes a program or skill code), `policy_training` (trains or improves a learned policy),
-  `online_orchestration` (selects and sequences skills or tools while the robot runs), `action_production` (outputs the
-  robot's actions or motion targets directly).
-- `phase`: `development` (before or between evaluation runs: generation, training, adaptation) or `runtime` (during an
-  evaluated attempt). The same role can appear once per phase.
-- `basis`: `source_stated` (value and locator required) or `not_established` (value null, `missing_reason` required).
-  A role absent from the array is not asserted either way; the page says "roles not established" when the array is
-  empty.
+- Role keys: `code_generation` (writes a program or skill code), `policy_training` (trains or improves a learned
+  policy), `online_orchestration` (selects and sequences skills or tools while the robot runs), `action_production`
+  (outputs the robot's actions or motion targets directly). Unknown keys are refused.
+- `basis`: `source_stated` (plain-text `value` up to 600 characters, `locator` and boolean `performs` required),
+  `not_established` or `not_applicable` (`value` and `performs` null, `missing_reason` required). `performs: false` is
+  only ever a stated `no`; `not_established` is never read as `no`.
 
 `DEPENDENCIES`: a JSON object with exactly these keys, each `{value, basis, locator | missing_reason}` with the same
 bases as factors (`source_stated`, `not_established`, `not_applicable`):
@@ -87,30 +91,38 @@ Inference guards (validator and tests):
 
 ### 2.1 Master tab `Verification Methods` (optional, contract `verification-methods/1`)
 
-One row per verification method of a protocol, optionally narrowed to configurations or results. Exact headers:
+One row per verification method of a protocol, scoped to an explicit list of its results. Exact headers:
 
 ```
-VERIFICATION_ID | PROTOCOL_ID | CONFIGURATION_IDS | RESULT_IDS | FIELDS | SOURCE_URL | SOURCE_LOCATOR | CHECKED_AT |
-LIMITATIONS | STATUS
+VERIFICATION_ID | PROTOCOL_ID | RESULT_IDS | SCOPE | FIELDS | SOURCE_URL | SOURCE_LOCATOR | CHECKED_AT | LIMITATIONS |
+STATUS
 ```
 
-- `VERIFICATION_ID`: `vm-<slug>`. `CONFIGURATION_IDS` and `RESULT_IDS`: JSON arrays of existing ids (may be empty:
-  then it applies to the whole protocol).
-- `FIELDS`: a JSON object with exactly these keys, each `{value, basis, locator | missing_reason}`:
+- `VERIFICATION_ID`: `vm-<slug>`. `PROTOCOL_ID`: a published `bp-` protocol.
+- `RESULT_IDS`: a non-empty JSON list of distinct `res-` ids, each a published result of that protocol. There is no
+  protocol-wide default: a result not listed has no method. One published method per result.
+- `SCOPE`: required plain text (up to 600 characters) saying which results and population the method covers.
+- `FIELDS`: a JSON object with exactly these nine keys, each `{basis, value, locator | missing_reason}` with the bases
+  `source_stated`, `not_established` or `not_applicable`. `assessor` and `attempt_policy` also carry a closed `kind`
+  (required when stated, null otherwise); the kind is a separate field, never a prefix of `value`.
 
 | Key | Meaning |
 |---|---|
-| `assessor` | Who or what decides: `value` starts with one of `human:`, `instrument:`, `model:`, `self_declaration:`, `other:` |
+| `assessor` | Who or what decides; `kind`: `human`, `instrument`, `model`, `self_declaration` or `other` |
 | `signal` | The evidence the assessor uses (video, sensor reading, final state, the agent's own report) |
 | `criterion` | The success criterion as the source states it |
 | `metric_denominator` | Metric and what it is counted over (episodes, subtasks, trials with a recorded verdict) |
-| `attempt_policy` | `first_attempt` or `after_retries`, with source wording |
+| `attempt_policy` | Source wording; `kind`: `first_attempt`, `retries_within_rollout`, `independent_samples` or `other` |
 | `retry_budget` | Retries allowed and their scope (per task, per subtask, within one rollout) |
 | `time_window` | Time limit per attempt or rollout |
 | `preparation_reset` | Preparation and reset between trials, and who does it |
 | `verdict_quality` | Known agreement, false-positive or false-negative measures (described here; numbers are results) |
 
-A `self_declaration:` assessor is never presented as independent verification; agreement with a human is never
+Shared policy checks (`attemptPolicyProblems`, applied to master rows and again to the served snapshot): a stated
+`first_attempt` policy with a stated retry budget is refused (use `not_applicable`), and any other stated policy with a
+`not_applicable` budget is refused (state it or leave it `not_established`).
+
+A `self_declaration` assessor is never presented as independent verification; agreement with a human is never
 presented as task success.
 
 ### 2.2 Numbers: Benchmark Results rows and derived metrics
@@ -142,10 +154,10 @@ CHECKED_AT | LIMITATIONS | STATUS
 - Missing, withdrawn or unreported inputs and a zero denominator give `not_computable` with the reason, never zero. The
   export refuses a published method or derived metric whose input left the atlas.
 
-Worked example (values confirmed by Codex on 8 Dec 2026; rows to be written natively): Poke and Wiggle verdicts. Four
+Worked example (written natively and read back by Codex on 8 Dec 2026): Poke and Wiggle verdicts. Four
 count cells with their own groups, done-and-correct 1691, done-but-wrong 226, failed-but-would-have-succeeded 22,
 failed-and-correct 1848, population 3787 episodes with a recorded verdict out of 5400, pooled over six agents and owned by
-no configuration. `dm-paw-false-done-share` = 226 / (1691 + 226) = 11.79 %: the share of done declarations that were
+no configuration. `dm-paw-agentic-false-done-share` = 226 / (1691 + 226) = 11.79 %: the share of done declarations that were
 wrong. It is never 226 / 5400, not a per-agent rate, not a failure rate of all trials and not a safety rate.
 
 ENPIRE: pass@8 is a result with `metric` "Success after up to 8 failure-conditioned retries per subtask (pass@8)" and its
@@ -153,17 +165,20 @@ own comparability group; it is never placed in a first-attempt group and never r
 
 ### 2.3 Public projection and APIs
 
-`configurations.json` adds top-level `verification_methods` and `derived_metrics` (with computed value, numerator,
-denominator, formula, scope). Result views show "Verified by: Human rater (video)" or "Self-declared by the agent",
-and "First attempt" or "After up to N retries per subtask". HTTP, MCP and CLI as in 1.2. `compareResults()` refuses a
-direct comparison when the two results differ in assessor kind, attempt policy, retry budget or denominator, and says
-which.
+`configurations.json` adds top-level `verification_methods` and `derived_metrics` (recomputed value, numerator,
+denominator, formula, population and partition). The page shows each result's method in a "How the outcome was
+verified" block with the nine fields and their kinds, or says that no method is documented, and lists derived metrics
+under "Metrics computed from source counts" as attributed to no configuration when pooled. HTTP, MCP and CLI as in 1.2.
+`compareResults()` compares `assessor`, `attempt_policy`, `retry_budget` and `metric_denominator`
+(`VERIFICATION_COMPARE_KEYS`): a stated difference gives `not_comparable` with the fields named; a field not established
+on either side gives `comparable_measure_verification_unknown` (or a source contrast with the reason), never a match.
 
 ### 2.4 Private acceptance-trial criterion (Planner)
 
 As implemented (contract `whyhumanoid.acceptance-trial-draft/2`, no migration):
 
-- New owner fields: `assessor_kind` (human, instrument, model, self_declaration, other), `assessor`, `attempt_policy`
+- New owner fields: `assessor_kind` (`human`, `instrument`, `model` or `other`; a customer's own criterion is never
+  self-declared by the agent), `assessor`, `attempt_policy`
   (`first_attempt_only` or `retries_allowed`), `max_retries`, `retry_scope` (`per_trial` or `per_step`),
   `reset_policy` and `time_window`. `first_attempt_only` with a retry budget or scope is refused (422).
 - The criterion is the set of outcome and condition fields: required output, objects and variations, action sequence,
@@ -253,35 +268,35 @@ field `lifecycle`), MCP Planner tools (existing item read/write), exports (scena
 analysis), assistant context (read only). Prices, subscriptions, entitlements, Stripe, fair use and paid AI calls are
 unchanged.
 
-## 4. Pilot payload (master first; Codex writes natively)
+## 4. Pilot rows (master first; written natively by Codex)
 
-This session cannot reach the primary sources (the network policy blocks robocurve.org, pokeandwiggle.com,
-research.nvidia.com, graph-robots.github.io, arxiv.org and berkeleyautomation.github.io), so every value and locator below is a
-proposal based on Codex's 8 Dec 2026 source check and must be confirmed or corrected verbatim at native write and full
-readback. Nothing is published from this proposal.
+The proposal `pilot/2026-12-08-native-write-payload.json` (and its generator) is history. The evidence is Codex's full
+native read-back of 8 Dec 2026, committed as `pilot/2026-12-08-native-readback.json` (public content only, no workbook
+id): seven bounded destinations, 475 written cells, every value read back equal, numeric cells native numbers, all 2731
+earlier results and every earlier benchmark, protocol, configuration and comparison row unchanged.
 
-- **RoboDojo-RC** (existing): `Configuration Operations` rows for `cfg-rc-t1-astra-codex` and
-  `cfg-rc-t1-astra-inspect-robots` (harness, tools, budget as stated; roles as stated). `Verification Methods`
-  `vm-rc-t1-scoring` for `bp-robodojo-rc-tier1` (mean score with partial credit, 120 physical attempts per
-  configuration). Original RoboDojo is untouched and never labelled RC.
-- **Poke and Wiggle**: protocol `bp-paw-agentic` for `bm-paw` (10 bimanual tasks; skill library, planner, task simulator,
-  10 teleoperated demonstrations, up to 30 simulation and 10 real adaptation trials; final evaluation 900 trials per
-  model). Configurations for the agents with recorded verdicts as the source names them. Results: the four confusion
-  counts (pooled, episodes with recorded verdict), best-agent task success as defined by the source (distinct from
-  progress), and the timing statements as source-reported durations with their aggregation conditions. Derived
-  `dm-paw-false-done-share`. Existing 24 `Success %` leaderboard rows unchanged.
-- **ENPIRE**: a benchmark entry only if Codex confirms the project wants one (otherwise configuration operations attach
-  through a protocol citing the existing software profile). pass@8 99 % with "up to 8 failure-conditioned retries per
-  subtask in one long-horizon rollout"; first-attempt value only if the source states one. Environment module
-  dependencies (reset, safety, verification, logging) in `DEPENDENCIES`.
-- **GaP** (optional): 8 tasks, four simulated and four real, bounded workcell and task variation, Franka, UR5 and
-  bimanual rigs; generated artefacts versus runtime. Never labelled humanoid or factory reconstruction.
-- **Berkeley agentic robotics**: may support `code_generation` (development) and ROS2 runtime dependencies; "no frontier
-  agent in the final ROS2 loop" maps to `frontier_model_at_runtime: no` only, never to "no learned perception".
-- Jack Louis commentary: motivation only; nothing ingested.
+- **Benchmarks / Benchmark Results** (by id, `export-benchmarks.mjs --add-from`): `bm-enpire`; the four pooled PAW
+  verdict counts (`res-paw-agentic-verdict-*`, measure kind `count`, each with its own comparability group, N_EVALS
+  3787, embodiment "Bimanual robot; exact model not stated in the article") and `res-enpire-pass-at-8` (99 %, N_EVALS
+  not stated).
+- **Benchmark Protocols**: `bp-paw-agentic` (one reported evaluation family: article of 12 Nov and leaderboard export
+  of 20 Nov; identical episodes not claimed) and `bp-enpire`.
+- **Evaluated Configurations**: six `cfg-paw-agentic-<model>` rows, each owning only its overall success result, and
+  `cfg-enpire-pass-at-8`.
+- **Configuration Operations**: the six PAW agents (development code generation stated; runtime online orchestration
+  stated as a conditional design, per-episode occurrence unknown; runtime code generation unknown), ENPIRE and the two
+  RoboDojo-RC configurations. Original RoboDojo and SET have none.
+- **Verification Methods**: `vm-paw-agentic-overall-success` (human raters, Ok or Excellent, attempt policy unknown),
+  `vm-paw-agentic-done-verdicts` (teleoperator rating, pooled), `vm-enpire-pass-at-8` (retries within one rollout,
+  8 per subtask, assessor unknown) and `vm-rc-t1-mean-score` (mean score with partial credit).
+- **Derived Metrics**: `dm-paw-agentic-false-done-share` = 226 / 1917 = 11.79 %, pooled, owned by no configuration.
 
-Import: by id (`benchmark_ids` for the new results; a new bounded scope for the four tabs), dry run, apply, dry run,
-with byte and field comparison against the master receipt. No full master import.
+Deferred: GaP numeric data, the PAW timing statements (until their aggregation conditions are recorded) and the
+Berkeley rows. Nothing from commentary is ingested.
+
+Export: `export-benchmarks.mjs --add-from <read-back>`, then `export-evaluations.mjs --from <read-back tabs>
+--exported-at 2026-12-08T22:24:29.727Z` (re-read with `--check --from`), then `benchmark-events.mjs record --batch
+agentic3-20261208` (unsealed until the Pages publication is verified, then `seal`). No full master import.
 
 ## 5. Tests
 
@@ -300,11 +315,12 @@ with byte and field comparison against the master receipt. No full master import
 ## 6. Release order
 
 Production serves `evaluated-configurations/1` today. The new Worker reads both contracts (version 1 is upgraded on read
-with no operations, methods or derived metrics), proven by the tests above against the real version 1 file. Order:
+with no operations, methods or derived metrics), proven by the tests above against the real version 1 file. The
+candidate already carries the version 2 snapshot with the pilot rows. Order:
 
 1. Codex accepts the exact candidate; CI green.
 2. Deploy the Worker to TEST, verify both snapshots, then deploy the Worker to production while Pages still serves
    version 1, and verify production reads it unchanged (HTTP, MCP, compare, Planner drafts).
-3. Only then merge, so Pages publishes the version 2 snapshot; verify production again.
-4. Codex writes the pilot rows natively; a bounded export by id, its events record and a second Pages publication follow
-   the same verification.
+3. Only then merge, so Pages publishes the version 2 snapshot, the ENPIRE benchmark page and the lifecycle editor;
+   verify production again (page, HTTP, MCP, CLI, Planner).
+4. Seal the `agentic3-20261208` events batch with the verified Pages run and commit, by its own PR.

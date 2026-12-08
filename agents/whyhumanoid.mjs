@@ -36,7 +36,7 @@ Commands
   offer-changes [--basis recorded|published] [--since YYYY-MM-DD]
                                    New offers, versions and withdrawals (public)
   evaluations [--benchmark bm-…|--protocol bp-…|--configuration cfg-…|--result res-…]
-                                   Benchmark protocols, evaluated configurations and source contrasts (public)
+                                   Benchmark protocols, evaluated configurations, roles and dependencies, verification methods, derived metrics and source contrasts (public)
   compare-results <res-…> <res-…>  Whether two results may be compared and why; never a ranking (public)
   evidence-events [--benchmark bm-…]
                                    Published changes to benchmark evidence (public)

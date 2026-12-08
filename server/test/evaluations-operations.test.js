@@ -312,17 +312,16 @@ test('the new runtime reads the real version 1 snapshot and the version 2 snapsh
 
 // ---- The native-write pilot payload (proposal; Codex writes the master) ----------------------------------------------
 
-test('pilot payload: the proposed rows validate against the contract and give the confirmed figures', async () => {
+test('native read-back: the written rows validate against the contract and give the confirmed figures', async () => {
   const { addFromReceipt } = await import('../../tools/export-benchmarks.mjs');
-  const payload = read('ops/agentic-operations/pilot/2026-12-08-native-write-payload.json');
-  const atlas = addFromReceipt(realAtlas, payload, { receiptName: 'pilot', builtAt: '2026-12-08T09:00:00.000Z' });
-  // Additive: every earlier benchmark and result unchanged, the 24 PAW rows included.
-  for (const r of realAtlas.results) assert.deepEqual(atlas.results.find((x) => x.id === r.id), r);
+  const payload = read('ops/agentic-operations/pilot/2026-12-08-native-readback.json');
+  assert.equal(payload.receipt.status, 'native_written_and_fully_read_back');
+  // Added by id once: the published atlas already holds these rows, and a second addition is refused.
+  assert.throws(() => addFromReceipt(realAtlas, payload, { receiptName: 'again', builtAt: '2026-12-08T09:00:00.000Z' }), /already published/);
+  const atlas = realAtlas;
+  for (const row of payload.results) assert.ok(atlas.results.some((r) => r.id === row[0]), row[0]);
   assert.equal(atlas.results.filter((r) => r.benchmark_id === 'bm-paw').length, 28);
-  const v = structuredClone(readback);
-  for (const [tab, rows] of Object.entries(payload.tabs)) {
-    if (rows.append) { assert.deepEqual(rows.append[0], v[tab][0]); v[tab].push(...rows.append.slice(1)); } else v[tab] = rows;
-  }
+  const v = payload.tabs;
   const tabs = readConfigurationTabs(v);
   assert.deepEqual(configurationProblems(tabs, atlas), []);
   const s = buildConfigurations(tabs, atlas, { exportedAt: '2026-12-08T09:00:00.000Z', builtAt: '2026-12-08T09:00:00.000Z' });
@@ -357,6 +356,11 @@ test('pilot payload: the proposed rows validate against the contract and give th
   assert.equal(pawOps.roles.code_generation.runtime.basis, 'not_established');
   for (const id of d.partition_result_ids) assert.match(atlas.results.find((r) => r.id === id).embodiment, /exact model not stated/);
   assert.equal(e.fields.assessor.basis, 'not_established');
+  // The static page renders roles, verification and the derived share from the same snapshot.
+  const { renderConfigurations } = await import('../../tools/configurations-view.mjs');
+  const html = renderConfigurations(s);
+  for (const x of ['What the agent does, and what the run depends on', 'How the outcome was verified', 'Metrics computed from source counts', '11.79 %', '226 of 1917', 'not attributed to any configuration', 'Population, N = 3787']) assert.ok(html.includes(x), x);
+  assert.ok(!/226 of 5400(?!\))/.test(html.replace('never 226 of 5400', '')), 'never 226 of 5400 as a value');
   // Original RoboDojo is untouched.
   assert.deepEqual(s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map((c) => c.operations), s.configurations.filter((c) => c.protocol_id === 'bp-robodojo').map(() => null));
   // Public content only.
@@ -395,4 +399,28 @@ test('Codex 7533022055: a frozen derived share changes when any partition input 
   // Back to the frozen state: unchanged again.
   ctx.publicFiles.set(CONFIGURATIONS_PATH, JSON.stringify(snap));
   assert.equal((await status()).status, 'unchanged');
+});
+
+test('published snapshot: built from the native read-back, with the confirmed figures and no inference', async () => {
+  const readback = read('ops/agentic-operations/pilot/2026-12-08-native-readback.json');
+  assert.equal(readback.receipt.status, 'native_written_and_fully_read_back');
+  const snap = read('data/benchmarks/configurations.json');
+  assert.equal(snap.contract, 'evaluated-configurations/2');
+  const atlas = read('data/benchmarks/atlas.json');
+  for (const row of readback.results) assert.ok(atlas.results.some((r) => r.id === row[0]), `${row[0]} is in the atlas`);
+  const dm = snap.derived_metrics.find((d) => d.id === 'dm-paw-agentic-false-done-share');
+  assert.deepEqual([dm.value, dm.numerator, dm.denominator, dm.status], [11.79, 226, 1917, 'computed']);
+  assert.ok(!snap.configurations.some((c) => c.id.startsWith('cfg-paw-agentic') && c.result_ids.some((r) => r.startsWith('res-paw-agentic-verdict'))), 'pooled counts belong to no agent');
+  const vm = (id) => snap.verification_methods.find((m) => m.id === id);
+  assert.equal(vm('vm-paw-agentic-done-verdicts').fields.assessor.kind, 'human');
+  assert.equal(vm('vm-enpire-pass-at-8').fields.assessor.basis, 'not_established');
+  assert.equal(vm('vm-enpire-pass-at-8').fields.attempt_policy.kind, 'retries_within_rollout');
+  const enpire = snap.configurations.find((c) => c.id === 'cfg-enpire-pass-at-8');
+  assert.equal(enpire.operations.roles.code_generation.development.performs, true);
+  assert.equal(enpire.operations.roles.code_generation.runtime.basis, 'not_established');
+  assert.equal(enpire.operations.dependencies.frontier_model_at_runtime.basis, 'not_established');
+  assert.equal(snap.configurations.find((c) => c.id === 'cfg-set-astra-codex').operations, null);
+  assert.deepEqual(configurationSnapshotProblems(snap), []);
+  const rebuilt = buildConfigurations(readConfigurationTabs(readback.tabs), atlas, { exportedAt: snap.snapshot.exported_at, builtAt: snap.snapshot.built_at });
+  for (const k of ['protocols', 'configurations', 'comparisons', 'results', 'verification_methods', 'derived_metrics']) assert.deepEqual(rebuilt[k], snap[k], k);
 });

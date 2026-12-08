@@ -8960,7 +8960,8 @@
     "/benchmarks/robocolosseum/",
     "/benchmarks/results/robodojo-rc-tier1/",
     "/benchmarks/results/six-easy-tasks/",
-    "/benchmarks/configurations/"
+    "/benchmarks/configurations/",
+    "/benchmarks/results/enpire/"
   ],
   "safety": [
     "/deployments/safety/",

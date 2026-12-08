@@ -93,9 +93,20 @@
    },
    "bm-six-easy-tasks": {
     "name": "Six Easy Tasks (SET)"
+   },
+   "bm-enpire": {
+    "name": "NVIDIA ENPIRE (pass@8 evaluation)"
    }
   },
   "protocols": {
+   "bp-enpire": {
+    "name": "NVIDIA ENPIRE pass@8 evaluation (Project page checked 2026-12-08)",
+    "benchmark_id": "bm-enpire"
+   },
+   "bp-paw-agentic": {
+    "name": "Poke and Wiggle PAW-GEN-10-Agentic (Final evaluation published November 2026)",
+    "benchmark_id": "bm-paw"
+   },
    "bp-robocolosseum-g1-finetune": {
     "name": "RoboColosseum Fine-tune on Unitree G1 (Unitree G1 Fine-tune leaderboard; 2026-12-02 snapshot)",
     "benchmark_id": "bm-robocolosseum"
@@ -118,6 +129,41 @@
    }
   },
   "configurations": {
+   "cfg-enpire-pass-at-8": {
+    "name": "ENPIRE policy with up to 8 retries per subtask",
+    "protocol_id": "bp-enpire",
+    "benchmark_id": "bm-enpire"
+   },
+   "cfg-paw-agentic-claude-fable-5-2": {
+    "name": "Claude Fable 5.2, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
+   "cfg-paw-agentic-claude-opus-5-5": {
+    "name": "Claude Opus 5.5, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
+   "cfg-paw-agentic-gemini-4-argon": {
+    "name": "Gemini 4 Argon, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
+   "cfg-paw-agentic-gemini-4-carbon": {
+    "name": "Gemini 4 Carbon, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
+   "cfg-paw-agentic-gpt-6-astra": {
+    "name": "GPT-6 Astra, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
+   "cfg-paw-agentic-mistral-large-4": {
+    "name": "Mistral Large 4, agentic code generation",
+    "protocol_id": "bp-paw-agentic",
+    "benchmark_id": "bm-paw"
+   },
    "cfg-rc-t1-astra-codex": {
     "name": "GPT-6.2 Astra with Codex",
     "protocol_id": "bp-robodojo-rc-tier1",
@@ -711,6 +757,14 @@
    "bm-six-easy-tasks|ziplock": {
     "benchmark_id": "bm-six-easy-tasks",
     "task": "ziplock"
+   },
+   "bm-paw|Ten bimanual tasks": {
+    "benchmark_id": "bm-paw",
+    "task": "Ten bimanual tasks"
+   },
+   "bm-enpire|Bounded tasks of the project evaluation": {
+    "benchmark_id": "bm-enpire",
+    "task": "Bounded tasks of the project evaluation"
    }
   }
  },
@@ -744,7 +798,8 @@
    "bm-aa-robotics-sim": "2f19a69d51b7f16e",
    "bm-nvidia-robolab-120": "c6903779794482ef",
    "bm-robodojo-rc-tier1": "6ea8b0ca95841f8b",
-   "bm-six-easy-tasks": "ee844531fde5a56c"
+   "bm-six-easy-tasks": "ee844531fde5a56c",
+   "bm-enpire": "d7220d11eb7a7540"
   },
   "results": {
    "res-paw-agentic-d10-1-1": "a33f2ffcafb400d5",
@@ -3477,9 +3532,16 @@
    "res-set-container-astra-20261125-success": "bc5057cf9293b696",
    "res-set-container-fable-20261125-success": "56f2462115345caa",
    "res-set-ziplock-astra-20261125-success": "540144fa7a5ba39f",
-   "res-set-ziplock-fable-20261125-success": "363d0a7388334b2f"
+   "res-set-ziplock-fable-20261125-success": "363d0a7388334b2f",
+   "res-paw-agentic-verdict-done-success": "2f0c661fe1e1fbbc",
+   "res-paw-agentic-verdict-done-failure": "7f55ad013265b10b",
+   "res-paw-agentic-verdict-failed-success": "e8072d94591c8725",
+   "res-paw-agentic-verdict-failed-failure": "b1aa5cdb24c4681e",
+   "res-enpire-pass-at-8": "5afe484ba75a2216"
   },
   "protocols": {
+   "bp-enpire": "c689557b64c79eac",
+   "bp-paw-agentic": "48e95cf42096a5f3",
    "bp-robocolosseum-g1-finetune": "6111a4c6276e4b49",
    "bp-robocolosseum-open": "da431791ba1f9a8e",
    "bp-robodojo": "56f044d76962c5b4",
@@ -3487,8 +3549,15 @@
    "bp-six-easy-tasks": "af4b76a2cf061d8e"
   },
   "configurations": {
-   "cfg-rc-t1-astra-codex": "f310b190d2f2bf50",
-   "cfg-rc-t1-astra-inspect-robots": "ed07e89750103c27",
+   "cfg-enpire-pass-at-8": "59a4012b9b147261",
+   "cfg-paw-agentic-claude-fable-5-2": "9e65bd05e3c9b619",
+   "cfg-paw-agentic-claude-opus-5-5": "b10aa8c9cbcae73b",
+   "cfg-paw-agentic-gemini-4-argon": "d5e74f114f74f14a",
+   "cfg-paw-agentic-gemini-4-carbon": "df28f5f6b5d87eda",
+   "cfg-paw-agentic-gpt-6-astra": "76cc5edde177798d",
+   "cfg-paw-agentic-mistral-large-4": "c30b35ab58377bff",
+   "cfg-rc-t1-astra-codex": "16891226da543433",
+   "cfg-rc-t1-astra-inspect-robots": "3abc945c45a47ee1",
    "cfg-set-astra-codex": "79fc5068d31c9757",
    "cfg-set-fable-claude-code": "22806b7fd9e8485f"
   },
@@ -4867,6 +4936,265 @@
     "2026-11-25"
    ],
    "summary": "Benchmark added: 1; Evaluated configuration documented: 2; Observations added: 12; Protocol documented: 1."
+  },
+  {
+   "event_id": "be_df64a568fdec47fc",
+   "benchmark_id": "bm-enpire",
+   "origin": "product_update",
+   "change_class": "coverage_expansion",
+   "batch": {
+    "id": "agentic3-20261208",
+    "detected_at": "2026-12-08T22:33:53.457Z",
+    "atlas_exported_at": "2026-12-07T06:31:05.291Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_added",
+     "ids": [
+      "bm-enpire"
+     ]
+    },
+    {
+     "kind": "configuration_added",
+     "ids": [
+      "cfg-enpire-pass-at-8"
+     ]
+    },
+    {
+     "kind": "observation_added",
+     "ids": [
+      "res-enpire-pass-at-8"
+     ]
+    },
+    {
+     "kind": "protocol_added",
+     "ids": [
+      "bp-enpire"
+     ]
+    }
+   ],
+   "observations": [
+    {
+     "result_id": "res-enpire-pass-at-8",
+     "protocol_id": "bp-enpire",
+     "configuration_id": "cfg-enpire-pass-at-8",
+     "measure_kind": "success_rate",
+     "fp": "5afe484ba75a2216",
+     "model": "NVIDIA ENPIRE learned manipulation policy",
+     "model_configuration": "Policy improved by coding agents; up to 8 failure-conditioned retries per subtask",
+     "track": "Learned Manipulation Policy",
+     "task_scope": "Bounded tasks of the project evaluation",
+     "metric": "Success after up to 8 failure-conditioned retries per subtask (pass@8)",
+     "value": 99,
+     "unit": "%",
+     "n_evals": null,
+     "direction": "higher",
+     "comparability_group": "enpire-pass-at-8",
+     "result_date": null,
+     "date_meaning": null,
+     "source_url": "https://research.nvidia.com/labs/gear/enpire/",
+     "source_locator": "Learned Manipulation Policy; What pass@8 means"
+    }
+   ],
+   "measured_changes": [],
+   "protocol_ids": [
+    "bp-enpire"
+   ],
+   "configuration_ids": [
+    "cfg-enpire-pass-at-8"
+   ],
+   "task_keys": [
+    "bm-enpire|Bounded tasks of the project evaluation"
+   ],
+   "source_publication_dates": [],
+   "summary": "Benchmark added: 1; Evaluated configuration documented: 1; Observations added: 1; Protocol documented: 1."
+  },
+  {
+   "event_id": "be_de7aef7da419fc79",
+   "benchmark_id": "bm-paw",
+   "origin": "product_update",
+   "change_class": "coverage_expansion",
+   "batch": {
+    "id": "agentic3-20261208",
+    "detected_at": "2026-12-08T22:33:53.457Z",
+    "atlas_exported_at": "2026-12-07T06:31:05.291Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "configuration_added",
+     "ids": [
+      "cfg-paw-agentic-claude-fable-5-2",
+      "cfg-paw-agentic-claude-opus-5-5",
+      "cfg-paw-agentic-gemini-4-argon",
+      "cfg-paw-agentic-gemini-4-carbon",
+      "cfg-paw-agentic-gpt-6-astra",
+      "cfg-paw-agentic-mistral-large-4"
+     ]
+    },
+    {
+     "kind": "observation_added",
+     "ids": [
+      "res-paw-agentic-verdict-done-failure",
+      "res-paw-agentic-verdict-done-success",
+      "res-paw-agentic-verdict-failed-failure",
+      "res-paw-agentic-verdict-failed-success"
+     ]
+    },
+    {
+     "kind": "protocol_added",
+     "ids": [
+      "bp-paw-agentic"
+     ]
+    }
+   ],
+   "observations": [
+    {
+     "result_id": "res-paw-agentic-verdict-done-failure",
+     "protocol_id": "bp-paw-agentic",
+     "configuration_id": null,
+     "measure_kind": "count",
+     "fp": "7f55ad013265b10b",
+     "model": "Six agents, pooled",
+     "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+     "track": "Final evaluation / Done declarations",
+     "task_scope": "Ten bimanual tasks",
+     "metric": "Episodes declared done, verdict failure",
+     "value": 226,
+     "unit": "episodes",
+     "n_evals": 3787,
+     "direction": "lower",
+     "comparability_group": "paw-agentic-verdicts-done-failure",
+     "result_date": "2026-11-12",
+     "date_meaning": "Article publication date; not experiment date",
+     "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+     "source_locator": "Done declarations: confusion table"
+    },
+    {
+     "result_id": "res-paw-agentic-verdict-done-success",
+     "protocol_id": "bp-paw-agentic",
+     "configuration_id": null,
+     "measure_kind": "count",
+     "fp": "2f0c661fe1e1fbbc",
+     "model": "Six agents, pooled",
+     "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+     "track": "Final evaluation / Done declarations",
+     "task_scope": "Ten bimanual tasks",
+     "metric": "Episodes declared done, verdict success",
+     "value": 1691,
+     "unit": "episodes",
+     "n_evals": 3787,
+     "direction": "higher",
+     "comparability_group": "paw-agentic-verdicts-done-success",
+     "result_date": "2026-11-12",
+     "date_meaning": "Article publication date; not experiment date",
+     "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+     "source_locator": "Done declarations: confusion table"
+    },
+    {
+     "result_id": "res-paw-agentic-verdict-failed-failure",
+     "protocol_id": "bp-paw-agentic",
+     "configuration_id": null,
+     "measure_kind": "count",
+     "fp": "b1aa5cdb24c4681e",
+     "model": "Six agents, pooled",
+     "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+     "track": "Final evaluation / Done declarations",
+     "task_scope": "Ten bimanual tasks",
+     "metric": "Episodes declared failed, verdict failure",
+     "value": 1848,
+     "unit": "episodes",
+     "n_evals": 3787,
+     "direction": "higher",
+     "comparability_group": "paw-agentic-verdicts-failed-failure",
+     "result_date": "2026-11-12",
+     "date_meaning": "Article publication date; not experiment date",
+     "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+     "source_locator": "Done declarations: confusion table"
+    },
+    {
+     "result_id": "res-paw-agentic-verdict-failed-success",
+     "protocol_id": "bp-paw-agentic",
+     "configuration_id": null,
+     "measure_kind": "count",
+     "fp": "e8072d94591c8725",
+     "model": "Six agents, pooled",
+     "model_configuration": "Pooled over six agents; episodes with a recorded verdict",
+     "track": "Final evaluation / Done declarations",
+     "task_scope": "Ten bimanual tasks",
+     "metric": "Episodes declared failed, verdict success",
+     "value": 22,
+     "unit": "episodes",
+     "n_evals": 3787,
+     "direction": "lower",
+     "comparability_group": "paw-agentic-verdicts-failed-success",
+     "result_date": "2026-11-12",
+     "date_meaning": "Article publication date; not experiment date",
+     "source_url": "https://pokeandwiggle.com/blog/agentic-robotics",
+     "source_locator": "Done declarations: confusion table"
+    }
+   ],
+   "measured_changes": [],
+   "protocol_ids": [
+    "bp-paw-agentic"
+   ],
+   "configuration_ids": [
+    "cfg-paw-agentic-claude-fable-5-2",
+    "cfg-paw-agentic-claude-opus-5-5",
+    "cfg-paw-agentic-gemini-4-argon",
+    "cfg-paw-agentic-gemini-4-carbon",
+    "cfg-paw-agentic-gpt-6-astra",
+    "cfg-paw-agentic-mistral-large-4"
+   ],
+   "task_keys": [
+    "bm-paw|Ten bimanual tasks",
+    "bm-paw|e01-e10"
+   ],
+   "source_publication_dates": [
+    "2026-11-12"
+   ],
+   "summary": "Evaluated configuration documented: 6; Observations added: 4; Protocol documented: 1."
+  },
+  {
+   "event_id": "be_dc15e2165239eec1",
+   "benchmark_id": "bm-robodojo-rc-tier1",
+   "origin": "product_update",
+   "change_class": "revision",
+   "batch": {
+    "id": "agentic3-20261208",
+    "detected_at": "2026-12-08T22:33:53.457Z",
+    "atlas_exported_at": "2026-12-07T06:31:05.291Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "configuration_revised",
+     "ids": [
+      "cfg-rc-t1-astra-codex",
+      "cfg-rc-t1-astra-inspect-robots"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [
+    "bp-robodojo-rc-tier1"
+   ],
+   "configuration_ids": [
+    "cfg-rc-t1-astra-codex",
+    "cfg-rc-t1-astra-inspect-robots"
+   ],
+   "task_keys": [
+    "bm-robodojo-rc-tier1|All six RoboDojo-RC Tier 1 tasks"
+   ],
+   "source_publication_dates": [
+    "2026-11-22"
+   ],
+   "summary": "Evaluated configuration revised: 2."
   }
  ]
 }
