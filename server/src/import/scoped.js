@@ -179,12 +179,21 @@ async function overlaySelected(db, id, incomingRows, selected) {
   let next = Math.max(-1, ...storedRows.map((r) => r.position)) + 1;
   let rank = Math.max(0, ...storedRows.map((r) => r.previewRank ?? 0)) + 1;
   const rows = [];
+  // The ids this import may add, replace or remove: the selected rows D1 holds and the selected rows of the workbook.
+  // Every other row is D1's own row ("kept"), carried with its stored position and values, never re-serialised, and its
+  // search documents stay exactly as they are (8 Dec 2026: rebuilding them for 2,700 untouched results exceeded the
+  // Worker's CPU budget; they are a pure function of the unchanged row).
+  const selection = new Set(incoming.keys());
   for (const r of storedRows) {
-    if (!selected(r)) rows.push(r);
-    else if (incoming.has(r.id)) rows.push({ ...incoming.get(r.id), position: r.position, previewRank: r.previewRank });
+    if (!selected(r)) rows.push({ ...r, kept: true });
+    else {
+      selection.add(r.id);
+      if (incoming.has(r.id)) rows.push({ ...incoming.get(r.id), position: r.position, previewRank: r.previewRank });
+    }
   }
-  for (const [rid, r] of incoming) if (!storedRows.some((x) => x.id === rid)) rows.push({ ...r, position: next++, previewRank: r.previewRank === null ? null : rank++ });
-  return { rows, incoming };
+  const storedIds = new Set(storedRows.map((r) => r.id));
+  for (const [rid, r] of incoming) if (!storedIds.has(rid)) rows.push({ ...r, position: next++, previewRank: r.previewRank === null ? null : rank++ });
+  return { rows, incoming, selection };
 }
 // An id-scoped Components import (30 Nov 2026): a non-empty list of distinct Component IDs, only with the product table
 // in scope. Those products are added or replaced from the workbook; every other product D1 holds stays as it is and
@@ -223,6 +232,8 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   // identity_registry rows a commit would insert (new identity) or update (aliases, last seen).
   const planned = { inserted: 0, updated: 0 };
   let humanoidSelection = null;
+  // Benchmark-scoped: per tab, the row ids the selection covers (overlaySelected).
+  const benchmarkSelection = new Map();
   try {
     for (const id of ids) {
       const spec = DATASETS_BY_ID.get(id);
@@ -269,7 +280,8 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
       // workbook. Nothing else of either tab is read into the import.
       if (benchmarkIds && BENCHMARK_DATASETS.includes(id)) {
         const selected = id === 'benchmarks' ? (r) => benchmarkIds.includes(r.id) : (r) => benchmarkIds.includes(r.data?.benchmark_id);
-        const { rows, incoming } = await overlaySelected(db, id, result.rows, selected);
+        const { rows, incoming, selection } = await overlaySelected(db, id, result.rows, selected);
+        benchmarkSelection.set(id, selection);
         if (id === 'benchmarks') {
           const missing = benchmarkIds.filter((bid) => !incoming.has(bid));
           if (missing.length) throw new ImportError(`Benchmarks: ${missing.join(', ')} not in the workbook's catalogue`);
@@ -410,7 +422,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
     for (const row of rows) {
       seen.add(row.id);
       // An unselected row of an id-selected import is D1's own row, its stored strings never re-serialised.
-      if (row.stored) { c.unchanged += 1; continue; }
+      if (row.stored || row.kept) { c.unchanged += 1; continue; }
       const next = { position: row.position, sheet_row: row.sheetRow, preview_rank: row.previewRank ?? null, visibility: row.visibility, data: JSON.stringify(row.data), preview_data: row.previewData ? JSON.stringify(row.previewData) : null };
       const prev = before.get(row.id);
       if (prev && same(prev, next)) { c.unchanged += 1; continue; }
@@ -479,11 +491,13 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   const aliasConfig = ids.includes('humanoids') ? (validConfig(relationsConfig) ? relationsConfig : (await loadConfig(db))?.config ?? null) : null;
   const humanoidExtra = humanoidAliases(aliasConfig);
   const docSets = [...(graphInScope ? ['companies'] : []), ...ids];
+  // An id-selected import builds, compares and deletes only the documents of its selected rows.
+  const inSelection = (id, rowId) => (id === 'humanoids' && humanoidIds ? humanoidIds.includes(rowId) : benchmarkSelection.has(id) ? benchmarkSelection.get(id).has(rowId) : true);
   const docs = { full: [], preview: [] };
   const unmapped = [];
   for (const scope of ['full', 'preview']) {
     if (projection) docs[scope].push(...companyDocs(projection, scope));
-    for (const id of ids) if (DATASETS_BY_ID.get(id).search !== false) for (const row of cache[`${id}|${scope}`]) if (!humanoidIds || humanoidIds.includes(row.id)) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
+    for (const id of ids) if (DATASETS_BY_ID.get(id).search !== false) for (const row of cache[`${id}|${scope}`]) if (inSelection(id, row.id)) docs[scope].push(searchDoc(id, row, id === 'humanoids' ? humanoidExtra(row.data) : {}, scope === 'full' ? unmapped : []));
   }
   const placeholders = docSets.map(() => '?').join(', ');
   const before = new Map(((await db.prepare(`SELECT scope, dataset, row_id, ${DOC_FIELDS.join(', ')} FROM search_docs WHERE dataset IN (${placeholders})`).bind(...docSets).all()).results ?? [])
@@ -506,7 +520,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   for (const [key, d] of before) {
     if (keep.has(key) || (d.dataset === 'companies' && !projection)) continue;
     // An id-selected import leaves every other row's documents exactly as they are.
-    if (humanoidIds && d.dataset === 'humanoids' && !humanoidIds.includes(d.row_id)) continue;
+    if (!inSelection(d.dataset, d.row_id)) continue;
     search.deleted += 1;
     writes += WRITES.docDelete;
     statements.push(db.prepare('DELETE FROM search_docs WHERE scope = ? AND dataset = ? AND row_id = ?').bind(d.scope, d.dataset, d.row_id));
