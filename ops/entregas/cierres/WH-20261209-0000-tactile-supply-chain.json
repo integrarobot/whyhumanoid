@@ -1,0 +1,75 @@
+{
+  "id": "WH-20261209-0000-tactile-supply-chain",
+  "tarea": "WH-20261208-TACTILE-SUPPLY-CHAIN: piloto público en inglés «Tactile sensing supply chain» en /components/tactile-sensing-supply-chain/, con dos diseños de referencia (DIGIT óptico y AnySkin magnético), servido también por API, MCP get_atlas y CLI",
+  "origen": "Javier (encargo del piloto) y Codex (contrato, escritura del maestro, revisión independiente y despliegue del Worker)",
+  "fecha": "2026-12-09T00:00:31+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Página estática /components/tactile-sensing-supply-chain/, completa sin JavaScript, con dos ramas de diseños de referencia: DIGIT (CMP-TAC-001, óptico, congelado en el commit de292229, Quick Start Guide de 2020-06-06 y BOM rev 2020-1) y AnySkin (CMP-TAC-012, magnético, página del proyecto e209f508, arXiv:2409.08276v3 y repositorio de interfaz cb13b5b). ReSkin (CMP-TAC-011) figura solo como linaje; GelSight Mini, DIGIT 360 y uSkin, solo como contexto. Es el material de dos diseños abiertos, no la lista de materiales de otro sensor.",
+    "Cada relación se presenta como documentada, dependencia técnica general o hipótesis; cero proveedores documentados y ninguna métrica. Cada detalle muestra la revisión de la fuente, las condiciones de sustitución y la licencia del diseño con sus límites, también sin JavaScript. El nodo de impresión 3D, común a las dos ramas, tiene una tarjeta en cada rama y un solo detalle.",
+    "Accesibilidad e interacción heredadas del piloto de accionamiento: teclado, enlaces profundos, restablecer y responsive a 320, 390, 768 y 1440 px sin desbordamiento. Al seleccionar una tarjeta, el título del detalle queda a la vista bajo la cabecera fija; la corrección se aplicó también al piloto de accionamiento, que mantiene su comportamiento.",
+    "Entradas desde Perception, Manipulation y Anatomy; los pasaportes enlazados enlazan de vuelta a su rama.",
+    "Fuente canónica: pestañas nativas opcionales del maestro escritas por Codex (IDs tsc_b_, tsc_n_ y tsc_r_). Validador puro y lector público cerrado ante fallos en server/src/tactile/; los borradores se validan en forma y se descartan. Instantánea data/components/tactile-sensing-supply-chain.json (2 ramas, 55 nodos, 55 relaciones: 54 documentadas y 1 hipótesis) solo con tools/export-tactile-supply-chain.mjs. Sin migración ni importación de D1.",
+    "GET /v1/atlases/tactile-sensing-supply-chain con un solo filtro node o component (400 ante parámetros no admitidos o combinados, 404 ante nodo o componente desconocido; un producto de contexto devuelve su rama con context_only), descubrimiento en /v1/atlases, MCP get_atlas con name=tactile-sensing-supply-chain y CLI atlas tactile-sensing-supply-chain. El esquema de entrada de get_atlas es estricto: rechaza argumentos desconocidos y lo anuncia con additionalProperties false. Manifiestos tools/mcp-public-tools.json y .well-known/mcp.json regenerados desde el tools/list real.",
+    "Pruebas: tools/test-tactile.mjs (11, en CI con export-tactile-supply-chain.mjs --check), server/test/tactile-public.test.js (4, con cliente oficial de MCP y casos negativos) y verificador de navegador tools/verify-tactile.mjs (76 comprobaciones, en CI)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Tactile sensing supply chain",
+      "url": "https://whyhumanoid.com/components/tactile-sensing-supply-chain/"
+    },
+    {
+      "etiqueta": "Instantánea pública",
+      "url": "https://whyhumanoid.com/data/components/tactile-sensing-supply-chain.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/tactile-sensing-supply-chain"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "PR 690",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/690"
+    },
+    {
+      "etiqueta": "CI de la PR 690",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48176141577"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/22f5e52bcd3fcd8a75478362ea88c39ec31e83a7"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48178897127"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48178895845"
+    }
+  ],
+  "despliegue": [
+    "PR 690, cabeza aceptada por Codex b3cf0b44b9c7ae0b97a420c91d050a86bfe540ce, CI 48176141577 en verde; fusión 22f5e52bcd3fcd8a75478362ea88c39ec31e83a7, con el árbol igual a la cabeza aceptada; CI de main 48178897127 y Pages 48178895845 completados con éxito.",
+    "Worker TEST (Codex): versión 420794b0-27a7-4dba-8280-88555ac18b73, despliegue 42f48e21-2c65-47d4-acb4-60f9f2e9bed7 al 100 %, fuente b3cf0b44; comprobación superada a las 22:41:39 UTC.",
+    "Worker de producción (Codex): versión 149435f9-14b5-4998-b438-f9d0b46263b1, despliegue 085d0d61-4ef9-45f3-af01-73d7c252c75d al 100 %, fuente main 22f5e52b, activada tras CI de main, Pages y la prueba de TEST. Se conservaron runtime 2026-11-01 con nodejs_compat, assets, cabeceras, rutas y todos los bindings. Solo subida y activación de versiones con Wrangler; sin migración, importación ni escritura en D1, y las pruebas de API y MCP fueron de solo lectura."
+  ],
+  "verificaciones": [
+    "Codex, producción a las 22:57:12 UTC: la instantánea web mantiene el SHA-256 c6b1a65bc730b9a222580b8af7c0a641cd189e0bdcc49b5c30bf199964a705de y la proyección nativa coincide en las 3 colecciones y los 1.684 campos de primer nivel, valores anidados incluidos.",
+    "Codex, HTTP y SDK oficial de MCP: respuestas completas idénticas; los filtros exactos node y component coinciden; los 3 productos de contexto devuelven su rama sin nodos ni relaciones; 5 casos negativos HTTP y 5 MCP superados, incluidos argumentos desconocidos. El tools/list real coincide con el manifiesto publicado, con additionalProperties false en get_atlas.",
+    "Codex: los 122 productos de Components se conservan en todas las superficies (5.368 campos en la web y 5.380 en API y MCP, sin cambios). El piloto de accionamiento conserva el SHA-256 aa4ce9d05c93f2e37f5e3922c5e53d0a18efb23e667bdd5513440a4ef7ec33a0 y sus respuestas completas de API y MCP.",
+    "Codex, navegador en vivo a 320, 390, 768 y 1440 px: las 56 selecciones con el título a la vista, nodo compartido, teclado, restablecer, sin JavaScript, IDs únicos y sin desbordamiento; las 3 entradas desde Perception, Manipulation y Anatomy, los 6 enlaces de vuelta de los pasaportes y los 6 filtros de bloque con las 122 tarjetas.",
+    "Codex, relectura nativa: 1.731 celdas del piloto exactas y 6.322 celdas previas sin cambios de valor, validación ni formato; fuente con SHA-256 516ee583cfd4f342e0d2ce4bfa23907668cf66110f5ee714d261907c4454d78d; 2 ramas, 55 nodos y 55 relaciones (54 documentadas, 1 hipótesis, 0 generales y 0 de proveedor).",
+    "Claude, web en vivo tras Pages: node tools/verify-tactile.mjs --base https://whyhumanoid.com pasa 76 de 76 y node tools/verify-actuation.mjs --base https://whyhumanoid.com, 65 de 65; la página tiene 55 filas de licencia y ningún id repetido.",
+    "Antes de fusionar: npm test del servidor 679 de 679, tools/test-agents.mjs 11 de 11, test-tactile y test-actuation 20 de 20, check-public, build-pages --check y check-csp sin problemas.",
+    "Límites: son dos diseños de referencia abiertos, no la cadena de suministro de un sensor comercial ni de un robot concreto; una hipótesis no es una relación documentada, y la licencia de cada diseño limita su reutilización tal como se indica en cada detalle."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa este cierre, informa a Javier y añade su confirmación de aviso en esta rama; después Claude abre la PR conjunta, sigue su CI y la fusiona con la cabeza revisada. Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
