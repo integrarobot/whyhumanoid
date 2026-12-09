@@ -75,3 +75,19 @@
 .pa-agent .pa-table :is(td, th) { padding: 8px 10px; text-align: left; vertical-align: top; white-space: normal; border: 1px solid var(--line-2); }
 .pa-agent .pa-table th { background: var(--ink-1); color: var(--bone); }
 .pa-agent a:focus-visible, .pa-agent .pa-table:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 3px; }
+.pa-agent .pa-package-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.pa-agent .pa-package-hero .pa-download { margin: 0; }
+@media (min-width: 760px) {
+  .pa-agent .pa-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pa-agent .pa-phases:has(li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .pa-agent .pa-phases { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pa-agent .pa-phases:has(li:nth-child(7)) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}

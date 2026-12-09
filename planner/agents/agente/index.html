@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=7e3abdd8b5">
-<link rel="stylesheet" href="/assets/planner-agents.css?v=19cf3fd52b">
+<link rel="stylesheet" href="/assets/planner-agents.css?v=707f784bcf">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Planner","item":"https://whyhumanoid.com/planner/"},{"@type":"ListItem","position":3,"name":"Planner agents","item":"https://whyhumanoid.com/planner/agents/"},{"@type":"ListItem","position":4,"name":"AGENTE agent"}]}</script>
 </head>
 <body>
@@ -40,20 +40,19 @@
 </nav></div></header>
 <main>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/planner/">Planner</a> <span aria-hidden="true">/</span> <a href="/planner/agents/">Planner agents</a> <span aria-hidden="true">/</span> <span aria-current="page">AGENTE agent</span></nav><article class="entity pa-agent">
-<header class="pa-hero"><p class="kicker">Deployment Planner · Agent package</p><h1>AGENTE</h1><p class="lede">Design and review a measurable robot task and its supervised pilot.</p></header>
+<header class="pa-hero pa-package-hero"><div><p class="kicker">Deployment Planner · Agent package</p><h1>AGENTE</h1><p class="lede">Design and review a measurable robot task and its supervised pilot.</p></div><p class="pa-download"><a href="/planner/agents/agente/why-humanoid-agente.zip" download>Download the AGENTE agent ZIP</a></p></header>
 <section id="workflow" class="pa-workflow" aria-labelledby="pa-workflow-title"><h2 id="pa-workflow-title">Workflow</h2><div class="pa-diagram">
 <div class="pa-step"><strong>Start and load context</strong><p>Open one authorised case. Identify the task, current revision and decision the pilot will inform.</p></div>
-<ol class="pa-phases"><li><span class="pa-phase" lang="es">Aclarar</span><strong>Define the task</strong><p>Task card and baseline.</p><a href="#skill-define-task">Read the skill</a></li>
-<li><span class="pa-phase" lang="es">Gestionar el contexto</span><strong>Ground the plan in evidence</strong><p>Source and limitations register.</p><a href="#skill-ground-evidence">Read the skill</a></li>
-<li><span class="pa-phase" lang="es">Equipar al agente</span><strong>Compare tools and options</strong><p>Comparable option matrix and dependencies.</p><a href="#skill-compare-options">Read the skill</a></li>
-<li><span class="pa-phase" lang="es">Navegar en bucle</span><strong>Draft and revise the pilot</strong><p>Versioned pilot proposal and test matrix.</p><a href="#skill-design-pilot">Read the skill</a></li>
-<li><span class="pa-phase" lang="es">Tejer grafos</span><strong>Coordinate specialist review</strong><p>Review handoffs and decision register.</p><a href="#skill-coordinate-reviews">Read the skill</a></li>
-<li><span class="pa-phase" lang="es">Evaluar y evolucionar</span><strong>Evaluate the pilot</strong><p>Decision brief and next test.</p><a href="#skill-evaluate-pilot">Read the skill</a></li></ol>
+<ol class="pa-phases"><li><span class="pa-phase" lang="es">Aclarar</span><strong>Define the task</strong><p>Task card and baseline.</p><a href="#skill-define-task" aria-label="Read the skill: Define the task">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Gestionar el contexto</span><strong>Ground the plan in evidence</strong><p>Source and limitations register.</p><a href="#skill-ground-evidence" aria-label="Read the skill: Ground the plan in evidence">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Equipar al agente</span><strong>Compare tools and options</strong><p>Comparable option matrix and dependencies.</p><a href="#skill-compare-options" aria-label="Read the skill: Compare tools and options">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Navegar en bucle</span><strong>Draft and revise the pilot</strong><p>Versioned pilot proposal and test matrix.</p><a href="#skill-design-pilot" aria-label="Read the skill: Draft and revise the pilot">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Tejer grafos</span><strong>Coordinate specialist review</strong><p>Review handoffs and decision register.</p><a href="#skill-coordinate-reviews" aria-label="Read the skill: Coordinate specialist review">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Evaluar y evolucionar</span><strong>Evaluate the pilot</strong><p>Decision brief and next test.</p><a href="#skill-evaluate-pilot" aria-label="Read the skill: Evaluate the pilot">Read the skill</a></li></ol>
 <div class="pa-step"><strong>Review the proposed result</strong><p>Are the operating conditions, thresholds, permissions and supporting evidence adequate for the proposed next step?</p></div>
 <div class="pa-branches"><div class="pa-step"><strong>Ready for a decision</strong><p>The pilot owner records whether to proceed, revise, stop or collect more evidence. Site personnel own physical execution.</p></div><div class="pa-step pa-pending"><strong>Evidence or approval pending</strong><p>Send gaps to their owners. Revise the affected phase and review again. Keep physical performance unverified until there is applicable test evidence.</p></div></div>
 <div class="pa-step"><strong>Record and resume</strong><p>Save the case revision, accepted criteria, dated sources, test conditions, actual results and next review.</p></div>
 </div></section>
-<p class="pa-download"><a href="/planner/agents/agente/why-humanoid-agente.zip" download>Download the AGENTE agent ZIP</a></p>
 <nav class="pa-links" aria-label="Package contents"><a href="#workflow">Workflow</a><a href="#01-requirements">Requirements intake</a><a href="#02-development-checklist">Development checklist</a><a href="#03-agent-operation">Agent operation</a><a href="#agent-instructions">Agent instructions</a><a href="#skills">Skills</a><a href="#scheduled-reviews">Scheduled reviews</a></nav>
 <section class="pa-doc" id="01-requirements"><h2>Requirements intake</h2><h3>Project and decision</h3>
 <p>Use one Deployment Planner case and one clearly bounded robot task per intake. Record the case reference, site, process owner, operators consulted, pilot lead and reviewer. Agree which decision the next test can inform: investigate, run a supervised pilot, revise or stop.</p>

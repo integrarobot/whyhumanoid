@@ -45,7 +45,7 @@ function packageContent(slug) {
 }
 
 function workflow(s, skillHref) {
-  const phases = s.phases.map((step) => `<li><span class="pa-phase" lang="es">${esc(step.label)}</span><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}">Read the skill</a>` : ''}</li>`);
+  const phases = s.phases.map((step) => `<li><span class="pa-phase" lang="es">${esc(step.label)}</span><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}" aria-label="Read the skill: ${esc(step.title)}">Read the skill</a>` : ''}</li>`);
   return `<div class="pa-diagram">
 <div class="pa-step"><strong>Start and load context</strong><p>${esc(s.activate)}</p></div>
 <ol class="pa-phases">${phases.join('\n')}</ol>
@@ -67,9 +67,8 @@ function pagesForPackage(slug) {
     return `<article class="pa-doc" id="${id}"><h3>${esc(title)}</h3>${schedule}${renderBody(text, true)}</article>`;
   }).join('\n');
   return `<article class="entity pa-agent">
-<header class="pa-hero"><p class="kicker">Deployment Planner · Agent package</p><h1>${esc(s.title)}</h1><p class="lede">${esc(s.description)}</p></header>
+<header class="pa-hero pa-package-hero"><div><p class="kicker">Deployment Planner · Agent package</p><h1>${esc(s.title)}</h1><p class="lede">${esc(s.description)}</p></div><p class="pa-download"><a href="${zipFor(slug)}" download>Download the ${esc(s.title)} agent ZIP</a></p></header>
 <section id="workflow" class="pa-workflow" aria-labelledby="pa-workflow-title"><h2 id="pa-workflow-title">Workflow</h2>${workflow(s, (name) => `#skill-${name}`)}</section>
-<p class="pa-download"><a href="${zipFor(slug)}" download>Download the ${esc(s.title)} agent ZIP</a></p>
 <nav class="pa-links" aria-label="Package contents"><a href="#workflow">Workflow</a>${docs.map(({ id, title }) => `<a href="#${id}">${esc(title)}</a>`).join('')}<a href="#agent-instructions">Agent instructions</a><a href="#skills">Skills</a><a href="#scheduled-reviews">Scheduled reviews</a></nav>
 ${sections}
 <section id="agent-instructions"><h2>Agent instructions</h2>${renderBody(tools[0][1])}</section>
