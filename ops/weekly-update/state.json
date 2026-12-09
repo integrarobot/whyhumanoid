@@ -38,7 +38,8 @@
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "outcome": "pending_verification",
       "needs": "Samsung announcement or the CES 2027 unveiling, with model name and specifications, before a Humanoids row",
-      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row"
+      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row",
+      "rechecked": "2026-12-09: CES 2027 has not taken place and no Samsung announcement was found"
     },
     {
       "edition": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
@@ -49,7 +50,105 @@
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "outcome": "pending_verification",
       "needs": "an official UBTECH product page, release or specification sheet for the launch figures (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, 30-second hot swap, up to eight hours per session), found so far only in secondary reports",
-      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row"
+      "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row",
+      "rechecked": "2026-12-09: a search returned only secondary reports, no official UBTECH product page or specification sheet"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Counterpoint Research: Q3 2026 humanoid shipments above 16,000 units (2026 to date above 38,000), with vendor shares",
+      "source": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
+      "source_date": "2026-12-03",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "op_id": "op-001",
+      "outcome": "planned",
+      "status": "awaiting_write (Reports row, private payload); findings to map in phase 3"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Oxa NexSys: autonomous terminal tractor with TÜV SÜD functional-safety certification",
+      "source": "https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
+      "source_date": "2026-12-08",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "op_id": "op-002",
+      "outcome": "planned",
+      "status": "awaiting_write (Other Robots A94:C94)"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Enchanted Tools (Mirokai): judicial liquidation with continued activity, takeover offers until 2026-12-11",
+      "source": "https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/",
+      "source_date": "2026-12-03",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "op_id": "op-003",
+      "outcome": "planned",
+      "status": "awaiting_write (Humanoids row 27)",
+      "needs": "the company's own announcement and the court or administrator notice were not opened; the row says so"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Geekplus Gino 1: batch shipments for validation at unnamed customers' warehouses",
+      "source": "https://www.financialcontent.com/article/accwirecq-2026-12-9-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut",
+      "source_date": "2026-12-09",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "op_id": "op-004",
+      "outcome": "planned",
+      "status": "awaiting_write (Humanoids row 216); no Deployments record without customer, site or unit count"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Software entries FAR-1 (Amazon FAR), Cortex (Embo), Vega (Niantic Spatial), Nexus Engine (1HMX), Robotec.ai (AMD) and Shared-Space Foundation Model (Serve Robotics)",
+      "source": "https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/",
+      "source_date": "2026-12-02 to 2026-12-08",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
+      "op_id": "op-001 to op-006",
+      "outcome": "planned",
+      "status": "awaiting_preparation: six empty slots at Software A92:C97 (first block), then rebase and write",
+      "needs": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not planned"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Flexion FUSE: skills trained in simulation, 98% over 800 real-robot trials (company claim)",
+      "source": "https://www.humanoidsdaily.com/news/flexion-fuse-skill-engine-robot-post-training",
+      "source_date": "2026-12-03",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "outcome": "pending_verification",
+      "needs": "Flexion's own post (https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning): robots used in the 800 trials and whether code or weights are released, before a FUSE entry or a change to Software row 43"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "RoboColosseum second evaluation update: more than 30,000 physical trials, 14 models, 283 scenes; Dream-1 highest, tested only on YAM",
+      "source": "https://x.com/djiafei/status/2128880428534899036",
+      "source_date": "2026-12",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "outcome": "pending_verification",
+      "needs": "the update's own board or report, then a dated Benchmark Results snapshot through the evaluation atlas workflow (export-benchmarks); earlier snapshots stay"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "TACTILIA: four-finger, 16-DoF robotic hand with swappable fingers, launch planned for spring 2027",
+      "source": "https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview",
+      "source_date": "2026-12",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "outcome": "pending_verification",
+      "needs": "the maker's product page or specification sheet before a Components row (by ID)"
+    },
+    {
+      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "item": "Mecka: USD 126M Series C at USD 1.4B led by Lightspeed (chief executive's LinkedIn post)",
+      "source": "https://www.linkedin.com/posts/joshgao_today-mecka-announces-our-126m-series-c-share-7536127324648300546-efix/",
+      "source_date": "2026-12",
+      "found": "2026-12-09",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "outcome": "pending_verification",
+      "needs": "Mecka's official product page for a Software entry, and a company announcement or filing for the round"
     }
   ],
   "runs": [
@@ -211,6 +310,18 @@
       "plan": "ops/weekly-update/plans/WP-20261202-integrarobot-los-cimientos.json",
       "file": "ops/weekly-update/runs/2026-12-02-publication.json",
       "close": "WH-20261202-1847-edicion-02-12-publicada"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "scheduled",
+      "subject": "Edition of 2026-12-09, news section only: plan A of 4 operations (Reports, Other Robots, Humanoids) ready for Codex; plan B of 6 Software entries awaiting a list preparation",
+      "editions": [
+        "https://www.integrarobot.com/p/persona-el-framework-para-involucrar"
+      ],
+      "result": "awaiting_write",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "file": "ops/weekly-update/runs/2026-12-09.json",
+      "close": "TBD"
     }
   ],
   "handoffs": [
@@ -677,6 +788,68 @@
         "verified": "Claude (MCP): the 9 records (Pro-0, Abstract, Lute-0, Ardan, Sunrise Robotics, TerraFirma, IRON, Neuromeka and PIA/Siemens cases with public fields only), counts, CMP-TAC-005, search for Lute-0 and TerraFirma. Codex (independent): web, API and MCP field by field (99 fields), 77 Components (2,524 web/API values, 1,262 MCP fields), 18 News and the Blog article, Chrome at 1366 and 390 px",
         "close": "WH-20261202-1847-edicion-02-12-publicada"
       }
+    },
+    {
+      "plan_id": "WP-20261209-integrarobot-persona",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "editions": [
+        "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
+      ],
+      "status": "awaiting_write",
+      "operations": 4,
+      "cells": 28,
+      "private_cells": 20,
+      "public_plan_sha256": "37d7f1cd08d5e3fd75e24879e0799b93e37e13090a259ae6bc89577ef62501c8",
+      "private_payload": {
+        "sha256": "b8ebdae077850c528cd3d4c7d3cb819ade662d27c8be31d1bca28b2f75c4aee5",
+        "channel": "Google Drive (Javier's My Drive), exact title whyhumanoid-private-handoff-WP-20261209-integrarobot-persona.json, owner-only (permissions checked); created 2026-12-09T13:32:37Z; round-trip SHA-256 checked by Claude; ID and link delivered privately (phase-1 conversation and the private note for Codex), never in Git"
+      },
+      "basis": "workbook modified 2026-12-09T11:37:06.508Z; preflight 28 cells, 0 conflicts",
+      "notes_for_phase_2": "op-001 appends Reports row 17 (report RPT-016 travels as an HMAC); op-002 fills Other Robots A94:C94 (list end, after RightHand Robotics at row 93; E:G untouched); op-003 and op-004 update Humanoids rows 27 and 216 (Price / availability, Buyer checks, Sources / checked) with expected previous values in clear.",
+      "notes_for_phase_3": "Reports: map the findings of RPT-016 in tools/reports-findings.json against the original note (export-reports with --originals). Publish together with plan B when it is written, in one batch and one scoped production import.",
+      "next": "Codex writes and reads back (phase 2), then the receipt"
+    },
+    {
+      "plan_id": "WP-20261209-integrarobot-persona-software",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
+      "editions": [
+        "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
+      ],
+      "status": "awaiting_preparation",
+      "operations": 6,
+      "cells": 18,
+      "private_cells": 0,
+      "public_plan_sha256": "84dd77a6763f3304bb848ebda98521d7fdefe58dcacd05aa082c59a0bdad5cf2",
+      "private_payload": null,
+      "preparation": {
+        "sheet": "Software",
+        "columns": "A:C (the software list only)",
+        "block": "first block (no group), rows 2-91, full; SOFTWARE FOR UNITREE title at row 92",
+        "slots": 6,
+        "slot_rows": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "method": "insert six rows of cells in A:C at row 92, shifting A92:C162 down to A98:C168 (or an equivalent permutation of A:C only); never whole-sheet rows; keep values, links, formats, validation, chips and notes; extend the native table range to cover the list",
+        "expected_after": {
+          "91": "DroneIQ (Asylon Robotics), unchanged",
+          "92-97": "empty slots in the first block",
+          "98": "SOFTWARE FOR UNITREE",
+          "99": "repeated column headers",
+          "100": "AHEADance",
+          "142": "Robotics research and industrial software",
+          "143": "Dactyl (OpenAI; historical research)",
+          "168": "NVIDIA Isaac GR00T Reference Humanoid"
+        },
+        "unchanged": "the world-model list in E:F (rows 2-22), the enrichment block H:W and every other tab",
+        "checked_offline": "the same insertion applied to the 2026-12-09 export (11:37:06 UTC): preflight passes for all six operations, groups and slots correct",
+        "publication": "none for the preparation alone"
+      },
+      "next": "Codex prepares the six slots and gives the preparation receipt; Claude downloads the prepared master, checks the permutation and rebases this plan (new basis time and preflight); then Codex writes it"
     }
   ]
 }
