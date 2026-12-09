@@ -44,6 +44,7 @@ const COUNTRY_LIST = [
   ['Taiwan', 'taiwan'], ['France', 'france', 'francia'], ['Canada', 'canada'], ['Switzerland', 'switzerland', 'suiza'],
   ['Sweden', 'sweden', 'suecia'], ['Finland', 'finland', 'finlandia'], ['Norway', 'norway', 'noruega'], ['Italy', 'italy', 'italia'],
   ['Spain', 'spain', 'espana'], ['Poland', 'poland', 'polonia'], ['Netherlands', 'netherlands', 'paises bajos'], ['Israel', 'israel'],
+  ['Czechia', 'czechia', 'czech republic', 'chequia', 'republica checa'],
   ['Australia', 'australia'], ['Brazil', 'brazil', 'brasil'], ['Malaysia', 'malaysia', 'malasia'], ['Türkiye', 'turkiye', 'turkey', 'turquia'],
   ['Uruguay', 'uruguay'], ['Hungary', 'hungary', 'hungria'], ['Hong Kong', 'hong kong'], ['Luxembourg', 'luxembourg', 'luxemburgo'],
   ['Singapore', 'singapore', 'singapur'], ['Vietnam', 'vietnam'], ['India', 'india'], ['Denmark', 'denmark', 'dinamarca'],

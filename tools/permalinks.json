@@ -6519,6 +6519,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_loxxess": {
+      "slugs": [
+        "loxxess"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_loxxess"
+      ]
     }
   },
   "other_robots": {
@@ -8821,6 +8830,9 @@
     ],
     "dep_agility_digit_asylon_robins_afb": [
       "agility-digit-asylon-robins-afb"
+    ],
+    "dep_ubtech_cruzr_s2_loxxess_bor_2026": [
+      "ubtech-cruzr-s2-loxxess-bor-2026"
     ]
   },
   "software": [

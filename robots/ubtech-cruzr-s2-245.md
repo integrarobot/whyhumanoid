@@ -24,6 +24,10 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
+## Public deployment cases
+
+- [LOXXESS](https://whyhumanoid.com/deployments/ubtech-cruzr-s2-loxxess-bor-2026/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03

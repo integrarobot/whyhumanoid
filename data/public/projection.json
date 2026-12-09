@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-07T17:12:58.577Z",
+ "snapshot": "2026-12-09T06:44:49.122Z",
  "totals": {
-  "records": 292,
-  "deployments": 170,
-  "organisations": 117
+  "records": 293,
+  "deployments": 171,
+  "organisations": 118
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 129,
+   "pilot": 130,
    "ann": 55,
    "unc": 77
   },
@@ -97,7 +97,7 @@
    },
    {
     "key": "other",
-    "records": 29
+    "records": 30
    }
   ],
   "by_country": [
@@ -147,7 +147,7 @@
    },
    {
     "key": "other",
-    "records": 54
+    "records": 55
    }
   ],
   "by_year": [
@@ -169,7 +169,7 @@
    },
    {
     "key": "2026",
-    "records": 191
+    "records": 192
    },
    {
     "key": "other",
@@ -2013,6 +2013,39 @@
    "sector": "manufacturing",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_loxxess",
+    "name": "LOXXESS"
+   },
+   "maker": {
+    "company": "mfr_ubtech",
+    "name": "UBTech"
+   },
+   "robot_recorded": "UBTECH Cruzr S2",
+   "robot": 245,
+   "level": "model",
+   "sector": "Contract logistics",
+   "countries": [
+    "Czechia"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -9800,7 +9833,7 @@
    "name": "UBTech",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 15
+    "maker": 16
    },
    "countries": [],
    "robots": [
@@ -9821,16 +9854,17 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 15,
+    "records": 16,
     "status": {
      "op": 0,
-     "pilot": 7,
+     "pilot": 8,
      "ann": 5,
      "unc": 3
     },
     "sectors": [
      "aerospace_manufacturing",
      "automotive_manufacturing",
+     "Contract logistics",
      "electronics_manufacturing",
      "manufacturing",
      "multiple",
@@ -9838,7 +9872,8 @@
      "retail"
     ],
     "site_countries": [
-     "China"
+     "China",
+     "Czechia"
     ],
     "years": [
      2024,
@@ -9994,6 +10029,24 @@
       "company": "org_hitachi",
       "robot_recorded": "UBTech Walker S2",
       "robot": 142,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     },
+     {
+      "name": "LOXXESS",
+      "company": "org_loxxess",
+      "robot_recorded": "UBTECH Cruzr S2",
+      "robot": 245,
       "level": "model",
       "status": {
        "op": 0,
@@ -21860,6 +21913,73 @@
     "source_url": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
     "publication_date": "2026-12-03"
    }
+  },
+  {
+   "id": "org_loxxess",
+   "slug": "loxxess",
+   "name": "LOXXESS",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Germany"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_loxxess"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "Contract logistics"
+    ],
+    "site_countries": [
+     "Czechia"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "UBTech",
+      "company": "mfr_ubtech",
+      "robot_recorded": "UBTECH Cruzr S2",
+      "robot": 245,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "LOXXESS",
+    "robot_recorded": "UBTECH Cruzr S2",
+    "country": "Czechia",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "MM LOGISTIK",
+    "source_url": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
+    "publication_date": "2026-12-08"
+   }
   }
  ],
  "robots": {
@@ -24063,6 +24183,56 @@
     "source_publisher": "Interesting Engineering",
     "source_url": "https://interestingengineering.com/innovation/china-kepler-humanoid-robot-shanghai-plant",
     "publication_date": "2025-04-28"
+   }
+  },
+  "245": {
+   "records": 1,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "Contract logistics"
+   ],
+   "site_countries": [
+    "Czechia"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "LOXXESS",
+     "company": "org_loxxess",
+     "robot_recorded": "UBTECH Cruzr S2",
+     "robot": 245,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "LOXXESS",
+    "robot_recorded": "UBTECH Cruzr S2",
+    "country": "Czechia",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "MM LOGISTIK",
+    "source_url": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
+    "publication_date": "2026-12-08"
    }
   },
   "256": {
