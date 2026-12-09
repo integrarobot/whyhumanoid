@@ -1,0 +1,630 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261209-integrarobot-persona-software",
+  "created_at": "2026-12-09T13:30:00Z",
+  "created_by": "claude/opus-5.5 (weekly run of 2026-12-09)",
+  "note": "Phase 1 of the 2026-12-09 edition (news section only), part B of two: six Software entries for the first block (no group). That block is full (rows 2 to 91; SOFTWARE FOR UNITREE at row 92), so this plan targets rows 92 to 97 as they will be after the requested preparation: six empty cells inserted at Software A92:C97 in the list columns only, shifting A92:C162 to A98:C168 (SOFTWARE FOR UNITREE to row 98, its column headers to 99, Robotics research and industrial software to 142). Not ready for writing until the preparation receipt and the rebase on the prepared master (contract, Making space in a list). All cells are in a free tab, so there is no private payload. Companion plan: WP-20261209-integrarobot-persona.",
+  "basis": {
+    "workbook_modified_time": "2026-12-09T11:37:06.508Z"
+  },
+  "editions": [
+    {
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "title": "PERSONA: el framework para involucrar a los trabajadores en la integración de los robots en las empresas",
+      "published": "2026-12-09",
+      "section": "Más noticias de IA Física y robótica",
+      "item_count": 20
+    }
+  ],
+  "items": [
+    {
+      "item_id": "amazon-far-1",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 1,
+      "title": "Amazon FAR: FAR-1",
+      "link": "https://far.amazon/blog/far-1-base/",
+      "new_information": "FAR-1, Amazon FAR's internal 62B 'omni' base model (text, images, segmentation and depth as input and output), presented in early December 2026. AWS (re:Invent recap, 2026-12-08) says it is being proven across Amazon's robotics fleets and that externalization has not been determined. The newsletter's figure of about 500 production robots comes from Amazon FAR's own post, which this run could not open, so it is not planned.",
+      "entity": {
+        "exists": false,
+        "where": "Amazon appears as investor, customer and author of research entries (ResMimic, VLK, Holosoma); FAR-1 absent"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "flexion-fuse",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 2,
+      "title": "Flexion: FUSE",
+      "link": "https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning",
+      "new_information": "FUSE (Flexion Unified Skill Engine), 2026-12-03: robot skills trained with reinforcement learning in simulation and moved to hardware; 98% overall over 800 real-robot trials (eight skills, 100 trials each), as reported by Humanoids Daily from Flexion's post.",
+      "entity": {
+        "exists": true,
+        "where": "Flexion, Software row 43 (company row); FUSE absent"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "Flexion's own post could not be opened from this run (secondary report only). Needs the primary post (robots used in the 800 trials, release of code or weights) before a FUSE entry or a change to the Flexion row."
+    },
+    {
+      "item_id": "robocolosseum-update-2",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 3,
+      "title": "RoboColosseum: second evaluation update",
+      "link": "https://x.com/djiafei/status/2128880428534899036",
+      "new_information": "Second RoboColosseum evaluation update: more than 30,000 physical trials across 14 models and 283 scenes; Dream-1 ranked highest but was tested only on YAM (newsletter summary of an X post).",
+      "entity": {
+        "exists": true,
+        "where": "Benchmarks row 11 (bm-robocolosseum) with 168 Benchmark Results rows, including the Open live board snapshot of 2026-11-30 (Dream-1 on YAM) and the Unitree G1 fine-tune snapshot of 2026-12-02"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "The X post and the update's own board or report were not read from this run. A new dated board snapshot belongs to the evaluation atlas workflow (Benchmark Results rows per comparability group, export-benchmarks), not to this newsletter plan; the earlier snapshots stay as they are."
+    },
+    {
+      "item_id": "embo-cortex",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 4,
+      "title": "Embo: Cortex dream",
+      "link": "https://embo.com/dream",
+      "new_information": "Embo's post of 2026-12-07: Cortex, a 35B transformer that is both agent and world model, generates 360p stereo video at 30 Hz from the humanoid's two eyes and predicts the outcome of its movements; the seven-minute sequence is imagined by the model, not a real robot.",
+      "entity": {
+        "exists": true,
+        "where": "Embo, Software row 75 (company row, which says the announcement of 23 Nov named no model); Cortex absent"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "niantic-spatial-vega",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 5,
+      "title": "Niantic Spatial: Vega",
+      "link": "https://www.nianticspatial.com/blog/vega",
+      "new_information": "Vega (introduced 2026-12-08), Niantic Spatial's foundation model that turns spatial data into metric 3D and 4D representations and localises robots and vehicles in them; custom integrations now, general availability planned for January 2027 (company).",
+      "entity": {
+        "exists": true,
+        "where": "Niantic in the Software world-model list (E21); Vega absent (the Humanoids row named 'Vega' is Dexmate's robot, unrelated)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "counterpoint-q3-2026-shipments",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 6,
+      "title": "Counterpoint: humanoid shipments in Q3 2026",
+      "link": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
+      "new_information": "Counterpoint Research note of 2026-12-03: global humanoid shipments above 16,000 units in Q3 2026 and above 38,000 in 2026 to date; Q3 vendor shares AGIBOT 28.8%, Unitree 26.1%, UBTECH 19.8%, Booster Robotics 5.3%, Galbot 5.0%; service scenarios supplied most of the increase. Shipments, not installed robots.",
+      "entity": {
+        "exists": false,
+        "where": "no Counterpoint report in Reports"
+      },
+      "outcome": "pending_decision",
+      "ops": [],
+      "reason": "Planned as op-001 of WP-20261209-integrarobot-persona, the companion plan for this edition: it is ready for writing. Nothing for Javier to decide."
+    },
+    {
+      "item_id": "tactilia-hand",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 7,
+      "title": "TACTILIA: hand with swappable fingers",
+      "link": "https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview",
+      "new_information": "TACTILIA is developing a robotic hand with swappable fingers (four fingers, 16 DoF) and plans a spring 2027 launch (interview in Humanoids Daily).",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "Interview in secondary press only; no maker page or datasheet found; the product is in development. Needs the maker's own product page or specification sheet before a Components row (Components rows are published by ID only)."
+    },
+    {
+      "item_id": "korea-lg-robot-data-centre",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 8,
+      "title": "Korea and LG: robot training-data collection centre",
+      "link": "https://m.korea.kr/news/policyNewsView.do?newsId=148977106",
+      "new_information": "South Korea's industry ministry and LG opened a robot training-data collection centre in Seoul, targeting 60,000 hours of motion data by 2030.",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "out_of_scope",
+      "ops": [],
+      "reason": "A collection facility and a 2030 target: no released dataset, product or deployment. Revisit in Datasets when a dataset is published."
+    },
+    {
+      "item_id": "oxa-nexsys",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 9,
+      "title": "Oxa: NexSys autonomous terminal tractor",
+      "link": "https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
+      "new_information": "Oxa NexSys (2026-12-08): platform for autonomous industrial vehicles; its first model, an autonomous terminal tractor for ports and logistics hubs, received TÜV SÜD functional-safety certification under EU Machinery Regulation 2023/1230, which uses AI in safety functions.",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "pending_decision",
+      "ops": [],
+      "reason": "Planned as op-002 of WP-20261209-integrarobot-persona, the companion plan for this edition: it is ready for writing. Nothing for Javier to decide."
+    },
+    {
+      "item_id": "1hmx-nexus-engine",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 10,
+      "title": "1HMX: Nexus Engine",
+      "link": "https://www.prnewswire.com/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html",
+      "new_information": "1HMX Nexus Engine (2026-12-08): a simulated human body that people (through VR and haptics) and AI agents can pilot, recording human demonstrations and synthetic data for robot training; private beta; no physical-robot results.",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "amd-robotec-ai",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 11,
+      "title": "AMD acquires Robotec.ai",
+      "link": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/",
+      "new_information": "AMD announced on 2026-12-07 that it has acquired Robotec.ai (Warsaw), a robotics simulation developer; terms not disclosed.",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "mecka-series-c",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 12,
+      "title": "Mecka: USD 126M Series C",
+      "link": "https://www.linkedin.com/posts/joshgao_today-mecka-announces-our-126m-series-c-share-7536127324648300546-efix/",
+      "new_information": "Mecka announced a USD 126M Series C at a USD 1.4B valuation led by Lightspeed (chief executive's LinkedIn post); it prepares human demonstration data to train robots.",
+      "entity": {
+        "exists": true,
+        "where": "only as a topic of the Data Space tab; absent from the Software directory"
+      },
+      "outcome": "pending_verification",
+      "ops": [],
+      "reason": "The round appears only in the chief executive's LinkedIn post, which could not be opened from this run, and Mecka's official site was not read; earlier reporting covers a USD 60M Series B (October 2026). Funding is not a Software field: a Mecka entry needs its official product page, and the round a company announcement or filing."
+    },
+    {
+      "item_id": "enchanted-tools-liquidation",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 13,
+      "title": "Enchanted Tools: judicial liquidation",
+      "link": "https://aj-2m.com/annonces/enchanted-tools-recherche-de-repreneurs-en-plan-de-cession",
+      "new_information": "Enchanted Tools, maker of Mirokai, entered judicial liquidation with continued activity after failing to close the funding round it needed; takeover offers accepted until 2026-12-11.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 27 (Mirokai); a published Deployments record at AP-HP"
+      },
+      "outcome": "pending_decision",
+      "ops": [],
+      "reason": "Planned as op-003 of WP-20261209-integrarobot-persona, the companion plan for this edition: it is ready for writing. Nothing for Javier to decide."
+    },
+    {
+      "item_id": "flexoo-sprind-reflex",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 14,
+      "title": "FLEXOO: SPRIND funding for REFLEX",
+      "link": "https://flexoo.com/en/news/flexoo-selected-for-sprind-robotics-challenge/",
+      "new_information": "FLEXOO received about EUR 2.4M from Germany's SPRIND for REFLEX, a touch-sensor system for robot manipulation (first phase).",
+      "entity": {
+        "exists": false,
+        "where": "absent"
+      },
+      "outcome": "out_of_scope",
+      "ops": [],
+      "reason": "First-phase research funding for a sensor system under development: no product, specification or robot integration to catalogue. Revisit as a Components product when FLEXOO publishes one."
+    },
+    {
+      "item_id": "asylon-agility-usaf",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 15,
+      "title": "Asylon and Agility: Digit for aircraft inspection",
+      "link": "https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections",
+      "new_information": "Asylon Robotics won an 18-month U.S. Air Force contract to integrate Agility's Digit for aircraft inspection; the contract funds integration, not completed inspections.",
+      "entity": {
+        "exists": true,
+        "where": "Deployments row 291 (planned, vendor-reported), DroneIQ in Software, Asylon in Other Robots and Integrators"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Written and published before this edition (site snapshot 2026-12-09T06:44:49Z) with the planned status and the same limits."
+    },
+    {
+      "item_id": "sunday-memo-beta",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 16,
+      "title": "Sunday Robotics: Memo beta in 20 homes",
+      "link": "https://www.sunday.ai/blog/beta",
+      "new_information": "Memo tested in 20 homes: 1,860 garments over 121 sessions; the 99.8% figure is task time without teleoperator control, not session success.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 122 (Memo); Deployments rows 280 to 286"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Deployments rows 280 to 286 hold the 20 homes, 1,860 garments, 121 folding missions and 99.8% of task time without teleoperator control as vendor claims, published in the 2026-12-09 snapshot."
+    },
+    {
+      "item_id": "loxxess-bor-pilot",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 17,
+      "title": "LOXXESS: palletising pilot in Bor",
+      "link": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
+      "new_information": "LOXXESS tests palletising at its Bor warehouse (Czechia): a UBTECH Cruzr S2 stacks small load carriers and a PUDU MP2000 moves pallets; no results yet.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 248 (Cruzr S2); Deployments row 294"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Deployments row 294 (pilot, media-reported, with the PUDU MP2000 as an integration dependency) was published on 2026-12-09 (PR 696)."
+    },
+    {
+      "item_id": "stretch-50m-boxes",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 18,
+      "title": "Boston Dynamics: Stretch fleet passes 50 million boxes",
+      "link": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/",
+      "new_information": "Boston Dynamics says its commercial Stretch fleet has unloaded more than 50 million boxes, currently about 800,000 a week.",
+      "entity": {
+        "exists": true,
+        "where": "Deployments rows 289 and 290; Other Robots models and cases for Stretch"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Deployments rows 289 and 290 hold both fleet figures as vendor claims for one aggregate customer cohort, published in the 2026-12-09 snapshot."
+    },
+    {
+      "item_id": "geekplus-gino-1-batch",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 19,
+      "title": "Geekplus: Gino 1 ships in batches",
+      "link": "https://webdisclosure.com/press-release/geekplus-etr-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut-Re6iaz2mjYF",
+      "new_information": "Geekplus release of 2026-12-09: Gino 1 is in batch shipments for operational validation at live warehouse sites of several unnamed customers; no unit counts.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 216 (Gino 1)"
+      },
+      "outcome": "pending_decision",
+      "ops": [],
+      "reason": "Planned as op-004 of WP-20261209-integrarobot-persona, the companion plan for this edition: it is ready for writing. Nothing for Javier to decide."
+    },
+    {
+      "item_id": "serve-shared-space-model",
+      "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+      "order": 20,
+      "title": "Serve Robotics: Shared-Space Foundation Model",
+      "link": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html",
+      "new_information": "Serve Robotics release of 2026-12-02: an end-to-end navigation model for sidewalk delivery robots; early rollout with human interventions down by about a third and faster speeds in crowded areas, without baseline, period or fleet size.",
+      "entity": {
+        "exists": true,
+        "where": "Serve in Other Robots row 11 (company row); the model absent from Software"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "amazon-far-1",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 92,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "FAR-1 (Amazon FAR)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://far.amazon/blog/far-1-base/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "FAR-1 (Amazon FAR)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://far.amazon/blog/far-1-base/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/",
+          "publisher": "AWS (Physical AI blog; links the FAR-1 post)",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "embo-cortex",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 93,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Cortex (Embo)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://embo.com/dream"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Cortex (Embo)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://embo.com/dream"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://embo.com/dream",
+          "publisher": "Embo",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "niantic-spatial-vega",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 94,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Vega (Niantic Spatial)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.nianticspatial.com/vega"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Vega (Niantic Spatial)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.nianticspatial.com/vega"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Vega (Niantic Spatial): multimodal foundation model that turns spatial data into metric 3D and 4D representations and locates machines within them, for uses such as real-to-sim robot training, on-site and GPS-denied localisation and inspection; output is packaged as splat and mesh (USDZ). Speed and accuracy figures (for example 15x faster than the previous state of the art, baseline not named) are company claims. Available through custom integrations, with general availability planned for January 2027 (introduced 2026-12-08)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nianticspatial.com/vega",
+          "publisher": "Niantic Spatial",
+          "published": "undated (introduced 2026-12-08)",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "1hmx-nexus-engine",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 95,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Nexus Engine (1HMX)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.prnewswire.co.uk/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Nexus Engine (1HMX)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.prnewswire.co.uk/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Nexus Engine (1HMX): platform that simulates a human body that people can enter through VR headsets and haptic hardware (HaptX Gloves G1, 1HMX Nexus NX1), that AI agents can pilot and that robots can learn from; each session is recorded as a multimodal dataset (Nexus Corpus) of human demonstrations or synthetic data. Private beta opened 2026-12-08 (invite requests at embodimentengine.com); no robot results or customers reported. Company claims."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.co.uk/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html",
+          "publisher": "1HMX (release via PR Newswire)",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "amd-robotec-ai",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 96,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Robotec.ai (AMD)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Robotec.ai (AMD)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Robotec.ai (Warsaw): end-to-end robotics simulation technology that connects open-source and commercial simulation tools for physics-based simulation and hardware-in-the-loop testing. AMD announced on 2026-12-07 that it has acquired the company for its physical-AI robotics simulation work; terms not disclosed."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/",
+          "publisher": "AMD",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "serve-shared-space-model",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 97,
+      "group_expected": null,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Shared-Space Foundation Model (Serve Robotics)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Shared-Space Foundation Model (Serve Robotics)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Serve Shared-Space Foundation Model (Serve Robotics): end-to-end AI model for sidewalk delivery robots that uses lidar and cameras to read pedestrians' cues and intent and adjusts the robot's path in spaces shared with people, rolling out across Serve's fleet. Early-rollout figures reported by Serve: human interventions down by about a third and speeds in crowded environments up by over 50%, with no baseline, measurement period or number of robots running the model (release, 2026-12-02)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html",
+          "publisher": "Serve Robotics (release via GlobeNewswire)",
+          "published": "2026-12-02",
+          "reviewed": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "WH-20261209-1435-fase1-noticias-09-12",
+  "tarea": "Actualización semanal de Why Humanoid?, fase 1 de 3: sección de noticias de la edición del 09/12/2026 de la newsletter de Integrarobot, planes de escritura para Codex",
+  "origen": "Tarea programada de los miércoles a las 14:00, hora de Madrid (decisiones de Javier del 18/11/2026, solo la sección de noticias, y del 26/11/2026, reparto en tres fases)",
+  "fecha": "2026-12-09T14:35:00+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Fase 1 de 3: planes entregados; sin escribir en el libro ni publicar.",
+    "Edición leída: «PERSONA: el framework para involucrar a los trabajadores en la integración de los robots en las empresas», 09/12/2026. Sección «Más noticias de IA Física y robótica», 20 noticias en cuatro apartados, sin bloque de resumen. Se localizó en el archivo de la newsletter; la copia del mapa del sitio disponible terminaba en la edición del 02/12.",
+    "Libro descargado completo (modificado a las 11:37:06 UTC del 09/12, sin cambios durante la ejecución) y validado con check-workbook. Cada noticia se ha comparado con todas las pestañas por la novedad concreta, no solo por la empresa.",
+    "Plan A, WP-20261209-integrarobot-persona, listo para escribir: 4 operaciones y 28 celdas, 20 de ellas privadas (solo HMAC). Reports, fila 17: nota de Counterpoint del 03/12 (más de 16.000 humanoides enviados en el tercer trimestre de 2026 y más de 38.000 en lo que va de año; cuotas de AGIBOT 28,8 %, Unitree 26,1 %, UBTECH 19,8 %, Booster Robotics 5,3 % y Galbot 5,0 %), con los envíos separados del parque instalado y de las previsiones. Other Robots, A94:C94: NexSys de Oxa, cuyo primer modelo, un tractor de terminal autónomo, tiene certificación de seguridad funcional de TÜV SÜD según el Reglamento de Máquinas de la UE. Humanoids, fila 27 (Mirokai): Enchanted Tools en liquidación judicial con continuidad de la actividad y ofertas de compra hasta el 11/12, según la declaración de la empresa recogida por la prensa. Humanoids, fila 216 (Gino 1): envíos por lotes para validación en almacenes de varios clientes sin nombre, según Geekplus; sin registro de Deployments porque no hay cliente, emplazamiento ni unidades.",
+    "Carga privada del plan A en un fichero de Google Drive de Javier con el título exacto del contrato, solo con permiso del propietario y SHA-256 comprobado tras descargarlo. Su identificador y su enlace se entregan en privado, nunca en Git ni en este cierre.",
+    "Plan B, WP-20261209-integrarobot-persona-software, a la espera de preparación: 6 entradas de Software para el primer bloque, que está lleno (filas 2 a 91): FAR-1 de Amazon FAR (modelo base interno de 62.000 millones de parámetros; la cifra de unos 500 robots en producción no se incluye porque la fuente primaria no se pudo abrir), Cortex de Embo (modelo de 35.000 millones de parámetros, agente y modelo del mundo; la demostración es imaginada, no un robot real), Vega de Niantic Spatial, Nexus Engine de 1HMX (beta privada, sin resultados con robots), Robotec.ai (adquirida por AMD el 07/12) y el modelo de navegación Shared-Space de Serve Robotics (cifras de la empresa sin línea base). Se pide a Codex insertar seis huecos en Software A92:C97, solo en las columnas de la lista.",
+    "Ya incorporadas y publicadas antes de esta edición: Asylon y Agility con Digit para la Fuerza Aérea de EE. UU. (Deployments fila 291), beta de Memo de Sunday en 20 hogares (filas 280 a 286), piloto de LOXXESS en Bor (fila 294) y flota de Stretch con más de 50 millones de cajas (filas 289 y 290).",
+    "Fuera de alcance, con motivo: centro de recogida de datos de entrenamiento de Corea y LG (instalación y objetivo para 2030, sin conjunto de datos publicado) y FLEXOO (financiación de investigación de SPRIND para un sistema de sensores en desarrollo).",
+    "Pendientes de verificación, añadidas a known_pending: FUSE de Flexion (solo fuente secundaria), segunda actualización de RoboColosseum (pertenece al flujo del atlas de evaluación), mano de TACTILIA (solo una entrevista) y Serie C de Mecka (solo una publicación del consejero delegado en LinkedIn). Samsung y Walker S3 siguen pendientes; Walker S3 sigue sin página oficial de UBTECH.",
+    "Recuentos antes, en filas importadas: Humanoids 253, Software 175, Other Robots 572, Reports 15 informes, Deployments 293. Después de esta fase, iguales: no se ha escrito nada. Previstos con los dos planes: Software 181, Other Robots 573, Reports 16 informes y Humanoids con dos filas actualizadas; el resto, sin cambios.",
+    "Repositorio: los dos planes públicos, el fichero de la ejecución ops/weekly-update/runs/2026-12-09.json y state.json con un traspaso en awaiting_write, otro en awaiting_preparation, las piezas en known_pending y la línea de la ejecución (PR 705)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Edición leída (09/12/2026)",
+      "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar"
+    },
+    {
+      "etiqueta": "PR de la fase 1",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/705"
+    },
+    {
+      "etiqueta": "Plan A",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/plans/WP-20261209-integrarobot-persona.json"
+    },
+    {
+      "etiqueta": "Plan B",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json"
+    },
+    {
+      "etiqueta": "Fichero de la ejecución",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/runs/2026-12-09.json"
+    },
+    {
+      "etiqueta": "Estado de la actualización semanal",
+      "url": "https://github.com/integrarobot/whyhumanoid/blob/main/ops/weekly-update/state.json"
+    },
+    {
+      "etiqueta": "Fuente: Counterpoint, 03/12/2026",
+      "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service"
+    },
+    {
+      "etiqueta": "Fuente: AWS, FAR-1, 08/12/2026",
+      "url": "https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/"
+    },
+    {
+      "etiqueta": "Fuente: Embo Cortex, 07/12/2026",
+      "url": "https://embo.com/dream"
+    },
+    {
+      "etiqueta": "Fuente: Niantic Spatial Vega",
+      "url": "https://www.nianticspatial.com/vega"
+    },
+    {
+      "etiqueta": "Fuente: AMD y Robotec.ai, 07/12/2026",
+      "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/"
+    },
+    {
+      "etiqueta": "Fuente: Serve Robotics, 02/12/2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html"
+    },
+    {
+      "etiqueta": "Fuente: Geekplus, 09/12/2026",
+      "url": "https://www.financialcontent.com/article/accwirecq-2026-12-9-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut"
+    }
+  ],
+  "despliegue": [
+    "No aplica: fase de investigación y plan. Sin escritura en el libro, sin regeneración de datos, sin publicación ni importación. Solo se guardan en main los planes, el fichero de la ejecución, el estado y este cierre (PR 705)."
+  ],
+  "verificaciones": [
+    "check-workbook sobre la descarga del 09/12 (11:37:06 UTC): todas las pestañas, cabeceras y la importación completa son compatibles. La hora de modificación del libro era la misma al final de la ejecución.",
+    "workbook-plan check: los 7 planes del repositorio son válidos y no llevan valores privados en claro; la carga privada del plan A coincide con su SHA-256.",
+    "Preflight del plan A contra la descarga: 28 celdas por escribir, 0 ya escritas, 0 conflictos. Preflight del plan B sobre la misma descarga con la preparación simulada: 18 celdas, 0 conflictos, grupos y huecos correctos; contra el libro actual falla, como debe, porque los huecos aún no existen.",
+    "Simulación fuera de Git y sin guardar nada: preparación, plan A y plan B aplicados a copias; relectura de ambos con 0 diferencias y 0 cambios inesperados; check-workbook (software de 175 a 181, other-robots de 572 a 573); en una copia temporal del repositorio, export-database solo de software y other-robots, export-software (las seis entradas nuevas quedan sin clasificación editorial), export-evolution, publication, build-pages, build-site, relations --check y check-public en verde; search-tags ejecutado. El atlas de Reports necesita el original para sus hallazgos y queda para la fase 3.",
+    "Fichero privado en Drive: descargado de nuevo con SHA-256 idéntico; permisos solo del propietario.",
+    "Cada valor previsto se ha contrastado con la fuente primaria o con la nota de la empresa cuando se pudo abrir; las cifras de empresa se presentan como tales. Lo que no se pudo abrir desde esta ejecución queda explícito en el fichero de la ejecución y en las pendientes.",
+    "No se ha comprobado producción ni la API desde esta ejecución: no hacía falta, porque no se publica nada; se usó la vista previa publicada en Git (instantánea de Deployments del 09/12 a las 06:44:49 UTC, igual que el libro)."
+  ],
+  "pendientes": [
+    "Plan A: escritura y relectura por Codex.",
+    "Plan B: preparación de seis huecos en Software A92:C97 por Codex, después rebase del plan por Claude sobre el libro preparado y escritura por Codex.",
+    "Fase 3, tras los recibos: relectura independiente, hallazgos del informe RPT-016 en tools/reports-findings.json, publicación en un único lote y una importación a producción acotada.",
+    "Verificación pendiente: FUSE de Flexion, segunda actualización de RoboColosseum, TACTILIA y Mecka, además de Samsung, UBTECH Walker S3 y la financiación de Simplexity.",
+    "La edición del 09/12 no se marca como procesada hasta publicar y verificar."
+  ],
+  "siguiente_accion": "Codex, con la automatización «Incorporar newsletters a Why Humanoid?» (diaria a las 15:00, hora de Madrid): preflight en la hoja viva y escritura de las 28 celdas del plan A con su recibo, y preparación de los seis huecos de Software con su recibo. Después, Claude rebasa el plan B, Codex lo escribe y Claude publica los dos planes en la fase 3."
+}

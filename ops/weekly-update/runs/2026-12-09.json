@@ -1,0 +1,238 @@
+{
+ "date": "2026-12-09",
+ "kind": "scheduled (phase 1: research and plan)",
+ "requested_by": "weekly scheduled task, Wednesday 14:00 Europe/Madrid",
+ "result": "awaiting_write (plan A) and awaiting_preparation (plan B)",
+ "scope": "news section only of each edition after last_processed_edition (2026-12-02), plus known_pending",
+ "editions": [
+  {
+   "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+   "title": "PERSONA: el framework para involucrar a los trabajadores en la integración de los robots en las empresas",
+   "published": "2026-12-09 (page shows 'dic 9'; modified 2026-12-09T11:00:56Z)",
+   "section_processed": "Más noticias de IA Física y robótica: 20 stories under four sub-headings (Investigación y modelos; Industria, productos e infraestructura; Financiación y operaciones corporativas; Despliegues y operaciones); no 'De un vistazo' block and no other news section",
+   "found_via": "https://www.integrarobot.com/archive (newest entry, 'hace 2 horas'); the sitemap copy available to this run still ended at 2026-12-02 and /feed could not be opened"
+  }
+ ],
+ "basis": {
+  "workbook_modified_time": "2026-12-09T11:37:06.508Z",
+  "method": "full .xlsx download through the Google Drive connector (read-only), converted with tools/workbook-xlsx-to-json.py; check-workbook passed (every current tab title, header row and the full import); the modified time was the same at the start and at the end of the run"
+ },
+ "plans": [
+  {
+   "plan_id": "WP-20261209-integrarobot-persona",
+   "file": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+   "sha256": "37d7f1cd08d5e3fd75e24879e0799b93e37e13090a259ae6bc89577ef62501c8",
+   "operations": 4,
+   "cells": 28,
+   "private_cells": 20,
+   "private_payload": "sha256 b8ebdae077850c528cd3d4c7d3cb819ade662d27c8be31d1bca28b2f75c4aee5: Drive file in Javier's My Drive with the exact contract title, owner-only, round-trip SHA-256 checked; ID and link delivered privately (never in Git)",
+   "preflight": "28 cells, 28 to write, 0 already written, 0 conflicts",
+   "status": "awaiting_write"
+  },
+  {
+   "plan_id": "WP-20261209-integrarobot-persona-software",
+   "file": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
+   "sha256": "84dd77a6763f3304bb848ebda98521d7fdefe58dcacd05aa082c59a0bdad5cf2",
+   "operations": 6,
+   "cells": 18,
+   "private_cells": 0,
+   "private_payload": "none: Software is a free tab",
+   "preflight": "on the current master it fails by design (rows 92 to 97 are not yet free); on the same export with the requested preparation simulated (six empty cells inserted at A92:C97, list columns only): 18 cells, 18 to write, 0 conflicts, groups and slots correct",
+   "status": "awaiting_preparation"
+  }
+ ],
+ "simulate": "on copies of the export, outside Git: preparation simulated, then plan A and plan B applied; readback of both 0 differences and 0 unexpected changes; check-workbook passed (software 175 to 181, other-robots 572 to 573, humanoids 253 unchanged); in a temporary worktree: export-database --only software,other-robots, export-software (170 of 181 memberships classified, the six new entries unclassified), export-evolution, publication, build-pages (573 other robots), build-site, relations --check and check-public passed; search-tags ran. Nothing saved. The Reports atlas needs the original for its findings in phase 3 (export-reports with --originals), so it was not simulated.",
+ "items": [
+  {
+   "order": 1,
+   "item": "Amazon FAR: FAR-1",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-001 Software!A92:C92"
+  },
+  {
+   "order": 2,
+   "item": "Flexion: FUSE",
+   "outcome": "pending_verification",
+   "why": "Flexion's own post could not be opened from this run (secondary report only). Needs the primary post (robots used in the 800 trials, release of code or weights) before a FUSE entry or a change to the Flexion row."
+  },
+  {
+   "order": 3,
+   "item": "RoboColosseum: second evaluation update",
+   "outcome": "pending_verification",
+   "why": "The X post and the update's own board or report were not read from this run. A new dated board snapshot belongs to the evaluation atlas workflow (Benchmark Results rows per comparability group, export-benchmarks), not to this newsletter plan; the earlier snapshots stay as they are."
+  },
+  {
+   "order": 4,
+   "item": "Embo: Cortex dream",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-002 Software!A93:C93"
+  },
+  {
+   "order": 5,
+   "item": "Niantic Spatial: Vega",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-003 Software!A94:C94"
+  },
+  {
+   "order": 6,
+   "item": "Counterpoint: humanoid shipments in Q3 2026",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona op-001 Reports!A17:T17"
+  },
+  {
+   "order": 7,
+   "item": "TACTILIA: hand with swappable fingers",
+   "outcome": "pending_verification",
+   "why": "Interview in secondary press only; no maker page or datasheet found; the product is in development. Needs the maker's own product page or specification sheet before a Components row (Components rows are published by ID only)."
+  },
+  {
+   "order": 8,
+   "item": "Korea and LG: robot training-data collection centre",
+   "outcome": "out_of_scope",
+   "why": "A collection facility and a 2030 target: no released dataset, product or deployment. Revisit in Datasets when a dataset is published."
+  },
+  {
+   "order": 9,
+   "item": "Oxa: NexSys autonomous terminal tractor",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona op-002 Other Robots!A94:C94"
+  },
+  {
+   "order": 10,
+   "item": "1HMX: Nexus Engine",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-004 Software!A95:C95"
+  },
+  {
+   "order": 11,
+   "item": "AMD acquires Robotec.ai",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-005 Software!A96:C96"
+  },
+  {
+   "order": 12,
+   "item": "Mecka: USD 126M Series C",
+   "outcome": "pending_verification",
+   "why": "The round appears only in the chief executive's LinkedIn post, which could not be opened from this run, and Mecka's official site was not read; earlier reporting covers a USD 60M Series B (October 2026). Funding is not a Software field: a Mecka entry needs its official product page, and the round a company announcement or filing."
+  },
+  {
+   "order": 13,
+   "item": "Enchanted Tools: judicial liquidation",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona op-003 Humanoids!AC27, AE27, AF27"
+  },
+  {
+   "order": 14,
+   "item": "FLEXOO: SPRIND funding for REFLEX",
+   "outcome": "out_of_scope",
+   "why": "First-phase research funding for a sensor system under development: no product, specification or robot integration to catalogue. Revisit as a Components product when FLEXOO publishes one."
+  },
+  {
+   "order": 15,
+   "item": "Asylon and Agility: Digit for aircraft inspection",
+   "outcome": "already_incorporated",
+   "why": "Written and published before this edition (site snapshot 2026-12-09T06:44:49Z) with the planned status and the same limits."
+  },
+  {
+   "order": 16,
+   "item": "Sunday Robotics: Memo beta in 20 homes",
+   "outcome": "already_incorporated",
+   "why": "Deployments rows 280 to 286 hold the 20 homes, 1,860 garments, 121 folding missions and 99.8% of task time without teleoperator control as vendor claims, published in the 2026-12-09 snapshot."
+  },
+  {
+   "order": 17,
+   "item": "LOXXESS: palletising pilot in Bor",
+   "outcome": "already_incorporated",
+   "why": "Deployments row 294 (pilot, media-reported, with the PUDU MP2000 as an integration dependency) was published on 2026-12-09 (PR 696)."
+  },
+  {
+   "order": 18,
+   "item": "Boston Dynamics: Stretch fleet passes 50 million boxes",
+   "outcome": "already_incorporated",
+   "why": "Deployments rows 289 and 290 hold both fleet figures as vendor claims for one aggregate customer cohort, published in the 2026-12-09 snapshot."
+  },
+  {
+   "order": 19,
+   "item": "Geekplus: Gino 1 ships in batches",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona op-004 Humanoids!AC216, AF216"
+  },
+  {
+   "order": 20,
+   "item": "Serve Robotics: Shared-Space Foundation Model",
+   "outcome": "planned",
+   "op": "WP-20261209-integrarobot-persona-software op-006 Software!A97:C97"
+  }
+ ],
+ "totals": "10 planned (4 in plan A, 6 in plan B), 4 already incorporated, 2 out of scope, 4 pending verification (20)",
+ "dedupe": {
+  "searched": [
+   "FAR-1",
+   "far.amazon",
+   "Amazon",
+   "Flexion",
+   "FUSE",
+   "RoboColosseum",
+   "Dream-1",
+   "Embo",
+   "Cortex",
+   "Niantic",
+   "Vega",
+   "Counterpoint",
+   "shipments",
+   "TACTILIA",
+   "korea.kr",
+   "LG",
+   "Oxa",
+   "NexSys",
+   "1HMX",
+   "Nexus Engine",
+   "Robotec",
+   "Mecka",
+   "Enchanted",
+   "Mirokai",
+   "FLEXOO",
+   "SPRIND",
+   "Asylon",
+   "Sunday",
+   "Memo",
+   "LOXXESS",
+   "Cruzr",
+   "PUDU",
+   "MP2000",
+   "Stretch",
+   "Geekplus",
+   "Gino",
+   "Serve Robotics",
+   "Shared-Space"
+  ],
+  "tabs": "all tabs of the download except the dated archive tabs",
+  "result": "Flexion (Software 43), Embo (Software 75), Niantic (Software world-model list E21), Serve (Other Robots 11), Enchanted Mirokai (Humanoids 27), Geek+ Gino 1 (Humanoids 216) and Mecka (Data Space topic only) exist; FAR-1, Cortex, Vega, Nexus Engine, Robotec.ai, the Serve model, NexSys, TACTILIA and FLEXOO are absent; the Humanoids row named Vega is Dexmate's robot; items 15 to 18 are already in Deployments rows 291, 280 to 286, 294, 289 and 290 and in the published preview (snapshot 2026-12-09T06:44:49Z, 293 rows, equal to the master)"
+ },
+ "inventory": {
+  "before": {
+   "Humanoids": 253,
+   "Software": 175,
+   "Other Robots": 572,
+   "Reports": "15 reports",
+   "Deployments": 293
+  },
+  "planned_after": {
+   "Humanoids": "253 (two rows updated)",
+   "Software": 181,
+   "Other Robots": 573,
+   "Reports": "16 reports",
+   "others": "unchanged"
+  },
+  "unit": "imported rows per dataset from check-workbook (Reports: rows without the header), download of 2026-12-09 (modified 11:37:06 UTC)"
+ },
+ "known_pending_rechecked": {
+  "Samsung": "still pending: CES 2027 has not taken place; no Samsung announcement found",
+  "UBTECH Walker S3": "still pending: a search on 2026-12-09 returned only secondary reports, no official UBTECH product page or specification sheet",
+  "Simplexity": "not rechecked in this run; unchanged"
+ },
+ "limits_of_this_run": "Web pages could be opened only through search results. Not read: far.amazon (FAR-1 post, so the ~500 production robots figure is not planned), Flexion's FUSE post, the RoboColosseum X post, the Niantic Spatial blog post (its product page was read), the korea.kr notice, the AJ2M notice and the company's LinkedIn post (Enchanted Tools), Mecka's LinkedIn post and site, webdisclosure (Geekplus; the same release was read via ACCESS Newswire) and Serve's IR page (the same release was read via GlobeNewswire). Production and the API were not checked from this run; the published preview in Git was used.",
+ "changes": "two plans, this file and state.json only; no workbook write, no data regeneration, no publication, no import",
+ "next": "Codex, automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid): (1) plan A: preflight on the live sheet with the private payload, write the 28 cells and give the receipt; (2) plan B: prepare six empty slots at Software A92:C97 (list columns only) and give the preparation receipt. Then Claude rebases plan B on the prepared master, Codex writes it, and Claude reads both back and publishes them in one batch with one scoped production import (phase 3).",
+ "close": "WH-20261209-1435-fase1-noticias-09-12"
+}
