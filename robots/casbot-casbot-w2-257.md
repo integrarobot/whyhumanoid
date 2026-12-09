@@ -29,7 +29,7 @@ Confirm payload by end effector and task, battery runtime under load, delivered 
 
 [Company profile](https://whyhumanoid.com/companies/casbot/)
 
-- [Website](<https://www.worldrobotconference.com/expo/product/496.html>)
+- [Website](<https://www.casbot.tech/>)
 - [LinkedIn](<https://www.linkedin.com/company/casbot/>)
 
 ## Public deployment cases
