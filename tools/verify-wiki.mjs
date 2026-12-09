@@ -38,7 +38,7 @@ const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`
 const browser = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
 const LONG = '/wiki/planetary-roller-screw/';
 const COURSE = '/wiki/vision-language-action-model/';
-const TOTAL = 28;
+const TOTAL = 31;
 
 for (const width of [320, 390, 768, 1366]) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 800 ? 900 : 844 }, deviceScaleFactor: shots ? 2 : 1 });

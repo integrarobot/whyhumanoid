@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs';
 
 export const WIKI_SOURCE = 'knowledge/wiki/articles.json';
-export const WIKI_PACKET = 'ops/wiki/2026-11-30-course/articles.en.json';
+export const WIKI_PACKET = 'ops/wiki/2026-12-09-walking-control/articles.en.json';
 // The first reviewed collection (10 actuation articles, 17 sources), kept as history.
 export const WIKI_FIRST_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
 export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';
@@ -65,11 +65,13 @@ export function validateWiki(model) {
   if (!articles.length) p('no articles');
 
   const sourceIds = new Set();
+  const sourceUrls = new Map();
   for (const s of sources) {
     const at = `source ${s?.id ?? '?'}`;
     if (!s || typeof s.id !== 'string' || !SLUG.test(s.id)) { p(`${at}: invalid id`); continue; }
     if (sourceIds.has(s.id)) p(`${at}: duplicate id`);
     sourceIds.add(s.id);
+    sourceUrls.set(s.id, safeUrl(s.url));
     for (const f of ['title', 'author', 'kind']) if (typeof s[f] !== 'string' || !s[f].trim()) p(`${at}: missing ${f}`);
     if (!safeUrl(s.url)) p(`${at}: unsafe or invalid URL`);
     if (!DATE.test(s.accessed ?? '')) p(`${at}: accessed must be YYYY-MM-DD`);
@@ -133,6 +135,12 @@ export function validateWiki(model) {
         if (!BLOCK_TYPES.has(b?.type)) { p(`${sat} block ${i + 1}: unsupported type ${b?.type}`); continue; }
         links(`${sat} block ${i + 1}`, b.text, a.slug);
         cites(`${sat} block ${i + 1}`, b.citations);
+      }
+      if (s.resourceLink !== undefined) {
+        const { sourceId, text } = s.resourceLink ?? {};
+        const url = sourceUrls.get(sourceId);
+        if (!url || !url.startsWith('https://whyhumanoid.com/simulators/') || !s.blocks.some((b) => b.citations?.includes(sourceId))) p(`${sat}: resource link must cite a simulator source from this section`);
+        if (typeof text !== 'string' || !text.trim() || /[<>]/.test(text)) p(`${sat}: resource link label must be plain text`);
       }
     }
     if (!Array.isArray(a.relatedSlugs) || !a.relatedSlugs.length) p(`${at}: no related articles`);

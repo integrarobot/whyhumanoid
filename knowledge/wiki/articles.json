@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "language": "en",
-  "status": "reviewed-course-expansion",
+  "status": "reviewed-walking-control-expansion",
   "basePath": "/wiki/",
   "seedSourceId": "cernbasher",
-  "editorialNote": "Original English explanations of robotics concepts, selected from the initial actuation collection and a review of the humanoid robotics course. Each technical claim cites public primary sources. Private course materials are not part of this publication.",
+  "editorialNote": "Original English explanations of robotics concepts, selected from the initial actuation collection, the humanoid robotics course and foundations for humanoid walking and control. Each technical claim cites public primary sources.",
   "sources": [
     {
       "id": "cernbasher",
@@ -617,6 +617,114 @@
       "published": "2016-11-13",
       "accessed": "2026-11-30",
       "locator": "Version 4, 2017-06-08: Abstract; simulated visual-navigation training, rendering variation and real indoor quadrotor evaluation"
+    },
+    {
+      "id": "mit-walking-balance",
+      "title": "Underactuated Robotics: Highly-articulated Legged Robots",
+      "author": "Russ Tedrake",
+      "url": "https://underactuated.csail.mit.edu/humanoids.html",
+      "accessed": "2026-12-09",
+      "kind": "University lecture notes",
+      "locator": "center of pressure and zero-moment point, centroidal dynamics and ZMP planning"
+    },
+    {
+      "id": "capture-point-pratt",
+      "title": "Capture Point: A Step toward Humanoid Push Recovery",
+      "author": "Jerry Pratt, John Carff, Sergey Drakunov and Ambarish Goswami",
+      "url": "https://doi.org/10.1109/ICHR.2006.321385",
+      "accessed": "2026-12-09",
+      "kind": "Conference paper",
+      "locator": "abstract and model"
+    },
+    {
+      "id": "drake-zmp-planner",
+      "title": "Drake ZmpPlanner class reference",
+      "author": "Drake contributors",
+      "url": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1planning_1_1_zmp_planner.html",
+      "accessed": "2026-12-09",
+      "kind": "Software documentation",
+      "locator": "LIPM dynamics and trajectory planning"
+    },
+    {
+      "id": "perturb-calvin-lab",
+      "title": "Perturb Calvin",
+      "author": "Why Humanoid?",
+      "url": "https://whyhumanoid.com/simulators/#humanoid",
+      "accessed": "2026-12-09",
+      "kind": "Interactive simulation",
+      "locator": "lab controls, motor input comparison and model disclosure"
+    },
+    {
+      "id": "modern-robotics-kinematics",
+      "title": "Modern Robotics: Mechanics, Planning, and Control",
+      "author": "Kevin M. Lynch and Frank C. Park",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/",
+      "accessed": "2026-12-09",
+      "kind": "Textbook and companion videos",
+      "locator": "chapters 3 through 6, rigid-body motion, forward kinematics, Jacobians and numerical inverse kinematics"
+    },
+    {
+      "id": "ros-2-urdf-tutorials",
+      "title": "URDF tutorials",
+      "author": "ROS 2 contributors",
+      "url": "https://github.com/ros2/ros2_documentation/tree/rolling/source/Tutorials/Intermediate/URDF",
+      "accessed": "2026-12-09",
+      "kind": "Software documentation",
+      "locator": "links, joints and the relation between robot description and frames"
+    },
+    {
+      "id": "wh-simulators-kinematics",
+      "title": "Simulators",
+      "author": "Why Humanoid?",
+      "url": "https://whyhumanoid.com/simulators/",
+      "accessed": "2026-12-09",
+      "kind": "Interactive simulation",
+      "locator": "UAIbotJS forward and inverse kinematics resources"
+    },
+    {
+      "id": "feng-atlas-whole-body",
+      "title": "Optimization-based Full Body Control for the DARPA Robotics Challenge",
+      "author": "Siyuan Feng and colleagues",
+      "url": "https://doi.org/10.1002/rob.21559",
+      "accessed": "2026-12-09",
+      "kind": "Research paper",
+      "locator": "inverse dynamics and kinematics, task and constraint formulation and Atlas trials"
+    },
+    {
+      "id": "kuindersma-atlas-control",
+      "title": "Optimization-based locomotion planning, estimation, and control design for the Atlas humanoid robot",
+      "author": "Scott Kuindersma and colleagues",
+      "url": "https://doi.org/10.1007/s10514-015-9479-3",
+      "accessed": "2026-12-09",
+      "kind": "Research paper",
+      "locator": "estimation, footstep placement, planning and feedback control"
+    },
+    {
+      "id": "hogan-impedance-theory",
+      "title": "Impedance Control: An Approach to Manipulation, Part I",
+      "author": "Neville Hogan",
+      "url": "https://doi.org/10.1115/1.3140702",
+      "accessed": "2026-12-09",
+      "kind": "Research paper",
+      "locator": "dynamic interaction between manipulator and environment"
+    },
+    {
+      "id": "groot-whole-body-control",
+      "title": "GR00T Whole-Body Control",
+      "author": "NVIDIA",
+      "url": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+      "accessed": "2026-12-09",
+      "kind": "Research software documentation",
+      "locator": "supported controllers, onboarding and simulation/hardware workflow"
+    },
+    {
+      "id": "gear-sonic-model-card",
+      "title": "GEAR-SONIC model card",
+      "author": "NVIDIA",
+      "url": "https://huggingface.co/nvidia/GEAR-SONIC",
+      "accessed": "2026-12-09",
+      "kind": "Model documentation",
+      "locator": "model card, supported platform and stated research evidence"
     }
   ],
   "articles": [
@@ -4493,6 +4601,337 @@
         "vision-language-action-model",
         "sim-to-real-transfer",
         "physical-ai"
+      ]
+    },
+    {
+      "id": "walking-balance",
+      "slug": "walking-balance",
+      "title": "Walking balance",
+      "reviewedOn": "2026-12-09",
+      "aliases": [
+        "ZMP",
+        "zero-moment point",
+        "capture point",
+        "LIPM",
+        "push recovery"
+      ],
+      "categories": [
+        "Locomotion and control"
+      ],
+      "summary": "Walking balance is the ability to keep motion recoverable while the feet make and break contact with the ground. A robot can be balanced while its center of mass is moving outside the current support area if it can place the next foot in time. Recoverability depends on where the body is going, which contacts can exert force and which steps are reachable.",
+      "summarySourceIds": [
+        "mit-walking-balance",
+        "capture-point-pratt"
+      ],
+      "infobox": [
+        {
+          "label": "State",
+          "value": "Center-of-mass position and velocity",
+          "sourceIds": [
+            "mit-walking-balance",
+            "capture-point-pratt"
+          ]
+        },
+        {
+          "label": "Main controls",
+          "value": "Contact forces and timing and placement of the next foot",
+          "sourceIds": [
+            "mit-walking-balance",
+            "capture-point-pratt"
+          ]
+        },
+        {
+          "label": "Simplified model",
+          "value": "Linear inverted pendulum at constant height",
+          "sourceIds": [
+            "mit-walking-balance",
+            "drake-zmp-planner"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "center-of-mass-contact-and-momentum",
+          "title": "Center of mass, contact and momentum",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In quiet standing, the horizontal projection of the center of mass is a useful first check against the support polygon. In walking, two robots with the same body position can need different responses if their velocities differ. A single supporting foot and a phase with both feet down also give different contact options. Ground friction, contact geometry and joint limits constrain the forces available.",
+              "citations": [
+                "mit-walking-balance"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zero-moment-point-and-the-linear-inverted-pendulum",
+          "title": "Zero-moment point and the linear inverted pendulum",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "On a flat support plane, the zero-moment point (ZMP) is the point where the resultant ground contact wrench has no horizontal tipping moment. In the linear inverted pendulum model, the center of mass stays at height h, the vertical acceleration is zero and changes in angular momentum about the center of mass are neglected. In one horizontal direction, the model gives ẍ = (g/h)(x − p), where x is the center-of-mass position and p is the ZMP. Under these assumptions, putting the ZMP ahead of a forward-moving center of mass can brake it. Support and friction still determine which forces the feet can produce.",
+              "citations": [
+                "mit-walking-balance",
+                "drake-zmp-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "when-a-recovery-step-helps",
+          "title": "When a recovery step helps",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In the simplified one-dimensional model, the instantaneous capture point is x + v/√(g/h). It is the point at which the model could stop asymptotically if support were placed there immediately and maintained. At h = 0.8 m, a forward speed of 0.5 m/s places it about 0.14 m ahead of the center of mass, about twice that distance at 1 m/s. An actual robot needs time to swing its foot and enough reach and traction to use the next contact. A planner can predict how the state evolves while planning a step. Model predictive control periodically replans using the latest estimated state and the constraints represented in its model.",
+              "citations": [
+                "mit-walking-balance",
+                "capture-point-pratt",
+                "drake-zmp-planner"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "try-a-perturbation-in-the-browser",
+          "title": "Try a perturbation in the browser",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Open Perturb Calvin. Start with “No push”, then choose “Side push” and use “Compare motor inputs”. Keep the same direction, force and duration while comparing zero motor input and holding the initial joint angles. Inspect torso tilt, displacement and contacts on the timeline. Change one push setting and repeat. The visualization uses a generic MuJoCo dynamics model. The lab compares two motor settings and both can fall even with zero push. It does not execute a ZMP or capture-point walking controller or establish the physical Calvin robot's recovery capability.",
+              "citations": [
+                "perturb-calvin-lab"
+              ]
+            }
+          ],
+          "resourceLink": {
+            "sourceId": "perturb-calvin-lab",
+            "text": "Open the perturbation lab"
+          }
+        }
+      ],
+      "relatedSlugs": [
+        "bipedal-locomotion",
+        "center-of-mass",
+        "support-polygon",
+        "robot-kinematics",
+        "whole-body-control"
+      ]
+    },
+    {
+      "id": "robot-kinematics",
+      "slug": "robot-kinematics",
+      "title": "Robot kinematics",
+      "reviewedOn": "2026-12-09",
+      "aliases": [
+        "forward kinematics",
+        "inverse kinematics",
+        "Jacobian",
+        "reference frame"
+      ],
+      "categories": [
+        "Robot mechanics"
+      ],
+      "summary": "Robot kinematics describes the geometry of motion. In a humanoid, joint angles and the pose of the moving base determine where the feet, hands and head are. Forward kinematics computes those poses. Inverse kinematics asks which joint configurations can achieve a specified pose.",
+      "summarySourceIds": [
+        "modern-robotics-kinematics"
+      ],
+      "infobox": [
+        {
+          "label": "Inputs",
+          "value": "Robot geometry, joint configuration and base pose",
+          "sourceIds": [
+            "modern-robotics-kinematics"
+          ]
+        },
+        {
+          "label": "Outputs",
+          "value": "Positions and orientations of links and end effectors",
+          "sourceIds": [
+            "modern-robotics-kinematics"
+          ]
+        },
+        {
+          "label": "Local mapping",
+          "value": "Jacobian",
+          "sourceIds": [
+            "modern-robotics-kinematics"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "coordinate-frames",
+          "title": "Coordinate frames",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "State a pose relative to a named frame, such as the torso, a camera or a foot on the floor. A camera measurement and a hand target must be expressed in a common frame before they can be compared. Rotations and translations must be composed in order. A robot description such as URDF records links, joints and their relationships.",
+              "citations": [
+                "modern-robotics-kinematics",
+                "ros-2-urdf-tutorials"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forward-and-inverse-kinematics",
+          "title": "Forward and inverse kinematics",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "With a chosen base pose and joint configuration, forward kinematics computes a hand pose. Inverse kinematics starts with a target and searches for matching joint values. A humanoid may reach the same target with several elbow and torso postures. Limits on joint travel, collisions or keeping a foot planted can make a geometrically plausible target infeasible. A solver may return the best feasible approximation under the selected priorities.",
+              "citations": [
+                "modern-robotics-kinematics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "the-jacobian-and-singularities",
+          "title": "The Jacobian and singularities",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The Jacobian maps small changes in configuration to motion of a task frame. For example, it links joint velocities with hand linear and angular velocity. Near a singular configuration, certain hand motions become difficult or impossible to produce with bounded joint velocities. A damped inverse and joint-velocity limits can improve behavior near these configurations while accepting tracking error.",
+              "citations": [
+                "modern-robotics-kinematics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "from-a-pose-to-a-physical-motion",
+          "title": "From a pose to a physical motion",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In simulation, compare a direct-kinematics example with an inverse-kinematics target, using the same robot model and reference frame. Try near the edge of reach and see where a different elbow posture helps or the solver cannot match the target. An inverse-kinematics solution gives a configuration. Executing it on a humanoid also requires respecting contact forces, motor limits, balance and the controller's update rate.",
+              "citations": [
+                "modern-robotics-kinematics",
+                "wh-simulators-kinematics"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "degrees-of-freedom",
+        "end-effector",
+        "walking-balance",
+        "whole-body-control"
+      ]
+    },
+    {
+      "id": "whole-body-control",
+      "slug": "whole-body-control",
+      "title": "Whole-body control",
+      "reviewedOn": "2026-12-09",
+      "aliases": [
+        "WBC",
+        "task-space control",
+        "loco-manipulation",
+        "inverse dynamics",
+        "impedance control"
+      ],
+      "categories": [
+        "Locomotion and control"
+      ],
+      "summary": "Whole-body control coordinates a humanoid's joints and contacts to pursue multiple goals together. If the robot reaches for a handle while standing, the controller has to manage the hand, the posture of the body and the forces at the feet. These goals share joints and can compete for the limited forces available.",
+      "summarySourceIds": [
+        "feng-atlas-whole-body",
+        "kuindersma-atlas-control"
+      ],
+      "infobox": [
+        {
+          "label": "Typical goals",
+          "value": "Hand pose, body posture and foot contacts",
+          "sourceIds": [
+            "feng-atlas-whole-body"
+          ]
+        },
+        {
+          "label": "Typical constraints",
+          "value": "Joint or torque limits, friction and contact consistency",
+          "sourceIds": [
+            "feng-atlas-whole-body",
+            "kuindersma-atlas-control"
+          ]
+        },
+        {
+          "label": "Output",
+          "value": "Joint motion targets or torques, depending on the controller and hardware",
+          "sourceIds": [
+            "feng-atlas-whole-body",
+            "kuindersma-atlas-control"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "tasks-and-priorities",
+          "title": "Tasks and priorities",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In task-space control, objectives may be expressed as a hand pose, a pelvis trajectory or a desired center-of-mass motion. A planted foot may be imposed as a contact constraint while reach and posture are weighted goals. Optimization-based implementations often use a quadratic program (QP) that combines those costs with a model of robot dynamics and approximations of friction and actuator bounds. Some systems use hierarchical priorities. Others use learned tracking policies.",
+              "citations": [
+                "feng-atlas-whole-body",
+                "kuindersma-atlas-control"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "impedance-and-contact",
+          "title": "Impedance and contact",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Impedance control specifies how force changes in response to a displacement or velocity error. Lower effective stiffness can allow small deviations when a hand meets an uncertain surface. High stiffness may improve position tracking in a well-modeled free-space task. Feedback, damping, joint limits, actuator behavior and the contact all affect what actually happens. Hand compliance does not by itself establish the safety of a whole robot.",
+              "citations": [
+                "feng-atlas-whole-body",
+                "hogan-impedance-theory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "from-moving-to-loco-manipulation",
+          "title": "From moving to loco-manipulation",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Pulling a handle changes the external forces on the body. The robot may need to alter its posture, distribute support forces differently or move its feet as it pulls. The planner or learned policy can supply goals, while the whole-body controller tracks motion and maintains the planned contacts within available limits. The interface between the two layers can carry poses, trajectories or a learned action representation.",
+              "citations": [
+                "feng-atlas-whole-body",
+                "kuindersma-atlas-control",
+                "groot-whole-body-control"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "a-documented-example",
+          "title": "A documented example",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "NVIDIA's GR00T Whole-Body Control project documents distinct controllers, including GEAR-SONIC, with Unitree G1 workflows. The documentation and examples cover teleoperation, simulation and particular robot configurations. These demonstrate the named workflow and hardware. General success across payloads, contact conditions and tasks requires separate measurements.",
+              "citations": [
+                "groot-whole-body-control",
+                "gear-sonic-model-card"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "walking-balance",
+        "robot-kinematics",
+        "bipedal-locomotion",
+        "center-of-mass",
+        "vision-language-action-model"
       ]
     }
   ]

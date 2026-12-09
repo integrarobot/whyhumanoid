@@ -63,7 +63,9 @@ export function wikiPages(model, { page, crumbs, assetVersion }) {
     const lead = `<p class="wiki-lead">${inline(a.summary)}${cite(a.summarySourceIds)}</p>`;
     const sections = a.sections.map((s) => {
       const h = s.level === 3 ? 'h3' : 'h2';
-      return `<section class="wiki-section" aria-labelledby="${s.id}"><${h} id="${s.id}">${esc(s.title)}</${h}>\n${s.blocks.map((b) => `<p>${inline(b.text)}${cite(b.citations)}</p>`).join('\n')}</section>`;
+      const link = s.resourceLink;
+      const resource = link ? `\n<a class="wiki-resource-link" href="${esc(safeUrl(sources.get(link.sourceId).url))}">${esc(link.text)}</a>` : '';
+      return `<section class="wiki-section" aria-labelledby="${s.id}"><${h} id="${s.id}">${esc(s.title)}</${h}>\n${s.blocks.map((b) => `<p>${inline(b.text)}${cite(b.citations)}</p>`).join('\n')}${resource}</section>`;
     }).join('\n');
     const seeAlso = `<section class="wiki-section wiki-see-also" aria-labelledby="see-also"><h2 id="see-also">See also</h2><ul>${a.relatedSlugs.map((r) => `<li><a href="${articlePath(r)}">${esc(titles.get(r))}</a></li>`).join('')}</ul></section>`;
     const refs = `<section class="wiki-section wiki-references" aria-labelledby="references"><h2 id="references">References</h2><ol>${order.map((id, i) => {
