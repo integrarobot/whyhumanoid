@@ -1,0 +1,68 @@
+{
+  "id": "WH-20261209-0951-robobuilder-atlas",
+  "tarea": "Incorporar RoboBuilder al Robotics Evaluation Atlas, enlazar sus datos y calibración física, publicar y comprobar web, móvil, API y MCP",
+  "origen": "Javier: incorporación aprobada y delegada a Codex, sin créditos adicionales de Claude; publicación autorizada si supera la verificación",
+  "fecha": "2026-12-09T09:51:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Una ficha narrativa principal en inglés en Benchmarks, con la etiqueta Robot co-design · Sim-to-real. El diseño original Bumps L2 enlaza su simulación 022 y su intento físico 0 de la misma revisión oficial; la secuencia de rediseño queda aparte. No se copian medios.",
+    "Una entrada de Datasets con ocho cantidades, distinguiendo paper v1, tablas publicadas y discrepancia de la introducción. Enlace contextual desde Simulators como calibración física, sin nuevo motor ni laboratorio.",
+    "Maestro nativo escrito y releído: un benchmark, tres resultados, un dataset y ocho métricas. Se preservan las 30 entradas y 2736 resultados de Benchmarks, 42 datasets y 66 cantidades anteriores.",
+    "El workflow habitual ofrece la combinación atómica benchmarks-datasets que ya admite el servidor, con selección de bm-robobuilder. No se cambia ni despliega el Worker para este lote. No se modifica la newsletter, precios ni derechos. Se conserva la incorporación concurrente de fuerza y par del PR699.",
+    "Evento de evidencia robobuilder-2026-12-09 sellado solo después del Pages real y la comprobación pública."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha pública principal",
+      "url": "https://whyhumanoid.com/benchmarks/robobuilder/"
+    },
+    {
+      "etiqueta": "Pasaporte de datos",
+      "url": "https://whyhumanoid.com/datasets/#ds-robobuilder"
+    },
+    {
+      "etiqueta": "Calibración en Simulators",
+      "url": "https://whyhumanoid.com/simulators/#physical-calibration"
+    },
+    {
+      "etiqueta": "PR de incorporación fusionado",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/698"
+    },
+    {
+      "etiqueta": "CI del candidato final",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48261163665"
+    },
+    {
+      "etiqueta": "Pages de la incorporación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48263707252"
+    },
+    {
+      "etiqueta": "Ensayo limitado de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48263738778"
+    },
+    {
+      "etiqueta": "Aplicación limitada de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48263941754"
+    }
+  ],
+  "despliegue": [
+    "PR698 fusionado en main como 6e7bb71d5d3caf724b5b1e2bab1f2f0022a6be86, con CI final verde sobre e2ae9fc810425b12d2237971b0ed1fac7749c26b y fusión sin conflictos con el PR699 concurrente.",
+    "Pages 48263707252 completado correctamente: deploy 148164162454 terminado el 2026-12-09 a las 08:45:31 UTC. URL y navegación pública comprobadas después del despliegue.",
+    "Importación real de producción HTTP 200: exactamente 1 + 3 + 1 + 8 registros añadidos, cero modificados o borrados, idéntica al ensayo revisado. Snapshot de backend 2026-12-09T08:46:03.000Z."
+  ],
+  "verificaciones": [
+    "712 pruebas completas de API en local, 62 de ficha/Atlas/configuraciones/eventos/CSP, 40 de importación acotada y 79 comprobaciones de navegador de las fichas anteriores. CI final completo en verde, incluido el recorrido nuevo de RoboBuilder.",
+    "Producción: 320, 390, 768 y 1440 píxeles, con y sin JavaScript. Funcionan las entradas desde Benchmarks, Datasets y Simulators, el enlace al resultado exacto y el retorno al dataset; sin desbordamiento ni errores de la ficha. Navegación interna móvil comprobada y capturas revisadas.",
+    "Los 13 registros nuevos coinciden campo por campo con el maestro normalizado en la API HTTP pública y el MCP. Los dos atlas publicados y el MCP coinciden exactamente con las instantáneas revisadas: 31 benchmarks, 2739 resultados, 43 datasets y 74 cantidades.",
+    "Se mantienen separados 0/15 cruces físicos iniciales, 18 y 5 fallos sobre 67 diseños posteriores, y éxito simulado. Las fechas individuales de las pruebas siguen desconocidas. La Tabla 13 incluye una excepción Light excluida de las tasas físicas; no sustituye al 18.",
+    "Los enlaces oficiales fijados de ambos vídeos responden HTTP 200 a HEAD. Se comprueba paired_sim_id en los metadatos de la fuente; no se descargan ni recuentan vídeos."
+  ],
+  "pendientes": [
+    "No se han replicado los ensayos físicos ni auditado la unicidad de todos los medios; las cifras conservan atribución a sus autores.",
+    "La discrepancia entre 461 vídeos del paper, 416 de la introducción de la ficha y 417 filas de intentos publicadas permanece abierta; no se convierte en horas de operación.",
+    "La revisión de la hoja se limita a valores, formatos y rangos nativos; no se afirma una inspección visual interactiva de Sheets."
+  ],
+  "siguiente_accion": "Codex entrega el cierre comprobado en el chat. Ninguna ampliación adicional de producto ni nuevo encargo a Claude; revisar los recuentos solo si aparecen nuevas fuentes o una revisión autorizada."
+}
