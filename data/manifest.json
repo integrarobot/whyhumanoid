@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-09T18:12:43.599Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-09T18:12:43.599Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-09T18:30:47.058Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-09T18:30:47.058Z",
   "record_count": 254,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-09T18:12:43.599Z",
-    "import_run": "workbook export of 2026-12-09T18:12:43.599Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-09T18:30:47.058Z",
+    "import_run": "workbook export of 2026-12-09T18:30:47.058Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -3462,12 +3462,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "b93d22d7598ee1c13ef620b17cb1246395bb33a13db3a1c2a45f5bbcd568de11",
-      "bytes": 594228
+      "sha256": "4cd91af8429302ca5e833fd5f1766dae9d15a004fc5b850ae6e64538ea481e39",
+      "bytes": 594229
     },
     "humanoids-catalogue.csv": {
-      "sha256": "134675b42c7319adbf85ca8f3d3aba70033c39fef1c7cdb03d7a5545d724f45e",
-      "bytes": 411670
+      "sha256": "16c8cab7831bbc7d391223a94abb3530592d60e640af5bc45ad01cd089402e3c",
+      "bytes": 411671
     }
   }
 }

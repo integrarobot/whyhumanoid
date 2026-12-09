@@ -1,7 +1,7 @@
 {
  "dataset": "humanoids",
  "access": "free",
- "snapshot": "2026-12-09T18:12:43.599Z",
+ "snapshot": "2026-12-09T18:30:47.058Z",
  "fields": [
   "Lab",
   "Robot",
@@ -9150,7 +9150,7 @@
    "sheet_row": 260,
    "Lab": "CASBOT",
    "Robot": "CASBOT W2",
-   "Web": "https://www.casbot.tech/",
+   "Web": "https://casbot.tech/about",
    "X": null,
    "Linkedin": "https://www.linkedin.com/company/casbot/",
    "Youtube": null,
