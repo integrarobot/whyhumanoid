@@ -1,20 +1,26 @@
 {
   "note": "State of the newsletter updates (skill .claude/skills/whyhumanoid-weekly-update, contract ops/weekly-update/plan-contract.md). An edition moves to last_processed_edition only after its batch is written, read back, published and verified in production; its unresolved items stay in known_pending.",
   "last_processed_edition": {
-    "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
-    "date": "2026-12-02",
-    "edition_id": "integrarobot:2026-12-02:los-cimientos-sobre-los-que-se-esta",
-    "marked_processed": "2026-12-02",
+    "url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+    "date": "2026-12-09",
+    "edition_id": "integrarobot:2026-12-09:persona-el-framework-para-involucrar",
+    "marked_processed": "2026-12-09",
     "status": "published and verified; unresolved items remain in known_pending",
+    "scope": "news section of 20 items: the 10 planned operations of plans A (4) and B (6) published; the other items are covered as News only or stay in known_pending",
     "unresolved": [
-      "Samsung: first in-house humanoid for CES 2027 (secondary report only)",
-      "UBTECH Walker S3: no official specification source yet"
+      "Flexion FUSE (pending_verification)",
+      "RoboColosseum second update (pending_verification)",
+      "TACTILIA hand (pending_verification)",
+      "Mecka Series C (pending_verification)",
+      "Mirokai: company, court or administrator source not opened (evidence gap)",
+      "FAR-1: about 500 production robots not incorporated (evidence-only residual)",
+      "Gino 1: customers, sites and unit counts undisclosed"
     ],
-    "evidence": "Plan WP-20261202-integrarobot-los-cimientos written by Codex (receipt PR 446) and read back independently; content PR 451 merged as b7afd1e42 (CI 46933307943, Pages 46933988643); import support PR 452 merged as 176c2a76e; Worker by Codex (TEST and PROD); one scoped production import 46934164942 (newsletter-catalogue), snapshot 2026-12-02T17:40:37.000Z.",
+    "evidence": "Plans WP-20261209-integrarobot-persona (28 cells) and WP-20261209-integrarobot-persona-software (18 cells) written by Codex and read back independently; content PR 708 reviewed at e62a2fb3 (CI 48334335456), merged as af6dd7c57 (main CI 48338908195, Pages 48338905853); Worker by Codex (production version 198cc816); dry run 48339293900 and one scoped production import 48340602468 (newsletter-catalogue), snapshot 2026-12-09T15:47:02.000Z; independent production verification by Codex.",
     "previous": {
-      "url": "https://www.integrarobot.com/p/why-humanoid",
-      "date": "2026-11-25",
-      "marked_processed": "2026-11-26"
+      "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
+      "date": "2026-12-02",
+      "marked_processed": "2026-12-02"
     }
   },
   "known_pending": [
@@ -55,36 +61,14 @@
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
-      "item": "Counterpoint Research: Q3 2026 humanoid shipments above 16,000 units (2026 to date above 38,000), with vendor shares",
-      "source": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
-      "source_date": "2026-12-03",
-      "found": "2026-12-09",
-      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
-      "op_id": "op-001",
-      "outcome": "planned",
-      "status": "written (Reports row 17); findings mapped in the phase-3 content PR: all eight checked against the public original, read by Codex as independent source reader (full article body and metadata; not a complete HTML or PDF capture); quarterly and year-to-date shipments kept apart from annual shipments and installed base"
-    },
-    {
-      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
-      "item": "Oxa NexSys: autonomous terminal tractor with TÜV SÜD functional-safety certification",
-      "source": "https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/",
-      "source_date": "2026-12-08",
-      "found": "2026-12-09",
-      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
-      "op_id": "op-002",
-      "outcome": "planned",
-      "status": "written (Other Robots A94:C94)"
-    },
-    {
-      "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
       "item": "Enchanted Tools (Mirokai): judicial liquidation with continued activity, takeover offers until 2026-12-11",
       "source": "https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/",
       "source_date": "2026-12-03",
       "found": "2026-12-09",
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-003",
-      "outcome": "planned",
-      "status": "written (Humanoids row 27)",
+      "outcome": "incorporated: Humanoids Mirokai (row 27) published and imported 2026-12-09 (PR 708, import run 48340602468)",
+      "status": "evidence gap kept after publication: the published row states the limitation",
       "needs": "the company's own announcement and the court or administrator notice were not opened; the row says so"
     },
     {
@@ -95,8 +79,9 @@
       "found": "2026-12-09",
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-004",
-      "outcome": "planned",
-      "status": "written (Humanoids row 216); no Deployments record without customer, site or unit count"
+      "outcome": "incorporated: Humanoids Gino 1 (row 216) published and imported 2026-12-09 (PR 708, import run 48340602468)",
+      "status": "customers, sites and unit counts undisclosed by the source; no Deployments case created",
+      "needs": "a named customer, site or unit count from Geekplus or the customer before any Deployments record"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -106,9 +91,9 @@
       "found": "2026-12-09",
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
       "op_id": "op-001 to op-006",
-      "outcome": "planned",
-      "status": "written (Software A92:C97); publication in the phase-3 content PR",
-      "needs": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not planned"
+      "outcome": "incorporated: the six Software entries published and imported 2026-12-09 (PR 708, import run 48340602468)",
+      "status": "evidence-only residual for FAR-1",
+      "needs": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not in the catalogue"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -322,6 +307,18 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "file": "ops/weekly-update/runs/2026-12-09.json",
       "close": "WH-20261209-1435-fase1-noticias-09-12"
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "publication (phase 3)",
+      "subject": "Edition of 2026-12-09 published: plans A and B (10 operations) in one content PR and one scoped production import (newsletter-catalogue)",
+      "editions": [
+        "https://www.integrarobot.com/p/persona-el-framework-para-involucrar"
+      ],
+      "result": "published",
+      "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
+      "file": "ops/weekly-update/runs/2026-12-09.json",
+      "close": "WH-20261209-1704-maestro-persona-publicado"
     }
   ],
   "handoffs": [
@@ -795,7 +792,7 @@
       "editions": [
         "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 4,
       "cells": 28,
       "private_cells": 20,
@@ -807,9 +804,85 @@
       "basis": "workbook modified 2026-12-09T11:37:06.508Z; preflight 28 cells, 0 conflicts",
       "notes_for_phase_2": "op-001 appends Reports row 17 (report RPT-016 travels as an HMAC); op-002 fills Other Robots A94:C94 (list end, after RightHand Robotics at row 93; E:G untouched); op-003 and op-004 update Humanoids rows 27 and 216 (Price / availability, Buyer checks, Sources / checked) with expected previous values in clear.",
       "notes_for_phase_3": "Reports: map the findings of RPT-016 in tools/reports-findings.json against the original note (export-reports with --originals). Publish together with plan B when it is written, in one batch and one scoped production import.",
-      "next": "Phase 3: one content PR with plans A and B, exact-head review by Codex, then Pages, the reviewed Worker bundle (Reports search reads the compiled atlas) and one scoped production import (newsletter-catalogue) after the dry run and Codex's quota and queue check",
+      "next": "none: published and verified on 2026-12-09 together with the other plan of the edition",
       "write_receipt": "Codex, 2026-12-09 (phase 2): original private payload recovered and validated by Codex through its own connector; workbook-plan check passed, preflight 28 pending, 0 already written, 0 conflicts. Native targets, headers and record identities re-read before one atomic batch; no formula, chip or validation target. Written exactly the 28 planned literals: Reports A17:T17, Other Robots A94:C94, Humanoids AC27, AE27:AF27, AC216 and AF216. New-row formatting follows the existing exemplars, with the planned source and product URL links. Table ranges extended only for ReportsCatalog (A1:U17) and OtherRobotsCatalog (A1:C94); parallel lists, previous rows and other tables unchanged. Workbook modified 2026-12-09T14:17:21.536Z. Native readback: 28 planned values exact, 261 previous neighbouring cells and metadata unchanged; the newly extended blank Reports U17 takes its table column's TEXT number format (no value or link), an expected structural effect; Reports Source workbook stays blank. A fresh complete 70-tab export after the write passed workbook-plan readback against the prepared basis: 28 cells, 0 differences, 63 neighbour cells, 0 unexpected changes, 203 allowed live Investment quote cells. The 66 active native headers, the long-name export mappings and the five supply-chain exporters checked. No import or public-content generation.",
-      "independent_readback": "Claude, 2026-12-09: fresh download of the master modified 2026-12-09T14:17:21.536Z; workbook-xlsx-to-json --compare against the prepared export (14:03:29.794Z) lists only Humanoids rows 27 and 216, Other Robots row 94 and the new Reports row 17; workbook-plan readback with --previous the prepared export and the phase-1 private payload (SHA-256 checked): 28 cells, 0 differences, 63 neighbour cells, 0 unexpected changes, 176 live Investment cells (a later download than Codex's). check-workbook passed. Plan B's preflight on the same export: 18 cells to write, 0 conflicts."
+      "independent_readback": "Claude, 2026-12-09: fresh download of the master modified 2026-12-09T14:17:21.536Z; workbook-xlsx-to-json --compare against the prepared export (14:03:29.794Z) lists only Humanoids rows 27 and 216, Other Robots row 94 and the new Reports row 17; workbook-plan readback with --previous the prepared export and the phase-1 private payload (SHA-256 checked): 28 cells, 0 differences, 63 neighbour cells, 0 unexpected changes, 176 live Investment cells (a later download than Codex's). check-workbook passed. Plan B's preflight on the same export: 18 cells to write, 0 conflicts.",
+      "publication": {
+        "shared_with": [
+          "WP-20261209-integrarobot-persona",
+          "WP-20261209-integrarobot-persona-software"
+        ],
+        "rebase": {
+          "pr": 707,
+          "ci_run": 48323009501,
+          "merge_commit": "b56e0de34504651b6da0bf538fa345334b9d2021"
+        },
+        "content": {
+          "pr": 708,
+          "reviewed_head": "e62a2fb3306034f315d63c7cd99903f735ca7a59",
+          "ci_run": 48334335456,
+          "reviewed_by": "codex (exact head)",
+          "merge_commit": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "merged_by": "codex",
+          "main_ci_run": 48338908195,
+          "pages_run": 48338905853
+        },
+        "worker": {
+          "by": "codex",
+          "from_commit": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "bundle_sha256": "b826834db0bcc91803fefb2ed0f5c2e6efa63da2e444c4dedd626708bcf75db9",
+          "production": {
+            "version": "198cc816-3411-4fbe-a018-487c0d8c0a5c",
+            "deployment": "237087a9-19b7-40c1-ba6a-d1ef4117e35a",
+            "traffic": "100%"
+          },
+          "kept": "all 46 bindings, runtime, assets and services",
+          "reason": "Reports search reads the compiled atlas at build time"
+        },
+        "dry_run": {
+          "run": 48339293900,
+          "by": "claude",
+          "head": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "scope": "newsletter-catalogue",
+          "http": 200,
+          "estimated_rows_written": 7565,
+          "snapshot": "2026-12-09T15:40:58.000Z"
+        },
+        "d1_margin_before_import": "3,516 rows written and 763,576 read account-wide at 15:46:35 UTC (Codex); source and head re-checked, no import running or queued",
+        "import_run": 48340602468,
+        "import_job": 148433669436,
+        "import_by": "codex",
+        "production_snapshot": "2026-12-09T15:47:02.000Z",
+        "changes": {
+          "humanoids": "0 added, 5 changed (Mirokai and Gino 1 as planned, plus 3 live Valuation formulas), 0 removed",
+          "software": "6 added, 66 reordered only, 0 removed",
+          "other-robots": "1 added, 396 reordered only, 0 removed",
+          "deployments": "unchanged (293)",
+          "entities": "unchanged (32)",
+          "evidence-links": "unchanged (15)"
+        },
+        "identities": {
+          "inserted": 7,
+          "updated": 969,
+          "note": "existing ids reused; the updates are aliases and last_seen bookkeeping"
+        },
+        "relations_ok": true,
+        "search": {
+          "upserted": 948,
+          "deleted": 0,
+          "note": "two scopes for each of 462 reordered, 7 added and 5 changed rows"
+        },
+        "production_counts": {
+          "humanoids": 253,
+          "software": 181,
+          "other-robots": 573,
+          "reports": 16,
+          "report_findings": 202
+        },
+        "verified_by": "codex: 45 public JSON inputs exact to main; 40 changed-page checks at 390 and 1440 px with and without JavaScript; 17 API/MCP tables and 108,183 fields with no missing expected record and no unexplained difference; 18 atlas readbacks after the Worker; ten HTTP/MCP searches, nine Reports hits (RPT-016 and its eight findings); previous 15 reports and 194 findings exact",
+        "known_exceptions": "two live Valuation formulas (GOOGLEFINANCE) differ from the frozen export; 162 pre-existing result display roundings up to 0.0000005",
+        "close": "WH-20261209-1704-maestro-persona-publicado"
+      }
     },
     {
       "plan_id": "WP-20261209-integrarobot-persona-software",
@@ -817,7 +890,7 @@
       "editions": [
         "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 6,
       "cells": 18,
       "private_cells": 0,
@@ -853,12 +926,88 @@
         "receipt": "Codex, 2026-12-09: one atomic insertRange of cells at Software A92:C97 only, shifting A92:C162 to A98:C168; native SoftwareCatalog table range A1:C168; no whole-sheet rows. Slots 92 to 97 empty in the first block (no group); DroneIQ stays at 91, SOFTWARE FOR UNITREE at 98, repeated headers at 99, AHEADance at 100, Robotics research and industrial software at 142, NVIDIA Isaac GR00T Reference Humanoid at 168. WorldModelsCatalog E1:F22, the enrichment block H:W and D:AA unchanged. Values, formats, hyperlink metadata, validation, chips and notes compared: 5,184 cells, 0 differences; no formulas in the affected source. Workbook modified 2026-12-09T14:03:29.794Z. No content row written; the preparation alone is not published or imported.",
         "claude_check": "Fresh download of the prepared master (modified 2026-12-09T14:03:29.794Z) converted with workbook-xlsx-to-json: Software rows 92 to 97 empty in A:F, row 91 DroneIQ, 98 SOFTWARE FOR UNITREE, 99 repeated headers, 100 AHEADance, 142 Robotics research and industrial software, 168 NVIDIA Isaac GR00T Reference Humanoid; 162 non-empty A:C rows (168 minus the six slots); world-model list E:F in rows 1 to 22. export-database --only software on the prepared export gives the same 175 entries as the published preview, in the same order and with identical content and groups. check-workbook passed on the full export. The pre-preparation export of 11:37:06 UTC was not available to this session (Drive revision downloads are not supported by the connector), so the cell-level permutation and the other tabs rest on Codex's native receipt; plan A's preflight on the prepared master still gives 28 cells to write and 0 conflicts."
       },
-      "next": "Phase 3: one content PR with plans A and B, exact-head review by Codex, then Pages, the reviewed Worker bundle (Reports search reads the compiled atlas) and one scoped production import (newsletter-catalogue) after the dry run and Codex's quota and queue check",
+      "next": "none: published and verified on 2026-12-09 together with the other plan of the edition",
       "rebased_from": "84dd77a6763f3304bb848ebda98521d7fdefe58dcacd05aa082c59a0bdad5cf2",
       "basis": "workbook modified 2026-12-09T14:03:29.794Z (prepared master); preflight 18 cells to write, 0 already written, 0 conflicts, groups and slots correct",
       "rebase": "Only basis.workbook_modified_time and the note changed; operations, target rows 92 to 97 and every proposed value are unchanged. No private payload (all cells in a free tab), so no new Drive file.",
       "write_receipt": "Codex, 2026-12-09 (phase 2): full native Software A1:AA198 re-read immediately before writing (formats, formulas, links, notes, validation and chips), identical to the preceding read; the 18 target cells empty, headers, unique keys, group and section positions valid. One atomic native batch wrote only Software A92:C97 (18 strings), with the six planned URL hyperlink targets in B92:B97; existing formats preserved, no row, column or table mutation. Native readback: 18 exact, 5,328 neighbouring cell and metadata comparisons unchanged, including E:F and H:W; SoftwareCatalog stays A1:C168. Workbook modified 2026-12-09T14:39:09.498Z. A fresh complete 70-tab export, native-name reconciliation and strict workbook-plan readback against the after-A export (14:17:21.536Z): 18 cells, 0 differences, 120 neighbours, 0 unexpected changes; allowed live values 1 Humanoids cell and 569 Investment cells; all 70 headers preserved. No credentials, permissions or identities changed.",
-      "independent_readback": "Claude, 2026-12-09: fresh download of the master modified 2026-12-09T14:39:09.498Z; workbook-plan readback with --previous Claude's own after-A export (14:17:21.536Z): 18 cells, 0 differences, 120 neighbour cells, 0 unexpected changes. export-database --only software,other-robots on that export: Software 181 entries (175 plus the six new rows in the first block), Other Robots 573. The same export is the publication source for plans A and B."
+      "independent_readback": "Claude, 2026-12-09: fresh download of the master modified 2026-12-09T14:39:09.498Z; workbook-plan readback with --previous Claude's own after-A export (14:17:21.536Z): 18 cells, 0 differences, 120 neighbour cells, 0 unexpected changes. export-database --only software,other-robots on that export: Software 181 entries (175 plus the six new rows in the first block), Other Robots 573. The same export is the publication source for plans A and B.",
+      "publication": {
+        "shared_with": [
+          "WP-20261209-integrarobot-persona",
+          "WP-20261209-integrarobot-persona-software"
+        ],
+        "rebase": {
+          "pr": 707,
+          "ci_run": 48323009501,
+          "merge_commit": "b56e0de34504651b6da0bf538fa345334b9d2021"
+        },
+        "content": {
+          "pr": 708,
+          "reviewed_head": "e62a2fb3306034f315d63c7cd99903f735ca7a59",
+          "ci_run": 48334335456,
+          "reviewed_by": "codex (exact head)",
+          "merge_commit": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "merged_by": "codex",
+          "main_ci_run": 48338908195,
+          "pages_run": 48338905853
+        },
+        "worker": {
+          "by": "codex",
+          "from_commit": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "bundle_sha256": "b826834db0bcc91803fefb2ed0f5c2e6efa63da2e444c4dedd626708bcf75db9",
+          "production": {
+            "version": "198cc816-3411-4fbe-a018-487c0d8c0a5c",
+            "deployment": "237087a9-19b7-40c1-ba6a-d1ef4117e35a",
+            "traffic": "100%"
+          },
+          "kept": "all 46 bindings, runtime, assets and services",
+          "reason": "Reports search reads the compiled atlas at build time"
+        },
+        "dry_run": {
+          "run": 48339293900,
+          "by": "claude",
+          "head": "af6dd7c57baca690c9ce48a1d8b324aa26d2cce4",
+          "scope": "newsletter-catalogue",
+          "http": 200,
+          "estimated_rows_written": 7565,
+          "snapshot": "2026-12-09T15:40:58.000Z"
+        },
+        "d1_margin_before_import": "3,516 rows written and 763,576 read account-wide at 15:46:35 UTC (Codex); source and head re-checked, no import running or queued",
+        "import_run": 48340602468,
+        "import_job": 148433669436,
+        "import_by": "codex",
+        "production_snapshot": "2026-12-09T15:47:02.000Z",
+        "changes": {
+          "humanoids": "0 added, 5 changed (Mirokai and Gino 1 as planned, plus 3 live Valuation formulas), 0 removed",
+          "software": "6 added, 66 reordered only, 0 removed",
+          "other-robots": "1 added, 396 reordered only, 0 removed",
+          "deployments": "unchanged (293)",
+          "entities": "unchanged (32)",
+          "evidence-links": "unchanged (15)"
+        },
+        "identities": {
+          "inserted": 7,
+          "updated": 969,
+          "note": "existing ids reused; the updates are aliases and last_seen bookkeeping"
+        },
+        "relations_ok": true,
+        "search": {
+          "upserted": 948,
+          "deleted": 0,
+          "note": "two scopes for each of 462 reordered, 7 added and 5 changed rows"
+        },
+        "production_counts": {
+          "humanoids": 253,
+          "software": 181,
+          "other-robots": 573,
+          "reports": 16,
+          "report_findings": 202
+        },
+        "verified_by": "codex: 45 public JSON inputs exact to main; 40 changed-page checks at 390 and 1440 px with and without JavaScript; 17 API/MCP tables and 108,183 fields with no missing expected record and no unexplained difference; 18 atlas readbacks after the Worker; ten HTTP/MCP searches, nine Reports hits (RPT-016 and its eight findings); previous 15 reports and 194 findings exact",
+        "known_exceptions": "two live Valuation formulas (GOOGLEFINANCE) differ from the frozen export; 162 pre-existing result display roundings up to 0.0000005",
+        "close": "WH-20261209-1704-maestro-persona-publicado"
+      }
     }
   ]
 }
