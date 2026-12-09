@@ -1,0 +1,80 @@
+{
+  "id": "WH-20261209-0955-force-torque-supply-chain",
+  "tarea": "WH-20261209-FORCE-TORQUE-SUPPLY-CHAIN: piloto público en inglés «Force/torque sensing supply chain» en /components/force-torque-sensing-supply-chain/, con la arquitectura de la familia ATI y una configuración ilustrada de adquisición de datos (DAQ), servido también por API, MCP get_atlas y CLI",
+  "origen": "Javier (encargo y autorización del piloto) y Codex (lectura de los originales, contrato, escritura del maestro, revisión independiente y despliegue del Worker)",
+  "fecha": "2026-12-09T09:55:52+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Página estática /components/force-torque-sensing-supply-chain/, completa sin JavaScript, con dos ramas que nunca se mezclan: la arquitectura de la familia de transductores ATI y una configuración ilustrada con DAQ. Cada nodo lleva su nivel de alcance (family, illustrated_configuration o serial_specific): el fichero de calibración es propio de cada número de serie. La ruta de medida se muestra en un orden con sentido, apoyado en relaciones registradas y sin afirmar que sean pasos físicos de toda la serie (transductor, IFPS, canales, DAQ, resta del offset antes de aplicar la matriz de calibración y transformación opcional del marco de referencia de la salida de fuerzas y pares); si falta una relación o cambian sus extremos, la generación falla.",
+    "Correcciones revisadas por Codex sobre los originales (DAQ-25 y Transducer Section-32): acondicionamiento de señales y alimentación por el IFPS en los transductores pequeños de la serie Mini, resta del offset antes de la matriz, la conversión por software distinta del establecimiento de la calibración y la ganancia a medida fuera de la configuración elegida. La sección Mux §4.4 queda excluida.",
+    "Sin constituyentes del catálogo: CMP-FTS-001 aparece como contexto de la rama de familia y CMP-FTS-002 como contexto de las dos; sus consultas devuelven solo ramas, sin nodos ni relaciones. FT 300-S queda fuera (404 y sin enlace de vuelta). 41 relaciones documentadas y 1 dependencia general, sin hipótesis, proveedores ni métricas, y sin recetas de pegado de galgas, calibración ni cableado. Son afirmaciones del fabricante, no un ensayo independiente en banco, una lista de materiales completa, un producto cualificado, una instalación en un humanoide ni una función de seguridad.",
+    "Derechos: el material de ATI es copyright con todos los derechos reservados y no es hardware abierto. La página ofrece resúmenes factuales propios y enlaza a los originales sin redistribuir dibujos, manuales ni pasajes extensos.",
+    "Teclado, enlaces profundos, restablecer y responsive a 320, 390, 768 y 1440 px, con el título del detalle visible bajo la cabecera fija. Entradas desde el bloque de percepción de Components y desde el área de movimiento de la anatomía; los pasaportes de CMP-FTS-001 y CMP-FTS-002 enlazan de vuelta con su papel explicado.",
+    "Fuente canónica: tres pestañas nativas opcionales del maestro escritas por Codex (IDs ftsc_b_, ftsc_n_ y ftsc_r_; 2 ramas, 28 nodos y 42 relaciones, 1.177 celdas). Su relectura (59.652 bytes, SHA-256 7fb3ce5869b52e9f28b60766ce18b5dcf14d2be1857270016dcdda25b1bfcc8a) coincide en sus filas con la sección tabs de ops/force-torque-supply-chain/intended-rows.json. Validador puro en server/src/force-torque/contract.js, compartido por exportador, generador, Worker, MCP y CLI, con la corrección acotada de la relación powers desde un subconjunto. Instantánea data/components/force-torque-sensing-supply-chain.json (73.406 bytes, SHA-256 40f2296a272a2227435be22bb5b0ea4e9e5574588d864a44bf58315ad4fbe9f1, exported_at 2026-12-09T07:58:40.407Z) generada solo con tools/export-force-torque-supply-chain.mjs. Sin migración ni importación de D1.",
+    "GET /v1/atlases/force-torque-sensing-supply-chain con un solo filtro node o component (400 ante parámetros no admitidos o combinados y 404 ante identificadores desconocidos), descubrimiento en /v1/atlases, MCP get_atlas con name=force-torque-sensing-supply-chain (esquema estricto) y CLI atlas force-torque-sensing-supply-chain. Manifiestos tools/mcp-public-tools.json y .well-known/mcp.json regenerados desde el tools/list real.",
+    "Pruebas: tools/test-force-torque.mjs (13, en CI con export-force-torque-supply-chain.mjs --check), server/test/force-torque-public.test.js (5, con el cliente oficial de MCP, la regresión de powers y casos negativos) y el verificador de navegador tools/verify-force-torque.mjs (78 comprobaciones, en CI)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Force/torque sensing supply chain",
+      "url": "https://whyhumanoid.com/components/force-torque-sensing-supply-chain/"
+    },
+    {
+      "etiqueta": "Instantánea pública",
+      "url": "https://whyhumanoid.com/data/components/force-torque-sensing-supply-chain.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/force-torque-sensing-supply-chain"
+    },
+    {
+      "etiqueta": "MCP",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/mcp"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "PR 699",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/699"
+    },
+    {
+      "etiqueta": "CI de la PR 699",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48259648409"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/aba69fa1fb85b39fc590fcd7254a9a013d6a413b"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48262025705"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48262025208"
+    }
+  ],
+  "despliegue": [
+    "PR 699, cabeza aceptada por Codex 2a770e2d4c294b81b09376115ff3fba4ea3f594c, CI 48259648409 en verde; fusión aba69fa1fb85b39fc590fcd7254a9a013d6a413b con esa cabeza fijada y equivalencia completa de fuente y árbol con la cabeza revisada; CI de main 48262025705 y Pages 48262025208 completados con éxito.",
+    "Worker TEST (Codex): versión d521c23a-4bee-4569-be69-b179847c995e, creada el 2026-12-09T08:35:30.019649Z, despliegue 3fab726e-1f90-4e71-86f8-b370fb6ab3a0 al 100 %, fuente 2a770e2d; solo cambió la fijación STAGING_SITE_COMMIT.",
+    "Worker de producción (Codex): versión 2b1ec55c-766f-42a3-a4de-b7266beab580, creada el 2026-12-09T08:53:22.727231Z, despliegue 1a25d94a-5d3c-49c2-92d3-de3f330ce6cc al 100 %, fuente main aba69fa1, tras el CI de main, Pages y la prueba de TEST. Sustituye a 97525ba3 (fuente e7b90633) y conserva el runtime 2026-11-01 con nodejs_compat, el modelo standard, assets, cabeceras, rutas y todas las variables, bindings y secretos, incluidos los de WEB_ANALYTICS. Sin migración, importación ni escritura en D1, ni cambios de precios, acceso, cuotas, pagos, calendarios o automatizaciones."
+  ],
+  "verificaciones": [
+    "Codex, maestro nativo: las 1.177 celdas nuevas, verificadas el 2026-12-09T07:58:40.406827Z, se volvieron a comprobar con sus metadatos el 2026-12-09T08:53:08.434767Z, antes de producción, sin cambios. Las 9.116 celdas previas (Components, 4 pestañas de accionamiento, 3 táctiles y 3 de baterías) conservaban valores, validación, formato y chips en la comprobación del 2026-12-09T07:58:23.413882Z; la segunda comprobación cubrió solo las tablas nuevas. La cobertura completa de las tablas, los tipos, los desplegables, el estilo neutro y la fila fija se verificaron por metadatos; el ajuste visual en Google Sheets no se revisó.",
+    "Codex, TEST el 2026-12-09T08:36:16.349Z: la API y una sesión nueva del SDK oficial de MCP coinciden con la fuente nativa en sus 1.128 campos de contenido, con respuestas completas de API y MCP idénticas; 10 filtros positivos, 6 casos negativos HTTP y 6 MCP superados, y paridad del manifiesto de descubrimiento.",
+    "Codex, producción el 2026-12-09T08:54:02.041Z: la instantánea web, la API y una sesión nueva del SDK oficial de MCP coinciden con la fuente nativa en sus 1.128 campos de contenido por superficie, con respuestas completas de API y MCP idénticas. 10 filtros positivos (seis específicos, dos semillas de rama y los dos contextos), 6 casos negativos HTTP y 6 MCP superados (FT 300-S, argumentos desconocidos, combinados y duplicados) y paridad entre el tools/list real y el manifiesto público.",
+    "Codex, conservación el 2026-12-09T08:54:06.719Z: los 122 productos de Components en web, API y MCP con todos sus campos (5.368 en la web y 5.380 en API y MCP). Las instantáneas de accionamiento (SHA-256 aa4ce9d05c93f2e37f5e3922c5e53d0a18efb23e667bdd5513440a4ef7ec33a0), táctil (SHA-256 c6b1a65bc730b9a222580b8af7c0a641cd189e0bdcc49b5c30bf199964a705de) y de baterías (SHA-256 9965a285f9af26082b65c4c72d5562315b8c1a1a7d1efd853ee2a2e79918dbd6) no cambian, y sus respuestas completas de API y MCP son iguales a las de antes.",
+    "Codex, navegador en la web publicada el 2026-12-09T08:35:59.650Z a 320, 390, 768 y 1440 px: las 28 tarjetas con el título sin tapar por la cabecera fija, foco, teclado, restablecer, enlaces profundos a nodos y relaciones, IDs únicos, sin conectores implícitos y lectura sin JavaScript. En la misma pasada se comprobaron las entradas de Components y de la anatomía, los filtros de los seis bloques y los 15 enlaces de pasaporte; FT 300-S, fuera de alcance, no tiene enlace de vuelta.",
+    "Claude, web en vivo tras Pages: node tools/verify-force-torque.mjs --base https://whyhumanoid.com pasa 78 de 78, y verify-battery 76 de 76, verify-tactile 76 de 76 y verify-actuation 65 de 65 contra producción. La instantánea servida tiene el SHA-256 40f2296a… y las tres anteriores conservan sus hashes.",
+    "Antes de fusionar, sobre la cabeza aceptada: npm test del servidor 716 de 716 (Codex ejecutó además 722 comprobaciones con el descubrimiento automático de Node, que incluye módulos auxiliares) y 75 de 75 pruebas de herramientas (accionamiento, táctil, baterías, fuerza y par, anatomía, agentes y CSP). También en verde check-csp, check-public, build-site, build-app y build-pages --check, export-public --check y las cuatro comprobaciones de exportación. En navegador local: verify-force-torque 78 de 78, verify-actuation 65 de 65, verify-tactile 76 de 76 y verify-battery 76 de 76. El verificador de la anatomía da 220 de 224 en este entorno local, con los mismos 4 fallos de clic en WebGL que main sin modificar; en el CI real pasa.",
+    "Límites: la página describe la arquitectura de una familia y una configuración ilustrada, no qué sensor de fuerza y par lleva un robot del catálogo ni cómo se instala. Las afirmaciones de fabricante y la dependencia general se mantienen separadas de la composición establecida. Claude no pudo acceder a los originales de ATI; Codex los obtuvo, los leyó y corrigió y revisó todas las filas. Los metadatos del conector MCP de este chat siguen con la lista anterior de cinco atlas; lo verificado son llamadas nuevas con el SDK oficial y el manifiesto público."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa este cierre, informa a Javier y añade su confirmación de aviso en esta rama; después Claude abre la PR conjunta, sigue su CI y la fusiona con la cabeza revisada. Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
