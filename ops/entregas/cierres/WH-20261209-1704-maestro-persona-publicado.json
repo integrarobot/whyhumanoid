@@ -1,0 +1,62 @@
+{
+  "id": "WH-20261209-1704-maestro-persona-publicado",
+  "tarea": "Conciliar el maestro completo y publicar las novedades verificadas de los planes PERSONA A y B",
+  "origen": "Tarea diaria actualizar-novedades-de-why-humanoid autorizada por Javier; fuente inmediata: libro maestro completo",
+  "fecha": "2026-12-09T17:04:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex: escritura nativa, coordinación, revisión, publicación e importación y verificación; Claude Code: planes, construcción del contenido y simulación de producción",
+  "cambios": [
+    "Revisadas 66 pestañas activas; cuatro archivos ocultos excluidos. Reutilizadas publicaciones ya comprobadas de evaluaciones, LOXXESS y cinco cadenas de suministro.",
+    "Aplicados y releídos los planes A y B: 46 celdas, seis entradas de Software, NexSys de Oxa, el nuevo informe Counterpoint y nuevas condiciones y fuentes de Mirokai y Gino 1. Preparación de Software limitada a A:C; listas paralelas y metadatos conservados.",
+    "PR708 publicado: 253 registros de Humanoids, 181 entradas de Software, 573 de Other Robots y 16 informes. Los 15 informes y 194 conclusiones anteriores permanecen exactos; las ocho nuevas conclusiones contrastadas con el original.",
+    "Una importación acotada newsletter-catalogue de producción, siete altas y cero bajas. Reordenaciones contrastadas por identidad y campo; Components y otras categorías excluidos.",
+    "Buscador actualizado mediante el paquete revisado de main, con las 46 vinculaciones, configuración y servicios anteriores conservados. El nuevo informe y sus ocho conclusiones aparecen en búsqueda HTTP/MCP.",
+    "El lote histórico TrebezIA, Kivnon y Mecalux ya estaba aplicado y verificado; no se repite su importación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "NexSys (Oxa)",
+      "url": "https://whyhumanoid.com/other-robots/nexsys-oxa/"
+    },
+    {
+      "etiqueta": "Counterpoint Q3 2026",
+      "url": "https://whyhumanoid.com/reports/counterpoint-humanoid-shipments-q3-2026/"
+    },
+    {
+      "etiqueta": "Contenido PR708",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/708"
+    },
+    {
+      "etiqueta": "Importación de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48340602468"
+    }
+  ],
+  "despliegue": [
+    "PR707, rebase del plan B: CI 48323009501 correcto; fusión b56e0de34504651b6da0bf538fa345334b9d2021.",
+    "PR708, cabeza revisada e62a2fb3306034f315d63c7cd99903f735ca7a59: CI 48334335456 correcto; fusión af6dd7c57baca690c9ce48a1d8b324aa26d2cce4; Pages 48338905853 y CI de main 48338908195 completados correctamente.",
+    "Simulación 48339293900 e importación real 48340602468, ambas HTTP200 correctas; snapshot de catálogo 2026-12-09T15:47:02.000Z. Una sola importación real; 7.565 escrituras estimadas, cuota previa de 3.516 y cola vacía.",
+    "Worker 198cc816-3411-4fbe-a018-487c0d8c0a5c al 100%, despliegue 237087a9-19b7-40c1-ba6a-d1ef4117e35a, desde el paquete exacto de main af6dd7c5; artefactos idénticos al candidato y 46 vinculaciones conservadas.",
+    "La publicación editorial posterior PR709 se conserva; no altera server ni data respecto al paquete revisado."
+  ],
+  "verificaciones": [
+    "Escritura nativa: 28 celdas de A y 18 de B exactas; relecturas estrictas sin cambios no previstos. Preparación de Software: 5.184 comparaciones sin diferencias; tras B: 5.328 celdas vecinas y metadatos intactos. Google-renderizado nativo no disponible; comprobados valores, fórmulas, formatos, enlaces, validaciones, chips y tablas.",
+    "Web pública:45 JSON idénticos a main y40 comprobaciones de páginas afectadas a 390/1440 px con y sin JavaScript. Captura móvil del informe inspeccionada.",
+    "API/MCP: 17 tablas y108.183 campos comparados, cero registros esperados ausentes y cero cambios sin explicar. Conservados todos los identificadores anteriores,175 de Software,572 de Other Robots y253 de Humanoids; 122 Components intactos, incluido CMP-TAC-005 ausente del maestro.",
+    "Excepciones explícitas: dos valoraciones difieren de la exportación congelada por fórmulas vivas GOOGLEFINANCE comprobadas;162 valores de resultados conservan diferencias de representación de hasta 0,0000005, ya presentes antes. Todos los resultados anteriores de API se mantienen exactos.",
+    "Reports: ocho frases comprobadas contra la lectura del original, exportación completa idéntica al atlas,22 pruebas correctas. Trimestre, acumulado, envíos, base instalada y proyecciones separados; guía de UBTECH contextualizada en Walker S y destinos no inferidos.",
+    "Posterior al Worker: 18 atlas cotejados con web, API y MCP, incluidas las cinco cadenas de suministro; 33 hitos de evaluación por ID y todos sus campos, conservando el orden de lectura y enriquecimiento propios de la API. Diez búsquedas HTTP/MCP correctas; nueve resultados para el informe nuevo y sus ocho conclusiones.",
+    "Las 396 y 66 reordenaciones explican exactamente el dry run; 969 actualizaciones del registro de identidad reutilizan ID y mantienen aliases/last_seen. Las 948 actualizaciones de búsqueda son exactamente dos ámbitos por cada una de 462 reordenaciones, 7 altas y 5 filas modificadas.",
+    "Deployments 293, Entities 32 y Evidence Relations 15 sin cambios ni bajas; historial sin revisiones o publicaciones añadidas. No hay cambios de detalle de suscriptor en este lote."
+  ],
+  "pendientes": [
+    "Persisten cuatro noticias de la edición como pending_verification: Flexion FUSE, segunda actualización de RoboColosseum, TACTILIA y Mecka. No se inventan altas o cifras para cerrarlas.",
+    "Se conservan las lagunas de fuentes de Mirokai y la cifra operativa no incorporada de FAR-1, además de los pendientes históricos de Simplexity, Samsung y Walker S3. Gino 1 mantiene clientes y cantidades no revelados; no se crea un caso de Deployments.",
+    "No quedan escrituras, importaciones o publicaciones técnicas pendientes para las diez operaciones autorizadas de A y B."
+  ],
+  "siguiente_accion": "En la próxima ejecución, Codex compara el maestro completo con la última publicación y conserva las identidades y recibos. Claude continúa la investigación semanal de los pendientes de evidencia; cualquier hecho nuevo se incorpora mediante un plan nuevo, sin reescribir los ya publicados."
+}
