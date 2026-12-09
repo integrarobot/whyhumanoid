@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-07T06:31:05.291724+00:00",
+   "snapshot": "2026-12-09T14:39:09.498Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 175,
-   "canonical_entries": 172,
+   "entries_total": 181,
+   "canonical_entries": 178,
    "memberships": 3,
-   "source_rows_total": 155,
-   "preview_entries": 175,
-   "preview_source_rows": 155,
+   "source_rows_total": 161,
+   "preview_entries": 181,
+   "preview_source_rows": 161,
    "fields": [
     "list",
     "name",
@@ -308,28 +308,28 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 155,
+    "software": 161,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 181,
-    "rows": 175,
-    "entries": 172,
+    "source_entries": 187,
+    "rows": 181,
+    "entries": 178,
     "excluded": [
      {
-      "sheet_row": 92,
+      "sheet_row": 98,
       "list": "software",
       "name": "SOFTWARE FOR UNITREE",
       "reason": "section heading: the rows below it are grouped as \"Software for Unitree\""
      },
      {
-      "sheet_row": 93,
+      "sheet_row": 99,
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
      },
      {
-      "sheet_row": 136,
+      "sheet_row": 142,
       "list": "software",
       "name": "Robotics research and industrial software",
       "reason": "section heading: the rows below it are grouped as \"Robotics research and industrial software\""
@@ -349,7 +349,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 109,
+      "sheet_row": 115,
       "list": "software",
       "name": "PyRoki",
       "group": "Software for Unitree",
@@ -361,7 +361,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 126,
+      "sheet_row": 132,
       "list": "software",
       "name": "Latent",
       "group": "Software for Unitree",
@@ -407,13 +407,13 @@
       "name": "NVIDIA Isaac GR00T-Dreams",
       "entries": [
        {
-        "sheet_row": 160,
+        "sheet_row": 166,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Mimic",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
        },
        {
-        "sheet_row": 161,
+        "sheet_row": 167,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Dreams",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
@@ -425,7 +425,7 @@
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
-        "sheet_row": 96,
+        "sheet_row": 102,
         "list": "software",
         "name": "DreamDojo (NVIDIA)",
         "url": "https://dreamdojo-world.github.io/"
@@ -503,7 +503,7 @@
         "url": "https://arxiv.org/abs/2511.04679"
        },
        {
-        "sheet_row": 114,
+        "sheet_row": 120,
         "list": "software",
         "name": "GentleHumanoid",
         "url": "https://gentle-humanoid.axell.top/"
@@ -740,12 +740,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-07T06:19:00Z",
+   "snapshot": "2026-12-09T14:39:09.498Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 572,
+   "entries_total": 573,
    "source_rows_total": 488,
-   "preview_entries": 572,
+   "preview_entries": 573,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -764,12 +764,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 84
+    "other_robot": 85
    },
    "reconciliation": {
-    "source_entries": 572,
-    "rows": 572,
-    "entries": 572,
+    "source_entries": 573,
+    "rows": 573,
+    "entries": 573,
     "excluded": [],
     "merged": [],
     "memberships": [],

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/enchanted-mirokai-26/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Maker in judicial liquidation with continued activity after failing to close its funding round (company statement as reported); supply, support and software updates depend on a takeover. Court decision, administrator notice and the outcome of the 2026-12-11 offer deadline not reviewed
 
 ## Specifications
 
@@ -20,6 +24,7 @@ Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Not disclosed; Enchanted Tools announced judicial liquidation with continued activity (reported 2026-12-02 and 2026-12-03) and invited takeover offers until 2026-12-11, so future availability depends on a buyer
 - **B2B clients**: Not disclosed
 
 ## Company

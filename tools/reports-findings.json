@@ -396,6 +396,33 @@
     "locator": "Article header and supervised-autonomy discussion",
     "checked_on": "2026-12-04"
    }
+  },
+  {
+   "id": "RPT-016",
+   "page_id": "rpt_counterpoint_2026_q3-shipments",
+   "slug": "counterpoint-humanoid-shipments-q3-2026",
+   "title": "Global Humanoid Robot Shipments Top 16,000 Units in Q3 2026 as Service Scenarios Become the Main Growth Driver",
+   "short": "Counterpoint · Q3 2026 shipments",
+   "publisher": "Counterpoint Research",
+   "authors": "Ethan Qi",
+   "published": "2026-12-03",
+   "published_note": "Dateline 3 December 2026 in the article body; the page metadata shows Published 4 December 2026.",
+   "format": "Market insight note; web article",
+   "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
+   "access": "public",
+   "scope": "Quarterly and year-to-date shipment estimates from Counterpoint's humanoid robot shipment tracking. Shipments, not installations, deployments or audited deliveries; no methodology beyond rounding is given.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "publisher",
+     "date",
+     "original source",
+     "quarter and cumulative figures"
+    ],
+    "locator": "Article body, main paragraph; dateline and page metadata",
+    "note": "Checked against the public original by the independent reviewer; the retained local check holds two partial excerpts, not a full capture of the page. Findings not covered by those excerpts stay pending.",
+    "checked_on": "2026-12-09"
+   }
   }
  ],
  "findings": [
@@ -5134,6 +5161,191 @@
    },
    "attribution": "a16z; Eva Steinman, Daisy Wolf and Oliver Hsu",
    "scope": "Clinical and surgical robotics; qualitative investor thesis"
+  },
+  {
+   "id": "counterpoint-q3-2026-shipments",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "market",
+   "metric": "shipments_period",
+   "kind": "estimate",
+   "statement": "Counterpoint estimates that more than 16,000 humanoid robots were shipped worldwide in the third quarter of 2026.",
+   "cell": {
+    "column": "Humanoid unit sales / shipments forecast",
+    "excerpt": "Q3 2026 global shipments above 16,000 units"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "global shipments exceeded 16,000 units in the quarter",
+    "page": null
+   },
+   "value": 16000,
+   "qualifier": "more than",
+   "unit": "units",
+   "reference_year": 2026,
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint; one quarter (Q3 2026)",
+   "limits": "Tracker estimates of shipped units for one quarter: not an annual total, not installations and not audited deliveries."
+  },
+  {
+   "id": "counterpoint-2026-cumulative-shipments",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "market",
+   "metric": "shipments_period",
+   "kind": "estimate",
+   "statement": "Counterpoint estimates cumulative 2026 shipments above 38,000 humanoid robots after the third quarter.",
+   "cell": {
+    "column": "Humanoid unit sales / shipments forecast",
+    "excerpt": "cumulative 2026 shipments above 38,000 units"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "lifting cumulative 2026 shipments past 38,000 units",
+    "page": null
+   },
+   "value": 38000,
+   "qualifier": "more than",
+   "unit": "units",
+   "reference_year": 2026,
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint; 2026 to the end of the third quarter",
+   "limits": "A year-to-date tracker estimate, distinct from the quarterly figure: not a full-year total, a forecast or an installed base."
+  },
+  {
+   "id": "counterpoint-service-growth",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "adoption",
+   "metric": "sequence",
+   "kind": "qualitative",
+   "statement": "Service and guidance deployments supplied most of the additional third-quarter volume, according to Counterpoint.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "Service and guidance deployments (theme parks, visitor attractions, retail, pharmacy) supplied most of the incremental Q3 volume"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "supplied most of the incremental volume",
+    "page": null
+   },
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint",
+   "limits": "A share of shipment growth as estimated by Counterpoint, not evidence of robots in productive operation."
+  },
+  {
+   "id": "counterpoint-industrial-poc",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "adoption",
+   "metric": "sequence",
+   "kind": "qualitative",
+   "statement": "Manufacturing, warehousing and logistics kept adding proof-of-concept deployments, with more visible growth expected in the first half of 2027; no figure is given.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "intelligent manufacturing and warehousing & logistics kept adding proof-of-concept deployments, with more visible growth expected in H1 2027 (no figure)"
+   },
+   "check": {
+    "status": "pending",
+    "phrase": null,
+    "page": null
+   },
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint",
+   "limits": "An expectation without a figure; proof-of-concept deployments are not scaled operation."
+  },
+  {
+   "id": "counterpoint-vendor-shares",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "investment",
+   "metric": "vendor_shipment_share",
+   "kind": "estimate",
+   "statement": "Third-quarter 2026 shipment shares as estimated by Counterpoint: AGIBOT 28.8%, Unitree 26.1%, UBTECH 19.8%, Booster Robotics 5.3% and Galbot 5.0%; the top five held 85% (86% in the first half of 2026).",
+   "cell": {
+    "column": "Key companies highlighted",
+    "excerpt": "Q3 2026 shipment shares: AGIBOT 28.8%, Unitree 26.1%, UBTECH 19.8%, Booster Robotics 5.3%, Galbot 5.0%; top five 85% (86% in H1 2026)."
+   },
+   "check": {
+    "status": "pending",
+    "phrase": null,
+    "page": null
+   },
+   "denominator": "Global humanoid robot shipments in Q3 2026, as estimated by Counterpoint",
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint",
+   "limits": "Shares of estimated shipments, not of revenue, installations or deployments. Percentages may not add to 100% because of rounding."
+  },
+  {
+   "id": "counterpoint-ubtech-guidance",
+   "report": "RPT-016",
+   "attribution": "UBTECH (company guidance, as reported by Counterpoint)",
+   "locator": "Article body, main paragraph",
+   "geography": "China",
+   "theme": "market",
+   "metric": "company_target",
+   "kind": "forecast",
+   "statement": "UBTECH management raised its 2026 shipment guidance to 5,000 units; company guidance, not a Counterpoint estimate.",
+   "cell": {
+    "column": "Other key figures",
+    "excerpt": "UBTECH management raised its 2026 shipment guidance to 5,000 units (company guidance, not a Counterpoint estimate)"
+   },
+   "check": {
+    "status": "pending",
+    "phrase": null,
+    "page": null
+   },
+   "scope": "One company (UBTECH)",
+   "target_year": 2026,
+   "limits": "A company target, not a market estimate or delivered units."
+  },
+  {
+   "id": "counterpoint-chimelong-projection",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "China",
+   "theme": "adoption",
+   "metric": "adoption_case_scale",
+   "kind": "forecast",
+   "statement": "AGIBOT's Chimelong theme-park deployment is projected to reach about 1,000 units by the end of the year, as stated on the page.",
+   "cell": {
+    "column": "Other key figures",
+    "excerpt": "AGIBOT's Chimelong theme-park deployment projected to reach about 1,000 units by year-end (as stated on the page)"
+   },
+   "check": {
+    "status": "pending",
+    "phrase": null,
+    "page": null
+   },
+   "scope": "One deployment (AGIBOT at Chimelong)",
+   "limits": "A projection, not units in operation."
+  },
+  {
+   "id": "counterpoint-headline",
+   "report": "RPT-016",
+   "attribution": "Counterpoint Research",
+   "locator": "Article body, main paragraph",
+   "geography": "Global",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "Third-quarter 2026 humanoid shipments exceeded 16,000 units, with service scenarios as the main growth driver; analyst tracker estimates, not audited deliveries or installations.",
+   "cell": {
+    "column": "Headline conclusion",
+    "excerpt": "Q3 2026 humanoid shipments exceeded 16,000 units, with service scenarios as the main growth driver; analyst tracker estimates, not audited deliveries or installations."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "global shipments exceeded 16,000 units in the quarter",
+    "page": null
+   },
+   "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint"
   }
  ]
 }

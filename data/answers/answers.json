@@ -2,12 +2,12 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-f200bea3b586",
+ "snapshot_id": "answers-d700824975e2",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-03",
+   "date": "2026-12-09",
    "meaning": "catalogue export (snapshot) date"
   },
   {
@@ -38,7 +38,7 @@
   {
    "id": "software",
    "label": "Software profiles",
-   "date": "2026-12-07",
+   "date": "2026-12-09",
    "meaning": "snapshot export date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -528,7 +528,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2094,7 +2094,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -6187,7 +6187,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -6205,7 +6205,7 @@
     {
      "id": "software",
      "label": "Software profiles",
-     "date": "2026-12-07",
+     "date": "2026-12-09",
      "meaning": "snapshot export date"
     },
     {
@@ -7865,7 +7865,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-03",
+     "date": "2026-12-09",
      "meaning": "catalogue export (snapshot) date"
     },
     {

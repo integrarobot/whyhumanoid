@@ -1,16 +1,16 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-07T06:54:21.566Z",
- "directory_snapshot": "2026-12-07T06:31:05.291724+00:00",
+ "snapshot": "2026-12-09T14:39:09.498Z",
+ "directory_snapshot": "2026-12-09T14:39:09.498Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 175,
-  "entries": 172,
+  "memberships": 181,
+  "entries": 178,
   "classified": 170,
-  "not_classified": 5,
+  "not_classified": 11,
   "with_task": 136,
-  "without_task": 36,
-  "type_unknown": 55,
+  "without_task": 42,
+  "type_unknown": 61,
   "profiles": 42
  },
  "tasks": [
@@ -3888,6 +3888,156 @@
    "no_task": true
   },
   {
+   "key": null,
+   "list": "software",
+   "name": "FAR-1 (Amazon FAR)",
+   "url": "https://far.amazon/blog/far-1-base/",
+   "description": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e109",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Cortex (Embo)",
+   "url": "https://embo.com/dream",
+   "description": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e110",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Vega (Niantic Spatial)",
+   "url": "https://www.nianticspatial.com/vega",
+   "description": "Vega (Niantic Spatial): multimodal foundation model that turns spatial data into metric 3D and 4D representations and locates machines within them, for uses such as real-to-sim robot training, on-site and GPS-denied localisation and inspection; output is packaged as splat and mesh (USDZ). Speed and accuracy figures (for example 15x faster than the previous state of the art, baseline not named) are company claims. Available through custom integrations, with general availability planned for January 2027 (introduced 2026-12-08).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e111",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Nexus Engine (1HMX)",
+   "url": "https://www.prnewswire.co.uk/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html",
+   "description": "Nexus Engine (1HMX): platform that simulates a human body that people can enter through VR headsets and haptic hardware (HaptX Gloves G1, 1HMX Nexus NX1), that AI agents can pilot and that robots can learn from; each session is recorded as a multimodal dataset (Nexus Corpus) of human demonstrations or synthetic data. Private beta opened 2026-12-08 (invite requests at embodimentengine.com); no robot results or customers reported. Company claims.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e112",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Robotec.ai (AMD)",
+   "url": "https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/",
+   "description": "Robotec.ai (Warsaw): end-to-end robotics simulation technology that connects open-source and commercial simulation tools for physics-based simulation and hardware-in-the-loop testing. AMD announced on 2026-12-07 that it has acquired the company for its physical-AI robotics simulation work; terms not disclosed.",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e113",
+   "no_task": true
+  },
+  {
+   "key": null,
+   "list": "software",
+   "name": "Shared-Space Foundation Model (Serve Robotics)",
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/index.html",
+   "description": "Serve Shared-Space Foundation Model (Serve Robotics): end-to-end AI model for sidewalk delivery robots that uses lidar and cameras to read pedestrians' cues and intent and adjusts the robot's path in spaces shared with people, rolling out across Serve's fleet. Early-rollout figures reported by Serve: human interventions down by about a third and speeds in crowded environments up by over 50%, with no baseline, measurement period or number of robots running the model (release, 2026-12-02).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": false,
+   "task_ids": [],
+   "resource_type": null,
+   "basis": null,
+   "classified_at": null,
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e114",
+   "no_task": true
+  },
+  {
    "key": "swe_10e4731a8f7ade27",
    "list": "software",
    "name": "AHEADance",
@@ -3915,7 +4065,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e109",
+   "identity": "e115",
    "no_task": false
   },
   {
@@ -3946,7 +4096,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e110",
+   "identity": "e116",
    "no_task": false
   },
   {
@@ -3977,7 +4127,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e111",
+   "identity": "e117",
    "no_task": false
   },
   {
@@ -4008,7 +4158,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e112",
+   "identity": "e118",
    "no_task": false
   },
   {
@@ -4061,7 +4211,7 @@
      ]
     }
    ],
-   "identity": "e113",
+   "identity": "e119",
    "no_task": false
   },
   {
@@ -4093,7 +4243,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e114",
+   "identity": "e120",
    "no_task": false
   },
   {
@@ -4124,7 +4274,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e121",
    "no_task": false
   },
   {
@@ -4156,7 +4306,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4187,7 +4337,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4219,7 +4369,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e124",
    "no_task": false
   },
   {
@@ -4250,7 +4400,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e119",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4282,7 +4432,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4314,7 +4464,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4345,7 +4495,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4376,7 +4526,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4405,7 +4555,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e130",
    "no_task": true
   },
   {
@@ -4437,7 +4587,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4469,7 +4619,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4501,7 +4651,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4533,7 +4683,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e134",
    "no_task": false
   },
   {
@@ -4564,7 +4714,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e135",
    "no_task": false
   },
   {
@@ -4595,7 +4745,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e136",
    "no_task": false
   },
   {
@@ -4626,7 +4776,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e137",
    "no_task": false
   },
   {
@@ -4657,7 +4807,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e138",
    "no_task": false
   },
   {
@@ -4688,7 +4838,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e139",
    "no_task": false
   },
   {
@@ -4720,7 +4870,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e140",
    "no_task": false
   },
   {
@@ -4752,7 +4902,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e141",
    "no_task": false
   },
   {
@@ -4784,7 +4934,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e136",
+   "identity": "e142",
    "no_task": false
   },
   {
@@ -4815,7 +4965,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e137",
+   "identity": "e143",
    "no_task": false
   },
   {
@@ -4847,7 +4997,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e138",
+   "identity": "e144",
    "no_task": false
   },
   {
@@ -4879,7 +5029,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e139",
+   "identity": "e145",
    "no_task": false
   },
   {
@@ -4911,7 +5061,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e140",
+   "identity": "e146",
    "no_task": false
   },
   {
@@ -4943,7 +5093,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e141",
+   "identity": "e147",
    "no_task": false
   },
   {
@@ -4974,7 +5124,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e142",
+   "identity": "e148",
    "no_task": false
   },
   {
@@ -5005,7 +5155,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e143",
+   "identity": "e149",
    "no_task": false
   },
   {
@@ -5046,7 +5196,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e144",
+   "identity": "e150",
    "no_task": false
   },
   {
@@ -5089,7 +5239,7 @@
      ]
     }
    ],
-   "identity": "e145",
+   "identity": "e151",
    "no_task": false
   },
   {
@@ -5128,7 +5278,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e146",
+   "identity": "e152",
    "no_task": false
   },
   {
@@ -5163,7 +5313,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e147",
+   "identity": "e153",
    "no_task": false
   },
   {
@@ -5200,7 +5350,7 @@
     "application"
    ],
    "robots": [],
-   "identity": "e148",
+   "identity": "e154",
    "no_task": false
   },
   {
@@ -5237,7 +5387,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e149",
+   "identity": "e155",
    "no_task": false
   },
   {
@@ -5272,7 +5422,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e150",
+   "identity": "e156",
    "no_task": false
   },
   {
@@ -5307,7 +5457,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e151",
+   "identity": "e157",
    "no_task": false
   },
   {
@@ -5344,7 +5494,7 @@
     "application"
    ],
    "robots": [],
-   "identity": "e152",
+   "identity": "e158",
    "no_task": false
   },
   {
@@ -5379,7 +5529,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e153",
+   "identity": "e159",
    "no_task": false
   },
   {
@@ -5414,7 +5564,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e154",
+   "identity": "e160",
    "no_task": false
   },
   {
@@ -5449,7 +5599,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e155",
+   "identity": "e161",
    "no_task": false
   },
   {
@@ -5484,7 +5634,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e156",
+   "identity": "e162",
    "no_task": false
   },
   {
@@ -5519,7 +5669,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e157",
+   "identity": "e163",
    "no_task": false
   },
   {
@@ -5554,7 +5704,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e158",
+   "identity": "e164",
    "no_task": false
   },
   {
@@ -5589,7 +5739,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e159",
+   "identity": "e165",
    "no_task": false
   },
   {
@@ -5624,7 +5774,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e160",
+   "identity": "e166",
    "no_task": false
   },
   {
@@ -5659,7 +5809,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e161",
+   "identity": "e167",
    "no_task": false
   },
   {
@@ -5694,7 +5844,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e162",
+   "identity": "e168",
    "no_task": false
   },
   {
@@ -5729,7 +5879,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e163",
+   "identity": "e169",
    "no_task": false
   },
   {
@@ -5764,7 +5914,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e164",
+   "identity": "e170",
    "no_task": false
   },
   {
@@ -5799,7 +5949,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e165",
+   "identity": "e171",
    "no_task": false
   },
   {
@@ -5834,7 +5984,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e166",
+   "identity": "e172",
    "no_task": false
   },
   {
@@ -5869,7 +6019,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e167",
+   "identity": "e173",
    "no_task": false
   },
   {
@@ -5904,7 +6054,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e168",
+   "identity": "e174",
    "no_task": false
   },
   {
@@ -5939,7 +6089,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e169",
+   "identity": "e175",
    "no_task": false
   },
   {
@@ -5974,7 +6124,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e170",
+   "identity": "e176",
    "no_task": false
   },
   {
@@ -6009,7 +6159,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e171",
+   "identity": "e177",
    "no_task": false
   },
   {
@@ -6044,7 +6194,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e172",
+   "identity": "e178",
    "no_task": false
   },
   {
@@ -6079,7 +6229,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e173",
+   "identity": "e179",
    "no_task": false
   },
   {
@@ -6114,7 +6264,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e174",
+   "identity": "e180",
    "no_task": false
   }
  ],
