@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261209-0813-loxxess-bor-deployments",
+  "tarea": "Añadir el piloto de LOXXESS en Bor a Deployments y verificarlo en la web y la API",
+  "origen": "Javier",
+  "fecha": "2026-12-09T08:13:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Una evidencia de la prueba de paletización con el UBTECH Cruzr S2 en Bor, con el PUDU MP2000 como robot móvil de apoyo. Chequia queda disponible como país de despliegue en la búsqueda."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso LOXXESS",
+      "url": "https://whyhumanoid.com/deployments/ubtech-cruzr-s2-loxxess-bor-2026/"
+    },
+    {
+      "etiqueta": "Ficha del Cruzr S2",
+      "url": "https://whyhumanoid.com/humanoids/ubtech-cruzr-s2-245/"
+    },
+    {
+      "etiqueta": "API pública de Deployments",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/datasets/deployments/preview"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/696"
+    }
+  ],
+  "despliegue": [
+    "CI 48246910802 y Pages 48249606037 correctos. Importación de producción 48249919418 completada."
+  ],
+  "verificaciones": [
+    "Maestro, fila 294, con 47 valores comprobados. La web muestra Pilot or trial y la API devuelve un único registro pilot, también al filtrar por Chequia. Los 293 registros públicos coinciden entre la web y la API."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cierre de la publicación comprobada."
+}
