@@ -1,0 +1,58 @@
+{
+  "id": "WH-20261209-1927-planner-agente-persona",
+  "tarea": "Publicar dos agentes descargables de Deployment Planner basados en AGENTE y PERSONA",
+  "origen": "Petición de Javier del 9 de diciembre de 2026",
+  "fecha": "2026-12-09T19:27:55+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Directorio de agentes enlazado desde Planner, su guía y la vista de proyectos.",
+    "Páginas AGENTE y PERSONA con esquema al principio, cuatro documentos completos por agente y diseño de Why Humanoid?",
+    "Dos ZIP con cuatro documentos HTML para uso sin conexión, instrucciones, seis o siete habilidades y dos tareas programables Markdown por agente."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Agentes del Planner",
+      "url": "https://whyhumanoid.com/planner/agents/"
+    },
+    {
+      "etiqueta": "Página AGENTE",
+      "url": "https://whyhumanoid.com/planner/agents/agente/"
+    },
+    {
+      "etiqueta": "ZIP AGENTE",
+      "url": "https://whyhumanoid.com/planner/agents/agente/why-humanoid-agente.zip"
+    },
+    {
+      "etiqueta": "Página PERSONA",
+      "url": "https://whyhumanoid.com/planner/agents/persona/"
+    },
+    {
+      "etiqueta": "ZIP PERSONA",
+      "url": "https://whyhumanoid.com/planner/agents/persona/why-humanoid-persona.zip"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/712"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48368767700"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48372590908"
+    }
+  ],
+  "despliegue": [
+    "PR 712 con CI correcta en b236c14d60ba27bde62b5333820bff1984cf31eb, fusión 6e45ddd1b3d26949c42eb0b3914518285b485af2 y despliegue de Pages 48372590908 verificado en producción."
+  ],
+  "verificaciones": [
+    "64 comprobaciones locales y 63 en producción. Navegación, esquema antes de la documentación, lectura a 320, 390 y 1440 píxeles, integridad de ambos ZIP y paridad del contenido web y descargado.",
+    "El navegador descargó ambos ZIP de producción y comprobó igualdad byte a byte con los archivos revisados.",
+    "Las pruebas del repositorio de servicio, metadatos, seguridad del navegador y proyección pública pasaron."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Los operadores de cada agente pueden configurar sus revisiones programadas en su entorno. Las tareas se entregan en Markdown con el horario, los permisos y las condiciones de pausa."
+}
