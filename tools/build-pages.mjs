@@ -43,7 +43,7 @@ import { renderAtlas, renderResultsIndex, renderResultsPage, resultPages, result
 import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderBenchmarkGaps } from './benchmark-gaps-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
-import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot } from './components-view.mjs';
+import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot, powerElectronicsSnapshot } from './components-view.mjs';
 import { renderActuationPage, componentNodes, componentBacklink, PAGE_PATH as ACTUATION_PAGE } from './actuation-view.mjs';
 import { actuationProblems } from '../server/src/actuation/contract.js';
 import { renderTactilePage, referenceNodes as tactileReferences, componentBacklink as tactileBacklink, PAGE_PATH as TACTILE_PAGE } from './tactile-view.mjs';
@@ -52,6 +52,8 @@ import { renderBatteryPage, backlinkTargets as batteryTargets, componentBacklink
 import { batteryProblems } from '../server/src/battery/contract.js';
 import { renderForceTorquePage, backlinkTargets as forceTorqueTargets, componentBacklink as forceTorqueBacklink, PAGE_PATH as FORCE_TORQUE_PAGE } from './force-torque-view.mjs';
 import { forceTorqueProblems } from '../server/src/force-torque/contract.js';
+import { renderPowerElectronicsPage, backlinkTargets as powerElectronicsTargets, componentBacklink as powerElectronicsBacklink, PAGE_PATH as POWER_ELECTRONICS_PAGE } from './power-electronics-view.mjs';
+import { powerElectronicsProblems } from '../server/src/power-electronics/contract.js';
 import { renderRobotHardware } from './robot-hardware-view.mjs';
 import { historyJsonPath, renderRobotHistory, robotHistoryJson, robotHistoryMarkdown } from './robot-history-view.mjs';
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
@@ -1120,9 +1122,10 @@ function componentPages(model) {
   const tscRefs = tactileReferences(tactileSnapshot());
   const bscRefs = batteryTargets(batterySnapshot());
   const ftscRefs = forceTorqueTargets(forceTorqueSnapshot());
+  const pescRefs = powerElectronicsTargets(powerElectronicsSnapshot());
   for (const r of [...cm.products, ...cm.software]) {
     const path = `/components/${r.component_id.toLowerCase()}/`;
-    const body = `${crumb(r.name)}\n<article class="entity atlas-page">\n${renderProductPage(cm, r, companyPath, BROWSER_API)}${componentBacklink(ascNodes.get(r.component_id))}${tactileBacklink(tscRefs.get(r.component_id))}${batteryBacklink(bscRefs.get(r.component_id))}${forceTorqueBacklink(ftscRefs.get(r.component_id))}`;
+    const body = `${crumb(r.name)}\n<article class="entity atlas-page">\n${renderProductPage(cm, r, companyPath, BROWSER_API)}${componentBacklink(ascNodes.get(r.component_id))}${tactileBacklink(tscRefs.get(r.component_id))}${batteryBacklink(bscRefs.get(r.component_id))}${forceTorqueBacklink(ftscRefs.get(r.component_id))}${powerElectronicsBacklink(pescRefs.get(r.component_id))}`;
     out.set(`components/${r.component_id.toLowerCase()}/index.html`, page({ title: `${r.name}: ${r.family ?? 'component'} passport · Why Humanoid?`, description: clip(`${r.name}: ${r.principle ?? ''} ${r.measured ?? ''}`), path, body: `${body}\n</article>`, section: 'components', head: componentsHead(), tail: componentsTail(), wide: true }));
   }
   for (const id of [...cm.coverage.ids.products, ...cm.coverage.ids.software]) {
@@ -1185,6 +1188,20 @@ function forceTorquePage(model) {
     head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
     tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
     body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Force/torque sensing supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
+}
+
+// Power electronics and motor control supply chain pilot (9 Dec 2026, tools/power-electronics-view.mjs): one page, only
+// from the public snapshot, with the actuation pilot's styles and script; without it there is no page and no entry link.
+function powerElectronicsPage(model) {
+  const snap = powerElectronicsSnapshot();
+  if (!snap) return null;
+  const problems = powerElectronicsProblems(snap, { componentIds: new Set(model.cm.products.map((r) => r.component_id)) });
+  if (problems.length) throw new Error(`power electronics supply chain snapshot:\n${problems.join('\n')}`);
+  const v = renderPowerElectronicsPage(snap, { products: model.cm.products, makers: model.cm.makers });
+  return page({ title: 'Power electronics and motor control supply chain: the EVSPIN32G4 motor-drive board, as documented · Why Humanoid?', description: v.description, path: POWER_ELECTRONICS_PAGE, section: 'components', wide: true,
+    head: `${componentsHead()}<link rel="stylesheet" href="/assets/actuation.css?v=${assetVersion('assets/actuation.css')}">\n`,
+    tail: `\n<script src="/assets/actuation.js?v=${assetVersion('assets/actuation.js')}" defer></script>`,
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Power electronics and motor control supply chain']])}\n<article class="entity atlas-page cx asc-page">\n${v.html}\n</article>` });
 }
 
 function directoryCategory(id, datasetId, model, { lists = null, intro = '', companyLinks = false } = {}) {
@@ -1914,7 +1931,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2011,6 +2028,7 @@ export function buildPages(registry = readRegistry()) {
   { const tsc = tactilePage(model); if (tsc) files.set(`${TACTILE_PAGE.slice(1)}index.html`, tsc); }
   { const bsc = batteryPage(model); if (bsc) files.set(`${BATTERY_PAGE.slice(1)}index.html`, bsc); }
   { const ftsc = forceTorquePage(model); if (ftsc) files.set(`${FORCE_TORQUE_PAGE.slice(1)}index.html`, ftsc); }
+  { const pesc = powerElectronicsPage(model); if (pesc) files.set(`${POWER_ELECTRONICS_PAGE.slice(1)}index.html`, pesc); }
   files.set('integrators/index.html', integratorsCategory(model));
   files.set('integrators/evidence-review/index.html', integratorAssessmentsPage(model));
   // Software (30 Nov 2026): the explorer, the ten source-reviewed profiles and the comparison once data/software/ is

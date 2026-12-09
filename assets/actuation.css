@@ -91,3 +91,15 @@
   .asc-detail{padding:14px 12px}
   .asc-ev{white-space:normal}
 }
+/* Power electronics and motor control supply chain pilot (9 Dec 2026): populations. Items that are not part of the
+   default fitted board (unfitted, open, alternative, outside the board) keep a darker card and a dashed badge. */
+.pesc-pop{border-color:var(--bone-3)}
+.pesc-pop-fitted,.pesc-pop-system{border-color:var(--bone-2);color:var(--bone)}
+.pesc-pop-embedded_in_ic{border-color:var(--amber-hi);color:var(--amber-hi)}
+.pesc-pop-firmware_dependent{border-style:dotted;border-color:var(--amber-hi);color:var(--amber-hi)}
+.pesc-pop-not_mounted,.pesc-pop-open_by_default,.pesc-pop-alternative_configuration,.pesc-pop-external{border-style:dashed;color:var(--bone-3)}
+.asc-node.pesc-off{background:var(--ink-0)}
+.asc-node .pesc-pop{justify-self:start}
+.pesc-pops{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.pesc-pops li{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--bone-2);font-size:14px}
+.pesc-related{max-width:96ch}

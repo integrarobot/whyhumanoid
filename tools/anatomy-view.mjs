@@ -84,6 +84,7 @@ const SUPPLY_TEXT = Object.freeze({
   reducer: (h) => `<a href="${h}">Where reducer gears come from: the actuation supply chain pilot</a>. A family-level route, not the parts of this illustrative joint or of any named robot.`,
   manipulation: (h) => `<a href="${h}">What two published fingertip touch sensors are made of: the tactile sensing supply chain pilot</a>. Reference designs, not the sensors of this illustrative body or of any named robot.`,
   motion: (h) => `<a href="${h}">How a six-axis force/torque sensor measures contact loads: the force/torque sensing supply chain pilot</a>. A manufacturer's family architecture and one documented measurement system, not the sensors of this illustrative body or of any named robot.`,
+  encoder: (h) => `<a href="${h}">What sits between a feedback signal and the motor phases in one documented drive: the power electronics and motor control supply chain pilot</a>. An evaluation board as its manual documents it, not the drive electronics of this illustrative joint or of any named robot.`,
   energy: (h) => `<a href="${h}">What sits between cells and a finished battery pack: the battery supply chain pilot</a>. An illustrative architecture and one BMS reference design, not the battery of this illustrative body or of any named robot.`,
 });
 export const CALVIN_ROBOT_ID = '97';
