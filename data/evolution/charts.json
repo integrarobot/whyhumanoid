@@ -18,7 +18,7 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "252 catalogue robot entries: 234 dated + 18 date unknown. Each entry counts once.",
+   "subtitle": "253 catalogue robot entries: 235 dated + 18 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
@@ -369,7 +369,7 @@
      "key": "2026",
      "label": "2026",
      "t": "2026-12-09",
-     "value": 84,
+     "value": 85,
      "partial": true,
      "items": [
       "ASUS Gallop",
@@ -383,6 +383,7 @@
       "Booster T2",
       "Boston Dynamics Atlas (industrial electric)",
       "CASBOT CASBOT Mini",
+      "CASBOT CASBOT W2",
       "Darwin Darwin-0",
       "Digit Robotics Xialan R03",
       "Dobot LUMO L1",
@@ -484,9 +485,9 @@
     ]
    },
    "final": {
-    "dated": 234,
+    "dated": 235,
     "undated": 18,
-    "total": 252,
+    "total": 253,
     "by_year": {
      "2004": 1,
      "2005": 0,
@@ -510,13 +511,13 @@
      "2023": 10,
      "2024": 46,
      "2025": 75,
-     "2026": 84
+     "2026": 85
     }
    },
-   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 18 date unknown = 252 catalogue entries. 2026 counts to 2026-12-09.",
+   "summary": "235 dated introductions from 2004 to 2026; 2026 has the most (85). 235 dated + 18 date unknown = 253 catalogue entries. 2026 counts to 2026-12-09.",
    "coverage": {
-    "included": 234,
-    "total": 252,
+    "included": 235,
+    "total": 253,
     "unit": "catalogue entries",
     "excluded": [
      {
@@ -528,10 +529,10 @@
       "count": 0
      }
     ],
-    "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 80 to the day, 71 to the month, 83 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
+    "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 81 to the day, 71 to the month, 83 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "234 of 252 entries have a documented introduction date (93%). 18 remain undated and are shown separately, outside the timeline.",
+   "status_note": "235 of 253 entries have a documented introduction date (93%). 18 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
      "label": "Free Humanoids catalogue, snapshot 2026-12-09",
@@ -607,8 +608,8 @@
      ],
      [
       "2026",
-      "84",
-      "ASUS Gallop; Agibot A3; Agibot A3 Ultra; Agility Digit 5 (in development); AheadForm Elf·Xuan 2.0; Almond Axol; Apptronik Apollo 2; Astribot T1; Booster T2; Boston Dynamics Atlas (industrial electric); CASBOT CASBOT Mini; Darwin Darwin-0; Digit Robotics Xialan R03; Dobot LUMO L1; Donut Robotics Cinnamon 1; DroidUp Moya; Eden Eden I; Elite Robots Centaur-G1; Enactic OpenArm 2.0 (arms); Faraday Future FF Futurist; Faraday Future Master; Faraday Future Master Mini; Fauna Sprout; Feather Feather; Flourish Flourish 1; Fourier GRW; GENISOM NE01; Galaxea Kengo; Galbot ET1; Galbot S1; Geek+ Gino 1; Generative Bionics GENE.01; Genesis Eno; Gento Robotics Gento Luna; Glroad Laborer C1; HIRO Industries Origin; JAKA Robotics JAKA π; KAIST DRCD Lab KAIST Humanoid; Khameleon Khameleon; Kinetix Kaibot; LG CLOiD; Lightberry Lumi; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Menlo Asimov 1; MirrorMe Bolt; Model Not disclosed; Neura 4NE1 (Gen 4 announced); Nori NORI A3; Peritas Peri; Pink Robotics P0; Plim Robotics Plim; PrimeBOT T1; RoboParty ROBOTO 01 / ROBOTO Origin; RoboScience REX G1; Robot.com R-Noid; Robotis K0; Sharpa Droid D01 / Wave (hands); Simplexity Robotics iX; StarBot StarBot Astra; StarBot StarBot Flex; Sudo #sudo R1; Switch Onero H1; Techman Robot TM Xplore I; Tuesday Labs Voxel Series-1; Twolabs Tobi; UMA Version 0; Ubtech Cruzr Y1; Ubtech UWORLD U1 Pro; Ubtech UWORLD U1 Ultra; Ubtech Walker C1; UniX Panther; Unitree G1+; Unitree H2 Plus; Unitree H2-X; Vibe Robotics Vibe 01; Westlake Robotics Westlake o1; X-Humanoid TianGong Omni; X-Humanoid Tien Kung 3.0; XYZ Deux; ZJ Humanoid NAVIAI WA2; Zeroth Robotics Jupiter; ugo ugo Nova"
+      "85",
+      "ASUS Gallop; Agibot A3; Agibot A3 Ultra; Agility Digit 5 (in development); AheadForm Elf·Xuan 2.0; Almond Axol; Apptronik Apollo 2; Astribot T1; Booster T2; Boston Dynamics Atlas (industrial electric); CASBOT CASBOT Mini; CASBOT CASBOT W2; Darwin Darwin-0; Digit Robotics Xialan R03; Dobot LUMO L1; Donut Robotics Cinnamon 1; DroidUp Moya; Eden Eden I; Elite Robots Centaur-G1; Enactic OpenArm 2.0 (arms); Faraday Future FF Futurist; Faraday Future Master; Faraday Future Master Mini; Fauna Sprout; Feather Feather; Flourish Flourish 1; Fourier GRW; GENISOM NE01; Galaxea Kengo; Galbot ET1; Galbot S1; Geek+ Gino 1; Generative Bionics GENE.01; Genesis Eno; Gento Robotics Gento Luna; Glroad Laborer C1; HIRO Industries Origin; JAKA Robotics JAKA π; KAIST DRCD Lab KAIST Humanoid; Khameleon Khameleon; Kinetix Kaibot; LG CLOiD; Lightberry Lumi; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Menlo Asimov 1; MirrorMe Bolt; Model Not disclosed; Neura 4NE1 (Gen 4 announced); Nori NORI A3; Peritas Peri; Pink Robotics P0; Plim Robotics Plim; PrimeBOT T1; RoboParty ROBOTO 01 / ROBOTO Origin; RoboScience REX G1; Robot.com R-Noid; Robotis K0; Sharpa Droid D01 / Wave (hands); Simplexity Robotics iX; StarBot StarBot Astra; StarBot StarBot Flex; Sudo #sudo R1; Switch Onero H1; Techman Robot TM Xplore I; Tuesday Labs Voxel Series-1; Twolabs Tobi; UMA Version 0; Ubtech Cruzr Y1; Ubtech UWORLD U1 Pro; Ubtech UWORLD U1 Ultra; Ubtech Walker C1; UniX Panther; Unitree G1+; Unitree H2 Plus; Unitree H2-X; Vibe Robotics Vibe 01; Westlake Robotics Westlake o1; X-Humanoid TianGong Omni; X-Humanoid Tien Kung 3.0; XYZ Deux; ZJ Humanoid NAVIAI WA2; Zeroth Robotics Jupiter; ugo ugo Nova"
      ],
      [
       "Date unknown",
@@ -617,7 +618,7 @@
      ],
      [
       "Total",
-      "252",
+      "253",
       "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]
@@ -903,11 +904,11 @@
      "label": "",
      "long": "Q4 2026 (to 2026-12-09)",
      "t": "2026-12-09",
-     "value": 165,
+     "value": 166,
      "segments": {
       "ann": 41,
       "unc": 32,
-      "pilot": 75,
+      "pilot": 76,
       "op": 17
      },
      "partial": true
@@ -925,24 +926,24 @@
     }
    },
    "final": {
-    "cases": 165,
+    "cases": 166,
     "segments": {
      "ann": 41,
      "unc": 32,
-     "pilot": 75,
+     "pilot": 76,
      "op": 17
     },
     "all_records_now": {
      "ann": 41,
      "unc": 35,
-     "pilot": 77,
+     "pilot": 78,
      "op": 18
     }
    },
-   "summary": "By 2026-12-09, 165 of 171 cases have a dated source: 17 in operation, 75 pilot or trial, 32 unconfirmed, 41 announced.",
+   "summary": "By 2026-12-09, 166 of 172 cases have a dated source: 17 in operation, 76 pilot or trial, 32 unconfirmed, 41 announced.",
    "coverage": {
-    "included": 165,
-    "total": 171,
+    "included": 166,
+    "total": 172,
     "unit": "cases",
     "excluded": [
      {
@@ -950,14 +951,14 @@
       "count": 6
      },
      {
-      "reason": "Records without a publication date (of 293)",
+      "reason": "Records without a publication date (of 298)",
       "count": 14
      }
     ],
-    "note": "3 records dated only by the current year or month count from the snapshot date. 5 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 17 in operation, 75 pilot or trial, 32 unconfirmed, 41 announced among the 165 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "3 records dated only by the current year or month count from the snapshot date. 5 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 17 in operation, 76 pilot or trial, 32 unconfirmed, 41 announced among the 166 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "165 of 171 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "166 of 172 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
      "label": "Deployments public summaries, snapshot 2026-12-09",
@@ -1113,10 +1114,10 @@
      [
       "Q4 2026 (to 2026-12-09)",
       "17",
-      "75",
+      "76",
       "32",
       "41",
-      "165"
+      "166"
      ]
     ]
    }

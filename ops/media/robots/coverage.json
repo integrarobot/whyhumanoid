@@ -4901,6 +4901,17 @@
       "notes": "New retailer-catalogue entry, 3 Dec 2026.",
       "research": [],
       "result": "Queued 3 Dec 2026: new catalogue entry; image sourcing has not been reviewed in this catalogue task. No conclusion about available images."
+    },
+    "257": {
+      "recorded": {
+        "Lab": "CASBOT",
+        "Robot": "CASBOT W2"
+      },
+      "status": "queued",
+      "page": "https://www.worldrobotconference.com/expo/product/496.html",
+      "notes": "New catalogue entry, 9 Dec 2026. Wheeled dual-arm CASBOT W2; not CASBOT W1 (168) or CASBOT 02 (167): W1 image and specifications stay separate.",
+      "research": [],
+      "result": "Queued 9 Dec 2026: Codex named two exact-model candidates linked from the WRC exhibitor listing (/profile/robot/download/2026/07/24/20260724171048000754_20260724171048A174.png and ...20260724171053000637_20260724171053A175.png). Claude's network proxy refused worldrobotconference.com (HTTP 403), so neither file was downloaded or checked here; that refusal is not a result about the sources. No image is published until a candidate passes the provenance checks."
     }
   },
   "scopes": [

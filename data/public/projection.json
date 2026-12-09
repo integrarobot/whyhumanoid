@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-09T06:44:49.122Z",
+ "snapshot": "2026-12-09T18:02:30.980Z",
  "totals": {
-  "records": 293,
-  "deployments": 171,
-  "organisations": 118
+  "records": 298,
+  "deployments": 172,
+  "organisations": 119
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 130,
+   "pilot": 135,
    "ann": 55,
    "unc": 77
   },
@@ -76,6 +76,10 @@
     "records": 5
    },
    {
+    "key": "footwear_manufacturing",
+    "records": 5
+   },
+   {
     "key": "retail logistics",
     "records": 5
    },
@@ -103,7 +107,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 97
+    "records": 102
    },
    {
     "key": "United States",
@@ -165,11 +169,11 @@
    },
    {
     "key": "2025",
-    "records": 55
+    "records": 56
    },
    {
     "key": "2026",
-    "records": 192
+    "records": 196
    },
    {
     "key": "other",
@@ -1557,6 +1561,39 @@
    "years": [
     2025,
     2025
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 5,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 5,
+   "organisation": {
+    "company": "org_fujian_xinbai_sports",
+    "name": "Fujian Xinbai Sports"
+   },
+   "maker": {
+    "company": "mfr_casbot",
+    "name": "CASBOT"
+   },
+   "robot_recorded": "CASBOT",
+   "robot": 257,
+   "level": "model",
+   "sector": "footwear_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2025,
+    2026
    ]
   },
   {
@@ -11424,18 +11461,86 @@
    "slug": "casbot",
    "name": "CASBOT",
    "identity": "catalogue_lab",
-   "roles": {},
+   "roles": {
+    "maker": 5
+   },
    "countries": [],
    "robots": [
     167,
     168,
-    224
+    224,
+    257
    ],
    "organization_ids": [],
    "entity": null,
-   "as_maker": null,
+   "as_maker": {
+    "records": 5,
+    "status": {
+     "op": 0,
+     "pilot": 5,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "footwear_manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Fujian Xinbai Sports",
+      "company": "org_fujian_xinbai_sports",
+      "robot_recorded": "CASBOT",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 4,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 4
+     },
+     {
+      "name": "Fujian Xinbai Sports",
+      "company": "org_fujian_xinbai_sports",
+      "robot_recorded": "CASBOT CASBOT W2",
+      "robot": 257,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
    "as_organisation": null,
-   "evidence": null
+   "evidence": {
+    "organization_name": "Fujian Xinbai Sports",
+    "robot_recorded": "CASBOT",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Gasgoo",
+    "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
+    "publication_date": "2026-10-28"
+   }
   },
   {
    "id": "mfr_cyborg_robotics",
@@ -21980,6 +22085,91 @@
     "source_url": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
     "publication_date": "2026-12-08"
    }
+  },
+  {
+   "id": "org_fujian_xinbai_sports",
+   "slug": "fujian-xinbai-sports",
+   "name": "Fujian Xinbai Sports",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 5
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_fujian_xinbai_sports"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 5,
+    "status": {
+     "op": 0,
+     "pilot": 5,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "footwear_manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2025,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "CASBOT",
+      "company": "mfr_casbot",
+      "robot_recorded": "CASBOT",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 4,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2025,
+       2026
+      ],
+      "records": 4
+     },
+     {
+      "name": "CASBOT",
+      "company": "mfr_casbot",
+      "robot_recorded": "CASBOT CASBOT W2",
+      "robot": 257,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Fujian Xinbai Sports",
+    "robot_recorded": "CASBOT",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Gasgoo",
+    "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
+    "publication_date": "2026-10-28"
+   }
   }
  ],
  "robots": {
@@ -24301,6 +24491,56 @@
     "source_publisher": "Yangcheng Evening News, republished by Sina",
     "source_url": "https://finance.sina.com.cn/wm/2026-08-19/doc-ininvwqs2651500.shtml",
     "publication_date": "2026-08-19"
+   }
+  },
+  "257": {
+   "records": 1,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "sectors": [
+    "footwear_manufacturing"
+   ],
+   "site_countries": [
+    "China"
+   ],
+   "years": [
+    2026,
+    2026
+   ],
+   "counterparts": [
+    {
+     "name": "Fujian Xinbai Sports",
+     "company": "org_fujian_xinbai_sports",
+     "robot_recorded": "CASBOT CASBOT W2",
+     "robot": 257,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 1,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 1
+    }
+   ],
+   "model_line_only": false,
+   "evidence": {
+    "organization_name": "Fujian Xinbai Sports",
+    "robot_recorded": "CASBOT CASBOT W2",
+    "country": "China",
+    "status": "pilot",
+    "verification_status": "media_reported",
+    "source_publisher": "Gasgoo",
+    "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
+    "publication_date": "2026-10-28"
    }
   }
  }
