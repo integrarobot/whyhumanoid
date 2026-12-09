@@ -5233,8 +5233,12 @@
     "detected_at": "2026-12-09T08:05:26.964Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-09T08:45:31.000Z",
+   "receipt": {
+    "pages_run": "48263707252",
+    "commit": "6e7bb71d5d3caf724b5b1e2bab1f2f0022a6be86",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",

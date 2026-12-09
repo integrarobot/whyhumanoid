@@ -1,0 +1,19 @@
+{
+ "batch":"robobuilder-2026-12-09",
+ "verified_at":"2026-12-09T08:49:41Z",
+ "reviewer":"codex",
+ "feature_pr":698,
+ "candidate":"e2ae9fc810425b12d2237971b0ed1fac7749c26b",
+ "candidate_ci_run":"48261163665",
+ "merge_commit":"6e7bb71d5d3caf724b5b1e2bab1f2f0022a6be86",
+ "concurrent_pr_preserved":699,
+ "pages_run":"48263707252",
+ "pages_deploy_job":"148164162454",
+ "first_published_at":"2026-12-09T08:45:31Z",
+ "import_dry_run":"48263738778",
+ "import_apply_run":"48263941754",
+ "backend_snapshot":"2026-12-09T08:46:03.000Z",
+ "changes":{"benchmarks":{"added":1,"changed":0,"removed":0,"unchanged":30},"benchmark-results":{"added":3,"changed":0,"removed":0,"unchanged":2736},"datasets":{"added":1,"changed":0,"removed":0,"unchanged":42},"dataset-metrics":{"added":8,"changed":0,"removed":0,"unchanged":66}},
+ "production_checks":{"widths":[320,390,768,1440],"javascript":[false,true],"entry_routes":["/benchmarks/","/datasets/#ds-robobuilder","/simulators/#physical-calibration"],"profile":"/benchmarks/robobuilder/","exact_observation_link":true,"dataset_return_link":true,"all_new_native_fields_equal_public_http_and_mcp":true,"published_atlases_equal_committed_and_mcp":true},
+ "limits":["Source-reported experiments, not independently replicated","Media uniqueness not audited; paper and pinned-release counts remain distinct","Native Sheet cells, formats and table ranges re-read; no interactive workbook visual inspection"]
+}
