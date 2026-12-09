@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-09T14:39:09.498Z",
- "directory_snapshot": "2026-12-09T14:39:09.498Z",
+ "snapshot": "2026-12-09T18:17:13.405Z",
+ "directory_snapshot": "2026-12-09T18:17:13.405Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 181,
-  "entries": 178,
-  "classified": 170,
+  "memberships": 184,
+  "entries": 181,
+  "classified": 173,
   "not_classified": 11,
-  "with_task": 136,
+  "with_task": 139,
   "without_task": 42,
   "type_unknown": 61,
-  "profiles": 42
+  "profiles": 45
  },
  "tasks": [
   {
@@ -24,19 +24,19 @@
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 66
+   "count": 68
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 66
+   "count": 67
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 25
+   "count": 26
   },
   {
    "id": "fleet-operations",
@@ -95,7 +95,7 @@
   },
   {
    "id": "research-project",
-   "count": 12,
+   "count": 15,
    "label": "Research project"
   },
   {
@@ -128,7 +128,7 @@
   {
    "id": "source-code",
    "label": "Source code",
-   "count": 14
+   "count": 17
   },
   {
    "id": "sdk-source-code",
@@ -6266,9 +6266,234 @@
    "robots": [],
    "identity": "e180",
    "no_task": false
+  },
+  {
+   "key": "swe_a4265f351f781d52",
+   "list": "software",
+   "name": "ACT (Action Chunking with Transformers)",
+   "url": "https://github.com/tonyzhaozh/act",
+   "description": "Imitation-learning method that predicts chunks of robot actions from observations. The authors demonstrate fine-grained manipulation on the ALOHA bimanual research platform. The original implementation is publicly available under the MIT licence.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Imitation-learning method that predicts chunks of robot actions from observations.",
+    "reason": "Learns a robot action policy from recorded demonstrations."
+   },
+   "classified_at": "2026-12-09",
+   "profile": "act",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e181",
+   "no_task": false
+  },
+  {
+   "key": "swe_b42e5b3e834f3996",
+   "list": "software",
+   "name": "Diffusion Policy",
+   "url": "https://github.com/real-stanford/diffusion_policy",
+   "description": "Visuomotor imitation-learning method that denoises action sequences conditioned on robot observations and replans from fresh observations during execution. The original research code is available under the MIT licence.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Visuomotor imitation-learning method that denoises action sequences conditioned on robot observations and replans from fresh observations during execution.",
+    "reason": "Learns action sequences from demonstrations with an observation-conditioned diffusion process."
+   },
+   "classified_at": "2026-12-09",
+   "profile": "diffusion-policy",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "robot-learning"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e182",
+   "no_task": false
+  },
+  {
+   "key": "swe_2cc28dbadac22458",
+   "list": "software",
+   "name": "GMR (General Motion Retargeting)",
+   "url": "https://github.com/YanjieZe/GMR",
+   "description": "Motion-retargeting tool that converts human motion into robot-specific motion references for supported humanoids. It can supply references for motion tracking or whole-body teleoperation. The original code is available under the MIT licence.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Motion-retargeting tool that converts human motion into robot-specific motion references for supported humanoids.",
+    "reason": "Transforms human-motion data into robot-specific motion references."
+   },
+   "classified_at": "2026-12-09",
+   "profile": "gmr",
+   "profile_type": "research-project",
+   "profile_task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "access_tags": [
+    "source-code"
+   ],
+   "robots": [],
+   "identity": "e183",
+   "no_task": false
   }
  ],
  "profiles": [
+  {
+   "id": "act",
+   "name": "ACT (Action Chunking with Transformers)",
+   "provider": "Tony Z. Zhao and collaborators",
+   "version_scope": "Original ACT research implementation accompanying ALOHA (2023)",
+   "summary": "ACT learns to predict short sequences of robot actions from demonstrations. The original work pairs the method with the ALOHA bimanual research platform.",
+   "resource_type_label": "Imitation-learning research implementation",
+   "filter_type": "research-project",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "paper",
+    "repo"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Predict an action sequence from observations and learn coordinated manipulation from demonstrations.",
+      "kind": "documented",
+      "source_ids": [
+       "paper"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "A baseline when evaluating imitation learning from repeated demonstrations on a known robot and task.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use demonstrations in the target robot's observation and action space. The reference setup uses ALOHA and its documented software environment.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The original implementation is available as source code in the authors' public repository.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The repository code uses the MIT licence. Check terms for assets, dependencies, datasets and weights separately.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The authors report physical bimanual manipulation experiments with the ALOHA system. Results are specific to those experiments.",
+      "kind": "research-demo",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "A model trained on ALOHA needs separate adaptation and hardware evaluation before claims can be made for a full humanoid.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "repo",
+     "url": "https://github.com/tonyzhaozh/act",
+     "title": "ACT (Action Chunking with Transformers) official repository",
+     "accessed": "2026-12-09",
+     "locator": "README, setup and repository licence"
+    },
+    {
+     "id": "paper",
+     "url": "https://tonyzhaozh.github.io/aloha/",
+     "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+     "accessed": "2026-12-09",
+     "locator": "Method and experiments"
+    }
+   ],
+   "enrichment_id": "swe_a4265f351f781d52",
+   "reviewed_at": "2026-12-09",
+   "catalogue": {
+    "list": "software",
+    "name": "ACT (Action Chunking with Transformers)",
+    "url": "https://github.com/tonyzhaozh/act",
+    "description": "Imitation-learning method that predicts chunks of robot actions from observations. The authors demonstrate fine-grained manipulation on the ALOHA bimanual research platform. The original implementation is publicly available under the MIT licence.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "research-project",
+    "task_ids": [
+     "robot-learning"
+    ]
+   }
+  },
   {
    "id": "carbon-sanctuary-ai",
    "name": "Carbon (Sanctuary AI)",
@@ -6482,6 +6707,124 @@
     "task_ids": [
      "robot-learning",
      "motion-control"
+    ]
+   }
+  },
+  {
+   "id": "diffusion-policy",
+   "name": "Diffusion Policy",
+   "provider": "Cheng Chi and collaborators",
+   "version_scope": "Original Diffusion Policy research implementation (RSS 2023)",
+   "summary": "Diffusion Policy uses a denoising process to generate robot action sequences from observations. It combines sequence prediction with repeated replanning as new observations arrive.",
+   "resource_type_label": "Imitation-learning research implementation",
+   "filter_type": "research-project",
+   "task_ids": [
+    "robot-learning"
+   ],
+   "classification_source_ids": [
+    "paper",
+    "repo"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Learn a distribution of manipulation action sequences from demonstrations.",
+      "kind": "documented",
+      "source_ids": [
+       "paper"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "A baseline for a manipulation task where more than one action sequence can achieve the goal.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Provide compatible demonstrations and configure the observation and action interfaces for the specific robot or simulation.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The original implementation is available as source code in the authors' public repository.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The repository code uses the MIT licence. Check terms for assets, dependencies, datasets and weights separately.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The original research project reports simulated benchmarks and physical manipulation experiments. Read each result with its task and embodiment.",
+      "kind": "research-demo",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Success in those experiments does not establish zero-shot transfer or performance on an arbitrary humanoid. The effect of denoising on runtime is setup-dependent.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "repo",
+     "url": "https://github.com/real-stanford/diffusion_policy",
+     "title": "Diffusion Policy official repository",
+     "accessed": "2026-12-09",
+     "locator": "README, setup and repository licence"
+    },
+    {
+     "id": "paper",
+     "url": "https://diffusion-policy.cs.columbia.edu/",
+     "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+     "accessed": "2026-12-09",
+     "locator": "Method and experiments"
+    }
+   ],
+   "enrichment_id": "swe_b42e5b3e834f3996",
+   "reviewed_at": "2026-12-09",
+   "catalogue": {
+    "list": "software",
+    "name": "Diffusion Policy",
+    "url": "https://github.com/real-stanford/diffusion_policy",
+    "description": "Visuomotor imitation-learning method that denoises action sequences conditioned on robot observations and replans from fresh observations during execution. The original research code is available under the MIT licence.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "research-project",
+    "task_ids": [
+     "robot-learning"
     ]
    }
   },
@@ -6868,6 +7211,126 @@
      "data-collection",
      "fleet-operations",
      "development"
+    ]
+   }
+  },
+  {
+   "id": "gmr",
+   "name": "GMR (General Motion Retargeting)",
+   "provider": "Yanjie Ze and collaborators",
+   "version_scope": "GMR research implementation accompanying Retargeting Matters (ICRA 2026)",
+   "summary": "GMR adapts human motion to the geometry of supported humanoid robots. It produces references for an external motion tracker or teleoperation stack.",
+   "resource_type_label": "Motion-retargeting research software",
+   "filter_type": "research-project",
+   "task_ids": [
+    "data-collection",
+    "motion-control"
+   ],
+   "classification_source_ids": [
+    "paper",
+    "repo"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "source-code"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Map human motion into reference poses for a specific humanoid embodiment.",
+      "kind": "documented",
+      "source_ids": [
+       "paper"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Preparing human motion for humanoid motion tracking or testing a documented whole-body teleoperation workflow.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Use a supported motion format and robot definition, or configure the kinematic mapping for the chosen embodiment.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "The original implementation is available as source code in the authors' public repository.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The repository code uses the MIT licence. Check terms for assets, dependencies, datasets and weights separately.",
+      "kind": "documented",
+      "source_ids": [
+       "repo"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "The paper compares retargeting methods and evaluates downstream motion tracking. The repository lists supported robot definitions and motion formats.",
+      "kind": "research-demo",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "Retargeted poses alone do not ensure dynamic feasibility, safe physical execution or autonomous behavior.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "paper",
+       "repo"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "repo",
+     "url": "https://github.com/YanjieZe/GMR",
+     "title": "GMR (General Motion Retargeting) official repository",
+     "accessed": "2026-12-09",
+     "locator": "README, setup and repository licence"
+    },
+    {
+     "id": "paper",
+     "url": "https://ieeexplore.ieee.org/abstract/document/11697263",
+     "title": "Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking",
+     "accessed": "2026-12-09",
+     "locator": "Method and experiments"
+    }
+   ],
+   "enrichment_id": "swe_2cc28dbadac22458",
+   "reviewed_at": "2026-12-09",
+   "catalogue": {
+    "list": "software",
+    "name": "GMR (General Motion Retargeting)",
+    "url": "https://github.com/YanjieZe/GMR",
+    "description": "Motion-retargeting tool that converts human motion into robot-specific motion references for supported humanoids. It can supply references for motion tracking or whole-body teleoperation. The original code is available under the MIT licence.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "research-project",
+    "task_ids": [
+     "data-collection",
+     "motion-control"
     ]
    }
   },
