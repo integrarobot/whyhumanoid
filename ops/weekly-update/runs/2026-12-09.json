@@ -234,5 +234,5 @@
  "limits_of_this_run": "Web pages could be opened only through search results. Not read: far.amazon (FAR-1 post, so the ~500 production robots figure is not planned), Flexion's FUSE post, the RoboColosseum X post, the Niantic Spatial blog post (its product page was read), the korea.kr notice, the AJ2M notice and the company's LinkedIn post (Enchanted Tools), Mecka's LinkedIn post and site, webdisclosure (Geekplus; the same release was read via ACCESS Newswire) and Serve's IR page (the same release was read via GlobeNewswire). Production and the API were not checked from this run; the published preview in Git was used.",
  "changes": "two plans, this file and state.json only; no workbook write, no data regeneration, no publication, no import",
  "next": "Codex, automation 'Incorporar newsletters a Why Humanoid?' (daily 15:00 Europe/Madrid): (1) plan A: preflight on the live sheet with the private payload, write the 28 cells and give the receipt; (2) plan B: prepare six empty slots at Software A92:C97 (list columns only) and give the preparation receipt. Then Claude rebases plan B on the prepared master, Codex writes it, and Claude reads both back and publishes them in one batch with one scoped production import (phase 3).",
- "close": "WH-20261209-XXXX"
+ "close": "WH-20261209-1435-fase1-noticias-09-12"
 }

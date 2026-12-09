@@ -321,7 +321,7 @@
       "result": "awaiting_write",
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "file": "ops/weekly-update/runs/2026-12-09.json",
-      "close": "TBD"
+      "close": "WH-20261209-1435-fase1-noticias-09-12"
     }
   ],
   "handoffs": [
