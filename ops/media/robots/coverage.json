@@ -4907,9 +4907,9 @@
         "Lab": "CASBOT",
         "Robot": "CASBOT W2"
       },
-      "status": "integrated",
+      "status": "published",
       "page": "https://www.worldrobotconference.com/expo/product/496.html",
-      "notes": "New catalogue entry, 9 Dec 2026. Wheeled dual-arm CASBOT W2; not CASBOT W1 (168) or CASBOT 02 (167): W1 image and specifications stay separate.",
+      "notes": "New catalogue entry, 9 Dec 2026. Wheeled dual-arm CASBOT W2; not CASBOT W1 (168) or CASBOT 02 (167): W1 image and specifications stay separate. Published with PR 719 (reviewed head a9efa2b3, CI 48384165374; merge 92d06ac3), Pages 48390061494, 9 Dec 2026. Production verified by Codex on 9 Dec 2026 after the deploy: WebP and PNG returned 200 with SHA-256 matching the reviewed files; at 390 and 1440 px the browser decoded the full 2712 × 3722 WebP, showed the credit and alt text, kept the figure within the viewport and showed the whole robot. Claude's readback of both assets and the page markup matched.",
       "sources": [
         {
           "file": "https://www.worldrobotconference.com/profile/robot/download/2026/07/24/20260724171053000637_20260724171053A175.png",
