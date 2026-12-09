@@ -3,7 +3,7 @@
  "note": "Benchmarks catalogue and selected source-reported results from the Why Humanoid? master workbook. Results are transcribed from public sources and not independently replicated; selected results are not complete leaderboards; values use each source's native scale. Comparability groups are editorial aids, not proof of equal compute, data or statistical significance.",
  "snapshot": {
   "exported_at": "2026-12-07T06:31:05.291Z",
-  "built_at": "2026-12-09T07:54:03.050Z",
+  "built_at": "2026-12-09T08:05:26.857Z",
   "added_by_id": [
    {
     "receipt": "2026-12-07-benchmarks-master-receipt.json",
@@ -35,7 +35,7 @@
      "bm-robobuilder"
     ],
     "results": 3,
-    "added_at": "2026-12-09T07:54:03.050Z"
+    "added_at": "2026-12-09T08:05:26.857Z"
    }
   ]
  },
@@ -1595,7 +1595,7 @@
    "embodiment": "Small modular construction robots with motors and optional printed parts; wheels, whegs, walkers and cable mechanisms",
    "tasks": "Ten obstacle courses at three levels; Cross, Cross+Print, Light, Fast and All-in-one tracks have different protocols.",
    "metrics": "Simulation task success; physical crossing per design in up to three tries; remaining physical failures after one redesign round.",
-   "protocol": "Humans build simulation-passing Cross designs and run their unchanged program physically. The initial public-part-data simulator cohort is separate from the learned-simulator cohort. Hardware-loop redesign sees failure videos and is retested on the same L1/L2 course. Light and Fast designs were not built.",
+   "protocol": "Humans build simulation-passing Cross designs and run their unchanged program physically. The initial public-part-data simulator cohort is separate from the learned-simulator cohort. Hardware-loop redesign sees failure videos and is retested on the same L1/L2 course. Light and Fast optimisations were outside the ordinary physical evaluation; Table 13 notes one filmed Sonnet Light exception, excluded from its pass-rate cohort.",
    "leaderboard_url": "https://ghadinehme.com/robobuilder.github.io/#bench",
    "code_url": "https://github.com/ghadinehme/RoboBuilder",
    "source_url": "https://arxiv.org/html/2611.23855v1",

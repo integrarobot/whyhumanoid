@@ -44,7 +44,7 @@
       "Simulation and real robot",
       "Ten obstacle courses at three levels; Cross, Cross+Print, Light, Fast and All-in-one tracks have different protocols.",
       "Simulation task success; physical crossing per design in up to three tries; remaining physical failures after one redesign round.",
-      "Humans build simulation-passing Cross designs and run their unchanged program physically. The initial public-part-data simulator cohort is separate from the learned-simulator cohort. Hardware-loop redesign sees failure videos and is retested on the same L1/L2 course. Light and Fast designs were not built.",
+      "Humans build simulation-passing Cross designs and run their unchanged program physically. The initial public-part-data simulator cohort is separate from the learned-simulator cohort. Hardware-loop redesign sees failure videos and is retested on the same L1/L2 course. Light and Fast optimisations were outside the ordinary physical evaluation; Table 13 notes one filmed Sonnet Light exception, excluded from its pass-rate cohort.",
       "ds-robobuilder",
       "https://huggingface.co/datasets/DeCoDELab/RoboBuilder",
       "https://ghadinehme.com/robobuilder.github.io/#bench",

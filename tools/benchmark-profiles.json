@@ -117,8 +117,8 @@
           },
           {
             "label": "Simulation protocol",
-            "text": "Cross searches for a design that clears a course. Cross+Print can add a custom printed part after a failed Cross run. Light and Fast optimize a passing design; these optimized designs were not built. All-in-one instead asks one robot to cross every level-1 obstacle, with course-specific programs. These tracks must stay separate.",
-            "source_locator": "§3, tasks, simulator verdict and physical evaluation"
+            "text": "Cross searches for a design that clears a course. Cross+Print can add a custom printed part after a failed Cross run. Light and Fast optimize a passing design; these optimisations were outside the ordinary physical evaluation. Table 13 notes one filmed Sonnet Light design, excluded from its pass-rate cohort. All-in-one instead asks one robot to cross every level-1 obstacle, with course-specific programs. These tracks must stay separate.",
+            "source_locator": "§3, tasks, simulator verdict and physical evaluation; Table 13 footnote"
           },
           {
             "label": "Physical validation",

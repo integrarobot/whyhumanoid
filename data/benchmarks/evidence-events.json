@@ -811,7 +811,7 @@
    "bm-robodojo-rc-tier1": "6ea8b0ca95841f8b",
    "bm-six-easy-tasks": "ee844531fde5a56c",
    "bm-enpire": "d7220d11eb7a7540",
-   "bm-robobuilder": "7340ea6bdc192c25"
+   "bm-robobuilder": "e6fdf8200f1c4fc7"
   },
   "results": {
    "res-paw-agentic-d10-1-1": "a33f2ffcafb400d5",
@@ -5230,7 +5230,7 @@
    "change_class": "coverage_expansion",
    "batch": {
     "id": "robobuilder-2026-12-09",
-    "detected_at": "2026-12-09T07:54:13.487Z",
+    "detected_at": "2026-12-09T08:05:26.964Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
    "first_published_at": null,

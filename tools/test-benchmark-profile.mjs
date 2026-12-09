@@ -45,6 +45,7 @@ test('RoboBuilder separates physical cohorts, cites the same-design pair and res
   assert.match(d.getElementById('paired-data').textContent, /416 videos/);
   assert.match(d.body.textContent, /same-course recovery|Same-course recovery/);
   assert.match(d.body.textContent, /not generalization/);
+  assert.match(d.getElementById('protocol').textContent, /one filmed Sonnet Light design, excluded/);
   assert.equal(m.quantities.length, 8);
   assert.equal(m.quantities.filter((q) => q.observation.release_status === 'paper_scope').length, 3);
   assert.ok(d.querySelector('a[href="/datasets/#ds-robobuilder"]'));
