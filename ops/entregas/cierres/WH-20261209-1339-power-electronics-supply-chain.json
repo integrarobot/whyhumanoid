@@ -1,0 +1,83 @@
+{
+  "id": "WH-20261209-1339-power-electronics-supply-chain",
+  "tarea": "WH-20261209-POWER-ELECTRONICS-SUPPLY-CHAIN: piloto público en inglés «Power electronics and motor control supply chain» en /components/power-electronics-motor-control-supply-chain/, con la placa ST EVSPIN32G4 (versión con disipador) tal como la documenta UM2850 Rev 1, servido también por API, MCP get_atlas y CLI",
+  "origen": "Javier (encargo y autorización del piloto) y Codex (lectura de los originales de ST, correcciones del contrato y de las filas, escritura del maestro, revisión independiente y despliegue del Worker)",
+  "fecha": "2026-12-09T13:39:31+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Página estática /components/power-electronics-motor-control-supply-chain/, completa sin JavaScript, con una sola rama (documented_board): lo que hay entre el bus de continua y las fases del motor en la EVSPIN32G4 con disipador según UM2850 Rev 1. No se establece una revisión física de la placa; quedan fuera la EVSPIN32G4NH, la EVSPIN32G4-DUAL, las placas STDRIVE101 y revisiones posteriores. DS13630 Rev 3, la hoja de datos vigente del CI, se cita solo para las funciones internas del CI y se mantiene separada del manual.",
+    "Poblaciones visibles en cada tarjeta y en la leyenda con sus recuentos: system 1, fitted 18, not_mounted 1, open_by_default 1, embedded_in_ic 10, firmware_dependent 2, alternative_configuration 1 y external 4. Las piezas no montadas, abiertas por defecto, de configuración alternativa y externas se distinguen visualmente de las montadas, y las referencias de la serigrafía van en código. Las relaciones de contención y configuración solo unen piezas instaladas, y las relaciones que solo pueden ser documentadas (distinct_from, can_stop, enabled_by, predisposed_for, alternative_to y configured_as) no admiten dependencia general; can_stop exige su condición.",
+    "CMP-CTL-002 es el constituyente identificado (U1): su consulta devuelve su papel en la placa, 8 nodos y 7 relaciones, y su pasaporte enlaza de vuelta con «identified constituent, U1» y la explicación de que MOSFET, shunts, conectores, disipador, programador y demás piezas de la placa no son partes del CI ni la placa es el accionamiento de un robot. CMP-CTL-001 (EPOS4) y CMP-CTL-003 (HVC 5422C) no forman parte del piloto. No se añade ningún producto.",
+    "68 relaciones: 66 documentadas y 2 dependencias generales, sin hipótesis, proveedores ni métricas. El piloto no establece prestaciones, valores nominales ni configuración del firmware del accionamiento; las versiones y ajustes de firmware de una placa concreta no constan, y una etiqueta de tensión nominal, como la del regulador del ST-LINK, identifica el papel del circuito, no la salida al motor ni un resultado de prestaciones. Nada de esto es una lista de materiales cualificada, una instalación en un humanoide ni una función de seguridad o certificación.",
+    "Derechos: UM2850 es copyright de STMicroelectronics 2021, con todos los derechos reservados y sin licencia de propiedad intelectual; los ficheros de diseño descargables no son una licencia de hardware abierto. La página ofrece resúmenes factuales propios y enlaza a los originales sin redistribuir esquemas, dibujos ni pasajes extensos.",
+    "Entradas: el bloque de movimiento de Components añade el piloto junto a los anteriores; la parte «Encoder and feedback» de la articulación en la anatomía enlaza a la página; el pasaporte de CMP-CTL-002 lleva su enlace de vuelta y la página enlaza el piloto de accionamiento. Los enlaces previos de la anatomía (motor y reductora a accionamiento, movimiento a fuerza y par, manipulación a táctil y energía a baterías) no cambian.",
+    "Fuente canónica: tres pestañas nativas opcionales del maestro escritas por Codex (IDs pesc_b_, pesc_n_ y pesc_r_; 1 rama, 38 nodos y 68 relaciones, 1.766 celdas nuevas). El libro nativo es igual a la sección tabs de ops/power-electronics-supply-chain/intended-rows.json, no al fichero completo: esa sección se serializa a 84.793 bytes con SHA-256 f93e4fc79fe886e68d51a191292e4cc2cebe2cccae92760f7f86dce96efc7ac4, el resumen de la relectura nativa de Codex. No se envió ninguna exportación privada completa: las filas se reconstruyeron aplicando las correcciones de Codex sobre las fuentes públicas y después una comparación exacta e independiente con el libro nativo pasó. Validador puro en server/src/power-electronics/contract.js, compartido por exportador, generador, Worker, MCP y CLI. Instantánea data/components/power-electronics-motor-control-supply-chain.json (106.064 bytes, SHA-256 80a50b2680bd85f111dcc3ee8f875e2aede67dc92bdccee270a68cf3a871afc9, exported_at 2026-12-09T11:38:14.399Z) generada solo con tools/export-power-electronics-supply-chain.mjs.",
+    "GET /v1/atlases/power-electronics-motor-control-supply-chain con un solo filtro node o component (400 ante parámetros no admitidos, combinados o duplicados y 404 ante identificadores desconocidos o fuera de alcance), descubrimiento en /v1/atlases, MCP get_atlas con name=power-electronics-motor-control-supply-chain (esquema estricto compartido, con la descripción «no motor-drive performance, rating, safety or certification claims; nominal rail labels identify circuit roles only») y CLI atlas power-electronics-motor-control-supply-chain. Manifiestos tools/mcp-public-tools.json y .well-known/mcp.json regenerados desde el tools/list real.",
+    "Textos ajustados a petición de Codex: la entradilla dice a quién sirve y remite a las etiquetas de población y evidencia para distinguir piezas montadas, funciones del CI y requisitos de software, y el método aclara el alcance de las etiquetas de tensión nominal.",
+    "Pruebas: tools/test-power-electronics.mjs (14, en CI con export-power-electronics-supply-chain.mjs --check, con el hash canónico, la regresión de firmware_dependent, la consulta del CI y los cuatro hashes previos), server/test/power-electronics-public.test.js (4, HTTP y cliente oficial de MCP) y el verificador de navegador tools/verify-power-electronics.mjs (77 comprobaciones, en CI)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Power electronics and motor control supply chain",
+      "url": "https://whyhumanoid.com/components/power-electronics-motor-control-supply-chain/"
+    },
+    {
+      "etiqueta": "Instantánea pública",
+      "url": "https://whyhumanoid.com/data/components/power-electronics-motor-control-supply-chain.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/power-electronics-motor-control-supply-chain"
+    },
+    {
+      "etiqueta": "MCP",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/mcp"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "PR 702",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/702"
+    },
+    {
+      "etiqueta": "CI de la PR 702",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48296787496"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/f9955f768366d5cf00fdd14e5fc913d2ce9bcef8"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48299680140"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48299679879"
+    }
+  ],
+  "despliegue": [
+    "PR 702, cabeza aceptada por Codex 2f2fd6ae2413f2565cf4cdbb03c140ad0f328835, CI 48296787496 en verde; fusión f9955f768366d5cf00fdd14e5fc913d2ce9bcef8 con esa cabeza fijada; Pages 48299679879 completado con éxito a las 12:19:42Z y CI de main 48299680140 completado con éxito a las 12:33:30Z.",
+    "Worker TEST (Codex): versión 84f67e45-65c4-44b0-9e24-2e74f08905bc, creada el 2026-12-09T12:13:38.003177Z, despliegue acbfbb47-58f2-464d-a4b7-104f9fd6257f creado el 2026-12-09T12:13:55.793993Z al 100 %, fuente 2f2fd6ae.",
+    "Worker de producción (Codex): versión 811f8649-37fe-412a-81ba-11432de72088, creada el 2026-12-09T12:34:49.193065Z, despliegue 0a9f9bc9-bc60-4ff4-8df0-4845ac2e8c71 creado el 2026-12-09T12:35:16.455704Z al 100 %, fuente main f9955f76, tras Pages, el CI de main y la prueba de TEST. Los dos Workers conservan runtime, assets y todos los bindings. Sin migración, importación ni escritura en D1, ni cambios de precios, acceso, cuotas, pagos, calendarios o automatizaciones."
+  ],
+  "verificaciones": [
+    "Codex, maestro nativo: las 1.766 celdas nuevas, leídas con el resumen f93e4fc7… (84.793 bytes) en la exportación de 2026-12-09T11:38:14.399Z, se volvieron a comprobar sin cambios el 2026-12-09T12:33:15.712093Z, antes de activar producción. Aparte, las 10.293 celdas previas (14 rectángulos) conservaban sus valores con 0 diferencias en la lectura del 2026-12-09T11:37:30.491162Z; son lecturas distintas. Formato y metadatos verificados; el ajuste visual en Google Sheets no se revisó.",
+    "Codex, TEST el 2026-12-09T12:14:26.117Z: la API y una sesión nueva del SDK oficial de MCP coinciden con la fuente nativa, con respuestas completas de API y MCP idénticas.",
+    "Codex, producción el 2026-12-09T12:35:45.750Z: la API y una sesión nueva del SDK oficial de MCP coinciden con la fuente nativa en sus 1.715 campos por superficie, con respuestas completas idénticas. 39 filtros positivos (los 38 nodos y CMP-CTL-002), 6 casos negativos HTTP (nodo desconocido 404, CMP-XXX-999 404, CMP-FTS-001 404, extra=1 400, nodo y componente combinados 400 y nodo duplicado 400) y 6 MCP superados, y paridad entre el tools/list real y el manifiesto público. Recuentos: 1 rama, 38 nodos y 68 relaciones (66 documentadas y 2 generales).",
+    "Codex, conservación el 2026-12-09T12:35:41.995Z: las cuatro instantáneas anteriores (accionamiento, táctil, baterías y fuerza y par) conservan sus hashes web y sus respuestas completas de API y MCP son iguales entre sí; los 122 productos de Components con todos sus campos (5.368 en la web y 5.380 en API y MCP).",
+    "Codex, CLI el 2026-12-09T12:36:28.561Z: CMP-CTL-002 como identified_constituent, con 8 nodos y 7 relaciones, todos sus campos iguales.",
+    "Codex, navegador en la web publicada el 2026-12-09T12:19:45.289Z a 320, 390, 768 y 1440 px: selección de las 38 tarjetas en cada anchura, lectura sin JavaScript a 390 y 1440 px, las cinco entradas de atlas en todas las anchuras y 16 enlaces de pasaporte. La entrada «Encoder and feedback» de la anatomía funciona en los 6 escenarios publicados (normal, sin WebGL y sin JavaScript, a 390 y 1440 px), comprobada el 2026-12-09T12:21:32.029Z, con capturas a 390 y 1440 px revisadas a la vista.",
+    "Claude, web en vivo tras Pages: node tools/verify-power-electronics.mjs --base https://whyhumanoid.com pasa 77 de 77; la instantánea servida tiene el SHA-256 80a50b26…, el enlace de vuelta de CMP-CTL-002 está presente y el manifiesto incluye el atlas.",
+    "Antes de fusionar: npm test del servidor 721 de 721 en local (Codex ejecutó 727 con el descubrimiento automático de Node, que no es el recuento de npm) y 82 de 82 pruebas de herramientas (electrónica de potencia, fuerza y par, baterías, táctil, accionamiento, anatomía y agentes), 7 de 7 de CSP, check-csp, check-public, build-pages --check, export-public --check y las cinco comprobaciones de exportación en verde. En navegador local: verify-power-electronics 77, verify-force-torque 78, verify-battery 76, verify-tactile 76 y verify-actuation 65, todos completos, y verify-components correcto. El verificador completo de la anatomía da 220 de 224 en este entorno, con los mismos 4 fallos de selección por clic que main sin modificar; se registran como fallos, no como superados, y no se afirma que pasen todas las pruebas de la anatomía.",
+    "Límites: la página describe una placa de evaluación documentada, no qué electrónica de potencia lleva un robot del catálogo ni cómo se instala. Claude no pudo acceder a st.com desde su entorno; Codex leyó UM2850 y DS13630, corrigió y revisó todas las filas. No se transmitió ninguna exportación nativa completa. Los metadatos del conector MCP de este chat no se han refrescado y siguen con el esquema anterior; lo verificado son llamadas nuevas con el SDK oficial de MCP 1.32.2 y el manifiesto público."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa este cierre, informa a Javier y añade su confirmación de aviso en esta rama; después Claude abre la PR conjunta, sigue su CI y la fusiona con la cabeza revisada. Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
