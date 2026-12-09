@@ -33,7 +33,7 @@ export const POPULATIONS = Object.freeze({
   not_mounted: { label: 'Not mounted', text: 'A position or predisposition that the documented board leaves unfitted. Not an installed part.' },
   open_by_default: { label: 'Open by default', text: 'A jumper position left open as supplied. Not an installed conductive link.' },
   embedded_in_ic: { label: 'Inside the controller IC', text: 'A function of the system-in-package, not a separate board part.' },
-  firmware_dependent: { label: 'Depends on firmware', text: 'Exists only as the firmware configures it. Not enabled by default, and no installed firmware is established.' },
+  firmware_dependent: { label: 'Depends on firmware', text: 'A function or software requiring firmware configuration. An installed binary or active settings are not established unless the cited source says so.' },
   alternative_configuration: { label: 'Alternative configuration', text: 'A reconfiguration of the board, not its default population.' },
   external: { label: 'Outside the board', text: 'Needed to use the board but outside it and its bill of materials.' },
 });

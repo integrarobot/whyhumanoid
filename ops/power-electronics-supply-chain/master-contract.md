@@ -7,11 +7,15 @@ and checked by `--check [--from <export>]` in CI. The validator is `server/src/p
 the exporter, the web generator, the HTTP API and the MCP tool; generic checks, the tab reader and the bounded public
 reader are shared with the earlier pilots (`server/src/supply-chain/`).
 
-`ops/power-electronics-supply-chain/intended-rows.json` holds, until Codex's native write and read-back, the rows that
-Claude PROPOSED on 9 Dec 2026 from Codex's reading of the originals (Claude could not reach st.com from its
-environment). Codex checks every row against the originals, writes the three tabs as the sole native writer and returns
-the exact read-back, whose rows then replace the file's `tabs`. After that, a change goes to the master first, after a
-new scoped source review.
+`ops/power-electronics-supply-chain/intended-rows.json` holds the rows of the three native tabs. Claude proposed them
+on 9 Dec 2026 from the public ST originals as Codex read them (Claude could not reach st.com from its environment).
+Codex checked every row against UM2850 Rev 1 and DS13630 Rev 3, wrote the three tabs as the sole native writer, read
+them back (1,766 new cells; the 10,293 earlier cells unchanged) and sent public-source corrections, not a workbook
+export; they are applied here. The file's `tabs` serialise (indent 2, trailing newline) to 84,793 bytes with SHA-256
+`f93e4fc79fe886e68d51a191292e4cc2cebe2cccae92760f7f86dce96efc7ac4`, the digest Codex reported for its native read-back
+(exported_at 2026-12-09T11:38:14.399Z). Codex compares the published result with the native read-back independently
+before release. The file is never published and serves the tests as an in-memory workbook. A later change goes to the
+master first, after a new scoped source review.
 
 Without the three tabs the exporter writes nothing and the page is not built. Components A:AS and the Actuation,
 Tactile, Battery and Force/torque tabs are not touched; no D1 table, migration or import is involved; access, prices
@@ -71,7 +75,7 @@ dropped.
   | `not_mounted` | unfitted position or predisposition | `functional_block`, `part`, `interface` |
   | `open_by_default` | jumper open as supplied | `part` |
   | `embedded_in_ic` | a function inside the STSPIN32G4 | `embedded_function` |
-  | `firmware_dependent` | exists only as firmware configures it | `embedded_function`, `firmware_software` |
+  | `firmware_dependent` | requires firmware configuration; no installed binary or active setting is established unless the source says so | `embedded_function`, `firmware_software` |
   | `alternative_configuration` | a reconfiguration, not the default | `functional_block` |
   | `external` | outside the board and its BOM | `firmware_software`, `external_equipment` |
 
