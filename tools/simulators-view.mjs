@@ -107,6 +107,7 @@ ${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime
     .replace('<section id="method"', '</details>\n<section id="method"')
     .replaceAll('./assets/', '/simulators/assets/')
     .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim()}
+<section class="method" id="physical-calibration"><h2>Calibrate simulation against physical tests</h2><p><a href="/benchmarks/robobuilder/">RoboBuilder: the same robot in simulation and on a real course</a> shows why a simulated pass needs physical checking, and how failure videos can guide simulator corrections and robot redesigns. Read the protocol, separate test conditions and paired-data limits.</p><p>This is a documented co-design evaluation, separate from the engines and interactive labs above.</p></section>
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
 ${explorer}
 </div>`;

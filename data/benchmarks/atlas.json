@@ -3,7 +3,7 @@
  "note": "Benchmarks catalogue and selected source-reported results from the Why Humanoid? master workbook. Results are transcribed from public sources and not independently replicated; selected results are not complete leaderboards; values use each source's native scale. Comparability groups are editorial aids, not proof of equal compute, data or statistical significance.",
  "snapshot": {
   "exported_at": "2026-12-07T06:31:05.291Z",
-  "built_at": "2026-12-08T22:33:36.770Z",
+  "built_at": "2026-12-09T07:54:03.050Z",
   "added_by_id": [
    {
     "receipt": "2026-12-07-benchmarks-master-receipt.json",
@@ -28,6 +28,14 @@
      "res-enpire-pass-at-8"
     ],
     "added_at": "2026-12-08T22:33:36.770Z"
+   },
+   {
+    "receipt": "2026-12-09-native-readback.json",
+    "benchmark_ids": [
+     "bm-robobuilder"
+    ],
+    "results": 3,
+    "added_at": "2026-12-09T07:54:03.050Z"
    }
   ]
  },
@@ -133,25 +141,25 @@
   ]
  },
  "counts": {
-  "resources": 30,
-  "resources_with_results": 29,
+  "resources": 31,
+  "resources_with_results": 30,
   "resources_awaiting_results": 1,
-  "observations": 2736,
+  "observations": 2739,
   "observations_withheld": 0,
   "observations_without_value": 0,
-  "comparability_groups": 442,
-  "models": 386,
+  "comparability_groups": 445,
+  "models": 388,
   "by_capability": {
    "manipulation": 24,
-   "whole-body": 3,
+   "whole-body": 4,
    "navigation": 3,
    "reasoning": 8,
-   "physics": 5
+   "physics": 6
   },
   "by_setting": {
    "real": 6,
    "sim": 12,
-   "paired": 6,
+   "paired": 7,
    "observation": 6
   }
  },
@@ -1575,6 +1583,62 @@
    "observations": 1,
    "models": 1,
    "groups": 1
+  },
+  {
+   "benchmark_id": "bm-robobuilder",
+   "name": "RoboBuilder",
+   "url": "https://ghadinehme.com/robobuilder.github.io/",
+   "description": "Robot co-design · Sim-to-real. Coding agents design small robots and timed motor programs; humans assemble them and test physical obstacle courses.",
+   "category": "Robot hardware and control co-design",
+   "evaluates": "Agent-designed hardware and open-loop motor programs, simulation validity and failure-video-guided redesign",
+   "environment": "Simulation and real robot",
+   "embodiment": "Small modular construction robots with motors and optional printed parts; wheels, whegs, walkers and cable mechanisms",
+   "tasks": "Ten obstacle courses at three levels; Cross, Cross+Print, Light, Fast and All-in-one tracks have different protocols.",
+   "metrics": "Simulation task success; physical crossing per design in up to three tries; remaining physical failures after one redesign round.",
+   "protocol": "Humans build simulation-passing Cross designs and run their unchanged program physically. The initial public-part-data simulator cohort is separate from the learned-simulator cohort. Hardware-loop redesign sees failure videos and is retested on the same L1/L2 course. Light and Fast designs were not built.",
+   "leaderboard_url": "https://ghadinehme.com/robobuilder.github.io/#bench",
+   "code_url": "https://github.com/ghadinehme/RoboBuilder",
+   "source_url": "https://arxiv.org/html/2611.23855v1",
+   "source_locator": "v1 §§3–4; Figure 3; Tables 12, 13 and 23",
+   "checked_at": "2026-12-09",
+   "review_status": "Primary preprint v1 and pinned dataset card reviewed; not independently replicated",
+   "limitations": "Small lab robots, not humanoid results or production deployments. Initial 0/15 and later L1/L2 failures 18 to 5 use different cohorts and simulators. Same-course recovery is not unseen-design generalization. The simulated L1 Cross+Print success rate is a different measure. Paper and released dataset counts differ.",
+   "key_finding": "Initial simulation passes did not transfer physically; failure videos support redesign and simulator correction on the same courses.",
+   "results_coverage": "Three selected source-reported counts: initial physical crossings, then failures before and after the L1/L2 hardware loop. Later population is 67 designs (Table 23: 39 L1 + 28 L2). No model leaderboard or simulated success percentage transcribed.",
+   "public_date": null,
+   "public_date_precision": null,
+   "public_date_meaning": null,
+   "public_date_source_url": null,
+   "public_date_locator": null,
+   "public_date_checked_at": null,
+   "public_date_note": null,
+   "id": "bm-robobuilder",
+   "setting": "paired",
+   "capability_tags": [
+    "physical reasoning",
+    "physical interaction",
+    "locomotion",
+    "sim-real validity",
+    "robustness"
+   ],
+   "capabilities": [
+    "whole-body",
+    "physics"
+   ],
+   "aspects": [
+    "sim-real validity",
+    "robustness"
+   ],
+   "related_datasets": [
+    {
+     "id": "ds-robobuilder",
+     "name": "RoboBuilder",
+     "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder"
+    }
+   ],
+   "observations": 3,
+   "models": 2,
+   "groups": 3
   }
  ],
  "results": [
@@ -78185,6 +78249,90 @@
    "id": "res-enpire-pass-at-8",
    "value": 99,
    "n_evals": null
+  },
+  {
+   "result_id": "res-robobuilder-v1-initial-real-crossings",
+   "benchmark_id": "bm-robobuilder",
+   "benchmark_version": "RoboBuilder preprint v1 (2611.23855v1)",
+   "model": "Agent-designed robots, pooled initial cohort",
+   "model_configuration": "Initial simulator using public part data and estimates; no hardware-loop redesign",
+   "track": "Initial simulator: physical validation",
+   "environment": "Real robot",
+   "embodiment": "Small modular motorized construction robots; human assembly and physical testing",
+   "task_scope": "15 designs that passed the initial simulator; 44 physical tries",
+   "metric": "Designs crossing the physical course",
+   "unit": "designs",
+   "direction": "higher",
+   "uncertainty": "Not reported for these counts",
+   "training_data": "Pretraining of the coding agents not documented here; learned simulator fitted with bench measurements and training videos in the later cohort",
+   "conditions": "Authors built and filmed all 15 simulation-passing designs. None crossed in 44 physical tries.",
+   "comparability_group": "robobuilder-v1-initial-real-crossings",
+   "result_date": null,
+   "date_meaning": null,
+   "source_url": "https://arxiv.org/html/2611.23855v1",
+   "source_locator": "§3: Learning the simulator from the real world, Physical parameters first came from public part data",
+   "checked_at": "2026-12-09",
+   "evidence_status": "Reported by the MIT DeCoDE Lab authors; Why Humanoid? did not rerun these experiments.",
+   "limitations": "Early simulator cohort, separate from the later 67-design L1/L2 cohort. 44 tries are repeated trials, not 44 unique designs. No humanoid result.",
+   "id": "res-robobuilder-v1-initial-real-crossings",
+   "value": 0,
+   "n_evals": 15
+  },
+  {
+   "result_id": "res-robobuilder-v1-l12-failures-before",
+   "benchmark_id": "bm-robobuilder",
+   "benchmark_version": "RoboBuilder preprint v1 (2611.23855v1)",
+   "model": "Opus 5.5, Sonnet 5.5, GPT-6 Astra and GPT-6.1 Sol, pooled",
+   "model_configuration": "Learned simulator; before one failure-video-guided hardware-loop round",
+   "track": "Learned simulator: L1/L2 hardware loop, before",
+   "environment": "Real robot",
+   "embodiment": "Small modular motorized construction robots; human assembly and physical testing",
+   "task_scope": "67 physically tested simulation-passing Cross designs across levels 1 and 2",
+   "metric": "Physical failures remaining",
+   "unit": "designs",
+   "direction": "lower",
+   "uncertainty": "Not reported for these counts",
+   "training_data": "Pretraining of the coding agents not documented here; learned simulator fitted with bench measurements and training videos in the later cohort",
+   "conditions": "Same L1/L2 course for each original design and its redesign. Physical success means crossing in at least one of up to three tries. Denominator 67 derived from Table 23: 39 L1 + 28 L2; Table 12 gives failure counts.",
+   "comparability_group": "robobuilder-v1-learned-l12-failures-before",
+   "result_date": null,
+   "date_meaning": null,
+   "source_url": "https://arxiv.org/html/2611.23855v1",
+   "source_locator": "§4 hardware loop; Table 12 All row; Table 23 All row (39 + 28 tested designs); Table 13 footnote",
+   "checked_at": "2026-12-09",
+   "evidence_status": "Reported by the MIT DeCoDE Lab authors; Why Humanoid? did not rerun these experiments.",
+   "limitations": "Same-course recovery after seeing failures, not transfer to unseen designs. Separate from the initial 15-design cohort and simulated L1 Cross+Print rate. Table 13 includes one extra Sonnet Light design excluded from the pass-rate cohort; its 19 loop cases must not replace the 18 failures here.",
+   "id": "res-robobuilder-v1-l12-failures-before",
+   "value": 18,
+   "n_evals": 67
+  },
+  {
+   "result_id": "res-robobuilder-v1-l12-failures-after",
+   "benchmark_id": "bm-robobuilder",
+   "benchmark_version": "RoboBuilder preprint v1 (2611.23855v1)",
+   "model": "Opus 5.5, Sonnet 5.5, GPT-6 Astra and GPT-6.1 Sol, pooled",
+   "model_configuration": "Learned simulator; after one failure-video-guided hardware-loop round",
+   "track": "Learned simulator: L1/L2 hardware loop, after",
+   "environment": "Real robot",
+   "embodiment": "Small modular motorized construction robots; human assembly and physical testing",
+   "task_scope": "67 physically tested simulation-passing Cross designs across levels 1 and 2",
+   "metric": "Physical failures remaining",
+   "unit": "designs",
+   "direction": "lower",
+   "uncertainty": "Not reported for these counts",
+   "training_data": "Pretraining of the coding agents not documented here; learned simulator fitted with bench measurements and training videos in the later cohort",
+   "conditions": "Same L1/L2 course for each original design and its redesign. Physical success means crossing in at least one of up to three tries. Denominator 67 derived from Table 23: 39 L1 + 28 L2; Table 12 gives failure counts.",
+   "comparability_group": "robobuilder-v1-learned-l12-failures-after",
+   "result_date": null,
+   "date_meaning": null,
+   "source_url": "https://arxiv.org/html/2611.23855v1",
+   "source_locator": "§4 hardware loop; Table 12 All row; Table 23 All row (39 + 28 tested designs); Table 13 footnote",
+   "checked_at": "2026-12-09",
+   "evidence_status": "Reported by the MIT DeCoDE Lab authors; Why Humanoid? did not rerun these experiments.",
+   "limitations": "Same-course recovery after seeing failures, not transfer to unseen designs. Separate from the initial 15-design cohort and simulated L1 Cross+Print rate. Table 13 includes one extra Sonnet Light design excluded from the pass-rate cohort; its 19 loop cases must not replace the 18 failures here.",
+   "id": "res-robobuilder-v1-l12-failures-after",
+   "value": 5,
+   "n_evals": 67
   }
  ]
 }

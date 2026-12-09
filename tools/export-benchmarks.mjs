@@ -73,10 +73,17 @@ function rowsOfSnapshot(atlas) {
 
 export function addFromReceipt(atlas, receipt, { receiptName, builtAt }) {
   const values = { Benchmarks: [receipt.benchmarks_headers, ...receipt.benchmarks], 'Benchmark Results': [receipt.results_headers, ...receipt.results] };
+  // A newly linked data resource may be published in the same reviewed batch. Read its native receipt through the
+  // same normalizer; retain only the reciprocal-link fields consumed by this atlas. Existing links remain immutable.
+  if (receipt.datasets_headers) values.Datasets = [receipt.datasets_headers, ...receipt.datasets];
   const rows = (id) => normalizeTab(DATASETS_BY_ID.get(id), tabValues(values, DATASETS_BY_ID.get(id))).rows.filter((r) => r.visibility === 'customer').map((r) => r.data);
   const addCat = rows('benchmarks');
   const addRes = rows('benchmark-results');
   const prior = rowsOfSnapshot(atlas);
+  const addDatasets = receipt.datasets_headers ? rows('datasets') : [];
+  const datasetClash = addDatasets.filter((d) => prior.datasets.some((p) => p.dataset_id === d.dataset_id));
+  if (datasetClash.length) throw new Error(`already linked dataset, refused: ${datasetClash.map((d) => d.dataset_id).join(', ')}`);
+  const datasets = [...prior.datasets, ...addDatasets];
   const known = new Set([...prior.catalogue.map((b) => b.benchmark_id), ...prior.results.map((r) => r.result_id)]);
   const clash = [...addCat.map((b) => b.benchmark_id), ...addRes.map((r) => r.result_id)].filter((id) => known.has(id));
   if (clash.length) throw new Error(`already published, refused (a correction needs a full export): ${clash.join(', ')}`);
@@ -85,9 +92,9 @@ export function addFromReceipt(atlas, receipt, { receiptName, builtAt }) {
   for (const r of addRes) if (!addCat.some((b) => b.benchmark_id === r.benchmark_id) && !prior.catalogue.some((b) => b.benchmark_id === r.benchmark_id)) throw new Error(`result ${r.result_id} belongs to ${r.benchmark_id}, which is neither in this receipt nor published`);
   const catalogue = [...prior.catalogue, ...addCat];
   const results = [...prior.results, ...addRes];
-  const problems = atlasProblems(catalogue, results, prior.datasets);
+  const problems = atlasProblems(catalogue, results, datasets);
   if (problems.length) throw new Error(`atlas validation failed:\n- ${problems.join('\n- ')}`);
-  const out = buildAtlas({ catalogue, results, datasets: prior.datasets, exportedAt: atlas.snapshot.exported_at, builtAt });
+  const out = buildAtlas({ catalogue, results, datasets, exportedAt: atlas.snapshot.exported_at, builtAt });
   out.snapshot.added_by_id = [...(atlas.snapshot.added_by_id ?? []), { receipt: receiptName, benchmark_ids: addCat.map((b) => b.benchmark_id), results: addRes.length, ...(addRes.some((r) => !addCat.some((b) => b.benchmark_id === r.benchmark_id)) ? { result_ids: addRes.map((r) => r.result_id) } : {}), added_at: builtAt }];
   const snap = snapshotProblems(out);
   if (snap.length) throw new Error(`snapshot outside the allowlist:\n- ${snap.join('\n- ')}`);

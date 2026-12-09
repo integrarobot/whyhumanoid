@@ -96,6 +96,9 @@
    },
    "bm-enpire": {
     "name": "NVIDIA ENPIRE (pass@8 evaluation)"
+   },
+   "bm-robobuilder": {
+    "name": "RoboBuilder"
    }
   },
   "protocols": {
@@ -765,6 +768,14 @@
    "bm-enpire|Bounded tasks of the project evaluation": {
     "benchmark_id": "bm-enpire",
     "task": "Bounded tasks of the project evaluation"
+   },
+   "bm-robobuilder|15 designs that passed the initial simulator; 44 physical tries": {
+    "benchmark_id": "bm-robobuilder",
+    "task": "15 designs that passed the initial simulator; 44 physical tries"
+   },
+   "bm-robobuilder|67 physically tested simulation-passing Cross designs across levels 1 and 2": {
+    "benchmark_id": "bm-robobuilder",
+    "task": "67 physically tested simulation-passing Cross designs across levels 1 and 2"
    }
   }
  },
@@ -799,7 +810,8 @@
    "bm-nvidia-robolab-120": "c6903779794482ef",
    "bm-robodojo-rc-tier1": "6ea8b0ca95841f8b",
    "bm-six-easy-tasks": "ee844531fde5a56c",
-   "bm-enpire": "d7220d11eb7a7540"
+   "bm-enpire": "d7220d11eb7a7540",
+   "bm-robobuilder": "7340ea6bdc192c25"
   },
   "results": {
    "res-paw-agentic-d10-1-1": "a33f2ffcafb400d5",
@@ -3537,7 +3549,10 @@
    "res-paw-agentic-verdict-done-failure": "7f55ad013265b10b",
    "res-paw-agentic-verdict-failed-success": "e8072d94591c8725",
    "res-paw-agentic-verdict-failed-failure": "b1aa5cdb24c4681e",
-   "res-enpire-pass-at-8": "5afe484ba75a2216"
+   "res-enpire-pass-at-8": "5afe484ba75a2216",
+   "res-robobuilder-v1-initial-real-crossings": "bb7afeefdea1e76a",
+   "res-robobuilder-v1-l12-failures-before": "f8e6348abb2a92ae",
+   "res-robobuilder-v1-l12-failures-after": "4b104ff0470b099d"
   },
   "protocols": {
    "bp-enpire": "c689557b64c79eac",
@@ -5207,6 +5222,109 @@
     "2026-11-22"
    ],
    "summary": "Evaluated configuration revised: 2."
+  },
+  {
+   "event_id": "be_88f037b7606fed7c",
+   "benchmark_id": "bm-robobuilder",
+   "origin": "product_update",
+   "change_class": "coverage_expansion",
+   "batch": {
+    "id": "robobuilder-2026-12-09",
+    "detected_at": "2026-12-09T07:54:13.487Z",
+    "atlas_exported_at": "2026-12-07T06:31:05.291Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_added",
+     "ids": [
+      "bm-robobuilder"
+     ]
+    },
+    {
+     "kind": "observation_added",
+     "ids": [
+      "res-robobuilder-v1-initial-real-crossings",
+      "res-robobuilder-v1-l12-failures-after",
+      "res-robobuilder-v1-l12-failures-before"
+     ]
+    }
+   ],
+   "observations": [
+    {
+     "result_id": "res-robobuilder-v1-initial-real-crossings",
+     "protocol_id": null,
+     "configuration_id": null,
+     "measure_kind": null,
+     "fp": "bb7afeefdea1e76a",
+     "model": "Agent-designed robots, pooled initial cohort",
+     "model_configuration": "Initial simulator using public part data and estimates; no hardware-loop redesign",
+     "track": "Initial simulator: physical validation",
+     "task_scope": "15 designs that passed the initial simulator; 44 physical tries",
+     "metric": "Designs crossing the physical course",
+     "value": 0,
+     "unit": "designs",
+     "n_evals": 15,
+     "direction": "higher",
+     "comparability_group": "robobuilder-v1-initial-real-crossings",
+     "result_date": null,
+     "date_meaning": null,
+     "source_url": "https://arxiv.org/html/2611.23855v1",
+     "source_locator": "§3: Learning the simulator from the real world, Physical parameters first came from public part data"
+    },
+    {
+     "result_id": "res-robobuilder-v1-l12-failures-after",
+     "protocol_id": null,
+     "configuration_id": null,
+     "measure_kind": null,
+     "fp": "4b104ff0470b099d",
+     "model": "Opus 5.5, Sonnet 5.5, GPT-6 Astra and GPT-6.1 Sol, pooled",
+     "model_configuration": "Learned simulator; after one failure-video-guided hardware-loop round",
+     "track": "Learned simulator: L1/L2 hardware loop, after",
+     "task_scope": "67 physically tested simulation-passing Cross designs across levels 1 and 2",
+     "metric": "Physical failures remaining",
+     "value": 5,
+     "unit": "designs",
+     "n_evals": 67,
+     "direction": "lower",
+     "comparability_group": "robobuilder-v1-learned-l12-failures-after",
+     "result_date": null,
+     "date_meaning": null,
+     "source_url": "https://arxiv.org/html/2611.23855v1",
+     "source_locator": "§4 hardware loop; Table 12 All row; Table 23 All row (39 + 28 tested designs); Table 13 footnote"
+    },
+    {
+     "result_id": "res-robobuilder-v1-l12-failures-before",
+     "protocol_id": null,
+     "configuration_id": null,
+     "measure_kind": null,
+     "fp": "f8e6348abb2a92ae",
+     "model": "Opus 5.5, Sonnet 5.5, GPT-6 Astra and GPT-6.1 Sol, pooled",
+     "model_configuration": "Learned simulator; before one failure-video-guided hardware-loop round",
+     "track": "Learned simulator: L1/L2 hardware loop, before",
+     "task_scope": "67 physically tested simulation-passing Cross designs across levels 1 and 2",
+     "metric": "Physical failures remaining",
+     "value": 18,
+     "unit": "designs",
+     "n_evals": 67,
+     "direction": "lower",
+     "comparability_group": "robobuilder-v1-learned-l12-failures-before",
+     "result_date": null,
+     "date_meaning": null,
+     "source_url": "https://arxiv.org/html/2611.23855v1",
+     "source_locator": "§4 hardware loop; Table 12 All row; Table 23 All row (39 + 28 tested designs); Table 13 footnote"
+    }
+   ],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [
+    "bm-robobuilder|15 designs that passed the initial simulator; 44 physical tries",
+    "bm-robobuilder|67 physically tested simulation-passing Cross designs across levels 1 and 2"
+   ],
+   "source_publication_dates": [],
+   "summary": "Benchmark added: 1; Observations added: 3."
   }
  ]
 }

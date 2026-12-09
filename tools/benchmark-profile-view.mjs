@@ -112,7 +112,21 @@ export function profileModel(atlas, spec) {
   const order = (c) => { const r = hs?.map.get(c.key); return r?.value == null ? -Infinity : hs.first.direction === 'lower' ? -r.value : r.value; };
   const columns = [...configs.values()].sort((a, z) => order(z) - order(a));
   const used = new Set(selected.flatMap((s) => s.rows.map((r) => r.id)));
-  return { problems, bm, spec, results, headline, tasks, sections, outcomes, columns, gaps, used, featured };
+  // Stage observations stay separate: the profile does not turn a changed simulator, cohort or redesign budget into
+  // a model leaderboard. Numeric values and denominators are resolved only from the public atlas.
+  const stages = (spec.evidence_stages ?? []).map((s) => {
+    const observation = results.find((r) => r.id === s.result_ref);
+    if (!observation) p(`profile ${spec.slug}: missing stage observation ${s.result_ref}`);
+    else used.add(observation.id);
+    return { ...s, observation };
+  });
+  const data = spec.data_evidence ? JSON.parse(readFileSync(new URL('data/datasets/atlas.json', root), 'utf8')) : null;
+  const quantities = (spec.data_evidence?.metrics ?? []).map((q) => {
+    const observation = data.quantities.find((r) => r.id === q.metric_ref && r.dataset_id === spec.data_evidence.dataset_id);
+    if (!observation || !bm.related_datasets.some((d) => d.id === observation.dataset_id)) p(`profile ${spec.slug}: missing or unrelated data observation ${q.metric_ref}`);
+    return { ...q, observation };
+  });
+  return { problems, bm, spec, results, headline, tasks, sections, outcomes, columns, gaps, used, featured, stages, quantities };
 }
 
 // ---------- rendering ----------
@@ -259,19 +273,48 @@ function featuredSection(m) {
 </section>`;
 }
 
+function pairedExample(m) {
+  const e = m.spec.paired_example;
+  if (!e) return '';
+  return `<section class="bp-sec" id="paired-example" aria-labelledby="h-paired-example">
+<h2 id="h-paired-example">${esc(e.title)}</h2>
+<p>${esc(e.context)}</p>
+<div class="bp-evidence-grid">${e.views.map((v) => `<article class="bp-card"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div>
+<p><a href="${esc(e.example_url)}" rel="noopener noreferrer">Watch the official paired example</a> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Read ${esc(e.source_locator)}</a></p>
+<p class="note">${esc(e.redesign)}</p></section>`;
+}
+
+function evidenceStages(m) {
+  if (!m.stages.length) return '';
+  return `<section class="bp-sec" id="evidence-stages" aria-labelledby="h-evidence-stages"><h2 id="h-evidence-stages">Physical results under separate conditions</h2>
+<p>${esc(m.spec.stages_note)}</p>
+<div class="bp-evidence-grid">${m.stages.map(({ title, explanation, observation: r }) => `<article class="bp-card"><h3>${esc(title)}</h3><p class="bp-v">${r.value === null ? notReported : resLink(r, esc(r.value))}<span class="bp-of"> / ${esc(r.n_evals ?? 'not reported')} ${esc(r.unit)}</span></p><p><b>${esc(r.metric)}</b></p><p>${esc(explanation)}</p><p>${esc(r.conditions)}</p><p class="note">${esc(r.limitations)}</p><p class="key">${sourcesOf([r])}</p></article>`).join('')}</div></section>`;
+}
+
+function dataEvidence(m) {
+  if (!m.quantities.length) return '';
+  const s = m.spec.data_evidence;
+  return `<section class="bp-sec" id="paired-data" aria-labelledby="h-paired-data"><h2 id="h-paired-data">Paired data and release scope</h2>
+<p>${esc(s.explanation)}</p><p><a href="/datasets/#${esc(s.dataset_id)}">RoboBuilder data passport and all quantity records</a> · <a href="${esc(s.url)}" rel="noopener noreferrer">Pinned dataset release</a></p>
+<dl class="bp-points">${m.quantities.map(({ label, observation: q }) => `<div><dt>${esc(label)}</dt><dd><b>${q.value === null ? notReported : esc(Number(q.value).toLocaleString('en-GB'))} ${esc(q.unit)}</b>. ${esc(q.scope)}. <span class="bp-cite">Source: <a href="${esc(q.source_url)}" rel="noopener noreferrer">${esc(q.data_version)}</a>, ${esc(q.source_locator)}</span></dd></div>`).join('')}</dl>
+<p class="note">${esc(s.limitations)}</p></section>`;
+}
+
 export function renderBenchmarkProfile(atlas, spec) {
   const m = profileModel(atlas, spec);
   if (m.problems.length) throw new Error(`Benchmark profile ${spec.slug}: ${m.problems.join('; ')}`);
   located = atlasCore.locate(atlas);
   const { bm } = m;
-  const html = `<p class="kicker">Benchmark profile · ${esc(spec.version ?? bm.name)}<span class="badge">Free</span></p>
+  const html = `<p class="kicker">${esc(spec.label ?? 'Benchmark profile')} · ${esc(spec.version ?? bm.name)}<span class="badge">Free</span></p>
 <h1>${esc(spec.title ?? bm.name)}</h1>
-<p class="lede">${esc(spec.summary)}</p>${m.featured ? `\n${featuredSection(m)}` : ''}
+<p class="lede">${esc(spec.summary)}</p>${pairedExample(m)}${m.featured ? `\n${featuredSection(m)}` : ''}
 <p class="note">Source: <a href="${esc(bm.source_url ?? bm.url)}" rel="noopener noreferrer">${esc(bm.name)}, ${esc(host(bm.source_url ?? bm.url))}</a>. Reported results below link to their observations on the <a href="${esc(resultsOf(bm))}">results pages</a> of the Robotics Evaluation Atlas, and derived counts are labelled. Why Humanoid? did not rerun the benchmark. Checked ${esc(longDate(bm.checked_at))}.</p>
-<nav class="bp-toc" aria-label="On this page"><a href="#protocol">Protocol</a>${m.tasks.length ? '<a href="#matrix">Task by model</a>' : ''}${m.outcomes ? '<a href="#outcomes">Outcomes and failures</a>' : ''}<a href="#coverage">Coverage</a><a href="/benchmarks/#${esc(bm.id)}">In the Atlas</a></nav>
+<nav class="bp-toc" aria-label="On this page"><a href="#protocol">Protocol</a>${m.tasks.length ? '<a href="#matrix">Task by model</a>' : ''}${m.outcomes ? '<a href="#outcomes">Outcomes and failures</a>' : ''}${m.stages.length ? '<a href="#evidence-stages">Physical results</a>' : ''}${m.quantities.length ? '<a href="#paired-data">Paired data</a>' : ''}<a href="#coverage">Coverage</a><a href="/benchmarks/#${esc(bm.id)}">In the Atlas</a></nav>
 ${protocolSection(m)}
 ${matrixSection(m)}
 ${outcomesSection(m)}
+${evidenceStages(m)}
+${dataEvidence(m)}
 ${coverageSection(m)}`;
   return { html, model: m, description: `${bm.name} ${spec.version ?? ''}: protocol, task by model results and failures, from source-reported observations with their citations.`.replace(/\s+/g, ' ') };
 }
