@@ -2507,6 +2507,21 @@
         "credit": "Image: Techman Robot, TM Xplore I product animation still (2025), via SSI",
         "provenance": "ops/media/robots/techman-tm-xplore-i/PROVENANCE.md"
       }
+    },
+    "257": {
+      "recorded": {
+        "Lab": "CASBOT",
+        "Robot": "CASBOT W2"
+      },
+      "image": {
+        "src": "/assets/robots/casbot-w2/casbot-w2-full-body.webp",
+        "fallback": "/assets/robots/casbot-w2/casbot-w2-full-body.png",
+        "width": 2712,
+        "height": 3722,
+        "alt": "CASBOT W2 full-body render in three-quarter view, showing both arms and the wheeled base",
+        "credit": "Image: CASBOT, via World Robot Conference",
+        "provenance": "ops/media/robots/casbot-w2/PROVENANCE.md"
+      }
     }
   }
 }
