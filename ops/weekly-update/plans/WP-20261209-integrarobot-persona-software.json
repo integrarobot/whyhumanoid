@@ -3,9 +3,9 @@
   "plan_id": "WP-20261209-integrarobot-persona-software",
   "created_at": "2026-12-09T13:30:00Z",
   "created_by": "claude/opus-5.5 (weekly run of 2026-12-09)",
-  "note": "Phase 1 of the 2026-12-09 edition (news section only), part B of two: six Software entries for the first block (no group). That block is full (rows 2 to 91; SOFTWARE FOR UNITREE at row 92), so this plan targets rows 92 to 97 as they will be after the requested preparation: six empty cells inserted at Software A92:C97 in the list columns only, shifting A92:C162 to A98:C168 (SOFTWARE FOR UNITREE to row 98, its column headers to 99, Robotics research and industrial software to 142). Not ready for writing until the preparation receipt and the rebase on the prepared master (contract, Making space in a list). All cells are in a free tab, so there is no private payload. Companion plan: WP-20261209-integrarobot-persona.",
+  "note": "Phase 1 of the 2026-12-09 edition (news section only), part B of two: six Software entries for the first block (no group), rebased on the prepared master. Codex's preparation (receipt of 2026-12-09) inserted six empty cells at Software A92:C97 in the list columns only, shifting A92:C162 to A98:C168 and extending the native table range to A1:C168: DroneIQ (Asylon Robotics) stays at row 91, rows 92 to 97 are the empty slots of the first block, SOFTWARE FOR UNITREE is at row 98, its column headers at 99, AHEADance at 100, Robotics research and industrial software at 142 and NVIDIA Isaac GR00T Reference Humanoid at 168; the world-model list in E:F and the enrichment block H:W did not move. Claude checked the prepared master (modified 2026-12-09T14:03:29.794Z) and rebased this unwritten plan on it: the target rows 92 to 97 and every proposed value are unchanged; only the basis and this note change. All cells are in a free tab, so there is no private payload. Companion plan: WP-20261209-integrarobot-persona.",
   "basis": {
-    "workbook_modified_time": "2026-12-09T11:37:06.508Z"
+    "workbook_modified_time": "2026-12-09T14:03:29.794Z"
   },
   "editions": [
     {
