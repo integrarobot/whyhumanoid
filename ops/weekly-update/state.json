@@ -62,7 +62,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-001",
       "outcome": "planned",
-      "status": "written (Reports row 17); findings mapped in the phase-3 content PR: four checked against two retained partial excerpts of the public original read by Codex, four pending its check (vendor shares, industrial proof-of-concept outlook, UBTECH guidance, Chimelong projection)"
+      "status": "written (Reports row 17); findings mapped in the phase-3 content PR: all eight checked against the public original, read by Codex as independent source reader (full article body and metadata; not a complete HTML or PDF capture); quarterly and year-to-date shipments kept apart from annual shipments and installed base"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",

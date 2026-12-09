@@ -4,7 +4,7 @@
  "note": "Findings from the Reports tab of the Why Humanoid? workbook, reviewed one claim at a time. Checked findings were compared with the public original on the page given; only those are drawn. A figure repeated in several reports is one original estimate. Ranges across publishers show dispersion, not uncertainty. Reports are summarised and linked, never rehosted.",
  "snapshot": {
   "exported_at": "2026-12-09T14:39:09.498Z",
-  "built_at": "2026-12-09T15:08:02.959Z",
+  "built_at": "2026-12-09T15:16:17.058Z",
   "checked_on": "2026-11-24"
  },
  "vocabulary": {
@@ -134,11 +134,11 @@
   "reports_checked": 14,
   "reports_unreachable": 2,
   "findings": 202,
-  "findings_checked": 163,
-  "findings_pending": 22,
+  "findings_checked": 167,
+  "findings_pending": 18,
   "findings_unreachable": 16,
   "findings_withheld": 1,
-  "numeric_checked": 118,
+  "numeric_checked": 120,
   "original_estimates": 197,
   "repeated_estimates": 4
  },
@@ -625,10 +625,12 @@
      "publisher",
      "date",
      "original source",
-     "quarter and cumulative figures"
+     "quarter and cumulative figures",
+     "vendor shares",
+     "company guidance and projections"
     ],
-    "locator": "Article body, main paragraph; dateline and page metadata",
-    "note": "Checked against the public original by the independent reviewer; the retained local check holds two partial excerpts, not a full capture of the page. Findings not covered by those excerpts stay pending.",
+    "locator": "Article body, summary bullets and vendor paragraphs; dateline and page metadata",
+    "note": "Checked against the public original by Codex as independent source reader, through its own readback of the full article body and metadata (not a complete HTML or PDF capture; a direct download was refused). All eight findings checked; a retained local excerpt file covers two of the phrases.",
     "checked_on": "2026-12-09"
    }
   }
@@ -820,8 +822,8 @@
     "market": "quantitative",
     "work": "not_covered",
     "costs": "not_covered",
-    "adoption": "qualitative",
-    "investment": "pending",
+    "adoption": "quantitative",
+    "investment": "qualitative",
     "risks": "not_covered",
     "regions": "not_covered"
    }
@@ -11138,7 +11140,7 @@
    "limits": "An expectation without a figure; proof-of-concept deployments are not scaled operation.",
    "attribution": "Counterpoint Research",
    "estimate": null,
-   "locator": "Article body, main paragraph",
+   "locator": "Article body, closing application-trends paragraph",
    "constraint": null,
    "constraints_also": null,
    "parts": null,
@@ -11147,9 +11149,9 @@
    "points": null,
    "history": null,
    "check": {
-    "status": "pending",
-    "phrase": null,
-    "checked_on": null
+    "status": "verified",
+    "phrase": "proof-of-concept initiatives",
+    "checked_on": "2026-12-09"
    },
    "cell": {
     "row": 17,
@@ -11189,7 +11191,7 @@
    "limits": "Shares of estimated shipments, not of revenue, installations or deployments. Percentages may not add to 100% because of rounding.",
    "attribution": "Counterpoint Research",
    "estimate": null,
-   "locator": "Article body, main paragraph",
+   "locator": "Summary bullets, vendor shipment-share section and rounding note",
    "constraint": null,
    "constraints_also": null,
    "parts": null,
@@ -11198,9 +11200,9 @@
    "points": null,
    "history": null,
    "check": {
-    "status": "pending",
-    "phrase": null,
-    "checked_on": null
+    "status": "verified",
+    "phrase": "28.8% shipment share",
+    "checked_on": "2026-12-09"
    },
    "cell": {
     "row": 17,
@@ -11221,15 +11223,15 @@
    "theme": "market",
    "metric": "company_target",
    "kind": "forecast",
-   "statement": "UBTECH management raised its 2026 shipment guidance to 5,000 units; company guidance, not a Counterpoint estimate.",
-   "value": null,
+   "statement": "In its discussion of the Walker S series, Counterpoint reports that UBTECH management raised its 2026 shipment guidance to 5,000 units; this is company guidance, not Counterpoint's own market estimate.",
+   "value": 5000,
    "min": null,
    "max": null,
    "qualifier": null,
-   "unit": null,
+   "unit": "units",
    "currency": null,
-   "geography": "China",
-   "scope": "One company (UBTECH)",
+   "geography": "Not specified in the note",
+   "scope": "UBTECH; figure reported in Counterpoint's Walker S discussion; model mix and shipment destinations are not detailed",
    "denominator": null,
    "reference_year": null,
    "target_year": 2026,
@@ -11240,7 +11242,7 @@
    "limits": "A company target, not a market estimate or delivered units.",
    "attribution": "UBTECH (company guidance, as reported by Counterpoint)",
    "estimate": null,
-   "locator": "Article body, main paragraph",
+   "locator": "Article body, UBTECH paragraph, Walker S discussion",
    "constraint": null,
    "constraints_also": null,
    "parts": null,
@@ -11249,9 +11251,9 @@
    "points": null,
    "history": null,
    "check": {
-    "status": "pending",
-    "phrase": null,
-    "checked_on": null
+    "status": "verified",
+    "phrase": "shipment guidance to 5,000 units",
+    "checked_on": "2026-12-09"
    },
    "cell": {
     "row": 17,
@@ -11260,7 +11262,7 @@
     "excerpt": "UBTECH management raised its 2026 shipment guidance to 5,000 units (company guidance, not a Counterpoint estimate)"
    },
    "source_url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
-   "numeric": false,
+   "numeric": true,
    "origin": "own:counterpoint-ubtech-guidance",
    "appears_in": [
     "RPT-016"
@@ -11273,17 +11275,17 @@
    "metric": "adoption_case_scale",
    "kind": "forecast",
    "statement": "AGIBOT's Chimelong theme-park deployment is projected to reach about 1,000 units by the end of the year, as stated on the page.",
-   "value": null,
+   "value": 1000,
    "min": null,
    "max": null,
-   "qualifier": null,
-   "unit": null,
+   "qualifier": "about",
+   "unit": "units",
    "currency": null,
-   "geography": "China",
+   "geography": "Not specified in the note",
    "scope": "One deployment (AGIBOT at Chimelong)",
    "denominator": null,
    "reference_year": null,
-   "target_year": null,
+   "target_year": 2026,
    "scenario": null,
    "stage": null,
    "sample": null,
@@ -11291,7 +11293,7 @@
    "limits": "A projection, not units in operation.",
    "attribution": "Counterpoint Research",
    "estimate": null,
-   "locator": "Article body, main paragraph",
+   "locator": "Article body, AGIBOT paragraph, Chimelong projection",
    "constraint": null,
    "constraints_also": null,
    "parts": null,
@@ -11300,9 +11302,9 @@
    "points": null,
    "history": null,
    "check": {
-    "status": "pending",
-    "phrase": null,
-    "checked_on": null
+    "status": "verified",
+    "phrase": "~1,000 units",
+    "checked_on": "2026-12-09"
    },
    "cell": {
     "row": 17,
@@ -11311,7 +11313,7 @@
     "excerpt": "AGIBOT's Chimelong theme-park deployment projected to reach about 1,000 units by year-end (as stated on the page)"
    },
    "source_url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service",
-   "numeric": false,
+   "numeric": true,
    "origin": "own:counterpoint-chimelong-projection",
    "appears_in": [
     "RPT-016"

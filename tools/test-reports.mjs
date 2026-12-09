@@ -34,7 +34,7 @@ test('the committed snapshot is the build of the committed mapping and passes th
   assert.deepEqual(problemsOf(mapping), []);
   const rebuilt = buildAtlas({ rows: reportRows(masterFrom(mapping)), mapping, exportedAt: atlas.snapshot.exported_at, builtAt: atlas.snapshot.built_at });
   assert.deepEqual(rebuilt.findings, atlas.findings);
-  assert.equal(atlas.reports.length, 15);
+  assert.equal(atlas.reports.length, 16);
   assert.equal(atlas.counts.findings, atlas.findings.length);
   assert.equal(atlas.counts.findings_checked, atlas.findings.filter((f) => f.check.status === 'verified').length);
 });
@@ -75,6 +75,38 @@ test('checks: a checked finding quotes at most 30 words with a locator; an unrea
     assert.ok(x.locator && x.check.phrase.split(/\s+/).length <= 30, x.id);
     assert.ok(atlas.reports.find((r) => r.id === x.report).check.status === 'verified', x.id);
   }
+});
+
+test('Counterpoint Q3 2026: quarterly and year-to-date shipments stay off the annual and installed-base axes, caveats kept', () => {
+  const q3 = byId.get('counterpoint-q3-2026-shipments');
+  const ytd = byId.get('counterpoint-2026-cumulative-shipments');
+  for (const f of [q3, ytd]) {
+    assert.equal(f.metric, 'shipments_period');
+    assert.equal(f.check.status, 'verified');
+    assert.equal(f.target_year, null, f.id);
+    for (const chart of ['chart-shipments', 'chart-installed']) assert.ok(!marks(chart).includes(f.id), `${f.id} in ${chart}`);
+  }
+  assert.equal(METRICS.shipments_period.chart, undefined);
+  assert.deepEqual([q3.value, ytd.value], [16000, 38000]);
+  assert.match(q3.limits, /not an annual total/);
+  assert.match(ytd.limits, /not a full-year total/);
+  // No Counterpoint figure reaches the annual shipments or installed-base series, here or in the evolution chart's metric.
+  assert.ok(!atlas.findings.some((f) => f.report === 'RPT-016' && ['shipments_annual', 'installed_base'].includes(f.metric)));
+  // Company guidance and a projection stay labelled as such; shares keep their denominator and rounding caveat.
+  const ubtech = byId.get('counterpoint-ubtech-guidance');
+  assert.equal(ubtech.kind, 'forecast');
+  assert.match(ubtech.statement, /company guidance, not Counterpoint's own market estimate/);
+  assert.equal(ubtech.geography, 'Not specified in the note');
+  const chimelong = byId.get('counterpoint-chimelong-projection');
+  assert.equal(chimelong.kind, 'forecast');
+  assert.match(chimelong.limits, /A projection, not units in operation/);
+  assert.equal(chimelong.geography, 'Not specified in the note');
+  const shares = byId.get('counterpoint-vendor-shares');
+  assert.match(shares.denominator, /Q3 2026/);
+  assert.match(shares.limits, /rounding/);
+  assert.ok(!/other vendors|others held/i.test(shares.statement));
+  assert.equal(atlas.findings.filter((f) => f.report === 'RPT-016').length, 8);
+  assert.ok(atlas.findings.filter((f) => f.report === 'RPT-016').every((f) => f.check.status === 'verified'));
 });
 
 test('stocks and flows, revenue and wider measures: each in its own chart and unit', () => {
