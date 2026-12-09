@@ -10,6 +10,8 @@
 // - parts are stacked only when they add up exactly to the stated total; otherwise they are listed as reported;
 // - aggregates, provider claims and training mixtures are set apart and out of the default view; nothing is summed.
 
+import { readProfileSpecs, benchmarkProfilePath } from './benchmark-profile-view.mjs';
+const profileLinks = new Map(readProfileSpecs().map((p) => [p.benchmark_id, benchmarkProfilePath(p.slug)]));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const ext = (u, label) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(label ?? host(u))}</a>`;
@@ -66,7 +68,7 @@ const lineageText = (atlas, r) => {
   return `${parts.join('<br>') || '<span class="na">No verified link recorded</span>'}<br><small class="dim">Lineage is incomplete: an empty entry does not mean there is no overlap with other resources.</small>`;
 };
 const benchText = (r) => (r.related_benchmarks.length
-  ? `${r.related_benchmarks.map((b) => `<a href="/benchmarks/#${esc(b.id)}">${esc(b.name ?? b.id)}</a>`).join(', ')}<br><small class="dim">An associated evaluation resource, not a claim that the data trains for it.</small>`
+  ? `${r.related_benchmarks.map((b) => `<a href="${esc(profileLinks.get(b.id) ?? `/benchmarks/#${b.id}`)}">${esc(b.name ?? b.id)}</a>`).join(', ')}<br><small class="dim">An associated evaluation resource, not a claim that the data trains for it.</small>`
   : '<span class="na">None linked</span>');
 const licenceText = (r) => `${esc(r.license_note ?? 'Not recorded')}<br><small class="dim">${r.licence_stated ? 'Data terms named in the source summary; check the original terms.' : 'Data licence not established.'}</small>`;
 const accessText = (atlas, r) => (r.access_status ? esc(atlas.vocabulary.access[r.access_status] ?? human(r.access_status)) : '<span class="na">Not established</span>');

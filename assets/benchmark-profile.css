@@ -7,7 +7,7 @@
 .bp-sec h3{font:600 15px/1.4 var(--f-sans);margin:24px 0 8px;color:var(--bone)}
 .bp-sim{border-left:2px solid var(--warn);padding:8px 14px;background:color-mix(in srgb,var(--warn) 7%,transparent)}
 .bp-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:16px 0}
-.bp-points div{border:1px solid var(--line);padding:12px 14px;background:var(--ink-1)}
+.bp-points div{border:1px solid var(--line);padding:12px 14px;background:var(--ink-1);min-width:0;overflow-wrap:anywhere}
 .bp-points dt{font:var(--fs-label,12px)/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin:0 0 6px}
 .bp-points dd{margin:0;color:var(--bone)}
 .bp-cite{display:block;margin-top:6px;font-size:13px;color:var(--bone-3)}
@@ -52,6 +52,10 @@
 .bp-src .bp-s{display:block;margin:0}
 .bp-src .bp-s small{display:block!important;margin:0}
 .bp-switch[hidden]{display:none}
+.bp-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.bp-evidence-grid .bp-card{min-width:0;overflow-wrap:anywhere}
+.bp-evidence-grid h3{margin-top:0}
+.bp-evidence-grid .bp-card p+p{margin-top:10px}
 
 /* Keep every result column in the profile scrollers, including on narrow screens. */
 .bp-table th:nth-child(4),.bp-table td:nth-child(4){display:table-cell}

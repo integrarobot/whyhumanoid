@@ -78,6 +78,133 @@
           { "score_group": "robocolosseum-g1-ft-2026-12-02-hang-keys-v1-progress", "success_group": "robocolosseum-g1-ft-2026-12-02-hang-keys-v1-success" }
         ]
       }
+    },
+    {
+      "benchmark_id": "bm-robobuilder",
+      "slug": "robobuilder",
+      "title": "RoboBuilder: does the simulated robot work in reality?",
+      "label": "Robot co-design · Sim-to-real",
+      "version": "Preprint v1",
+      "reviewed_at": "2026-12-09",
+      "entry_label": "RoboBuilder: robot co-design and physical validation",
+      "summary": "Coding agents design a small robot's hardware and control program. Humans build it and test it on a physical obstacle course. The useful question is whether the same design and program work outside simulation, and what changes after a real failure.",
+      "paired_example": {
+        "title": "The same original design: Bumps L2",
+        "context": "Figure 3 follows Opus 5.5's original spoked-wheel robot on the Bumps level-2 course. Compare that original robot with its own simulated run before looking at the later redesign. The pinned real-attempt record links to simulation run 022 through paired_sim_id; both official video pages below refer to that original design.",
+        "views": [
+          {
+            "label": "Original design in simulation",
+            "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1/runs/opus-5.5/cross/bumps_L2/sims/022/overview.mp4",
+            "link_label": "Watch the original simulation (run 022)",
+            "text": "The spoked wheels clear the ridge. The simulated pass predicts that this design and its timed motor program can cross."
+          },
+          {
+            "label": "Same design in the physical test",
+            "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1/real/benchmark/L2/bumps/opus-5.5/try_0.mp4",
+            "link_label": "Watch the same design in reality (try 0)",
+            "text": "The wheels spin at the ridge and the robot stalls. A simulated pass did not establish enough real grip."
+          }
+        ],
+        "example_url": "https://ghadinehme.com/robobuilder.github.io/#loop",
+        "example_label": "See the later failure-and-redesign sequence",
+        "source_url": "https://arxiv.org/html/2611.23855v1#S2.F3",
+        "source_locator": "Figure 3, Bumps L2 (Opus 5.5)",
+        "redesign": "After seeing the physical failure, the agent corrects the friction model and replaces the mechanism with worm-driven whegs. That redesigned robot crosses in the physical retest. It is a new design on the same course; its successful video is not the physical counterpart of the original simulated pass. Open the official hardware-loop example and select Opus / bumps L2."
+      },
+      "protocol": {
+        "embodiment": "Small modular construction robots with motors and optional printed parts",
+        "run_dates": "Individual physical run dates are not established in the selected preprint sections. The review date is not a test date.",
+        "points": [
+          {
+            "label": "What the agent designs",
+            "text": "The agent chooses the construction parts, geometry and mechanism, then writes open-loop timed motor-speed commands. Ten obstacle courses have three levels. A human team assembles, repairs, resets and films the real robots.",
+            "source_locator": "§3, RoboBuilder-Bench and physical evaluation"
+          },
+          {
+            "label": "Simulation protocol",
+            "text": "Cross searches for a design that clears a course. Cross+Print can add a custom printed part after a failed Cross run. Light and Fast optimize a passing design; these optimisations were outside the ordinary physical evaluation. Table 13 notes one filmed Sonnet Light design, excluded from its pass-rate cohort. All-in-one instead asks one robot to cross every level-1 obstacle, with course-specific programs. These tracks must stay separate.",
+            "source_locator": "§3, tasks, simulator verdict and physical evaluation; Table 13 footnote"
+          },
+          {
+            "label": "Physical validation",
+            "text": "Humans build simulation-passing Cross designs and run the unchanged control program on the corresponding real course. A design passes physically if at least one of up to three tries crosses. Repeated tries are not separate robot designs.",
+            "source_locator": "§3, physical evaluation; §4, Real pass rate"
+          },
+          {
+            "label": "Two simulator conditions",
+            "text": "The early simulator used public part data and estimates. The later learned simulator incorporates bench measurements and video-based corrections. Their physical test cohorts are different; do not treat them as one controlled before-and-after experiment.",
+            "source_locator": "§3, Learning the simulator from the real world"
+          },
+          {
+            "label": "Failure-video loop",
+            "text": "For a failed level-1 or level-2 robot, a fresh agent session receives physical failure video and the paired simulation. It can correct the simulator under the protocol's limits and redesign the robot. Humans then build and retest it on that same course. This measures recovery after seeing a failure, not generalization to new designs or unseen courses.",
+            "source_locator": "§3, hardware loop; §4; Appendix D.3"
+          },
+          {
+            "label": "Read the scope",
+            "text": "Level-1 Cross+Print task success is a simulated measure, distinct from physical crossing and remaining failures. These small construction robots do not establish humanoid capability, industrial reliability, safety approval or operating availability.",
+            "source_locator": "§4; Table 2; limitations"
+          }
+        ]
+      },
+      "stages_note": "Read each count with its population and conditions. The initial simulator cohort is separate from the learned-simulator population. Only the two later stages follow the same level-1/level-2 courses through a redesign round; there is no cross-cohort ranking.",
+      "evidence_stages": [
+        {
+          "title": "Initial simulator: physical crossings",
+          "result_ref": "res-robobuilder-v1-initial-real-crossings",
+          "explanation": "All designs had passed the early simulator, but none crossed physically. This is the initial validation cohort, before the later learned-simulator evaluation."
+        },
+        {
+          "title": "Learned simulator: failures before redesign",
+          "result_ref": "res-robobuilder-v1-l12-failures-before",
+          "explanation": "Physical failures among the later population of simulation-passing designs on levels 1 and 2, before failure-video feedback."
+        },
+        {
+          "title": "Same courses: failures after one redesign round",
+          "result_ref": "res-robobuilder-v1-l12-failures-after",
+          "explanation": "Failures remaining after the agents see the failures, redesign and return to the same courses. A smaller failure count here measures same-course recovery."
+        }
+      ],
+      "data_evidence": {
+        "dataset_id": "ds-robobuilder",
+        "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1",
+        "explanation": "The release contains construction designs, motor programs, simulation results and videos of physical attempts. The real_videos table links each try to its simulation through paired_sim_id. The used_in field distinguishes benchmark runs, hardware-loop redesigns, first builds and All-in-one runs where applicable. These are related tables, not disjoint datasets.",
+        "metrics": [
+          {
+            "label": "Paper v1: simulations",
+            "metric_ref": "dm-robobuilder-paper-simulations"
+          },
+          {
+            "label": "Paper v1: distinct designs",
+            "metric_ref": "dm-robobuilder-paper-designs"
+          },
+          {
+            "label": "Paper v1: real videos",
+            "metric_ref": "dm-robobuilder-paper-videos"
+          },
+          {
+            "label": "Pinned release: simulations table",
+            "metric_ref": "dm-robobuilder-release-simulations"
+          },
+          {
+            "label": "Pinned release: robots table",
+            "metric_ref": "dm-robobuilder-release-robots"
+          },
+          {
+            "label": "Pinned release: final designs table",
+            "metric_ref": "dm-robobuilder-release-final-designs"
+          },
+          {
+            "label": "Pinned release: physical-attempt table",
+            "metric_ref": "dm-robobuilder-release-real-attempts"
+          },
+          {
+            "label": "Pinned card introduction: unresolved video claim",
+            "metric_ref": "dm-robobuilder-card-introduction-videos"
+          }
+        ],
+        "limitations": "Paper counts describe the authors' experiment scope; released table rows describe the pinned Hugging Face version. Its introduction and Contents also disagree. No reconciliation is established here. An attempt row is not a verified unique video, a unique robot or an operating-hour measure. Do not sum overlapping tables or infer operating hours from human assembly and testing time. Dataset licence: CC BY 4.0; code: MIT. We link the official paired example instead of copying its media."
+      }
     }
   ]
 }

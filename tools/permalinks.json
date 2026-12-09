@@ -8973,7 +8973,9 @@
     "/benchmarks/results/robodojo-rc-tier1/",
     "/benchmarks/results/six-easy-tasks/",
     "/benchmarks/configurations/",
-    "/benchmarks/results/enpire/"
+    "/benchmarks/results/enpire/",
+    "/benchmarks/robobuilder/",
+    "/benchmarks/results/robobuilder/"
   ],
   "safety": [
     "/deployments/safety/",

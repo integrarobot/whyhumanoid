@@ -123,11 +123,12 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed snapshot covers 30 resources (27, the WH-EVAL3 pilot and the AGENTIC3 batch added by id), including one awaiting results, and preserves the original 34 values', () => {
+test('the committed snapshot covers 31 resources (including the RoboBuilder batch), with one awaiting results, and preserves the original 34 values', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(atlas), []);
   const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [30, 29, 2736, 1]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [31, 30, 2739, 1]);
+  assert.deepEqual(atlas.results.filter((r) => r.benchmark_id === 'bm-robobuilder').map((r) => [r.value, r.n_evals, r.unit]), [[0, 15, 'designs'], [18, 67, 'designs'], [5, 67, 'designs']]);
   // The AGENTIC3 batch (added by id on 2026-12-08 from the native read-back): ENPIRE and four pooled PAW verdict counts.
   const agentic = (r) => r.benchmark_id === 'bm-enpire' || r.id.startsWith('res-paw-agentic-verdict-');
   assert.deepEqual(atlas.results.filter(agentic).map((r) => [r.id, r.value, r.n_evals, r.checked_at]), [['res-paw-agentic-verdict-done-success', 1691, 3787, '2026-12-08'], ['res-paw-agentic-verdict-done-failure', 226, 3787, '2026-12-08'], ['res-paw-agentic-verdict-failed-success', 22, 3787, '2026-12-08'], ['res-paw-agentic-verdict-failed-failure', 1848, 3787, '2026-12-08'], ['res-enpire-pass-at-8', 99, null, '2026-12-08']]);
@@ -143,7 +144,7 @@ test('the committed snapshot covers 30 resources (27, the WH-EVAL3 pilot and the
   assert.ok(paw.filter((r) => !/Overall/.test(r.track)).every((r) => r.n_evals === null));
   assert.deepEqual([piq.filter((r) => r.benchmark_version === 'Original').length, piq.filter((r) => r.benchmark_version === 'Verified').length], [8, 2]);
   for (const g of new Set(piq.map((r) => r.comparability_group))) assert.equal(new Set(piq.filter((r) => r.comparability_group === g).map((r) => r.benchmark_version)).size, 1, `${g} mixes variants`);
-  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks', 'Kendall tau-a x100', 'MAE x100 on 1-5 reward scale', 'points (0-100)', 'episodes', 'USD/episode', 'min/episode', 's/episode']);
+  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks', 'Kendall tau-a x100', 'MAE x100 on 1-5 reward scale', 'points (0-100)', 'episodes', 'USD/episode', 'min/episode', 's/episode', 'designs']);
   for (const r of atlas.results) {
     assert.ok(nativeUnits.has(r.unit), `${r.id}: reviewed source-native unit`);
     assert.equal(typeof r.value, 'number', `${r.id}: a transcribed numerical observation`);
@@ -151,7 +152,7 @@ test('the committed snapshot covers 30 resources (27, the WH-EVAL3 pilot and the
     if (r.unit.startsWith('fraction') || r.unit === 'score [0,1]') assert.ok(r.value >= 0 && r.value <= 1, `${r.id}: native fraction is not converted to percent`);
   }
   const pilot = ['bm-robodojo-rc-tier1', 'bm-six-easy-tasks'];
-  const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq', 'bm-nvidia-robolab-120', 'bm-enpire', ...pilot].includes(id));
+  const newResources = ids.filter((id) => !['bm-paw', 'bm-physics-iq', 'bm-nvidia-robolab-120', 'bm-enpire', 'bm-robobuilder', ...pilot].includes(id));
   assert.equal(newResources.length, 24);
   for (const id of newResources) {
     assert.ok(atlas.benchmarks.find((b) => b.id === id).observations > 0, `${id}: pending resource now has numerical results`);
@@ -161,9 +162,11 @@ test('the committed snapshot covers 30 resources (27, the WH-EVAL3 pilot and the
   const pilotRows = atlas.results.filter((r) => pilot.includes(r.benchmark_id));
   assert.equal(pilotRows.length, 14);
   assert.ok(pilotRows.every((r) => r.checked_at === '2026-12-07'));
-  assert.equal(new Set(atlas.results.filter((r) => !pilot.includes(r.benchmark_id) && !agentic(r)).map((r) => r.comparability_group)).size, 430);
-  assert.equal(new Set(atlas.results.filter((r) => !agentic(r)).map((r) => r.comparability_group)).size, 437);
-  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 442, 'each AGENTIC3 row has its own group');
+  const prior = atlas.results.filter((r) => r.benchmark_id !== 'bm-robobuilder');
+  assert.equal(new Set(prior.filter((r) => !pilot.includes(r.benchmark_id) && !agentic(r)).map((r) => r.comparability_group)).size, 430);
+  assert.equal(new Set(prior.filter((r) => !agentic(r)).map((r) => r.comparability_group)).size, 437);
+  assert.equal(new Set(prior.map((r) => r.comparability_group)).size, 442, 'each AGENTIC3 row retains its own group');
+  assert.equal(new Set(atlas.results.map((r) => r.comparability_group)).size, 445, 'three distinct RoboBuilder conditions added without merging earlier groups');
   const originalValues = {
   "res-paw-agentic-d10-1-1": 65,
   "res-paw-agentic-d10-1-2": 73,

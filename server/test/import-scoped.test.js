@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids\]/);
+  assert.match(wf, /options: \[all, datasets, benchmarks-datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
@@ -1101,6 +1101,38 @@ test('Other Robots scoped import preserves Components absent from the source and
 
 // Datasets must be imported with their metrics, with all unrelated state preserved.
 const dataScope = ['datasets', 'dataset-metrics'];
+
+test('a new benchmark and reciprocal dataset can be imported atomically; dry run and invalid half-scopes write nothing', async () => {
+  const db = createTestDb();
+  assert.equal((await runImport(db, benchmarkBase(), T0, { relationsConfig: config })).ok, true);
+  const values = benchmarkBase();
+  const append = (id, changes) => {
+    const s = DATASETS_BY_ID.get(id);
+    values[s.tab].push(values[s.tab][1].map((v, i) => s.fields[i] in changes ? changes[s.fields[i]] : v));
+  };
+  append('benchmarks', { benchmark_id: 'bm-example-13', name: 'New paired evaluation', related_dataset_ids: 'ds-example-13' });
+  append('benchmark-results', { result_id: 'res-example-13', benchmark_id: 'bm-example-13', comparability_group: 'example-new-paired' });
+  append('datasets', { dataset_id: 'ds-example-13', name: 'New paired data', related_benchmark_ids: 'bm-example-13' });
+  append('dataset-metrics', { metric_id: 'dm-example-13', dataset_id: 'ds-example-13', comparison_group: 'example-new-data' });
+  const before = await allTables(db);
+  for (const datasets of [BENCHMARK_DATASETS, dataScope]) {
+    assert.equal((await runScopedImport(db, values, T0 + 60, { datasets, dryRun: true })).ok, false, 'new reciprocal links cannot be published one half at a time');
+  }
+  const options = { datasets: [...BENCHMARK_DATASETS, ...dataScope], benchmarkIds: ['bm-example-13'] };
+  const dry = await runScopedImport(db, values, T0 + 60, { ...options, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(await allTables(db), before);
+  for (const id of options.datasets) assert.deepEqual(dry.changes[id], { added: 1, changed: 0, removed: 0, unchanged: 12 }, id);
+  const applied = await runScopedImport(db, values, T0 + 60, options);
+  assert.equal(applied.ok, true, applied.error);
+  assert.deepEqual(applied.changes, dry.changes);
+  assert.equal(applied.relations, null);
+  for (const old of before.premium_rows) {
+    // The full unchanged-state checks above cover the dry run; existing row bytes remain identical after apply.
+    const now = await db.prepare('SELECT data FROM premium_rows WHERE dataset = ? AND row_id = ?').bind(old.dataset, old.row_id).first();
+    assert.equal(now?.data, old.data);
+  }
+});
 const dataTabs = (values) => Object.fromEntries(dataScope.map((id) => {
   const s = DATASETS_BY_ID.get(id); return [s.tab, values[s.tab]];
 }));

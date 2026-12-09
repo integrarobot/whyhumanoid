@@ -11,9 +11,9 @@ on:
         default: test
         required: true
       scope:
-        description: 'all = full import of every tab; datasets = Datasets and Dataset Metrics together, validating links against stored benchmarks and preserving every other table; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-other-robots = the Software directory and the legacy Other Robots directory together, nothing else; software-benchmarks = Software, Benchmarks and Benchmark Results in one import; newsletter-catalogue = Humanoids, Software, the legacy Other Robots directory and the Deployments graph tabs together, leaving Components and all other categories untouched; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); deployment-scope = only the optional Deployment Scope tab (validated against the Deployments rows D1 serves; ops/deployments/scope-contract.md); humanoids-ids = only the Humanoids rows named in humanoid_ids, replaced in place from the workbook (required; no row added, removed or given a new id; every other row, search document, graph and identity kept); the scoped ones write only what changed'
+        description: 'all = full import of every tab; datasets = Datasets and Dataset Metrics together, validating links against stored benchmarks and preserving every other table; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; benchmarks-datasets = those two tabs plus Datasets and Dataset Metrics atomically, for new reciprocal links; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-other-robots = the Software directory and the legacy Other Robots directory together, nothing else; software-benchmarks = Software, Benchmarks and Benchmark Results in one import; newsletter-catalogue = Humanoids, Software, the legacy Other Robots directory and the Deployments graph tabs together, leaving Components and all other categories untouched; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); deployment-scope = only the optional Deployment Scope tab (validated against the Deployments rows D1 serves; ops/deployments/scope-contract.md); humanoids-ids = only the Humanoids rows named in humanoid_ids, replaced in place from the workbook (required; no row added, removed or given a new id; every other row, search document, graph and identity kept); the scoped ones write only what changed'
         type: choice
-        options: [all, datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids]
+        options: [all, datasets, benchmarks-datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids]
         default: all
         required: true
       operation:
@@ -43,7 +43,7 @@ on:
         type: string
         default: ''
       benchmark_ids:
-        description: 'benchmarks or software-benchmarks only, optional: Benchmark IDs to take from the workbook with all their results, comma-separated (bm-example,bm-other); every other benchmark and result stays as D1 holds it'
+        description: 'benchmarks, benchmarks-datasets or software-benchmarks only, optional: Benchmark IDs to take from the workbook with all their results, comma-separated (bm-example,bm-other); every other benchmark and result stays as D1 holds it. benchmarks-datasets also imports Datasets and Dataset Metrics atomically for new reciprocal links.'
         type: string
         default: ''
   # Nightly production import (03:17 UTC): switched on once Google accepts the production identity
@@ -114,6 +114,7 @@ jobs:
           case "$SCOPE" in
             all) datasets= ;;
             datasets) datasets='["datasets", "dataset-metrics"]' ;;
+            benchmarks-datasets) datasets='["benchmarks", "benchmark-results", "datasets", "dataset-metrics"]' ;;
             deployments) datasets='["deployments", "entities", "evidence-links"]' ;;
             stocks) datasets='["stocks"]' ;;
             stocks-humanoids) datasets='["stocks", "humanoids"]' ;;
@@ -153,8 +154,8 @@ jobs:
           # Benchmark ids: optional for benchmarks and software-benchmarks, refused by every other scope.
           if [ -n "$BENCHMARK_IDS" ]; then
             case "$SCOPE" in
-              benchmarks|software-benchmarks) ;;
-              *) echo "benchmark_ids are only for benchmarks or software-benchmarks; nothing was imported"; exit 1 ;;
+              benchmarks|benchmarks-datasets|software-benchmarks) ;;
+              *) echo "benchmark_ids are only for benchmarks, benchmarks-datasets or software-benchmarks; nothing was imported"; exit 1 ;;
             esac
             bids=$(printf '%s' "$BENCHMARK_IDS" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
             echo "$bids" | jq -e 'length > 0 and length <= 50 and all(test("^bm-[a-z0-9]+(-[a-z0-9]+)*$")) and (unique | length) == length' > /dev/null \

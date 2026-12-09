@@ -9,6 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { JSDOM } from 'jsdom';
 import { benchmarkProfilePath, configKey, profileModel, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
+import { addFromReceipt } from './export-benchmarks.mjs';
 
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -16,13 +17,75 @@ const atlas = JSON.parse(file('data/benchmarks/atlas.json'));
 const atlasCore = createRequire(import.meta.url)('../assets/atlas-core.js');
 const located = atlasCore.locate(atlas);
 const specs = readProfileSpecs();
+const robo = specs.find((s) => s.benchmark_id === 'bm-robobuilder');
 const aa = specs.find((s) => s.benchmark_id === 'bm-aa-robotics-sim');
 const PATH = '/benchmarks/aa-robotics-sim/';
 const G1_PATH = '/benchmarks/robocolosseum/';
 const page = () => new JSDOM(file('benchmarks/aa-robotics-sim/index.html')).window.document;
 
+test('RoboBuilder separates physical cohorts, cites the same-design pair and resolves data quantities by version', () => {
+  const m = profileModel(atlas, robo);
+  assert.deepEqual(m.problems, []);
+  assert.equal(m.used.size, 3);
+  assert.deepEqual(m.stages.map((s) => [s.observation.value, s.observation.n_evals, s.observation.unit]), [[0, 15, 'designs'], [18, 67, 'designs'], [5, 67, 'designs']]);
+  assert.equal(new Set(m.stages.map((s) => s.observation.comparability_group)).size, 3);
+  const d = new JSDOM(file('benchmarks/robobuilder/index.html')).window.document;
+  assert.match(d.querySelector('.kicker').textContent, /Robot co-design · Sim-to-real/);
+  assert.ok(d.getElementById('paired-example').compareDocumentPosition(d.getElementById('protocol')) & 4);
+  assert.equal(d.querySelectorAll('#paired-example .bp-card').length, 2);
+  assert.match(d.getElementById('paired-example').textContent, /same.*design|Same design/i);
+  assert.match(d.getElementById('paired-example').textContent, /new design on the same course/);
+  assert.ok(d.querySelector('#paired-example a[href="https://ghadinehme.com/robobuilder.github.io/#loop"]'));
+  const pairLinks = [...d.querySelectorAll('#paired-example .bp-card a')];
+  assert.equal(pairLinks.length, 2);
+  assert.match(pairLinks[0].href, /55b80cf4a125ba760c37f1a4894f7ce37fb64ce1\/runs\/opus-5.5\/cross\/bumps_L2\/sims\/022\/overview.mp4$/);
+  assert.match(pairLinks[1].href, /55b80cf4a125ba760c37f1a4894f7ce37fb64ce1\/real\/benchmark\/L2\/bumps\/opus-5.5\/try_0.mp4$/);
+  assert.equal(d.querySelectorAll('video, iframe').length, 0, 'media linked, never copied or embedded');
+  assert.deepEqual([...d.querySelectorAll('#evidence-stages a[data-res]')].map((a) => a.textContent), ['0', '18', '5']);
+  assert.match(d.getElementById('paired-data').textContent, /16,427 simulations/);
+  assert.match(d.getElementById('paired-data').textContent, /16,850 simulation rows/);
+  assert.match(d.getElementById('paired-data').textContent, /461 videos/);
+  assert.match(d.getElementById('paired-data').textContent, /417 physical-try rows/);
+  assert.match(d.getElementById('paired-data').textContent, /416 videos/);
+  assert.match(d.body.textContent, /same-course recovery|Same-course recovery/);
+  assert.match(d.body.textContent, /not generalization/);
+  assert.match(d.getElementById('protocol').textContent, /one filmed Sonnet Light design, excluded/);
+  assert.equal(m.quantities.length, 8);
+  assert.equal(m.quantities.filter((q) => q.observation.release_status === 'paper_scope').length, 3);
+  assert.ok(d.querySelector('a[href="/datasets/#ds-robobuilder"]'));
+  for (const path of ['datasets/index.html', 'simulators/index.html', 'benchmarks/index.html']) {
+    assert.ok(new JSDOM(file(path)).window.document.querySelector('a[href="/benchmarks/robobuilder/"]'), path);
+  }
+});
+
+test('stage references cannot cross benchmarks; an unknown observation stays distinct from observed zero', () => {
+  const broken = structuredClone(robo);
+  broken.evidence_stages[0].result_ref = atlas.results.find((r) => r.benchmark_id !== robo.benchmark_id).id;
+  assert.throws(() => renderBenchmarkProfile(atlas, broken), /missing stage observation/);
+  broken.evidence_stages = robo.evidence_stages;
+  broken.data_evidence = { ...robo.data_evidence, dataset_id: 'ds-droid' };
+  assert.throws(() => renderBenchmarkProfile(atlas, broken), /missing or unrelated data observation/);
+  const absent = structuredClone(atlas);
+  absent.results.find((r) => r.id === robo.evidence_stages[0].result_ref).value = null;
+  const d = new JSDOM(renderBenchmarkProfile(absent, robo).html).window.document;
+  assert.match(d.querySelector('#evidence-stages .bp-v').textContent, /Not reported/);
+});
+
+test('by-id publication can introduce a reciprocal dataset link without changing prior observations', () => {
+  const receipt = JSON.parse(file('ops/benchmarks/robobuilder/2026-12-09-native-readback.json'));
+  const prior = structuredClone(atlas);
+  prior.benchmarks = prior.benchmarks.filter((b) => b.id !== robo.benchmark_id);
+  prior.results = prior.results.filter((r) => r.benchmark_id !== robo.benchmark_id);
+  const out = addFromReceipt(prior, receipt, { receiptName: 'fixture.json', builtAt: '2026-12-09T00:00:00Z' });
+  assert.deepEqual(out.results.filter((r) => r.benchmark_id !== robo.benchmark_id), prior.results);
+  assert.equal(out.benchmarks.find((b) => b.id === robo.benchmark_id).related_datasets[0].id, 'ds-robobuilder');
+  const oneWay = structuredClone(receipt);
+  oneWay.datasets[0][oneWay.datasets_headers.indexOf('RELATED_BENCHMARK_IDS')] = '';
+  assert.throws(() => addFromReceipt(prior, oneWay, { receiptName: 'fixture.json', builtAt: '2026-12-09T00:00:00Z' }), /link|related|Datasets/i);
+});
+
 test('the profile spec selects observations and holds no result values', () => {
-  assert.equal(specs.length, 2);
+  assert.equal(specs.length, 3);
   assert.equal(benchmarkProfilePath(aa.slug), PATH);
   const walk = (v, at) => {
     if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${at}[${i}]`));
@@ -112,14 +175,14 @@ test('the generated page: every number is an Atlas observation of the right grou
 test('integration: the Atlas links the profile, the sitemap and the registry list it, nothing else changed in the Atlas', () => {
   const atlasPage = new JSDOM(file('benchmarks/index.html')).window.document;
   const links = [...atlasPage.querySelectorAll('a.bp-link')];
-  assert.deepEqual(links.map((a) => a.getAttribute('href')).sort(), [PATH, G1_PATH]);
+  assert.deepEqual(links.map((a) => a.getAttribute('href')).sort(), [PATH, G1_PATH, '/benchmarks/robobuilder/'].sort());
   assert.equal(atlasPage.querySelector('#bm-aa-robotics-sim .bp-link').getAttribute('href'), PATH);
   assert.equal(atlasPage.querySelector('#bm-robocolosseum .bp-link').getAttribute('href'), G1_PATH);
   assert.equal(atlasPage.querySelector('.bp-featured-link').getAttribute('href'), G1_PATH);
   assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${PATH}</loc>`));
   // The registry holds the profiles, since 1 Dec 2026 the Atlas results pages and, since 7 Dec 2026 (WH-EVAL3), the
   // evaluated-configurations page, nothing else.
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, '/benchmarks/configurations/', ...atlasCore.resultsPaths(atlas)].sort());
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, '/benchmarks/robobuilder/', '/benchmarks/configurations/', ...atlasCore.resultsPaths(atlas)].sort());
   // The Atlas keeps its observation views, filters, comparison and deep links; every observation is on a results page.
   assert.ok(atlasPage.querySelectorAll('#obs tbody tr').length > 0);
   for (const id of ['obs-bm', 'cmp-group', 'results', 'compare', 'observations', 'resources']) assert.ok(atlasPage.getElementById(id), id);

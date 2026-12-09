@@ -48,9 +48,11 @@ test('original RoboDojo, RoboDojo-RC Tier 1 and SET are distinct protocol identi
 test('the atlas addition is additive: every earlier benchmark and result is unchanged', () => {
   const before = read('ops/evaluated-configurations/pilot/2026-12-07-benchmarks-master-receipt.json');
   const agentic = read('ops/agentic-operations/pilot/2026-12-08-native-readback.json');
+  const robobuilder = read('ops/benchmarks/robobuilder/2026-12-09-native-readback.json');
   assert.equal(before.results.length, 14);
   assert.equal(agentic.results.length, 5);
-  const ids = new Set([...before.results, ...agentic.results].map((r) => r[0]));
+  assert.equal(robobuilder.results.length, 3);
+  const ids = new Set([...before.results, ...agentic.results, ...robobuilder.results].map((r) => r[0]));
   const others = atlas.results.filter((r) => !ids.has(r.id));
   assert.equal(others.length, 2717);
   assert.throws(() => addFromReceipt(atlas, agentic, { receiptName: 'x', builtAt: '2026-12-08T00:00:00Z' }), /already published/);
@@ -174,7 +176,9 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   const agentic = upd.filter((m) => m.batch.id === 'agentic3-20261208');
   assert.deepEqual(agentic.map((m) => [m.benchmark_id, m.change_class]).sort(), [['bm-enpire', 'coverage_expansion'], ['bm-paw', 'coverage_expansion'], ['bm-robodojo-rc-tier1', 'revision']]);
   assert.ok(agentic.every((m) => m.first_published_at === '2026-12-08T23:27:29.000Z' && m.receipt?.kind === 'github_pages_publication' && m.receipt.pages_run === '48186261396' && m.receipt.commit === '71a21c6829fa80c84621a3d54f5502928b12ad86'));
-  assert.equal(upd.length, pilotBatch.length + agentic.length);
+  const robobuilder = upd.filter((m) => m.batch.id === 'robobuilder-2026-12-09');
+  assert.deepEqual(robobuilder.map((m) => [m.benchmark_id, m.change_class]), [['bm-robobuilder', 'coverage_expansion']]);
+  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');
