@@ -1,0 +1,78 @@
+{
+  "id": "WH-20261209-0735-battery-supply-chain",
+  "tarea": "WH-20261209-BATTERY-SUPPLY-CHAIN: piloto público en inglés «Battery supply chain» en /components/battery-supply-chain/, de la celda al pack, con una arquitectura ilustrativa y el diseño de referencia TI TIDA-010208, servido también por API, MCP get_atlas y CLI",
+  "origen": "Javier (encargo y autorización del piloto) y Codex (contrato, escritura del maestro, revisión independiente y despliegue del Worker)",
+  "fecha": "2026-12-09T07:35:02+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Página estática /components/battery-supply-chain/, completa sin JavaScript, limitada a la integración de la celda al pack, con dos ámbitos que nunca se mezclan. Arquitectura ilustrativa: dependencias genéricas con procesos citados (carcasa, revisión térmica y dimensional y comprobaciones de polaridad, soldadura, tensión de la serie, continuidad y diodo), sin componentes identificados del catálogo. Diseño de referencia TI TIDA-010208, población BQ76952 (guía TIDUEY5 de enero de 2021, BOM TIDM789 rev E1 y esquema TIDM788 rev E1): una placa con identidad propia, no un pack comercial cualificado, ni una batería de humanoide, ni una lista de materiales celda-TI-RRC.",
+    "Cada rama nace de su propio nodo design_root. BQ76952 (CMP-PWR-002) es el único componente identificado: figura en la placa y no contiene nada, así que su consulta muestra su papel en esa revisión y nunca el resto del BOM como piezas suyas. Molicel P45B y P50B, las dos versiones de RRC2054 y CMP-PWR-016 solo aparecen como contexto, sin piezas atribuidas. El nodo CAN figura como no admitido aunque el BOM lista un transceptor, y la protección secundaria BQ77216 es una placa opcional aparte.",
+    "Las relaciones documentadas y las dependencias técnicas generales se presentan por separado; no hay hipótesis, proveedores ni métricas (sin voltios, Ah, Wh ni aritmética de serie y paralelo, y sin afirmaciones de coste, rendimiento, vida útil, autonomía, seguridad ni certificación). No hay recetas de montaje, carga ni soldadura. Se enlaza a los originales sin redistribuirlos: los ficheros de TI están disponibles bajo las condiciones del editor, que no son una licencia de hardware abierto, y así lo dice cada detalle.",
+    "Teclado, enlaces profundos, restablecer y responsive a 320, 390, 768 y 1440 px sin desbordamiento, con el título del detalle visible bajo la cabecera fija. Entradas desde el bloque Energy y desde el área de energía de la anatomía; los seis pasaportes enlazan de vuelta con su papel explicado (componente identificado hacia su nodo, contexto hacia su rama).",
+    "Fuente canónica: tres pestañas nativas opcionales del maestro escritas por Codex (IDs bsc_b_, bsc_n_ y bsc_r_); relectura de 55.559 bytes con SHA-256 d1d65581e805fd913e0587f054602be60b06902fb4c7b7ef77c2f69c15dc4d83, igual a ops/battery-supply-chain/intended-rows.json. Validador puro en server/src/battery/contract.js, compartido por exportador, generador, Worker, MCP y CLI. Instantánea data/components/battery-supply-chain.json (SHA-256 9965a285f9af26082b65c4c72d5562315b8c1a1a7d1efd853ee2a2e79918dbd6, exported_at 2026-12-09T05:49:13.000Z; 2 ramas, 30 nodos y 33 relaciones: 19 documentadas y 14 generales) solo con tools/export-battery-supply-chain.mjs. Sin migración ni importación de D1.",
+    "GET /v1/atlases/battery-supply-chain con un solo filtro node o component (la respuesta filtrada conserva su rama con ámbito y derechos; component_role identified_constituent o context_only; 400 ante parámetros no admitidos o combinados y 404 ante identificadores desconocidos), descubrimiento en /v1/atlases, MCP get_atlas con name=battery-supply-chain (esquema estricto) y CLI atlas battery-supply-chain. Manifiestos tools/mcp-public-tools.json y .well-known/mcp.json regenerados desde el tools/list real.",
+    "Pruebas: tools/test-battery.mjs (11, en CI con export-battery-supply-chain.mjs --check), server/test/battery-public.test.js (4, con el cliente oficial de MCP y casos negativos) y el verificador de navegador tools/verify-battery.mjs (76 comprobaciones, en CI)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Battery supply chain",
+      "url": "https://whyhumanoid.com/components/battery-supply-chain/"
+    },
+    {
+      "etiqueta": "Instantánea pública",
+      "url": "https://whyhumanoid.com/data/components/battery-supply-chain.json"
+    },
+    {
+      "etiqueta": "API",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/battery-supply-chain"
+    },
+    {
+      "etiqueta": "MCP",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/mcp"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "PR 694",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/694"
+    },
+    {
+      "etiqueta": "CI de la PR 694",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48240151543"
+    },
+    {
+      "etiqueta": "Commit de fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/764a3c0afdc6d9e29725751691bd570421695813"
+    },
+    {
+      "etiqueta": "CI de main sobre la fusión",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48241827297"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48241826286"
+    }
+  ],
+  "despliegue": [
+    "PR 694, cabeza aceptada por Codex 4b76c42f3790667721e0847c2c84b94e8ccaba63, CI 48240151543 en verde; fusión 764a3c0afdc6d9e29725751691bd570421695813 con esa cabeza fijada y el árbol igual a la cabeza aceptada; CI de main 48241827297 y Pages 48241826286 completados con éxito.",
+    "Worker TEST (Codex): versión e217d6ca-1d2e-453b-8614-1253fe7d7d7c, despliegue 5cc9422d-ab77-4797-8b59-18fd7d5caf43 al 100 %, fuente 4b76c42f; comprobación superada el 2026-12-09T06:13:53.206Z.",
+    "Worker de producción (Codex): versión d11d96cc-37c4-4daf-8de6-5c4ff486abd1, despliegue 3be5790c-fd67-4a20-b2f3-2fc1b182252d al 100 %, fuente main 764a3c0a, activado el 2026-12-09T06:32:24Z tras el CI de main, Pages y la prueba de TEST. Sustituye a db1ed812 (fuente b900922c). Se conservaron el runtime 2026-11-01 con nodejs_compat, assets, cabeceras, rutas, variables, bindings y secretos; en TEST solo cambió la fijación estática. Sin migración, importación ni escritura en D1, ni cambios de precios, acceso, cuotas, pagos, calendarios o automatizaciones."
+  ],
+  "verificaciones": [
+    "Codex, relectura nativa el 2026-12-09T06:31:57.885207Z, antes de activar producción: las 1.063 celdas nuevas siguen exactas y las 8.053 previas conservan valores, validación, formato y chips.",
+    "Codex, producción el 2026-12-09T06:32:40.320Z: la instantánea web, la API y una sesión nueva del SDK oficial de MCP coinciden con la fuente canónica en sus 1.014 campos por superficie (3.042 comparaciones), con respuestas completas de API y MCP idénticas. Las respuestas filtradas por nodo incluyen su ámbito y sus derechos; CMP-PWR-002 devuelve identified_constituent y los 5 productos de contexto, solo su rama sin BOM. 8 filtros positivos, 5 casos negativos HTTP y 5 MCP superados, con rechazo de argumentos desconocidos; el tools/list real coincide con el .well-known/mcp.json publicado.",
+    "Codex, conservación el 2026-12-09T06:32:40.773Z: los 122 productos de Components en web, API y MCP con todos sus campos (5.368 en la web y 5.380 en API y MCP). Las instantáneas de accionamiento (SHA-256 aa4ce9d05c93f2e37f5e3922c5e53d0a18efb23e667bdd5513440a4ef7ec33a0) y táctil (SHA-256 c6b1a65bc730b9a222580b8af7c0a641cd189e0bdcc49b5c30bf199964a705de) no cambian, y sus respuestas completas de API y MCP son iguales a las de antes.",
+    "Codex, navegador en vivo el 2026-12-09T06:13:54.545Z a 320, 390, 768 y 1440 px: las 30 tarjetas con el título sin tapar por la cabecera fija, foco, teclado, restablecer, enlaces profundos a nodos y relaciones, IDs únicos, sin conectores implícitos, sin desbordamiento ni errores, y sin JavaScript los 30 detalles y los 33 IDs de relación legibles. Regresión de entradas el 2026-12-09T06:14:05.040Z: 6 bloques con 122 productos, todos los filtros y el restablecer, las entradas nuevas de Energy y Anatomy, los 4 enlaces de accionamiento y los 3 táctiles, y los 12 enlaces de pasaporte, antiguos y nuevos.",
+    "Claude, web en vivo tras Pages: node tools/verify-battery.mjs --base https://whyhumanoid.com pasa 76 de 76 el 2026-12-09T06:34:11Z; la instantánea servida tiene el SHA-256 9965a285… y la página coincide con la generada, salvo las metaetiquetas agent:* que inyecta Cloudflare en el borde.",
+    "Antes de fusionar, sobre la cabeza aceptada: npm test del servidor 711 de 711, tools/test-agents.mjs 11 de 11, test-battery, test-actuation y test-tactile en verde, export --check de los tres pilotos, build-pages --check, export-public --check, check-public, test-csp 7 de 7 y check-csp sin problemas; en navegador verify-battery 76 de 76, verify-actuation 65 de 65 y verify-tactile 76 de 76.",
+    "Límites: TIDA-010208 es una placa documentada con su propia identidad, no un pack comercial cualificado ni una batería de humanoide, y nada en la página establece qué celdas o electrónica de gestión usa un pack del catálogo o un robot. Las afirmaciones de fabricante y las dependencias generales se mantienen separadas de la composición establecida. La revisión visual nativa de las pestañas no fue posible (fallo de arranque del entorno de Codex); sus valores, límites, tipos, enumeraciones, bandas, ajuste, fuente y cabecera fija se verificaron por API, y la revisión visual de la web sí se hizo. Los metadatos del conector MCP de este chat siguen en caché; lo verificado son llamadas nuevas al servidor."
+  ],
+  "pendientes": [
+    "Recepción personal de Javier sin confirmar."
+  ],
+  "siguiente_accion": "Codex revisa este cierre, informa a Javier y añade su confirmación de aviso en esta rama; después Claude abre la PR conjunta, sigue su CI y la fusiona con la cabeza revisada. Javier confirma, si procede, su recepción en ops/entregas/confirmaciones/."
+}
