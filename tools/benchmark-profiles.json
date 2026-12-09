@@ -90,18 +90,23 @@
       "summary": "Coding agents design a small robot's hardware and control program. Humans build it and test it on a physical obstacle course. The useful question is whether the same design and program work outside simulation, and what changes after a real failure.",
       "paired_example": {
         "title": "The same original design: Bumps L2",
-        "context": "Figure 3 follows Opus 5.5's original spoked-wheel robot on the Bumps level-2 course. Compare that original robot with its own simulated run before looking at the later redesign.",
+        "context": "Figure 3 follows Opus 5.5's original spoked-wheel robot on the Bumps level-2 course. Compare that original robot with its own simulated run before looking at the later redesign. The pinned real-attempt record links to simulation run 022 through paired_sim_id; both official video pages below refer to that original design.",
         "views": [
           {
             "label": "Original design in simulation",
+            "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1/runs/opus-5.5/cross/bumps_L2/sims/022/overview.mp4",
+            "link_label": "Watch the original simulation (run 022)",
             "text": "The spoked wheels clear the ridge. The simulated pass predicts that this design and its timed motor program can cross."
           },
           {
             "label": "Same design in the physical test",
+            "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1/real/benchmark/L2/bumps/opus-5.5/try_0.mp4",
+            "link_label": "Watch the same design in reality (try 0)",
             "text": "The wheels spin at the ridge and the robot stalls. A simulated pass did not establish enough real grip."
           }
         ],
         "example_url": "https://ghadinehme.com/robobuilder.github.io/#loop",
+        "example_label": "See the later failure-and-redesign sequence",
         "source_url": "https://arxiv.org/html/2611.23855v1#S2.F3",
         "source_locator": "Figure 3, Bumps L2 (Opus 5.5)",
         "redesign": "After seeing the physical failure, the agent corrects the friction model and replaces the mechanism with worm-driven whegs. That redesigned robot crosses in the physical retest. It is a new design on the same course; its successful video is not the physical counterpart of the original simulated pass. Open the official hardware-loop example and select Opus / bumps L2."

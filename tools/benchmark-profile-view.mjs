@@ -279,8 +279,8 @@ function pairedExample(m) {
   return `<section class="bp-sec" id="paired-example" aria-labelledby="h-paired-example">
 <h2 id="h-paired-example">${esc(e.title)}</h2>
 <p>${esc(e.context)}</p>
-<div class="bp-evidence-grid">${e.views.map((v) => `<article class="bp-card"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div>
-<p><a href="${esc(e.example_url)}" rel="noopener noreferrer">Watch the official paired example</a> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Read ${esc(e.source_locator)}</a></p>
+<div class="bp-evidence-grid">${e.views.map((v) => `<article class="bp-card"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p>${v.url ? `<p><a href="${esc(v.url)}" rel="noopener noreferrer">${esc(v.link_label ?? 'Open official example')}</a></p>` : ''}</article>`).join('')}</div>
+<p><a href="${esc(e.example_url)}" rel="noopener noreferrer">${esc(e.example_label ?? 'Watch the official paired example')}</a> · <a href="${esc(e.source_url)}" rel="noopener noreferrer">Read ${esc(e.source_locator)}</a></p>
 <p class="note">${esc(e.redesign)}</p></section>`;
 }
 
@@ -295,7 +295,7 @@ function dataEvidence(m) {
   if (!m.quantities.length) return '';
   const s = m.spec.data_evidence;
   return `<section class="bp-sec" id="paired-data" aria-labelledby="h-paired-data"><h2 id="h-paired-data">Paired data and release scope</h2>
-<p>${esc(s.explanation)}</p><p><a href="/datasets/#${esc(s.dataset_id)}">RoboBuilder data passport and all quantity records</a> · <a href="${esc(s.url)}" rel="noopener noreferrer">Pinned dataset release</a></p>
+<p>${esc(s.explanation)}</p><p><a href="/datasets/#${esc(s.dataset_id)}">${esc(m.bm.name)} data passport and all quantity records</a> · <a href="${esc(s.url)}" rel="noopener noreferrer">Pinned dataset release</a></p>
 <dl class="bp-points">${m.quantities.map(({ label, observation: q }) => `<div><dt>${esc(label)}</dt><dd><b>${q.value === null ? notReported : esc(Number(q.value).toLocaleString('en-GB'))} ${esc(q.unit)}</b>. ${esc(q.scope)}. <span class="bp-cite">Source: <a href="${esc(q.source_url)}" rel="noopener noreferrer">${esc(q.data_version)}</a>, ${esc(q.source_locator)}</span></dd></div>`).join('')}</dl>
 <p class="note">${esc(s.limitations)}</p></section>`;
 }

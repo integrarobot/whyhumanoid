@@ -35,7 +35,11 @@ test('RoboBuilder separates physical cohorts, cites the same-design pair and res
   assert.equal(d.querySelectorAll('#paired-example .bp-card').length, 2);
   assert.match(d.getElementById('paired-example').textContent, /same.*design|Same design/i);
   assert.match(d.getElementById('paired-example').textContent, /new design on the same course/);
-  assert.equal(d.querySelector('#paired-example a').href, 'https://ghadinehme.com/robobuilder.github.io/#loop');
+  assert.ok(d.querySelector('#paired-example a[href="https://ghadinehme.com/robobuilder.github.io/#loop"]'));
+  const pairLinks = [...d.querySelectorAll('#paired-example .bp-card a')];
+  assert.equal(pairLinks.length, 2);
+  assert.match(pairLinks[0].href, /55b80cf4a125ba760c37f1a4894f7ce37fb64ce1\/runs\/opus-5.5\/cross\/bumps_L2\/sims\/022\/overview.mp4$/);
+  assert.match(pairLinks[1].href, /55b80cf4a125ba760c37f1a4894f7ce37fb64ce1\/real\/benchmark\/L2\/bumps\/opus-5.5\/try_0.mp4$/);
   assert.equal(d.querySelectorAll('video, iframe').length, 0, 'media linked, never copied or embedded');
   assert.deepEqual([...d.querySelectorAll('#evidence-stages a[data-res]')].map((a) => a.textContent), ['0', '18', '5']);
   assert.match(d.getElementById('paired-data').textContent, /16,427 simulations/);
