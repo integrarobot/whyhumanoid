@@ -72,7 +72,8 @@ const ENDS = Object.freeze({
   contains: [['design_root', 'subassembly'], ['subassembly', 'part', 'component_reference', 'interface', 'equipment', 'firmware_software']],
   mounted_on: [['part'], ['part', 'subassembly']],
   connected_to: [['part', 'subassembly', 'component_reference'], ['part', 'subassembly', 'component_reference', 'equipment']],
-  powers: [['part', 'equipment'], ['part', 'subassembly', 'component_reference']],
+  // A powered interface box is a functional block (IFPS-1 powers a Nano or Mini transducer, DAQ-25 Section 2.6).
+  powers: [['part', 'subassembly', 'equipment'], ['part', 'subassembly', 'component_reference']],
   feeds: [['part', 'subassembly', 'component_reference', 'interface'], ['subassembly', 'part', 'interface', 'process', 'equipment']],
   runs_on: [['firmware_software'], ['equipment']],
   carried_out_by: [['process'], ['firmware_software', 'equipment']],

@@ -12,6 +12,8 @@ import { entryHref as tactileHref } from './tactile-view.mjs';
 import { FILE as TACTILE_FILE } from '../server/src/tactile/contract.js';
 import { entryHref as batteryHref } from './battery-view.mjs';
 import { FILE as BATTERY_FILE } from '../server/src/battery/contract.js';
+import { entryHref as forceTorqueHref } from './force-torque-view.mjs';
+import { FILE as FORCE_TORQUE_FILE } from '../server/src/force-torque/contract.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -22,6 +24,10 @@ export const tactileSnapshot = () => (existsSync(new URL(TACTILE_FILE, root)) ? 
 // The battery supply chain pilot (9 Dec 2026): same pattern, for the energy block and the anatomy's energy area.
 export const batterySnapshot = () => (existsSync(new URL(BATTERY_FILE, root)) ? read(BATTERY_FILE) : null);
 const BATTERY_ENTRY = { energy: ['Battery supply chain', 'From cells to a pack: an illustrative architecture and a documented BMS reference design.'] };
+// The force/torque sensing supply chain pilot (9 Dec 2026): same pattern, for the sensing block and the anatomy's motion
+// and feedback area, where force-torque sensors sit.
+export const forceTorqueSnapshot = () => (existsSync(new URL(FORCE_TORQUE_FILE, root)) ? read(FORCE_TORQUE_FILE) : null);
+const FORCE_TORQUE_ENTRY = { perception: ['Force/torque sensing supply chain', 'How a six-axis strain-gauge sensor turns load into forces and torques, from transducer to host.'] };
 const TACTILE_ENTRY = { perception: ['Tactile sensing supply chain', 'Follow DIGIT and AnySkin back to their parts, materials, processes and checks.'], manipulation: ['Where fingertip touch sensors come from', 'Optical and magnetic reference designs in the tactile sensing supply chain pilot.'] };
 const ACTUATION_ENTRY = { motion: ['Actuation supply chain', 'Follow a motor and a reducer back to their materials, processes and equipment.'], materials: ['Magnet and electrical-steel routes', 'See where these materials sit in the actuation supply chain pilot.'] };
 const W = componentsCore();
@@ -240,8 +246,9 @@ function actuationEntry(key) {
   const href = ACTUATION_ENTRY[key] ? entryHref(actuationSnapshot(), key) : null;
   const t = TACTILE_ENTRY[key] ? tactileHref(tactileSnapshot(), key) : null;
   const bt = BATTERY_ENTRY[key] ? batteryHref(batterySnapshot(), key) : null;
+  const ft = FORCE_TORQUE_ENTRY[key] ? forceTorqueHref(forceTorqueSnapshot(), key) : null;
   const link = (h, [title, text]) => `<p class="sc-asc"><a href="${h}"><b>${esc(title)} <span aria-hidden="true">→</span></b><span>${esc(text)}</span></a></p>`;
-  return `${href ? link(href, ACTUATION_ENTRY[key]) : ''}${t ? link(t, TACTILE_ENTRY[key]) : ''}${bt ? link(bt, BATTERY_ENTRY[key]) : ''}`;
+  return `${href ? link(href, ACTUATION_ENTRY[key]) : ''}${t ? link(t, TACTILE_ENTRY[key]) : ''}${bt ? link(bt, BATTERY_ENTRY[key]) : ''}${ft ? link(ft, FORCE_TORQUE_ENTRY[key]) : ''}`;
 }
 function supplyStack(cm) {
   const counts = famCounts(cm);
@@ -315,6 +322,8 @@ export function anatomyOf(cm) {
   if (tsc) supply.manipulation = tactileHref(tsc, 'touch');
   const bsc = batterySnapshot();
   if (bsc) supply.energy = batteryHref(bsc, 'anatomy');
+  const ftsc = forceTorqueSnapshot();
+  if (ftsc) supply.motion = forceTorqueHref(ftsc, 'anatomy');
   return anatomyContent({ wiki: loadWiki(), counts: famCounts(cm), families: W.FAMILIES, areas: EXPLORER_AREAS, facts: cm.hardwareFacts ?? [], relations: cm.relations ?? [], robotPath: (id) => robots[String(id)] ?? null, supply });
 }
 function explorer(cm) {

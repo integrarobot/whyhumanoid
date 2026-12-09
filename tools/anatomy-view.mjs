@@ -77,12 +77,13 @@ export function wikiQuote(wiki, [slug, opening, n = 1]) {
 // The content model: areas and parts with their families (counts from the catalogue), Wiki links and quotes, and the
 // documented examples. counts: products per family; robotPath(id) -> current robot page or null.
 // The catalogue entry the exterior is drawn after: exact identity, by robot ID (Calvin-40 by Wandercraft).
-// Supply chain links from a joint part (actuation pilot) or a body area (tactile and battery pilots). None describes the parts of
+// Supply chain links from a joint part (actuation pilot) or a body area (tactile, battery and force/torque pilots). None describes the parts of
 // this illustrative drawing or of any named robot.
 const SUPPLY_TEXT = Object.freeze({
   motor: (h) => `<a href="${h}">Where permanent-magnet motor parts come from: the actuation supply chain pilot</a>. A family-level route, not the parts of this illustrative joint or of any named robot.`,
   reducer: (h) => `<a href="${h}">Where reducer gears come from: the actuation supply chain pilot</a>. A family-level route, not the parts of this illustrative joint or of any named robot.`,
   manipulation: (h) => `<a href="${h}">What two published fingertip touch sensors are made of: the tactile sensing supply chain pilot</a>. Reference designs, not the sensors of this illustrative body or of any named robot.`,
+  motion: (h) => `<a href="${h}">How a six-axis force/torque sensor measures contact loads: the force/torque sensing supply chain pilot</a>. A manufacturer's family architecture and one documented measurement system, not the sensors of this illustrative body or of any named robot.`,
   energy: (h) => `<a href="${h}">What sits between cells and a finished battery pack: the battery supply chain pilot</a>. An illustrative architecture and one BMS reference design, not the battery of this illustrative body or of any named robot.`,
 });
 export const CALVIN_ROBOT_ID = '97';

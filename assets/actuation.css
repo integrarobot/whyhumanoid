@@ -57,6 +57,17 @@
 .asc-verb{color:var(--bone-3)}
 .asc-lim{color:var(--bone-3);font-size:12.5px}
 .tsc-cond{color:var(--bone-2);font-size:12.5px}
+/* Force/torque pilot: where a node applies (family, illustrated configuration, each individual sensor) and the measurement path. */
+.ftsc-level{border-style:dashed}
+.ftsc-level-serial_specific{border-color:var(--amber-hi);color:var(--amber-hi)}
+.ftsc-levels{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.ftsc-levels li{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;color:var(--bone-2);font-size:14px}
+.ftsc-path{margin:0 0 18px;padding:16px 18px;border:1px solid var(--line-2);border-radius:6px;max-width:96ch}
+.ftsc-path h4{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone);margin:0 0 6px;font-weight:500}
+.ftsc-path>p{margin:0;font-size:13.5px}
+.ftsc-path ol{margin:10px 0 0;padding-left:22px}
+.ftsc-path li{margin:0 0 10px;color:var(--bone-2);font-size:14px}
+.ftsc-path li p{margin:0 0 2px;overflow-wrap:anywhere}
 .asc-src{font-size:12.5px;color:var(--bone-3)}
 .asc-q li{padding-left:16px;position:relative;font-size:13.5px;color:var(--bone-2)}
 .asc-q li::before{content:"?";position:absolute;left:0;color:var(--amber-hi);font-family:var(--f-mono)}
