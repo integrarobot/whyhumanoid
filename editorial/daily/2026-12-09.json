@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "source_digest": "cd0d434e1a71ad3857ba912997d85f1f6cd5f1b963c621feec419c608126b4a6",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-09",
+    "edition_id": "wh-daily-2026-12-09",
+    "subject": "Diden shows a 30 kg carry; researchers probe the sim-to-real gap",
+    "preheader": "Physical robot tests, human demonstration data, funding and a robotics fellowship.",
+    "review": {
+      "reviewed_at": "2026-12-09T13:11:41+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Wednesday’s briefing covers a humanoid demonstration, physical tests of robot policies, human demonstration data and company announcements. Several research items were published in November; dates and test conditions are noted below.",
+    "glance": [
+      "Diden: a 30 kg lift-and-carry demonstration, without a rated-payload or deployment claim.",
+      "Research: RoboBuilder, RoboPSer and an excavator experiment test the gap between simulation and physical robots.",
+      "Data: RoboMoCap and Memories Replay describe different ways to capture and label human demonstrations."
+    ],
+    "lead": {
+      "id": "daily-2026-12-09-01",
+      "title": "Diden Humanoid stands up and carries a 30 kg load",
+      "summary": "In a December 8 post, Diden Robotics showed its industrial humanoid standing up and carrying a 30 kg load. The post demonstrates that particular lift and carry; it does not establish a rated payload, repeatability over a shift or a customer deployment.",
+      "sources": [
+        "https://x.com/didenrobotics/status/2130181063238648145?s=46",
+        "https://www.didenrobotics.com/en/products"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-09-02",
+        "title": "Reading: Chris Paxton on the limits of robotics benchmarks",
+        "summary": "In his December 4 essay, Chris Paxton examines how task selection, control tools and robot hardware affect evaluation results. He compares approaches to testing robot models and discusses manipulation tasks that remain difficult. This is a methodological reading of existing benchmarks, rather than a new model launch.",
+        "sources": [
+          "https://itcanthink.substack.com/p/robotics-evaluation-is-changing-fast",
+          "https://robocurve.org/blog/codex-vs-inspect-robots/",
+          "https://robocurve.org/blog/six-easy-tasks/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-03",
+        "title": "RoboPSer reports 98% mean success across 500 physical pen-spinning trials",
+        "summary": "The RoboPSer preprint, first posted November 30 and revised December 1, reports 98% mean success across ten pen-spinning tasks, with 50 trials per task on two hand designs. Direct simulation transfer scored 0% in the comparison; the full method adds refinements using physical trials and real-world data. The results concern the tested tasks, not general dexterity.",
+        "sources": [
+          "https://arxiv.org/abs/2611.41908",
+          "https://arxiv.org/html/2611.41908v2"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-04",
+        "title": "EngineAI presents two foundation models and outlines partner support",
+        "summary": "EngineAI’s November 29 developer-conference release introduces Awaken-HI, a vision-language-action model, and EngineAI-BFM, a behaviour foundation model. It also outlines US$150 million in planned support with investment partners for ecosystem companies. These are models for robot development; the support plan is not a completed financing round for EngineAI.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/one-person-goes-fast-a-group-goes-far-engineai-wishes-to-build-a-global-ecosystem-on-its-worldwide-developer-conference-302952092.html"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-05",
+        "title": "RoboMoCap pairs first-person video with full-body motion capture",
+        "summary": "RoboMoCap, a November research release, pairs first-person video with 120 Hz optical whole-body motion capture. Its authors describe over 200 hours recorded from 14 people, including leg and foot movements outside the wearable cameras’ view. The benchmarks cover motion reconstruction, foot contact and placement, and retargeting. These are human demonstrations, not hours of robot operation.",
+        "sources": [
+          "https://bitrobot-foundation.github.io/robomocap/",
+          "https://arxiv.org/abs/2611.10994",
+          "https://huggingface.co/datasets/BitRobot/robomocap"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-06",
+        "title": "RoboBuilder tests agent-designed robots on real obstacle courses",
+        "summary": "The November 18 RoboBuilder preprint tests coding agents that design both hardware and control software for small robots on obstacle courses. None of the first 15 designs that passed an initial simulator crossed the real course. In separate easy and intermediate trials, the authors report that agents corrected 72% of failures after reviewing real-run videos and revising designs.",
+        "sources": [
+          "https://arxiv.org/abs/2611.23855",
+          "https://arxiv.org/html/2611.23855v1",
+          "https://github.com/ghadinehme/RoboBuilder"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-07",
+        "title": "Dreamscale tests four robot models on a real mini-excavator",
+        "summary": "In a November 15 experiment, Dreamscale Labs and Actor Labs adapted four robot models using 50 demonstrations on a roughly two-ton electric mini-excavator. Physical Intelligence’s π0.5 completed a cardboard-to-bin task just over half the time; GR00T N1.7, Flux 3 Action and Praxis-1 did not complete it in this setup. The authors describe a limited experiment, not a comprehensive model comparison or construction-site deployment.",
+        "sources": [
+          "https://www.dreamscalelabs.com/blog/excavate/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-08",
+        "title": "Memories.ai labels first-person video for robot learning",
+        "summary": "Memories.ai’s undated Replay report describes five models that label human first-person video on a shared timeline: scene context, actions by each hand, 3D hand poses, estimated gaze and moments of difficulty. The report evaluates annotation, not performance on a physical robot. Model access is via a waitlist; weights are not publicly released.",
+        "sources": [
+          "https://memories.ai/memories-replay",
+          "https://memories.ai/research/memories-replay"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-09-09",
+        "title": "MassRobotics opens applications for its third Physical AI Fellowship",
+        "summary": "MassRobotics, AWS and NVIDIA Inception’s November 30 announcement opens applications for the third Physical AI Fellowship. The virtual programme runs April 5 to June 8, 2027, with applications closing January 29. This is a call for startups to apply, not an announced cohort.",
+        "sources": [
+          "https://press.aboutamazon.com/aws/2026/11/massrobotics-opens-applications-for-spring-2027-physical-ai-fellowship-with-aws-and-nvidia"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-09-10",
+        "title": "FF EAI Robotics shows six robots at a Dubai showcase",
+        "summary": "In a November 30 company release, FF EAI Robotics says it presented six robots and five application scenarios at an event in Dubai. The company outlined regional commercial plans across humanoid, quadruped and mobile-manipulation products. The showcase does not establish installations at customer sites.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/ff-eai-robotics-ecosystem-ffr-debuts-six-robots-and-five-application-scenarios-at-dubai-event-opening-a-new-phase-for-physical-ai-commercialization-in-the-middle-east-302953236.html"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-09-11",
+        "title": "VLAI Robotics announces three angel rounds and reports nearly 1,000 shipments",
+        "summary": "VLAI Robotics says it completed Angel, Angel+ and Angel++ financing rounds and cumulatively shipped nearly 1,000 units within a year across its X1 dual-arm system and L1/K1 wheeled mobile manipulators. The company release gives no model-by-model shipment breakdown or independently verified installation figures.",
+        "sources": [
+          "https://www.globenewswire.com/news-release/2026/12/02/3413622/0/en/vlai-robotics-future-power-completes-three-consecutive-financing-rounds-mass-production-of-physical-ai-manipulation-foundation-lands-covering-over-70-of-industry-clients.html",
+          "https://vlai.cn/index.html",
+          "https://finance.sina.com.cn/tech/roll/2026-12-02/doc-inkasyrp2674531.shtml"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-09-12",
+        "title": "Galbot becomes an official ITTF World Cup partner",
+        "summary": "A December 3 announcement names Galbot as an official ITTF World Cup partner and the federation’s first exclusive partner in embodied AI. The partners plan to explore tournament services, training and human-robot competition. The agreement does not establish competitive table-tennis performance or an operational deployment.",
+        "sources": [
+          "https://www.prnewswire.com/news-releases/galbot-and-ittf-announce-strategic-partnership-in-embodied-ai-as-federation-marks-its-centenary-302956662.html"
+        ],
+        "topic": "funding"
+      }
+    ]
+  }
+}

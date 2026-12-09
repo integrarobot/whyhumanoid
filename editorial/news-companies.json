@@ -6,6 +6,135 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-09-why-humanoid-daily/01": {
+      "content_sha256": "1f529b7a40d16806120aad52d3f58dc4221b885fb5cce1abae92b287f6e08a7c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Diden Robotics"
+      ],
+      "note": "Diden is the named maker. The generic word Humanoid is the robot description, not the company Humanoid (The Humanoid)."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/02": {
+      "content_sha256": "0cdf2010e9eb78dc7b2efc02fbb0006bb565d810d2514ab7cdafb2cf5a1925b0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "not_company_specific",
+      "note": "A methodological essay by Chris Paxton; benchmark and tools links do not establish a new company event."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/03": {
+      "content_sha256": "3c5231884547b9b93160ca173d5ce5b0effa1832a8df7709fab181fd631b35ce",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "not_company_specific",
+      "note": "Academic pen-spinning result. No company or exact catalogue robot model is identified in this paragraph."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/04": {
+      "content_sha256": "b4438e112e292a10eec1474f2e78a2bb0dab83cae4ff763694313e6683723a5d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_engineai",
+          "company_path": "/companies/engineai/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Awaken-HI and EngineAI-BFM are foundation models, not physical robot models. No SE01, PM01 or T800 relation is inferred."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/05": {
+      "content_sha256": "280e1eb7ec4b3df0ee9d13021be7d1550717f3e4640df015095f7ee740d71362",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "not_company_specific",
+      "note": "Human-demonstration dataset and research benchmarks. No commercial relationship is inferred from contributor or equipment lists."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/06": {
+      "content_sha256": "0108b35e01bc9a92e034e71c759644f845c5d31ef2ca5c00925716797abb2101",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "not_company_specific",
+      "note": "Research benchmark for agent-designed small robots, not a company deployment or product announcement."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/07": {
+      "content_sha256": "2dc66d02dfd22aa758f13b812cf6ab85a6ebc17d750fc74cbcffe551db5a4984",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Dreamscale Labs",
+        "Actor Labs"
+      ],
+      "note": "The two teams run a limited robot-model experiment. Physical Intelligence is not Physical Robotics; model-provider mentions are not robot-platform or partnership relations."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/08": {
+      "content_sha256": "644ddc7f98584fb26d6428d1d15a93ac9bf151763912e8fb585ede439b2f520c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Memories.ai"
+      ],
+      "note": "Replay is the named annotation suite. The generic word Model does not identify the company Model."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/09": {
+      "content_sha256": "63599390970c5b1561be86616487d08e3011d354b2317be29a0c3c8812683a73",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "participant",
+          "note": "The AWS primary announcement explicitly names NVIDIA Inception as a fellowship co-organiser."
+        }
+      ],
+      "unmatched_names": [
+        "MassRobotics",
+        "Amazon Web Services"
+      ],
+      "note": "AWS is named, not the parent Amazon company as a participant. Physical AI is the programme subject, not Physical Robotics. No cohort companies are inferred."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/10": {
+      "content_sha256": "05602d3063afdd48734c728aa5f9a51c8822b71e46019a0eeab120cca418da86",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "FF EAI Robotics Ecosystem Inc."
+      ],
+      "note": "The primary release names FFR. The catalogue has Faraday Future, but a parent or related brand is not assigned without a reviewed identity mapping for this issuer. No robot model is named in the paragraph."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/11": {
+      "content_sha256": "89823a017bd486c5e89bd1acd5095dd556f4fc130697c7f335df004fef6ccedb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "VLAI Robotics"
+      ],
+      "note": "Angel, Angel+ and Angel++ are funding-round labels, not Angel Robotics. The X1/L1/K1 systems are not assigned to a different maker."
+    },
+    "roundup-2026-12-09-why-humanoid-daily/12": {
+      "content_sha256": "2583a584df0e2c442fc3c5695937324ad5855e68e2fed460a58713eee798a6bf",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_galbot",
+          "company_path": "/companies/galbot/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "International Table Tennis Federation"
+      ],
+      "note": "The partnership announcement is the event. No exact robot model or proven table-tennis performance is assigned."
+    },
     "roundup-2026-12-07-why-humanoid-daily/01": {
       "content_sha256": "b75488299247121cb2012673c2f9a024851174bccc68d0150d0e8814df5d0acf",
       "reviewer": "Codex",
