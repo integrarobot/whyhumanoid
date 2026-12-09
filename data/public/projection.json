@@ -1,8 +1,8 @@
 {
  "version": 1,
- "snapshot": "2026-12-09T18:30:47.058Z",
+ "snapshot": "2026-12-09T20:06:40.600Z",
  "totals": {
-  "records": 298,
+  "records": 299,
   "deployments": 172,
   "organisations": 119
  },
@@ -10,7 +10,7 @@
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 135,
+   "pilot": 136,
    "ann": 55,
    "unc": 77
   },
@@ -64,6 +64,10 @@
     "records": 8
    },
    {
+    "key": "footwear_manufacturing",
+    "records": 6
+   },
+   {
     "key": "not_disclosed",
     "records": 6
    },
@@ -73,10 +77,6 @@
    },
    {
     "key": "battery_manufacturing",
-    "records": 5
-   },
-   {
-    "key": "footwear_manufacturing",
     "records": 5
    },
    {
@@ -107,7 +107,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 102
+    "records": 103
    },
    {
     "key": "United States",
@@ -173,7 +173,7 @@
    },
    {
     "key": "2026",
-    "records": 196
+    "records": 197
    },
    {
     "key": "other",
@@ -1569,11 +1569,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 5,
+    "pilot": 6,
     "ann": 0,
     "unc": 0
    },
-   "records": 5,
+   "records": 6,
    "organisation": {
     "company": "org_fujian_xinbai_sports",
     "name": "Fujian Xinbai Sports"
@@ -11462,7 +11462,7 @@
    "name": "CASBOT",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 5
+    "maker": 6
    },
    "countries": [],
    "robots": [
@@ -11474,10 +11474,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 5,
+    "records": 6,
     "status": {
      "op": 0,
-     "pilot": 5,
+     "pilot": 6,
      "ann": 0,
      "unc": 0
     },
@@ -11500,7 +11500,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 5,
        "ann": 0,
        "unc": 0
       },
@@ -11508,7 +11508,7 @@
        2025,
        2026
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "Fujian Xinbai Sports",
@@ -11537,9 +11537,9 @@
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Gasgoo",
-    "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
-    "publication_date": "2026-10-28"
+    "source_publisher": "CyberRobooo on X (footage credited to CASBOT)",
+    "source_url": "https://x.com/CyberRobooo/status/2130710099878678750",
+    "publication_date": "2026-12-09"
    }
   },
   {
@@ -22092,7 +22092,7 @@
    "name": "Fujian Xinbai Sports",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 5
+    "customer_operator": 6
    },
    "countries": [
     "China"
@@ -22104,10 +22104,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 5,
+    "records": 6,
     "status": {
      "op": 0,
-     "pilot": 5,
+     "pilot": 6,
      "ann": 0,
      "unc": 0
     },
@@ -22130,7 +22130,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 4,
+       "pilot": 5,
        "ann": 0,
        "unc": 0
       },
@@ -22138,7 +22138,7 @@
        2025,
        2026
       ],
-      "records": 4
+      "records": 5
      },
      {
       "name": "CASBOT",
@@ -22166,9 +22166,9 @@
     "country": "China",
     "status": "pilot",
     "verification_status": "media_reported",
-    "source_publisher": "Gasgoo",
-    "source_url": "https://autonews.gasgoo.com/articles/news/seeds-with-400-million-yuan-in-shoemaking-orders-in-hand-casbot-closes-hundreds-of-millions-of-yuan-a-round-2115419892739874817",
-    "publication_date": "2026-10-28"
+    "source_publisher": "CyberRobooo on X (footage credited to CASBOT)",
+    "source_url": "https://x.com/CyberRobooo/status/2130710099878678750",
+    "publication_date": "2026-12-09"
    }
   }
  ],
