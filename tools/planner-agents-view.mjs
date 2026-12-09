@@ -1,11 +1,38 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 import { esc, inline, renderMarkdown } from './editorial-view.mjs';
-import { AGENTE_STEPS } from '../server/src/planner/agente-method.js';
+import { AGENTE_ICONS, AGENTE_STEPS } from '../server/src/planner/agente-method.js';
+import { renderMethodGlyph } from './agente-view.mjs';
 
 export const PLANNER_AGENTS_PATH = '/planner/agents/';
 const slugs = ['agente', 'persona'];
-const agenteLabels = new Map(AGENTE_STEPS.map(({ id, title }) => [id, title]));
+const agenteSteps = new Map(AGENTE_STEPS.map((step) => [step.id, step]));
+const personaGlyphs = {
+  'agree-purpose': [
+    ['circle', { cx: 11, cy: 13, r: 8 }], ['circle', { cx: 11, cy: 13, r: 4 }],
+    ['path', { d: 'm11 13 10-10m-5 0h5v5' }],
+  ],
+  'listen-on-shift': [
+    ['path', { d: 'M3 4h14v11H7l-4 4zM7 8h6m-6 3h4' }],
+    ['path', { d: 'M20 8h2v13l-4-3h-7' }],
+  ],
+  'allocate-work': [
+    ['path', { d: 'M3 12h5m0 0 4-6h8m-3-3 3 3-3 3M8 12l4 6h8m-3-3 3 3-3 3' }],
+  ],
+  'plan-supervision': [
+    ['path', { d: 'M12 2 4 5v5c0 6 4 10 8 12 4-2 8-6 8-12V5z' }],
+    ['path', { d: 'm8 12 3 3 5-6' }],
+  ],
+  'organise-shift': [
+    ['path', { d: 'M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-12 4h3m2 0h3m-8 3h3' }],
+  ],
+  'train-roles': [
+    ['path', { d: 'm2 9 10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5m4-2v7' }],
+  ],
+  'compare-shifts': [
+    ['path', { d: 'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m-3 4h3m6-1 1 1 3-3' }],
+  ],
+};
 const root = new URL('./planner-agent-content/', import.meta.url);
 const css = readFileSync(new URL('../assets/planner-agents.css', import.meta.url), 'utf8');
 const logo = readFileSync(new URL('../assets/whyhumanoid-logo.svg', import.meta.url)).toString('base64');
@@ -48,9 +75,11 @@ function packageContent(slug) {
 
 function workflow(s, skillHref) {
   const phases = s.phases.map((step) => {
-    const label = step.methodStep ? agenteLabels.get(step.methodStep) : step.label;
-    if (!label) throw new Error(`Missing workflow label for ${step.skill}`);
-    return `<li><span class="pa-phase">${esc(label)}</span><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}" aria-label="Read the skill: ${esc(step.title)}">Read the skill</a>` : ''}</li>`;
+    const method = agenteSteps.get(step.methodStep);
+    const label = method?.title ?? step.label;
+    const glyph = method ? AGENTE_ICONS[method.symbol] : personaGlyphs[step.skill];
+    if (!label || !glyph) throw new Error(`Missing workflow label or icon for ${step.skill}`);
+    return `<li><div class="pa-phase-heading"><span class="pa-phase-icon">${renderMethodGlyph(glyph)}</span><span class="pa-phase">${esc(label)}</span></div><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}" aria-label="Read the skill: ${esc(step.title)}">Read the skill</a>` : ''}</li>`;
   });
   return `<div class="pa-diagram">
 <div class="pa-step"><strong>Start and load context</strong><p>${esc(s.activate)}</p></div>

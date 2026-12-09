@@ -2,12 +2,14 @@
 // Text and decorative inline icons remain readable without JavaScript or remote assets.
 import { AGENTE_ICONS, AGENTE_LINK, AGENTE_PATH, AGENTE_STEPS } from '../server/src/planner/agente-method.js';
 
-function icon(name) {
-  const elements = AGENTE_ICONS[name].map(([tag, attrs]) =>
+export function renderMethodGlyph(glyph) {
+  const elements = glyph.map(([tag, attrs]) =>
     `<${tag} ${Object.entries(attrs).map(([key, value]) => `${key}="${value}"`).join(' ')}/>`,
   );
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${elements.join('')}</svg>`;
 }
+
+const icon = (name) => renderMethodGlyph(AGENTE_ICONS[name]);
 const details = {
   'agente-goal': ['Decision, baseline, value', 'Define the business decision, the process it affects and the result worth pursuing. Compare options with today’s workflow, including changes elsewhere in the process.', 'Which business outcome justifies the change?', 'Decision brief and success criteria.'],
   'agente-context': ['Processes, rules, evidence', 'Build shared context from process knowledge, rules, exceptions and deployment evidence. Record sources, owners, validity and gaps so the next decision starts with what is known.', 'What must we know and keep up to date?', 'Process map and reviewed context.'],

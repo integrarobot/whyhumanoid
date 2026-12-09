@@ -51,7 +51,20 @@
 }
 .pa-agent .pa-phases li { margin: 0; counter-increment: phase; }
 .pa-agent .pa-phases strong { display: block; }
-.pa-agent .pa-phase { display: block; color: var(--amber-hi); margin-bottom: 5px; }
+.pa-agent .pa-phase-heading { display: grid; gap: 8px; margin-bottom: 5px; }
+.pa-agent .pa-phase-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--amber) 38%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--amber) 10%, var(--ink-1));
+  color: var(--amber-hi);
+}
+.pa-agent .pa-phase-icon svg { display: block; width: 21px; height: 21px; }
+.pa-agent .pa-phase { color: var(--amber-hi); }
 .pa-agent .pa-phase::before { content: counter(phase) '. '; }
 .pa-agent .pa-branches, .pa-agent .pa-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .pa-agent .pa-links { display: flex; flex-wrap: wrap; gap: 2px 18px; padding: 12px 0; }
@@ -83,6 +96,9 @@
   align-items: flex-end;
 }
 .pa-agent .pa-package-hero .pa-download { margin: 0; }
+@media (max-width: 759px) {
+  .pa-agent .pa-phase-heading { display: flex; align-items: center; }
+}
 @media (min-width: 760px) {
   .pa-agent .pa-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pa-agent .pa-phases:has(li:nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
