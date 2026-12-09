@@ -17,6 +17,7 @@
 .asc-ev-hyp{border-style:dashed;color:var(--bone-2)}.asc-ev-hyp .asc-ev-mark{border-top-style:dotted;color:var(--bone-3)}
 .asc-type{display:inline-block;padding:1px 7px;border:1px solid var(--line-2);border-radius:999px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2)}
 .asc-type-component_reference{border-color:var(--amber-hi);color:var(--amber-hi)}
+.asc-type-design_root{border-color:var(--bone-2);color:var(--bone)}
 .asc-tools{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 /* The hidden attribute wins over any display rule above: the reset and hints are inert without JavaScript. */
 [data-asc] [hidden]{display:none!important}
