@@ -1,11 +1,11 @@
 {
  "version": 1,
- "release_id": "60ab3eb7ad13eff553fbdf65e5c471aeaa746b2cd4343b31dd31faf71d53fe1a",
+ "release_id": "c1445f4586ad0cf175bea82d8a97b38603e6d8b2c958cd93f79a69b8d9898ec0",
  "input_hashes": {
   "review": "6441d9fc457a4865a0d1b2825ab6f0712d269ddeabc8ab669127668af0060630",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "9376d49b557fd79c295c50859601ab53fd456c32978bbaadd9beb6189c525ebc",
-  "deployments": "a71fbb91878368bb3930a1b5de8b492c29750b35e951caa73b773ff4e0208716",
+  "humanoids": "cf25b7f8ca83bc4ae1be5741aa5cffa3f99ef7607940f97cb24720b20351590e",
+  "deployments": "5ef35a2dba7adf4869af92fdb1864cf2e047ad811748ed8ff193b904ee295d9a",
   "hardware": "1260a28cff3fa8bac2fadd4c3b614999ea43f3dd242ee02dc86fab23023768d5",
   "integrators": "ee87020a9a7ae3ac5a28e76b82b433a09f6be48c98c9891f2ec0bba5374032c3",
   "datasets": "8907ad336a48eaba73908ec3fe8fbf7f7144456faa9c2a20bfebf3ab732aadf0",
@@ -13,13 +13,13 @@
   "reports": "0c6131aed3fce851e346c63745ec04c1865dff6c7f46f935473f331ab3cc9359",
   "software": "bde1a45600cc6754c660dfffe265cbefbf2b44ba9f3135b28cc78d301fb0188a",
   "simulators": "562865cc158e568d710f08a1116316a7088a6521a43824fad4f8d2cb6e9572ec",
-  "index": "e31ba289c1e3db8d99b38d430b65f9a7f3cf0ebff20516c113b1958f0abe75b3",
+  "index": "939204e7adbab0405eb7da9a176e0901c130263c73c061e4bdfe744b1eb4f2db",
   "otherRobots": "91c9ff2028a8a86b0d20c90de7e55e3417dff1b7cebaf6660047a2818ff18e89",
   "offers": "12ffb86ac21a949281f9602462fe4e61f0ce90891d45974c1659d25023c0444f"
  },
  "counts": {
-  "humanoids": 252,
-  "deployments": 171,
+  "humanoids": 253,
+  "deployments": 172,
   "components": 122,
   "integrators": 66,
   "software": 181,
@@ -31,21 +31,21 @@
   "reports": 16
  },
  "deployments": {
-  "cases": 171,
-  "records": 293,
-  "dated_cases": 165,
+  "cases": 172,
+  "records": 298,
+  "dated_cases": 166,
   "undated_cases": 6,
   "status": {
    "op": 17,
-   "pilot": 75,
+   "pilot": 76,
    "ann": 41,
    "unc": 32
   }
  },
  "introductions": {
-  "dated": 234,
+  "dated": 235,
   "undated": 18,
-  "total": 252,
+  "total": 253,
   "by_year": {
    "2004": 1,
    "2005": 0,
@@ -69,7 +69,7 @@
    "2023": 10,
    "2024": 46,
    "2025": 75,
-   "2026": 84
+   "2026": 85
   }
  }
 }

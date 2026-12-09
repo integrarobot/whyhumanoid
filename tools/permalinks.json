@@ -777,6 +777,9 @@
     ],
     "256": [
       "ubtech-cruzr-y1-256"
+    ],
+    "257": [
+      "casbot-casbot-w2-257"
     ]
   },
   "companies": {
@@ -5173,7 +5176,8 @@
       "robots": [
         167,
         168,
-        224
+        224,
+        257
       ],
       "organization_ids": []
     },
@@ -6527,6 +6531,15 @@
       "robots": [],
       "organization_ids": [
         "org_loxxess"
+      ]
+    },
+    "org_fujian_xinbai_sports": {
+      "slugs": [
+        "fujian-xinbai-sports"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_fujian_xinbai_sports"
       ]
     }
   },
@@ -8839,6 +8852,9 @@
     ],
     "dep_ubtech_cruzr_s2_loxxess_bor_2026": [
       "ubtech-cruzr-s2-loxxess-bor-2026"
+    ],
+    "dep_casbot_fujian_xinbai_putian": [
+      "casbot-fujian-xinbai-putian"
     ]
   },
   "software": [
