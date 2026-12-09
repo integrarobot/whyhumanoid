@@ -8888,7 +8888,10 @@
     "/software/omniverse/",
     "/software/omniverse-libraries/",
     "/software/tensorrt/",
-    "/software/warp/"
+    "/software/warp/",
+    "/software/act/",
+    "/software/diffusion-policy/",
+    "/software/gmr/"
   ],
   "wiki": [
     "/wiki/",
