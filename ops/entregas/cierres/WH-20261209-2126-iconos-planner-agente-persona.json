@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261209-2126-iconos-planner-agente-persona",
+  "tarea": "Publicar iconos por fase en los esquemas AGENTE y PERSONA",
+  "origen": "Petición de Javier del 9 de diciembre de 2026",
+  "fecha": "2026-12-09T21:26:34+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Seis pictogramas de línea en AGENTE y siete en PERSONA. Cada pictograma representa una fase.",
+    "Los esquemas web y los HTML de ambos ZIP muestran los mismos iconos y se adaptan a escritorio y móvil.",
+    "El icono decorativo complementa el rótulo en inglés y se incluye en el HTML offline sin depender de un recurso remoto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Esquema AGENTE",
+      "url": "https://whyhumanoid.com/planner/agents/agente/#workflow"
+    },
+    {
+      "etiqueta": "Esquema PERSONA",
+      "url": "https://whyhumanoid.com/planner/agents/persona/#workflow"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/722"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48393503042"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48397201277"
+    }
+  ],
+  "despliegue": [
+    "PR 722 con CI superada, fusión a7ba5c880edcf91055f195c9c93a9f7bc56979b5 y despliegue de Pages 48397201277 comprobado en producción."
+  ],
+  "verificaciones": [
+    "96 comprobaciones locales y 95 en producción, incluidos iconos distintos y visibles por fase a 320, 390 y 1440 píxeles.",
+    "Los ZIP descargados desde producción coinciden con los revisados. La geometría de los iconos en el HTML de cada ZIP coincide con la publicada en la página.",
+    "Los esquemas descargados se abren con sus iconos sin conexión. Se ha comprobado que los SVG decorativos son visibles y se omiten en la lectura asistida."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Los iconos están disponibles en las páginas y en las descargas."
+}
