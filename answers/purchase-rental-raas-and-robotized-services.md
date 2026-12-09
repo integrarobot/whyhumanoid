@@ -1,6 +1,6 @@
 # How do purchase, rental, RaaS and robotized services differ?
 
-[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-f200bea3b586` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-d700824975e2` · Editorial review 2026-12-07 by Claude
 
 They differ in who owns the robot, who runs it and what you pay for, but only as far as each offer says. In a purchase the customer normally ends up owning the equipment; a rental lends it for a term; RaaS bills for robot access over time; a robot-delivered service bills for work done. RaaS does not by itself mean the provider operates the robot or guarantees a result: of 13 RaaS offers in the snapshot, 4 assign day-to-day operation to the provider and 6 leave it not established. Only 2 of the 38 offers name an exact humanoid model; the rest are adjacent robots or undisclosed hardware. No offer establishes a total customer cost, and there is no winner.
 
@@ -31,7 +31,7 @@ They differ in who owns the robot, who runs it and what you pay for, but only as
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-03 (catalogue export (snapshot) date)
+- Humanoids catalogue: 2026-12-09 (catalogue export (snapshot) date)
 - Commercial offers: 2026-12-03 (snapshot export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 

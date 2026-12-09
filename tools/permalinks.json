@@ -8271,6 +8271,9 @@
     ],
     "other_robot|righthandrobotics.com/products": [
       "righthand-robotics"
+    ],
+    "other_robot|oxa.tech/news-and-insights/oxa-launches-oxa-nexsys": [
+      "nexsys-oxa"
     ]
   },
   "reports": {
@@ -8318,6 +8321,9 @@
     ],
     "rpt_a16z_2026_infinite-hands": [
       "a16z-infinite-hands-healthcare-robotics-2026"
+    ],
+    "rpt_counterpoint_2026_q3-shipments": [
+      "counterpoint-humanoid-shipments-q3-2026"
     ]
   },
   "deployments": {

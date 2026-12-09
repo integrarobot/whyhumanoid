@@ -46,11 +46,13 @@ export const CHECK_STATES = Object.freeze({
 // Metric semantics: what is measured, and which findings may share an axis.
 export const METRICS = Object.freeze({
   shipments_annual: { label: 'Annual shipments (a flow: units per year)', chart: 'units' },
+  shipments_period: { label: 'Shipments in a stated period shorter than a year (not an annual total)' },
   installed_base: { label: 'Installed base or units in operation (a stock)', chart: 'units' },
   market_revenue: { label: 'Annual humanoid robot market (revenue)', chart: 'usd' },
   physical_ai_segment_revenue: { label: 'Revenue from a physical AI segment' },
   broad_opportunity: { label: 'Size of an addressable opportunity (not robot sales)' },
   company_target: { label: 'Company production target' },
+  vendor_shipment_share: { label: 'Share of shipments by vendor' },
   context_industrial_robots: { label: 'Context: industrial robots (not humanoids)' },
   technical_exposure: { label: 'Technical exposure (what robots can do)' },
   economic_exposure: { label: 'Economic competitiveness (where robots cost less)' },

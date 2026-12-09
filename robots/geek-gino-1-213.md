@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/geek-gino-1-213/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-03. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -28,7 +28,7 @@ Arm/hand specs only seen in secondary press, not entered
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; batch shipments under way for operational validation at live warehouse sites of several unnamed customers (Geekplus release, 2026-12-09); unit counts not disclosed
 - **B2B clients**: Not disclosed
 
 ## Company
