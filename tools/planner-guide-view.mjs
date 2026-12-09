@@ -30,6 +30,7 @@ export function renderPlannerGuide({ price, beforePayment, pdfVersion }) {
 </div>
 </section>
 ${renderPalletisingDemo(pdfVersion)}
+<section id="planner-agents"><h2>AGENTE and PERSONA agent packages</h2><p>Use AGENTE to define and test the robot’s task. Use PERSONA to design roles, supervision and shift organisation around it.</p><p><a href="/planner/agents/">View both workflows and download the agents →</a></p></section>
 <section id="planner-method">
 <h2>How AGENTE guides your project</h2>
 <p>Start with context, tasks and requirements. The same case holds the options and costs you compare, the work you assign and the results you review.</p>
