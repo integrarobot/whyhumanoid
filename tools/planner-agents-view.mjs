@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 import { esc, inline, renderMarkdown } from './editorial-view.mjs';
+import { AGENTE_STEPS } from '../server/src/planner/agente-method.js';
 
 export const PLANNER_AGENTS_PATH = '/planner/agents/';
 const slugs = ['agente', 'persona'];
+const agenteLabels = new Map(AGENTE_STEPS.map(({ id, title }) => [id, title]));
 const root = new URL('./planner-agent-content/', import.meta.url);
 const css = readFileSync(new URL('../assets/planner-agents.css', import.meta.url), 'utf8');
 const logo = readFileSync(new URL('../assets/whyhumanoid-logo.svg', import.meta.url)).toString('base64');
@@ -45,7 +47,11 @@ function packageContent(slug) {
 }
 
 function workflow(s, skillHref) {
-  const phases = s.phases.map((step) => `<li><span class="pa-phase" lang="es">${esc(step.label)}</span><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}" aria-label="Read the skill: ${esc(step.title)}">Read the skill</a>` : ''}</li>`);
+  const phases = s.phases.map((step) => {
+    const label = step.methodStep ? agenteLabels.get(step.methodStep) : step.label;
+    if (!label) throw new Error(`Missing workflow label for ${step.skill}`);
+    return `<li><span class="pa-phase">${esc(label)}</span><strong>${esc(step.title)}</strong><p>${esc(step.summary)}</p>${skillHref ? `<a href="${skillHref(step.skill)}" aria-label="Read the skill: ${esc(step.title)}">Read the skill</a>` : ''}</li>`;
+  });
   return `<div class="pa-diagram">
 <div class="pa-step"><strong>Start and load context</strong><p>${esc(s.activate)}</p></div>
 <ol class="pa-phases">${phases.join('\n')}</ol>
