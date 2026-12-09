@@ -8904,7 +8904,10 @@
     "/software/omniverse/",
     "/software/omniverse-libraries/",
     "/software/tensorrt/",
-    "/software/warp/"
+    "/software/warp/",
+    "/software/act/",
+    "/software/diffusion-policy/",
+    "/software/gmr/"
   ],
   "wiki": [
     "/wiki/",
@@ -8941,7 +8944,10 @@
     "/wiki/category/robot-mechanics/",
     "/wiki/category/perception-and-sensing/",
     "/wiki/category/locomotion-and-control/",
-    "/wiki/category/robot-learning/"
+    "/wiki/category/robot-learning/",
+    "/wiki/walking-balance/",
+    "/wiki/robot-kinematics/",
+    "/wiki/whole-body-control/"
   ],
   "benchmarks": [
     "/benchmarks/aa-robotics-sim/",

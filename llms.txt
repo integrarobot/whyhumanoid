@@ -82,6 +82,7 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 - [Planetary gearbox](https://whyhumanoid.com/wiki/planetary-gearbox/): A planetary gearbox is an epicyclic transmission containing a central sun gear, planet gears, an outer ring gear and a carrier supporting the planets.
 - [Planetary roller screw](https://whyhumanoid.com/wiki/planetary-roller-screw/): A planetary roller screw converts relative rotary motion into axial motion using threaded rollers between a threaded shaft and a nut.
 - [Reinforcement learning](https://whyhumanoid.com/wiki/reinforcement-learning/): Reinforcement learning is a framework for learning behavior that maximizes expected accumulated reward through interaction with an environment.
+- [Robot kinematics](https://whyhumanoid.com/wiki/robot-kinematics/): Robot kinematics describes the geometry of motion.
 - [Rotary actuator](https://whyhumanoid.com/wiki/rotary-actuator/): A rotary actuator produces torque and angular motion about an axis.
 - [Sim-to-real transfer](https://whyhumanoid.com/wiki/sim-to-real-transfer/): Sim-to-real transfer is the use on physical hardware of a model or control policy developed in simulation.
 - [Simultaneous localization and mapping](https://whyhumanoid.com/wiki/slam/): Simultaneous localization and mapping (SLAM) is the joint estimation of a moving robot’s or sensor’s state and a representation of its surroundings.
@@ -89,6 +90,8 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 - [Support polygon](https://whyhumanoid.com/wiki/support-polygon/): The support polygon is the convex hull of a robot's active contact points or contact patches in a common support plane.
 - [Teleoperation](https://whyhumanoid.com/wiki/teleoperation/): Teleoperation is the operation of a robot through commands supplied by a human at a separate control interface.
 - [Vision-language-action model](https://whyhumanoid.com/wiki/vision-language-action-model/): A vision-language-action model, or VLA, is a learned robot policy that combines visual observations and language instructions to predict actions.
+- [Walking balance](https://whyhumanoid.com/wiki/walking-balance/): Walking balance is the ability to keep motion recoverable while the feet make and break contact with the ground.
+- [Whole-body control](https://whyhumanoid.com/wiki/whole-body-control/): Whole-body control coordinates a humanoid's joints and contacts to pursue multiple goals together.
 - [World model](https://whyhumanoid.com/wiki/world-model/): In learned robotics and artificial intelligence, a world model predicts aspects of how an environment evolves, often using compressed representations of observations and, where available, actions.
 
 ## Optional
