@@ -8,43 +8,43 @@
   "record": "Save the approved role map, evidence coverage, pilot comparison, open concerns and next review.",
   "phases": [
     {
-      "label": "Propósito",
+      "label": "Purpose",
       "title": "Agree the purpose",
       "summary": "Purpose brief with guardrails.",
       "skill": "agree-purpose"
     },
     {
-      "label": "Escucha",
+      "label": "Listening",
       "title": "Observe and listen on shift",
       "summary": "Evidence map of actual work and exceptions.",
       "skill": "listen-on-shift"
     },
     {
-      "label": "Reparto",
+      "label": "Work allocation",
       "title": "Allocate work by role",
       "summary": "Stop, keep and start matrix.",
       "skill": "allocate-work"
     },
     {
-      "label": "Supervisión",
+      "label": "Supervision",
       "title": "Plan supervision and fallback",
       "summary": "Exception, stop and fallback matrix.",
       "skill": "plan-supervision"
     },
     {
-      "label": "Organización",
+      "label": "Organisation",
       "title": "Organise the shift",
       "summary": "Draft shift plan and protected work windows.",
       "skill": "organise-shift"
     },
     {
-      "label": "Nuevas capacidades",
+      "label": "New capabilities",
       "title": "Prepare role-based training",
       "summary": "Training grid and coverage gaps.",
       "skill": "train-roles"
     },
     {
-      "label": "Aprendizaje",
+      "label": "Learning",
       "title": "Learn from comparable shifts",
       "summary": "Comparable shift evaluation and decision draft.",
       "skill": "compare-shifts"
