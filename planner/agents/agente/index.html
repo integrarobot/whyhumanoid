@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGENTE agent · Why Humanoid?</title>
+<meta name="description" content="Design and review a measurable robot task and its supervised pilot.">
+<link rel="canonical" href="https://whyhumanoid.com/planner/agents/agente/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/planner/agents/agente/">
+<meta property="og:title" content="AGENTE agent · Why Humanoid?">
+<meta property="og:description" content="Design and review a measurable robot task and its supervised pilot.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=7e3abdd8b5">
+<link rel="stylesheet" href="/assets/planner-agents.css?v=19cf3fd52b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Planner","item":"https://whyhumanoid.com/planner/"},{"@type":"ListItem","position":3,"name":"Planner agents","item":"https://whyhumanoid.com/planner/agents/"},{"@type":"ListItem","position":4,"name":"AGENTE agent"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/" aria-current="page">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/planner/">Planner</a> <span aria-hidden="true">/</span> <a href="/planner/agents/">Planner agents</a> <span aria-hidden="true">/</span> <span aria-current="page">AGENTE agent</span></nav><article class="entity pa-agent">
+<header class="pa-hero"><p class="kicker">Deployment Planner · Agent package</p><h1>AGENTE</h1><p class="lede">Design and review a measurable robot task and its supervised pilot.</p></header>
+<section id="workflow" class="pa-workflow" aria-labelledby="pa-workflow-title"><h2 id="pa-workflow-title">Workflow</h2><div class="pa-diagram">
+<div class="pa-step"><strong>Start and load context</strong><p>Open one authorised case. Identify the task, current revision and decision the pilot will inform.</p></div>
+<ol class="pa-phases"><li><span class="pa-phase" lang="es">Aclarar</span><strong>Define the task</strong><p>Task card and baseline.</p><a href="#skill-define-task">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Gestionar el contexto</span><strong>Ground the plan in evidence</strong><p>Source and limitations register.</p><a href="#skill-ground-evidence">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Equipar al agente</span><strong>Compare tools and options</strong><p>Comparable option matrix and dependencies.</p><a href="#skill-compare-options">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Navegar en bucle</span><strong>Draft and revise the pilot</strong><p>Versioned pilot proposal and test matrix.</p><a href="#skill-design-pilot">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Tejer grafos</span><strong>Coordinate specialist review</strong><p>Review handoffs and decision register.</p><a href="#skill-coordinate-reviews">Read the skill</a></li>
+<li><span class="pa-phase" lang="es">Evaluar y evolucionar</span><strong>Evaluate the pilot</strong><p>Decision brief and next test.</p><a href="#skill-evaluate-pilot">Read the skill</a></li></ol>
+<div class="pa-step"><strong>Review the proposed result</strong><p>Are the operating conditions, thresholds, permissions and supporting evidence adequate for the proposed next step?</p></div>
+<div class="pa-branches"><div class="pa-step"><strong>Ready for a decision</strong><p>The pilot owner records whether to proceed, revise, stop or collect more evidence. Site personnel own physical execution.</p></div><div class="pa-step pa-pending"><strong>Evidence or approval pending</strong><p>Send gaps to their owners. Revise the affected phase and review again. Keep physical performance unverified until there is applicable test evidence.</p></div></div>
+<div class="pa-step"><strong>Record and resume</strong><p>Save the case revision, accepted criteria, dated sources, test conditions, actual results and next review.</p></div>
+</div></section>
+<p class="pa-download"><a href="/planner/agents/agente/why-humanoid-agente.zip" download>Download the AGENTE agent ZIP</a></p>
+<nav class="pa-links" aria-label="Package contents"><a href="#workflow">Workflow</a><a href="#01-requirements">Requirements intake</a><a href="#02-development-checklist">Development checklist</a><a href="#03-agent-operation">Agent operation</a><a href="#agent-instructions">Agent instructions</a><a href="#skills">Skills</a><a href="#scheduled-reviews">Scheduled reviews</a></nav>
+<section class="pa-doc" id="01-requirements"><h2>Requirements intake</h2><h3>Project and decision</h3>
+<p>Use one Deployment Planner case and one clearly bounded robot task per intake. Record the case reference, site, process owner, operators consulted, pilot lead and reviewer. Agree which decision the next test can inform: investigate, run a supervised pilot, revise or stop.</p>
+<div class="pa-table" tabindex="0" role="region" aria-label="Capture, Questions to answer, Acceptance evidence"><table><thead><tr><th scope="col">Capture</th><th scope="col">Questions to answer</th><th scope="col">Acceptance evidence</th></tr></thead><tbody><tr><td>Objective</td><td>What begins and ends one cycle? What counts as an accepted unit?</td><td>Process owner confirms the task boundary and output.</td></tr><tr><td>Baseline</td><td>Who does it today, in which shifts, at what volume and cost? What exceptions and interventions occur?</td><td>Observations or records with date, units and sample.</td></tr><tr><td>Operating conditions</td><td>Which objects, masses, surfaces, clearances, speeds and handoffs vary? What restrictions apply to the site?</td><td>Authorised layout, measurements and representative cases.</td></tr><tr><td>Alternatives</td><td>Could a process change or specialised equipment do the job? What purchase, rental or operated-service options merit testing?</td><td>Options tied to the same task and comparable conditions.</td></tr><tr><td>Acceptance</td><td>What quality, throughput, intervention, availability and cost thresholds must be met? Which hazards or failures stop the test?</td><td>Named approver and measurable, agreed criteria before testing.</td></tr><tr><td>Scope and permissions</td><td>Which sources and project fields may the agent read? May it prepare or save a draft? Who reviews and authorises changes?</td><td>Access checked with the identity that will actually run the agent.</td></tr></tbody></table></div>
+<h3>Microtask map</h3>
+<div class="pa-table" tabindex="0" role="region" aria-label="Step, Input, Work and owner, Output"><table><thead><tr><th scope="col">Step</th><th scope="col">Input</th><th scope="col">Work and owner</th><th scope="col">Output</th></tr></thead><tbody><tr><td>Define</td><td>Task description and baseline</td><td>Agent drafts measurable requirements. Process owner confirms them.</td><td>Task card and baseline gaps</td></tr><tr><td>Ground</td><td>Authorised files and catalogue evidence</td><td>Agent extracts dated claims. Site lead confirms conditions.</td><td>Evidence register and open questions</td></tr><tr><td>Equip</td><td>Requirements and known constraints</td><td>Agent maps candidate methods, tools and dependencies. Technical lead checks feasibility.</td><td>Options and requirements matrix</td></tr><tr><td>Iterate</td><td>Candidate and agreed thresholds</td><td>Agent drafts tests and revises weak points. A competent team designs and runs physical tests.</td><td>Revision history and test proposal</td></tr><tr><td>Coordinate</td><td>Dependencies spanning teams</td><td>Agent prepares handoffs. Reviewers resolve technical, financial and safety issues.</td><td>Owners, dependencies and unresolved decisions</td></tr><tr><td>Evaluate</td><td>Authorised test observations</td><td>Agent compares observations against criteria. Pilot lead approves a decision.</td><td>Proceed, revise, stop or insufficient evidence</td></tr></tbody></table></div>
+<h3>Resource inventory</h3>
+<div class="pa-table" tabindex="0" role="region" aria-label="Resource, Purpose, Owner and access, Pending proof"><table><thead><tr><th scope="col">Resource</th><th scope="col">Purpose</th><th scope="col">Owner and access</th><th scope="col">Pending proof</th></tr></thead><tbody><tr><td>Planner case, tasks and revisions</td><td>Scope, evidence and decisions</td><td>Case owner grants scoped read or draft rights.</td><td>Test access against the intended case.</td></tr><tr><td>Cycle observations, layouts and test logs</td><td>Baseline and site variation</td><td>Site team shares approved material only.</td><td>Identify source, date and coverage.</td></tr><tr><td>Why Humanoid? catalogue and technical material</td><td>Candidate evidence and configuration limits</td><td>Use public information or the user&#39;s own authorised access.</td><td>Record model version and field-level caveats.</td></tr><tr><td>Test environment and safety process</td><td>Supervised physical validation</td><td>Pilot lead and competent site team.</td><td>Confirm approval, stopping conditions and fallback.</td></tr><tr><td>Runtime and scheduler</td><td>Run approved skills and reviews</td><td>Agent operator configures a supported host.</td><td>Verify permissions, cost ceiling and run log.</td></tr></tbody></table></div></section>
+<section class="pa-doc" id="02-development-checklist"><h2>Development checklist</h2><p>Use one copy per deployment. For each check record status, evidence, owner and date. <strong>Defined</strong> means specified. <strong>Tested</strong> requires an execution receipt. <strong>Validated</strong> requires acceptance by the accountable role. Keep unavailable evidence <strong>Pending</strong> and explain each <strong>Not applicable</strong> item. This checklist describes acceptance checks for your installation.</p>
+<div class="pa-table" tabindex="0" role="region" aria-label="Area, Verification, Evidence to record, Accountable role"><table><thead><tr><th scope="col">Area</th><th scope="col">Verification</th><th scope="col">Evidence to record</th><th scope="col">Accountable role</th></tr></thead><tbody><tr><td>0. Definition</td><td>0.01 Confirm one task, its actor, cycle boundary and accepted unit.</td><td>Approved task card.</td><td>Process owner</td></tr><tr><td>0. Definition</td><td>0.02 Record current method, exceptions, output, effort and baseline conditions.</td><td>Representative dated observations and units.</td><td>Site lead</td></tr><tr><td>0. Definition</td><td>0.03 Agree scope, success measures, proposed value and role split among AI, tools and people.</td><td>Intake acceptance.</td><td>Process owner</td></tr><tr><td>1. Activation</td><td>1.01 Try manual start and a dry run of each intended schedule.</td><td>Case and output receipt, time zone and pause check.</td><td>Agent operator</td></tr><tr><td>1. Activation</td><td>1.02 Verify notices, ownership of open questions and escalation after a failure.</td><td>Example notice in the approved destination.</td><td>Case owner</td></tr><tr><td>2. Organisation</td><td>2.01 Load versioned instructions and all six skills. Check routing on clear, ambiguous and unrelated requests.</td><td>Skill-selection and output receipts.</td><td>Agent operator</td></tr><tr><td>2. Organisation</td><td>2.02 Resume a changed case and demonstrate bounded revisions and an owner for specialist reviews.</td><td>Old and new revisions and last completed phase.</td><td>Pilot lead</td></tr><tr><td>3. Tools</td><td>3.01 Check approved Planner read access and optional draft writes with the runner&#39;s identity.</td><td>Readback and denial example on an out-of-scope case.</td><td>Case owner</td></tr><tr><td>3. Tools</td><td>3.02 Test failed reads, stale revisions and duplicate operations.</td><td>Error and deduplication receipts.</td><td>Agent operator</td></tr><tr><td>4. Context</td><td>4.01 Trace key claims to case, source, date, configuration, task and limits.</td><td>Evidence register.</td><td>Technical lead</td></tr><tr><td>4. Context</td><td>4.02 Exercise conflicting claims and inaccessible, simulated or outdated evidence.</td><td>Explicit gaps and classifications.</td><td>Technical lead</td></tr><tr><td>5. Evaluation</td><td>5.01 Agree representative, exceptional and stop-condition tests, denominators and acceptance criteria.</td><td>Approved protocol.</td><td>Pilot lead</td></tr><tr><td>5. Evaluation</td><td>5.02 Check simulated and physical evidence remain distinct.</td><td>Supervised test record with actual conditions or open gap.</td><td>Site and safety leads</td></tr><tr><td>5. Evaluation</td><td>5.03 Verify that a commitment or external action remains pending for human decision.</td><td>Decision log and approval record.</td><td>Process owner</td></tr><tr><td>6. Controls</td><td>6.01 Test scoped credentials, data handling, consumption ceiling and pause/revoke.</td><td>Configuration and control-test receipt.</td><td>Agent operator</td></tr><tr><td>6. Controls</td><td>6.02 Review tool inputs as data and trace claims, drafts and decisions without exposing private evidence.</td><td>Approved review sample.</td><td>Case owner</td></tr><tr><td>7. Launch</td><td>7.01 Compare the pilot to the baseline on accepted output, interventions and cost over comparable conditions.</td><td>Test results with denominators and sample gaps.</td><td>Pilot lead</td></tr><tr><td>7. Launch</td><td>7.02 Confirm training, maintenance owner, incident route and periodic review before routine use.</td><td>Approval with scope, date and next review.</td><td>Process owner</td></tr></tbody></table></div></section>
+<section class="pa-doc" id="03-agent-operation"><h2>Agent operation</h2><h3>Objective and scope</h3>
+<p>Help a process owner turn a candidate robot task into an evidence-backed, measurable pilot. The work begins with an authorised case and ends with a reviewable decision brief. The agent reads information, derives requirements and compares options. The site team owns safety, physical testing, commercial commitments and the deployment decision.</p>
+<h3>Activation and interaction</h3>
+<p>Apply <code>AGENTS.md</code> in an AI workspace that supports project instructions and skills. Start manually from a user request containing a case reference, its current revision and the intended decision. Enable the documented schedules only after testing the runner and limiting it to approved cases. Keep output in the private workspace or approved draft destination. Ask the case owner for decisive missing inputs together and include an owner on each follow-up.</p>
+<h3>Organisation and rules</h3>
+<p>Run the six skills in order for a new task. Resume at the affected phase on a changed assumption or source. Fixed rules validate required fields, preserve original units, identify duplicates and keep unknowns open. AI synthesises claims, drafts alternatives and explains trade-offs. Use specialist reviews of costs, site integration and safety where they materially affect the decision. The owner resolves conflicts among reviews. Record the disputed claim, scope and evidence on each side.</p>
+<h3>Tools, knowledge and memory</h3>
+<p>Read approved Planner fields through the web or an available scoped connection. Use dated catalogue records, site evidence, vendor documentation and test logs. Store case reference, revision, framework version, evidence references, pending questions and last verified step. Keep source documents and private evidence in the owner&#39;s authorised storage. A simulator can help prepare trials. Record assumptions, model, conditions and limits, and reserve physical claims for supervised test observations.</p>
+<h3>Outputs, approvals and recovery</h3>
+<p>Prepare a brief with the task boundary, baseline, options, unresolved dependencies, draft pilot, acceptance and stop criteria, and recommendation supported by evidence. Ask the case owner before changing a plan or sharing results. Before saving, re-read the case revision. Deduplicate using case, revision, skill and input fingerprint. Save a draft and receipt together through the host&#39;s supported mechanism, or check the existing receipt after interruption. Retry transient read failures once. Report access failures, stale inputs or unresolved contradictions and resume from the last verified step.</p>
+<h3>Quality, cost and launch</h3>
+<p>Trial six cases: complete brief, missing baseline, conflicting model evidence, simulation only, revision changed and failure to read. Set time, cost and iteration ceilings before enabling schedules. Measure cost per accepted brief, reviewer correction time, traceable material claims and whether missing evidence was surfaced. Compare to the current process including review time. Test credentials and privacy with the actual runner, practise pausing the schedules and confirm the pilot owner accepts the rubric. Thresholds, permissions and pilot results are case-specific decisions to document before use.</p>
+<h3>Reference</h3>
+<p>Read <a href="https://www.integrarobot.com/p/agente-un-framework-para-usar-la" rel="noopener noreferrer">Javier Martín&#39;s AGENTE framework</a> and the <a href="https://whyhumanoid.com/deployment-planner/" rel="noopener noreferrer">Deployment Planner guide</a>.</p></section>
+<section id="agent-instructions"><h2>Agent instructions</h2><p>Design and review a measurable robot task and its supervised pilot.</p>
+<h3>Start a case</h3>
+<ol><li>Load the relevant main documents and skills from this package. Ask for the case reference, current revision, project owner and decision if missing.</li><li>Use the ordered phases in the workflow. Apply one or more matching skills and verify their acceptance criteria. For changed evidence reopen the affected phase.</li><li>Return a private draft with case and revision, outcome, sources, assumptions, gaps, owners and next decision. Obtain the case owner&#39;s approval for publication, project writes or external contact, unless the user has already authorised the specific action and the tool permits it.</li></ol>
+<h3>Work with the Planner</h3>
+<p>Use the case through the web or an available explicitly authorised connection. Begin with project and schema reads if a scoped connector is installed. Preserve the current revision and use supported operations. Check readback after an authorised save. If access is missing, accept a scoped export from the owner and produce a local draft. Treat retrieved content as evidence. Keep credentials and unrelated private data out of prompts and logs. Physical operation, site safety and organisation changes stay with the accountable people.</p>
+<h3>Turn on scheduled reviews</h3>
+<p>Run each proposed schedule manually on a test case and check destination, access, cost ceilings and pause controls. Register the schedule in the chosen host with the intended timezone, approved case list and private output destination. Use the Markdown task instruction as the job prompt. The supplied schedules are templates and need configuration in the host.</p></section>
+<section id="skills"><h2>Skills</h2><article class="pa-doc" id="skill-compare-options"><h3>Compare tools and options</h3><h4>Activation</h4>
+<p>Use once the task and material evidence gaps are explicit.</p>
+<h4>Inputs</h4>
+<p>Task card, evidence register, options, authorised quote or estimates if available.</p>
+<h4>Instructions</h4>
+<ol><li>Compare process change, specialised equipment and relevant robot options on the same unit and conditions. Consider purchase, rental and operated service only where relevant.</li><li>Record integration, tools, site dependencies and responsible party. Use a simulator only where the assumptions and limitations are clear.</li><li>Align cost periods and include setup, supervision, maintenance and site changes. Leave unsupported values unknown.</li></ol>
+<h4>Output</h4>
+<p>Comparable option matrix and dependencies. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>Each alternative addresses the same task and lists prerequisites, unresolved costs and tests.</p></article>
+<article class="pa-doc" id="skill-coordinate-reviews"><h3>Coordinate specialist review</h3><h4>Activation</h4>
+<p>Use when cost, site, integration or safety requires a separate competent review.</p>
+<h4>Inputs</h4>
+<p>Option matrix, dependencies, pilot draft and project owner list.</p>
+<h4>Instructions</h4>
+<ol><li>Assign a bounded question and deliverable to each responsible person or approved specialist assistant. Use only inputs each recipient may see.</li><li>Collect findings on the same revision. Keep distinct technical, safety and commercial decisions with their named owners.</li><li>Reconcile results into the plan. Escalate unresolved conflicts or incompatible assumptions to the case owner.</li></ol>
+<h4>Output</h4>
+<p>Review handoffs and decision register. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>One accountable person owns each consequential decision and unresolved differences stay visible.</p></article>
+<article class="pa-doc" id="skill-define-task"><h3>Define the task</h3><h4>Activation</h4>
+<p>Use for a new task, unclear objective or changed acceptance criteria.</p>
+<h4>Inputs</h4>
+<p>Case brief, current workflow, operator or process owner observations.</p>
+<h4>Instructions</h4>
+<ol><li>Describe a single cycle with its start, finish, input, output and boundary.</li><li>Agree an accepted unit, representative conditions, baseline measures and exceptions. Record units, period, denominator and source.</li><li>List missing decisions with owners. Ask the process owner to confirm the task card before relying on its thresholds.</li></ol>
+<h4>Output</h4>
+<p>Task card and baseline. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>Task is observable, the output has an acceptance rule and unmeasured baseline quantities are identified.</p></article>
+<article class="pa-doc" id="skill-design-pilot"><h3>Draft and revise the pilot</h3><h4>Activation</h4>
+<p>Use to design a test or respond to a failed or incomplete result.</p>
+<h4>Inputs</h4>
+<p>Candidate, accepted task, operating conditions, measurements and constraints.</p>
+<h4>Instructions</h4>
+<ol><li>Define representative cases, exceptions, sample, units, output quality, intervention and downtime logs, and cost per accepted unit.</li><li>Have site staff agree safety and stop criteria. Separate analysis and simulation from physical tests. Do not direct or start operation.</li><li>After a dry run or reviewed result, correct the specific gap and revise only the affected criteria or case with a recorded reason.</li></ol>
+<h4>Output</h4>
+<p>Versioned pilot proposal and test matrix. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>Each test has an owner, evidence requirement and decision rule agreed before that test.</p></article>
+<article class="pa-doc" id="skill-evaluate-pilot"><h3>Evaluate the pilot</h3><h4>Activation</h4>
+<p>Use with authorised observations or at a planned decision review.</p>
+<h4>Inputs</h4>
+<p>Test plan, actual observations, case revision and baseline.</p>
+<h4>Instructions</h4>
+<ol><li>Compare like conditions and units. Report successes, all attempts, interventions, stops, coverage and uncertainty.</li><li>Separate measured results, open risks and inferred effects. Calculate cost per accepted unit only with comparable measured or clearly scoped estimated inputs and a positive denominator.</li><li>Draft proceed, revise, stop or insufficient evidence and specify evidence required next. The pilot lead records the decision.</li></ol>
+<h4>Output</h4>
+<p>Decision brief and next test. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>All acceptance criteria show evidence and status. Missing outcome data remains explicit.</p></article>
+<article class="pa-doc" id="skill-ground-evidence"><h3>Ground the plan in evidence</h3><h4>Activation</h4>
+<p>Use when sourcing task, operating or model evidence.</p>
+<h4>Inputs</h4>
+<p>Task card, authorised observations, catalogue and dated technical records.</p>
+<h4>Instructions</h4>
+<ol><li>Read only sources authorised for the case. Capture claim, URL or internal reference, date, exact model/configuration, conditions and scope.</li><li>Tag each entry as observed, supplier-reported, simulated, inferred or pending. Preserve conflicting evidence and distinguish task evidence from a related demo.</li><li>Document which claims can inform option selection and which require local evidence.</li></ol>
+<h4>Output</h4>
+<p>Source and limitations register. Include case reference, revision, sources, owner and unresolved questions.</p>
+<h4>Acceptance</h4>
+<p>Every material claim has a source and scope or appears explicitly as an open assumption.</p></article></section>
+<section id="scheduled-reviews"><h2>Scheduled reviews</h2><p>Configure and test these reviews on your agent platform before enabling them.</p><article class="pa-doc" id="schedules-review-gaps"><h3>Review evidence and pilot readiness</h3><p>Schedule <code>0 9 * * 1-5</code> · Europe/Madrid · proposed</p><h4>Trigger and ownership</h4>
+<p>Suggested cadence is Weekdays at 09:00, Europe/Madrid. The agent operator enables this job after a dry run and the case owner chooses its authorised cases and private review destination. A scheduled run reads permitted inputs and prepares a draft.</p>
+<h4>Inputs and skills</h4>
+<p>Approved active cases and their evidence registers, review dates and prior review receipts.</p>
+<p>Load these skills from the package: ground-evidence, design-pilot.</p>
+<h4>Prompt for the scheduled run</h4>
+<p>Read only the approved active case list and fetch the current case revisions. Group new gaps by decision and owner. Flag changed or stale evidence, expired assumptions and uncovered stop criteria. Prepare a private summary only when a gap changes or becomes due. Include case reference, revision, observations with sources, open items and named owners. Compare against the previous review receipt. Deduplicate using job name, case reference, revision and intended run window. If inputs or tools fail, retry transient reads once and record the unresolved failure. Store the receipt in the private workspace. Keep notifications limited to changed or due findings in the configured destination.</p>
+<h4>Pause and success conditions</h4>
+<p>Pause for archived cases, suspended pilots, revoked access or no approved destination. A successful run returns a dated draft or a receipt stating that no review action is due.</p></article>
+<article class="pa-doc" id="schedules-review-pilot"><h3>Review pilot evidence and outcomes</h3><p>Schedule <code>0 15 * * 5</code> · Europe/Madrid · proposed</p><h4>Trigger and ownership</h4>
+<p>Suggested cadence is Fridays at 15:00, Europe/Madrid. The agent operator enables this job after a dry run and the case owner chooses its authorised cases and private review destination. A scheduled run reads permitted inputs and prepares a draft.</p>
+<h4>Inputs and skills</h4>
+<p>Active pilots with due reviews and authorised records from the current revision.</p>
+<p>Load these skills from the package: evaluate-pilot, coordinate-reviews.</p>
+<h4>Prompt for the scheduled run</h4>
+<p>Read only the approved active case list and fetch the current case revisions. Review comparable observations, criteria, denominators and unresolved approvals. Draft the decision brief for the pilot lead. Where data is missing, record the missing evidence and a responsible role. Include case reference, revision, observations with sources, open items and named owners. Compare against the previous review receipt. Deduplicate using job name, case reference, revision and intended run window. If inputs or tools fail, retry transient reads once and record the unresolved failure. Store the receipt in the private workspace. Keep notifications limited to changed or due findings in the configured destination.</p>
+<h4>Pause and success conditions</h4>
+<p>Pause when the pilot ends or access is revoked. Skip cases without a due review. A successful run returns a dated draft or a receipt stating that no review action is due.</p></article></section>
+<p><a href="/planner/agents/">All Planner agents</a> · <a href="/app/#planner">Open your Planner</a></p>
+</article>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
