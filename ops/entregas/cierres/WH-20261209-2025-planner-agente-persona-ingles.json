@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261209-2025-planner-agente-persona-ingles",
+  "tarea": "Publicar en inglés los rótulos de los esquemas AGENTE y PERSONA",
+  "origen": "Corrección de Javier en las dos páginas del Planner el 9 de diciembre de 2026",
+  "fecha": "2026-12-09T20:25:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "AGENTE reutiliza los seis nombres ingleses del marco compartido del Planner.",
+    "PERSONA muestra en inglés sus siete etapas, desde Purpose hasta Learning.",
+    "Las páginas web y los documentos HTML dentro de ambos ZIP muestran los mismos rótulos en inglés."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Esquema AGENTE",
+      "url": "https://whyhumanoid.com/planner/agents/agente/#workflow"
+    },
+    {
+      "etiqueta": "Esquema PERSONA",
+      "url": "https://whyhumanoid.com/planner/agents/persona/#workflow"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/717"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48379202628"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48383637948"
+    }
+  ],
+  "despliegue": [
+    "PR 717 con CI superada, fusión 255a0e6745811efd33489e26759cc9df6f19ce77 y despliegue de Pages 48383637948 comprobado en producción."
+  ],
+  "verificaciones": [
+    "80 comprobaciones locales y 79 en producción, incluidos los rótulos de los esquemas a 320, 390 y 1440 píxeles.",
+    "Se abrieron ambos ZIP descargados en producción y se comprobaron los nombres de las fases en el esquema HTML para lectura sin conexión.",
+    "Los únicos documentos modificados dentro de los ZIP son los dos esquemas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Corrección visible en las páginas y descargas del Planner.",
+  "corrige": "WH-20261209-1927-planner-agente-persona"
+}
