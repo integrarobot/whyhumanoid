@@ -16,7 +16,7 @@
       {
         "position": 1,
         "headline": "🧠 Amazon has presented FAR-1, a model that helps robots interpret what they see.",
-        "body_markdown": "🧠 [Amazon](https://far.amazon/blog/far-1-base/) has presented **FAR-1**, a model that helps robots interpret what they see. The company says it already uses it in about **500 robots in production** and expects to multiply that figure by ten in 2027. It does not specify that they are humanoids."
+        "body_markdown": "## Research and models\n\n🧠 [Amazon](https://far.amazon/blog/far-1-base/) has presented **FAR-1**, a model that helps robots interpret what they see. The company says it already uses it in about **500 robots in production** and expects to multiply that figure by ten in 2027. It does not specify that they are humanoids."
       },
       {
         "position": 2,
@@ -41,7 +41,7 @@
       {
         "position": 6,
         "headline": "📊 Counterpoint Research estimates that more than 16,000 humanoids were shipped in the third quarter of 2026 and more than 38,000 between January and September.",
-        "body_markdown": "📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estimates that **more than 16,000 humanoids** were shipped in the third quarter of 2026 and more than 38,000 between January and September. Service uses accounted for most of the growth. These are shipments, not robots installed and in operation."
+        "body_markdown": "## Industry, products and infrastructure\n\n📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estimates that **more than 16,000 humanoids** were shipped in the third quarter of 2026 and more than 38,000 between January and September. Service uses accounted for most of the growth. These are shipments, not robots installed and in operation."
       },
       {
         "position": 7,
@@ -66,7 +66,7 @@
       {
         "position": 11,
         "headline": "💻 AMD has bought Robotec.ai, a Polish company that develops tools for simulating robots.",
-        "body_markdown": "💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) has bought **Robotec.ai**, a Polish company that develops tools for simulating robots. Its technology makes it possible to test real chips connected to virtual machines and environments before the hardware design is decided."
+        "body_markdown": "## Funding and corporate deals\n\n💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) has bought **Robotec.ai**, a Polish company that develops tools for simulating robots. Its technology makes it possible to test real chips connected to virtual machines and environments before the hardware design is decided."
       },
       {
         "position": 12,
@@ -91,7 +91,7 @@
       {
         "position": 16,
         "headline": "🧺 Sunday Robotics has tested its robot Memo in 20 homes.",
-        "body_markdown": "🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) has tested its robot **Memo in 20 homes**. According to the company, it handled 1,860 garments in 121 folding sessions, without remote control for 99.8% of task time. That percentage measures time without intervention, not the share of sessions completed successfully."
+        "body_markdown": "## Deployments and operations\n\n🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) has tested its robot **Memo in 20 homes**. According to the company, it handled 1,860 garments in 121 folding sessions, without remote control for 99.8% of task time. That percentage measures time without intervention, not the share of sessions completed successfully."
       },
       {
         "position": 17,
@@ -121,7 +121,7 @@
     "status": "reviewed",
     "reviewed_by": "Claude",
     "reviewed_on": "2026-12-09",
-    "review_evidence": "Translated from the complete public source transported by Codex (Substack post 228527978, body_html SHA-256 9b2822601b441b5b43bd1db2dca8a6d4963dce3b323dd049eba318ac2caf58bf, post_date 2026-12-09T11:00:56Z). Compared every paragraph of the main article and all 20 news items with the Spanish source: same order, every link URL, bold and emoji kept, nothing omitted or merged. PERSONA and AGENTE keep their Spanish identity; each letter's Spanish word stays in bold with an English gloss, and no English acronym is invented. The McKinsey report title is given in its original English. Removed as platform markup, not prose: the header image, the Substack share widget (its button and its 'Si te ha gustado este artículo te animo a compartirlo con tus amigos' caption) and the horizontal rules. The four thematic headings organise the block and are not items: Investigación y modelos / Research and models (items 1-5); Industria, productos e infraestructura / Industry, products and infrastructure (items 6-10); Financiación y operaciones corporativas / Funding and corporate deals (items 11-15); Despliegues y operaciones / Deployments and operations (items 16-20). Claims stay attributed as in the source (company says, reports, estimates, plans), with its distinctions kept: shipments are not installed robots, a simulation is not a robot working, a certification applies to one vehicle, a contract funds integration, intervention-free time is not session success. 'La carga' in the closing paragraph is read as charging."
+    "review_evidence": "Translated from the complete public source transported by Codex (Substack post 228527978, body_html SHA-256 9b2822601b441b5b43bd1db2dca8a6d4963dce3b323dd049eba318ac2caf58bf, post_date 2026-12-09T11:00:56Z). Compared every paragraph of the main article and all 20 news items with the Spanish source: same order, every link URL, bold and emoji kept, nothing omitted or merged. PERSONA and AGENTE keep their Spanish identity; each letter's Spanish word stays in bold with an English gloss, and no English acronym is invented. The McKinsey report title is given in its original English. Removed as platform markup, not prose: the header image, the Substack share widget (its button and its 'Si te ha gustado este artículo te animo a compartirlo con tus amigos' caption) and the horizontal rules. The four thematic headings of the source are kept reader-visible as a level-2 heading at the start of the first item of each section, in the original and the translation; they are not stories and add no item: Investigación y modelos / Research and models (items 1-5); Industria, productos e infraestructura / Industry, products and infrastructure (items 6-10); Financiación y operaciones corporativas / Funding and corporate deals (items 11-15); Despliegues y operaciones / Deployments and operations (items 16-20). Claims stay attributed as in the source (company says, reports, estimates, plans), with its distinctions kept: shipments are not installed robots, a simulation is not a robot working, a certification applies to one vehicle, a contract funds integration, intervention-free time is not session success. 'La carga' in the closing paragraph is read as charging."
   },
-  "original_sha256": "3ac886393cc8f68db484e8177b8611809acabea6647a6fdb5f01cc26ddbf3db1"
+  "original_sha256": "c9269fc214c2a3b3156f6627eefabaa04d3df8c770a8f93f28767e4004d1902c"
 }

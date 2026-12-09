@@ -592,12 +592,16 @@ test('News archives keep their display (whole text once, plain Permalink, no hea
   const store = readStore(root);
   const years = yearsOf(store.config);
   const archives = ['news/index.html', ...years.map((y) => `news/${y}/index.html`)];
+  const sourceHeadings = new Set([...store.editions.values()].flatMap((ed) => (ed?.more_news?.items ?? []).flatMap((it) => [...String(it.body_markdown ?? '').matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => htmlEsc(m[1].trim())))));
   for (const f of archives) {
     const html = read(f);
     const entries = html.match(/<article class="ed-entry"[\s\S]*?<\/article>/g) ?? [];
     assert.ok(entries.length, `${f}: lists entries`);
     for (const e of entries) {
-      assert.doesNotMatch(e, /<h[1-6][\s>]/, `${f}: no heading over an entry`);
+      // A section heading of the source kept in the item's own body renders inside .ed-body; nothing is generated around it.
+      const body = e.match(/<div class="ed-body">([\s\S]*?)<\/div><a class="ed-permalink"/)?.[1] ?? '';
+      assert.doesNotMatch(body ? e.replace(body, '') : e, /<h[1-6][\s>]/, `${f}: no heading over an entry`);
+      for (const h of body.match(/<h[1-6]>[\s\S]*?<\/h[1-6]>/g) ?? []) assert.ok(sourceHeadings.has(h.replace(/<[^>]+>/g, '')), `${f}: heading ${h} is a source heading of an item body`);
       assert.match(e, /<a class="ed-permalink" href="\/news\/[^"]+\/\d{2}\/" aria-label="[^"]+">Permalink<\/a><\/article>$/, `${f}: the permalink text stays "Permalink"`);
     }
   }

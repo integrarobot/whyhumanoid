@@ -270,6 +270,8 @@ The weekly feed changes data only and never this display.
   item shows its whole `body_markdown` once, through the safe renderer, with its own source links (the company or
   source words link to the source URL, never to our item page).
   - No heading generated from the first sentence, no excerpt, no truncation, no numbered list.
+  - A section heading of the source kept at the start of an item's own `body_markdown` (as `##`, PERSONA of 9 Dec
+    2026) is part of that body and renders inside it; it is never generated, never a story and never the headline.
   - The only internal link is a small separate "Permalink" to `/news/<edition_id>/<NN>/`, which does not repeat the
     text. The paragraph is never wrapped in an internal link.
   - An item with an empty body shows its headline as its text.

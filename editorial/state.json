@@ -1,6 +1,6 @@
 {
   "note": "Written by tools/editorial.mjs ingest: the last package and the content hash of every edition and original. No clock.",
-  "last_package_sha256": "73d7b240f84095fe233ee9ef21cdb37b56a0f4cb4d936228308cf1218f0ab853",
+  "last_package_sha256": "085ccb6a415653f0608951ff8632f3980802670a31d8255375b93e58b1338dfa",
   "editions": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "ec28f5d10e462af2fff81a7fc7d417ad91bb7276a3456d5551150b5898472da2",
     "nl-2025-01-10-nvidia-hara-de-pegamento-entre-la": "1e6d40aeb1f692692d3f53dcd6756c338e864e0028c45b991cd86193752abac9",
@@ -124,7 +124,7 @@
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor": "fe7d2a1a3039ea83fb903f9ddde611d7da0742630b2503cb2d016040eee6fb60",
     "nl-2026-11-25-why-humanoid": "1b9e81900e5a4a588bb8d83ffc011185d8ed52446b8e4468995e852778d6f5d0",
     "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta": "860b3a3db79cca57093f42166113249b19b9fabf9f015a2a8dd346d168bf61d8",
-    "nl-2026-12-09-persona-el-framework-para-involucrar": "8fb7675113249b787d612b724b1c6fa3f7a60d9b51bb659ee90db1c44a3a7d04"
+    "nl-2026-12-09-persona-el-framework-para-involucrar": "a9f414e1fcc99b8298b0bc65ed0a9bbca6a845a48022d178d0d6e54689d8aa76"
   },
   "originals": {
     "nl-2025-01-07-por-que-ahora-asi-entraron-los-llm": "da15644528fdfeecba2745df5ada54058f337296b4b03c30c594f0ba0bd1ae15",
@@ -212,6 +212,6 @@
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor": "85f049a1fbaf3a8096e6b393d6d386b4b252765fe0c062ba2315d72899462b7a",
     "nl-2026-11-25-why-humanoid": "5bf5aed82783572129223fe78a995c762dadb68dc62c57c44bf60eeed10373be",
     "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta": "db6ffe8f31eccd5ff59bb8ac3f14bf443dd791203f3d4e2a461ff31b478dcee5",
-    "nl-2026-12-09-persona-el-framework-para-involucrar": "3ac886393cc8f68db484e8177b8611809acabea6647a6fdb5f01cc26ddbf3db1"
+    "nl-2026-12-09-persona-el-framework-para-involucrar": "c9269fc214c2a3b3156f6627eefabaa04d3df8c770a8f93f28767e4004d1902c"
   }
 }

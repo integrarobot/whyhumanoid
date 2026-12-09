@@ -10,7 +10,7 @@
       {
         "position": 1,
         "headline": "🧠 Amazon ha presentado FAR-1, un modelo para que los robots interpreten lo que ven.",
-        "body_markdown": "🧠 [Amazon](https://far.amazon/blog/far-1-base/) ha presentado **FAR-1**, un modelo para que los robots interpreten lo que ven. La empresa afirma que ya lo usa en unos **500 robots en producción** y prevé multiplicar esa cifra por diez en 2027. No especifica que se trate de humanoides."
+        "body_markdown": "## Investigación y modelos\n\n🧠 [Amazon](https://far.amazon/blog/far-1-base/) ha presentado **FAR-1**, un modelo para que los robots interpreten lo que ven. La empresa afirma que ya lo usa en unos **500 robots en producción** y prevé multiplicar esa cifra por diez en 2027. No especifica que se trate de humanoides."
       },
       {
         "position": 2,
@@ -35,7 +35,7 @@
       {
         "position": 6,
         "headline": "📊 Counterpoint Research estima que se enviaron más de 16.000 humanoides en el tercer trimestre de 2026 y más de 38.000 entre enero y septiembre.",
-        "body_markdown": "📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estima que se enviaron **más de 16.000 humanoides** en el tercer trimestre de 2026 y más de 38.000 entre enero y septiembre. Los usos en servicios aportaron la mayor parte del crecimiento. Son envíos, no robots instalados y en funcionamiento."
+        "body_markdown": "## Industria, productos e infraestructura\n\n📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estima que se enviaron **más de 16.000 humanoides** en el tercer trimestre de 2026 y más de 38.000 entre enero y septiembre. Los usos en servicios aportaron la mayor parte del crecimiento. Son envíos, no robots instalados y en funcionamiento."
       },
       {
         "position": 7,
@@ -60,7 +60,7 @@
       {
         "position": 11,
         "headline": "💻 AMD ha comprado Robotec.ai, una empresa polaca que desarrolla herramientas para simular robots.",
-        "body_markdown": "💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) ha comprado **Robotec.ai**, una empresa polaca que desarrolla herramientas para simular robots. Su tecnología permite probar chips reales conectados a máquinas y entornos virtuales antes de decidir el diseño del hardware."
+        "body_markdown": "## Financiación y operaciones corporativas\n\n💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) ha comprado **Robotec.ai**, una empresa polaca que desarrolla herramientas para simular robots. Su tecnología permite probar chips reales conectados a máquinas y entornos virtuales antes de decidir el diseño del hardware."
       },
       {
         "position": 12,
@@ -85,7 +85,7 @@
       {
         "position": 16,
         "headline": "🧺 Sunday Robotics ha probado su robot Memo en 20 hogares.",
-        "body_markdown": "🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) ha probado su robot **Memo en 20 hogares**. Según la empresa, manipuló 1.860 prendas en 121 sesiones de doblado, sin control remoto durante el 99,8 % del tiempo de tarea. Ese porcentaje mide el tiempo sin intervención, no la proporción de sesiones completadas con éxito."
+        "body_markdown": "## Despliegues y operaciones\n\n🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) ha probado su robot **Memo en 20 hogares**. Según la empresa, manipuló 1.860 prendas en 121 sesiones de doblado, sin control remoto durante el 99,8 % del tiempo de tarea. Ese porcentaje mide el tiempo sin intervención, no la proporción de sesiones completadas con éxito."
       },
       {
         "position": 17,

@@ -7,7 +7,7 @@
   },
   "items": {
     "nl-2026-12-09-persona-el-framework-para-involucrar/01": {
-      "content_sha256": "213172d8fe6a7cff0f3c8ca3dc9495408095fd419677c22911534b45ca36c43b",
+      "content_sha256": "f478727a96e299e12e7b731e26ff48bf6134235a43c462bb59d249179b8b8d60",
       "reviewer": "Claude",
       "reviewed_on": "2026-12-09",
       "disposition": "matched",
@@ -61,7 +61,7 @@
       "note": "Vega here is Niantic Spatial's place model, not the Dexmate robot named Vega; that candidate is rejected."
     },
     "nl-2026-12-09-persona-el-framework-para-involucrar/06": {
-      "content_sha256": "f9d3a995137ed4148f051ca3970d5f06e7214d9b0f92f854d7db8d46e9a27d47",
+      "content_sha256": "f049673ab93d815b9af1a223ea72c95ee94baf188694424d843651d201fe0a84",
       "reviewer": "Claude",
       "reviewed_on": "2026-12-09",
       "disposition": "not_company_specific",
@@ -114,7 +114,7 @@
       ]
     },
     "nl-2026-12-09-persona-el-framework-para-involucrar/11": {
-      "content_sha256": "35b0f90f082421e1814a733bab6c38ba42e48293b6a7cf54c4b4349ef3ad9dbb",
+      "content_sha256": "5d0f898e5f891bb3ab159fb72fecac79c47651c57c8a43f759285c91aec20fbb",
       "reviewer": "Claude",
       "reviewed_on": "2026-12-09",
       "disposition": "matched",
@@ -190,7 +190,7 @@
       "note": "The item names Digit without a generation, so the catalogue's Digit 5 (in development) is not selected; Digit Robotics is a different company and is rejected. The contract funds integration; it does not establish inspections in operation."
     },
     "nl-2026-12-09-persona-el-framework-para-involucrar/16": {
-      "content_sha256": "e7794fc55fafeca567258aad74e82b371c0f521ad631000b60936672c491655c",
+      "content_sha256": "cc30e24d7a9bfe1c8af0359187aea56c89c8c1212e0264703c4a3b4649a34219",
       "reviewer": "Claude",
       "reviewed_on": "2026-12-09",
       "disposition": "matched",
@@ -671,12 +671,19 @@
       "content_sha256": "4c46ad0b4332868cd37a0d19fa3275a335df2b75b7dc2ed04b3f306226139e70",
       "reviewer": "Claude",
       "reviewed_on": "2026-12-09",
-      "disposition": "needs_review",
-      "unmatched_names": [
-        "Massachusetts Institute of Technology (MIT)",
-        "Carnegie Mellon University"
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "cmp_carnegie-mellon-university",
+          "company_path": "/companies/carnegie-mellon-university/",
+          "relation": "participant",
+          "note": "Co-developer of Workspace Models with MIT CSAIL: the linked MIT News article (news.mit.edu, 1 December 2026) names Carnegie Mellon University's Machine Learning Department in its introduction and lists CMU co-authors; read by Codex on 2026-12-09."
+        }
       ],
-      "note": "The item text names only MIT. Carnegie Mellon University now has a profile, but any co-authorship rests on the linked paper's author list, which could not be reread here; not linked until checked."
+      "unmatched_names": [
+        "Massachusetts Institute of Technology (MIT)"
+      ],
+      "note": "Research organisations; MIT has no canonical profile in the current public model. No robot inferred."
     },
     "roundup-2026-12-04-why-humanoid-daily/04": {
       "content_sha256": "52a1fbeef68d7d9bd06913fb1e3a611875a3baae60d0335243708c6d407c8c9b",
