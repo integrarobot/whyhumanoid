@@ -19,6 +19,7 @@ import { CATEGORIES, PREVIEW_ROWS } from '../server/src/access/matrix.js';
 import { projectionProblems } from './export-public.mjs';
 import { presentationProblems, robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { makerHeroLinks } from './robot-routes.mjs';
+import { readProfileSpecs, benchmarkProfilePath } from './benchmark-profile-view.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -361,7 +362,11 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
     const tile = d.querySelector(`.dtile[data-ds="${r.id}"]`);
     if (!tile || tile.closest('.lane')?.dataset.lane !== r.lane) fail(`${p}: ${r.id} is not in its ${r.lane} lane`);
     if (r.source_url && !card?.querySelector(`a[href="${r.source_url}"]`)) fail(`${p}: ${r.id} has no source link`);
-    for (const b of r.related_benchmarks) if (!card?.querySelector(`a[href="/benchmarks/#${b.id}"]`)) fail(`${p}: ${r.id} does not link ${b.id}`);
+    for (const b of r.related_benchmarks) {
+      const profile = readProfileSpecs().find((spec) => spec.benchmark_id === b.id);
+      const href = profile ? benchmarkProfilePath(profile.slug) : `/benchmarks/#${b.id}`;
+      if (!card?.querySelector(`a[href="${href}"]`)) fail(`${p}: ${r.id} does not link ${b.id} at ${href}`);
+    }
   }
   const fmt = (q) => `${{ approximate: 'about ', more_than: 'more than ' }[q.qualifier] ?? ''}${Number(q.value).toLocaleString('en-GB', { maximumFractionDigits: 2 })} ${q.unit}`;
   for (const q of atlas.quantities) {
