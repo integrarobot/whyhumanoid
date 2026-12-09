@@ -6,6 +6,273 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "nl-2026-12-09-persona-el-framework-para-involucrar/01": {
+      "content_sha256": "213172d8fe6a7cff0f3c8ca3dc9495408095fd419677c22911534b45ca36c43b",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Amazon is the named author of the FAR-1 announcement. The item says it does not specify humanoids; no robot model inferred."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/02": {
+      "content_sha256": "7755bcd2472440d6a3eb52e4afaac79f96e4f3cab6b9ce41c601829d28c18516",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Flexion"
+      ],
+      "note": "Flexion has no company profile in the current public model."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/03": {
+      "content_sha256": "90c03dcb291c9907e6e5684fe534c6c33978ec530eb4482417a20d07f6b9b439",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "RoboColosseum"
+      ],
+      "note": "Dream-1, GPT-6.2 Astra and Claude Fable 5.2 are evaluated AI models and YAM an evaluation platform; none is linked as a company."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/04": {
+      "content_sha256": "11d333484c9a790fdbe45d7b7623dfc54775a198135d177c2e5485ee408d58e4",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Embo"
+      ],
+      "note": "Embo has no company profile; the seven-minute sequence is a simulation output, not a robot."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/05": {
+      "content_sha256": "fa1e7cc06cc43d3ec1eec0ccb6509ce90d234ab6f4e833634ff6a74eba9aa5d5",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Niantic Spatial"
+      ],
+      "note": "Vega here is Niantic Spatial's place model, not the Dexmate robot named Vega; that candidate is rejected."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/06": {
+      "content_sha256": "f9d3a995137ed4148f051ca3970d5f06e7214d9b0f92f854d7db8d46e9a27d47",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "not_company_specific",
+      "note": "Counterpoint Research market shipment estimate with no vendor named in the item."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/07": {
+      "content_sha256": "d5b299cdeda66c125a19a15ae2310614637ddf854bd1f0bb8ec3713ee301e8b8",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "TACTILIA"
+      ]
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/08": {
+      "content_sha256": "cf4823948ed1948ea55fb536a3cf70eb86f269372b9475522385848e87485041",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lg",
+          "company_path": "/companies/lg/",
+          "relation": "subject",
+          "note": "Opened the Seoul robot training data center with South Korea's industry ministry."
+        }
+      ],
+      "unmatched_names": [
+        "South Korea's Ministry of Industry"
+      ],
+      "note": "The M.AX alliance is a programme, not a company."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/09": {
+      "content_sha256": "6131186f2410bc350fb1ea0fbb8652ffea20460afbc24c1f5d6d75ca849dc686",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Oxa",
+        "TÜV SÜD"
+      ]
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/10": {
+      "content_sha256": "d2d3c0f2e71ab581691fc062941602f3e07ff45bbed78838dcb6382d364da681",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "1HMX"
+      ]
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/11": {
+      "content_sha256": "35b0f90f082421e1814a733bab6c38ba42e48293b6a7cf54c4b4349ef3ad9dbb",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_advanced-micro-devices",
+          "company_path": "/companies/advanced-micro-devices/",
+          "relation": "subject",
+          "note": "Acquirer"
+        }
+      ],
+      "unmatched_names": [
+        "Robotec.ai"
+      ],
+      "note": "Robotec.ai is not Robotechnik Intelligent Te."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/12": {
+      "content_sha256": "74abf870a9d990b8156bb52231ef17995ac0758406f62848fc0a51dd0b3caf35",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Mecka",
+        "Lightspeed",
+        "CapitalG"
+      ],
+      "note": "CapitalG is Alphabet's growth fund; the parent is not linked."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/13": {
+      "content_sha256": "19daf3cae2140a6acf296d3c955f1df5b209fa9822363567275f9fa017194393",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_enchanted",
+          "company_path": "/companies/enchanted/",
+          "relation": "subject",
+          "robot": 26
+        }
+      ],
+      "note": "Enchanted Tools, maker of Mirokaï. The liquidation concerns the company; no claim about the robot's operation."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/14": {
+      "content_sha256": "d9640a1e2bc081196b9cc9a99c1b264ba8ad5d4ca4f402567973cf269f0c82b2",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "FLEXOO",
+        "SPRIND"
+      ]
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/15": {
+      "content_sha256": "ff5a9f944e3ebe35d71cbca01d0ff7dd4ea13c0671561af8918bbee0cd5fe438",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "int_asylonrobotics.com",
+          "company_path": "/companies/asylon-robotics/",
+          "relation": "subject",
+          "note": "Contract party"
+        },
+        {
+          "company": "org_agility_robotics",
+          "company_path": "/companies/agility-robotics/",
+          "relation": "subject",
+          "note": "Contract party; maker of Digit"
+        }
+      ],
+      "note": "The item names Digit without a generation, so the catalogue's Digit 5 (in development) is not selected; Digit Robotics is a different company and is rejected. The contract funds integration; it does not establish inspections in operation."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/16": {
+      "content_sha256": "e7794fc55fafeca567258aad74e82b371c0f521ad631000b60936672c491655c",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_sunday",
+          "company_path": "/companies/sunday/",
+          "relation": "subject",
+          "robot": 120
+        }
+      ],
+      "note": "Memo's reviewed maker is Sunday. The separate Sunday Robotics catalogue entry is a duplicate reported, not merged, and not linked a second time."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/17": {
+      "content_sha256": "e2082557cd797fb95285cc5e311d007325fa766135ce61a7d0111350ff7753aa",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_loxxess",
+          "company_path": "/companies/loxxess/",
+          "relation": "subject",
+          "note": "Operator of the Bor warehouse pilot"
+        },
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "platform_used",
+          "robot": 245
+        },
+        {
+          "company": "mfr_pudu",
+          "company_path": "/companies/pudu/",
+          "relation": "platform_used",
+          "note": "PUDU MP2000 mobile robot; not a catalogue humanoid model"
+        }
+      ],
+      "note": "No pilot results published."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/18": {
+      "content_sha256": "2913baa9b3ccbdd0f9ef16911796cf6a97cc3506e3dbfbd6c48c71432154f784",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_boston_dynamics",
+          "company_path": "/companies/boston-dynamics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Stretch is not a catalogue humanoid model; no robot selected."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/19": {
+      "content_sha256": "6fc53762595fa7b78cd349b9c65a5cd90ebac877b9b2c7e87538bdbea49b5b2e",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_geek",
+          "company_path": "/companies/geek/",
+          "relation": "subject",
+          "robot": 213
+        }
+      ],
+      "note": "Geekplus is the brand of Geek+, maker of Gino 1 in the catalogue. Customer warehouses are not identified."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/20": {
+      "content_sha256": "af5ade7efcda5ed8d0bc0ff5b867bda0e87088ece92658a7c01e8e8e06275b0c",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_serve-robotics",
+          "company_path": "/companies/serve-robotics/",
+          "relation": "subject"
+        }
+      ]
+    },
     "roundup-2026-12-09-why-humanoid-daily/01": {
       "content_sha256": "1f529b7a40d16806120aad52d3f58dc4221b885fb5cce1abae92b287f6e08a7c",
       "reviewer": "Codex",
@@ -269,8 +536,8 @@
     },
     "roundup-2026-12-04-humanoid-robots/01": {
       "content_sha256": "54c81377334866a2a7cd1a6cefbe66836ef67cec0e5658ec3cdd157050d64c62",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-04",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
@@ -278,14 +545,20 @@
           "company_path": "/companies/agibot/",
           "relation": "platform_used",
           "note": "Mitsubishi Estate is testing two AGIBOT models, A3 Ultra and G2, so the one company relationship has no single robot selected."
+        },
+        {
+          "company": "org_mitsubishi_estate",
+          "company_path": "/companies/mitsubishi-estate/",
+          "relation": "subject",
+          "note": "Runs the trial at its Tokyo headquarters with TMIP"
         }
       ],
       "unmatched_names": [
-        "Mitsubishi Estate",
         "Tokyo Marunouchi Innovation Platform (TMIP)",
         "INSOL-HIGH (J-HRTI)",
         "Fuyo General Lease"
-      ]
+      ],
+      "note": "Tokyo is the place and Ultra part of the A3 Ultra model name; the companies Tokyo and Ultra Robotics are rejected."
     },
     "roundup-2026-12-04-humanoid-robots/02": {
       "content_sha256": "e3d9f7a85daf3bd541c093d668cf08cf17946c15bb2eb236e61ae85d9f77f94f",
@@ -396,14 +669,14 @@
     },
     "roundup-2026-12-04-why-humanoid-daily/03": {
       "content_sha256": "4c46ad0b4332868cd37a0d19fa3275a335df2b75b7dc2ed04b3f306226139e70",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-04",
-      "disposition": "no_catalogue_match",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
+      "disposition": "needs_review",
       "unmatched_names": [
         "Massachusetts Institute of Technology (MIT)",
         "Carnegie Mellon University"
       ],
-      "note": "Named research organisations have no canonical company match in the current public model."
+      "note": "The item text names only MIT. Carnegie Mellon University now has a profile, but any co-authorship rests on the linked paper's author list, which could not be reread here; not linked until checked."
     },
     "roundup-2026-12-04-why-humanoid-daily/04": {
       "content_sha256": "52a1fbeef68d7d9bd06913fb1e3a611875a3baae60d0335243708c6d407c8c9b",
@@ -886,18 +1159,21 @@
     },
     "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta/16": {
       "content_sha256": "79144b9b2bf2342e0490d92fd0aa7e438b10bb0138e4d36bb8ecdf1e128e1168",
-      "reviewer": "Codex",
-      "reviewed_on": "2026-12-02",
+      "reviewer": "Claude",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
           "company": "mfr_neuromeka",
           "company_path": "/companies/neuromeka/",
           "relation": "subject"
+        },
+        {
+          "company": "org_pusan_national_university_yangsan_hospital",
+          "company_path": "/companies/pusan-national-university-yangsan-hospital/",
+          "relation": "participant",
+          "note": "Led the live-animal trial"
         }
-      ],
-      "unmatched_names": [
-        "Pusan National University Yangsan Hospital"
       ],
       "note": "Neuromeka is the robot provider. The article calls the platform Aire; no catalogue model or generation inferred."
     },
@@ -1252,7 +1528,7 @@
     "nl-2026-11-18-si-aun-no-usas-agentes-de-ia-mejor/02": {
       "content_sha256": "d206cf369651ede9f592bc4fc70ebf342a8d95b8f9575903c9c53ec4fdf8dcba",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
@@ -1271,10 +1547,15 @@
           "company_path": "/companies/nvidia/",
           "relation": "participant",
           "note": "Investor"
+        },
+        {
+          "company": "org_hitachi",
+          "company_path": "/companies/hitachi/",
+          "relation": "participant",
+          "note": "Investor"
         }
       ],
       "unmatched_names": [
-        "Hitachi",
         "T.Capital"
       ]
     },
@@ -1532,19 +1813,25 @@
     "nl-2026-11-11-que-tiene-que-hacer-apple-en-robotica/07": {
       "content_sha256": "df3e3552f643a53093dd5ff7039de6a0644f394eb05d94ba0312497fb0e32f0a",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
           "company": "lst_serve-robotics",
           "company_path": "/companies/serve-robotics/",
           "relation": "subject"
+        },
+        {
+          "company": "mfr_bedrock_robotics",
+          "company_path": "/companies/bedrock-robotics/",
+          "relation": "participant",
+          "note": "Customer of Physical AI Services, according to Serve"
         }
       ],
       "unmatched_names": [
-        "Bedrock Robotics",
         "T-Mobile"
-      ]
+      ],
+      "note": "Physical AI Services is a product line, not the company Physical Robotics."
     },
     "nl-2026-11-11-que-tiene-que-hacer-apple-en-robotica/08": {
       "content_sha256": "e77862646e02a27a4b24518b07cd8f2043083f11021ead99997d4db85427e2b8",
@@ -3270,7 +3557,7 @@
     "nl-2026-09-02-la-apuesta-de-china-por-la-robotica/12": {
       "content_sha256": "c2fdc5608573fa01d6a5e7d86b0263ca17cf6e6fd23079d951c9a8ac46406ebd",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
@@ -3278,14 +3565,24 @@
           "company_path": "/companies/abb/",
           "relation": "platform_used",
           "note": "Meta testing ABB robots in its data centres"
+        },
+        {
+          "company": "org_meta",
+          "company_path": "/companies/meta/",
+          "relation": "subject",
+          "note": "Tests the robots in its data centres"
+        },
+        {
+          "company": "mfr_watney_robotics",
+          "company_path": "/companies/watney-robotics/",
+          "relation": "platform_used",
+          "note": "Meta testing Watney robots in its data centres"
         }
       ],
       "unmatched_names": [
-        "Meta",
-        "Kinova",
-        "Watney"
+        "Kinova"
       ],
-      "note": "Meta the company is not Meta AI (FAIR)"
+      "note": "Meta the company, not Meta AI (FAIR)."
     },
     "nl-2026-09-02-la-apuesta-de-china-por-la-robotica/13": {
       "content_sha256": "0b454c7b493d60a56ebdbe2a290a7e67e1ff0619c78722611d8beda443f021bb",
@@ -3748,11 +4045,16 @@
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/07": {
       "content_sha256": "e012e9f87e2aa8da70030eea5fdb3277ffd657e467d71ae02a1d53847cddc456",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "AI² Robotics"
-      ]
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_ai2_robotics",
+          "company_path": "/companies/ai2-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "AlphaBot is named without a generation; the catalogue's AlphaBot2 is not selected."
     },
     "nl-2026-07-15-por-que-anthropic-ha-empezado-a-experimentar/08": {
       "content_sha256": "a274a62925b5dd92d3260a3c6fc057f0f267f9f13b1b8336ad7f83b09dd31524",
@@ -4967,13 +5269,20 @@
     "nl-2026-05-06-el-mejor-momento-para-aprender-robotica/01": {
       "content_sha256": "5ff452a229c8e1fcf96791ee92b7111b4e0b41f2038a5a67602fb542b6b3cd4d",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_meta",
+          "company_path": "/companies/meta/",
+          "relation": "subject",
+          "note": "Acquirer"
+        }
+      ],
       "unmatched_names": [
-        "Meta",
         "Assured Robot Intelligence"
       ],
-      "note": "Meta Superintelligence Labs, not Meta AI (FAIR)"
+      "note": "Meta Superintelligence Labs, not Meta AI (FAIR)."
     },
     "nl-2026-05-06-el-mejor-momento-para-aprender-robotica/02": {
       "content_sha256": "c8692fcef7372f38e9ce70c7624a2e7c51831a66e3df5e79ff8856026b8a4131",
@@ -5739,11 +6048,21 @@
     "nl-2026-03-25-la-industria-del-automovil-se-sube/07": {
       "content_sha256": "1974a9ee0cbc908030d23dd2f966744d26e312ede23847a8025fd921ea42eef6",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Zalando",
-        "Nomagic"
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_zalando",
+          "company_path": "/companies/zalando/",
+          "relation": "subject",
+          "note": "Deploys the robots in its European fulfilment centres"
+        },
+        {
+          "company": "mfr_nomagic",
+          "company_path": "/companies/nomagic/",
+          "relation": "platform_used",
+          "note": "Nomagic Richard picking robots"
+        }
       ]
     },
     "nl-2026-03-25-la-industria-del-automovil-se-sube/08": {
@@ -5926,11 +6245,16 @@
     "nl-2026-03-18-abb-y-el-dilema-del-innovador/09": {
       "content_sha256": "56350ca69718fb77a1f8996120986cf6cccf2af1824fd61fcc8e1a3176e5ac5c",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Dexterity"
-      ]
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_dexterity",
+          "company_path": "/companies/dexterity/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Dexterity, maker of Mech; Foresight is its world model."
     },
     "nl-2026-03-18-abb-y-el-dilema-del-innovador/10": {
       "content_sha256": "2059df791b4b21ab914fe56a307ef6e47b4358658522ef69fa3deae52c8ac2dd",
@@ -6419,18 +6743,21 @@
     "nl-2026-02-18-unifolm-x1-0-ai-es-lo-que-llevo-un/05": {
       "content_sha256": "73868567b9fc32bf94f2ea9d7d7a3ef27e1c4e98aaf5de9ca0b192835ef88fb5",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
+        {
+          "company": "mfr_bedrock_robotics",
+          "company_path": "/companies/bedrock-robotics/",
+          "relation": "subject",
+          "note": "Raised the round"
+        },
         {
           "company": "lst_nvidia",
           "company_path": "/companies/nvidia/",
           "relation": "participant",
           "note": "investor in the round"
         }
-      ],
-      "unmatched_names": [
-        "Bedrock Robotics"
       ]
     },
     "nl-2026-02-18-unifolm-x1-0-ai-es-lo-que-llevo-un/06": {
@@ -6799,18 +7126,20 @@
     "nl-2026-01-28-una-comunidad-para-unir-a-los-apasionados/06": {
       "content_sha256": "692ebec8f787b0cc2e419fcfcf27f881e0e3046a24fa106684b01627c6089ce5",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
+        {
+          "company": "org_hitachi",
+          "company_path": "/companies/hitachi/",
+          "relation": "subject"
+        },
         {
           "company": "lst_nvidia",
           "company_path": "/companies/nvidia/",
           "relation": "participant",
           "note": "Supplier of the AI Factory systems"
         }
-      ],
-      "unmatched_names": [
-        "Hitachi"
       ]
     },
     "nl-2026-01-28-una-comunidad-para-unir-a-los-apasionados/07": {
@@ -8459,23 +8788,29 @@
     "nl-2025-09-17-que-se-necesita-para-escalar-la-fabricacion/02": {
       "content_sha256": "bb79826cf6073b993bb40cc18f6a2ab482a479bbdae999e1e51c46530b745b93",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
+      "reviewed_on": "2026-12-09",
       "disposition": "matched",
       "relations": [
         {
           "company": "mfr_x_square",
           "company_path": "/companies/x-square/",
           "relation": "subject"
+        },
+        {
+          "company": "org_meituan",
+          "company_path": "/companies/meituan/",
+          "relation": "participant",
+          "note": "Investor"
         }
       ],
       "unmatched_names": [
         "Alibaba",
         "HongShan",
-        "Meituan",
         "Legend Star",
         "Legend Capital",
         "INCE Capital"
-      ]
+      ],
+      "note": "The duplicate X Square Robot entry is reported, not merged."
     },
     "nl-2025-09-17-que-se-necesita-para-escalar-la-fabricacion/03": {
       "content_sha256": "6da38e948d7081b30dab97fdf84a27ac5d3a0fa6f60dbe9beaf961bc955a329c",
@@ -9834,10 +10169,15 @@
     "nl-2025-03-26-la-inevitable-llegada-de-los-robots/04": {
       "content_sha256": "a59bc0b5e7eefe7d0a56c8e2fc297e4a8a2d5b62e8a52d4069ea2145455287cc",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Dexterity"
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_dexterity",
+          "company_path": "/companies/dexterity/",
+          "relation": "subject",
+          "note": "Mech"
+        }
       ]
     },
     "nl-2025-03-26-la-inevitable-llegada-de-los-robots/05": {
@@ -10066,10 +10406,20 @@
     "nl-2025-03-05-el-problema-de-las-baterias/04": {
       "content_sha256": "58c604e3ceb4ba031760f5ad06fcf0c255aa4ce777c6b54c6e76dcf4fe6f2b59",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_nomagic",
+          "company_path": "/companies/nomagic/",
+          "relation": "subject"
+        }
+      ],
       "unmatched_names": [
-        "Nomagic"
+        "European Bank for Reconstruction and Development",
+        "Khosla Ventures",
+        "Almaz Capital",
+        "European Investment Bank"
       ]
     },
     "nl-2025-03-05-el-problema-de-las-baterias/05": {
@@ -10185,11 +10535,19 @@
     "nl-2025-02-19-necesitamos-agentes-inteligentes/04": {
       "content_sha256": "500e30dff35acedb0badf2e41c9fb6264c962989a3d740d4043d3ebcab6b43d2",
       "reviewer": "Claude",
-      "reviewed_on": "2026-12-02",
-      "disposition": "no_catalogue_match",
+      "reviewed_on": "2026-12-09",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_meta",
+          "company_path": "/companies/meta/",
+          "relation": "subject"
+        }
+      ],
       "unmatched_names": [
-        "Meta"
-      ]
+        "Cruise"
+      ],
+      "note": "Meta the company, not Meta AI (FAIR). Marc Whitten is a person, not linked."
     },
     "nl-2025-02-19-necesitamos-agentes-inteligentes/05": {
       "content_sha256": "56e88ec8569b61c696d89918db2479d55668fc98b40e67ae90c4fce470801660",

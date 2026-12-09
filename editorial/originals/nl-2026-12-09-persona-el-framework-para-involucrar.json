@@ -1,0 +1,112 @@
+{
+  "edition_id": "nl-2026-12-09-persona-el-framework-para-involucrar",
+  "language": "es",
+  "title": "PERSONA: el framework para involucrar a los trabajadores en la integración de los robots en las empresas",
+  "body_markdown": "> “*La inteligencia artificial ha trascendido las pantallas y se ha integrado al mundo físico con mayor rapidez y a una escala mucho mayor de lo previsto*” McKinsey\n\nConstruir [Why Humanoid?](https://whyhumanoid.com/) me está sirviendo para entender mucho mejor que implica desplegar robots en las empresas, lo cual ha coincidido con la publicación reciente de un informe de [McKinsey](https://www.mckinsey.com/industries/industrials/our-insights/physical-ai-is-breaking-out-of-the-box), llamado **la IA Física está rompiendo los moldes**, en el que afirma que según su experiencia en grandes transformaciones, por cada dólar gastado en un robot hacen falta cinco dólares adicionales en seguridad e infraestructura.\n\nEsta es la razón por la que he estado trabajando en un nuevo marco de trabajo que se enfoca en lo que rodea al robot y que se complementa con el anterior que había desarrollado para la puesta en marcha del robot.\n\nEste nuevo marco se llama **PERSONA** y se suma al anterior llamado [AGENTE](https://www.integrarobot.com/p/agente-un-framework-para-usar-la).\n\n**AGENTE** permite usar la IA para poner un robot a trabajar: **Aclarar** qué tarea debe realizar y cómo mediremos el éxito; **Gestionar** la información sobre el proceso, el entorno y las capacidades del robot; **Equipar** al agente de IA con documentación, datos y simuladores; **Navegar** mediante ciclos de propuesta, prueba y corrección; **Tejer** la colaboración entre agentes especializados cuando ayude, por ejemplo, a revisar costes y seguridad; y **Evaluar** con pruebas físicas supervisadas si el robot realiza la tarea con la calidad, seguridad y coste necesarios antes de ampliar su uso.\n\nAhora con **PERSONA** lo que propongo es cómo trasladar estas ideas al entorno en el que funciona cada empresa, es decir, no considerar al robot como algo aislado sino en su interacción con los trabajadores, las instalaciones en las que se encuentra el robot y en general todos los elementos con los que tendrá que interactuar.\n\nPor lo tanto, PERSONA se presenta como método para rediseñar el trabajo que realizan las personas en la empresa cuando se va a realizar la integración de un robot.\n\nDe esta forma AGENTE pregunta: ¿Qué le encargamos a la máquina y cómo sabemos si lo hizo bien?». Y por otro lado PERSONA pregunta: ¿Qué deja de hacer el equipo, qué empieza a hacer y qué tiene que cambiar en la empresa para que eso ocurra?.\n\nLos elementos que conforman el framework PERSONA son los siguientes:\n\n- **P** de **Propósito:** decide con el equipo qué trabajo merece recuperar. Por ejemplo: dedicar una franja de tiempo a resolver devoluciones atrasadas, es más concreto que liberar tiempo. Fija también qué no puede empeorar: calidad, seguridad o atención al cliente.\n- **E** de **Escucha:** observa un turno con quienes lo hacen. Pídeles que muestren los casos difíciles, los atajos y las interrupciones. El procedimiento dice cómo debería funcionar el puesto; las personas saben cómo consiguen que funcione.\n- **R** de **Reparto:** escribe, para cada puesto, qué deja de hacer, qué conserva y qué empieza a hacer. No hay que confundir quitar una tarea con quitar responsabilidad: el robot puede preparar un pedido sin tener autoridad para decidir qué hacer con uno dudoso.\n- **S** de **Supervisión:** decide quién recibe una excepción, quién puede parar y cómo sigue el turno si la máquina no está disponible. Mide el apoyo que requiere el puesto. Si la carga desaparece de un equipo y aparece en otro, cuenta las dos cosas.\n- **O** de **Organización:** cambia el horario, las prioridades y los relevos para que el nuevo trabajo tenga sitio. Pone responsable y una franja real. Si no cambia la agenda de nadie, las horas supuestamente liberadas se las come el día a día.\n- **N** de **Nuevas capacidades:** identifica qué necesita aprender cada persona: enseñar un caso, reconocer un error, resolver una excepción o asumir el nuevo trabajo. Es necesario practicar con casos normales y difíciles. No basta con formar a una sola persona y depender de que siempre esté disponible.\n- **A** de **Aprendizaje:** compara turnos equivalentes antes y después. Mide el resultado del negocio, el esfuerzo humano neto y lo que se hizo con el tiempo recuperado. Se necesita acordar antes de la prueba qué justificaría ampliar, corregir o volver atrás. El equipo participa en esa decisión: evaluamos el diseño del trabajo, no a las personas.\n\nAsí que ya sabes, trabajar con robots no solo es cuestión de comprar el robot y ponerlo a trabajar, más allá de la necesidad de entrenamiento, que está por ver cómo se realiza a medida que los robots van mejorando sus capacidades de IA, de lo que no cabe duda es que adaptar la empresa a la llegada de los robots va a ser determinante. Y sobre todo empezar por involucrar a las personas, porque aunque el robot pueda hacer su trabajo, habrá muchas cosas que hacer a su alrededor, por ejemplo relacionado con la carga, el mantenimiento, la limpieza, el almacenamiento, …\n\nEspero que la mayoría de **trabajadores** vean esto como una **oportunidad** para mejorar en sus condiciones de trabajo y no como una amenaza. Estoy convencido de que la llegada de la robótica será positiva en la mayoría de los casos y por eso mi esfuerzo en dar a conocer esta oportunidad.\n\n> NOTA: quizás estás diciendo, me gusta la idea, pero ¿cómo la implemento? es sencillo, dale este texto a tu AGENTE y pídele que haga un plan para ponerlo en marcha en tu empresa.",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "🧠 Amazon ha presentado FAR-1, un modelo para que los robots interpreten lo que ven.",
+        "body_markdown": "🧠 [Amazon](https://far.amazon/blog/far-1-base/) ha presentado **FAR-1**, un modelo para que los robots interpreten lo que ven. La empresa afirma que ya lo usa en unos **500 robots en producción** y prevé multiplicar esa cifra por diez en 2027. No especifica que se trate de humanoides."
+      },
+      {
+        "position": 2,
+        "headline": "🦾 Flexion ha presentado FUSE, un método para entrenar habilidades en simulación antes de probarlas en robots reales.",
+        "body_markdown": "🦾 [Flexion](https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning) ha presentado **FUSE**, un método para entrenar habilidades en simulación antes de probarlas en robots reales. La empresa comunica un **98 % de éxito en 800 pruebas físicas** de ocho habilidades seleccionadas, entre ellas abrir puertas y caminar por terreno irregular."
+      },
+      {
+        "position": 3,
+        "headline": "🧪 RoboColosseum publicó la segunda actualización de su evaluación: más de 30.000 pruebas físicas, 14 modelos y 283 escenas.",
+        "body_markdown": "🧪 [RoboColosseum](https://x.com/djiafei/status/2128880428534899036) publicó la segunda actualización de su evaluación: **más de 30.000 pruebas físicas**, 14 modelos y 283 escenas. Dream-1 logró la mayor puntuación de esa edición, aunque solo se evaluó en YAM. GPT-6.2 Astra y Claude Fable 5.2 se probaron en las tres plataformas, así que las puntuaciones no tienen la misma cobertura."
+      },
+      {
+        "position": 4,
+        "headline": "🎥 Embo ha mostrado Cortex, un modelo que genera vídeo desde los dos ojos de un humanoide y predice qué ocurre cuando el robot se mueve o manipula algo.",
+        "body_markdown": "🎥 [Embo](https://embo.com/dream) ha mostrado **Cortex**, un modelo que genera vídeo desde los dos ojos de un humanoide y predice qué ocurre cuando el robot se mueve o manipula algo. La empresa publicó una secuencia continua de siete minutos. Es el resultado de una simulación, no de un robot trabajando durante siete minutos."
+      },
+      {
+        "position": 5,
+        "headline": "🗺️ Niantic Spatial ha presentado Vega, un modelo que reconstruye lugares en 3D y permite a un robot situarse en ellos con imágenes de su cámara.",
+        "body_markdown": "🗺️ [Niantic Spatial](https://www.nianticspatial.com/blog/vega?utm_source=chatgpt.com) ha presentado **Vega**, un modelo que reconstruye lugares en 3D y permite a un robot situarse en ellos con imágenes de su cámara. La empresa plantea usar el mismo mapa para entrenar al robot en simulación y localizarlo después en el lugar real. El acceso es anticipado."
+      },
+      {
+        "position": 6,
+        "headline": "📊 Counterpoint Research estima que se enviaron más de 16.000 humanoides en el tercer trimestre de 2026 y más de 38.000 entre enero y septiembre.",
+        "body_markdown": "📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estima que se enviaron **más de 16.000 humanoides** en el tercer trimestre de 2026 y más de 38.000 entre enero y septiembre. Los usos en servicios aportaron la mayor parte del crecimiento. Son envíos, no robots instalados y en funcionamiento."
+      },
+      {
+        "position": 7,
+        "headline": "✋ TACTILIA está desarrollando una mano robótica con dedos que se pueden sustituir en el propio puesto de trabajo.",
+        "body_markdown": "✋ [TACTILIA](https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview) está desarrollando una **mano robótica** con dedos que se pueden sustituir en el propio puesto de trabajo. Su configuración actual tiene cuatro dedos y 16 grados de libertad. La empresa prevé lanzarla en primavera de 2027 y aún no ha publicado los tiempos de sustitución."
+      },
+      {
+        "position": 8,
+        "headline": "🗂️ El Ministerio de Industria de Corea del Sur y LG han abierto en Seúl un centro para recoger datos de entrenamiento para robots.",
+        "body_markdown": "🗂️ [El Ministerio de Industria de Corea del Sur y LG](https://m.korea.kr/news/policyNewsView.do?newsId=148977106&pWiseMinistry=ministryNews&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98&repCode_P=A00015&utm_source=chatgpt.com) han abierto en Seúl un centro para recoger datos de entrenamiento para robots. El objetivo es reunir **60.000 horas de datos de movimiento para 2030** a partir de procesos de nueve sectores y compartirlos con los participantes de la alianza M.AX."
+      },
+      {
+        "position": 9,
+        "headline": "🚛 Oxa ha presentado un tractor autónomo para puertos y centros logísticos.",
+        "body_markdown": "🚛 [Oxa](https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/?utm_source=chatgpt.com) ha presentado un tractor autónomo para puertos y centros logísticos. **TÜV SÜD** ha certificado el primer modelo, que usa IA en funciones de seguridad como la percepción y la prevención de colisiones. La certificación corresponde a ese vehículo; su uso habitual en puertos no está acreditado en el anuncio."
+      },
+      {
+        "position": 10,
+        "headline": "🥽 1HMX ha presentado Nexus Engine, una herramienta para registrar demostraciones humanas en un entorno virtual y generar datos sintéticos con avatares controlados por IA.",
+        "body_markdown": "🥽 [1HMX](https://www.prnewswire.com/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html?utm_source=chatgpt.com) ha presentado **Nexus Engine**, una herramienta para registrar demostraciones humanas en un entorno virtual y generar datos sintéticos con avatares controlados por IA. La empresa ha abierto solicitudes para una beta privada y no ha publicado resultados en robots físicos."
+      },
+      {
+        "position": 11,
+        "headline": "💻 AMD ha comprado Robotec.ai, una empresa polaca que desarrolla herramientas para simular robots.",
+        "body_markdown": "💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) ha comprado **Robotec.ai**, una empresa polaca que desarrolla herramientas para simular robots. Su tecnología permite probar chips reales conectados a máquinas y entornos virtuales antes de decidir el diseño del hardware."
+      },
+      {
+        "position": 12,
+        "headline": "💰 Mecka ha anunciado una serie C de 126 millones de dólares, liderada por Lightspeed y con participación de CapitalG, a una valoración de 1.400 millones de dólares.",
+        "body_markdown": "💰 [Mecka](https://www.linkedin.com/posts/joshgao_today-mecka-announces-our-126m-series-c-share-7536127324648300546-efix/) ha anunciado una **serie C de 126 millones de dólares**, liderada por Lightspeed y con participación de CapitalG, a una valoración de **1.400 millones de dólares**. La empresa prepara datos de demostraciones humanas para entrenar y evaluar robots."
+      },
+      {
+        "position": 13,
+        "headline": "⚖️ Enchanted Tools, fabricante de Mirokaï, ha entrado en liquidación judicial tras no cerrar la ronda que necesitaba para seguir operando.",
+        "body_markdown": "⚖️ [Enchanted Tools](https://aj-2m.com/annonces/enchanted-tools-recherche-de-repreneurs-en-plan-de-cession?utm_source=chatgpt.com), fabricante de **Mirokaï**, ha entrado en liquidación judicial tras no cerrar la ronda que necesitaba para seguir operando. El administrador ha abierto un proceso de venta y acepta ofertas hasta el 11 de diciembre."
+      },
+      {
+        "position": 14,
+        "headline": "🔬 FLEXOO ha obtenido unos 2,4 millones de euros de la agencia alemana SPRIND para desarrollar REFLEX, un sistema que combina sensores táctiles con procesamiento en tiempo real para ayudar a los robots a manipular objetos.",
+        "body_markdown": "🔬 [FLEXOO](https://flexoo.com/en/news/flexoo-selected-for-sprind-robotics-challenge/?utm_source=chatgpt.com) ha obtenido **unos 2,4 millones de euros** de la agencia alemana SPRIND para desarrollar REFLEX, un sistema que combina sensores táctiles con procesamiento en tiempo real para ayudar a los robots a manipular objetos. La financiación corresponde a la primera fase del programa."
+      },
+      {
+        "position": 15,
+        "headline": "✈️ Asylon y Agility Robotics han anunciado un contrato de 18 meses para incorporar el humanoide Digit a un programa de inspección de aeronaves.",
+        "body_markdown": "✈️ [Asylon y Agility Robotics](https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections) han anunciado un contrato de 18 meses para incorporar el humanoide **Digit** a un programa de inspección de aeronaves. El contrato financia la integración; el anuncio no acredita que Digit ya esté realizando esas inspecciones."
+      },
+      {
+        "position": 16,
+        "headline": "🧺 Sunday Robotics ha probado su robot Memo en 20 hogares.",
+        "body_markdown": "🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) ha probado su robot **Memo en 20 hogares**. Según la empresa, manipuló 1.860 prendas en 121 sesiones de doblado, sin control remoto durante el 99,8 % del tiempo de tarea. Ese porcentaje mide el tiempo sin intervención, no la proporción de sesiones completadas con éxito."
+      },
+      {
+        "position": 17,
+        "headline": "🏭 LOXXESS está probando el paletizado en su almacén de Bor, en Chequia.",
+        "body_markdown": "🏭 [LOXXESS](https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/) está probando el paletizado en su almacén de Bor, en Chequia. Un humanoide sobre ruedas **UBTECH Cruzr S2** apila las cajas y un robot móvil **PUDU MP2000** lleva los palés cargados a expedición. Aún no se han publicado resultados del piloto."
+      },
+      {
+        "position": 18,
+        "headline": "📦 Boston Dynamics afirma que su flota comercial de Stretch ha descargado más de 50 millones de cajas, con un ritmo actual de unas 800.000 por semana.",
+        "body_markdown": "📦 [Boston Dynamics](https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/) afirma que su flota comercial de **Stretch** ha descargado **más de 50 millones de cajas**, con un ritmo actual de unas 800.000 por semana. Es un robot especializado en descargar camiones y contenedores."
+      },
+      {
+        "position": 19,
+        "headline": "🚚 Geekplus ha empezado a enviar lotes de su humanoide Gino 1 para probarlo en almacenes de clientes.",
+        "body_markdown": "🚚 [Geekplus](https://webdisclosure.com/press-release/geekplus-etr-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut-Re6iaz2mjYF?utm_source=chatgpt.com) ha empezado a enviar lotes de su humanoide **Gino 1** para probarlo en almacenes de clientes. La empresa no ha identificado esos almacenes ni publicado cuántas unidades ha enviado o cómo han rendido en las pruebas."
+      },
+      {
+        "position": 20,
+        "headline": "🛍️ Serve Robotics afirma que las intervenciones remotas se redujeron alrededor de un tercio al empezar a usar su nuevo modelo de navegación en robots de reparto por aceras.",
+        "body_markdown": "🛍️ [Serve Robotics](https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-launches-shared-space-foundation-model-bringing) afirma que las intervenciones remotas se redujeron **alrededor de un tercio** al empezar a usar su nuevo modelo de navegación en robots de reparto por aceras. No ha publicado el periodo de medición ni cuántos robots participaron."
+      }
+    ]
+  }
+}
