@@ -5,9 +5,11 @@ editable source. `data/components/battery-supply-chain.json` is their public pro
 `node --no-warnings tools/export-battery-supply-chain.mjs --from <private export> --exported-at <ISO>` and checked by
 `--check [--from <export>]` in CI. The validator is `server/src/battery/contract.js`, shared by the exporter, the web
 generator, the HTTP API and the MCP tool; generic checks, the tab reader and the bounded public reader are shared with
-the actuation and tactile pilots (`server/src/supply-chain/`). `ops/battery-supply-chain/intended-rows.json` is the
-proposed write plan for the native writer; once Codex returns the exact native read-back, the read-back is canonical,
-the plan is updated to equal it, is never published and serves the tests as an in-memory workbook.
+the actuation and tactile pilots (`server/src/supply-chain/`). `ops/battery-supply-chain/intended-rows.json` equals
+the native read-back that Codex returned on 2026-12-09T05:49:13Z after writing the three tabs (read-back file of 55,559
+bytes, SHA-256 `d1d65581e805fd913e0587f054602be60b06902fb4c7b7ef77c2f69c15dc4d83`, kept outside Git). It is never
+published and serves the tests as an in-memory workbook; the exporter must reproduce the published snapshot from it
+exactly. A later change goes to the master first, then a new read-back replaces the file.
 
 Without the three tabs the exporter writes nothing and the page is not built. Components A:AS and the Actuation and
 Tactile tabs are not touched; no D1 table, migration or import is involved; access, prices and quotas do not change. No
@@ -116,3 +118,25 @@ Zero suppliers is a valid state.
   other, combined or repeated parameter returns 400 `unsupported_atlas_parameters`.
 - MCP: `get_atlas` with `name=battery-supply-chain` and the same optional `node` or `component` (strict arguments).
 - CLI: `atlas battery-supply-chain`.
+
+## Version 1 contents (read-back of 9 Dec 2026)
+
+Two branches, 30 nodes and 33 relations: 19 documented relationships, 14 general dependencies, no hypothesis, no
+supplier and no metric. The counts live only in the snapshot; tests derive them from the read-back and never hardcode
+them.
+
+- **Illustrative pack architecture** (`bsc_b_pack_architecture`): design root, cells, cell groups and interconnects,
+  sensing, protection and switching, balancing, data and charging interfaces, enclosure and mechanical integration,
+  and processes (thermal and dimensional design review; polarity, weld, string-voltage, continuity and diode checks,
+  from Epec's "Electrical Tests" section, post dated 2017-12-12, and its battery-enclosure design page). No catalogue
+  constituent; Molicel P45B and P50B, the two RRC2054 versions and CMP-PWR-016 are context only. Balancing is cited as
+  conditional (§2.3 of the TI guide); charger compatibility needs product-specific validation.
+- **TIDA-010208** (`bsc_b_tida_010208`): board root, BQ76952 (`CMP-PWR-002`, U1) as the only identified
+  constituent, host MCU, high-side and balancing switches, shunts, thermistors, fuse, CAN transceiver, the CAN interface
+  explicitly labelled not supported, the separate BQ77216 secondary-protection add-on, the bench test with a simulated
+  16-cell stack, its equipment and TI's software resources. The seven relations pending in the first plan are
+  confirmed against schematic E1 sheets 2, 3 and 6 and guide page 4, figure 2-1 (I2C link).
+
+Open gaps, stated on the page: the model-specific insulation stack, mechanical and thermal validation, complete pack
+BOM and product qualification; which cells or BMS electronics any catalogue pack or humanoid battery uses; any use of
+TIDA-010208 in a production pack or a humanoid robot.

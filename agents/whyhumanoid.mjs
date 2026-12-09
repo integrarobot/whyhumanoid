@@ -25,7 +25,7 @@ Commands
                                    Search across categories
   rows <table> [--query text] [--limit n] [--offset n]
                                    Rows of one table (e.g. deployments, hardware, humanoids, software)
-  atlas <deployment-programs|software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing|actuation-supply-chain|tactile-sensing-supply-chain>
+  atlas <deployment-programs|software|datasets|benchmarks|simulators|reports|integrators|evolution|other-robots|commercial-offers|manufacturing|actuation-supply-chain|tactile-sensing-supply-chain|battery-supply-chain>
                                    A published atlas (public)
   offers [--task id] [--modality m] [--territory CC] [--provider ref] [--model ref] [--query words] [--limit n]
                                    Commercial offers: purchase, rental, RaaS and robot-delivered services (public)
@@ -55,14 +55,14 @@ Commands
 Options
   --api <url>     API origin (default https://whyhumanoid-premium.javier-198.workers.dev)
   --profile <id> Exact software profile, with atlas software
-  --node <id>    Exact node asc_n_... or tsc_n_..., with atlas actuation-supply-chain or tactile-sensing-supply-chain
-  --component <id> Exact Components id CMP-..., with atlas actuation-supply-chain or tactile-sensing-supply-chain
+  --node <id>    Exact node asc_n_..., tsc_n_... or bsc_n_..., with a supply chain atlas
+  --component <id> Exact Components id CMP-..., with a supply chain atlas (actuation, tactile sensing or battery)
   --site <url>    Site origin for atlases (default https://whyhumanoid.com)
   --key <key>     API key (default: the WHYHUMANOID_API_KEY environment variable)
 
 Fair use: 60 requests a minute and 5,000 a day per key. Help: javier@integrarobot.com`;
 
-const ATLASES = { 'deployment-programs': '/data/deployments/programs.json', software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json', 'actuation-supply-chain': '/data/components/actuation-supply-chain.json', 'tactile-sensing-supply-chain': '/data/components/tactile-sensing-supply-chain.json' };
+const ATLASES = { 'deployment-programs': '/data/deployments/programs.json', software: '/data/software/atlas.json', manufacturing: '/data/companies/manufacturing.json', datasets: '/data/datasets/atlas.json', benchmarks: '/data/benchmarks/atlas.json', simulators: '/data/simulators/atlas.json', reports: '/data/reports/atlas.json', integrators: '/data/integrators/atlas.json', evolution: '/data/evolution/charts.json', 'other-robots': '/data/other-robots/atlas.json', 'commercial-offers': '/data/commercial-offers/atlas.json', 'actuation-supply-chain': '/data/components/actuation-supply-chain.json', 'tactile-sensing-supply-chain': '/data/components/tactile-sensing-supply-chain.json', 'battery-supply-chain': '/data/components/battery-supply-chain.json' };
 
 function parse(argv) {
   const positional = [];
@@ -123,11 +123,11 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
     const [name] = args;
     if (!ATLASES[name]) throw new Error(`atlas needs one of: ${Object.keys(ATLASES).join(', ')}`);
     if (name === 'software') {
-      if (opts.node !== undefined || opts.component !== undefined) throw new Error('--node and --component are for atlas actuation-supply-chain or tactile-sensing-supply-chain only');
+      if (opts.node !== undefined || opts.component !== undefined) throw new Error('--node and --component are for atlas actuation-supply-chain, tactile-sensing-supply-chain or battery-supply-chain only');
       const p = new URLSearchParams();
       if (opts.profile !== undefined) p.set('profile', opts.profile);
       result = await call(api, `/v1/atlases/software${p.size ? '?' + p : ''}`, key);
-    } else if (name === 'actuation-supply-chain' || name === 'tactile-sensing-supply-chain') {
+    } else if (name === 'actuation-supply-chain' || name === 'tactile-sensing-supply-chain' || name === 'battery-supply-chain') {
       if (opts.profile !== undefined) throw new Error('--profile is for atlas software only');
       if (opts.node !== undefined && opts.component !== undefined) throw new Error('use --node or --component, not both');
       const p = new URLSearchParams();
@@ -136,7 +136,7 @@ export async function run(argv, { env = process.env, out = (s) => process.stdout
       result = await call(api, `/v1/atlases/${name}${p.size ? '?' + p : ''}`, key);
     } else {
       if (opts.profile !== undefined) throw new Error('--profile is for atlas software only');
-      if (opts.node !== undefined || opts.component !== undefined) throw new Error('--node and --component are for atlas actuation-supply-chain or tactile-sensing-supply-chain only');
+      if (opts.node !== undefined || opts.component !== undefined) throw new Error('--node and --component are for atlas actuation-supply-chain, tactile-sensing-supply-chain or battery-supply-chain only');
       const response = await fetch(new URL(ATLASES[name], site));
       if (!response.ok) throw new Error(`The site answered ${response.status}`);
       result = await response.json();

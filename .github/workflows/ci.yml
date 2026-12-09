@@ -118,6 +118,8 @@ jobs:
         run: node --no-warnings tools/export-actuation-supply-chain.mjs --check && node --no-warnings --test tools/test-actuation.mjs
       - name: Tactile sensing supply chain pilot (three optional tabs, two frozen reference designs, revisions, licences, conditions, evidence distinctions; page, entry links and passport back links)
         run: node --no-warnings tools/export-tactile-supply-chain.mjs --check && node --no-warnings --test tools/test-tactile.mjs
+      - name: Battery supply chain pilot (three optional tabs, two scopes kept apart, design roots, identified constituents and context products, evidence distinctions; page, entry links and passport back links)
+        run: node --no-warnings tools/export-battery-supply-chain.mjs --check && node --no-warnings --test tools/test-battery.mjs
       - name: Robot and company pages, sitemap and 404 are the build of public inputs; every Deployments case page has a distinct title from public values
         run: node tools/build-pages.mjs --check && node tools/export-public.mjs --check && node --no-warnings --test tools/test-deployment-titles.mjs
       - name: Headless render of the page; sitemap lastmod policy and JSON-LD (test-seo-metadata)
@@ -140,6 +142,8 @@ jobs:
         run: node tools/verify-actuation.mjs
       - name: Tactile sensing supply chain in a real browser (four widths, every card from both branches, shared node, deep links, keyboard, reset, no JavaScript, entry links)
         run: node tools/verify-tactile.mjs
+      - name: Battery supply chain in a real browser (four widths, every card from both scopes, deep links, keyboard, reset, no JavaScript, entry links)
+        run: node tools/verify-battery.mjs
       - name: Planner and Reports entrances, Research routes and responsive service navigation
         run: node --no-warnings --test tools/test-service-entrances.mjs && node tools/verify-service-entrances.mjs
       - name: Private supplier requests, quotation scope and requirement tests (fictional local browser flow)
