@@ -1,7 +1,7 @@
 {
  "dataset": "humanoids",
  "access": "free",
- "snapshot": "2026-12-03T21:53:59.447586+00:00",
+ "snapshot": "2026-12-09T14:39:09.498Z",
  "fields": [
   "Lab",
   "Robot",
@@ -968,10 +968,10 @@
    "DoF / grippers": null,
    "Sensors / compute": null,
    "Battery / charging": null,
-   "Price / availability": null,
+   "Price / availability": "Not disclosed; Enchanted Tools announced judicial liquidation with continued activity (reported 2026-12-02 and 2026-12-03) and invited takeover offers until 2026-12-11, so future availability depends on a buyer",
    "Autonomy / supervision": null,
-   "Buyer checks": null,
-   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)\n2026-12-03 | Introduction-date review | 2022-11-29 | Enchanted Tools | Mirokai public reveal | https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1 | Scope: Contemporaneous issuer release dated Paris 29 November 2022, archived by Business France."
+   "Buyer checks": "Maker in judicial liquidation with continued activity after failing to close its funding round (company statement as reported); supply, support and software updates depend on a takeover. Court decision, administrator notice and the outcome of the 2026-12-11 offer deadline not reviewed",
+   "Sources / checked": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)\n2026-12-03 | Introduction-date review | 2022-11-29 | Enchanted Tools | Mirokai public reveal | https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1 | Scope: Contemporaneous issuer release dated Paris 29 November 2022, archived by Business France.\n2026-12-09 | Updated: Price / availability, Buyer checks (judicial liquidation with continued activity; takeover offers until 2026-12-11; company statement as reported, court decision not reviewed) | https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/ ; https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
   },
   {
    "id": 27,
@@ -2606,7 +2606,7 @@
    "Careers": "Not found",
    "B2B Client": "Service sector, companionship, human interaction",
    "Stock": "TSXV:XBOT",
-   "Valuation": "43,987,600.00",
+   "Valuation": "37,389,460.00",
    "Investors": "Not verified",
    "Rounds": "Not verified",
    "Release": "2024 (Aria public presentation)",
@@ -3074,7 +3074,7 @@
    "Careers": "https://www.tesla.com/careers",
    "B2B Client": "Not disclosed",
    "Stock": "NASDAQ:TSLA",
-   "Valuation": "1,678,973,488,080.00",
+   "Valuation": "1,422,953,352,420.00",
    "Investors": "Not verified",
    "Rounds": "Not verified",
    "Release": "2023-12-13 (Optimus Gen 2 public introduction)",
@@ -3254,7 +3254,7 @@
    "Careers": "Not found",
    "B2B Client": "Foxconn",
    "Stock": "HKG:9880",
-   "Valuation": "25,279,845,948.00",
+   "Valuation": "24,958,832,031.00",
    "Investors": "Not verified",
    "Rounds": "Not verified",
    "Release": "2024-10 (Walker S1 introduction)",
@@ -7592,10 +7592,10 @@
    "DoF / grippers": "Not verified",
    "Sensors / compute": "RGB camera, depth and 3D point-cloud fusion (company)",
    "Battery / charging": "Not verified",
-   "Price / availability": "Price not disclosed",
+   "Price / availability": "Price not disclosed; batch shipments under way for operational validation at live warehouse sites of several unnamed customers (Geekplus release, 2026-12-09); unit counts not disclosed",
    "Autonomy / supervision": "Decomposes complex instructions into steps (company); ~30% shorter task time vs sequential motion (company claim)",
    "Buyer checks": "Arm/hand specs only seen in secondary press, not entered",
-   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official company news pages | Website captured\nhttps://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026\nhttps://www.geekplus.jp/news/20260818/\n2026-11-19 | Added: Careers, Stock, Rounds | https://www.geekplus.com/ ; https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics ; https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf\n2026-12-03 | Introduction-date review | 2026 | Geek+ Japan | Gino public product introduction | https://prtimes.jp/main/html/rd/p/000000048.000060368.html | Scope: Issuer August 2026 announcement names Gino and first Japanese exhibition September 2026. Issuer interim-report text separately records Gino 1 launched February 2026, so year only, not Japanese premiere as global launch date."
+   "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official company news pages | Website captured\nhttps://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026\nhttps://www.geekplus.jp/news/20260818/\n2026-11-19 | Added: Careers, Stock, Rounds | https://www.geekplus.com/ ; https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics ; https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf\n2026-12-03 | Introduction-date review | 2026 | Geek+ Japan | Gino public product introduction | https://prtimes.jp/main/html/rd/p/000000048.000060368.html | Scope: Issuer August 2026 announcement names Gino and first Japanese exhibition September 2026. Issuer interim-report text separately records Gino 1 launched February 2026, so year only, not Japanese premiere as global launch date.\n2026-12-09 | Updated: Price / availability (batch shipments for warehouse validation; customers, sites and unit counts not disclosed, so no Deployments record) | https://www.financialcontent.com/article/accwirecq-2026-12-9-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut"
   },
   {
    "id": 214,

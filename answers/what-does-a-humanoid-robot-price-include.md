@@ -1,6 +1,6 @@
 # What does a humanoid robot price include?
 
-[Canonical page](<https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include/>) · Answer snapshot `answers-f200bea3b586` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include/>) · Answer snapshot `answers-d700824975e2` · Editorial review 2026-12-07 by Claude
 
 A published humanoid robot price usually covers one hardware configuration and little else that is certain. In the 7 attributed examples below, tax and shipping are sometimes included, sometimes excluded and sometimes charged separately; developer software can be a different configuration or an optional extra; and none of them states import charges. Installation, integration and operation are rarely priced. A list price is not the installed or operating cost.
 
@@ -112,7 +112,7 @@ A published humanoid robot price usually covers one hardware configuration and l
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-03 (catalogue export (snapshot) date)
+- Humanoids catalogue: 2026-12-09 (catalogue export (snapshot) date)
 - Robot commercial links: 2026-12-03 (snapshot export date)
 - Commercial offers: 2026-12-03 (snapshot export date)
 - Answer text: 2026-12-07 (editorial review by Claude)

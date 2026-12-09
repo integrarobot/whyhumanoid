@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-03T21:53:59.447586+00:00 (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-03T21:53:59.447586+00:00",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-09T14:39:09.498Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-09T14:39:09.498Z",
   "record_count": 253,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T21:53:59.447586+00:00",
-    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export); record 86 (Optimus Gen 2) only, 13 public fields, from the workbook export of 2026-12-07T07:26:01Z (live formula valuations not refreshed)",
+    "snapshot": "2026-12-09T14:39:09.498Z",
+    "import_run": "workbook export of 2026-12-09T14:39:09.498Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -525,6 +525,14 @@
       {
         "id": 26,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 26,
+        "field": "Price / availability"
+      },
+      {
+        "id": 26,
+        "field": "Buyer checks"
       },
       {
         "id": 26,
@@ -1504,6 +1512,10 @@
       },
       {
         "id": 72,
+        "field": "Valuation"
+      },
+      {
+        "id": 72,
         "field": "Release"
       },
       {
@@ -1792,6 +1804,10 @@
       },
       {
         "id": 86,
+        "field": "Youtube"
+      },
+      {
+        "id": 86,
         "field": "Careers"
       },
       {
@@ -1801,6 +1817,14 @@
       {
         "id": 86,
         "field": "Release"
+      },
+      {
+        "id": 86,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 86,
+        "field": "Weight (kg)"
       },
       {
         "id": 86,
@@ -2813,18 +2837,6 @@
       {
         "id": 133,
         "field": "Sources / checked"
-      },
-      {
-        "id": 86,
-        "field": "Youtube"
-      },
-      {
-        "id": 86,
-        "field": "Height (cm)"
-      },
-      {
-        "id": 86,
-        "field": "Weight (kg)"
       }
     ],
     "inserted": [
@@ -3446,12 +3458,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "9a43e9657bfa2075013f1326d2a3d6f9b7a462e6d8e76cb3a1ecfa139a0f08f6",
-      "bytes": 590073
+      "sha256": "2c41956f8a4683b447587b58b5014bc60d173dbfba3d2fdfed80551d012b1d13",
+      "bytes": 591425
     },
     "humanoids-catalogue.csv": {
-      "sha256": "ed7f2a526f70c537171d3ae7d5acd2eb3b750d7e981b49ef68833b37057439de",
-      "bytes": 408213
+      "sha256": "eb9a304ea2412a439978fb7a4ad175bc459d3772597566049ec6082806e9edf9",
+      "bytes": 409581
     }
   }
 }

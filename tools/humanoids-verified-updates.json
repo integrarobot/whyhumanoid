@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-03T21:53:59.447586+00:00",
-    "import_run": "workbook export of 2026-12-03T21:53:59.447586+00:00, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export); record 86 (Optimus Gen 2) only, 13 public fields, from the workbook export of 2026-12-07T07:26:01Z (live formula valuations not refreshed)"
+    "snapshot": "2026-12-09T14:39:09.498Z",
+    "import_run": "workbook export of 2026-12-09T14:39:09.498Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -653,8 +653,18 @@
     },
     {
       "id": 26,
+      "field": "Price / availability",
+      "value": "Not disclosed; Enchanted Tools announced judicial liquidation with continued activity (reported 2026-12-02 and 2026-12-03) and invited takeover offers until 2026-12-11, so future availability depends on a buyer"
+    },
+    {
+      "id": 26,
+      "field": "Buyer checks",
+      "value": "Maker in judicial liquidation with continued activity after failing to close its funding round (company statement as reported); supply, support and software updates depend on a takeover. Court decision, administrator notice and the outcome of the 2026-12-11 offer deadline not reviewed"
+    },
+    {
+      "id": 26,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)\n2026-12-03 | Introduction-date review | 2022-11-29 | Enchanted Tools | Mirokai public reveal | https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1 | Scope: Contemporaneous issuer release dated Paris 29 November 2022, archived by Business France."
+      "value": "2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured\nhttps://enchanted.tools/\n2026-11-19 | Added: Careers | https://enchanted.tools/\n2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)\n2026-12-03 | Introduction-date review | 2022-11-29 | Enchanted Tools | Mirokai public reveal | https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1 | Scope: Contemporaneous issuer release dated Paris 29 November 2022, archived by Business France.\n2026-12-09 | Updated: Price / availability, Buyer checks (judicial liquidation with continued activity; takeover offers until 2026-12-11; company statement as reported, court decision not reviewed) | https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/ ; https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer"
     },
     {
       "id": 27,
@@ -1873,6 +1883,11 @@
     },
     {
       "id": 72,
+      "field": "Valuation",
+      "value": "37,389,460.00"
+    },
+    {
+      "id": 72,
       "field": "Release",
       "value": "2024 (Aria public presentation)"
     },
@@ -2233,18 +2248,33 @@
     },
     {
       "id": 86,
+      "field": "Youtube",
+      "value": "https://www.youtube.com/watch?v=cpraXaw7dyc"
+    },
+    {
+      "id": 86,
       "field": "Careers",
       "value": "https://www.tesla.com/careers"
     },
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,678,973,488,080.00"
+      "value": "1,422,953,352,420.00"
     },
     {
       "id": 86,
       "field": "Release",
       "value": "2023-12-13 (Optimus Gen 2 public introduction)"
+    },
+    {
+      "id": 86,
+      "field": "Height (cm)",
+      "value": "Not established for Gen 2 in checked sources; 173 cm was the 2021 concept target"
+    },
+    {
+      "id": 86,
+      "field": "Weight (kg)",
+      "value": "Not established for Gen 2 in checked sources; 57 kg was the 2021 concept target; Tesla claimed a 10 kg reduction in Dec 2023 without a new absolute mass"
     },
     {
       "id": 86,
@@ -2394,7 +2424,7 @@
     {
       "id": 91,
       "field": "Valuation",
-      "value": "25,279,845,948.00"
+      "value": "24,958,832,031.00"
     },
     {
       "id": 91,
@@ -3510,21 +3540,6 @@
       "id": 133,
       "field": "Sources / checked",
       "value": "2026-11-19 | https://robotmabel.github.io/website/index.html\n2026-12-03 | Introduction-date review | 2026 | MABEL authors | MABEL public research platform introduction | https://arxiv.org/abs/2611.04083 | Scope: 2026 primary paper, distinct from older Michigan MABEL; year precision because IROS proceedings may precede November preprint."
-    },
-    {
-      "id": 86,
-      "field": "Youtube",
-      "value": "https://www.youtube.com/watch?v=cpraXaw7dyc"
-    },
-    {
-      "id": 86,
-      "field": "Height (cm)",
-      "value": "Not established for Gen 2 in checked sources; 173 cm was the 2021 concept target"
-    },
-    {
-      "id": 86,
-      "field": "Weight (kg)",
-      "value": "Not established for Gen 2 in checked sources; 57 kg was the 2021 concept target; Tesla claimed a 10 kg reduction in Dec 2023 without a new absolute mass"
     }
   ],
   "inserted": [
@@ -6562,10 +6577,10 @@
         "DoF / grippers": "Not verified",
         "Sensors / compute": "RGB camera, depth and 3D point-cloud fusion (company)",
         "Battery / charging": "Not verified",
-        "Price / availability": "Price not disclosed",
+        "Price / availability": "Price not disclosed; batch shipments under way for operational validation at live warehouse sites of several unnamed customers (Geekplus release, 2026-12-09); unit counts not disclosed",
         "Autonomy / supervision": "Decomposes complex instructions into steps (company); ~30% shorter task time vs sequential motion (company claim)",
         "Buyer checks": "Arm/hand specs only seen in secondary press, not entered",
-        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official company news pages | Website captured\nhttps://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026\nhttps://www.geekplus.jp/news/20260818/\n2026-11-19 | Added: Careers, Stock, Rounds | https://www.geekplus.com/ ; https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics ; https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf\n2026-12-03 | Introduction-date review | 2026 | Geek+ Japan | Gino public product introduction | https://prtimes.jp/main/html/rd/p/000000048.000060368.html | Scope: Issuer August 2026 announcement names Gino and first Japanese exhibition September 2026. Issuer interim-report text separately records Gino 1 launched February 2026, so year only, not Japanese premiere as global launch date."
+        "Sources / checked": "2026-11-19 | Funding verification pending; Identity reviewed on official company news pages | Website captured\nhttps://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026\nhttps://www.geekplus.jp/news/20260818/\n2026-11-19 | Added: Careers, Stock, Rounds | https://www.geekplus.com/ ; https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics ; https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf\n2026-12-03 | Introduction-date review | 2026 | Geek+ Japan | Gino public product introduction | https://prtimes.jp/main/html/rd/p/000000048.000060368.html | Scope: Issuer August 2026 announcement names Gino and first Japanese exhibition September 2026. Issuer interim-report text separately records Gino 1 launched February 2026, so year only, not Japanese premiere as global launch date.\n2026-12-09 | Updated: Price / availability (batch shipments for warehouse validation; customers, sites and unit counts not disclosed, so no Deployments record) | https://www.financialcontent.com/article/accwirecq-2026-12-9-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut"
       }
     },
     {
