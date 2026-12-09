@@ -62,7 +62,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-001",
       "outcome": "planned",
-      "status": "awaiting_write (Reports row, private payload); findings to map in phase 3"
+      "status": "written (Reports row, private payload); findings to map in phase 3"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -73,7 +73,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-002",
       "outcome": "planned",
-      "status": "awaiting_write (Other Robots A94:C94)"
+      "status": "written (Other Robots A94:C94)"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -84,7 +84,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-003",
       "outcome": "planned",
-      "status": "awaiting_write (Humanoids row 27)",
+      "status": "written (Humanoids row 27)",
       "needs": "the company's own announcement and the court or administrator notice were not opened; the row says so"
     },
     {
@@ -96,7 +96,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "op_id": "op-004",
       "outcome": "planned",
-      "status": "awaiting_write (Humanoids row 216); no Deployments record without customer, site or unit count"
+      "status": "written (Humanoids row 216); no Deployments record without customer, site or unit count"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -795,7 +795,7 @@
       "editions": [
         "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 4,
       "cells": 28,
       "private_cells": 20,
@@ -807,7 +807,9 @@
       "basis": "workbook modified 2026-12-09T11:37:06.508Z; preflight 28 cells, 0 conflicts",
       "notes_for_phase_2": "op-001 appends Reports row 17 (report RPT-016 travels as an HMAC); op-002 fills Other Robots A94:C94 (list end, after RightHand Robotics at row 93; E:G untouched); op-003 and op-004 update Humanoids rows 27 and 216 (Price / availability, Buyer checks, Sources / checked) with expected previous values in clear.",
       "notes_for_phase_3": "Reports: map the findings of RPT-016 in tools/reports-findings.json against the original note (export-reports with --originals). Publish together with plan B when it is written, in one batch and one scoped production import.",
-      "next": "Codex writes and reads back (phase 2), then the receipt"
+      "next": "Codex writes plan B after PR 707; phase 3 publishes A and B as one batch after Codex's B receipt and GO",
+      "write_receipt": "Codex, 2026-12-09 (phase 2): original private payload recovered and validated by Codex through its own connector; workbook-plan check passed, preflight 28 pending, 0 already written, 0 conflicts. Native targets, headers and record identities re-read before one atomic batch; no formula, chip or validation target. Written exactly the 28 planned literals: Reports A17:T17, Other Robots A94:C94, Humanoids AC27, AE27:AF27, AC216 and AF216. New-row formatting follows the existing exemplars, with the planned source and product URL links. Table ranges extended only for ReportsCatalog (A1:U17) and OtherRobotsCatalog (A1:C94); parallel lists, previous rows and other tables unchanged. Workbook modified 2026-12-09T14:17:21.536Z. Native readback: 28 planned values exact, 261 previous neighbouring cells and metadata unchanged; the newly extended blank Reports U17 takes its table column's TEXT number format (no value or link), an expected structural effect; Reports Source workbook stays blank. A fresh complete 70-tab export after the write passed workbook-plan readback against the prepared basis: 28 cells, 0 differences, 63 neighbour cells, 0 unexpected changes, 203 allowed live Investment quote cells. The 66 active native headers, the long-name export mappings and the five supply-chain exporters checked. No import or public-content generation.",
+      "independent_readback": "Claude, 2026-12-09: fresh download of the master modified 2026-12-09T14:17:21.536Z; workbook-xlsx-to-json --compare against the prepared export (14:03:29.794Z) lists only Humanoids rows 27 and 216, Other Robots row 94 and the new Reports row 17; workbook-plan readback with --previous the prepared export and the phase-1 private payload (SHA-256 checked): 28 cells, 0 differences, 63 neighbour cells, 0 unexpected changes, 176 live Investment cells (a later download than Codex's). check-workbook passed. Plan B's preflight on the same export: 18 cells to write, 0 conflicts."
     },
     {
       "plan_id": "WP-20261209-integrarobot-persona-software",
