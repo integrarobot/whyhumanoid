@@ -1,0 +1,47 @@
+{
+  "title": "AGENTE",
+  "description": "Design and review a measurable robot task and its supervised pilot.",
+  "activate": "Open one authorised case. Identify the task, current revision and decision the pilot will inform.",
+  "review": "Are the operating conditions, thresholds, permissions and supporting evidence adequate for the proposed next step?",
+  "pending": "Send gaps to their owners. Revise the affected phase and review again. Keep physical performance unverified until there is applicable test evidence.",
+  "release": "The pilot owner records whether to proceed, revise, stop or collect more evidence. Site personnel own physical execution.",
+  "record": "Save the case revision, accepted criteria, dated sources, test conditions, actual results and next review.",
+  "phases": [
+    {
+      "label": "Aclarar",
+      "title": "Define the task",
+      "summary": "Task card and baseline.",
+      "skill": "define-task"
+    },
+    {
+      "label": "Gestionar el contexto",
+      "title": "Ground the plan in evidence",
+      "summary": "Source and limitations register.",
+      "skill": "ground-evidence"
+    },
+    {
+      "label": "Equipar al agente",
+      "title": "Compare tools and options",
+      "summary": "Comparable option matrix and dependencies.",
+      "skill": "compare-options"
+    },
+    {
+      "label": "Navegar en bucle",
+      "title": "Draft and revise the pilot",
+      "summary": "Versioned pilot proposal and test matrix.",
+      "skill": "design-pilot"
+    },
+    {
+      "label": "Tejer grafos",
+      "title": "Coordinate specialist review",
+      "summary": "Review handoffs and decision register.",
+      "skill": "coordinate-reviews"
+    },
+    {
+      "label": "Evaluar y evolucionar",
+      "title": "Evaluate the pilot",
+      "summary": "Decision brief and next test.",
+      "skill": "evaluate-pilot"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "PERSONA",
+  "description": "Redesign roles, supervision and shift organisation around a robot deployment.",
+  "activate": "Open one authorised case. Identify the affected workflow, roles, shifts, revision and organisational decision.",
+  "review": "Have the affected team and process owner reviewed the redesigned work, coverage and criteria for the pilot?",
+  "pending": "Give unresolved evidence or disagreements an owner. Reopen the affected phase and seek review on the updated version.",
+  "release": "The responsible people agree on the pilot or on expanding, correcting or reverting it after review. Record who made the decision.",
+  "record": "Save the approved role map, evidence coverage, pilot comparison, open concerns and next review.",
+  "phases": [
+    {
+      "label": "Propósito",
+      "title": "Agree the purpose",
+      "summary": "Purpose brief with guardrails.",
+      "skill": "agree-purpose"
+    },
+    {
+      "label": "Escucha",
+      "title": "Observe and listen on shift",
+      "summary": "Evidence map of actual work and exceptions.",
+      "skill": "listen-on-shift"
+    },
+    {
+      "label": "Reparto",
+      "title": "Allocate work by role",
+      "summary": "Stop, keep and start matrix.",
+      "skill": "allocate-work"
+    },
+    {
+      "label": "Supervisión",
+      "title": "Plan supervision and fallback",
+      "summary": "Exception, stop and fallback matrix.",
+      "skill": "plan-supervision"
+    },
+    {
+      "label": "Organización",
+      "title": "Organise the shift",
+      "summary": "Draft shift plan and protected work windows.",
+      "skill": "organise-shift"
+    },
+    {
+      "label": "Nuevas capacidades",
+      "title": "Prepare role-based training",
+      "summary": "Training grid and coverage gaps.",
+      "skill": "train-roles"
+    },
+    {
+      "label": "Aprendizaje",
+      "title": "Learn from comparable shifts",
+      "summary": "Comparable shift evaluation and decision draft.",
+      "skill": "compare-shifts"
+    }
+  ]
+}

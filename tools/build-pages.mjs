@@ -10,6 +10,7 @@ import { communityBody } from './community-view.mjs';
 import { contactBody } from './contact-view.mjs';
 import { renderAgenteOverview } from './agente-view.mjs';
 import { renderPlannerGuide } from './planner-guide-view.mjs';
+import { plannerAgentDownloads, plannerAgentPages, plannerAgentPaths, PLANNER_AGENTS_PATH } from './planner-agents-view.mjs';
 import { renderServiceNav, serviceForPath } from './service-nav-view.mjs';
 import { plannerServiceBody, reportsServiceBody, diversificationReportDetails } from './services-view.mjs';
 import { DEMO_PDF_PATH } from './planner-demo.mjs';
@@ -1931,7 +1932,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2052,6 +2053,12 @@ export function buildPages(registry = readRegistry()) {
   files.set('agents/index.html', agentsPage());
   files.set('evidence/index.html', evidencePage());
   files.set('deployment-planner/index.html', plannerPage());
+  for (const { body, path, title, description } of plannerAgentPages()) {
+    const trail = path === PLANNER_AGENTS_PATH ? [] : [[PLANNER_AGENTS_PATH, 'Planner agents']];
+    const breadcrumbs = crumbs([['/', 'Why Humanoid?'], ['/planner/', 'Planner'], ...trail, [null, title]]);
+    const head = `<link rel="stylesheet" href="/assets/planner-agents.css?v=${assetVersion('assets/planner-agents.css')}">\n`;
+    files.set(`${path.slice(1)}index.html`, page({ title: `${title} · Why Humanoid?`, description, path, body: breadcrumbs + body, head }));
+  }
   files.set('agents/demo/index.html', demoPage());
   files.set('privacy/index.html', privacyPage());
   files.set('about/index.html', aboutPage());
@@ -2215,10 +2222,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (isFixtureDir()) throw new Error(`ETF_OVERLAP_DIR=${process.env.ETF_OVERLAP_DIR} points at a fixture: the site is never built from one (unset it)`);
   const { files, registry, model } = buildPages();
   const regText = `${JSON.stringify(registry, null, 2)}\n`;
-  const stale = listGenerated().filter((f) => !files.has(f));
+  const downloads = plannerAgentDownloads();
+  const stale = listGenerated().filter((f) => !files.has(f) && !downloads.has(f));
   if (process.argv.includes('--check')) {
     const problems = [];
     for (const [f, body] of files) if (!existsSync(new URL(f, root)) || readFileSync(new URL(f, root), 'utf8') !== body) problems.push(`${f} is not the build`);
+    for (const [f, body] of downloads) if (!existsSync(new URL(f, root)) || !body.equals(readFileSync(new URL(f, root)))) problems.push(`${f} is not the build`);
     if (!existsSync(new URL(REGISTRY, root)) || readFileSync(new URL(REGISTRY, root), 'utf8') !== regText) problems.push(`${REGISTRY} lacks addresses of the current build`);
     for (const f of stale) problems.push(`${f} is not produced by the build`);
     if (problems.length) {
@@ -2227,7 +2236,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     }
   } else {
     for (const f of stale) rmSync(new URL(f, root));
-    for (const [f, body] of files) { mkdirSync(dirname(fileURLToPath(new URL(f, root))), { recursive: true }); writeFileSync(new URL(f, root), body); }
+    for (const [f, body] of [...files, ...downloads]) { mkdirSync(dirname(fileURLToPath(new URL(f, root))), { recursive: true }); writeFileSync(new URL(f, root), body); }
     writeFileSync(new URL(REGISTRY, root), regText);
   }
   const entityPages = [...files.keys()].filter((f) => /^(robots|humanoids|companies|other-robots)\/[^/]+\/index\.html$/.test(f)).length;
