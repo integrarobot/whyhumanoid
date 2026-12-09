@@ -107,7 +107,7 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
       "op_id": "op-001 to op-006",
       "outcome": "planned",
-      "status": "awaiting_preparation: six empty slots at Software A92:C97 (first block), then rebase and write",
+      "status": "awaiting_write: six slots prepared at Software A92:C97 (receipt of 2026-12-09) and plan rebased on the prepared master",
       "needs": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not planned"
     },
     {
@@ -815,11 +815,11 @@
       "editions": [
         "integrarobot:2026-12-09:persona-el-framework-para-involucrar"
       ],
-      "status": "awaiting_preparation",
+      "status": "awaiting_write",
       "operations": 6,
       "cells": 18,
       "private_cells": 0,
-      "public_plan_sha256": "84dd77a6763f3304bb848ebda98521d7fdefe58dcacd05aa082c59a0bdad5cf2",
+      "public_plan_sha256": "b4e7bb0f77f29fb5b0c97f4dfb59b77a1438016fe7d2d08a229f1ac95c6612e9",
       "private_payload": null,
       "preparation": {
         "sheet": "Software",
@@ -847,9 +847,14 @@
         },
         "unchanged": "the world-model list in E:F (rows 2-22), the enrichment block H:W and every other tab",
         "checked_offline": "the same insertion applied to the 2026-12-09 export (11:37:06 UTC): preflight passes for all six operations, groups and slots correct",
-        "publication": "none for the preparation alone"
+        "publication": "none for the preparation alone",
+        "receipt": "Codex, 2026-12-09: one atomic insertRange of cells at Software A92:C97 only, shifting A92:C162 to A98:C168; native SoftwareCatalog table range A1:C168; no whole-sheet rows. Slots 92 to 97 empty in the first block (no group); DroneIQ stays at 91, SOFTWARE FOR UNITREE at 98, repeated headers at 99, AHEADance at 100, Robotics research and industrial software at 142, NVIDIA Isaac GR00T Reference Humanoid at 168. WorldModelsCatalog E1:F22, the enrichment block H:W and D:AA unchanged. Values, formats, hyperlink metadata, validation, chips and notes compared: 5,184 cells, 0 differences; no formulas in the affected source. Workbook modified 2026-12-09T14:03:29.794Z. No content row written; the preparation alone is not published or imported.",
+        "claude_check": "Fresh download of the prepared master (modified 2026-12-09T14:03:29.794Z) converted with workbook-xlsx-to-json: Software rows 92 to 97 empty in A:F, row 91 DroneIQ, 98 SOFTWARE FOR UNITREE, 99 repeated headers, 100 AHEADance, 142 Robotics research and industrial software, 168 NVIDIA Isaac GR00T Reference Humanoid; 162 non-empty A:C rows (168 minus the six slots); world-model list E:F in rows 1 to 22. export-database --only software on the prepared export gives the same 175 entries as the published preview, in the same order and with identical content and groups. check-workbook passed on the full export. The pre-preparation export of 11:37:06 UTC was not available to this session (Drive revision downloads are not supported by the connector), so the cell-level permutation and the other tabs rest on Codex's native receipt; plan A's preflight on the prepared master still gives 28 cells to write and 0 conflicts."
       },
-      "next": "Codex prepares the six slots and gives the preparation receipt; Claude downloads the prepared master, checks the permutation and rebases this plan (new basis time and preflight); then Codex writes it"
+      "next": "Codex writes the 18 cells of the rebased plan and reads them back (phase 2), then the receipt; phase 3 uses the prepared master as --previous",
+      "rebased_from": "84dd77a6763f3304bb848ebda98521d7fdefe58dcacd05aa082c59a0bdad5cf2",
+      "basis": "workbook modified 2026-12-09T14:03:29.794Z (prepared master); preflight 18 cells to write, 0 already written, 0 conflicts, groups and slots correct",
+      "rebase": "Only basis.workbook_modified_time and the note changed; operations, target rows 92 to 97 and every proposed value are unchanged. No private payload (all cells in a free tab), so no new Drive file."
     }
   ]
 }
