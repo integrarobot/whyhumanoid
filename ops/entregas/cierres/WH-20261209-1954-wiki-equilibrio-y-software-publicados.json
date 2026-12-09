@@ -1,0 +1,73 @@
+{
+  "id": "WH-20261209-1954-wiki-equilibrio-y-software-publicados",
+  "tarea": "Publicar tres guías de robótica humanoide y las fichas de ACT, Diffusion Policy y GMR.",
+  "origen": "Javier Martín, 9 de diciembre de 2026.",
+  "fecha": "2026-12-09T19:54:49+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex coordinó, redactó y verificó. Claude Code publicó los dos cambios e importó Software.",
+  "cambios": [
+    "Wiki: Walking balance, Robot kinematics y Whole-body control, en inglés y con doce referencias. Se conservan 28 artículos y 67 fuentes anteriores.",
+    "Walking balance enlaza directamente al laboratorio publicado de perturbaciones y explica el experimento de las dos condiciones de control.",
+    "Software: tres altas con perfiles y fuentes. ACT, Diffusion Policy y GMR quedan accesibles desde web, catálogo HTTP y MCP."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Walking balance",
+      "url": "https://whyhumanoid.com/wiki/walking-balance/"
+    },
+    {
+      "etiqueta": "Robot kinematics",
+      "url": "https://whyhumanoid.com/wiki/robot-kinematics/"
+    },
+    {
+      "etiqueta": "Whole-body control",
+      "url": "https://whyhumanoid.com/wiki/whole-body-control/"
+    },
+    {
+      "etiqueta": "Perturb Calvin",
+      "url": "https://whyhumanoid.com/simulators/#humanoid"
+    },
+    {
+      "etiqueta": "ACT",
+      "url": "https://whyhumanoid.com/software/act/"
+    },
+    {
+      "etiqueta": "Diffusion Policy",
+      "url": "https://whyhumanoid.com/software/diffusion-policy/"
+    },
+    {
+      "etiqueta": "GMR",
+      "url": "https://whyhumanoid.com/software/gmr/"
+    },
+    {
+      "etiqueta": "Wiki PR715",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/715"
+    },
+    {
+      "etiqueta": "Software PR714",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/714"
+    },
+    {
+      "etiqueta": "Simulación de importación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48378098365"
+    },
+    {
+      "etiqueta": "Importación real",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48378484266"
+    }
+  ],
+  "despliegue": [
+    "Wiki: d552b311b5, CI 48373300578 correcto y fusión 2f511c91. Software: 39ecb9bc0c, CI 48373083796 correcto y fusión 8668f524. La combinación fusionada coincide con el árbol revisado e1b7dd4139.",
+    "Publicación comprobada directamente en el sitio: las seis rutas responden 200 y coinciden con el HTML revisado excluyendo las etiquetas agent de Cloudflare. GitHub Pages inició 48377235859 y el posterior 48377990980 sobre 3031ef9f, que conserva ambos cambios.",
+    "Software: simulación acotada 48378098365 y una importación real 48378484266, ambas correctas. Importación imp_ZtgT8grde1mms1FA, instantánea 2026-12-09T18:49:48Z. Tres altas, cero ediciones, cero bajas y 181 filas anteriores intactas."
+  ],
+  "verificaciones": [
+    "Las seis páginas se prueban a 390 y 1440 px, con y sin JavaScript. Enlaces de índice, URL canónicas, contenido, fuentes y navegación al laboratorio comprobados.",
+    "El laboratorio abre desde su fragmento. Se ejecuta la comparación en las dos anchuras con JavaScript y se obtienen las dos filas, Zero motor input y Hold joint angles.",
+    "Maestro Software: 57 valores confirmados, tres enlaces al repositorio y 1.359 celdas vecinas preservadas. Fuente y publicación coinciden en todos los campos revisados.",
+    "La API pública devuelve 184 filas y 45 perfiles detallados. Se cotejan las 181 filas previas completas. MCP confirma cada perfil con dos fuentes y el buscador encuentra las tres altas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las guías en la Wiki y las fichas con el maestro de Software."
+}
