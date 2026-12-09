@@ -3405,6 +3405,126 @@
       "body_sha256": "dd60cfad325c4817a7c354c33be15c3df2b2234f21c92a48ab7443021a98ed22",
       "flags": [],
       "note": "Codex reviewed against the complete Spanish item on 2026-12-02, preserving evidence limits and attribution."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/01": {
+      "headline": "Amazon presents FAR-1 and says it already runs on about 500 robots in production",
+      "body_sha256": "44bbc068591c66d46d5f46d7bf2c719e34d922c80640f9eea8296ec028c459a1",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/02": {
+      "headline": "Flexion presents FUSE and reports 98% success in 800 physical trials",
+      "body_sha256": "14d8d373e847293692609cb6f24b56d8a9f14bfb2298edc75fc1fa95734c258f",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/03": {
+      "headline": "RoboColosseum publishes a second update with more than 30,000 physical trials",
+      "body_sha256": "a9efaee34b16aad1605053bbcd56bc55ed0527b57b4b32e5539a04e785160246",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/04": {
+      "headline": "Embo shows Cortex, a model that generates video from a humanoid's two eyes",
+      "body_sha256": "55c00def168f7e6c353b517b7247c86bc1b8ff555821e7723994535b15e20a93",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/05": {
+      "headline": "Niantic Spatial presents Vega, a 3D place model for robot localization, in early access",
+      "body_sha256": "80144b4e4fd89bed41d44d216c01d79c9822790baaebd351e20a79cb4c02638b",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/06": {
+      "headline": "Counterpoint estimates more than 16,000 humanoids shipped in the third quarter of 2026",
+      "body_sha256": "8086472bb64b9ec053f18ed0add401b5588038d85f096d91a194f7817f57026a",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/07": {
+      "headline": "TACTILIA is developing a robotic hand with fingers replaceable at the workstation",
+      "body_sha256": "dd4c7cf4f58fc9946309851524ab41bcd6cabb4699b79794e8a4c22ea0102787",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/08": {
+      "headline": "South Korea's industry ministry and LG open a robot training data center in Seoul",
+      "body_sha256": "e132ce1341201fe1b461dada04ba86c9e9b89394bf3c72479ef78d3a2fb28554",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/09": {
+      "headline": "Oxa presents an autonomous port tractor whose first model TÜV SÜD has certified",
+      "body_sha256": "1c7b2c31ca0650fc84799c22d0012e7f67eb9332106506761b9bc2902caa3763",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/10": {
+      "headline": "1HMX presents Nexus Engine to record human demonstrations in a virtual environment",
+      "body_sha256": "da3566d861d2bf06d522ff489268d8c618ed72619b4c4dfec4a42a1324b7f1db",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/11": {
+      "headline": "AMD buys Robotec.ai, a Polish developer of robot simulation tools",
+      "body_sha256": "271a1e550cfd4f4b0752045d72fb7ee776d80379e4a28f10ef76991d99c84e0c",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/12": {
+      "headline": "Mecka announces a $126 million Series C at a $1.4 billion valuation",
+      "body_sha256": "0043b0efdb6942158b1ee748355517d2f6186067c1b2ba976a15f9939b046ced",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/13": {
+      "headline": "Enchanted Tools, maker of Mirokaï, enters judicial liquidation and opens a sale process",
+      "body_sha256": "72c15286f6b78826164a459aed68264f3c8ccf77eb1ecebe55f22a9965301510",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/14": {
+      "headline": "FLEXOO obtains about 2.4 million euros from SPRIND to develop REFLEX",
+      "body_sha256": "a6ecb246a45803a69ce2c7f856966d164c118c863f74cb276b1a014782f6ae79",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/15": {
+      "headline": "Asylon and Agility Robotics announce an 18-month contract to bring Digit to aircraft inspection",
+      "body_sha256": "e44194000cab1814ee5f770b38203d01fd878c073441b816944cafaa328b3764",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/16": {
+      "headline": "Sunday Robotics tests its Memo robot in 20 homes",
+      "body_sha256": "efa14593540ee984ef0def37ca7d92fcd34f9dce446f56ea585e30cc9cac4fd9",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/17": {
+      "headline": "LOXXESS tests palletizing in Bor with a UBTECH Cruzr S2 and a PUDU MP2000",
+      "body_sha256": "2fe2c22259377240e33d0b4b96c22852036c2e412e2f1b095471e0b3a1f10ae9",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/18": {
+      "headline": "Boston Dynamics says its Stretch fleet has unloaded more than 50 million boxes",
+      "body_sha256": "e1b749a4cee851c0185d919f9b7d8fc3c2e1b355121c595e8be8b5cf3b83f552",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/19": {
+      "headline": "Geekplus begins shipping batches of Gino 1 for testing in customer warehouses",
+      "body_sha256": "8dba89cf349f2feb480310bd4122f726014df0a039527d9dc0267d77f001382e",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
+    },
+    "nl-2026-12-09-persona-el-framework-para-involucrar/20": {
+      "headline": "Serve Robotics says its new navigation model cut remote interventions by about a third",
+      "body_sha256": "62bcaed8edca718f70ece3b79cee2f73e9bd64732f010552742adb62deb5114f",
+      "flags": [],
+      "note": "Claude wrote from the complete English item and checked it against the Spanish source on 2026-12-09, keeping attribution and evidence limits."
     }
   }
 }

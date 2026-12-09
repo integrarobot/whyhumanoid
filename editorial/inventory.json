@@ -2,11 +2,11 @@
   "source": {
     "publication": "Integrarobot",
     "listing_url": "https://www.integrarobot.com/archive",
-    "retrieved_on": "2026-12-02",
+    "retrieved_on": "2026-12-09",
     "files": [
       {
-        "name": "original.md",
-        "sha256": "71a9cbd0c2e3bee607ae5a1628a3e518417a029042591b2773d7e2d5b53ceb83"
+        "name": "persona-original-es.md",
+        "sha256": "c834c7bff56375e44412f77e3fc10a8fae01af3bb8c16ca7de73abddfd15ce7e"
       }
     ]
   },
@@ -21,7 +21,7 @@
       "https://www.integrarobot.com/api/v1/archive?sort=new&limit=20&cursor=eyJwb3N0X2RhdGUiOiIyMDI1LTAxLTE1VDExOjAyOjI5Ljg4NjUzMFoifQ%3D%3D"
     ],
     "exhausted": true,
-    "note": "Public archive paginated to exhaustion: 122 editions, one new. The 71 historical version rechecks that received HTTP429 remain pending; this package changes only the new edition."
+    "note": "Public archive paginated to exhaustion by Codex on 2026-12-09: 123 editions, exactly one new (PERSONA, 9 December 2026). The cursor URLs read on 2026-12-09 were not transported to this session, so the page list keeps the pages read on 2026-12-02. All 122 historical URLs re-read by Codex on 2026-12-09 at 2-second intervals with zero HTTP errors; this package changes only the new edition."
   },
   "complete": false,
   "completeness": null,
@@ -877,6 +877,13 @@
       "edition_id": "nl-2026-12-02-los-cimientos-sobre-los-que-se-esta",
       "source_url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
       "published_on": "2026-12-02",
+      "status": "ingested",
+      "note": null
+    },
+    {
+      "edition_id": "nl-2026-12-09-persona-el-framework-para-involucrar",
+      "source_url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+      "published_on": "2026-12-09",
       "status": "ingested",
       "note": null
     }

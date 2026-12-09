@@ -1,0 +1,127 @@
+{
+  "edition_id": "nl-2026-12-09-persona-el-framework-para-involucrar",
+  "source_url": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
+  "published_on": "2026-12-09",
+  "retrieved_on": "2026-12-09",
+  "source_language": "es",
+  "language": "en",
+  "author": "Javier Martín",
+  "title": "PERSONA: the framework for involving workers in integrating robots into companies",
+  "subtitle": "Artificial intelligence has moved beyond screens and into the physical world faster and at a much larger scale than expected",
+  "body_markdown": "> “*Artificial intelligence has moved beyond screens and into the physical world faster and at a much larger scale than expected*” McKinsey\n\nBuilding [Why Humanoid?](https://whyhumanoid.com/) is helping me understand much better what deploying robots in companies involves. This has coincided with the recent publication of a [McKinsey](https://www.mckinsey.com/industries/industrials/our-insights/physical-ai-is-breaking-out-of-the-box) report called **Physical AI is breaking out of the box**, which states that, based on its experience with large transformations, every dollar spent on a robot requires five additional dollars in safety and infrastructure.\n\nThat is why I have been working on a new framework that focuses on what surrounds the robot and complements the earlier one I had developed for putting the robot into operation.\n\nThis new framework is called **PERSONA**, and it joins the earlier one, called [AGENTE](https://www.integrarobot.com/p/agente-un-framework-para-usar-la).\n\n**AGENTE** lets you use AI to put a robot to work: **Aclarar** (clarify) what task it must perform and how we will measure success; **Gestionar** (manage) the information about the process, the environment and the robot's capabilities; **Equipar** (equip) the AI agent with documentation, data and simulators; **Navegar** (navigate) through cycles of proposal, testing and correction; **Tejer** (weave) collaboration between specialized agents when it helps, for example to review costs and safety; and **Evaluar** (evaluate), with supervised physical tests, whether the robot performs the task with the quality, safety and cost required before extending its use.\n\nNow, with **PERSONA**, what I propose is how to carry these ideas over to the setting in which each company operates. In other words, the robot is not considered as something isolated but in its interaction with the workers, the facilities where the robot is located and, in general, all the elements it will have to interact with.\n\nPERSONA is therefore presented as a method for redesigning the work people do in the company when a robot is going to be integrated.\n\nIn this way, AGENTE asks: \"What do we entrust to the machine, and how do we know whether it did it well?\" PERSONA, on the other hand, asks: \"What does the team stop doing, what does it start doing, and what has to change in the company for that to happen?\"\n\nThe elements that make up the PERSONA framework are the following:\n\n- **P** for **Propósito** (purpose): decide with the team which work is worth recovering. For example, setting aside a time slot to resolve overdue returns is more concrete than freeing up time. Also set what must not get worse: quality, safety or customer service.\n- **E** for **Escucha** (listening): observe a shift with the people who do it. Ask them to show you the difficult cases, the shortcuts and the interruptions. The procedure says how the job should work; the people know how they make it work.\n- **R** for **Reparto** (allocation): write down, for each job, what it stops doing, what it keeps and what it starts doing. Removing a task must not be confused with removing responsibility: the robot can prepare an order without having the authority to decide what to do with a doubtful one.\n- **S** for **Supervisión** (supervision): decide who receives an exception, who can stop the work and how the shift continues if the machine is not available. Measure the support the job requires. If the workload disappears from one team and appears in another, count both.\n- **O** for **Organización** (organization): change the schedule, the priorities and the handovers so that the new work has a place. Assign an owner and a real time slot. If nobody's schedule changes, the supposedly freed-up hours get swallowed by day-to-day work.\n- **N** for **Nuevas capacidades** (new capabilities): identify what each person needs to learn: teaching a case, recognizing an error, resolving an exception or taking on the new work. Practice with normal and difficult cases is needed. It is not enough to train a single person and depend on that person always being available.\n- **A** for **Aprendizaje** (learning): compare equivalent shifts before and after. Measure the business result, the net human effort and what was done with the recovered time. Before the test, you need to agree on what would justify expanding, correcting or going back. The team takes part in that decision: we are evaluating the design of the work, not the people.\n\nSo now you know: working with robots is not just a matter of buying the robot and putting it to work. Beyond the need for training, and it remains to be seen how that will be done as robots improve their AI capabilities, what is beyond doubt is that adapting the company to the arrival of robots is going to be decisive. Above all, start by involving people, because even if the robot can do its job, there will be many things to do around it, for example related to charging, maintenance, cleaning, storage, …\n\nI hope that most **workers** see this as an **opportunity** to improve their working conditions and not as a threat. I am convinced that the arrival of robotics will be positive in most cases, and that is why I am making the effort to spread the word about this opportunity.\n\n> NOTE: perhaps you are saying: I like the idea, but how do I implement it? It is simple: give this text to your AGENTE and ask it to draw up a plan to put it into practice in your company.",
+  "more_news": {
+    "status": "present",
+    "note": null,
+    "items": [
+      {
+        "position": 1,
+        "headline": "🧠 Amazon has presented FAR-1, a model that helps robots interpret what they see.",
+        "body_markdown": "## Research and models\n\n🧠 [Amazon](https://far.amazon/blog/far-1-base/) has presented **FAR-1**, a model that helps robots interpret what they see. The company says it already uses it in about **500 robots in production** and expects to multiply that figure by ten in 2027. It does not specify that they are humanoids."
+      },
+      {
+        "position": 2,
+        "headline": "🦾 Flexion has presented FUSE, a method for training skills in simulation before testing them on real robots.",
+        "body_markdown": "🦾 [Flexion](https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning) has presented **FUSE**, a method for training skills in simulation before testing them on real robots. The company reports **98% success in 800 physical trials** of eight selected skills, including opening doors and walking on uneven terrain."
+      },
+      {
+        "position": 3,
+        "headline": "🧪 RoboColosseum published the second update of its evaluation: more than 30,000 physical trials, 14 models and 283 scenes.",
+        "body_markdown": "🧪 [RoboColosseum](https://x.com/djiafei/status/2128880428534899036) published the second update of its evaluation: **more than 30,000 physical trials**, 14 models and 283 scenes. Dream-1 achieved the highest score in that edition, although it was evaluated only on YAM. GPT-6.2 Astra and Claude Fable 5.2 were tested on all three platforms, so the scores do not have the same coverage."
+      },
+      {
+        "position": 4,
+        "headline": "🎥 Embo has shown Cortex, a model that generates video from a humanoid's two eyes and predicts what happens when the robot moves or manipulates something.",
+        "body_markdown": "🎥 [Embo](https://embo.com/dream) has shown **Cortex**, a model that generates video from a humanoid's two eyes and predicts what happens when the robot moves or manipulates something. The company published a continuous seven-minute sequence. It is the output of a simulation, not of a robot working for seven minutes."
+      },
+      {
+        "position": 5,
+        "headline": "🗺️ Niantic Spatial has presented Vega, a model that reconstructs places in 3D and lets a robot locate itself in them using images from its camera.",
+        "body_markdown": "🗺️ [Niantic Spatial](https://www.nianticspatial.com/blog/vega?utm_source=chatgpt.com) has presented **Vega**, a model that reconstructs places in 3D and lets a robot locate itself in them using images from its camera. The company proposes using the same map to train the robot in simulation and then to localize it in the real place. Access is offered as early access."
+      },
+      {
+        "position": 6,
+        "headline": "📊 Counterpoint Research estimates that more than 16,000 humanoids were shipped in the third quarter of 2026 and more than 38,000 between January and September.",
+        "body_markdown": "## Industry, products and infrastructure\n\n📊 [Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service) estimates that **more than 16,000 humanoids** were shipped in the third quarter of 2026 and more than 38,000 between January and September. Service uses accounted for most of the growth. These are shipments, not robots installed and in operation."
+      },
+      {
+        "position": 7,
+        "headline": "✋ TACTILIA is developing a robotic hand with fingers that can be replaced at the workstation itself.",
+        "body_markdown": "✋ [TACTILIA](https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview) is developing a **robotic hand** with fingers that can be replaced at the workstation itself. Its current configuration has four fingers and 16 degrees of freedom. The company plans to launch it in spring 2027 and has not yet published the replacement times."
+      },
+      {
+        "position": 8,
+        "headline": "🗂️ South Korea's Ministry of Industry and LG have opened a center in Seoul to collect training data for robots.",
+        "body_markdown": "🗂️ [South Korea's Ministry of Industry and LG](https://m.korea.kr/news/policyNewsView.do?newsId=148977106&pWiseMinistry=ministryNews&repCodeType=%EC%A0%95%EB%B6%80%EB%B6%80%EC%B2%98&repCode_P=A00015&utm_source=chatgpt.com) have opened a center in Seoul to collect training data for robots. The goal is to gather **60,000 hours of motion data by 2030** from processes in nine sectors and to share it with the participants of the M.AX alliance."
+      },
+      {
+        "position": 9,
+        "headline": "🚛 Oxa has presented an autonomous tractor for ports and logistics hubs.",
+        "body_markdown": "🚛 [Oxa](https://oxa.tech/news-and-insights/oxa-launches-oxa-nexsys/?utm_source=chatgpt.com) has presented an autonomous tractor for ports and logistics hubs. **TÜV SÜD** has certified the first model, which uses AI in safety functions such as perception and collision avoidance. The certification applies to that vehicle; the announcement does not establish its routine use in ports."
+      },
+      {
+        "position": 10,
+        "headline": "🥽 1HMX has presented Nexus Engine, a tool for recording human demonstrations in a virtual environment and generating synthetic data with AI-controlled avatars.",
+        "body_markdown": "🥽 [1HMX](https://www.prnewswire.com/news-releases/1hmx-introduces-nexus-engine-the-first-embodiment-engine-for-ai-robotics-and-vr-302960712.html?utm_source=chatgpt.com) has presented **Nexus Engine**, a tool for recording human demonstrations in a virtual environment and generating synthetic data with AI-controlled avatars. The company has opened applications for a private beta and has not published results on physical robots."
+      },
+      {
+        "position": 11,
+        "headline": "💻 AMD has bought Robotec.ai, a Polish company that develops tools for simulating robots.",
+        "body_markdown": "## Funding and corporate deals\n\n💻 [AMD](https://newsroom.amd.com/news/amd-deal-advances-physical-ai-robotics-simulation/) has bought **Robotec.ai**, a Polish company that develops tools for simulating robots. Its technology makes it possible to test real chips connected to virtual machines and environments before the hardware design is decided."
+      },
+      {
+        "position": 12,
+        "headline": "💰 Mecka has announced a $126 million Series C, led by Lightspeed with participation from CapitalG, at a valuation of $1.4 billion.",
+        "body_markdown": "💰 [Mecka](https://www.linkedin.com/posts/joshgao_today-mecka-announces-our-126m-series-c-share-7536127324648300546-efix/) has announced a **$126 million Series C**, led by Lightspeed with participation from CapitalG, at a valuation of **$1.4 billion**. The company prepares human demonstration data to train and evaluate robots."
+      },
+      {
+        "position": 13,
+        "headline": "⚖️ Enchanted Tools, maker of Mirokaï, has entered judicial liquidation after failing to close the funding round it needed to keep operating.",
+        "body_markdown": "⚖️ [Enchanted Tools](https://aj-2m.com/annonces/enchanted-tools-recherche-de-repreneurs-en-plan-de-cession?utm_source=chatgpt.com), maker of **Mirokaï**, has entered judicial liquidation after failing to close the funding round it needed to keep operating. The administrator has opened a sale process and is accepting offers until 11 December."
+      },
+      {
+        "position": 14,
+        "headline": "🔬 FLEXOO has obtained about 2.4 million euros from the German agency SPRIND to develop REFLEX, a system that combines tactile sensors with real-time processing to help robots manipulate objects.",
+        "body_markdown": "🔬 [FLEXOO](https://flexoo.com/en/news/flexoo-selected-for-sprind-robotics-challenge/?utm_source=chatgpt.com) has obtained **about 2.4 million euros** from the German agency SPRIND to develop REFLEX, a system that combines tactile sensors with real-time processing to help robots manipulate objects. The funding covers the first phase of the program."
+      },
+      {
+        "position": 15,
+        "headline": "✈️ Asylon and Agility Robotics have announced an 18-month contract to bring the humanoid Digit into an aircraft inspection program.",
+        "body_markdown": "✈️ [Asylon and Agility Robotics](https://www.agilityrobotics.com/content/asylon-robotics-wins-multi-million-dollar-u-s-air-force-contract-to-bring-agilitys-humanoid-to-aircraft-inspections) have announced an 18-month contract to bring the humanoid **Digit** into an aircraft inspection program. The contract funds the integration; the announcement does not establish that Digit is already carrying out those inspections."
+      },
+      {
+        "position": 16,
+        "headline": "🧺 Sunday Robotics has tested its robot Memo in 20 homes.",
+        "body_markdown": "## Deployments and operations\n\n🧺 [Sunday Robotics](https://www.sunday.ai/blog/beta?utm_source=chatgpt.com) has tested its robot **Memo in 20 homes**. According to the company, it handled 1,860 garments in 121 folding sessions, without remote control for 99.8% of task time. That percentage measures time without intervention, not the share of sessions completed successfully."
+      },
+      {
+        "position": 17,
+        "headline": "🏭 LOXXESS is testing palletizing at its warehouse in Bor, Czechia.",
+        "body_markdown": "🏭 [LOXXESS](https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/) is testing palletizing at its warehouse in Bor, Czechia. A wheeled **UBTECH Cruzr S2** humanoid stacks the boxes and a **PUDU MP2000** mobile robot takes the loaded pallets to shipping. No results from the pilot have been published yet."
+      },
+      {
+        "position": 18,
+        "headline": "📦 Boston Dynamics says its commercial fleet of Stretch robots has unloaded more than 50 million boxes, at a current rate of about 800,000 a week.",
+        "body_markdown": "📦 [Boston Dynamics](https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/) says its commercial fleet of **Stretch** robots has unloaded **more than 50 million boxes**, at a current rate of about 800,000 a week. It is a robot specialized in unloading trucks and containers."
+      },
+      {
+        "position": 19,
+        "headline": "🚚 Geekplus has begun shipping batches of its humanoid Gino 1 for testing in customers' warehouses.",
+        "body_markdown": "🚚 [Geekplus](https://webdisclosure.com/press-release/geekplus-etr-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut-Re6iaz2mjYF?utm_source=chatgpt.com) has begun shipping batches of its humanoid **Gino 1** for testing in customers' warehouses. The company has not identified those warehouses or published how many units it has shipped or how they have performed in the tests."
+      },
+      {
+        "position": 20,
+        "headline": "🛍️ Serve Robotics says remote interventions fell by around a third when it started using its new navigation model in its sidewalk delivery robots.",
+        "body_markdown": "🛍️ [Serve Robotics](https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-launches-shared-space-foundation-model-bringing) says remote interventions fell by **around a third** when it started using its new navigation model in its sidewalk delivery robots. It has not published the measurement period or how many robots took part."
+      }
+    ]
+  },
+  "translation": {
+    "translated_on": "2026-12-09",
+    "translated_by": "Claude",
+    "status": "reviewed",
+    "reviewed_by": "Claude",
+    "reviewed_on": "2026-12-09",
+    "review_evidence": "Translated from the complete public source transported by Codex (Substack post 228527978, body_html SHA-256 9b2822601b441b5b43bd1db2dca8a6d4963dce3b323dd049eba318ac2caf58bf, post_date 2026-12-09T11:00:56Z). Compared every paragraph of the main article and all 20 news items with the Spanish source: same order, every link URL, bold and emoji kept, nothing omitted or merged. PERSONA and AGENTE keep their Spanish identity; each letter's Spanish word stays in bold with an English gloss, and no English acronym is invented. The McKinsey report title is given in its original English. Removed as platform markup, not prose: the header image, the Substack share widget (its button and its 'Si te ha gustado este artículo te animo a compartirlo con tus amigos' caption) and the horizontal rules. The four thematic headings of the source are kept reader-visible as a level-2 heading at the start of the first item of each section, in the original and the translation; they are not stories and add no item: Investigación y modelos / Research and models (items 1-5); Industria, productos e infraestructura / Industry, products and infrastructure (items 6-10); Financiación y operaciones corporativas / Funding and corporate deals (items 11-15); Despliegues y operaciones / Deployments and operations (items 16-20). Claims stay attributed as in the source (company says, reports, estimates, plans), with its distinctions kept: shipments are not installed robots, a simulation is not a robot working, a certification applies to one vehicle, a contract funds integration, intervention-free time is not session success. 'La carga' in the closing paragraph is read as charging."
+  },
+  "original_sha256": "c9269fc214c2a3b3156f6627eefabaa04d3df8c770a8f93f28767e4004d1902c"
+}
