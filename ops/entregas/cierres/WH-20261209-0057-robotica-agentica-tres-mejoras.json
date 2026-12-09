@@ -1,0 +1,67 @@
+{
+  "id": "WH-20261209-0057-robotica-agentica-tres-mejoras",
+  "tarea": "Implementar tres mejoras de robótica agéntica en Why Humanoid? y comprobar su funcionamiento y publicación",
+  "origen": "Javier, encargo en el chat de Codex",
+  "fecha": "2026-12-09T00:57:26+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude (implementación); Codex (revisión, maestro, despliegue y verificación)",
+  "cambios": [
+    "Roles de agente componibles por fase y dependencias operativas con fuentes y límites.",
+    "Verificación de resultados, métricas derivadas de particiones de recuentos y criterio privado versionado de aceptación.",
+    "Preparación, adaptación y ejecución en la economía de Planner, con procedencia, desconocidos explícitos y control de doble cómputo.",
+    "Piloto nativo PAW/ENPIRE: un recurso y cinco observaciones; datos anteriores conservados.",
+    "Corrección limitada del importador para trabajar sobre los documentos de búsqueda seleccionados, conservando la validación del corpus completo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Configuraciones y verificación",
+      "url": "https://whyhumanoid.com/benchmarks/configurations/"
+    },
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/"
+    },
+    {
+      "etiqueta": "Mejoras, PR689",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/689"
+    },
+    {
+      "etiqueta": "Rendimiento, PR692",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/692"
+    },
+    {
+      "etiqueta": "CI del código definitivo",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48188323016"
+    },
+    {
+      "etiqueta": "Publicación de las mejoras",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48186261396"
+    },
+    {
+      "etiqueta": "Publicación de la corrección",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48190642240"
+    },
+    {
+      "etiqueta": "Importación de producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48191009707"
+    }
+  ],
+  "despliegue": [
+    "PR689 fusionado en 71a21c6829fa80c84621a3d54f5502928b12ad86; CI del candidato y main correctos; Pages 48186261396 correcto, deploy 147902572690 completado 2026-12-08T23:27:29Z.",
+    "PR692 fusionado en 315dd50b28d59d72ba0ae7a47942d901047ba717, árbol idéntico al candidato b900922cbc0b26aa2bcd7bf8d325f422fbfbd616; CI 48188323016 y Pages 48190642240 correctos.",
+    "Worker de producción db1ed812-c02a-4f32-ba93-938bc924b341 activo al 100%, con runtime, activos y bindings conservados.",
+    "Simulación 48190809751, aplicación 48191009707 y simulación posterior 48191170199 correctas; 30 recursos y 2736 observaciones servidas."
+  ],
+  "verificaciones": [
+    "707/707 pruebas independientes del servidor y regresión de volumen con preservación de registros y documentos ajenos.",
+    "HTTP, MCP oficial y CLI reales: siete comprobaciones correctas en TEST y producción. Seis variantes del panel PAW con y sin JavaScript.",
+    "15 comprobaciones privadas de producción por acceso normal: criterio, historial, permisos, revisiones, descarga, procedencia de costes, cálculo, paridad de exportación y móvil.",
+    "161 campos del piloto en D1 iguales al recibo nativo; 29 recursos y 2731 observaciones anteriores sin cambios ni borrados. Simulación posterior sin diferencias de contenido, búsqueda e identidades.",
+    "CPU real de producción: simulación 401ms y aplicación 336ms, HTTP 200; límite y recursos conservados.",
+    "Dos claves desechables revocadas con rechazo 401 acreditado; borrador eliminado, caso ficticio archivado y sesión cerrada.",
+    "Las comprobaciones de software no acreditan aceptación física ni rendimiento de un robot."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex incorporará este cierre y su aviso propio a main y seguirá los CI finales hasta su resultado."
+}
