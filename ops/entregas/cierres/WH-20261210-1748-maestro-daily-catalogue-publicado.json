@@ -1,0 +1,56 @@
+{
+  "id": "WH-20261210-1748-maestro-daily-catalogue-publicado",
+  "tarea": "Conciliar el maestro completo e incorporar las noticias verificadas de Daily, Grok y Dot al catálogo y su publicación.",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid, con autorización permanente de Javier para escribir y publicar hechos contrastados.",
+  "fecha": "2026-12-10T17:48:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Maestro: plan inmutable WP-20261210-daily-catalogue aplicado una sola vez;26 operaciones y224 valores literales, preservando datos previos, fórmulas, formatos, enlaces y tablas.",
+    "Publicados siete recursos clasificados de Software, tres descripciones existentes actualizadas, dos recursos de Datasets con licencias y límites, dos entradas de Other Robots y fuentes/contexto de G2 y D9.",
+    "Publicado un caso distinto de Lingyi/AgiBotG2, con evidencia atribuida a prensa, y una fuente primaria adicional del mismo caso LOXXESS/Bor; ninguna cantidad, instalación o resultado independiente inventado.",
+    "Las621 notas añadidas de fuentes se muestran en las256 fichas de robots y Markdown, conservando las fechas históricas de revisión global; URLs largas se ajustan en móvil.",
+    "Reutilizados el lote ya publicado por PR732 y sus importaciones;31 identidades de la cola conservan evaluación de catálogo separada de su estado editorial. No se envían correos ni se alteran ediciones congeladas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/738"
+    },
+    {
+      "etiqueta": "Software",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "Datos",
+      "url": "https://whyhumanoid.com/datasets/"
+    },
+    {
+      "etiqueta": "Caso Lingyi",
+      "url": "https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/"
+    },
+    {
+      "etiqueta": "D9 y límites de revisión",
+      "url": "https://whyhumanoid.com/humanoids/pudu-d9-155/"
+    }
+  ],
+  "despliegue": [
+    "PR738, head exactob57a30820f06327b0069dbd491ef1910575f87ba, CI48579780500 en éxito; fusión8339963366ff925492a52b7f7f3a34ab92b8761a, CI de main48593052257 y Pages48593049282 correctos. Importaciones selectivas secuenciales48594624148, 48594997313, sin bajas, con cuota real y cola comprobadas inmediatamente antes. Worker2b5a84bc-f370-4511-a342-1878a04ad2e4, despliegueba9f7004-30a2-4080-aa32-79a148d38889, con runtime, activos y46 bindings preservados."
+  ],
+  "verificaciones": [
+    "Libro completo:70 pestañas;66 cabeceras nativas activas cotejadas;cuatro archivos ocultos excluidos. Escritura y relectura completas:224 valores,447 vecinas,7471 comparaciones nativas y cero diferencias imprevistas; cotizaciones vivas separadas.",
+    "Producción:17 tablas API/MCP y109205 campos contrastados, todos los IDs previos conservados;19 atlas HTTP/MCP y29 archivos públicos exactos.32 comprobaciones de páginas en móvil/escritorio con y sin JavaScript y búsquedas de las novedades correctas.",
+    "Campos reservados de Deployments verificados mediante el dry-run posterior del flujo autorizado, que compara filas normalizadas completas; no se acredita acceso SQL directo ni una sesión de interfaz de suscriptor.",
+    "El control automático rechazó el inventario CUA antes de ejecutarlo por posible interferencia con el foco/control del navegador. Se comprobaron valores, fórmulas, formatos, vínculos, validaciones, chips y tablas por el conector; no se afirma inspección de la interfaz de Google Sheets.",
+    "Automatización existente activa a las15:00 Europe/Madrid sobre el maestro completo y las entradas Grok/Dot/Daily; no se cambia el horario ni se crea otra tarea."
+  ],
+  "pendientes": [
+    "Galbot new unnamed hardware and WAM/Kitt version/product materials",
+    "Shanghai original authority notice and statistical scope",
+    "Mecka official domain/round/acquisition/ARR scope",
+    "Distinct primary PuduFM/PuduAgent product references before standalone Software identities",
+    "Other per-category evidence gaps retained separately in the private shared intake assessments"
+  ],
+  "siguiente_accion": "La tarea diaria existente continúa sobre el maestro completo. Las noticias retenidas requieren sus fuentes concretas antes de otro plan; no repetir escrituras, importaciones ni publicaciones verificadas. La newsletter semanal conserva su estado y horario."
+}

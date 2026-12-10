@@ -475,7 +475,7 @@
     {
       "date": "2026-12-10",
       "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
-      "result": "written_publication_pending",
+      "result": "published_verified",
       "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
       "file": "ops/weekly-update/runs/2026-12-10-daily-catalogue.json"
     }
@@ -1526,7 +1526,7 @@
         "source:2026-12-10:daily-17",
         "source:undated:daily-18"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 26,
       "cells": 224,
       "private_cells": 83,
@@ -1548,7 +1548,52 @@
       },
       "write_receipt": "Codex, 2026-12-10: main plan from PR737, exact head6cce8f22 reviewed, CI48568630091 successful and squash merge53545ef2; public plan and local private payload hashes checked. Fresh native ranges and source basis unchanged before one atomic batch. Wrote exactly224 planned string values. Native readback:224 values exact;7471 cell and metadata comparisons matched the intent,447 hyperlink targets exact;nine new blank Dataset cells take their native TEXT table-column number format. Existing values, formulas, links, validation, chips and layout preserved. Software A1:C181 (two prepared slots left empty), World Models E1:F22 and educational list E1:G489 unchanged; Datasets A1:AH47, Deployments A1:AU303, Other Robots A1:C96. Workbook modified2026-12-10T14:53:13.860Z. No credential, sharing or access change.",
       "independent_readback": "Fresh complete70-tab native export reconciled by native tab names and header identity. Strict workbook-plan readback:224 cells,0 differences,447 neighbours,0 unexpected changes; allowed live changes1 Humanoids valuation and591 Investment cells. All70 headers preserved. New Software/Other Robot natural keys unique under the importer. This verifies writing, not publication.",
-      "next": "Publish the joint content batch from the written export; exact-head review, CI, merge and Pages, necessary sequential scoped production imports after fresh quota/queue gates; independently verify every new record and field."
+      "next": "Resume only the per-category evidence gaps recorded in the source run and shared news intake; no repeated plan write or import.",
+      "publication": {
+        "pr": 738,
+        "reviewed_head": "b57a30820f06327b0069dbd491ef1910575f87ba",
+        "commit": "8339963366ff925492a52b7f7f3a34ab92b8761a",
+        "ci": 48579780500,
+        "main_ci": 48593052257,
+        "pages": 48593049282,
+        "imports": [
+          {
+            "scope": [
+              "humanoids",
+              "software",
+              "other-robots",
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "run": 48594624148,
+            "snapshot": "2026-12-10T16:35:54.000Z",
+            "estimated_rows_written": 7744
+          },
+          {
+            "scope": [
+              "datasets",
+              "dataset-metrics"
+            ],
+            "run": 48594997313,
+            "snapshot": "2026-12-10T16:37:43.000Z",
+            "estimated_rows_written": 152
+          }
+        ],
+        "worker_version": "2b5a84bc-f370-4511-a342-1878a04ad2e4",
+        "worker_deployment": "ba9f7004-30a2-4080-aa32-79a148d38889",
+        "verification": {
+          "api_tables": 17,
+          "api_source_fields": 109205,
+          "all_previous_ids_preserved": true,
+          "http_mcp_atlases": 19,
+          "public_files_exact": 29,
+          "headless_checks": 32,
+          "native_differences": 0,
+          "unjustified_removals": 0,
+          "subscriber_detail": "Full stored rows compared by authorized existing postapply dry workflow; no authenticated subscriber UI claimed"
+        }
+      }
     }
   ]
 }
