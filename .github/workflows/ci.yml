@@ -59,7 +59,7 @@ jobs:
       - name: Robotics Evaluation Atlas snapshot holds allowlisted fields and counts that match its rows
         run: node tools/export-benchmarks.mjs --check
       - name: Evaluated configurations and benchmark evidence events match the published atlas; regression tests
-        run: node tools/export-evaluations.mjs --check && node tools/benchmark-events.mjs --check && node --no-warnings --test tools/test-evaluations.mjs
+        run: node tools/export-evaluations.mjs --check && node tools/benchmark-events.mjs --check && node --no-warnings --test tools/test-evaluations.mjs && node --no-warnings tools/benchmark-identity.mjs --check && node --no-warnings --test tools/test-benchmark-identity.mjs
       - name: Robot Learning Data Atlas snapshot holds allowlisted fields and counts that match its rows
         run: node tools/export-datasets.mjs --check
       - name: Components coverage holds counts and component ids only

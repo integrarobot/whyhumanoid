@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261210-2145-benchmarks-identidad-fase1",
+  "tarea": "Fase 1 del plan de Benchmarks: identidad canónica de modelos y checkpoints y grado de evidencia por resultado en el Robotics Evaluation Atlas.",
+  "origen": "Petición de Javier en el hilo del proyecto (10/12/2026) y su aprobación «Sí, fase 1 con PR».",
+  "fecha": "2026-12-10T21:45:17+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Registro revisado tools/benchmark-identity.json (estado proposed): 11 familias, 28 modelos, 54 checkpoints con alias exactos de las fuentes y 34 reglas de quién informa cada fuente.",
+    "Validador y exportación tools/benchmark-identity.mjs y proyección pública data/benchmarks/identity.json, sin valores de resultados.",
+    "Contrato ops/benchmarks/identity-contract.md; pruebas tools/test-benchmark-identity.mjs en CI; data/benchmarks/identity.json añadido a la lista de check-public.",
+    "Sin cambios de páginas, API, MCP, D1, acceso ni precios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/744"
+    }
+  ],
+  "despliegue": [
+    "Sin despliegue: PR 744 abierto contra main, pendiente de revisión de Javier."
+  ],
+  "verificaciones": [
+    "benchmark-identity.mjs --check en verde: 861 de 2.739 resultados unidos a un checkpoint; grados E1 123, E2 1.284, E3 307, E4 0, E5 0, sin graduar 1.025.",
+    "test-benchmark-identity.mjs 9/9; check-public, check-public-text y export-benchmarks --check en verde."
+  ],
+  "pendientes": [
+    "Revisión del registro por Javier o Codex (review_status proposed).",
+    "Fusión del PR 744 tras CI en verde.",
+    "Resolver la cola de nombres sin revisar y los evaluadores no revisados (1.025 resultados sin graduar)."
+  ],
+  "siguiente_accion": "Javier revisa el PR 744; con su visto bueno, fusión y comprobación de /data/benchmarks/identity.json en producción. Las fases 2 y 3 (vistas, API/MCP, índice) necesitan decisión aparte."
+}

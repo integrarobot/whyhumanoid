@@ -1,0 +1,1484 @@
+{
+  "note": "Reviewed identity registry and evidence grades for the Robotics Evaluation Atlas (phase 1, contract ops/benchmarks/identity-contract.md). It maps model names exactly as each source writes them to a family, a model and a checkpoint, and records who reported each source's results. It adds no result values. Proposed by Claude on 10 Dec 2026; awaiting review by Javier or Codex.",
+  "contract": "benchmark-identity/1",
+  "reviewed_by": "Claude",
+  "reviewed_at": "2026-12-10",
+  "review_status": "proposed",
+  "families": [
+    {
+      "id": "mf_pi",
+      "name": "π0 family",
+      "kind": "vla_policy"
+    },
+    {
+      "id": "mf_gr00t",
+      "name": "GR00T",
+      "kind": "vla_policy"
+    },
+    {
+      "id": "mf_openvla",
+      "name": "OpenVLA",
+      "kind": "vla_policy"
+    },
+    {
+      "id": "mf_octo",
+      "name": "Octo",
+      "kind": "generalist_policy"
+    },
+    {
+      "id": "mf_rt",
+      "name": "RT-1 and RT-2",
+      "kind": "generalist_policy"
+    },
+    {
+      "id": "mf_act",
+      "name": "ACT (Action Chunking with Transformers)",
+      "kind": "policy_method"
+    },
+    {
+      "id": "mf_xvla",
+      "name": "X-VLA",
+      "kind": "vla_policy"
+    },
+    {
+      "id": "mf_smolvla",
+      "name": "SmolVLA",
+      "kind": "vla_policy"
+    },
+    {
+      "id": "mf_gpt",
+      "name": "GPT",
+      "kind": "language_model_agent"
+    },
+    {
+      "id": "mf_claude",
+      "name": "Claude",
+      "kind": "language_model_agent"
+    },
+    {
+      "id": "mf_gemini",
+      "name": "Gemini",
+      "kind": "language_model_agent"
+    }
+  ],
+  "models": [
+    {
+      "id": "md_pi0",
+      "family_id": "mf_pi",
+      "name": "π0"
+    },
+    {
+      "id": "md_pi0_fast",
+      "family_id": "mf_pi",
+      "name": "π0-FAST"
+    },
+    {
+      "id": "md_pi05",
+      "family_id": "mf_pi",
+      "name": "π0.5"
+    },
+    {
+      "id": "md_gr00t_n15",
+      "family_id": "mf_gr00t",
+      "name": "GR00T N1.5"
+    },
+    {
+      "id": "md_gr00t_n17",
+      "family_id": "mf_gr00t",
+      "name": "GR00T N1.7"
+    },
+    {
+      "id": "md_gr00t_unstated",
+      "family_id": "mf_gr00t",
+      "name": "GR00T, version not stated"
+    },
+    {
+      "id": "md_openvla",
+      "family_id": "mf_openvla",
+      "name": "OpenVLA"
+    },
+    {
+      "id": "md_octo_base",
+      "family_id": "mf_octo",
+      "name": "Octo-Base"
+    },
+    {
+      "id": "md_octo_small",
+      "family_id": "mf_octo",
+      "name": "Octo-Small"
+    },
+    {
+      "id": "md_octo_unstated",
+      "family_id": "mf_octo",
+      "name": "Octo, size not stated"
+    },
+    {
+      "id": "md_rt1",
+      "family_id": "mf_rt",
+      "name": "RT-1"
+    },
+    {
+      "id": "md_rt1x",
+      "family_id": "mf_rt",
+      "name": "RT-1-X"
+    },
+    {
+      "id": "md_rt2x",
+      "family_id": "mf_rt",
+      "name": "RT-2-X"
+    },
+    {
+      "id": "md_act",
+      "family_id": "mf_act",
+      "name": "ACT"
+    },
+    {
+      "id": "md_xvla",
+      "family_id": "mf_xvla",
+      "name": "X-VLA"
+    },
+    {
+      "id": "md_smolvla",
+      "family_id": "mf_smolvla",
+      "name": "SmolVLA"
+    },
+    {
+      "id": "md_gpt55",
+      "family_id": "mf_gpt",
+      "name": "GPT-5.5"
+    },
+    {
+      "id": "md_gpt6_astra",
+      "family_id": "mf_gpt",
+      "name": "GPT-6 Astra"
+    },
+    {
+      "id": "md_gpt61_sol",
+      "family_id": "mf_gpt",
+      "name": "GPT-6.1 Sol"
+    },
+    {
+      "id": "md_gpt62_astra",
+      "family_id": "mf_gpt",
+      "name": "GPT-6.2 Astra"
+    },
+    {
+      "id": "md_gpt62_sol",
+      "family_id": "mf_gpt",
+      "name": "GPT-6.2 Sol"
+    },
+    {
+      "id": "md_claude_fable51",
+      "family_id": "mf_claude",
+      "name": "Claude Fable 5.1"
+    },
+    {
+      "id": "md_claude_fable52",
+      "family_id": "mf_claude",
+      "name": "Claude Fable 5.2"
+    },
+    {
+      "id": "md_claude_opus55",
+      "family_id": "mf_claude",
+      "name": "Claude Opus 5.5"
+    },
+    {
+      "id": "md_gemini4_argon",
+      "family_id": "mf_gemini",
+      "name": "Gemini 4 Argon"
+    },
+    {
+      "id": "md_gemini4_neon",
+      "family_id": "mf_gemini",
+      "name": "Gemini 4 Neon"
+    },
+    {
+      "id": "md_gemini4_carbon",
+      "family_id": "mf_gemini",
+      "name": "Gemini 4 Carbon"
+    },
+    {
+      "id": "md_gemini4_hydrogen",
+      "family_id": "mf_gemini",
+      "name": "Gemini 4 Hydrogen"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "ck_pi0_droid",
+      "model_id": "md_pi0",
+      "label": "π0 fine-tuned on DROID",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboarena",
+          "model": "pi0_droid",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "π₀ DROID",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-realm",
+          "model": "π0",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_droid_jointpos",
+      "model_id": "md_pi0",
+      "label": "π0 DROID joint-position checkpoint",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-polaris",
+          "model": "pi0_droid_jointpos",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_droid_jointpos_100k",
+      "model_id": "md_pi0",
+      "label": "π0 DROID joint-position checkpoint, 100k steps",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-polaris",
+          "model": "pi0_droid_jointpos_100k",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_robodojo",
+      "model_id": "md_pi0",
+      "label": "π0 as evaluated by the RoboDojo team",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "Pi-0",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_robotwin2_sft",
+      "model_id": "md_pi0",
+      "label": "π0 single-task fine-tunes, one per RoboTwin 2.0 task",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robotwin2",
+          "model": "π0",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_fast_droid",
+      "model_id": "md_pi0_fast",
+      "label": "π0-FAST fine-tuned on DROID",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboarena",
+          "model": "pi0_fast_droid",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "π₀-FAST DROID",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-realm",
+          "model": "π0-FAST",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi0_fast_droid_jointpos",
+      "model_id": "md_pi0_fast",
+      "label": "π0-FAST DROID joint-position checkpoint",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-polaris",
+          "model": "pi0_fast_droid_jointpos",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_droid",
+      "model_id": "md_pi05",
+      "label": "π0.5 fine-tuned on DROID",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboarena",
+          "model": "pi05_droid",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "π₀.₅ DROID",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_droid_jointpos",
+      "model_id": "md_pi05",
+      "label": "π0.5 DROID joint-position checkpoint",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-polaris",
+          "model": "pi05_droid_jointpos",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_tta_roboarena",
+      "model_id": "md_pi05",
+      "label": "π0.5 variant registered on RoboArena as pi05_TTA",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboarena",
+          "model": "pi05_TTA",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robocolosseum_droid",
+      "model_id": "md_pi05",
+      "label": "π0.5 registered on RoboColosseum for the DROID Franka setup",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "pi05-droid",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robocolosseum_so101",
+      "model_id": "md_pi05",
+      "label": "π0.5 registered on RoboColosseum for SO-101",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "pi05-so101",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robocolosseum_yam",
+      "model_id": "md_pi05",
+      "label": "π0.5 registered on RoboColosseum for YAM arms",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "pi05-yam",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robocolosseum_ft",
+      "model_id": "md_pi05",
+      "label": "π0.5 fine-tuned on 100 demonstrations per task (RoboColosseum fine-tune track)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "π0.5",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_molmospaces_ft",
+      "model_id": "md_pi05",
+      "label": "π0.5 fine-tuned for MolmoSpaces",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "π₀.₅-MolmoSpaces",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_molmobot_ft",
+      "model_id": "md_pi05",
+      "label": "π0.5 fine-tuned on MolmoBot data",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "π₀.₅-MolmoBot-FT",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robodojo",
+      "model_id": "md_pi05",
+      "label": "π0.5 as evaluated by the RoboDojo team",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "Pi-05",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_robotwin2_cotrain",
+      "model_id": "md_pi05",
+      "label": "π0.5 co-trained over 50 RoboTwin 2.0 tasks",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robotwin2",
+          "model": "π0.5",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_roboeval",
+      "model_id": "md_pi05",
+      "label": "π0.5 on the RoboEval leaderboard, checkpoint not specified",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboeval",
+          "model": "Pi_0.5",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_pi05_roboeval_lora",
+      "model_id": "md_pi05",
+      "label": "π0.5 LoRA fine-tune on the RoboEval leaderboard",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboeval",
+          "model": "Pi_0.5 (LoRA)",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_gr00t_n15_realm",
+      "model_id": "md_gr00t_n15",
+      "label": "GR00T N1.5 custom fine-tuned checkpoint (REALM)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-realm",
+          "model": "GR00T N1.5",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_gr00t_n17_robocolosseum_ft",
+      "model_id": "md_gr00t_n17",
+      "label": "GR00T N1.7 fine-tuned on 100 demonstrations per task (RoboColosseum fine-tune track)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "GR00T N1.7",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_gr00t_n17_droid",
+      "model_id": "md_gr00t_n17",
+      "label": "GR00T N1.7 registered on RoboColosseum for the DROID Franka setup",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gr00t-n17-droid",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gr00t_roboeval",
+      "model_id": "md_gr00t_unstated",
+      "label": "GR00T on the RoboEval leaderboard, version not specified",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboeval",
+          "model": "GR00T",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_openvla_oft_robodojo",
+      "model_id": "md_openvla",
+      "label": "OpenVLA with the OFT fine-tuning recipe (RoboDojo)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "OpenVLA-OFT",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_openvla_vlabench_lora",
+      "model_id": "md_openvla",
+      "label": "OpenVLA LoRA fine-tune (VLABench)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vlabench",
+          "model": "OpenVLA",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_octo_base",
+      "model_id": "md_octo_base",
+      "label": "Octo-Base",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "Octo-Base",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_octo_small",
+      "model_id": "md_octo_small",
+      "label": "Octo-Small",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "Octo-Small",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_octo_vlabench_ft",
+      "model_id": "md_octo_unstated",
+      "label": "Octo full fine-tune (VLABench)",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vlabench",
+          "model": "Octo",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_rt1_begin",
+      "model_id": "md_rt1",
+      "label": "RT-1, beginning-of-training checkpoint",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "RT-1 (Begin)",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_rt1_15pct",
+      "model_id": "md_rt1",
+      "label": "RT-1, 15% training checkpoint",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "RT-1 (15%)",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_rt1_converged",
+      "model_id": "md_rt1",
+      "label": "RT-1, converged checkpoint",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "RT-1 (Converged)",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_rt1x",
+      "model_id": "md_rt1x",
+      "label": "RT-1-X",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "RT-1-X",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_rt2x",
+      "model_id": "md_rt2x",
+      "label": "RT-2-X",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-simpler",
+          "model": "RT-2-X",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_act_maniskill3",
+      "model_id": "md_act",
+      "label": "ACT trained per ManiSkill3 task setting",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-maniskill3",
+          "model": "ACT",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_act_roboeval",
+      "model_id": "md_act",
+      "label": "ACT on the RoboEval leaderboard",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-roboeval",
+          "model": "ACT",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_act_robotwin2",
+      "model_id": "md_act",
+      "label": "ACT single-task checkpoints (RoboTwin 2.0)",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robotwin2",
+          "model": "ACT",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_act_robodojo",
+      "model_id": "md_act",
+      "label": "ACT single-task (RoboDojo)",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "ACT (Single Task)",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_xvla_molmospaces",
+      "model_id": "md_xvla",
+      "label": "X-VLA (MolmoSpaces)",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-molmospaces",
+          "model": "X-VLA",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_xvla_robodojo",
+      "model_id": "md_xvla",
+      "label": "X-VLA (RoboDojo)",
+      "adaptation": "not_stated",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "X-VLA",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_xvla_robotwin2_cotrain",
+      "model_id": "md_xvla",
+      "label": "X-VLA co-trained over 50 RoboTwin 2.0 tasks",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robotwin2",
+          "model": "X-VLA",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_smolvla_robodojo",
+      "model_id": "md_smolvla",
+      "label": "SmolVLA single-task (RoboDojo)",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "SmolVLA (Single Task)",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt55_api",
+      "model_id": "md_gpt55",
+      "label": "GPT-5.5 through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "GPT-5.5",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt6_astra_api",
+      "model_id": "md_gpt6_astra",
+      "label": "GPT-6 Astra through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "GPT-6 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-paw",
+          "model": "GPT-6 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robodojo",
+          "model": "GPT-6 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-astra-droid",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-astra-so101",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-astra-yam",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt61_sol_api",
+      "model_id": "md_gpt61_sol",
+      "label": "GPT-6.1 Sol through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "GPT-6.1 Sol",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt62_astra_api",
+      "model_id": "md_gpt62_astra",
+      "label": "GPT-6.2 Astra through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robodojo-rc-tier1",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-six-easy-tasks",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-2-astra",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-2-astra-so101",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gpt-6-2-astra-yam",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt62_sol_api",
+      "model_id": "md_gpt62_sol",
+      "label": "GPT-6.2 Sol through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "GPT-6.2 Sol",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_claude_fable51_api",
+      "model_id": "md_claude_fable51",
+      "label": "Claude Fable 5.1 through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Claude Fable 5.1",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_claude_fable52_api",
+      "model_id": "md_claude_fable52",
+      "label": "Claude Fable 5.2 through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-paw",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-six-easy-tasks",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-fable-5-2-droid",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-fable-5-2-so101",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-fable-5-2-yam",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_claude_opus55_api",
+      "model_id": "md_claude_opus55",
+      "label": "Claude Opus 5.5 through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Claude Opus 5.5",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-paw",
+          "model": "Claude Opus 5.5",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-opus-5-5-droid",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-opus-5-5-so101",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "claude-opus-5-5-yam",
+          "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_gemini4_argon_api",
+      "model_id": "md_gemini4_argon",
+      "label": "Gemini 4 Argon through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Gemini 4 Argon",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-paw",
+          "model": "Gemini 4 Argon",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gemini4_neon_api",
+      "model_id": "md_gemini4_neon",
+      "label": "Gemini 4 Neon through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Gemini 4 Neon",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gemini4_carbon_api",
+      "model_id": "md_gemini4_carbon",
+      "label": "Gemini 4 Carbon through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-paw",
+          "model": "Gemini 4 Carbon",
+          "basis": "same_label"
+        }
+      ]
+    },
+    {
+      "id": "ck_gemini4_hydrogen_api",
+      "model_id": "md_gemini4_hydrogen",
+      "label": "Gemini 4 Hydrogen through its API, settings as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gemini-4-hydrogen-so101",
+          "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-robocolosseum",
+          "model": "gemini-4-hydrogen-yam",
+          "basis": "label_variant"
+        }
+      ]
+    }
+  ],
+  "reporters": [
+    {
+      "id": "rp_aa_robotics_sim",
+      "benchmark_id": "bm-aa-robotics-sim",
+      "source_url_prefix": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "Artificial Analysis",
+      "conflict_of_interest": false,
+      "model_verifiable": true,
+      "per_trial_records": null,
+      "basis": "Artificial Analysis runs every model itself through one harness on a shared simulated robot and publishes the results. It does not publish a model in this benchmark."
+    },
+    {
+      "id": "rp_arnold",
+      "benchmark_id": "bm-arnold",
+      "source_url_prefix": "https://arxiv.org/html/2304.04321",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "ARNOLD authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results table in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_behavior1k_board",
+      "benchmark_id": "bm-behavior1k",
+      "source_url_prefix": "https://huggingface.co/spaces/behavior-1k/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "not_reviewed",
+      "evaluator": "BEHAVIOR challenge leaderboard",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Team entries on a challenge leaderboard. Who ran each evaluation is not yet reviewed."
+    },
+    {
+      "id": "rp_calvin_site",
+      "benchmark_id": "bm-calvin",
+      "source_url_prefix": "https://calvin.cs.uni-freiburg.de/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "not_reviewed",
+      "evaluator": "CALVIN website leaderboard",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard on the benchmark website. Whether each row was run by the benchmark authors or reported by the method authors is not yet reviewed."
+    },
+    {
+      "id": "rp_enpire",
+      "benchmark_id": "bm-enpire",
+      "source_url_prefix": "https://research.nvidia.com/labs/gear/enpire/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "NVIDIA ENPIRE authors",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "The project authors report results of their own method."
+    },
+    {
+      "id": "rp_gensim2",
+      "benchmark_id": "bm-gensim2",
+      "source_url_prefix": "https://arxiv.org/html/2410.03645",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "GenSim2 authors",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "The paper proposes the generation pipeline and reports its own results."
+    },
+    {
+      "id": "rp_humanoidbench",
+      "benchmark_id": "bm-humanoidbench",
+      "source_url_prefix": "https://arxiv.org/html/2403.10506",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "HumanoidBench authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Baseline results in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_libero",
+      "benchmark_id": "bm-libero",
+      "source_url_prefix": "https://arxiv.org/html/2306.03310",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "LIBERO authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Table 8 of the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_maniskill3",
+      "benchmark_id": "bm-maniskill3",
+      "source_url_prefix": "https://arxiv.org/html/2410.00425",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "ManiSkill3 authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Baseline tables in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_molmospaces",
+      "benchmark_id": "bm-molmospaces",
+      "source_url_prefix": "https://molmospaces.allen.ai/benchmark",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "not_reviewed",
+      "evaluator": "MolmoSpaces benchmark site",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Per-model result files on the benchmark site. Who ran each evaluation, and the publisher's own models in the table, are not yet reviewed."
+    },
+    {
+      "id": "rp_openeqa",
+      "benchmark_id": "bm-openeqa",
+      "source_url_prefix": "https://open-eqa.github.io/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "OpenEQA authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Baseline results published by the benchmark authors."
+    },
+    {
+      "id": "rp_paw_blog",
+      "benchmark_id": "bm-paw",
+      "source_url_prefix": "https://pokeandwiggle.com/blog",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "Poke and Wiggle",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "The organisers run every agent on their own robots. Whether they also enter an agent of their own is not yet reviewed."
+    },
+    {
+      "id": "rp_paw_board",
+      "benchmark_id": "bm-paw",
+      "source_url_prefix": "https://pokeandwiggle.com/leaderboard",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "Poke and Wiggle",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "The organisers run every agent on their own robots. Whether they also enter an agent of their own is not yet reviewed."
+    },
+    {
+      "id": "rp_physics_iq",
+      "benchmark_id": "bm-physics-iq",
+      "source_url_prefix": "https://github.com/google-deepmind",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "not_reviewed",
+      "evaluator": "Physics-IQ leaderboard",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard in the benchmark repository. Who ran each entry is not yet reviewed."
+    },
+    {
+      "id": "rp_polaris",
+      "benchmark_id": "bm-polaris",
+      "source_url_prefix": "https://polaris-evals.github.io/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "POLARIS authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Paired simulation and real-robot results published by the benchmark authors."
+    },
+    {
+      "id": "rp_realm",
+      "benchmark_id": "bm-realm",
+      "source_url_prefix": "https://github.com/martin-sedlacek",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "REALM authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results published by the benchmark authors."
+    },
+    {
+      "id": "rp_rlbench",
+      "benchmark_id": "bm-rlbench",
+      "source_url_prefix": "https://arxiv.org/html/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "RLBench authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_roboarena",
+      "benchmark_id": "bm-roboarena",
+      "source_url_prefix": "https://roboarena-api-domain-name.online/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "RoboArena",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Policies are evaluated through the RoboArena network rather than by their developers. Conflict of interest and per-trial records are not yet reviewed."
+    },
+    {
+      "id": "rp_robobuilder",
+      "benchmark_id": "bm-robobuilder",
+      "source_url_prefix": "https://arxiv.org/html/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "RoboBuilder authors",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "The paper authors report results of their own method."
+    },
+    {
+      "id": "rp_robocolosseum_paper",
+      "benchmark_id": "bm-robocolosseum",
+      "source_url_prefix": "https://arxiv.org/html/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "RoboColosseum",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Technical report of the organisers, who run the evaluations. Conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_robocolosseum_api",
+      "benchmark_id": "bm-robocolosseum",
+      "source_url_prefix": "https://robocolosseum.ai/api",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "RoboColosseum",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results served by the organisers, who run the evaluations. Conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_robocolosseum_g1",
+      "benchmark_id": "bm-robocolosseum",
+      "source_url_prefix": "https://robocolosseum.ai/leaderboard",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "RoboColosseum",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": true,
+      "basis": "Leaderboard reconciled to the organisers' trial records. Conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_robodojo_team",
+      "benchmark_id": "bm-robodojo",
+      "source_url_prefix": "https://robodojo-benchmark.com/leaderboard",
+      "model_configuration_includes": "team=RoboDojo Team",
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "RoboDojo team",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard rows entered by the benchmark team."
+    },
+    {
+      "id": "rp_robodojo_submitted",
+      "benchmark_id": "bm-robodojo",
+      "source_url_prefix": "https://robodojo-benchmark.com/leaderboard",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": "team=RoboDojo Team",
+      "role": "leaderboard_submissions",
+      "evaluator": "Participating teams",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard rows entered by participating teams, each named in the row."
+    },
+    {
+      "id": "rp_robodojo_rc",
+      "benchmark_id": "bm-robodojo-rc-tier1",
+      "source_url_prefix": "https://robocurve.org/blog",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "Robocurve",
+      "conflict_of_interest": true,
+      "model_verifiable": true,
+      "per_trial_records": null,
+      "basis": "Robocurve runs the trials and compares a harness it publishes with another one."
+    },
+    {
+      "id": "rp_six_easy_tasks",
+      "benchmark_id": "bm-six-easy-tasks",
+      "source_url_prefix": "https://robocurve.org/blog",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "central_evaluator",
+      "evaluator": "Robocurve",
+      "conflict_of_interest": null,
+      "model_verifiable": true,
+      "per_trial_records": null,
+      "basis": "Robocurve runs the trials. Conflict of interest is not yet reviewed."
+    },
+    {
+      "id": "rp_roboeval",
+      "benchmark_id": "bm-roboeval",
+      "source_url_prefix": "https://robo-eval.github.io/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "RoboEval authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard published by the benchmark authors."
+    },
+    {
+      "id": "rp_qualia_robometer",
+      "benchmark_id": "bm-robometerbench",
+      "source_url_prefix": "https://qualia.dev/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "Qualia",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Vendor-reported result for the vendor's own model."
+    },
+    {
+      "id": "rp_qualia_roboreward",
+      "benchmark_id": "bm-roborewardbench",
+      "source_url_prefix": "https://qualia.dev/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "Qualia",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Vendor-reported result for the vendor's own model."
+    },
+    {
+      "id": "rp_qualia_wgo",
+      "benchmark_id": "bm-wgo-bench",
+      "source_url_prefix": "https://qualia.dev/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "method_authors",
+      "evaluator": "Qualia",
+      "conflict_of_interest": true,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Vendor-reported result for the vendor's own model."
+    },
+    {
+      "id": "rp_robotwin2",
+      "benchmark_id": "bm-robotwin2",
+      "source_url_prefix": "https://robotwin-platform.github.io/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "RoboTwin 2.0 authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Leaderboard data published by the benchmark authors."
+    },
+    {
+      "id": "rp_simpler",
+      "benchmark_id": "bm-simpler",
+      "source_url_prefix": "https://arxiv.org/html/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "SimplerEnv authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_spatialbench",
+      "benchmark_id": "bm-spatialbench",
+      "source_url_prefix": "https://spicylemonade.github.io/spatialbench",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "SpatialBench author",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results published by the benchmark author."
+    },
+    {
+      "id": "rp_vlabench",
+      "benchmark_id": "bm-vlabench",
+      "source_url_prefix": "https://arxiv.org/html/",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null,
+      "role": "benchmark_authors",
+      "evaluator": "VLABench authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Results in the benchmark paper, run by its authors."
+    }
+  ]
+}
