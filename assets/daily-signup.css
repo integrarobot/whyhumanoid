@@ -69,4 +69,4 @@
 /* Keep the complete source height visible, with the robot centred behind the copy. */
 .ds.ds-home{position:relative;isolation:isolate;background-image:none}
 .ds.ds-home::before{content:"";position:absolute;inset:0 45% 0 0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(8,10,11,.4),rgba(8,10,11,.5)),url("./newsletter-optimus.jpeg?v=0219c55b9066");background-size:cover,auto 100%;background-position:center;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 78%,transparent)}
-@media (max-width:899px){.ds.ds-home::before{right:0;background-image:linear-gradient(rgba(8,10,11,.76),rgba(8,10,11,.9)),url("./newsletter-optimus.jpeg?v=0219c55b9066")}}
+@media (max-width:899px){.ds.ds-home::before{right:0;background-size:cover,auto 45%;background-position:center,center top;background-image:linear-gradient(rgba(8,10,11,.76),rgba(8,10,11,.9)),url("./newsletter-optimus.jpeg?v=0219c55b9066")}}
