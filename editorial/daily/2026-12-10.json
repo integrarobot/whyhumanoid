@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "source_digest": "d1f6e2f68d82d01f3cd163fec7fb1961b8eb1c2dd8dad07a4c0a051f5562d3ee",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-10",
+    "edition_id": "wh-daily-2026-12-10",
+    "subject": "Black Forest Labs buys mimic robotics; new tests in precision manufacturing",
+    "preheader": "Moby preorders, physical AI funding and supervised delivery tests in Austin.",
+    "review": {
+      "reviewed_at": "2026-12-10T13:13:16+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Black Forest Labs expands into robotics, while Reflection and RoboForce publish detailed manipulation tests. Also inside: Moby preorders, data infrastructure and supervised field trials.",
+    "glance": [
+      "Industry: BFL acquires mimic; Moby opens preorders with Q2 2027 shipments planned.",
+      "Research: Reflection and RoboForce report physical tests; Robota-RSI and RoboCodeVerse separate simulation from real-robot evidence.",
+      "Funding and field trials: World Mechanics, Slip and LatentWorlds raise capital; Amazon tests delivery robots in Austin."
+    ],
+    "lead": {
+      "id": "daily-2026-12-10-01",
+      "title": "Black Forest Labs acquires mimic robotics",
+      "summary": "Black Forest Labs has acquired Zurich-based mimic robotics, which will operate as Black Forest Labs Robotics. The December 10 announcement says more than 60 staff will join a division combining world-action models with robot hardware, control and industrial deployment. BFL plans to offer complete systems for manufacturers and models through open weights, APIs and enterprise products. Its blog gives no exact purchase price.",
+      "sources": [
+        "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-10-02",
+        "title": "Reflection reports RM-1 results on electronics assembly",
+        "summary": "Reflection Robotics reports 99.77% success across 883 individual steps and 98.91% across 92 complete assemblies in two one-hour internal runs. The December 9 launch distinguishes its single-demonstration example from these results, which used task-specific post-training and included recovery retries. RM-1 targets existing factory arms; customer factory trials remain a next step.",
+        "sources": [
+          "https://reflectionrobotics.co/blog/rm-1"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-03",
+        "title": "Robota-RSI improves instructions and tools while keeping model weights fixed",
+        "summary": "NVIDIA researchers refine a robot agent's strategy and executable tools from execution feedback. In the December 8 report, Opus 5.5 improves from 31 to 168 successes across 340 RoboDojo simulation trials, or 9.1% to 49.4%. These are development layouts used during refinement. Separate physical dual-arm demonstrations do not establish the same success rate on real robots.",
+        "sources": [
+          "https://robota-ai.github.io/robota-rsi/",
+          "https://arxiv.org/abs/2612.13193"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-04",
+        "title": "RoboCodeVerse generates articulated objects and checks them in simulation",
+        "summary": "The December 7 preprint uses code generation and MuJoCo to build movable training objects. Across 200 matched descriptions, 51.0% passed the authors' checks with simulation feedback, versus 7.5% without it. Separately, a simulation-trained policy opened one physical microwave door in nine of ten trials, with an operator indicating the handle area.",
+        "sources": [
+          "https://adonis-galaxy.github.io/RoboCodeVerse/",
+          "https://arxiv.org/abs/2612.10470"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-05",
+        "title": "Generalist claims a large reduction in GEN-1.6 pretraining compute",
+        "summary": "Generalist's December 8 update says GEN-1.6 outperforms GEN-1.5 using 1.4% of its pretraining compute, training in one day rather than eight months. It reports 15% lower average prediction error on unseen physical tasks. These are company comparisons, not independently replicated robot-task success rates. The models are available to early-access partners, with an API waitlist.",
+        "sources": [
+          "https://generalistai.com/blog/gen-1.6"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-06",
+        "title": "ACE Robotics releases Kairos-Data annotations for 26,000-plus video hours",
+        "summary": "The Kairos 3.2 repository dates the Kairos-Data release to December 7: instruction-tree annotations covering more than 26,000 hours of egocentric and robot video. The model weights and technical report appeared earlier. The release adds training and deployment resources; its code licence does not automatically settle the reuse terms of every third-party video source.",
+        "sources": [
+          "https://github.com/kairos-agi/kairos32"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-07",
+        "title": "RoboForce reports a 24-hour RF-0.5 manipulation test",
+        "summary": "RoboForce's December 9 report describes RF-0.5 learning geometry and touch alongside actions. On research arms, the company reports successful handling of 99.1% of 1,430 parts over 24 hours, counting retries that eventually succeeded. The measure covers picking, handovers and placement. It is not defect-detection accuracy or an RF-0.5 deployment on the company's TITAN robot.",
+        "sources": [
+          "https://www.roboforce.ai/rf-0-5"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-10-08",
+        "title": "Noble opens Moby preorders; Panasonic and Ricoh confirm investments",
+        "summary": "Noble Machines opened early-access preorders for its next-generation Moby on December 9, with customer shipments planned from Q2 2027. Panasonic and Ricoh separately confirmed investments; Ricoh plans to explore applications starting in Japan. The announcements give no robot price or round amount. The shipment date is a plan, not evidence that the new Moby is operating at customer sites.",
+        "sources": [
+          "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "https://news.panasonic.com/global/press/en261209-2",
+          "https://www.ricoh.com/release/2026/1210_1"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-10-09",
+        "title": "Galbot presents a new full-size humanoid and a developer platform",
+        "summary": "Science and Technology Daily reports that Galbot presented its WAM world-action model, Kitt developer platform and a new full-size humanoid at its December 9 Beijing conference. The report gives no name, specifications, price or delivery date for that humanoid. Galbot's separate industrial operating figures cover its existing activities and cannot be assigned to the newly shown robot.",
+        "sources": [
+          "https://www.stdaily.com/web/gdxw/2026-12/09/content_627278.html"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-10-10",
+        "title": "Pudu shows its upgraded D9 at GITEX",
+        "summary": "Pudu's December 10 release presents the upgraded D9 humanoid to international audiences at GITEX in Dubai, powered by PuduFM and PuduAgent. A Smart Mall demonstration pairs it with the company's other robots for reception, goods handling, inspection and cleaning. The release supplies no new D9 numerical specifications, price or measured customer outcomes. This is a trade-show demonstration.",
+        "sources": [
+          "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-10-11",
+        "title": "World Mechanics launches with a $30 million pre-seed round",
+        "summary": "World Mechanics announced a $30 million pre-seed round led by Andreessen Horowitz on December 9. The lab develops methods to inspect what physical AI models represent and why they fail. Its initial commercial focus is evaluating models from their internal computations; it says it is already working with partners in surgical AI and security.",
+        "sources": [
+          "https://worldmechanics.ai/blog/letter-from-our-ceo/",
+          "https://a16z.com/announcement/investing-in-world-mechanics/"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-10-12",
+        "title": "Slip Robotics announces a $60 million Series C",
+        "summary": "Slip Robotics announced a $60 million Series C led by Event Horizon Capital, bringing disclosed funding to $105 million. The company plans to expand production, deployment teams and support for heavier loads. Its autonomous material-moving robots are offered as a service; they are mobile industrial systems rather than humanoids. Operational scale figures in the release are company-reported.",
+        "sources": [
+          "https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-10-13",
+        "title": "LatentWorlds raises $31 million for physical AI data infrastructure",
+        "summary": "LatentWorlds announced a $31 million seed round led by Northzone on December 9. The company is building infrastructure to collect robot recordings, store and retrieve multimodal data, and turn it into training datasets. TU Delft separately describes the work of its alumni-founded team. The company plans to expand deployments and open a San Francisco office in 2027.",
+        "sources": [
+          "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+          "https://www.tudelft.nl/en/2026/eemcs/building-the-data-infrastructure-for-a-new-era-of-physical-intelligence"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-10-14",
+        "title": "Bigwave announces a humanoid development programme with Samsung Heavy",
+        "summary": "In a December 8 report, Bigwave says it will supply humanoid robots and its Hyper Foundry platform to Samsung Heavy Industries. The programme would use manufacturing-site data to train movements and test them in simulation. Robot models, unit counts, exact site and delivery schedule are undisclosed. The announcement does not establish delivered robots or routine shipyard operation.",
+        "sources": [
+          "https://en.edaily.co.kr/news/eda202612085112/"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-10-15",
+        "title": "Lingyi reportedly deploys Genie G2 for inspection-line tray handling",
+        "summary": "A December 10 Xinmin Evening News report says Lingyi iTech's team installed AgiBot Genie G2 robots on an automated optical inspection line to load and unload trays. The reported setup took one week without an AgiBot engineering team on site, followed by several days of operation. Robot counts, throughput, success rates and interventions are not disclosed.",
+        "sources": [
+          "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-10-16",
+        "title": "Amazon tests supervised doorstep delivery robots in Austin",
+        "summary": "Amazon's December 7 announcement describes small-scale Austin tests of delivery robots following its earlier acquisition of RIVR. The robots carry packages from vehicles to doorsteps alongside delivery associates, under close supervision by Amazon Safety Ambassadors. The company gives no robot count, task-success rate or rollout date. This is an exploratory field test.",
+        "sources": [
+          "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-10-17",
+        "title": "Shanghai officials report production figures and a factory deployment target",
+        "summary": "Xinmin Evening News reports that officials at a December 9 Yangpu conference put Shanghai's 2026 humanoid production at nearly 20,000 units. They also described a target of putting 8,000 humanoids into factories before 2028. The report provides no manufacturer breakdown. Production is distinct from sales or operating robots, and the factory figure remains a future target.",
+        "sources": [
+          "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrnaq6489777.shtml"
+        ],
+        "topic": "policy"
+      }
+    ]
+  }
+}
