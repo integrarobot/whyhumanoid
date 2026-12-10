@@ -1,7 +1,7 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261210-daily-catalogue",
-  "created_at": "2026-12-10T14:19:30Z",
+  "created_at": "2026-12-10T14:29:45Z",
   "created_by": "Codex, authorized daily catalogue maintenance",
   "basis": {
     "workbook_modified_time": "2026-12-10T14:02:43.362Z"
@@ -168,8 +168,8 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-020",
-        "op-021"
+        "op-016",
+        "op-017"
       ]
     },
     {
@@ -249,7 +249,7 @@
       "ops": [
         "op-005",
         "op-006",
-        "op-027"
+        "op-023"
       ]
     },
     {
@@ -296,8 +296,8 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-022",
-        "op-028"
+        "op-018",
+        "op-024"
       ]
     },
     {
@@ -313,7 +313,7 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-024"
+        "op-020"
       ]
     },
     {
@@ -329,7 +329,7 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-019"
+        "op-015"
       ]
     },
     {
@@ -347,7 +347,7 @@
       "ops": [
         "op-009",
         "op-010",
-        "op-026"
+        "op-022"
       ]
     },
     {
@@ -363,7 +363,7 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-025"
+        "op-021"
       ]
     },
     {
@@ -409,15 +409,11 @@
       "new_information": "Pudu's December 10 release presents the upgraded D9 humanoid to international audiences at GITEX in Dubai, powered by PuduFM and PuduAgent. A Smart Mall demonstration pairs it with the company's other robots for reception, goods handling, inspection and cleaning. The release supplies no new D9 numerical specifications, price or measured customer outcomes. This is a trade-show demonstration.",
       "entity": {
         "exists": true,
-        "where": "Software row 105 (fill_list_slot, key PuduFM (Pudu Robotics)); Software row 198 (append_row, key swe_d98b23f1a97d618d); Software row 106 (fill_list_slot, key PuduAgent (Pudu Robotics)); Software row 199 (append_row, key swe_7ad26cc19f463e34); Humanoids row 158 (update_cells, key D9)"
+        "where": "Humanoids row 158 (update_cells, key D9)"
       },
       "outcome": "planned",
       "ops": [
-        "op-015",
-        "op-016",
-        "op-017",
-        "op-018",
-        "op-023"
+        "op-019"
       ]
     },
     {
@@ -447,8 +443,8 @@
       },
       "outcome": "planned",
       "ops": [
-        "op-029",
-        "op-030"
+        "op-025",
+        "op-026"
       ]
     }
   ],
@@ -1274,240 +1270,6 @@
     },
     {
       "op_id": "op-015",
-      "item_id": "item-016",
-      "kind": "fill_list_slot",
-      "sheet": "Software",
-      "row": 105,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "SOFTWARE",
-          "value": "PuduFM (Pudu Robotics)"
-        }
-      },
-      "cells": [
-        {
-          "column": "A",
-          "header": "SOFTWARE",
-          "expected_previous": "",
-          "proposed": "PuduFM (Pudu Robotics)"
-        },
-        {
-          "column": "B",
-          "header": "URL",
-          "expected_previous": "",
-          "proposed": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html"
-        },
-        {
-          "column": "C",
-          "header": "DESCRIPTION",
-          "expected_previous": "",
-          "proposed": "Pudu Robotics embodied foundation model named as powering the upgraded D9 in its December 10 GITEX demonstration. Provider description only; architecture, weights, API terms and independent performance are not established by this release. The exhibit does not prove customer operation. Source: https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html (reviewed 2026-12-10)."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
-          "publisher": "www.prnewswire.com",
-          "published": "2026-12-10",
-          "reviewed": "2026-12-10"
-        }
-      ],
-      "group_expected": null
-    },
-    {
-      "op_id": "op-016",
-      "item_id": "item-016",
-      "kind": "append_row",
-      "sheet": "Software",
-      "row": 198,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "H",
-          "header": "ENRICHMENT_ID",
-          "value": "swe_d98b23f1a97d618d"
-        }
-      },
-      "cells": [
-        {
-          "column": "H",
-          "header": "ENRICHMENT_ID",
-          "expected_previous": "",
-          "proposed": "swe_d98b23f1a97d618d"
-        },
-        {
-          "column": "I",
-          "header": "CATALOGUE_LIST",
-          "expected_previous": "",
-          "proposed": "software"
-        },
-        {
-          "column": "J",
-          "header": "CATALOGUE_NAME",
-          "expected_previous": "",
-          "proposed": "PuduFM (Pudu Robotics)"
-        },
-        {
-          "column": "K",
-          "header": "CATALOGUE_URL",
-          "expected_previous": "",
-          "proposed": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html"
-        },
-        {
-          "column": "L",
-          "header": "TASK_IDS",
-          "expected_previous": "",
-          "proposed": "[\"robot-learning\", \"motion-control\"]"
-        },
-        {
-          "column": "M",
-          "header": "RESOURCE_TYPE",
-          "expected_previous": "",
-          "proposed": "model"
-        },
-        {
-          "column": "N",
-          "header": "CLASSIFICATION_BASIS_JSON",
-          "expected_previous": "",
-          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Pudu Robotics embodied foundation model named as powering the upgraded D9 in its December 10 GITEX demonstration. Provider description only; architecture, weights, API terms and independent performance are not established by this release. The exhibit does not prove customer operation. Source: https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:104\", \"access_tags\": []}"
-        },
-        {
-          "column": "W",
-          "header": "REVIEWED_AT",
-          "expected_previous": "",
-          "proposed": "2026-12-10"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
-          "publisher": "www.prnewswire.com",
-          "published": "2026-12-10",
-          "reviewed": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "op_id": "op-017",
-      "item_id": "item-016",
-      "kind": "fill_list_slot",
-      "sheet": "Software",
-      "row": 106,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "SOFTWARE",
-          "value": "PuduAgent (Pudu Robotics)"
-        }
-      },
-      "cells": [
-        {
-          "column": "A",
-          "header": "SOFTWARE",
-          "expected_previous": "",
-          "proposed": "PuduAgent (Pudu Robotics)"
-        },
-        {
-          "column": "B",
-          "header": "URL",
-          "expected_previous": "",
-          "proposed": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html"
-        },
-        {
-          "column": "C",
-          "header": "DESCRIPTION",
-          "expected_previous": "",
-          "proposed": "Pudu Robotics embodied AI agent platform named with PuduFM for the upgraded D9 at GITEX. The release describes interactive and task-oriented applications, without released code, access terms or measured customer outcomes. Trade-show demonstrations do not establish production deployment. Source: https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html (reviewed 2026-12-10)."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
-          "publisher": "www.prnewswire.com",
-          "published": "2026-12-10",
-          "reviewed": "2026-12-10"
-        }
-      ],
-      "group_expected": null
-    },
-    {
-      "op_id": "op-018",
-      "item_id": "item-016",
-      "kind": "append_row",
-      "sheet": "Software",
-      "row": 199,
-      "header_row": 1,
-      "record": {
-        "key": {
-          "column": "H",
-          "header": "ENRICHMENT_ID",
-          "value": "swe_7ad26cc19f463e34"
-        }
-      },
-      "cells": [
-        {
-          "column": "H",
-          "header": "ENRICHMENT_ID",
-          "expected_previous": "",
-          "proposed": "swe_7ad26cc19f463e34"
-        },
-        {
-          "column": "I",
-          "header": "CATALOGUE_LIST",
-          "expected_previous": "",
-          "proposed": "software"
-        },
-        {
-          "column": "J",
-          "header": "CATALOGUE_NAME",
-          "expected_previous": "",
-          "proposed": "PuduAgent (Pudu Robotics)"
-        },
-        {
-          "column": "K",
-          "header": "CATALOGUE_URL",
-          "expected_previous": "",
-          "proposed": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html"
-        },
-        {
-          "column": "L",
-          "header": "TASK_IDS",
-          "expected_previous": "",
-          "proposed": "[\"fleet-operations\", \"development\"]"
-        },
-        {
-          "column": "M",
-          "header": "RESOURCE_TYPE",
-          "expected_previous": "",
-          "proposed": "operations-platform"
-        },
-        {
-          "column": "N",
-          "header": "CLASSIFICATION_BASIS_JSON",
-          "expected_previous": "",
-          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Pudu Robotics embodied AI agent platform named with PuduFM for the upgraded D9 at GITEX. The release describes interactive and task-oriented applications, without released code, access terms or measured customer outcomes. Trade-show demonstrations do not establish production deployment. Source: https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:105\", \"access_tags\": []}"
-        },
-        {
-          "column": "W",
-          "header": "REVIEWED_AT",
-          "expected_previous": "",
-          "proposed": "2026-12-10"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
-          "publisher": "www.prnewswire.com",
-          "published": "2026-12-10",
-          "reviewed": "2026-12-10"
-        }
-      ]
-    },
-    {
-      "op_id": "op-019",
       "item_id": "item-011",
       "kind": "update_cells",
       "sheet": "Software",
@@ -1538,7 +1300,7 @@
       ]
     },
     {
-      "op_id": "op-020",
+      "op_id": "op-016",
       "item_id": "item-001",
       "kind": "update_cells",
       "sheet": "Software",
@@ -1569,7 +1331,7 @@
       ]
     },
     {
-      "op_id": "op-021",
+      "op_id": "op-017",
       "item_id": "item-001",
       "kind": "update_cells",
       "sheet": "Software",
@@ -1600,7 +1362,7 @@
       ]
     },
     {
-      "op_id": "op-022",
+      "op_id": "op-018",
       "item_id": "item-009",
       "kind": "update_cells",
       "sheet": "Humanoids",
@@ -1637,7 +1399,7 @@
       ]
     },
     {
-      "op_id": "op-023",
+      "op_id": "op-019",
       "item_id": "item-016",
       "kind": "update_cells",
       "sheet": "Humanoids",
@@ -1674,7 +1436,7 @@
       ]
     },
     {
-      "op_id": "op-024",
+      "op_id": "op-020",
       "item_id": "item-010",
       "kind": "fill_list_slot",
       "sheet": "Other Robots",
@@ -1718,7 +1480,7 @@
       "group_expected": null
     },
     {
-      "op_id": "op-025",
+      "op_id": "op-021",
       "item_id": "item-013",
       "kind": "fill_list_slot",
       "sheet": "Other Robots",
@@ -1762,7 +1524,7 @@
       "group_expected": null
     },
     {
-      "op_id": "op-026",
+      "op_id": "op-022",
       "item_id": "item-012",
       "kind": "append_row",
       "sheet": "Datasets",
@@ -1968,7 +1730,7 @@
       ]
     },
     {
-      "op_id": "op-027",
+      "op_id": "op-023",
       "item_id": "item-006",
       "kind": "append_row",
       "sheet": "Datasets",
@@ -2132,7 +1894,7 @@
       ]
     },
     {
-      "op_id": "op-028",
+      "op_id": "op-024",
       "item_id": "item-009",
       "kind": "append_row",
       "sheet": "Deployments",
@@ -2142,7 +1904,7 @@
         "key": {
           "column": "A",
           "header": "record_id",
-          "value_hmac": "7977a4b5cf5d895d5467075296c0a79c42effae95bba759d46c2fe1e57010ea2"
+          "value_hmac": "713aeedcd3466bfd3327020a4f9b00b31f9480563b75d54cb04f594be9327298"
         }
       },
       "cells": [
@@ -2151,287 +1913,287 @@
           "header": "record_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0fff093e613867d8c877d71b67476cdd44d8b6477e8b10379ce684cdfcae4059"
+          "proposed_hmac": "7e264cbf84b0f857aa804e08518531e06b4dacc0ca1d6e902186f51bda598558"
         },
         {
           "column": "B",
           "header": "organization_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6c88f5f2cb15ec8dfbad4185ebc2a13f844ba5f2466a70a562bb0a7370b7a058"
+          "proposed_hmac": "52d5ed76717f51559ba54ef254309b6da6bda59bcc0e187eb0a38eb132a5396a"
         },
         {
           "column": "C",
           "header": "organization_name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2f4abafae0983a3d741b508d29f7201dc52266293dc8249e200b7af423989f98"
+          "proposed_hmac": "070f6c3aa92f100e3c75fdce28e3d48741424f8a0634981073e71a7eeb1d2b03"
         },
         {
           "column": "D",
           "header": "organization_role",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "22757b62a2fea2198d09fea09631abfcf57c96b60460120c0b11deeff3dc1118"
+          "proposed_hmac": "4588ff783a13f2d060b4441e5e8fc2041f426ebd2f2990001f9bb0cff7f34f92"
         },
         {
           "column": "E",
           "header": "organization_country",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d760d974f4e17e188d4f066844cded88c954ca4072f02113fb65b87c83f3ed8e"
+          "proposed_hmac": "073026d4dd6078efdffc0f556aa9896b2fd71a96d6518fece78bf37612a1a13f"
         },
         {
           "column": "F",
           "header": "deployment_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "dc7689a66ba9e0f6bb84c0e98b38188bf1dce5ca107860bd6017fa2648fbfb4e"
+          "proposed_hmac": "863e2e9422cd2d06089b641e639c365ac436120942364b62b53cf425188f4b2b"
         },
         {
           "column": "G",
           "header": "manufacturer",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7e98beb2cbb1c0e543c7972236698ab6a3f0fe8cd6fab60d1e13367e317e25ad"
+          "proposed_hmac": "c0d66d2445a98d8fc586531e6e904364f7ead492a34b00460b01d562b903e0c8"
         },
         {
           "column": "H",
           "header": "robot_model",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d1cff4ff34f60c1edff779714e110e4d8671f6a98900cc6171839e322655a447"
+          "proposed_hmac": "187762fafbd9a9ae9c55cc9e6295c3e9bfd184c897635d29a6bc94c8fe338587"
         },
         {
           "column": "I",
           "header": "robot_version",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3d6886bc399caf708e501930ea1be2acd6764c5608b9fd7b94edbd026fe9c7c0"
+          "proposed_hmac": "8787d52553c60e79d7c696cd6879568db3fe10a9e1162197e9441dc68ba47f33"
         },
         {
           "column": "J",
           "header": "site_name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "467e4cabe39c1feb2832bc3baf4b43ed1350fbb6a365ba3d2a7634b024a3bc2d"
+          "proposed_hmac": "accf3277cd414fe102b193352e3c978ce2f51ffab1bb945e652e17e032f46a74"
         },
         {
           "column": "K",
           "header": "city",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "92f9afc52053442ba37b6ffaa1ceb574bd8c6d6af2f1a81cb101736b95f86e2c"
+          "proposed_hmac": "e57f8286bd16bef33d53bae661125100a434a2a8fc8ab3b92effac4a66f2af95"
         },
         {
           "column": "L",
           "header": "region",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0a4d870a0f03e07f90d3c57952f06566a7416ab034ec631c900403f0b0f45f5e"
+          "proposed_hmac": "4dcef18a8e2639b2b6510747e9951987179d002a4e34aea4250dc5122a4442c4"
         },
         {
           "column": "M",
           "header": "country",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "449ec5d826c5635a77d61d5c8015f613a837b30b62a68fde398289ce2e91396f"
+          "proposed_hmac": "f357ed350cd9d4f7066d029a28eb70af1923f7b4d7ea66bd211906d55e150b63"
         },
         {
           "column": "N",
           "header": "sector",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2ca1694ce059d5a26053b32a0122bc959af9de78918ac913d84a32da9eec8ab9"
+          "proposed_hmac": "5426d8b534be24c68833abaa00803ba60bee0be9213f445d31089391d3249753"
         },
         {
           "column": "O",
           "header": "environment",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "83f54ce4fbdd51fd5550d5538fe418f470668a17803c486ed173f1973a4e0634"
+          "proposed_hmac": "fd3a58df76f0520ccf3870d38ca364855759eab25037d6c306f7663c6ff86ead"
         },
         {
           "column": "P",
           "header": "relationship_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8f19e7ad9f248ff20a6a709eba22670328e0f51ccfb8e843eea282b0a73f45b1"
+          "proposed_hmac": "0a679586dd8d0f2d07f619852f45c65a00d8fed35612445cde00af0a6c0932f5"
         },
         {
           "column": "Q",
           "header": "commercial_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "05f8aaaa442a541aa1a7bf135f357deda9eea8e4038de745883a520fffc7167b"
+          "proposed_hmac": "8ab83fd4e8c75c973573fce90efbea8fb0d8468c4e2306fd1c8539e79d9a6de9"
         },
         {
           "column": "R",
           "header": "operational_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "28f54c792607424ca38bd7f5c37959a59447207ce581b98c6a90cc6421ebf054"
+          "proposed_hmac": "3f1f0aabb1788adea40a222b7839c09d9032974a75f3355a67dfb09c5818df25"
         },
         {
           "column": "S",
           "header": "observed_start",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c48facc29cf1d6407f10fb351226f155190d1381916618bb6c34f52a0310df55"
+          "proposed_hmac": "dc39604a5f20793309de993efca0688b4212f758bac7d6b040c0537596ad87f6"
         },
         {
           "column": "U",
           "header": "task_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "11bc8b9f7e1b61c8c03393c15e135eddedd971c2793e3f8d9f77de905e01d53b"
+          "proposed_hmac": "a66589918d4d6936e7553e29c6c910c702039b9c29f38a66be0f89d427ca83e7"
         },
         {
           "column": "V",
           "header": "task_category",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "72656f833532006808e2ee7824da238bca58a45e3fa31e4ddc5e8ff1c2266651"
+          "proposed_hmac": "7f50456c9acf611104f881289e21ad497c0bbc391df1287ed9698e232aa86ddd"
         },
         {
           "column": "W",
           "header": "task_description",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2342bd132ef102de61415b2fcdca5690ae874ac434d2be629f4d75080b7610b8"
+          "proposed_hmac": "21cbdc57b2ba347aa213e64fbeaed7f719c66587c3323cbcebc584d547ecc38f"
         },
         {
           "column": "X",
           "header": "workflow_from",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "73cfc740a0e7762fcfd905a8d3ba5224ecbeb3f94a1c0015c65a55b1627473dd"
+          "proposed_hmac": "52fe0739ec83b4653e81cf692ba909a5f0622ecfea49908fe9266a698cb37f72"
         },
         {
           "column": "Y",
           "header": "workflow_to",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "970391897fcb3f4f123e6771ecec1be59b71251f2ed20c5024865e1560b0d9cd"
+          "proposed_hmac": "ceee386908ca3929986da2a87ef54e9951666ae78d88319e076b844be071228e"
         },
         {
           "column": "Z",
           "header": "integration_dependencies",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d7b9abd8e385b95fea65c3b5c466284087777784c100219bfa42f27cd2c8f074"
+          "proposed_hmac": "d7c74c9f312a49ce262b59bbf5d31294b3f75b140423d01083987671db0e6bbb"
         },
         {
           "column": "AF",
           "header": "claim_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5e89e938537cfb05c07f6ce711713a47d488dc9e2c890d28ca21b605660deaba"
+          "proposed_hmac": "0c54173c387a6f76e2c6587c000ae003f8f4c08a7639a8c25871bdad884d5f65"
         },
         {
           "column": "AG",
           "header": "claim_text",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "86483b63f9095b8c0b45e9a59827fb7e78301cc9922167d381efaa6f9a097d77"
+          "proposed_hmac": "238ad878cab37a89eaa903e1c4e90f997a689ed1f5078316deaa1ce85dfec489"
         },
         {
           "column": "AH",
           "header": "claim_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "37fde9716c318a13a2de70b2818b0786a8e1070217a6e1680ec55b881ca1e586"
+          "proposed_hmac": "0b2952f52b437259c9d5cf28028aeb1eb708eeff811eae27b9136cbb97be5ae9"
         },
         {
           "column": "AI",
           "header": "evidence_level",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8b49c5855d74b7fa4d6bfeff4c0dbcf14a12fc3304e080e5d2745b59de2f9e04"
+          "proposed_hmac": "8fa06931cd6dda8dd7fa6198347148edca3485b46eb1a163b2bc650cb99df5a3"
         },
         {
           "column": "AJ",
           "header": "confidence",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1ddace6bbd340f89a7d8eb3a8d3b8d48dc8cfd18481fe6039477c2cdc4334f2b"
+          "proposed_hmac": "8e043d5af8fbf0dfe84348711c190f7856a5dfbf81f470bbf53cdaf0558d7f10"
         },
         {
           "column": "AK",
           "header": "verification_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "89cce0733d6ae727c43d393c903476ad0e2b3d02b44e36f5b74390db9c85bb7a"
+          "proposed_hmac": "68bab0e8463df5bf89b1dc3e7000b5373f8599578b73d07f07021fd0ef3aee09"
         },
         {
           "column": "AL",
           "header": "source_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "792381fc7363c7a04ddeb8fad9175ff351561d4e89fb3c53ac8c884ca818c5ae"
+          "proposed_hmac": "310f1fdcc84dd03cb191c19c50696a84e6e47296af06971b3fb6b1e0d396b39b"
         },
         {
           "column": "AM",
           "header": "source_title",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d4cffd89872af47a2e6a5e3f6292604124a579be2a981417239afacac9d8ff8d"
+          "proposed_hmac": "2649cfdbea1e4d633fbe108e418b718a174d988836d148a42079356d0a676b8d"
         },
         {
           "column": "AN",
           "header": "source_url",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0b9486c249ee18aa266167652723868650f3f1970387b72ca13d91dd2a69714c"
+          "proposed_hmac": "1b1cc6ee47b355f56c3d79a008a5b66cec0216234e1e3b5e699bcaf6ee46e4eb"
         },
         {
           "column": "AO",
           "header": "source_publisher",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "aa8d5e47cbf1b1b2c4939e6e456185a1000eb029e961fbea65bd37b1aaa57dac"
+          "proposed_hmac": "235bd7bc5921494336933b3f60cbbf68dfe9f2659810e89a1fb4a59d01c47613"
         },
         {
           "column": "AP",
           "header": "source_role",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "87408543a73b7b02d034440b36d92b886f79a446d6ffe55cbe768f3c1cc1a033"
+          "proposed_hmac": "e1039b27d76dddc58f7b65d0aae72ea6a28705e904558de26c010d98d055a6b4"
         },
         {
           "column": "AQ",
           "header": "source_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2f59762ae64cf6ec7b3df9f9196f711488a49b5fb9880eadf15a51e93bc7f191"
+          "proposed_hmac": "347806bd6c3eef945d176bfd1d4007ebd65b8622a597a2d080d30d593cd327e5"
         },
         {
           "column": "AR",
           "header": "publication_date",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "832fc9dc3e311ebecd5553b0fdc63749cc2fcb8aa5adbc3e656f6ac46267238f"
+          "proposed_hmac": "7ff694bf1dc7223f9fd40caec764984046d32d1272790a8b75ccb5af97a2af1a"
         },
         {
           "column": "AS",
           "header": "accessed_at",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "950de32badf817801b6a4961ba12bea63960df62ea10ef1e49ae0c043060523b"
+          "proposed_hmac": "04429a060d88d8ce2d5368358a631e19706be6d7da9c46c2c9d3decf0003bb3e"
         },
         {
           "column": "AT",
           "header": "language",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "39c5aaf0941a1f98a57b268a798a6953ef46ed8fa9fe6d538016062a5ed0158a"
+          "proposed_hmac": "b6eb73f6ed3a1a4f40c232cb753c76480aa54dd0fdcedaef34936e40fc25198e"
         },
         {
           "column": "AU",
           "header": "open_questions_notes",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ce08866eee664d84abdea5f100efdf0428bb4ec062b4b3711800fdec0a077bb7"
+          "proposed_hmac": "e1bafe1817e295f4a70c3c2ac5be3522c80af5589d9a37c1dfdfd0a640c6c920"
         }
       ],
       "sources": [
@@ -2444,7 +2206,7 @@
       ]
     },
     {
-      "op_id": "op-029",
+      "op_id": "op-025",
       "item_id": "item-018",
       "kind": "update_cells",
       "sheet": "Deployments",
@@ -2454,7 +2216,7 @@
         "key": {
           "column": "A",
           "header": "record_id",
-          "value_hmac": "49da309918381ce1e394b26db3fc44635d77345818c60f650e298feeeaf1e175"
+          "value_hmac": "b41c6fb4bc0363df65bece9a678bfe1f6c6f67b68cb47ec6c055e5614af4cd8b"
         }
       },
       "cells": [
@@ -2462,8 +2224,8 @@
           "column": "AU",
           "header": "open_questions_notes",
           "private": true,
-          "proposed_hmac": "9e07a44b3924549105c68efe8859deacdc0872c9b2a6363a925cf0d3ddc92176",
-          "expected_previous_hmac": "2b6b93652b3bce4c3a6ac065415a313a2fc58a33a599a59866f0cb0cb678d2d4"
+          "proposed_hmac": "c74e587ef3302468dafda6900ac47948bcd824ae26c12336c1f1f72f68b3855d",
+          "expected_previous_hmac": "b179f10f1c2db8e352d0813b5147778ab188deb02fcbca29fc197b55fb7f84ec"
         }
       ],
       "sources": [
@@ -2477,7 +2239,7 @@
       ]
     },
     {
-      "op_id": "op-030",
+      "op_id": "op-026",
       "item_id": "item-018",
       "kind": "append_row",
       "sheet": "Deployments",
@@ -2487,7 +2249,7 @@
         "key": {
           "column": "A",
           "header": "record_id",
-          "value_hmac": "b79576a5177ed5617795be2ecd6e2748bda887b3b59838026b144a49daa86d36"
+          "value_hmac": "dbfe13da8da090687a19296f4c3fbf6c0eb3054077d72a22579e2bde827d313d"
         }
       },
       "cells": [
@@ -2496,287 +2258,287 @@
           "header": "record_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "99bc8c6a6ff9494b8b4312a46095af318775cf86cf1455aaf83fb444e91525c9"
+          "proposed_hmac": "2a6d466e7aece8a3a82afc6d48091dbb2f3b5b5a41e1719adacf748132fb23a6"
         },
         {
           "column": "B",
           "header": "organization_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9d6d096dfcdea27d22ea41f6f9204f944575569f622060f8f377ec702950dd6a"
+          "proposed_hmac": "0341f9df119153dd8b81e8497281c1595153867d0535f529366168e353f2c820"
         },
         {
           "column": "C",
           "header": "organization_name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "70a71bfca4413fad6e983daa129c479082379f5371c3c26fdca4a2327173cbb6"
+          "proposed_hmac": "1a89b899dc7e0dee77f3d75a6a210db9765f27b1138ec4e8ac6c9f5327490588"
         },
         {
           "column": "D",
           "header": "organization_role",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7c01f2071929afb98a9d3de605cc5ac36d4c1847c73b6dabab16f003b67d6d16"
+          "proposed_hmac": "b10fc23fb98693b64706e0bf56e70d5514bc2de9009b3c40126d7232bf04f604"
         },
         {
           "column": "E",
           "header": "organization_country",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "754ae80bf20a47031813883106ce2729fb8ffa8cdb01180ec56205485cc7a4e0"
+          "proposed_hmac": "98dcf7d1dbe9bf2f2437dc8c381a162468d39e72113ec57156d05d16e762179d"
         },
         {
           "column": "F",
           "header": "deployment_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ab93a33f5d95683eb4d890443d7d450e002818abf57117ffae20a56d232807ef"
+          "proposed_hmac": "831494553b5f6f246cfb28e236e59e8ad483bc38afd241d7d8543eb5d8a50b55"
         },
         {
           "column": "G",
           "header": "manufacturer",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3fcdea12fe510a91f5f0621db452219616a87952e916883553835216a55a031f"
+          "proposed_hmac": "a38a28afd4e2f6247f6d92ec69416ed93d6a08f5bdb5d5851834d4bcdb629216"
         },
         {
           "column": "H",
           "header": "robot_model",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b614c9d4c348790ecf7e646c604639105c4490aab0f4db6d1efae2d611fb3e86"
+          "proposed_hmac": "6ea43e4f71867ca65fbf033780184ed5f17f0d148c6cd9b2843c6a393e1e3ea4"
         },
         {
           "column": "I",
           "header": "robot_version",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f3a0a9549eb339d9d9c65c9b80d4feff1f876ccdda3abf31d6a3c5fcf9259fe9"
+          "proposed_hmac": "58b5b0a7529af84d6c2d0ac35e5a9c7e92ae34db4d7535c55de13965efe28c26"
         },
         {
           "column": "J",
           "header": "site_name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "945b0b62294b9e79c0fcd888b567baea25c63508c78d096c8d62c53724f8aca2"
+          "proposed_hmac": "c2f3cf266ddac8f8eba0bcb87038d4b89bbf28b2585bb004b0fba851b17319b8"
         },
         {
           "column": "K",
           "header": "city",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9d0ca30ac139df214b67f18856a1e95127d9829508d369e84d63475d1a819747"
+          "proposed_hmac": "ad4e8d82671e2f5a83b6ac86605698e68915fffd0344d46d7f1cab4675cd7b5b"
         },
         {
           "column": "L",
           "header": "region",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7a1907b0a3f0a4c75692df3550f699e363654ea114aa83df2a53da3a3e489301"
+          "proposed_hmac": "bb56de51e0311c84503d5f69ccc4f5d8d057536e0b41a519bf811ee30b7e3480"
         },
         {
           "column": "M",
           "header": "country",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "bcb4b77508cb392f03c8d2dc54e4fd2cc4dd164903ef73a4a6ed64e0a80eae27"
+          "proposed_hmac": "9e6946c25f95984f9fd57f9160b42fa295e0ef71b1b1a70f1fc76153ca7b2f1d"
         },
         {
           "column": "N",
           "header": "sector",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e0beceb823dbafcc696d4630df6f5fb78df087170c7c6e035b0076f4b5a535a8"
+          "proposed_hmac": "2a2562818c19594f6b733ea902fe6e09b9ecc58f57a81abf780e59ec9b8cfcce"
         },
         {
           "column": "O",
           "header": "environment",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7a5013ec9bc6f9d8348eb9a7b798af3b5a46dc2b213a78a0e25d5d74251508b4"
+          "proposed_hmac": "b5c5fea0eda7379f63930ba518571f2dd7bbe2ae8cfcf811297cb3cb8d6ec3aa"
         },
         {
           "column": "P",
           "header": "relationship_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e09a75d4a7c6867d065875ddd2a9aeaa6dfb1737ef252c97cc793a0140fd4317"
+          "proposed_hmac": "fa0314da57cb89d1a46293ee8f114a0bd2dc68c870b5ef54e0e381e75e98f124"
         },
         {
           "column": "Q",
           "header": "commercial_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "28127ee73bbc6e89c32910381a2857d965d524bd73c8f484e22532a86e40a636"
+          "proposed_hmac": "317e6ab0e983d1897137313e2060cd0bb399ef3c3444fc1905b4ce15d1228f13"
         },
         {
           "column": "R",
           "header": "operational_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9f32b780540bf5f57b6ca03dd8db6c08a0a6771d7c75bd64d2e6da135470072d"
+          "proposed_hmac": "d15208a8a938bb68c08e2347f84b3a31a21041ac600aebbc747905babb7af688"
         },
         {
           "column": "S",
           "header": "observed_start",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b21b4a35b5d20748de85df5d9b24bbdb32a071367405ba74d3fc2fa8363e8388"
+          "proposed_hmac": "1f2c638fc275346974572183d806e64fe4c378df399a4390b7ae7d45460062f8"
         },
         {
           "column": "T",
           "header": "observed_end",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fe1ccb2bc43f65d6b3599f5c8a80ae5b51113452e4efee84ebc6215c8dec9cc8"
+          "proposed_hmac": "dfb2115c5044f8c6118c2017dc2b8d2b00dc04e499e52f91169652da9873e22b"
         },
         {
           "column": "U",
           "header": "task_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7729c69beea39cf780080964d9568f10033eaa4d9b55987ffb2a7a550dce6bb5"
+          "proposed_hmac": "75ed2626800be16aed02448fd77b9b63e472c2fc81c64b2383c6c402771c2c3a"
         },
         {
           "column": "V",
           "header": "task_category",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d19a42d2d0e7f7d95320cbe73fb191a50fd30fc8ee980dd0214cc3b663dbb903"
+          "proposed_hmac": "1da3abdc3e11761a912f2c0ddd6b0d36644dc8652858e320cfae019216ed13c1"
         },
         {
           "column": "W",
           "header": "task_description",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "76ae2d0b9c6b1066c45d7fd18e7e18149922ffa50d5cc466f960ba6d201fcec2"
+          "proposed_hmac": "7609a3b1f101ae96e7ce4099795668879682b0605f47e7f81808c3d737062eb1"
         },
         {
           "column": "X",
           "header": "workflow_from",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fa7377c813eabf66f9f4116b6c60a872f60094b045492dcc8853839c9c4a60ec"
+          "proposed_hmac": "ba185c44e3bde7a08df5bd9e75c37fe5f3da922886fffdc7ab18ace5196ce0ed"
         },
         {
           "column": "Y",
           "header": "workflow_to",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "df1f0851877758030e5518a5cf0c092eb5be4e70cd8b7367a078c625e8748bf0"
+          "proposed_hmac": "cd9484aa0de80a37f0fbb3ff9f69fcf7dcaf5d221b1a024c407f0b57f0549f2c"
         },
         {
           "column": "Z",
           "header": "integration_dependencies",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "bb9fb803c9dc1168db2dd7d37209dbaa78516acd48b0aa427fed6b265f690327"
+          "proposed_hmac": "2bcc9903af45e4849d8996d7f008e869339d521dd4a61fb94a5d65ac53c7555a"
         },
         {
           "column": "AF",
           "header": "claim_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c82b22f242817000d5123298493155a5c6537b7f2cb2f68be4638afc2bdde0e1"
+          "proposed_hmac": "95fb680ff325c5ee0fa0dc606b158b63892d26d9780a22827e3062c5ca2728db"
         },
         {
           "column": "AG",
           "header": "claim_text",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "226ae72b7f4df6c15d579c25e0441057c3f80e3bcb7a4f07bb7f4a8f41450544"
+          "proposed_hmac": "9d3ea4bdd2364b3ed8a830b84c311797576ee626fc7a7685cbb4360e7a8558b2"
         },
         {
           "column": "AH",
           "header": "claim_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "89f8f213f671d41a84f048b435a16f04d7b236ee35ca8bd76ba78c12344777c2"
+          "proposed_hmac": "61efc415cdeae7c4d32ebd3409ad4c450f2ed0d7943f80120ed2c516e5309413"
         },
         {
           "column": "AI",
           "header": "evidence_level",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6a750e4a7ee14c9a68935b3f8cce1ff005395eefc678fc669e392179ea2b944e"
+          "proposed_hmac": "847e548d010aa4f151f62b2ac661d730e908e5661e9114907e99dacefb00a42b"
         },
         {
           "column": "AJ",
           "header": "confidence",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "32a88f17e8305540a0bc38f0ebcdcd5a62c07fec8bbbd8d504159afa0d225004"
+          "proposed_hmac": "61e4f8755d7aaec8516476da965109a6d10a1b1dbb4c662ba2199b5276c644d2"
         },
         {
           "column": "AK",
           "header": "verification_status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2bd91080ba84a3d84e41c9d661d365cb4ac6f6e77def87e20eb14693d35a3282"
+          "proposed_hmac": "e5f9650183ae7afd458554f3b0595685c97edb511368b7885671da6fb5347fc0"
         },
         {
           "column": "AL",
           "header": "source_id",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "eace0d783168fd90cc2373120c48cda8c688944b10a94e5f83e91a12aa4d8f64"
+          "proposed_hmac": "15fbc8e4e78f3203b3ea5236bc039551297c28d6ef87147efbafc7b19594460d"
         },
         {
           "column": "AM",
           "header": "source_title",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c02de729d9ea3d2a58b78c929b16d5ab8d0b5433bc95ccc4e3aeabeceeed984b"
+          "proposed_hmac": "947576f9b7ee8f3bc2756cee57adc7fe1096b6e795aa2ed0feceb890a2148b9c"
         },
         {
           "column": "AN",
           "header": "source_url",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "db2302ca41ecd6a605105bf25fd62d1ebe2f83f167c1d78873736225c83fb823"
+          "proposed_hmac": "177d5980b705b11ed73cbb85ab1a8f8bb30477a6a7c58e8b25455b37e1d0d906"
         },
         {
           "column": "AO",
           "header": "source_publisher",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "63cc54180dca005ab5c88bebd754e6f1260b522bdebb749b12973063e24b4d5d"
+          "proposed_hmac": "3993fa92ba5a4c7dd01ac6c685b9dba58aca8266caf6bfc76f09b543b09e8910"
         },
         {
           "column": "AP",
           "header": "source_role",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "d6b40a5a3d3cb9bcddea4a2ceeb646e455f946b536d3f9908d2e34608fbc4e13"
+          "proposed_hmac": "555fcacf30bde494f4b415c023824639a2b2e0283710ed97846b0f081352cdc7"
         },
         {
           "column": "AQ",
           "header": "source_type",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e9549f732d96c347be6117c0214248b95fcf5e89a146b26d89be40228292e3e4"
+          "proposed_hmac": "9d28791b41e2a902da370da70c600a2ad8b6ca5c844969f3712c0a9ff218957a"
         },
         {
           "column": "AS",
           "header": "accessed_at",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "b69c9540437321e991f5eed421e64f4617bc0902593b1dc29ffb673f18b4b0cb"
+          "proposed_hmac": "5487579d5960d67070406bc58fc61f8b3d8c15d4ddfcd3e4e6cb07be4f70526e"
         },
         {
           "column": "AT",
           "header": "language",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "864707055b756e80ea5bf8bac26151ddbf2e7a44ddcce98b53f139e8cbce5df5"
+          "proposed_hmac": "0b03c23f94174bef343b1e336f6ed701016571cf8b5fe6bd9849f0e5be89c396"
         },
         {
           "column": "AU",
           "header": "open_questions_notes",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f2ddd802e79d30853f329d65d8ef6dcf7f2738f8e317136854824f9e45104ac0"
+          "proposed_hmac": "b5ee217170226cb39f169acd7f868c7f799392a084948e352755ab3fcadd6237"
         }
       ],
       "sources": [
@@ -2792,11 +2554,11 @@
   ],
   "notes": [
     "Daily catalogue facts are independent of email/News status. No email or X send. Prepared Software slots are A98:C106; parallel lists and enrichment preserved.",
-    "Galbot new unnamed hardware and its named software require a primary version/identity follow-up; Shanghai statistics require the original official scope before a Reports entry. Previously published Moby and Bigwave are not rewritten."
+    "PuduFM and PuduAgent remain named in the D9 source update, without two ambiguous standalone Software identities sharing a press-release URL. Galbot new unnamed hardware and its named software require a primary version/identity follow-up; Shanghai statistics require the original official scope before a Reports entry. Previously published Moby and Bigwave are not rewritten."
   ],
   "private_payload": {
     "delivery": "Private local handoff for the authorized Codex native writer; retained outside Git",
     "cells": 83,
-    "sha256": "90dade23b6fbf44c03c2301ac7ab2c749712c8a3bacde8d2ef24bc358776dc44"
+    "sha256": "e9d1c82863629ffb45626681fcd7304a3bb0f83c0eb5d3b37fca622e917dfd53"
   }
 }
