@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "kind": "Grok source catalogue intake; coordinated publication",
+  "plans": [
+    "WP-20261210-grok-catalogue",
+    "WP-20261210-grok-source-precision",
+    "WP-20261210-moby-model-url"
+  ],
+  "status": "published",
+  "publication": {
+    "status": "published_verified",
+    "content_pr": 732,
+    "commit": "363b5ecf815cdcbed825ccccd5944fa0a03647c1",
+    "ci_run": 48512311719,
+    "main_ci_run": 48515601727,
+    "pages_run": 48515601900,
+    "production_import_runs": [
+      48517108045,
+      48517513584,
+      48517710381
+    ],
+    "production_snapshot": "2026-12-10T09:45:04.000Z",
+    "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
+    "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
+    "worker_traffic_percentage": 100,
+    "verification": {
+      "public_files_exact": 23,
+      "public_api_tables": 17,
+      "public_source_fields_compared": 109017,
+      "all_previous_api_ids_preserved": true,
+      "http_mcp_atlases_exact": 19,
+      "unexpected_master_changes": 0,
+      "imports_removed_records": 0
+    },
+    "checked_at": "2026-12-10T10:11:02.311876+00:00",
+    "email_state_changed": false
+  },
+  "limits": [
+    "Source editions do not attest newsletter delivery.",
+    "Preorders and demonstrations are not customer operations.",
+    "Unknown prices, dates and hardware specifications remain unknown.",
+    "New radar proposals are separate pending intake."
+  ]
+}

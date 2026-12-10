@@ -13,7 +13,6 @@
       "TACTILIA hand (pending_verification)",
       "Mecka Series C (pending_verification)",
       "Mirokai: company, court or administrator source not opened (evidence gap)",
-      "FAR-1: about 500 production robots not incorporated (evidence-only residual)",
       "Gino 1: customers, sites and unit counts undisclosed"
     ],
     "evidence": "Plans WP-20261209-integrarobot-persona (28 cells) and WP-20261209-integrarobot-persona-software (18 cells) written by Codex and read back independently; content PR 708 reviewed at e62a2fb3 (CI 48334335456), merged as af6dd7c57 (main CI 48338908195, Pages 48338905853); Worker by Codex (production version 198cc816); dry run 48339293900 and one scoped production import 48340602468 (newsletter-catalogue), snapshot 2026-12-09T15:47:02.000Z; independent production verification by Codex.",
@@ -21,7 +20,8 @@
       "url": "https://www.integrarobot.com/p/los-cimientos-sobre-los-que-se-esta",
       "date": "2026-12-02",
       "marked_processed": "2026-12-02"
-    }
+    },
+    "catalogue_followup": "2026-12-10: FAR-1 manufacturer claim of about 500 production robots incorporated as attributed evidence, with planned 2027 expansion separate; no model/site-specific deployment inferred. PR732 and import48517108045."
   },
   "known_pending": [
     {
@@ -57,7 +57,7 @@
       "outcome": "pending_verification",
       "needs": "an official UBTECH product page, release or specification sheet for the launch figures (174 cm, 59.3 kg, 51 DoF, 2,070 TOPS, 30-second hot swap, up to eight hours per session), found so far only in secondary reports",
       "status": "still pending after publication (2026-12-02): covered as News items only, no catalogue row",
-      "rechecked": "2026-12-09: a search returned only secondary reports, no official UBTECH product page or specification sheet"
+      "rechecked": "2026-12-10: original X text recovered via public mirror; it is a coming-soon teaser, without specifications or release date. No unsupported model specifications incorporated."
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -92,8 +92,10 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona-software.json",
       "op_id": "op-001 to op-006",
       "outcome": "incorporated: the six Software entries published and imported 2026-12-09 (PR 708, import run 48340602468)",
-      "status": "evidence-only residual for FAR-1",
-      "needs": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not in the catalogue"
+      "status": "Follow-up 2026-12-10: FAR-1 original source reviewed and its about 500 production robots claim incorporated, with scope/plan caveats; other existing software identities preserved.",
+      "needs": "No named robot model, site, humanoid count or independently measured operating outcomes for the FAR-1 claim.",
+      "remaining_gap": "No named robot model, site, humanoid count or independently measured operating outcomes for the FAR-1 claim.",
+      "previous_needs_before_2026_12_10": "FAR-1: the figure of about 500 production robots is in Amazon FAR's own post, not opened in phase 1, so it is not in the catalogue"
     },
     {
       "edition": "https://www.integrarobot.com/p/persona-el-framework-para-involucrar",
@@ -454,9 +456,21 @@
       "date": "2026-12-10",
       "kind": "source catalogue intake",
       "subject": "Source-reviewed Europe/PDF additions, coordinated Moby identity correction and concurrent industrial supplier identities",
-      "result": "written",
+      "result": "published",
       "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
       "file": "ops/weekly-update/runs/2026-12-10-europe-humanoids.json"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "Grok source catalogue intake",
+      "subject": "Moby, Honghu II, Memo, FAR-1, Cortex, Bigwave and source-qualified policy context",
+      "result": "published",
+      "plans": [
+        "WP-20261210-grok-catalogue",
+        "WP-20261210-grok-source-precision",
+        "WP-20261210-moby-model-url"
+      ],
+      "file": "ops/weekly-update/runs/2026-12-10-grok-catalogue.json"
     }
   ],
   "handoffs": [
@@ -1160,7 +1174,7 @@
         "source:2026-12-08:bigwave-samsungheavy",
         "source:2026-12-09:noble-moby"
       ],
-      "status": "written",
+      "status": "published",
       "private_payload": {
         "sha256": "ca6890a40cf82448e270c5c7307b5fa770ecc358a6ed8cd22f4c0b11d3f41cd6",
         "channel": "Private writer payload outside Git"
@@ -1197,9 +1211,34 @@
         "all_native_tab_names_reconciled": 70
       },
       "publication": {
-        "status": "pending reviewed content PR, CI, Pages, scoped production import and public readbacks"
+        "status": "published_verified",
+        "content_pr": 732,
+        "commit": "363b5ecf815cdcbed825ccccd5944fa0a03647c1",
+        "ci_run": 48512311719,
+        "main_ci_run": 48515601727,
+        "pages_run": 48515601900,
+        "production_import_runs": [
+          48517108045,
+          48517513584,
+          48517710381
+        ],
+        "production_snapshot": "2026-12-10T09:45:04.000Z",
+        "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
+        "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
+        "worker_traffic_percentage": 100,
+        "verification": {
+          "public_files_exact": 23,
+          "public_api_tables": 17,
+          "public_source_fields_compared": 109017,
+          "all_previous_api_ids_preserved": true,
+          "http_mcp_atlases_exact": 19,
+          "unexpected_master_changes": 0,
+          "imports_removed_records": 0
+        },
+        "checked_at": "2026-12-10T10:11:02.311876+00:00",
+        "email_state_changed": false
       },
-      "next": "Publish both plans as one catalogue batch. Preserve original written plan; apply the source-precision plan afterward. Source editions identify announcements, not distributed email editions."
+      "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
     {
       "plan_id": "WP-20261210-grok-source-precision",
@@ -1208,7 +1247,7 @@
         "source:2026-12-08:bigwave-samsungheavy-review",
         "source:2026-12-03:sunday-memo-profile-review"
       ],
-      "status": "written",
+      "status": "published",
       "private_payload": {
         "sha256": "b7740b9fb51d1bff207c3043074bf330c4ea6b5f56fe4d6c46b713351150c504",
         "channel": "Private writer payload outside Git"
@@ -1243,9 +1282,34 @@
         "all_native_tab_names_reconciled": 70
       },
       "publication": {
-        "status": "pending reviewed content PR, CI, Pages, scoped production import and public readbacks"
+        "status": "published_verified",
+        "content_pr": 732,
+        "commit": "363b5ecf815cdcbed825ccccd5944fa0a03647c1",
+        "ci_run": 48512311719,
+        "main_ci_run": 48515601727,
+        "pages_run": 48515601900,
+        "production_import_runs": [
+          48517108045,
+          48517513584,
+          48517710381
+        ],
+        "production_snapshot": "2026-12-10T09:45:04.000Z",
+        "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
+        "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
+        "worker_traffic_percentage": 100,
+        "verification": {
+          "public_files_exact": 23,
+          "public_api_tables": 17,
+          "public_source_fields_compared": 109017,
+          "all_previous_api_ids_preserved": true,
+          "http_mcp_atlases_exact": 19,
+          "unexpected_master_changes": 0,
+          "imports_removed_records": 0
+        },
+        "checked_at": "2026-12-10T10:11:02.311876+00:00",
+        "email_state_changed": false
       },
-      "next": "Publish both plans as one catalogue batch. Preserve original written plan; apply the source-precision plan afterward. Source editions identify announcements, not distributed email editions."
+      "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
     {
       "plan_id": "WP-20261210-moby-model-url",
@@ -1254,7 +1318,7 @@
         "source:2026-12-09:noble-moby-official-model-page",
         "source:2026-12-10:ricoh-noble-confirmation"
       ],
-      "status": "written",
+      "status": "published",
       "write_receipt": {
         "plan_id": "WP-20261210-moby-model-url",
         "plan_main": "d534061b5526d4c8f860fd974b95fa36b6d7799a",
@@ -1288,9 +1352,34 @@
         "all_native_tab_names_reconciled": 70
       },
       "publication": {
-        "status": "pending joint content publication and no-removal production import"
+        "status": "published_verified",
+        "content_pr": 732,
+        "commit": "363b5ecf815cdcbed825ccccd5944fa0a03647c1",
+        "ci_run": 48512311719,
+        "main_ci_run": 48515601727,
+        "pages_run": 48515601900,
+        "production_import_runs": [
+          48517108045,
+          48517513584,
+          48517710381
+        ],
+        "production_snapshot": "2026-12-10T09:45:04.000Z",
+        "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
+        "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
+        "worker_traffic_percentage": 100,
+        "verification": {
+          "public_files_exact": 23,
+          "public_api_tables": 17,
+          "public_source_fields_compared": 109017,
+          "all_previous_api_ids_preserved": true,
+          "http_mcp_atlases_exact": 19,
+          "unexpected_master_changes": 0,
+          "imports_removed_records": 0
+        },
+        "checked_at": "2026-12-10T10:11:02.311876+00:00",
+        "email_state_changed": false
       },
-      "next": "Use this export as baseline for the coordinated Europe lot. Preserve all prior written plans; do not apply the earlier ambiguous import comparison."
+      "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
     {
       "plan_id": "WP-20261210-europe-humanoids",
@@ -1307,7 +1396,7 @@
         "source:2026-07-27:eu-machinery",
         "source:undated:iea-magnets"
       ],
-      "status": "written",
+      "status": "published",
       "rebased_from": {
         "public_plan_sha256": "a9d12f76f7fe3e97e219c6840358dc1ef9f0d859247fd7a6ce5e689397d28194",
         "reason": "Initial plan was never written. An unrelated authorised insertion occupied Components row 123; use vacant row 124 and preserve maxon HEJ 90."
@@ -1358,9 +1447,34 @@
         "all_native_tab_names_reconciled": 70
       },
       "publication": {
-        "status": "pending reviewed joint content PR, CI, Pages, scoped production imports and live web/API/MCP readbacks"
+        "status": "published_verified",
+        "content_pr": 732,
+        "commit": "363b5ecf815cdcbed825ccccd5944fa0a03647c1",
+        "ci_run": 48512311719,
+        "main_ci_run": 48515601727,
+        "pages_run": 48515601900,
+        "production_import_runs": [
+          48517108045,
+          48517513584,
+          48517710381
+        ],
+        "production_snapshot": "2026-12-10T09:45:04.000Z",
+        "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
+        "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
+        "worker_traffic_percentage": 100,
+        "verification": {
+          "public_files_exact": 23,
+          "public_api_tables": 17,
+          "public_source_fields_compared": 109017,
+          "all_previous_api_ids_preserved": true,
+          "http_mcp_atlases_exact": 19,
+          "unexpected_master_changes": 0,
+          "imports_removed_records": 0
+        },
+        "checked_at": "2026-12-10T10:11:02.311876+00:00",
+        "email_state_changed": false
       },
-      "next": "Publish the joint source-backed catalogue batch; preserve the historical component absent from the master and all existing IDs. Unsupported inputs remain in known_pending."
+      "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261210-1111-europe-humanoids-publicado",
+  "tarea": "Publicar el lote europeo contrastado sin solapar la actualización de Moby",
+  "origen": "Javier; coordinación autorizada de ambos lotes",
+  "fecha": "2026-12-10T11:11:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicados Schaeffler, AGIBOTWORLD Theme 3, Alias RIS, cinco Reports y las cautelas de Mornine; preservados Maxon, Hardin y el catálogo anterior."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación conjunta",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/732"
+    },
+    {
+      "etiqueta": "Research",
+      "url": "https://whyhumanoid.com/research/"
+    }
+  ],
+  "despliegue": [
+    "PR 732, CI y Pages correctos; importaciones selectivas 48517513584 y 48517710381 sin bajas. Worker final activo."
+  ],
+  "verificaciones": [
+    "415 celdas y 70 pestañas contrastadas sin cambios inesperados; 48 comprobaciones de navegador y paridad web/API/MCP, incluida la búsqueda de cinco Reports."
+  ],
+  "pendientes": [
+    "Trece bloques sin respaldo suficiente permanecen pendientes de verificación."
+  ],
+  "siguiente_accion": "Revisar los trece bloques cuando aparezcan fuentes suficientes, conservando el estado editorial independiente."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261210-1111-grok-catalogue-publicado",
+  "tarea": "Incorporar las noticias de Grok al catálogo y al flujo diario de noticias",
+  "origen": "Javier",
+  "fecha": "2026-12-10T11:11:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Moby tiene ficha propia; revisados Honghu II, Memo, FAR-1, Cortex, Bigwave y las demás propuestas originales.",
+    "Grok alimenta la cola compartida y las tareas existentes de newsletter y catálogo; recibido e ingerido un nuevo radar de seis propuestas en la franja diaria."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Moby",
+      "url": "https://whyhumanoid.com/humanoids/noble-machines-moby-258/"
+    },
+    {
+      "etiqueta": "Publicación conjunta",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/732"
+    }
+  ],
+  "despliegue": [
+    "PR 732 fusionado; CI y Pages correctos. Tres importaciones selectivas sin bajas y Worker 85cf79c4 activo."
+  ],
+  "verificaciones": [
+    "17 tablas API, 109.017 campos y todos los IDs anteriores conservados; 19 atlas HTTP/MCP exactos y 23 archivos web contrastados."
+  ],
+  "pendientes": [
+    "Las nuevas propuestas del radar necesitan contraste; los nueve candidatos restantes del primer radar conservan su revisión pendiente. La entrega observada no acredita cobertura exhaustiva ni un registro independiente del cron."
+  ],
+  "siguiente_accion": "Las tareas existentes contrastan los siguientes radares y aportaciones de Dot, y actualizan newsletter y catálogo según la evidencia."
+}
