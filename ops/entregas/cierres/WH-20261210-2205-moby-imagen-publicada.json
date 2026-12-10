@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261210-2205-moby-imagen-publicada",
+  "tarea": "Poner una imagen oficial en la ficha de Moby",
+  "origen": "Javier",
+  "fecha": "2026-12-10T22:05:30+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Imagen oficial de cuerpo completo y fondo transparente añadida, con crédito a Noble Machines."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Moby",
+      "url": "https://whyhumanoid.com/humanoids/noble-machines-moby-258/"
+    },
+    {
+      "etiqueta": "Publicación de la imagen",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/745"
+    }
+  ],
+  "despliegue": [
+    "PR 745 fusionada en 8b46bbaa; CI 48643882464 y Pages 48646884811 correctos."
+  ],
+  "verificaciones": [
+    "PNG idéntico al original, WebP sin pérdida y cuatro vistas públicas de móvil/escritorio con JavaScript activado/desactivado. Las 168 presentaciones anteriores se conservan."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para esta imagen."
+}
