@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: TORA DOUBLE ONE; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | Rockingrobots | TORA DOUBLE ONE public appearance at iREX 2025 | https://www.rockingrobots.com/chinese-robotics-company-paxini-demonstrates-humanoids-at-irex/ | Scope: Contemporaneous 4 December 2025 report explicitly distinguishes TORA DOUBLE ONE from earlier TORA-ONE; year only, not claiming iREX was first exact unveiling day.
 - <https://paxini.com/cn/robot/doubleOne>
 - <https://www.robotseuropa.com/eu-es/Paxini-TORA-DOUBLE-ONE-Wheeled-Humanoid-Robot.htm>
 - <https://www.rockingrobots.com/chinese-robotics-company-paxini-demonstrates-humanoids-at-irex/>

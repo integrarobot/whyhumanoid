@@ -40,6 +40,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kapex | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review | 2025 | Electronic Times / KIST announcement | KAPEX public platform announcement | https://www.etnews.com/20250930000022 | Scope: Contemporaneous 30 September 2025 report announces named KIST/LG prototype, with staged demonstration planned November; prototype public announcement, not commercial release.
 - <https://solutions.lg.com/us/robots>
 - <https://www.etnews.com/20250930000022>
 

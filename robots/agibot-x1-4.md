@@ -45,6 +45,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT X1; not X2 / A2 / G2
+- 2026-11-19 | Added: Sensors / compute | https://github.com/AGIBOTTech/AGIBOT\_x1\_hardware
+- 2026-11-19 | Corrected: Release Not disclosed → 2024-08-18 (Lingxi X1 launch, AgiBot launch event) | https://www.agibot.com.cn/news/company/post-27
+- 2026-12-03 | Introduction-date review | 2024-08-18 | IT Home | Lingxi X1 unveiling | https://www.ithome.com/0/789/312.htm | Scope: Contemporaneous launch event report explicitly names X1 among five new models.
 - <https://technode.com/2026/10/14/robot-maker-agibot-nears-new-funding-round-at-rmb-50-billion-valuation/>
 - <https://agibot.com/products/X1>
 - <https://www.agibot.com/>

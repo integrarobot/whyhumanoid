@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Phantom MK1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://foundation.bot/careers
+- 2026-12-03 | Introduction-date review | 2025 | Newsweek | Phantom MK1 public introduction | https://capitalainvestments.com/wp-content/uploads/2026/03/Newsweek-USA-November-28-2025.pdf#page=20 | Scope: Contemporaneous 2025 illustrated report/interview confirms physical model already public in 2025; no exact first unveiling day established.
 - <https://foundation.bot/>
 - <https://foundation.bot/careers>
 - <https://capitalainvestments.com/wp-content/uploads/2026/03/Newsweek-USA-November-28-2025.pdf#page=20>

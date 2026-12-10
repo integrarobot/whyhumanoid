@@ -49,6 +49,9 @@ Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, &gt;
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Laborer (劳动者) family M1, "first 50 kg-class heavy-load humanoid" (company), glroad.com accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.glroad.com/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx
+- 2026-12-03 | Remaining-34 introduction-date review | 2025 | Glroad | Laborer M1 publicly presented at China International Supply Chain Expo | https://www.glroad.com/CompanyNews/info.aspx?itemid=409 | Scope: Manufacturer report dated 17 July 2025 explicitly names Laborer M1 and M3 at the 16 July 2025 public exhibition. Preserve year only: this documents a model-specific public presentation, not an independently proven earliest global launch day
 - <https://www.glroad.com/>
 - <https://www.glroad.com/HumanoidRobots/index.aspx>
 - <https://www.glroad.com/CompanyNews/info.aspx?itemid=409>

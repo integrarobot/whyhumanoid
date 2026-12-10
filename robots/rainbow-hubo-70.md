@@ -42,6 +42,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Hubo | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.rainbow-robotics.com/
+- 2026-12-03 | Introduction-date review | 2004 | Rainbow Robotics | HUBO family first public platform | https://rainbow-robotics.com/en/company/heritage-story/ | Scope: Maker history dates original HUBO to 2004 under KAIST; not the later founding of Rainbow Robotics or the 2015 DRC-HUBO generation.
 - <https://news.samsung.com/sg/samsung-electronics-to-become-largest-shareholder-in-rainbow-robotics-accelerating-future-robot-development>
 - <https://www.rainbow-robotics.com/>
 - <https://rainbow-robotics.com/en/company/heritage-story/>

@@ -48,6 +48,8 @@ Torque, payload and battery figures measured in laboratory conditions (company)
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: MagicBot Z1 and Z1 Development Version, magiclab.top/en/z1 accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2025-07-08 | MagicLab | MagicBot Z1 unveiling | https://www.magiclab.top/news/50 | Scope: Manufacturer Chinese announcement explicitly dates public launch 8 July 2025.
 - <https://www.magiclab.top/en/z1>
 - <https://www.magiclab.top/news/50>
 

@@ -29,6 +29,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: LUMO L1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None
+- 2026-12-03 | Pending-introduction follow-up | 2026 | DOBOT Robotics | LUMO L1 product introduction; manufacturer launch coverage and exact L1 product page | https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html | Scope: 2026 manufacturer launch coverage; exact Standard/Flagship L1 identity confirmed on maker product page https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en. Keep year precision: October European launch is not necessarily the first worldwide unveiling.
 - <https://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter>
 - <https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html>
 - <https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en>

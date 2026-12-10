@@ -43,6 +43,8 @@ confirm deliveries and support
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Lumi; adaptation with G1-compatible body
+- 2026-11-19 | Added: Careers | https://lightberry.com/
+- 2026-12-03 | Introduction-date review | 2026-08 | Lightberry official launch post via Launch Video archive | Lumi public introduction | https://www.launchvideo.com/directory/lightberry | Scope: Archive embeds manufacturer's Meet Lumi launch post dated 26 August 2026 and links original https://x.com/lightberry/status/2092670038159626632 . Original post could not be fetched directly; month precision preserves archive evidence, separate from later October clearance and November customer announcement.
 - <https://lightberry.com/lumi>
 - <https://lightberry.com/>
 - <https://www.launchvideo.com/directory/lightberry>

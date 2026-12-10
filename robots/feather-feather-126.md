@@ -42,6 +42,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Feather; wheeled bimanual platform
+- 2026-11-19 | Added: Careers | https://feather.dev/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/
+- 2026-12-03 | Pending-introduction follow-up | Date remains unverified. The dated report announces funding and says a bigger product launch is still ahead. It does not establish the first public presentation year of this exact robot; no year assigned from the financing date. | Reviewed source: https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/
+- 2026-12-03 | Remaining-34 introduction-date review | 2026-09-24 | Feather Robotics | Introducing Feather original maker launch video | https://www.youtube.com/watch?v=3TeEwk3wK8w | Scope: Original YouTube player metadata confirms title Introducing Feather, maker channel @Feather\_Robotics, www.feather.dev description, and publish/upload 2026-09-24. This replaces the previously rejected financing-only evidence with a dated primary robot presentation.
 - <https://feather.dev/>
 - <https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/>
 - <https://www.youtube.com/watch?v=3TeEwk3wK8w>

@@ -49,6 +49,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Phoenix | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://sanctuary.ai/
+- 2026-11-19 | Added: Platform / mobility, DoF / grippers, Autonomy / supervision | https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/
+- 2026-12-03 | Introduction-date review | 2023-05-16 | Sanctuary AI | Phoenix unveiling | https://sanctuary.ai/news/a-retrospective-look-phoenix-and-carbon-unveiling/ | Scope: Issuer explicitly records unveiling on 16 May 2023.
 - <https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/>
 - <https://sanctuary.ai/resources/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>
 - <https://sanctuary.ai/>

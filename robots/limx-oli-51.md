@@ -45,6 +45,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Oli | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.limxdynamics.com/
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.limxdynamics.com/en/products/oli
+- 2026-11-19 | Corrected: Voice Not disclosed → Bilingual (Chinese/English) voice conversation and voice control; custom knowledge bases | https://www.limxdynamics.com/en/products/oli
+- 2026-12-03 | Introduction-date review | 2025-07-30 | LimX Dynamics | Oli launch announcement | https://www.limxdynamics.com/en/news/BK000043 | Scope: Issuer explicitly dates launch 30 July 2025 and distinguishes later WRC in-person debut. Corrects inherited 2024.
 - <https://www.limxdynamics.com/en/news/BK000064>
 - <https://www.limxdynamics.com/en>
 - <https://www.limxdynamics.com/>

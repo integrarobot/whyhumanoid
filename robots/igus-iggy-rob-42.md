@@ -46,6 +46,8 @@ Separate claimed savings/ROI from measured results; request complete-system spec
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Iggy Rob; igus platform
+- 2026-11-19 | Added: LinkedIn, Careers | https://www.igus.com/
+- 2026-12-03 | Introduction-date review | 2025-04-16 | igus | Iggy Rob public introduction | https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/ | Scope: Original industrial platform; not 2026 Iggy Rob Home.
 - <https://www.igus.com/automation/news/humanoid-robot>
 - <https://www.igus.com/>
 - <https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/>

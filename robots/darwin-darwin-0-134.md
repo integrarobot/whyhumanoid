@@ -47,6 +47,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-17
 - **Checks recorded**: Funding checked (company announcement 2026-11-05); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Darwin-0; name only in the website image text, no specification sheet published
+- 2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://darwinrobotics.ai/
+- 2026-12-03 | Remaining-34 introduction-date review | 2026-10-28 | Darwin Robotics | Darwin-0 public robot demonstration and introduction | https://x.com/darwin\_robotics/status/2115481426061853042 | Scope: Maker explicitly names Darwin-0 in a public cabling demonstration. Original X oEmbed confirms text, author and 28 October 2026 date. Distinct from the 5 November funding announcement and future 2027 deployment plans.
 - <https://darwinrobotics.ai/research/darwin-raises-3-6m-pre-seed>
 - <https://www.ycombinator.com/companies/darwin>
 - <https://www.ycombinator.com/launches/WnO-darwin-robotics-robot-technicians-for-ai-infrastructure>

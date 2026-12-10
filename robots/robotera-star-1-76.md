@@ -45,6 +45,11 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Star 1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.prnewswire.com/news-releases/robotera-raises-rmb-1-billion-in-strategic-round-valuation-exceeds-rmb-10-billion-with-broad-industry-support-302722023.html ; https://www.prnewswire.com/news-releases/robotera-raises-over-usd-200-million-in-new-round-led-by-sf-group-hsg-and-idg-capital-302766752.html ; https://finance.sina.com.cn/wm/2026-07-06/doc-inifwwmp8562140.shtml
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf
+- 2026-11-19 | Corrected: Weight (kg) 65 → 63 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf
+- 2026-11-19 | Corrected: Run (km/h) Not disclosed → 12.96 | https://www.robotera.com/upload/goods/20241208/f56791f6bd7fdd069e2c8552f4d3aeed.pdf (3.6 m/s)
+- 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | STAR1 public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original research exhibit 61 printed page 47 records exact STAR1 platform 2024; consistent with official 2024 product documentation.
 - <https://www.robotera.com/>
 - <https://www.prnewswire.com/news-releases/robotera-raises-rmb-1-billion-in-strategic-round-valuation-exceeds-rmb-10-billion-with-broad-industry-support-302722023.html>
 - <https://www.prnewswire.com/news-releases/robotera-raises-over-usd-200-million-in-new-round-led-by-sf-group-hsg-and-idg-capital-302766752.html>

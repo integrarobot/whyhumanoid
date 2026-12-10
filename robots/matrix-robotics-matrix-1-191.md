@@ -52,6 +52,8 @@ Only menu listing verified; specs not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed (site menu only)
 - **Model identity**: MATRIX-1 earlier-generation humanoid listed in matrixrobotics.ai menu, accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2024-12-26 | Matrix Robotics | MATRIX-1 official public reveal | https://www.bilibili.com/video/BV1pGCiYXEdG/ | Scope: Issuer launch video dated 26 December 2024, corroborated by China Securities Journal 31 December 2024 report explicitly naming event date.
 - <https://matrixrobotics.ai/>
 - <https://www.bilibili.com/video/BV1pGCiYXEdG/>
 

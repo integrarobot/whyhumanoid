@@ -60,6 +60,9 @@ Website states 15 kg / 4 h; inherited height, mass and speed need a version assi
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: HMND 01: separate Alpha Wheeled from Alpha Bipedal
+- 2026-11-19 | https://thehumanoid.ai/
+- 2026-11-19 | Corrected: Z Not verified per configuration → 29 excl. end effectors (HMND 01 Alpha) | https://thehumanoid.ai/
+- 2026-12-03 | Introduction-date review | 2025 | Humanoid | HMND 01 public introduction | https://thehumanoid.ai/3599-2/ | Scope: Company's first model video and 2025 exhibition; combined family record includes later Alpha variants.
 - <https://thehumanoid.ai/humanoid-raises-152-million-at-1-35-billion-post-money-valuation-becoming-europes-first-pure-play-humanoid-robotics-unicorn/>
 - <https://www.thehumanoid.ai/>
 - <https://thehumanoid.ai/>

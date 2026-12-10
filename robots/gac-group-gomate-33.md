@@ -49,6 +49,15 @@ Height depends on mode; weight not in GAC release; first deployment on GAC car l
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27
+- 2026-11-19 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: N Not disclosed → 2024-12-26 (unveiled, China Robotics Network annual conference) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: O Not disclosed → 140 (four-wheel mode) / 175 (two-wheel stance) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: Q Not disclosed → 15 (max, wheeled) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: S Not disclosed → 1.5 per dexterous hand | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: T Not disclosed → 6 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: V Not disclosed → Yes; responds to complex voice commands (cloud multimodal model) | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-11-19 | Corrected: X GoMate | technical specifications pending; partial website/funding review → GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27 | https://www.gacgroup.com/cn/news/detail?baseid=18961; http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post\_10215210.html; https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/
+- 2026-12-03 | Introduction-date review | 2024-12-26 | GAC Group | GoMate public launch | https://www.gacgroup.com/cn/about/history | Scope: Issuer chronology explicitly names date and 2024 conference.
 - <https://www.gacgroup.com/en-eu>
 - <https://www.gacgroup.com/cn/news/detail?baseid=18961>
 - <http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html>

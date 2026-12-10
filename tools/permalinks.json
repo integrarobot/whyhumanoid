@@ -6573,6 +6573,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_lingyi_itech": {
+      "slugs": [
+        "lingyi-itech"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lingyi_itech"
+      ]
     }
   },
   "other_robots": {
@@ -8319,6 +8328,12 @@
     ],
     "other_robot|oxa.tech/news-and-insights/oxa-launches-oxa-nexsys": [
       "nexsys-oxa"
+    ],
+    "other_robot|ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple": [
+      "slip-robotics"
+    ],
+    "other_robot|aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation": [
+      "rivr-amazon-delivery-robots"
     ]
   },
   "reports": {
@@ -8905,6 +8920,9 @@
     ],
     "dep_bigwave_samsung_heavy_hyper_foundry_development": [
       "bigwave-samsung-heavy-hyper-foundry-development"
+    ],
+    "dep_agibot_lingyi_aoi_tray_handling": [
+      "agibot-lingyi-aoi-tray-handling"
     ]
   },
   "software": [

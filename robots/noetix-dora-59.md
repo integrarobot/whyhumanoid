@@ -42,6 +42,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Dora | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-03-02/noetix-robotics-raises-nearly-1-billion-yuan-after-spring-festival-gala-skit-102418646.html ; https://cntechpost.com/2026/03/03/noetix-robotics-gets-catl-linked-backing/
+- 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | Dora public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original research exhibit 61, printed page 47, records exact named platform Dora as 2024; original date retained at year precision.
 - <https://en.noetixrobotics.com/products.html>
 - <https://www.caixinglobal.com/2026-03-02/noetix-robotics-raises-nearly-1-billion-yuan-after-spring-festival-gala-skit-102418646.html>
 - <https://cntechpost.com/2026/03/03/noetix-robotics-gets-catl-linked-backing/>

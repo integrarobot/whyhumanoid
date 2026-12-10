@@ -50,6 +50,9 @@ Z1 not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ZERITH H1 series wheeled-arm humanoid (零次方), zerith.com accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.zerith.com/
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review | 2025 | Zerith / ITU workshop presentation | Zerith H1 public product presentation | https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2025/1010/Documents/Guoping%20Pan\_v2.pdf#page=9 | Scope: Manufacturer's product-matrix presentation at ITU workshop October 2025 documents H1, distinct from company founding date. Year only, not workshop day as exact first reveal.
 - <https://www.zerith.com/product/ZerithH1/>
 - <https://www.zerith.com/>
 - <https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2025/1010/Documents/Guoping%20Pan_v2.pdf#page=9>

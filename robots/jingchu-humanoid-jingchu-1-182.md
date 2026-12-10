@@ -49,6 +49,8 @@ Knee linear actuators (planetary roller screw); confirm hand option
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 荆楚一号 JingChu 1, jingchurobot.cn product page accessed 2026-11-19 (Hubei Jingchu Humanoid Robot)
+- 2026-11-19 | Added: Careers | https://www.jingchurobot.cn/
+- 2026-12-03 | Introduction-date review | 2025-02-05 | Hubei Daily | Jingchu 1 public presentation | https://epaper.hubeidaily.net/pc/attachment/202502/25/1a60a0ed-529f-4307-83a4-7407183bbe57.pdf#page=1 | Scope: Contemporaneous provincial newspaper explicitly dates presentation 5 February 2025.
 - <https://www.jingchurobot.cn/product_detail/1.html>
 - <https://www.jingchurobot.cn/>
 - <https://epaper.hubeidaily.net/pc/attachment/202502/25/1a60a0ed-529f-4307-83a4-7407183bbe57.pdf#page=1>

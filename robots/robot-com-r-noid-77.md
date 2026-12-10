@@ -49,6 +49,8 @@ Identity corrected: website and social accounts belong to Robot.com
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: R-Noid by Robot.com; not Robotera STAR1
+- 2026-11-19 | Added: Careers | https://www.robot.com/
+- 2026-12-03 | Introduction-date review | 2026 | Robot.com | R-noid public launch | https://www.prnewswire.com/news-releases/robotcom-launches-r-noid-a-humanoid-built-for-the-work-that-burns-people-out-no-legs-all-lift-to-the-bottom-line-302806619.html | Scope: Company-issued launch release and Automate 2026 presentation.
 - <https://www.robot.com/r-noid>
 - <https://www.robot.com/>
 - <https://www.prnewswire.com/news-releases/robotcom-launches-r-noid-a-humanoid-built-for-the-work-that-burns-people-out-no-legs-all-lift-to-the-bottom-line-302806619.html>

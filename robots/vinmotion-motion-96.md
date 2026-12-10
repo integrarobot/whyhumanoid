@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Motion | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://vinmotion.net/
+- 2026-12-03 | Introduction-date review | 2025 | Vingroup / VinMotion | Motion family public introduction | https://ircdn.vingroup.net/storage/Uploads/0\_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25\_Chap%201-6\_260507.pdf#page=27 | Scope: Issuer annual report 2025 explicitly says Motion 1 and Motion 2 launched in reporting year.
 - <https://vinmotion.net/>
 - <https://ircdn.vingroup.net/storage/Uploads/0_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25_Chap%201-6_260507.pdf#page=27>
 

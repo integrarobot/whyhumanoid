@@ -46,6 +46,9 @@ Verify K-Scale repositories and announcement before reserving; shop domain faile
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: K-Bot; commercial status pending primary-source verification
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-23 | Platform / mobility only reviewed: Manufacturer hardware repository and actuator wiring diagram https://docs.kscale.dev/assets/files/kbot\_wiring-2050d8f261272e568e30bbf04f744f83.pdf show articulated legs. | https://github.com/kscalelabs/kbot
+- 2026-12-03 | Introduction-date review | 2025 | Ali Kuwajerwala, K-Scale engineer | K-Bot public launch | https://www.alihkw.com/news/ | Scope: Engineer project chronology dates public K-Bot release 1 July 2025; exact earliest teaser day not established, year retained.
 - <https://www.humanoidrobots.systems/kscale/kbot>
 - <https://shop.kscale.dev/>
 - <https://docs.kscale.dev/assets/files/kbot_wiring-2050d8f261272e568e30bbf04f744f83.pdf>

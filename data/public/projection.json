@@ -1,18 +1,18 @@
 {
  "version": 1,
- "snapshot": "2026-12-10T07:04:39.356Z",
+ "snapshot": "2026-12-10T14:53:13.860Z",
  "totals": {
-  "records": 300,
-  "deployments": 173,
-  "organisations": 120
+  "records": 302,
+  "deployments": 174,
+  "organisations": 121
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
-   "pilot": 136,
+   "pilot": 137,
    "ann": 56,
-   "unc": 77
+   "unc": 78
   },
   "by_sector": [
    {
@@ -40,12 +40,12 @@
     "records": 12
    },
    {
-    "key": "healthcare",
+    "key": "electronics_manufacturing",
     "records": 11
    },
    {
-    "key": "electronics_manufacturing",
-    "records": 10
+    "key": "healthcare",
+    "records": 11
    },
    {
     "key": "consumer_electronics_manufacturing",
@@ -105,7 +105,7 @@
    },
    {
     "key": "other",
-    "records": 28
+    "records": 29
    }
   ],
   "by_country": [
@@ -155,7 +155,7 @@
    },
    {
     "key": "other",
-    "records": 56
+    "records": 58
    }
   ],
   "by_year": [
@@ -177,11 +177,11 @@
    },
    {
     "key": "2026",
-    "records": 198
+    "records": 199
    },
    {
     "key": "other",
-    "records": 8
+    "records": 9
    }
   ]
  },
@@ -2068,11 +2068,11 @@
    "tie": false,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 2,
     "ann": 0,
     "unc": 0
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_loxxess",
     "name": "LOXXESS"
@@ -3876,6 +3876,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 1
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_lingyi_itech",
+    "name": "Lingyi iTech"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "Agibot G2",
+   "robot": 146,
+   "level": "model",
+   "sector": "electronics_manufacturing",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -5995,7 +6028,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 22
+    "maker": 23
    },
    "countries": [],
    "robots": [
@@ -6010,12 +6043,12 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 22,
+    "records": 23,
     "status": {
      "op": 1,
      "pilot": 8,
      "ann": 2,
-     "unc": 11
+     "unc": 12
     },
     "sectors": [
      "automotive_components",
@@ -6159,6 +6192,24 @@
        "unc": 0
       },
       "years": null,
+      "records": 1
+     },
+     {
+      "name": "Lingyi iTech",
+      "company": "org_lingyi_itech",
+      "robot_recorded": "Agibot G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -9907,7 +9958,7 @@
    "name": "UBTech",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 16
+    "maker": 17
    },
    "countries": [],
    "robots": [
@@ -9928,10 +9979,10 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 16,
+    "records": 17,
     "status": {
      "op": 0,
-     "pilot": 8,
+     "pilot": 9,
      "ann": 5,
      "unc": 3
     },
@@ -9954,6 +10005,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "LOXXESS",
+      "company": "org_loxxess",
+      "robot_recorded": "UBTECH Cruzr S2",
+      "robot": 245,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
      {
       "name": "Airbus",
       "company": "org_airbus",
@@ -10117,24 +10186,6 @@
       "records": 1
      },
      {
-      "name": "LOXXESS",
-      "company": "org_loxxess",
-      "robot_recorded": "UBTECH Cruzr S2",
-      "robot": 245,
-      "level": "model",
-      "status": {
-       "op": 0,
-       "pilot": 1,
-       "ann": 0,
-       "unc": 0
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
-     },
-     {
       "name": "NIO",
       "company": "org_nio",
       "robot_recorded": "Ubtech Walker S",
@@ -10246,14 +10297,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "Hitachi",
-    "robot_recorded": "UBTech Walker S2",
-    "country": "China",
+    "organization_name": "LOXXESS",
+    "robot_recorded": "UBTECH Cruzr S2",
+    "country": "Czechia",
     "status": "pilot",
-    "verification_status": "vendor_reported",
-    "source_publisher": "UBTECH",
-    "source_url": "https://www.ubtrobot.com/en/about/news/826577556529221",
-    "publication_date": "2026-07-13"
+    "verification_status": "customer_confirmed",
+    "source_publisher": "LOXXESS",
+    "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+    "publication_date": null
    }
   },
   {
@@ -22079,7 +22130,7 @@
    "name": "LOXXESS",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "Germany"
@@ -22091,10 +22142,10 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 0
     },
@@ -22117,7 +22168,7 @@
       "level": "model",
       "status": {
        "op": 0,
-       "pilot": 1,
+       "pilot": 2,
        "ann": 0,
        "unc": 0
       },
@@ -22125,7 +22176,7 @@
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -22134,10 +22185,10 @@
     "robot_recorded": "UBTECH Cruzr S2",
     "country": "Czechia",
     "status": "pilot",
-    "verification_status": "media_reported",
-    "source_publisher": "MM LOGISTIK",
-    "source_url": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
-    "publication_date": "2026-12-08"
+    "verification_status": "customer_confirmed",
+    "source_publisher": "LOXXESS",
+    "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+    "publication_date": null
    }
   },
   {
@@ -22288,6 +22339,69 @@
     "source_publisher": "Edaily",
     "source_url": "https://en.edaily.co.kr/news/eda202612085112/",
     "publication_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "org_lingyi_itech",
+   "slug": "lingyi-itech",
+   "name": "Lingyi iTech",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_lingyi_itech"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 1
+    },
+    "sectors": [
+     "electronics_manufacturing"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "AgiBot",
+      "company": "mfr_agibot",
+      "robot_recorded": "Agibot G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 1
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Lingyi iTech",
+    "robot_recorded": "Agibot G2",
+    "country": null,
+    "status": "unc",
+    "verification_status": "media_reported",
+    "source_publisher": "Xinmin Evening News / Shangguan, republished by Sina",
+    "source_url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+    "publication_date": "2026-12-10"
    }
   }
  ],
@@ -24310,15 +24424,16 @@
    }
   },
   "146": {
-   "records": 11,
+   "records": 12,
    "status": {
     "op": 1,
     "pilot": 2,
     "ann": 0,
-    "unc": 8
+    "unc": 9
    },
    "sectors": [
     "consumer_electronics_manufacturing",
+    "electronics_manufacturing",
     "foodservice_packaging_manufacturing",
     "retail"
    ],
@@ -24361,6 +24476,24 @@
       "unc": 0
      },
      "years": null,
+     "records": 1
+    },
+    {
+     "name": "Lingyi iTech",
+     "company": "org_lingyi_itech",
+     "robot_recorded": "Agibot G2",
+     "robot": 146,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 1
+     },
+     "years": [
+      2026,
+      2026
+     ],
      "records": 1
     },
     {
@@ -24495,10 +24628,10 @@
    }
   },
   "245": {
-   "records": 1,
+   "records": 2,
    "status": {
     "op": 0,
-    "pilot": 1,
+    "pilot": 2,
     "ann": 0,
     "unc": 0
    },
@@ -24521,7 +24654,7 @@
      "level": "model",
      "status": {
       "op": 0,
-      "pilot": 1,
+      "pilot": 2,
       "ann": 0,
       "unc": 0
      },
@@ -24529,7 +24662,7 @@
       2026,
       2026
      ],
-     "records": 1
+     "records": 2
     }
    ],
    "model_line_only": false,
@@ -24538,10 +24671,10 @@
     "robot_recorded": "UBTECH Cruzr S2",
     "country": "Czechia",
     "status": "pilot",
-    "verification_status": "media_reported",
-    "source_publisher": "MM LOGISTIK",
-    "source_url": "https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/",
-    "publication_date": "2026-12-08"
+    "verification_status": "customer_confirmed",
+    "source_publisher": "LOXXESS",
+    "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+    "publication_date": null
    }
   },
   "256": {

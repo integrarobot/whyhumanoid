@@ -51,6 +51,7 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 - **Last checked**: 2026-12-01
 - **Checks recorded**: OEM identity, diagram and operating manual reviewed; manufacturer claims, not whole-robot verification. Product: application sections and Product Specifications diagram. Manual: sections 1.1, 1.2 and 2.1. Shared corporate links/classification inherited from the existing Agibot record, not re-audited.
 - **Model identity**: AGIBOT A3 Ultra, checked 2026-12-01; distinct from A3; total DoF and dimensional/runtime claims from marketplaces not adopted
+- 2026-12-03 | Introduction-date review | 2026-07-18 | AGIBOT | A3 Ultra unveiling at WAIC 2026 | https://www.agibot.com/news/newsroom/post-85 | Scope: Exact Ultra variant explicitly named in issuer's four-product unveiling, distinct from A3's April presentation.
 - <https://www.agibot.com/products/A3Ultra>
 - <https://www.agibot.com/DOCS/OS/a3/ultra-user-manual>
 - <https://cms-tos.agibot.com/editorial/en/todo-20261119/db9978bf80ea0b43-a3-spec-fixed.png>

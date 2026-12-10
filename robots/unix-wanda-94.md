@@ -43,6 +43,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Wanda | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: X, LinkedIn, YouTube, Careers | https://www.unix-group.ai/
+- 2026-11-19 | Added: Investors, Rounds | https://cn.chinadaily.com.cn/a/202611/09/WS6af1810de4b0e14252fca040.html ; https://www.unix-group.ai/cn/News
+- 2026-11-23 | Platform / mobility only reviewed: Official product menu explicitly distinguishes Wanda wheeled platform from Martian. | https://www.unix-group.ai
+- 2026-12-03 | Introduction-date review | 2024-12 | UniX AI | Wanda family public introduction | https://www.unix-group.ai/cn/News?page=8 | Scope: Official news archive identifies Wanda 2.0 public appearance at Robot World on 30 December 2024, with launch activity starting 23 December. Family-level date, no delivery assumption.
 - <https://www.unix-group.ai/>
 - <https://cn.chinadaily.com.cn/a/202611/09/WS6af1810de4b0e14252fca040.html>
 - <https://www.unix-group.ai/cn/News>

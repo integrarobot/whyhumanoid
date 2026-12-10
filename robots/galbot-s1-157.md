@@ -49,6 +49,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galbot S1 industrial heavy-load embodied robot, galbot.com/s1 (Chinese) accessed 2026-11-19
+- 2026-11-19 | Added: YouTube, LinkedIn | https://www.galbot.com/; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2026-01-29 | Galbot | Galbot S1 public introduction | https://www.youtube.com/watch?v=3ezq-WJbPJw | Scope: Official product introduction video. Later June CATL factory announcement is not substituted.
 - <https://www.galbot.com/s1>
 - <https://www.galbot.com/>
 - <https://www.youtube.com/watch?v=3ezq-WJbPJw>

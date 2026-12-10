@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: UWORLD U1 Pro; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-06-30 | UBTECH / PRNewswire | UWORLD U1 Pro unveiling | https://www.aap.com.au/aapreleases/cision20260630ae95566/ | Scope: Issuer release explicitly dates series unveiling and individually names Pro and Ultra variants.
 - <https://www.prnewswire.com/news-releases/ubtech-launches-uworld-u1-the-worlds-first-full-size-mass-produced-ultra-bionic-humanoid-robot-302815272.html>
 - <https://www.robotseuropa.com/eu-es/UBTECH-U1-PRO-FEMALE.htm>
 - <https://www.robotseuropa.com/eu-es/UBTECH-U1-PRO.htm>

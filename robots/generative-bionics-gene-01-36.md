@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: GENE.01 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2026-01-05 | Generative Bionics | GENE.01 concept unveiling at CES | https://gbionics.ai/downloads/CES/PressRelease\_GENE01\_Unveiling\_CES\_AMD.pdf#page=1 | Scope: Issuer explicitly calls it a concept, not a production or delivered robot.
 - <https://gbionics.ai/downloads/PRESS_RELEASE.pdf>
 - <https://gbionics.ai/>
 - <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf#page=1>

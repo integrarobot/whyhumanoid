@@ -35,6 +35,8 @@ Website describes company as venture-backed; investor names and amount not ident
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Voxel Series-1; household robotics company
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tuesdaylabs.com/
+- 2026-12-03 | Pending-introduction follow-up | 2026-10-20 | Tuesday Labs founder; dated launch record by its campaign operator Doomers AI | Voxel public introduction by the Tuesday Labs founder | https://x.com/make\_robot\_go/status/2112565146354860151 | Scope: The operator that ran the launch records the date and links the original founder post: https://doomers.ai/launches/tuesday-labs. Exact Series-1 product identity: https://tuesdaylabs.com/robot. Public product presentation, not a delivery; the 2028 shipping target remains separate.
 - <https://tuesdaylabs.com/>
 - <https://x.com/make_robot_go/status/2112565146354860151>
 - <https://doomers.ai/launches/tuesday-labs>

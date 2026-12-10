@@ -49,6 +49,10 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2-X and H2-X EDU, unitree.com/H2-X accessed 2026-11-19 ("next-generation full-size humanoid")
+- 2026-11-19 | Added: YouTube | https://www.unitree.com/
+- 2026-11-19 | Added: Careers | https://www.unitree.com/position/
+- 2026-11-19 | Added: Release | https://x.com/UnitreeRobotics (post 2026-10-21, cited in https://www.techrepublic.com/article/news-unitree-h2-x-humanoid-robot-security-rescue-china-apac/)
+- 2026-12-03 | Introduction-date review | 2026-10-21 | Unitree Robotics | H2-X public introduction | https://www.youtube.com/watch?v=Y3zb4o47yqA | Scope: Official introduction video, exact variant.
 - <https://www.unitree.com/H2-X/>
 - <https://www.unitree.com/>
 - <https://www.unitree.com/position/>

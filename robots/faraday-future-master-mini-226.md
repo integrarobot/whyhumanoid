@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Master Mini; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026 | Faraday Future / SEC exhibit | FF Master Mini first public preview | https://www.sec.gov/Archives/edgar/data/1805521/000121390026069623/ea029514301ex99-1.htm | Scope: Issuer June 16, 2026 release records veiled first look; not represented as a demonstrated full commercial launch.
 - <https://robotics.ff.com/us/ff-master-mini/>
 - <https://www.robotseuropa.com/eu-es/FF-Master-Mini-Ultra.htm>
 - <https://www.robotseuropa.com/eu-es/ff-master-mini-humanoid-robot.htm>

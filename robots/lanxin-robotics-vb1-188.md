@@ -51,6 +51,7 @@ VB1-I and VB2 variants listed by Atlas not separately verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: VB1 humanoid robot, lanxinrobotics.com/vb1 accessed 2026-11-19
+- 2026-12-03 | Introduction-date review | 2024 | Lanxin exhibitor product document | VB1 public product documentation | https://pub-mediabox-storage.rxweb-prd.com/exhibitor/products/exh-8fa3d198-57b0-4a17-8e9d-ef4a58dc5a12/product-documents/pro-02a38744-4ce5-4f2f-bafb-ca8d9269152e/0060ecac-8e94-4eed-9b50-7d64c604579d.pdf#page=1 | Scope: Manufacturer exhibitor technical sheet explicitly versioned V2024.7.18 identifies anthropomorphic platform; year precision, not version day as exact public unveiling.
 - <https://www.lanxinrobotics.com/vb1/>
 - <https://pub-mediabox-storage.rxweb-prd.com/exhibitor/products/exh-8fa3d198-57b0-4a17-8e9d-ef4a58dc5a12/product-documents/pro-02a38744-4ce5-4f2f-bafb-ca8d9269152e/0060ecac-8e94-4eed-9b50-7d64c604579d.pdf#page=1>
 

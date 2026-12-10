@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-27
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated; Prototype identity checked against UMA's MACHINA Summit announcement
 - **Model identity**: Version 0 is UMA's first physical humanoid prototype, designed and assembled in Paris. Northstar is the separate robot design shown in the same announcement. Former catalogue label: Undisclosed model.
+- 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured
+- 2026-11-19 | Added: LinkedIn | https://uma.bot/
+- 2026-12-03 | Introduction-date review | 2026-07 | UMA | Version 0 design presentation at Machina Summit | https://www.newswire.co.kr/newsRead.php?no=1038241 | Scope: Issuer introduces first humanoid design; design presentation does not establish operational physical robot or commercial availability.
 - <https://www.linkedin.com/posts/uma-robots_very-first-release-from-us-main-stage-at-activity-7480613398376910848-qOP5>
 - <https://youtu.be/0vc-dAQDIQc>
 - <https://uma.bot/>

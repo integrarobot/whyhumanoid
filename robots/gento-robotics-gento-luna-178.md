@@ -51,6 +51,8 @@ Company also lists Gento Skye (wheeled lifting humanoid dev platform, 23 DoF), n
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Gento Luna wheeled foldable robot, gentorobotics.ai/products/gento-luna accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.gentorobotics.ai/
+- 2026-12-03 | Introduction-date review | 2026 | Gento Robotics | Gento Luna public exhibition at WAIC 2026 | https://www.youtube.com/watch?v=qo\_SeQFmq3o | Scope: Dated issuer footage published 31 July, plus current product manual. Public appearance year; no exact first unveiling day established.
 - <https://www.gentorobotics.ai/products/gento-luna/>
 - <https://www.gentorobotics.ai/>
 - <https://www.youtube.com/watch?v=qo_SeQFmq3o>

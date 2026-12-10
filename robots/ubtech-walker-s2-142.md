@@ -57,6 +57,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (spec table not transcribed)
 - **Model identity**: UBTECH Walker S2 industrial humanoid, product page accessed 2026-11-19
+- 2026-11-19 | Added: Release | https://x.com/UBTECHRobotics (post 2025-07-17, cited in https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/)
+- 2026-12-03 | Introduction-date review | 2025-07-17 | UBTECH Robotics | Walker S2 unveiling | https://www.youtube.com/watch?v=mHP1WGlw5Wk | Scope: Official model introduction video.
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s2>
 - <https://x.com/UBTECHRobotics>
 - <https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/>

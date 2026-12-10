@@ -49,6 +49,9 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Clone | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Software, Platform / mobility, Sensors / compute, Price / availability, Buyer checks | https://www.clonerobotics.com/android
+- 2026-11-19 | Corrected: Voice Not disclosed → Natural-language conversation (company) | https://www.clonerobotics.com/android
+- 2026-12-03 | Introduction-date review | 2025-02 | Clone Robotics via indexed source archive | Full-body Protoclone public introduction | https://robotsinthehouse.com/companies/clone-robotics/ | Scope: Official post identified as 19 February 2025 by linked archive. The inherited 2024 video is an earlier torso, not full-body android. Generic Clone full-body family date; does not establish Alpha delivery or a distinct Alpha unveiling date.
 - <https://www.clonerobotics.com/>
 - <https://www.clonerobotics.com/android>
 - <https://robotsinthehouse.com/companies/clone-robotics/>

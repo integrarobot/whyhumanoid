@@ -50,6 +50,10 @@ Only the product-menu entry was verified; company is mainly a quadruped maker. S
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed (product menu only)
 - **Model identity**: 银毅 NE01 humanoid listed under 人形机器人 in genisomai.com product menu, accessed 2026-11-19 (智身科技 GENISOM AI)
+- 2026-11-19 | Added: Careers | https://www.genisomai.com/
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.genisomai.com/
+- 2026-12-03 | Pending-introduction follow-up | 2026-07 | Xinhua / manufacturer product-launch report | NE01 first public presentation at WAIC 2026 | https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446 | Scope: Dated 20 July report explicitly describes the brand-new NE01 first appearance during WAIC on 17–20 July. Not the earlier Pofengzhe RX or an unspecified later Pro/Ultra version.
 - <https://www.genisomai.com/>
 - <https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446>
 

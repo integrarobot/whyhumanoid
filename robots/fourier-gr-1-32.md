@@ -50,6 +50,9 @@ Pro weighs ~60 kg
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Standard GR-1; L / Pro variants separate
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF
+- 2026-11-19 | Added: Software, Battery / charging | http://support.fftai.cn/main/en/concepts/about\_gr1/
+- 2026-12-03 | Introduction-date review | 2023-07 | Fourier Intelligence | GR-1 public debut at WAIC 2023 | https://gdc.einnews.com/pr\_news/643987640/fourier-intelligence-debuts-groundbreaking-general-purpose-humanoid-robotics-gr-1-at-waic | Scope: Issuer announcement July 2023.
 - <https://www.fftai.com/uploads/upload/files/20250515/3f8dfafee28ab3d5c6688016d8e36eaf.pdf>
 - <https://fftai.com/>
 - <https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF>

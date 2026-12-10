@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-10T07:04:39.356Z",
+   "snapshot": "2026-12-10T14:53:13.860Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 300,
-   "source_rows_total": 300,
-   "preview_entries": 300,
-   "preview_source_rows": 300,
+   "entries_total": 302,
+   "source_rows_total": 302,
+   "preview_entries": 302,
+   "preview_source_rows": 302,
    "fields": [
     "record_id",
     "organization_id",
@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-10T08:38:31.015Z",
+   "snapshot": "2026-12-10T14:53:13.860Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 185,
-   "canonical_entries": 182,
+   "entries_total": 192,
+   "canonical_entries": 189,
    "memberships": 3,
-   "source_rows_total": 165,
-   "preview_entries": 185,
-   "preview_source_rows": 165,
+   "source_rows_total": 172,
+   "preview_entries": 192,
+   "preview_source_rows": 172,
    "fields": [
     "list",
     "name",
@@ -308,28 +308,28 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 165,
+    "software": 172,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 191,
-    "rows": 185,
-    "entries": 182,
+    "source_entries": 198,
+    "rows": 192,
+    "entries": 189,
     "excluded": [
      {
-      "sheet_row": 98,
+      "sheet_row": 107,
       "list": "software",
       "name": "SOFTWARE FOR UNITREE",
       "reason": "section heading: the rows below it are grouped as \"Software for Unitree\""
      },
      {
-      "sheet_row": 99,
+      "sheet_row": 108,
       "list": "software",
       "name": "SOFTWARE",
       "reason": "repeated header row"
      },
      {
-      "sheet_row": 142,
+      "sheet_row": 151,
       "list": "software",
       "name": "Robotics research and industrial software",
       "reason": "section heading: the rows below it are grouped as \"Robotics research and industrial software\""
@@ -349,7 +349,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 115,
+      "sheet_row": 124,
       "list": "software",
       "name": "PyRoki",
       "group": "Software for Unitree",
@@ -361,7 +361,7 @@
       "reason": "same address and name as an earlier entry of the same list"
      },
      {
-      "sheet_row": 132,
+      "sheet_row": 141,
       "list": "software",
       "name": "Latent",
       "group": "Software for Unitree",
@@ -407,13 +407,13 @@
       "name": "NVIDIA Isaac GR00T-Dreams",
       "entries": [
        {
-        "sheet_row": 166,
+        "sheet_row": 175,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Mimic",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
        },
        {
-        "sheet_row": 167,
+        "sheet_row": 176,
         "list": "software",
         "name": "NVIDIA Isaac GR00T-Dreams",
         "url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx"
@@ -425,7 +425,7 @@
       "name": "NVIDIA DreamDojo",
       "entries": [
        {
-        "sheet_row": 102,
+        "sheet_row": 111,
         "list": "software",
         "name": "DreamDojo (NVIDIA)",
         "url": "https://dreamdojo-world.github.io/"
@@ -503,7 +503,7 @@
         "url": "https://arxiv.org/abs/2511.04679"
        },
        {
-        "sheet_row": 120,
+        "sheet_row": 129,
         "list": "software",
         "name": "GentleHumanoid",
         "url": "https://gentle-humanoid.axell.top/"
@@ -752,12 +752,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-09T14:39:09.498Z",
+   "snapshot": "2026-12-10T14:53:13.860Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 573,
+   "entries_total": 575,
    "source_rows_total": 488,
-   "preview_entries": 573,
+   "preview_entries": 575,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -776,12 +776,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 85
+    "other_robot": 87
    },
    "reconciliation": {
-    "source_entries": 573,
-    "rows": 573,
-    "entries": 573,
+    "source_entries": 575,
+    "rows": 575,
+    "entries": 575,
     "excluded": [],
     "merged": [],
     "memberships": [],

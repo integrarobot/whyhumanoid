@@ -52,6 +52,8 @@ Specs not published in news pages
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official company news page
 - **Model identity**: TM Xplore I humanoid robot platform, tm-robot.com news accessed 2026-11-19
+- 2026-11-19 | Added: Stock, Investors, Rounds | https://www.twse.com.tw/market\_insights/en/detail/8a8216d6993b71c501993b876b27001b
+- 2026-12-03 | Introduction-date review | 2026-03 | Techman Robot | Current wheeled TM Xplore I introduction at GTC 2026 | https://www2.tm-robot.com/en/tm-news-post/ | Scope: Manufacturer GTC 2026 announcement supports current wheeled platform; September 2025 biped prototype using same name is a different morphology. Month precision.
 - <https://www.tm-robot.com/en/company/news/Techman-Robot-at-GTC-2026_Unveils-New-AI-Strategy-and-Humanoid-Robot-TM-Xplore-I>
 - <https://www.twse.com.tw/market_insights/en/detail/8a8216d6993b71c501993b876b27001b>
 - <https://www2.tm-robot.com/en/tm-news-post/>

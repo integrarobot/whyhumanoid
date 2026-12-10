@@ -50,6 +50,7 @@ Distinguish the base's 80 kg payload from 3 kg per arm
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Reachy 2; bimanual platform with optional base
+- 2026-12-03 | Introduction-date review | 2024 | Pollen Robotics | Reachy 2 public product documentation | https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Single-Arm-with-mobile-base-Datasheet.pdf#page=6 | Scope: Manufacturer 2024 datasheet; original Reachy distinct 2020 platform. Year only, not PDF upload month as launch day.
 - <https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition>
 - <https://pollen-robotics.com/reachy-2/>
 - <https://pollen-robotics.com/>

@@ -50,6 +50,9 @@ Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height valu
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: StarBot Astra 23-DoF humanoid research platform, starbotusa.com accessed 2026-11-19
+- 2026-11-19 | https://www.starbotusa.com/
+- 2026-11-19 | Corrected: AC $200 deposit to reserve; full price not verified → From USD 9,999 (standard price); USD 200 deposit to reserve | https://www.starbotusa.com/
+- 2026-12-03 | Introduction-date review | 2026 | StarBot | Astra public product introduction | https://www.starbotusa.com/ | Scope: Current issuer page explicitly states Astra, Spark and Flex introduced in 2026. Replaces unsupported July precision; reservation and sale dates separate.
 - <https://www.starbotusa.com/>
 
 ## Per-attribute verification

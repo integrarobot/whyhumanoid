@@ -48,6 +48,11 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: CyberOne (Xiaomi Robotics Lab), mi.com product page
+- 2026-11-19 | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
+- 2026-11-19 | Corrected: N 2022 → 2022-08-11 (unveiled at Xiaomi launch event) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
+- 2026-11-19 | Corrected: V Not disclosed → Dual-microphone voice recognition; MiAI vocal emotion engine (45 emotion classes, 85 environmental sounds) | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
+- 2026-11-19 | Corrected: X Cyber One | technical specifications pending; partial website/funding review → CyberOne (Xiaomi Robotics Lab), mi.com product page | https://prtimes.jp/main/html/rd/p/000000013.000098799.html; https://www.mi.com/tr/product/xiaomi-cyberone/
+- 2026-12-03 | Introduction-date review | 2022-08-11 | Xiaomi | CyberOne unveiling | https://prtimes.jp/main/html/rd/p/000000013.000098799.html | Scope: Issuer explicitly identifies 11 August event, rather than release publication date 22 August.
 - <https://www.mi.com/global/discover/article?id=2754>
 - <https://prtimes.jp/main/html/rd/p/000000013.000098799.html>
 - <https://www.mi.com/tr/product/xiaomi-cyberone/>

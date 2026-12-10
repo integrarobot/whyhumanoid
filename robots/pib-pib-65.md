@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: pib; printable platform for makers and education
+- 2026-11-19 | Added: LinkedIn, YouTube | https://pib.rocks/
+- 2026-12-03 | Introduction-date review | 2022-04-25 | pib.rocks / isento | pib public introduction | https://www.openpr.de/news/1228002/pib-der-humanoide-Roboter-aus-dem-3D-Drucker-zum-Selberbauen.html | Scope: Contemporaneous project-issued press release, distinct from fourth version November 2025.
 - <https://pib.rocks/>
 - <https://www.openpr.de/news/1228002/pib-der-humanoide-Roboter-aus-dem-3D-Drucker-zum-Selberbauen.html>
 

@@ -21,7 +21,7 @@ Payload is test-environment figure. Pudu notes some features are not yet availab
 - **Degrees of freedom and grippers**: 42 total: 6 per leg, 7 per arm; PUDU DH11 dexterous hands (6 active + 5 passive DoF)
 - **Sensors and compute**: RGB, RGB-D, tactile (1,018 pixels, 12 regions per hand), IMU; 275 TOPS
 - **Battery and charging**: 15 Ah (0.72 kWh)
-- **Software**: Not disclosed
+- **Software**: Not disclosed December 10 GITEX release names PuduFM and PuduAgent for the upgraded D9; no version-specific numerical specifications or independent performance supplied.
 - **Voice**: Stereo speaker
 - **Clothed**: No
 - **Autonomy and supervision**: Not quantified
@@ -49,9 +49,13 @@ Payload is test-environment figure. Pudu notes some features are not yet availab
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PUDU D9 full-size bipedal humanoid, pudurobotics.com/en/products/d9 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.pudurobotics.com/
+- 2026-12-03 | Introduction-date review | 2024-12-19 | Pudu Robotics | D9 unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html | Scope: Company-issued full-size model introduction; not D7 or later commercial deployments.
+- 2026-12-10 | Upgraded D9 international exhibit at GITEX | Pudu Robotics / PRNewswire | https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html | Smart Mall trade-show demonstration; existing numeric specifications are not verified for this upgraded revision. No price, customer deployment or measured outcome supplied.
 - <https://www.pudurobotics.com/en/products/d9>
 - <https://www.pudurobotics.com/>
 - <https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html>
+- <https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html>
 
 ## Per-attribute verification
 

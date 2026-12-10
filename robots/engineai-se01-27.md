@@ -46,6 +46,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: SE01 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers, LinkedIn, Valuation, Investors, Rounds | https://www.engineai.com.cn/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.engineai.com.cn/about-news-media/55.html ; https://www.duoluntech.com/en/index.php/news/detail/297.html
+- 2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.engineai.com.cn/product-se01
+- 2026-12-03 | Introduction-date review | 2024-10 | EngineAI | SE01 public launch | https://en.engineai.com.cn/about-process-se01.html | Scope: Manufacturer timeline explicitly states October 2024.
 - <https://www.engineai.com.cn/>
 - <https://www.engineai.com.cn/about-news-media/55.html>
 - <https://www.duoluntech.com/en/index.php/news/detail/297.html>

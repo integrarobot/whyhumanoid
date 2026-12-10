@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Eggie | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tangiblerobots.ai/
+- 2026-12-03 | Pending-introduction follow-up | 2025-11 | Tangible | Eggie public introduction by Tangible | https://www.linkedin.com/posts/tangiblerobots\_hello-eggie-the-world-was-built-around-activity-7396595297604497408-Ccg2 | Scope: Official introduction post datePublished 2025-11-18T17:09:01.019Z was read from its original LinkedIn JSON-LD. Archived maker X introduction is dated 17 November; retain month precision rather than assume the LinkedIn day was the first unveiling.
 - <https://tangiblerobots.ai/>
 - <https://www.linkedin.com/posts/tangiblerobots_hello-eggie-the-world-was-built-around-activity-7396595297604497408-Ccg2>
 

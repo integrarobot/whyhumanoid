@@ -31,6 +31,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: H1-2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.unitree.com/h1/
+- 2026-12-03 | Pending-introduction follow-up | 2024 | Unitree, issuer disclosure hosted by Shanghai Stock Exchange | H1-2 introduction, as separately dated by Unitree in its issuer disclosure | https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178\_20260320\_OE27.pdf#page=177 | Scope: Product chronology table on printed p.8-1-1-176 (PDF p.177) separately dates H1 to 2023 and H1-2 to 2024. The year belongs to H1-2, not the original H1; some broker comparisons incorrectly inherit 2023.
 - <https://www.unitree.com/h1/>
 - <https://www.robotseuropa.com/eu-es/Unitree-H1-2-Universal-Humanoid-Robot.htm>
 - <https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_OE27.pdf#page=177>

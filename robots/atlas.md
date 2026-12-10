@@ -57,6 +57,8 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Industrial Atlas; specification sheet dated 2025-12-23
+- 2026-11-19 | Added: Careers | https://bostondynamics.com/
+- 2026-12-03 | Introduction-date review | 2026-01-05 | Boston Dynamics | Industrial Atlas product-version unveiling | https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/ | Scope: Product version at CES 2026, not hydraulic Atlas or the 2024 electric prototype.
 - <https://www.hyundai.com/worldwide/en/newsroom/detail/0000001225.html>
 - <https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf>
 - <https://bostondynamics.com/products/atlas/>

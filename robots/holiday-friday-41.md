@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Friday | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.mk.co.kr/news/it/12097011 ; https://en.sedaily.com/business/2026/07/13/humanoid-developer-holiday-robotics-raises-155-billion-won
+- 2026-12-03 | Introduction-date review | 2025-07 | Holiday Robotics | FRIDAY public unveiling | https://holiday-robotics.com/careers/corl/ | Scope: Maker timeline explicitly states 2025.07 FRIDAY unveiled; January 2026 demo is later.
 - <https://holiday-robotics.com/>
 - <https://www.mk.co.kr/news/it/12097011>
 - <https://en.sedaily.com/business/2026/07/13/humanoid-developer-holiday-robotics-raises-155-billion-won>

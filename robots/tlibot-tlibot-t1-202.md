@@ -49,6 +49,8 @@ Other Atlas models (Tianzhen Z1, Y1, Y2-B, Y2-P, Y4) not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: T1 bipedal humanoid, tlibot.com humanoid product category accessed 2026-11-19 (Sichuan Tianlian Robot)
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.tlibot.com/cpzx/6.html
+- 2026-12-03 | Pending-introduction follow-up | 2024 | Tlibot; corroborated by contemporaneous Sichuan reporting | T1 first public presentations in 2024 | https://www.tlibot.com/news\_d/127.html | Scope: Exact T1 publicly presented in 2024; maker report dated 31 May, earlier Hannover appearance described in https://www.jrtzb.com.cn/346yw/202412/82872474.html as first exhibition in April. Retain year only; 2023 development completion is not public presentation, and T1 Pro is distinct.
 - <https://www.tlibot.com/cpzx/6.html>
 - <https://www.tlibot.com/news_d/127.html>
 - <https://www.jrtzb.com.cn/346yw/202412/82872474.html>

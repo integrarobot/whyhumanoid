@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: LUS | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.lumosbot.tech/
+- 2026-11-23 | Platform / mobility only reviewed: Official portfolio identifies LUS as full-size bipedal; MOS and LUD are separate. | https://www.lumosbot.tech/about/
+- 2026-12-03 | Introduction-date review | 2024-12 | Lumos Robotics | LUS family public introduction | https://beta.lumosbot.tech/about/ | Scope: Maker timeline dates LUS1 to December 2024 and LUS2 to June 2025; record says LUS without generation. Earliest included family member, not the LUS2 version date.
 - <https://www.lumosbot.tech/>
 - <https://www.lumosbot.tech/about/>
 - <https://beta.lumosbot.tech/about/>

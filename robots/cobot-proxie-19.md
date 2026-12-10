@@ -41,6 +41,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Proxie | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | https://www.co.bot/
+- 2026-11-23 | Platform / mobility only reviewed: Official Glide 360 drive architecture; arm configuration depends on generation. | https://www.co.bot/proxie
+- 2026-12-03 | Introduction-date review | 2024-11-20 | Collaborative Robotics / PRNewswire | Proxie public introduction | https://www.prnewswire.com/news-releases/introducing-proxie-cobots-collaborative-robot-built-for-the-real-world-302311699.html | Scope: Original Proxie family. Gen 2 has a separate June 2026 unveiling.
 - <https://www.prnewswire.com/news-releases/collaborative-robotics-raises-100-million-in-series-b-funding-302112670.html>
 - <https://www.co.bot/>
 - <https://www.co.bot/proxie>

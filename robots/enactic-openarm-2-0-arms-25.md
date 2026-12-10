@@ -47,6 +47,8 @@ The available page extraction contains zero-valued counters; specifications rema
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: OpenArm: component / bimanual platform; not a complete humanoid
+- 2026-11-19 | Added: YouTube | https://openarm.dev/
+- 2026-12-03 | Introduction-date review | 2026 | Enactic | OpenArm 02 public introduction | https://enactic.ai/ | Scope: Maker news dates announcement 4 March 2026; formal OpenArm 2.0 release by Reazon 19 May 2026. Preserve year only pending version-name equivalence.
 - <https://openarm.dev/>
 - <https://enactic.ai/>
 

@@ -52,6 +52,8 @@ Travel speed shown as "1.2" (DEX-M) without clear unit
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Dex mobile humanoid for industrial tasks, richtechrobotics.com/solutions/dex accessed 2026-11-19
+- 2026-11-19 | Corrected: Stock Nasdaq: RR → NASDAQ:RR
+- 2026-12-03 | Introduction-date review | 2025-10-28 | Richtech Robotics | Dex first public unveiling | https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-offers-first-look-dex-mobile-humanoid-robot | Scope: Issuer release explicitly announces first look and unveils Dex.
 - <https://richtechrobotics.com/solutions/dex>
 - <https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-offers-first-look-dex-mobile-humanoid-robot>
 

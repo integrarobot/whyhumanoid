@@ -49,6 +49,10 @@ Page gives both 70 kg and 80 kg
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 荆楚精灵 Jingchu Elf wheeled humanoid, jingchurobot.cn product page accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.jingchurobot.cn/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.jingchurobot.cn/product\_detail/3.html
+- 2026-12-03 | Pending-introduction follow-up | Date remains unverified. The 2025 first-year family chronology names Jingchu Elf but does not expressly date this model introduction. It is not sufficient to transfer the biped prototype or family year to the wheeled Elf model. | Reviewed source: https://news.hubeidaily.net/pc/c\_4739928.html
+- 2026-12-03 | Introduction-date review | 2025 | Hubei Daily, on-site report by Bao Dongxi | Jingchu Elf named product introduction year | https://news.hubeidaily.net/pc/c\_4591499.html | Scope: Report dated 26 September 2025 expressly says Jingchu 2, Jingchu Elf and Jingchu Xiaochu were developed and introduced during the preceding six months. It separately dates Jingchu No.1 to October 2024 and identifies Elf as wheeled. This exact named-product timeline establishes 2025; no first-day claim or inherited biped prototype date.
 - <https://www.jingchurobot.cn/product_detail/3.html>
 - <https://www.jingchurobot.cn/>
 - <https://news.hubeidaily.net/pc/c_4739928.html>

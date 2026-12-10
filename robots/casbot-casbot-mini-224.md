@@ -31,6 +31,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: CASBOT Mini; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://casbot.tech/
+- 2026-12-03 | Pending-introduction follow-up | 2026 | Xinhua | CASBOT Mini public product introduction in 2026 | https://www.xinhuanet.com.cn/finance/20260411/001b10b4e486438b831c4b1eb9dd7e13/c.html | Scope: Exact half-size CASBOT Mini presented at the 10 April 2026 ecosystem conference; Lenovo Capital also records an earlier appearance at the 2026 Zhongguancun Forum (https://capital.lenovo.com/news/detail/id/1199/s/1.html). Preserve year precision rather than claiming 10 April was its first appearance; announcement and presale are not deliveries.
 - <https://www.robotseuropa.com/eu-es/Casbot-Mini-Bipedal-Humanoid-Robot.htm>
 - <https://casbot.tech/>
 - <https://www.xinhuanet.com.cn/finance/20260411/001b10b4e486438b831c4b1eb9dd7e13/c.html>

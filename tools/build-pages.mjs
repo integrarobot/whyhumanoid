@@ -591,6 +591,7 @@ function robotPage(rb, model) {
   const purchases = renderPurchaseOptions(listings);
   const links = LINK_FIELDS.filter(([, f]) => /^https?:\/\//.test(r[f] ?? '')).map(([l, f]) => ext(r[f], `${l} ↗`));
   const sources = chk.urls.map((u) => `<li>${ext(u, u)}</li>`).join('');
+  const sourceNotes = (chk.notes ?? []).map((note) => `<li>${esc(note)}</li>`).join('');
   const body = `${crumbs([['/', 'Why Humanoid?'], ['/humanoids/', 'Humanoids'], [null, robotDisplayName(rb.name)]])}
 <article class="entity robot-profile">
 ${robotHead(rb, m, summary, routes, listings)}
@@ -604,7 +605,7 @@ ${purchases ? `${purchases}\n` : ''}<section><h2>Company</h2>${kv([['Maker', m ?
 ${evidenceHtml(rb.summary?.evidence)}
 ${casesHtml(rb.cases, model.caseLinks, { heading: 'Deployment cases that name this robot' })}
 ${renderNamedBy(model.integrators.providers.filter((p) => p.links.robots.some((x) => x.id === rb.id)), model.integrators, { ...integratorLinks(model), heading: 'Integrators that name this robot', intro: `Providers in the Integrators category whose platform cell names ${rb.name}.` })}${robotHardwareHtml(rb, model)}${robotModelExplorerHtml(explorerData(), rb.path, rb.lab)}${robotSafetyHtml(safetySnapshot(), rb.path)}${rb.cases.length ? `<p class="cta"><a href="${APP}#robot/${rb.id}">The detail of every case (sites, task descriptions, timelines, metrics, claims and evidence) comes with the data subscription, ${esc(price())} →</a></p>` : ''}
-<section><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
+<section><h2>Sources and checks</h2>${kv([['Last checked', text(chk.date)], ['Checks recorded', chk.statements.length ? esc(chk.statements.join('; ')) : '<span class="na">Not recorded</span>'], ['Model identity', text(r['Model checked'])]])}${sourceNotes ? `<h3>Source updates and scope</h3><ul class="sources">${sourceNotes}</ul>` : ''}${sources ? `<ul class="sources">${sources}</ul>` : '<p class="na">No linked sources.</p>'}</section>
 ${RELATED_ANSWERS[rb.id] ? `<p class="key">Related answer: <a href="${RELATED_ANSWERS[rb.id][0]}">${esc(RELATED_ANSWERS[rb.id][1])}</a></p>\n` : ''}${renderCitation(robotCitation(rb, model), { id: 'cite', heading: 'Cite this robot page' })}
 <p class="meta">Values as recorded in the free Humanoids catalogue, data as of ${esc(String(model.snapshot).slice(0, 10))}. Also on the <a href="/#${esc(rb.slug)}">catalogue page</a>.</p>
 </article>`;

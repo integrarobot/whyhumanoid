@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: GBLN-01 | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.goblinrobotics.com/
+- 2026-12-03 | Remaining-34 introduction-date review | 2024-08-12 | Goblin Robotics | GBLN-01 public design introduction | https://x.com/GoblinRobotics/status/1823128721500631234 | Scope: Original maker post names GBLN-01 and introduces its design. X official oEmbed confirms text, author, canonical URL and date; not inferred from relative mirror age.
 - <https://www.goblinrobotics.com/>
 - <https://x.com/GoblinRobotics/status/1823128721500631234>
 

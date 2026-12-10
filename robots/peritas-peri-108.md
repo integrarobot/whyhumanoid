@@ -41,6 +41,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Peri | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, Careers | https://www.peritas.ai/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.peritas.ai/
+- 2026-12-03 | Introduction-date review | 2026 | Tom Salemi / DeviceTalks, on-site interview with PeritasAI; maker and SRS corroboration | Peri public presentation at SRS 2026 | https://www.linkedin.com/posts/tom-salemi-7118948\_srs2026-medtech-surgicalrobotics-activity-7488557537018167296-k-J0 | Scope: On-site video report explicitly identifies Peri at the PeritasAI booth at SRS 2026; maker posts invite visitors to meet Peri at that edition and the organizer lists Peritas/Lightwheel humanoid presentation. Use explicit event year, not relative post age or 2025 trademark. Documents the branded demonstration, not proven earliest global launch or surgical capability. Underlying hardware OEM/version remain unestablished; no claim of a newly manufactured independent robot. | Corroboration: https://www.linkedin.com/company/peritasai
 - <https://www.peritas.ai/>
 - <https://www.linkedin.com/posts/tom-salemi-7118948_srs2026-medtech-surgicalrobotics-activity-7488557537018167296-k-J0>
 - <https://www.linkedin.com/company/peritasai>

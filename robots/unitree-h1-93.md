@@ -52,6 +52,8 @@ Published 3.3 m/s; &gt;5 m/s is potential. H1-2's 21 kg peak / 7 kg rated payloa
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Original H1; H1-2 is a different configuration
+- 2026-11-19 | Added: Careers | https://www.unitree.com/position/
+- 2026-12-03 | Introduction-date review | 2023-08 | Unitree Robotics | H1 introduction | https://www.unitree.com/about/ | Scope: Issuer model history and contemporaneous official G1 announcement distinguish original H1 introduced August 2023.
 - <https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml>
 - <https://www.unitree.com/h1/>
 - <https://www.unitree.com/position/>

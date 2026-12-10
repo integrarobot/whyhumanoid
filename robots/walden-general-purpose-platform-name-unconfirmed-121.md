@@ -38,6 +38,8 @@ Separate funding, orders and customer-specific operational evidence
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Walden Robotics; platform, model specification sheet unpublished
+- 2026-11-19 | Added: Careers | https://www.waldenrobotics.com/
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.waldenrobotics.com/
 - <https://www.waldenrobotics.com/news/walden-robotics-launches-from-stealth>
 - <https://www.waldenrobotics.com/>
 

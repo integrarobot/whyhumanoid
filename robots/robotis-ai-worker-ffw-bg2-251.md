@@ -31,6 +31,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: AI Worker FFW-BG2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://ai.robotis.com/ai\_worker/hardware\_ai\_worker.html
+- 2026-12-03 | Pending-introduction follow-up | 2025-06 | ZDNet Korea, contemporaneous reporting | AI Worker FFW-BG2 public product announcement and specifications | https://zdnet.co.kr/view/?no=20250607141344 | Scope: 7 June 2025 report records manufacturer disclosure of the exact fixed-base FFW-BG2 and its specifications. Planned July commercial release is separate
 - <https://ai.robotis.com/ai_worker/hardware_ai_worker.html>
 - <https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html>
 - <https://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html>

@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-18
 - **Checks recorded**: Funding checked (Series F company release 2026-11-12; Series C 2021); Inherited specifications not revalidated
 - **Model identity**: One | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.agile-robots.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official walking description and full-body platform. | https://www.agile-robots.com/en/products/humanoid-robots/agile-one/
+- 2026-12-03 | Introduction-date review | 2025 | Agile Robots | Agile ONE public introduction | https://www.agile-robots.com/en/news/detail/agile-robots-launches-humanoid-robot-for-industry-agile-one/ | Scope: Issuer release 19 November 2025; official introduction video dated 18 November 2025. Corrects inherited 2026 year.
 - <https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/>
 - <https://www.prnewswire.com/news-releases/agile-robots-announces-the-completion-of-series-c-financing-led-by-softbank-vision-fund-2-301373152.html>
 - <https://www.agile-robots.com/en/>

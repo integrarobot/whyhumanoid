@@ -56,6 +56,10 @@ Base G1 does not support secondary development; arm load varies greatly with pos
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree G1 (base) and G1 EDU, unitree.com/g1 accessed 2026-11-19; G1-A / G1-D / G1+ / G1-Comp / G1-Boxing are separate application variants not covered here
+- 2026-11-19 | Added: YouTube | https://www.unitree.com/
+- 2026-11-19 | Added: Careers | https://www.unitree.com/position/
+- 2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/unitree-robotics-introduces-g1-humanoid-agent-ai-avatar-302146198.html
+- 2026-12-03 | Introduction-date review | 2024-05-13 | Unitree Robotics | G1 public unveiling | https://www.prnewswire.com/news-releases/unitree-robotics-introduces-g1-humanoid-agent-ai-avatar-302146198.html | Scope: Company-issued release explicitly identifies 13 May 2024.
 - <https://www.unitree.com/g1/>
 - <https://www.unitree.com/>
 - <https://www.unitree.com/position/>

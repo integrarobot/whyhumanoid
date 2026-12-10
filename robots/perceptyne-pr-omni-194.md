@@ -52,6 +52,8 @@ Atlas name PR-34D not on site; company also lists PR-Duo
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: PR-OMNI semi-humanoid, perceptyne.com/product/omni accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.perceptyne.com/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.perceptyne.com/product/omni
 - <https://www.perceptyne.com/product/omni>
 - <https://www.perceptyne.com/>
 

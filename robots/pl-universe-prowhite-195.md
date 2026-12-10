@@ -52,6 +52,9 @@ Walking speed listed as "&gt;2.5" without clear unit; Zeus 1 not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ProWhite humanoid robot, en.pl-universe.com accessed 2026-11-19
+- 2026-11-19 | https://en.pl-universe.com/Products/ProWhiteRobot
+- 2026-11-19 | Corrected: AB Plug-in / battery swap (capacity value not cleanly captured) → 40 V 100 Ah; charge 2 h; AC/DC plug-in or battery swap | https://en.pl-universe.com/Products/ProWhiteRobot
+- 2026-12-03 | Introduction-date review | 2025 | PL-Universe | ProWhite public exhibition | https://en.pl-universe.com/article/72/detail/20 | Scope: Issuer 13 August 2025 WRC announcement describes industrial embodied-AI robot debut; later ProWhite 2.0 separately introduced November 2025, no exact first-day claim.
 - <https://en.pl-universe.com/Products/ProWhiteRobot>
 - <https://en.pl-universe.com/article/72/detail/20>
 

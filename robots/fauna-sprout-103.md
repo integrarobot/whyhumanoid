@@ -52,6 +52,9 @@ Distinguish an application-development tool from household autonomy ready for an
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Sprout Creator Edition
+- 2026-11-19 | https://faunarobotics.com/
+- 2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/
+- 2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse\_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.
 - <https://faunarobotics.com/product>
 - <https://faunarobotics.com/>
 - <https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block>

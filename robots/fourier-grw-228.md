@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: GRW; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-07 | VCBeat | GRW debut at WAIC 2026 | https://www.vcbeathealth.com/article/60047 | Scope: Contemporaneous 18 July 2026 launch report; month precision, not report date as exact event day.
 - <https://www.fftai.com/grw>
 - <https://www.robotseuropa.com/eu-es/Fourier-GRW.htm>
 - <https://www.vcbeathealth.com/article/60047>

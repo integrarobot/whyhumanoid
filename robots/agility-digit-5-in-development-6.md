@@ -64,6 +64,9 @@ certifications/CE still planned
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Digit 5; preliminary figures, not Digit 4
+- 2026-11-19 | Added: Careers | https://www.agilityrobotics.com/
+- 2026-11-26 | Nasdaq common stock AGLT trading since 2026-11-05; completed combination gross capital checked; historical transaction valuation is not market capitalization | https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt
+- 2026-12-03 | Introduction-date review | 2026-09-15 | Agility Robotics | Digit 5 unveiling | https://www.prnewswire.com/news-releases/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale-302878540.html | Scope: Issuer release and SEC registration both explicitly date this generation; 2027 availability is separate.
 - <https://www.agilityrobotics.com/content/agility-robotics-to-go-public-through-merger-with-churchill-capital-corp-xi>
 - <https://www.agilityrobotics.com/content/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale>
 - <https://www.agilityrobotics.com/solutions>

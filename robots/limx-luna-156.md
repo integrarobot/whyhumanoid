@@ -49,6 +49,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: LimX Luna full-size interactive humanoid, limxdynamics.com accessed 2026-11-19
+- 2026-11-19 | Added: YouTube, Careers | https://www.limxdynamics.com/
+- 2026-12-03 | Introduction-date review | 2026-05 | LimX Dynamics | Luna launch | https://www.limxdynamics.com/en/about | Scope: Issuer chronology dates Luna May 2026; Chinese announcement 25 May vs international sales 26 May, month precision.
 - <https://www.limxdynamics.com/en/products/luna>
 - <https://www.limxdynamics.com/en>
 - <https://www.limxdynamics.com/>

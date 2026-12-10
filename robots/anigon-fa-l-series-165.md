@@ -50,6 +50,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ANIGON FA-L series wheeled humanoid platform, anigon.ch reference specification accessed 2026-11-19 (Anigon Humanoid Robotics)
+- 2026-11-19 | Added: Careers | https://anigon.ch/
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://anigon.ch/
 - <https://anigon.ch/>
 - <https://anigon.ch/company/>
 

@@ -53,6 +53,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT X2 Neo and X2 Ultra (new version), agibot.com/products/X2 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.agibot.com/
+- 2026-11-19 | Added: Release | https://www.yicaiglobal.com/news/chinas-agibot-launches-new-humanoid-robot-starts-recruiting-commercial-allies
+- 2026-12-03 | Introduction-date review | 2025-03 | 41Caijing / Newsfile | Lingxi X2 public introduction | https://www.newsfilecorp.com/company/10589/41Caijing%26pg%3D3?lang=fr | Scope: Dated 11 March 2025 launch release, rather than May 2025 start of sale. Family record counts once across trims.
 - <https://www.agibot.com/products/X2>
 - <https://www.agibot.com/>
 - <https://www.yicaiglobal.com/news/chinas-agibot-launches-new-humanoid-robot-starts-recruiting-commercial-allies>

@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: LuxAI S.A. QTrobot product family; legacy maker label Lux, same luxai.com identity and existing maker-sourced QTrobot image; hardware revision unspecified, checked 2026-12-03
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://luxai.com/
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://luxai.com/
+- 2026-12-03 | Introduction-date review | 2017 | Luxembourg Institute of Science and Technology, ETIS 2017 proceedings | QTrobot family public presentation at ETIS 2017 | https://ceur-ws.org/Vol-1861/preface.pdf | Scope: Proceedings page 1 dates ETIS to 18-23 June 2017; page 3 explicitly records LuxAI founders presenting QTrobot as their first toddler-like product. Official LuxAI product page and this record's existing QTrobot image provenance establish the previously unnamed family. Retain year only; not the 2016 company founding, 2021 Home launch or current RD-V3/AI@Edge release. Existing unspecified technical fields are not filled from a different revision. | Corroboration: https://luxai.com/humanoid-social-robot-for-research-and-teaching/
 - <https://luxai.com/>
 - <https://ceur-ws.org/Vol-1861/preface.pdf>
 - <https://luxai.com/humanoid-social-robot-for-research-and-teaching/>

@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: DARWIN-MINI; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2014 | Vstone, ROBOTIS distributor | DARWIN-MINI public product introduction | https://www.vstone.co.jp/robotshop/index.php?cPath=383&amp;main\_page=product\_info&amp;products\_id=4421 | Scope: Contemporaneous distributor product listing registered July 2014, plus May 2014 unboxing and official product material; year precision, not page registration as exact launch day.
 - <https://www.robotlab.com/store/robotis-darwin-mini-humanoid-robot/>
 - <https://www.vstone.co.jp/robotshop/index.php?cPath=383&main_page=product_info&products_id=4421>
 

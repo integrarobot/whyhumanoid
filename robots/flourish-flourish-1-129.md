@@ -40,6 +40,8 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Flourish 1; name confirmed in manufacturer announcement dated 2026-09-29; technical specifications not re-audited.
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://flourish-robots.com/
+- 2026-12-03 | Pending-introduction follow-up | 2026-09-29 | Flourish Robots via PR Newswire | Flourish 1 first public introduction | https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html | Scope: The manufacturer explicitly introduces its first home robot and confirms the previously unspecified model name as Flourish 1. Reservation offer and future shipment targets are separate from this presentation.
 - <https://flourish-robots.com/>
 - <https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html>
 

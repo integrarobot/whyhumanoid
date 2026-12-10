@@ -31,6 +31,8 @@ Official site describes RL environments, evaluations and training datasets for A
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Tobi | technical specifications pending; partial website/funding review
+- 2026-11-19 | https://www.twolabs.ai/
+- 2026-12-03 | Introduction-date review | 2026 | Twolabs / Y Combinator public posts | Tobi public design announcement | https://www.nitter.cf/twolabsai | Scope: Issuer and YC's 26 May 2026 Tobi public announcement, retrieved through indexed archive. Coming-soon wording and nursing-home plans are not proof of finished hardware or delivery. Year precision.
 - <https://www.twolabs.ai/>
 - <https://www.nitter.cf/twolabsai>
 

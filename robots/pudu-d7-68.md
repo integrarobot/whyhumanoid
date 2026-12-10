@@ -46,6 +46,12 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: D7 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation ; https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.pudurobotics.com/en/products/d7
+- 2026-11-19 | Corrected: Power (hours) 8 → ≥4 | https://www.pudurobotics.com/en/products/d7
+- 2026-11-19 | Corrected: Height (cm) 165 → 175 | https://www.pudurobotics.com/en/products/d7
+- 2026-11-19 | Corrected: Weight (kg) 45 → 140 | https://www.pudurobotics.com/en/products/d7
+- 2026-12-03 | Introduction-date review | 2024-09 | Pudu Robotics | D7 public unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-their-pudu-d7-semi-humanoid-robot-showcasing-breakthrough-capabilities-and-strategic-vision-for-humanoid-robotics-302253037.html | Scope: Company-issued September 2024 release, not subsequent commercial deployment.
 - <https://www.pudurobotics.com/it/news/917>
 - <https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation>
 - <https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml>

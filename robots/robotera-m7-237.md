@@ -31,6 +31,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: M7; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/M7.html
+- 2026-12-03 | Introduction-date review | 2025-07 | IPO Zaozhidao, Stone Jin, via Leju Finance | M7 half-body module product introduction | https://m.lejucaijing.com/news-7397095572492711186.html | Scope: Contemporaneous 20 November 2025 product chronology explicitly says July 2025 introduction of L7 and its half-body module M7. National Embodied Intelligence Pilot Base catalogue independently states M7 released in July 2025. This names M7 itself rather than inheriting L7 date or later deployment/firmware timestamps. Month precision retained. | Corroboration: https://www.jszn.cn/article/93741897247374849
 - <https://www.robotera.com/en/robotics/M7.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm>
 - <https://m.lejucaijing.com/news-7397095572492711186.html>

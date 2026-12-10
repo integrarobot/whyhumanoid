@@ -32,6 +32,9 @@ Extraction contains legal notices and design content; no usable technical parame
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Eden I industrial semi-humanoid; original Eden Robotics launch video explicitly names the robot, checked 2026-12-03
+- 2026-11-19 | Added: Careers | https://edenrobotics.ai/about/careers
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://edenrobotics.ai/
+- 2026-12-03 | Introduction-date review | 2026-05-27 | Eden Robotics | Eden I original maker launch | https://www.youtube.com/watch?v=oKlgnHUq0jo | Scope: Original maker title Introducing Eden I and Theta and description explicitly state Today we are launching Eden I, our industrial semi-humanoid robot. Official YouTube channel matches this existing catalogue row; player metadata and feed confirm 27 May 2026. Theta is not treated as a second robot or inherited date. Other technical fields remain as recorded.
 - <https://edenrobotics.ai/>
 - <https://edenrobotics.ai/about/careers>
 - <https://www.youtube.com/watch?v=oKlgnHUq0jo>

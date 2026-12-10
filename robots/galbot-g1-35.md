@@ -52,6 +52,11 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: G1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://www.galbot.com/g1
+- 2026-11-19 | Corrected: Weight (kg) 85 → 92.5 | https://www.galbot.com/g1
+- 2026-11-19 | Corrected: Power (hours) 10 → 8 | https://www.galbot.com/g1
+- 2026-12-03 | Introduction-date review | 2024-06 | Galbot | G1 public introduction | https://www.youtube.com/watch?v=9ML9mOcHSQA | Scope: Official introduction video 17 June 2024; corrects inherited 2025 which belongs to later commercialization.
 - <https://www.linkedin.com/posts/galbot-robotics_galbot-humanoidrobotics-embodiedai-activity-7409150979117617154-dGxi>
 - <https://www.galbot.com/>
 - <https://www.galbot.com/g1>

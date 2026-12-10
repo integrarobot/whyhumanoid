@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: G1+; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-09-14 | TechShare, Unitree distributor | G1+ public product information release | https://techshare.co.jp/product/unitree/g1pl/ | Scope: Distributor explicitly states Unitree published G1+ product information on 14 September 2026; distinct from original G1 May 2024.
 - <https://www.unitree.com/G1pl/>
 - <https://www.generationrobots.com/en/404544-robot-humano%C3%AFde-unitree-g1-plus.html>
 - <https://www.mybotshop.de/Unitree-G1-PLUS>

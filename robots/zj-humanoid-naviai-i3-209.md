@@ -50,6 +50,9 @@ Specifications from official product page; not independently tested
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI i3 (智御卫士) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)
+- 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review | 2025-11 | Ningbo Daily | NAVIAI i3 public launch | https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content\_245755.html | Scope: Contemporaneous reporter account 13 November 2025 describes launch yesterday; other local reporting says 11 November, so month precision.
 - <https://www.zj-humanoid.com/zujian/2>
 - <https://www.zj-humanoid.com/>
 - <https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content_245755.html>

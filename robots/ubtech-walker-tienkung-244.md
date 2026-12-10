@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Walker Tienkung; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | UBTECH / HKEX | Walker Tienkung public launch | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf#page=127 | Scope: Issuer Annual Report 2025 printed page 126 describes jointly launched model, distinct from original Tien Kung or 3.0.
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Intelligence-Humanoid-Humanoid-Robot.htm>
 - <https://funduino.com/products/ubtech-walker-tienkung>

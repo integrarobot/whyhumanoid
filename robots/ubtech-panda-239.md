@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Panda; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2023-12-29 | UBTECH Robotics | Panda Youyou public appearance | https://www.linkedin.com/posts/ubtech-robotics\_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P | Scope: Issuer's listing-ceremony account explicitly documents Panda Youyou on stage at 29 December 2023 listing; later 2025 international shows are not first public year.
 - <https://www.ubtrobot.com/en/humanoid/products/panda-robot>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Panda-Robot.htm>
 - <https://www.linkedin.com/posts/ubtech-robotics_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P>

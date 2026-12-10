@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: M1 | technical specifications pending; partial website/funding review
+- 2026-11-23 | Platform / mobility only reviewed: Official page documents leg/foot dimensions, 7 DoF per leg and walking. | https://www.phybot.tech/en/phybot-m1
+- 2026-12-03 | Introduction-date review | 2025 | Tsinghua alumni public profile / The Paper | PHYBOT M1 public introduction | https://www.thepaper.cn/newsDetail\_forward\_32629082 | Scope: Affiliated alumni profile explicitly records M1 global announcement 21 November 2025. Earlier July 2025 exhibition reporting may refer to a preceding M1 configuration; use year only, not a precise first-day claim.
 - <https://www.phybot.tech/>
 - <https://www.phybot.tech/en/phybot-m1>
 - <https://www.thepaper.cn/newsDetail_forward_32629082>

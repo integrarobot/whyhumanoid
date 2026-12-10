@@ -49,6 +49,9 @@ Product pages are image-only; specifications not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed (product menu; specs image-only)
 - **Model identity**: 夏起 X02 general-purpose humanoid, digit.com.cn product menu accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.digit.com.cn/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/93.html
+- 2026-12-03 | Remaining-34 introduction-date review | 2024 | Nanjing Daily / Zijinshan News via Jiangsu Party News | XiaQi X02 first public introduction year | https://www.zgjssw.gov.cn/shixianchuanzhen/nanjing/202503/t20250327\_8470688.shtml | Scope: On-site report dated 27 March 2025 names XiaQi X02 and quotes maker staff saying it first debuted last year. This establishes 2024, not the 2025 date copied by several catalogues; retain year precision.
 - <https://www.digit.com.cn/>
 - <https://www.digit.com.cn/ProductsDetail/93.html>
 - <https://www.zgjssw.gov.cn/shixianchuanzhen/nanjing/202503/t20250327_8470688.shtml>

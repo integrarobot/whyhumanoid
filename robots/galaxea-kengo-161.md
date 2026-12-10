@@ -45,6 +45,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galaxea Kengo bipedal robot, official store page accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn, YouTube | https://galaxea-dynamics.com/
+- 2026-12-03 | Introduction-date review | 2026 | Galaxea Dynamics | Kengo public introduction | https://www.youtube.com/watch?v=t9sIxPqrc0E | Scope: Official June 2026 product presentation and August 2026 competition appearance establish this model in 2026; preserve year precision.
 - <https://galaxea-dynamics.com/products/galaxea-kengo-proprietary-embodied-ai-bipedal-robot>
 - <https://galaxea-dynamics.com/>
 - <https://www.youtube.com/watch?v=t9sIxPqrc0E>

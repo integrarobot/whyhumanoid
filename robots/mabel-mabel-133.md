@@ -30,6 +30,7 @@ Research open-source build; fingertip reach floor to 2.23 m; parts cost excludes
 - **Last checked**: 2026-11-19
 - **Checks recorded**: https://robotmabel.github.io/website/index.html
 - **Model identity**: MABEL v1.0 open-source mobile bimanual robot (robotmabel.github.io)
+- 2026-12-03 | Introduction-date review | 2026 | MABEL authors | MABEL public research platform introduction | https://arxiv.org/abs/2611.04083 | Scope: 2026 primary paper, distinct from older Michigan MABEL; year precision because IROS proceedings may precede November preprint.
 - <https://robotmabel.github.io/website/index.html>
 - <https://arxiv.org/abs/2611.04083>
 

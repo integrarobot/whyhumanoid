@@ -51,6 +51,9 @@ Spec table on page is garbled in text capture; full parameter sheet is a downloa
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: Centaur-G1 wheeled humanoid flagship (艾利特 Elite Robots), elibot.com/product/wheeled accessed 2026-11-19
+- 2026-11-19 | Added: Careers, LinkedIn | https://www.elibot.com/ ; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: YouTube | Official channel found via web search (@eliterobots\_official)
+- 2026-12-03 | Introduction-date review | 2026 | Suzhou Industrial Park government | Centaur-G1 unveiling | https://www.sipac.gov.cn/szgyyqenglish/News/202606/6768a182bf4e40f691a287a9613f9a03.shtml | Scope: Official local government report on 4 June says recently unveiled; year precision, not report date as exact event day.
 - <https://www.elibot.com/product/wheeled>
 - <https://www.elibot.com/>
 - <https://www.sipac.gov.cn/szgyyqenglish/News/202606/6768a182bf4e40f691a287a9613f9a03.shtml>

@@ -1,14 +1,14 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-10T08:38:31.015Z",
- "directory_snapshot": "2026-12-10T08:38:31.015Z",
+ "snapshot": "2026-12-10T14:53:13.860Z",
+ "directory_snapshot": "2026-12-10T14:53:13.860Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 185,
-  "entries": 182,
-  "classified": 174,
+  "memberships": 192,
+  "entries": 189,
+  "classified": 181,
   "not_classified": 11,
-  "with_task": 140,
+  "with_task": 147,
   "without_task": 42,
   "type_unknown": 61,
   "profiles": 46
@@ -18,25 +18,25 @@
    "id": "simulation",
    "label": "Simulate robots",
    "definition": "Simulation environments, engines, simulation assets and explicit simulation tools; a model merely trained in simulation is not automatically a simulator.",
-   "count": 16
+   "count": 17
   },
   {
    "id": "robot-learning",
    "label": "Train robot models",
    "definition": "Robot models, policy learning, training and enabling data workflows described in the catalogue.",
-   "count": 68
+   "count": 73
   },
   {
    "id": "motion-control",
    "label": "Control motion",
    "definition": "Robot motion, manipulation, navigation, kinematics and control methods described in the catalogue.",
-   "count": 67
+   "count": 70
   },
   {
    "id": "data-collection",
    "label": "Collect and prepare data",
    "definition": "Robot data collection, annotation, datasets, synthetic data and teleoperation workflows.",
-   "count": 26
+   "count": 28
   },
   {
    "id": "fleet-operations",
@@ -48,19 +48,19 @@
    "id": "development",
    "label": "Develop robot software",
    "definition": "Frameworks, SDKs, IDEs, authoring tools and development/testing infrastructure.",
-   "count": 28
+   "count": 31
   },
   {
    "id": "evaluation-safety",
    "label": "Evaluate behaviour",
    "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
-   "count": 10
+   "count": 12
   }
  ],
  "types": [
   {
    "id": "model",
-   "count": 23,
+   "count": 26,
    "label": "Model"
   },
   {
@@ -90,12 +90,12 @@
   },
   {
    "id": "company",
-   "count": 20,
+   "count": 22,
    "label": "Company"
   },
   {
    "id": "research-project",
-   "count": 15,
+   "count": 17,
    "label": "Research project"
   },
   {
@@ -2183,7 +2183,7 @@
    "list": "software",
    "name": "Generalist",
    "url": "https://generalistai.com/",
-   "description": "Generalist AI: company building embodied foundation models (GEN-1, GEN-1.5) for general-purpose robot manipulation, trained on large-scale physical experience.",
+   "description": "Generalist AI: company building embodied foundation models (GEN-1, GEN-1.5) for general-purpose robot manipulation, trained on large-scale physical experience. December8 GEN-1.6 update: Generalist reports outperforming GEN-1.5 with 1.4% of its pretraining compute and 15% lower average prediction error on unseen physical tasks. These are provider comparisons, not robot-task reliability. Available to Early Access Partners; API waitlist. Source: https://generalistai.com/blog/gen-1.6",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -3131,7 +3131,7 @@
    "list": "software",
    "name": "Mimic Video",
    "url": "https://mimic-video.github.io/",
-   "description": "mimic-video (mimic robotics, ETH Zurich, Microsoft Zurich): Video-Action Model that grounds robot policies in pretrained video models instead of vision-language backbones.",
+   "description": "mimic-video (mimic robotics, ETH Zurich, Microsoft Zurich): Video-Action Model that grounds robot policies in pretrained video models instead of vision-language backbones. Ownership update (2026-12-10): Black Forest Labs announced acquiring mimic robotics, which will operate as Black Forest Labs Robotics. The blog gives no exact purchase price. This does not rename this historical model or establish a new release. Source: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -3358,7 +3358,7 @@
    "list": "software",
    "name": "FLUX-mimic (mimic robotics)",
    "url": "https://www.mimicrobotics.com/en/blog/introducing-flux-mimic",
-   "description": "Video-action model trained on top of Black Forest Labs' FLUX 3 for data-efficient dexterous industrial manipulation",
+   "description": "Video-action model trained on top of Black Forest Labs' FLUX 3 for data-efficient dexterous industrial manipulation Ownership update (2026-12-10): Black Forest Labs announced acquiring mimic robotics, which will operate as Black Forest Labs Robotics. The blog gives no exact purchase price. This does not rename this historical model or establish a new release. Source: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -4038,6 +4038,232 @@
    "no_task": true
   },
   {
+   "key": "swe_422cdf39fe8e1121",
+   "list": "software",
+   "name": "RM-1 (Reflection Robotics)",
+   "url": "https://reflectionrobotics.co/blog/rm-1",
+   "description": "Reflection Robotics model for precise manipulation on existing industrial arms. Two internal one-hour, task-post-trained runs report 91/92 complete assemblies (98.91%) and 881/883 individual operations (99.77%), including recovery retries. The single-demonstration zero-shot example is separate. Customer factory trials are a next step; no general reliability or first-pass yield is established. Source: https://reflectionrobotics.co/blog/rm-1 (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Reflection Robotics model for precise manipulation on existing industrial arms. Two internal one-hour, task-post-trained runs report 91/92 complete assemblies (98.91%) and 881/883 individual operations (99.77%), including recovery retries. The single-demonstration zero-shot example is separate. Customer factory trials are a next step; no general reliability or first-pass yield is established. Source: https://reflectionrobotics.co/blog/rm-1 (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e115",
+   "no_task": false
+  },
+  {
+   "key": "swe_ca25bf870856411e",
+   "list": "software",
+   "name": "Robota-RSI (NVIDIA)",
+   "url": "https://robota-ai.github.io/robota-rsi/",
+   "description": "Research method that revises a robot agent strategy and executable tool library from execution feedback while model weights stay fixed, producing Robota-Harness. Authors report 31/340 versus 168/340 successes on RoboDojo development layouts; these are not an independent held-out leaderboard or physical-robot rate. Physical dual-arm YAM demonstrations are separate. Code release is announced for later. Source: https://robota-ai.github.io/robota-rsi/ (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "development",
+    "robot-learning",
+    "evaluation-safety"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Research method that revises a robot agent strategy and executable tool library from execution feedback while model weights stay fixed, producing Robota-Harness. Authors report 31/340 versus 168/340 successes on RoboDojo development layouts; these are not an independent held-out leaderboard or physical-robot rate. Physical dual-arm YAM demonstrations are separate. Code release is announced for later. Source: https://robota-ai.github.io/robota-rsi/ (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e116",
+   "no_task": false
+  },
+  {
+   "key": "swe_e231e6f9763acedf",
+   "list": "software",
+   "name": "RoboCodeVerse",
+   "url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+   "description": "Research framework generating articulated training assets as Blender code and URDF, with MuJoCo checks and iterative feedback. Authors report 51.0% versus 7.5% asset verification on 200 matched descriptions; this is not robot-task success. A separate microwave experiment achieved 9/10 opening attempts on one object with human handle indication, not general autonomous deployment. Source: https://adonis-galaxy.github.io/RoboCodeVerse/ (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "simulation",
+    "data-collection",
+    "robot-learning"
+   ],
+   "resource_type": "research-project",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Research framework generating articulated training assets as Blender code and URDF, with MuJoCo checks and iterative feedback. Authors report 51.0% versus 7.5% asset verification on 200 matched descriptions; this is not robot-task success. A separate microwave experiment achieved 9/10 opening attempts on one object with human handle indication, not general autonomous deployment. Source: https://adonis-galaxy.github.io/RoboCodeVerse/ (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e117",
+   "no_task": false
+  },
+  {
+   "key": "swe_c4bd9ec8e3d427b5",
+   "list": "software",
+   "name": "World Mechanics",
+   "url": "https://worldmechanics.ai/",
+   "description": "Physical-AI interpretability laboratory developing methods to examine model representations and failure modes, with model evaluation as its initial commercial focus. Its December 9 launch announces a USD 30M pre-seed led by a16z. This company entry does not establish a released foundation model, generally available toolkit or clinical/robot deployment. Source: https://worldmechanics.ai/blog/letter-from-our-ceo/ (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "evaluation-safety",
+    "development"
+   ],
+   "resource_type": "company",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Physical-AI interpretability laboratory developing methods to examine model representations and failure modes, with model evaluation as its initial commercial focus. Its December 9 launch announces a USD 30M pre-seed led by a16z. This company entry does not establish a released foundation model, generally available toolkit or clinical/robot deployment. Source: https://worldmechanics.ai/blog/letter-from-our-ceo/ (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e118",
+   "no_task": false
+  },
+  {
+   "key": "swe_43d547b859b79203",
+   "list": "software",
+   "name": "Kairos 3.2 (ACE Robotics)",
+   "url": "https://github.com/kairos-agi/kairos32",
+   "description": "World-action model release with Base and Generalist checkpoints, inference and post-training code. Model release (November 27) and technical report (November 30) precede the December 7 Kairos-Data annotation release. The released video collection is distinct from the larger pretraining mixture; code, weights and upstream data have separate terms. Source: https://github.com/kairos-agi/kairos32 (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "World-action model release with Base and Generalist checkpoints, inference and post-training code. Model release (November 27) and technical report (November 30) precede the December 7 Kairos-Data annotation release. The released video collection is distinct from the larger pretraining mixture; code, weights and upstream data have separate terms. Source: https://github.com/kairos-agi/kairos32 (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e119",
+   "no_task": false
+  },
+  {
+   "key": "swe_85f49a21f5ed3555",
+   "list": "software",
+   "name": "RF-0.5 (RoboForce)",
+   "url": "https://www.roboforce.ai/rf-0-5",
+   "description": "World-action model research combining geometry, touch and actions. On UR5e research arms, RoboForce reports 99.1% successful handling of 1,430 parts over 24 hours, counting successful retries and including downtime in throughput. This is handling, not defect-detection accuracy; the report distinguishes these tests from prior RF-0 on TITAN. No RF-0.5 TITAN deployment is established. Source: https://www.roboforce.ai/rf-0-5 (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "robot-learning",
+    "motion-control"
+   ],
+   "resource_type": "model",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "World-action model research combining geometry, touch and actions. On UR5e research arms, RoboForce reports 99.1% successful handling of 1,430 parts over 24 hours, counting successful retries and including downtime in throughput. This is handling, not defect-detection accuracy; the report distinguishes these tests from prior RF-0 on TITAN. No RF-0.5 TITAN deployment is established. Source: https://www.roboforce.ai/rf-0-5 (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e120",
+   "no_task": false
+  },
+  {
+   "key": "swe_cd424f8924554356",
+   "list": "software",
+   "name": "LatentWorlds",
+   "url": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+   "description": "Company developing infrastructure to collect, store, retrieve and prepare multimodal robot recordings for training. December 9 announcement reports a USD 31M seed led by Northzone and planned expansion in 2027. This is infrastructure, not an independently reviewed downloadable dataset; no customer model, licence or fivefold performance improvement is inferred. Source: https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI (reviewed 2026-12-10).",
+   "group": null,
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "data-collection",
+    "development"
+   ],
+   "resource_type": "company",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Company developing infrastructure to collect, store, retrieve and prepare multimodal robot recordings for training. December 9 announcement reports a USD 31M seed led by Northzone and planned expansion in 2027. This is infrastructure, not an independently reviewed downloadable dataset; no customer model, licence or fivefold performance improvement is inferred. Source: https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI (reviewed 2026-12-10).",
+    "reason": "The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred."
+   },
+   "classified_at": "2026-12-10",
+   "profile": null,
+   "profile_type": null,
+   "profile_task_ids": [],
+   "access_tags": [],
+   "robots": [],
+   "identity": "e121",
+   "no_task": false
+  },
+  {
    "key": "swe_10e4731a8f7ade27",
    "list": "software",
    "name": "AHEADance",
@@ -4065,7 +4291,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e115",
+   "identity": "e122",
    "no_task": false
   },
   {
@@ -4096,7 +4322,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e116",
+   "identity": "e123",
    "no_task": false
   },
   {
@@ -4127,7 +4353,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e117",
+   "identity": "e124",
    "no_task": false
   },
   {
@@ -4158,7 +4384,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e118",
+   "identity": "e125",
    "no_task": false
   },
   {
@@ -4211,7 +4437,7 @@
      ]
     }
    ],
-   "identity": "e119",
+   "identity": "e126",
    "no_task": false
   },
   {
@@ -4243,7 +4469,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e120",
+   "identity": "e127",
    "no_task": false
   },
   {
@@ -4274,7 +4500,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e121",
+   "identity": "e128",
    "no_task": false
   },
   {
@@ -4306,7 +4532,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e122",
+   "identity": "e129",
    "no_task": false
   },
   {
@@ -4337,7 +4563,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e123",
+   "identity": "e130",
    "no_task": false
   },
   {
@@ -4369,7 +4595,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e124",
+   "identity": "e131",
    "no_task": false
   },
   {
@@ -4400,7 +4626,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e125",
+   "identity": "e132",
    "no_task": false
   },
   {
@@ -4432,7 +4658,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e126",
+   "identity": "e133",
    "no_task": false
   },
   {
@@ -4464,7 +4690,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e127",
+   "identity": "e134",
    "no_task": false
   },
   {
@@ -4495,7 +4721,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e128",
+   "identity": "e135",
    "no_task": false
   },
   {
@@ -4526,7 +4752,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e129",
+   "identity": "e136",
    "no_task": false
   },
   {
@@ -4555,7 +4781,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e130",
+   "identity": "e137",
    "no_task": true
   },
   {
@@ -4587,7 +4813,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e131",
+   "identity": "e138",
    "no_task": false
   },
   {
@@ -4619,7 +4845,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e132",
+   "identity": "e139",
    "no_task": false
   },
   {
@@ -4651,7 +4877,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e133",
+   "identity": "e140",
    "no_task": false
   },
   {
@@ -4683,7 +4909,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e134",
+   "identity": "e141",
    "no_task": false
   },
   {
@@ -4714,7 +4940,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e135",
+   "identity": "e142",
    "no_task": false
   },
   {
@@ -4745,7 +4971,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e136",
+   "identity": "e143",
    "no_task": false
   },
   {
@@ -4776,7 +5002,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e137",
+   "identity": "e144",
    "no_task": false
   },
   {
@@ -4807,7 +5033,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e138",
+   "identity": "e145",
    "no_task": false
   },
   {
@@ -4838,7 +5064,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e139",
+   "identity": "e146",
    "no_task": false
   },
   {
@@ -4870,7 +5096,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e140",
+   "identity": "e147",
    "no_task": false
   },
   {
@@ -4902,7 +5128,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e141",
+   "identity": "e148",
    "no_task": false
   },
   {
@@ -4934,7 +5160,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e142",
+   "identity": "e149",
    "no_task": false
   },
   {
@@ -4965,7 +5191,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e143",
+   "identity": "e150",
    "no_task": false
   },
   {
@@ -4997,7 +5223,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e144",
+   "identity": "e151",
    "no_task": false
   },
   {
@@ -5029,7 +5255,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e145",
+   "identity": "e152",
    "no_task": false
   },
   {
@@ -5061,7 +5287,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e146",
+   "identity": "e153",
    "no_task": false
   },
   {
@@ -5093,7 +5319,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e147",
+   "identity": "e154",
    "no_task": false
   },
   {
@@ -5124,7 +5350,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e148",
+   "identity": "e155",
    "no_task": false
   },
   {
@@ -5155,7 +5381,7 @@
    "profile_task_ids": [],
    "access_tags": [],
    "robots": [],
-   "identity": "e149",
+   "identity": "e156",
    "no_task": false
   },
   {
@@ -5196,7 +5422,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e150",
+   "identity": "e157",
    "no_task": false
   },
   {
@@ -5239,7 +5465,7 @@
      ]
     }
    ],
-   "identity": "e151",
+   "identity": "e158",
    "no_task": false
   },
   {
@@ -5278,7 +5504,7 @@
     "hosted-service"
    ],
    "robots": [],
-   "identity": "e152",
+   "identity": "e159",
    "no_task": false
   },
   {
@@ -5313,7 +5539,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e153",
+   "identity": "e160",
    "no_task": false
   },
   {
@@ -5350,7 +5576,7 @@
     "application"
    ],
    "robots": [],
-   "identity": "e154",
+   "identity": "e161",
    "no_task": false
   },
   {
@@ -5387,7 +5613,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e155",
+   "identity": "e162",
    "no_task": false
   },
   {
@@ -5422,7 +5648,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e156",
+   "identity": "e163",
    "no_task": false
   },
   {
@@ -5457,7 +5683,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e157",
+   "identity": "e164",
    "no_task": false
   },
   {
@@ -5494,7 +5720,7 @@
     "application"
    ],
    "robots": [],
-   "identity": "e158",
+   "identity": "e165",
    "no_task": false
   },
   {
@@ -5529,7 +5755,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e159",
+   "identity": "e166",
    "no_task": false
   },
   {
@@ -5564,7 +5790,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e160",
+   "identity": "e167",
    "no_task": false
   },
   {
@@ -5599,7 +5825,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e161",
+   "identity": "e168",
    "no_task": false
   },
   {
@@ -5634,7 +5860,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e162",
+   "identity": "e169",
    "no_task": false
   },
   {
@@ -5669,7 +5895,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e163",
+   "identity": "e170",
    "no_task": false
   },
   {
@@ -5704,7 +5930,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e164",
+   "identity": "e171",
    "no_task": false
   },
   {
@@ -5739,7 +5965,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e165",
+   "identity": "e172",
    "no_task": false
   },
   {
@@ -5774,7 +6000,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e166",
+   "identity": "e173",
    "no_task": false
   },
   {
@@ -5809,7 +6035,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e167",
+   "identity": "e174",
    "no_task": false
   },
   {
@@ -5844,7 +6070,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e168",
+   "identity": "e175",
    "no_task": false
   },
   {
@@ -5879,7 +6105,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e169",
+   "identity": "e176",
    "no_task": false
   },
   {
@@ -5914,7 +6140,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e170",
+   "identity": "e177",
    "no_task": false
   },
   {
@@ -5949,7 +6175,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e171",
+   "identity": "e178",
    "no_task": false
   },
   {
@@ -5984,7 +6210,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e172",
+   "identity": "e179",
    "no_task": false
   },
   {
@@ -6019,7 +6245,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e173",
+   "identity": "e180",
    "no_task": false
   },
   {
@@ -6054,7 +6280,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e174",
+   "identity": "e181",
    "no_task": false
   },
   {
@@ -6089,7 +6315,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e175",
+   "identity": "e182",
    "no_task": false
   },
   {
@@ -6124,7 +6350,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e176",
+   "identity": "e183",
    "no_task": false
   },
   {
@@ -6159,7 +6385,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e177",
+   "identity": "e184",
    "no_task": false
   },
   {
@@ -6194,7 +6420,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e178",
+   "identity": "e185",
    "no_task": false
   },
   {
@@ -6229,7 +6455,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e179",
+   "identity": "e186",
    "no_task": false
   },
   {
@@ -6264,7 +6490,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e180",
+   "identity": "e187",
    "no_task": false
   },
   {
@@ -6299,7 +6525,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e181",
+   "identity": "e188",
    "no_task": false
   },
   {
@@ -6334,7 +6560,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e182",
+   "identity": "e189",
    "no_task": false
   },
   {
@@ -6371,7 +6597,7 @@
     "source-code"
    ],
    "robots": [],
-   "identity": "e183",
+   "identity": "e190",
    "no_task": false
   },
   {
@@ -6408,7 +6634,7 @@
     "provider-system"
    ],
    "robots": [],
-   "identity": "e184",
+   "identity": "e191",
    "no_task": false
   }
  ],

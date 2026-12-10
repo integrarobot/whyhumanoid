@@ -42,6 +42,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: X7 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Corrected: X https://x.com/ARX\_Zhang → https://x.com/ARXrobotics | https://arx-x.com/
+- 2026-12-03 | Introduction-date review | 2024-08 | ARX Global | ARX X7 public release | https://arx-global.us/hardware/x7/ | Scope: ARX Global records August 2024 release and distinguishes X7 2025 update; catalogue record is X7 without that later version suffix.
 - <https://arx-x.com/>
 - <https://x.com/ARX_Zhang>
 - <https://x.com/ARXrobotics>

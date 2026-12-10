@@ -42,6 +42,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Khameleon multifunctional mobile dual-arm robot; named in original maker introduction and khameleonrobotics.com, checked 2026-12-03
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.khameleonrobotics.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official product describes two arms and mobile base | https://www.khameleonrobotics.com/
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.khameleonrobotics.com/
+- 2026-12-03 | Introduction-date review | 2026 | Khameleon | Khameleon commercial-space robot public introduction | https://www.youtube.com/watch?v=\_EJdqocrS8I | Scope: Original maker video Introducing khameleon explicitly presents the commercial-space robot and links the same maker domain as this row. Player metadata and official channel feed place publication in September 2026 (UTC 30 September, publisher offset 29 September); retain year precision. Earlier 2025 development clips do not establish this named product introduction. Same record, no new robot row. | Corroboration: https://www.khameleonrobotics.com/
 - <https://www.khameleonrobotics.com/>
 - <https://www.youtube.com/watch?v=_EJdqocrS8I>
 

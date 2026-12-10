@@ -51,6 +51,8 @@ Weight and runtime listed as TBD by the company
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Duatic DXTR half-humanoid = DuaTorso dual-arm upper body + DuaRover base, duatic.com accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.duatic.com/
+- 2026-12-03 | Introduction-date review | 2025-09 | Duatic | Alpha / current DXTR platform public demonstration | https://www.youtube.com/watch?v=96GEOCxmO88 | Scope: Issuer Alpha demonstration dated 11 September 2025. Current DXTR page's former Alpha title and same hardware identify renamed platform; 2026 rebranding does not reset family date.
 - <https://www.duatic.com/dxtr>
 - <https://www.duatic.com/duatorso>
 - <https://www.duatic.com/duarover>

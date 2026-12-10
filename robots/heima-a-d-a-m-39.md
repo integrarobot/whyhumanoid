@@ -47,6 +47,8 @@ Confirm specifications, payload, runtime, safety and support; figures not indepe
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: A.D.A.M.; corporate platform specifications
+- 2026-11-19 | Corrected: Release Not disclosed → Q1 2026 (official platform launch date claimed by company; deliveries unverified | https://www.heimarobotics.com/
+- 2026-12-03 | Introduction-date review | 2025 | Heima | A.D.A.M. public introduction | https://www.prnewswire.com/news-releases/heima-inc-introduces-adam-the-future-of-home-living-302400883.html | Scope: Company-issued public introduction precedes claimed Q1 2026 platform launch; sales and deliveries remain separate.
 - <https://www.heimarobotics.com/>
 - <https://www.prnewswire.com/news-releases/heima-inc-introduces-adam-the-future-of-home-living-302400883.html>
 

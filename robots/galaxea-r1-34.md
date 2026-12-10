@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: R1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube | https://galaxea-dynamics.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official R1 series explicitly described as wheeled; Kengo is separate. | https://galaxea-dynamics.com/
+- 2026-12-03 | Introduction-date review | 2024-10 | Galaxea AI | R1 launch | https://galaxea-ai.com/en/company.html | Scope: Manufacturer timeline places R1 launch in October 2024; later 2025 R1 variants distinct.
 - <https://galaxea-ai.com/en/company.html>
 - <https://galaxea-dynamics.com/>
 

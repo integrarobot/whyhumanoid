@@ -49,6 +49,9 @@ Runtime differs strongly by edition
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Booster K1 Geek / Education / Professional, booster.tech/booster-k1 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.booster.tech/
+- 2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html
+- 2026-12-03 | Introduction-date review | 2025-10-24 | Booster Robotics | K1 unveiling | https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html | Scope: Company-issued release, corroborated by contemporaneous event account.
 - <https://www.booster.tech/booster-k1>
 - <https://www.booster.tech/>
 - <https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html>

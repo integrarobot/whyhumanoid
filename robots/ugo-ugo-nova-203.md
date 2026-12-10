@@ -52,6 +52,9 @@ Specifications from official product page; not independently tested
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ugo Nova, ugo.plus/ai/ugo-nova accessed 2026-11-19 (ugo Inc.)
+- 2026-11-19 | https://ugo.plus/ai/ugo-nova/
+- 2026-11-19 | Corrected: Z Dual 7-DoF arms, head 2, waist joint; tactile hands → Head 2 + arms 7×2 + 1-axis 2-finger hand ×2 + waist 4 + mecanum base 4; lifter | https://ugo.plus/ai/ugo-nova/
+- 2026-12-03 | Introduction-date review | 2026-09-16 | ugo | ugo Nova public announcement | https://ugo.plus/information/2026/09/16/ugo-nova/ | Scope: Corroborated by company-issued PR Times release 000000178.000034305; planned 2027 mass production is not the unveiling year.
 - <https://ugo.plus/ai/ugo-nova/>
 - <https://ugo.plus/information/2026/09/16/ugo-nova/>
 

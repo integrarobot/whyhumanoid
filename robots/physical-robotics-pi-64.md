@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Physical Robotics AS / Pi; not Physical Intelligence (π0)
+- 2026-11-19 | Added: YouTube, Careers | https://www.physicalrobotics.com/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.physicalrobotics.com/
 - <https://www.physicalrobotics.com/>
 
 ## Per-attribute verification

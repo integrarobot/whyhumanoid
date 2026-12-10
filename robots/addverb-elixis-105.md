@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Elixis | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube | https://addverb.ai/
+- 2026-11-23 | Platform / mobility only reviewed: Official comparison distinguishes Elixis biped from Elixis-W. | https://addverb.ai/humanoid-robot-elixis
+- 2026-12-03 | Introduction-date review | 2025 | Addverb | Elixis public introduction | https://addverb.ai/blog/addverbs-leap-into-humanoid-robotics | Scope: Issuer 30 December 2025 product article identifies named Elixis platform. Generic Addverb humanoid programme announced in 2024 is not the named model's date.
 - <https://addverb.com/press-release/reliance-acquires-54-stake-in-addverb-technologies-for-132-million/>
 - <https://addverb.ai/elixis>
 - <https://addverb.ai/>

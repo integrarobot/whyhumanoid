@@ -50,6 +50,10 @@ Locomotion type not confirmed in text capture; Navigator 2 not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI WA2 (全能搭档), zj-humanoid.com accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zj-humanoid.com/zujian/10
+- 2026-12-03 | Pending-introduction follow-up | 2026 | Zhejiang Humanoid Robot Innovation Center, brand release via ZOL | New NAVIAI WA2 announced in the manufacturer hardware-system launch | https://news.zol.com.cn/1157/11571813.html | Scope: The dated 31 March 2026 manufacturer release explicitly calls WA2 new, distinct from WA1. Retain year precision
 - <https://www.zj-humanoid.com/zujian/10>
 - <https://www.zj-humanoid.com/>
 - <https://news.zol.com.cn/1157/11571813.html>

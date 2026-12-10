@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Mind Robotics: industrial platform; proprietary biped unconfirmed
+- 2026-11-19 | Added: Careers, LinkedIn | https://www.mindrobotics.com/ ; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.mindrobotics.com/
 - <https://www.businesswire.com/news/home/20260513731983/en/>
 - <https://www.mindrobotics.com/>
 

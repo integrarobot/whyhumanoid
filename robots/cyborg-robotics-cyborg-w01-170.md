@@ -49,6 +49,7 @@ Product page not reviewed; specifications not verified. Company also sells the C
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-W01 wheeled humanoid, cyb-org.cn homepage accessed 2026-11-19
+- 2026-12-03 | Introduction-date review | 2025-11-14 | Cyborg Robotics | CYBORG-W01 unveiling at China Hi-Tech Fair | https://www.cyb-org.cn/index.php?id=38 | Scope: Issuer retrospective explicitly dates event 14 November; 1 December upload is not launch day.
 - <https://www.cyb-org.cn/>
 - <https://www.cyb-org.cn/index.php?id=38>
 

@@ -41,6 +41,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Allex | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html ; https://www.hankyung.com/article/202605159559O
+- 2026-11-23 | Platform / mobility only reviewed: Official Form Factor: general-purpose humanoid robot upper body, currently without lower body. | https://corp.wirobotics.com/en/product/allex
+- 2026-12-03 | Introduction-date review | 2025-08-18 | WIRobotics / PRNewswire | ALLEX upper-body unveiling | https://www.prnewswire.com/news-releases/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness-302532078.html | Scope: Initial upper-body platform, not a later complete biped or claimed commercial delivery.
 - <https://www.wirobotics.com/>
 - <https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html>
 - <https://www.hankyung.com/article/202605159559O>

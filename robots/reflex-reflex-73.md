@@ -47,6 +47,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Reflex | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.reflexrobotics.com/
+- 2026-11-23 | Platform / mobility only reviewed: Manufacturer explicitly calls it a wheeled humanoid. | https://www.reflexrobotics.com/
+- 2026-12-03 | Introduction-date review | 2024-03 | Reflex Robotics | Reflex public exhibition at MODEX 2024 | https://www.youtube.com/watch?v=ibaSW2xsIHs | Scope: Issuer's dated public trade-show footage identifies original family; later versions not separately counted in this generic record.
 - <https://www.reflexrobotics.com/>
 - <https://www.youtube.com/watch?v=ibaSW2xsIHs>
 

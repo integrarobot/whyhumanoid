@@ -49,6 +49,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT A3, agibot.com/products/A3 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.agibot.com/
+- 2026-11-19 | Added: Release | https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63
+- 2026-12-03 | Introduction-date review | 2026-04 | AGIBOT | A3 unveiling | https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63 | Scope: Issuer 17 April 2026 announcement names A3. Earlier April 9 public appearances are reported, so month precision avoids overclaiming first exact day.
 - <https://www.agibot.com/products/A3>
 - <https://www.agibot.com/>
 - <https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63>

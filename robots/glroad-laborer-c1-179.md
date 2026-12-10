@@ -49,6 +49,9 @@ Specs not verified for C1
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Laborer (劳动者) family C1 multimodal interactive guide humanoid, glroad.com accessed 2026-11-19 (Wuhan Glroad)
+- 2026-11-19 | Added: Careers | https://www.glroad.com/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx
+- 2026-12-03 | Pending-introduction follow-up | 2026-08 | Hubei Daily, on-site reporting | Laborer C1 first public presentation at World Robot Conference 2026 | https://news.hubeidaily.net/mobile/c\_5887654.html | Scope: Reporter describes the exact C1 first public appearance on 20 August, while the Hubei economic authority places its release in the conference opening coverage from 19 August. Keep month precision to avoid imposing a single day. Government corroboration: https://jxt.hubei.gov.cn/bmdt/rdjj/202608/t20260821\_5998821.shtml
 - <https://www.glroad.com/>
 - <https://www.glroad.com/HumanoidRobots/index.aspx>
 - <https://news.hubeidaily.net/mobile/c_5887654.html>

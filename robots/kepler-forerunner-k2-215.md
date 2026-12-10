@@ -53,6 +53,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: New row: Forerunner K2 specifications from official product page and company release
 - **Model identity**: Forerunner K2 (Basic, Bipedal Development and Wheeled Development versions), gotokepler.com/productDetailK2 accessed 2026-11-19
+- 2026-12-03 | Introduction-date review | 2024-10 | Kepler Robotics / PRNewswire | Forerunner K2 debut at GITEX GLOBAL 2024 | https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html | Scope: Earlier issuer release 21 October 2024 explicitly records K2 launch at GITEX starting 14 October. ICRA 2025 is a later demonstration, not the first K2 introduction. Generic K2 family record, not a separately named 2025 revision.
 - <https://www.gotokepler.com/productDetailK2>
 - <https://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html>
 - <https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html>

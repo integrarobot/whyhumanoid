@@ -54,6 +54,11 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kuavo | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.yicai.com/news/102873861.html ; https://www.cs.com.cn/ssgs/01/2026/05/20/detail\_2026052010013120.html
+- 2026-11-19 | Added: Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
+- 2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
+- 2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
+- 2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2\_AN202605191822449150\_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.
 - <https://www.lejurobot.com/en>
 - <https://www.yicai.com/news/102873861.html>
 - <https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html>

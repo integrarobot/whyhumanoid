@@ -43,6 +43,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Borg 01 | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | Borg 01 public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original research exhibit 61 printed page 47 dates Borg 1 to 2024; consistent with founder's prior public Meet Borg 01 post advertising later 2025 availability. Corrects sales-year conflation.
 - <https://www.borgrobotic.com/>
 - <https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf#page=47>
 

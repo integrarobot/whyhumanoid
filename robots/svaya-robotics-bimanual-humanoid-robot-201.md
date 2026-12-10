@@ -51,6 +51,8 @@ Specifications from official product page; not independently tested
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Svaya Bimanual Humanoid Robot, svayarobotics.com/product accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://svayarobotics.com/
+- 2026-12-03 | Introduction-date review | 2024 | Svaya Robotics | Dual-arm robotic platform public introduction | https://www.youtube.com/watch?v=Dp51VeT54k4 | Scope: Issuer introduction published 7 May 2024; not 2023 quadruped defence robot or company founding.
 - <https://svayarobotics.com/product/>
 - <https://svayarobotics.com/>
 - <https://www.youtube.com/watch?v=Dp51VeT54k4>

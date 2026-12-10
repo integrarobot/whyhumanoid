@@ -51,6 +51,7 @@ confirm cloud connectivity and privacy
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Full-body Ameca; not Desktop
+- 2026-12-03 | Introduction-date review | 2021-12-01 | Engineered Arts | Ameca public unveiling | https://www.youtube.com/watch?v=IPukuYb9xWw | Scope: Official first public video; CES 2022 attendance came later.
 - <https://app.dealroom.co/companies/engineered_arts>
 - <https://engineeredarts.com/tritium/robots/ameca>
 - <https://engineeredarts.com/>

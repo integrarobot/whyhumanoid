@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Walker C1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026 | GA Robotics, UBTECH distributor | Walker C1 public announcement | https://ga-robotics.co.jp/pr/42500/ | Scope: Dated distributor announcement June 2026 and official WRC 2026 footage; year precision because earlier May video may precede distribution launch.
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-C1-Humanoid-Service-Robot.htm>
 - <https://terra-robotics.de/products/ubtech-walker-c1-humanoider-roboter>
 - <https://ga-robotics.co.jp/pr/42500/>

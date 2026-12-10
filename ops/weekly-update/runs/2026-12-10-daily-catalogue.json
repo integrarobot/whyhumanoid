@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
+  "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
+  "status": "written_publication_pending",
+  "news_inputs": 18,
+  "distinct_queue_inputs_assessed": 31,
+  "source_news_state": "Editorial statuses and frozen editions unchanged",
+  "baseline": "All66 active native headers exact; full70-tab export matches verified morning publication except308 live Investment quote cells.17 complete API/MCP tables exact to that publication. Morning PR732/imports are not repeated.",
+  "native_write": "Codex, 2026-12-10: main plan from PR737, exact head6cce8f22 reviewed, CI48568630091 successful and squash merge53545ef2; public plan and local private payload hashes checked. Fresh native ranges and source basis unchanged before one atomic batch. Wrote exactly224 planned string values. Native readback:224 values exact;7471 cell and metadata comparisons matched the intent,447 hyperlink targets exact;nine new blank Dataset cells take their native TEXT table-column number format. Existing values, formulas, links, validation, chips and layout preserved. Software A1:C181 (two prepared slots left empty), World Models E1:F22 and educational list E1:G489 unchanged; Datasets A1:AH47, Deployments A1:AU303, Other Robots A1:C96. Workbook modified2026-12-10T14:53:13.860Z. No credential, sharing or access change.",
+  "full_readback": "Fresh complete70-tab native export reconciled by native tab names and header identity. Strict workbook-plan readback:224 cells,0 differences,447 neighbours,0 unexpected changes; allowed live changes1 Humanoids valuation and591 Investment cells. All70 headers preserved. New Software/Other Robot natural keys unique under the importer. This verifies writing, not publication.",
+  "publication": null,
+  "remaining_evidence": [
+    "Galbot new unnamed hardware and WAM/Kitt version/product materials",
+    "Shanghai original authority notice and statistical scope",
+    "Mecka official domain/round/acquisition/ARR scope",
+    "Distinct primary PuduFM/PuduAgent product references before standalone Software identities",
+    "Other per-category evidence gaps retained separately in the private shared intake assessments"
+  ]
+}

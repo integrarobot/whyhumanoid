@@ -141,6 +141,7 @@ export const RULES = {
     return {
       date,
       statements,
+      notes: String(v ?? '').split('\n').slice(1).map((line) => line.trim()).filter((line) => line && !/^https?:\/\/\S+$/.test(line)),
       website: parts[2] ?? '',
       funding: /checked/i.test(funding) ? 'checked' : /pending/i.test(funding) ? 'pending' : 'unknown',
       specs: /reviewed/i.test(specs) ? 'reviewed' : /inherited/i.test(specs) ? 'inherited' : /not published/i.test(specs) ? 'unpublished' : 'unknown',

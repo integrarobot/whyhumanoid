@@ -48,6 +48,9 @@ Specifications from official product page; not independently tested
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 天工 Omni open small humanoid platform, x-humanoid.com accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
+- 2026-12-03 | Introduction-date review | 2026-08 | TianGong Robotics / X-Humanoid | TianGong Omni public debut at WRC 2026 | https://www.youtube.com/watch?v=T8fiUStWED0 | Scope: Issuer live release video published 19 August; month precision avoids treating upload or 20 August reporting as exact event date.
 - <https://www.x-humanoid.com/detail/omni.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>

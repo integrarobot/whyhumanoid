@@ -50,6 +50,8 @@ inherited mass/battery need a specification sheet
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Standard T1
+- 2026-11-19 | Added: Battery / charging | https://www.cs.utexas.edu/~AustinVilla/humanoid/assets/qualification\_materials/2026/Booster\_T1\_specification.pdf
+- 2026-12-03 | Introduction-date review | 2024-08 | Booster Robotics | T1 debut at World Robot Conference 2024 | https://www.booster.tech/about-us/?target=en | Scope: Maker timeline explicitly dates T1 debut to WRC2024.
 - <https://www.booster.tech/>
 - <https://docs.booster.tech/docs/product-manual/t1/getting-started/overview/>
 - <https://www.booster.tech/?target=en&utm_source=chatgpt.com>

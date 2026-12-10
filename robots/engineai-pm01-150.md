@@ -48,6 +48,9 @@ Max torque 164 N·m is peak. Speed is "hardware supported"
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: EngineAI PM01, 2026 Education and Navigation editions, en.engineai.com.cn/product-pm01 accessed 2026-11-19
+- 2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Release | https://en.engineai.com.cn/about-process.html
+- 2026-12-03 | Introduction-date review | 2024-12 | EngineAI | PM01 launch | https://www.newsfilecorp.com/release/235198 | Scope: Company-issued release plus Shenzhen government report: December 2024.
 - <https://en.engineai.com.cn/product-pm01>
 - <https://en.engineai.com.cn/>
 - <https://en.engineai.com.cn/about-process.html>

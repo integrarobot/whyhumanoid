@@ -52,6 +52,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: PsiBot V1 (灵初智能), psibot.ai product page accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.psibot.ai/
+- 2026-11-19 | Added: Stock, Investors, Rounds | https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%9020%E4%BA%BF%E8%9E%8D%E8%B5%84%EF%BC%8C%E8%8E%B7%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%B5%84%E6%9C%AC%E9%87%8D%E7%A3%85%E6%8A%95/ ; https://cn.technode.com/post/2026-08-28/psibot-lingchu-intelligence-funding/ ; http://stock.10jqka.com.cn/20261112/c681764726.shtml
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.psibot.ai/en/products/product\_psibot-v1/
 - <https://www.psibot.ai/en/products/product_psibot-v1/>
 - <https://www.psibot.ai/>
 - <https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%9020%E4%BA%BF%E8%9E%8D%E8%B5%84%EF%BC%8C%E8%8E%B7%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%B5%84%E6%9C%AC%E9%87%8D%E7%A3%85%E6%8A%95/>

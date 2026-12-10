@@ -35,6 +35,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-18
 - **Checks recorded**: Funding checked (Series A company release 2026-11-17; scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Genesis AI SAS / Eno
+- 2026-11-19 | Added: Careers | https://www.genesis.ai/
+- 2026-12-03 | Introduction-date review | 2026-06-16 | Genesis AI / PRNewswire | Eno public unveiling | https://www.prnewswire.com/news-releases/introducing-eno-genesis-ais-first-general-purpose-robot-is-challenging-traditional-humanoid-design-302801103.html | Scope: Issuer release explicitly says first general-purpose robot unveiled that day.
 - <https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html>
 - <https://www.genesis.ai/news/genesis-raises-dollar500m-series-a-to-fund-its-next-chapter>
 - <https://www.prnewswire.com/news-releases/genesis-ai-emerges-from-stealth-with-105m-to-build-universal-robotics-foundation-model-and-horizontal-platform-for-general-purpose-physical-ai-302495016.html>

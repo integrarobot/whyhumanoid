@@ -51,6 +51,7 @@ Compare the 1.5 kg extended-arm specification only with matching conditions. Pro
 - **Last checked**: 2026-12-01
 - **Checks recorded**: OEM product page, Core Functions and Parameters and Specifications. Capacities and runtime retain stated conditions; no deployment or certification inferred. Shared corporate links/stock classification inherited, not re-audited.
 - **Model identity**: UBTECH Walker X, OEM specifications checked 2026-12-01; distinct from Walker S, S1 and S2
+- 2026-12-03 | Introduction-date review | 2021-07 | UBTECH Robotics | Walker X public introduction | https://www.youtube.com/watch?v=4ZL3LgdKNbw | Scope: Issuer introduction footage dated 27 July 2021; year/month precision does not assert upload day was first event.
 - <https://www.ubtrobot.com/en/humanoid/products/walker-x>
 - <https://www.youtube.com/watch?v=4ZL3LgdKNbw>
 

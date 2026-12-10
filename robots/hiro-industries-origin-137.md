@@ -51,6 +51,8 @@ Pre-delivery: the deposit buys a queue place, not a delivered unit. Kitting and 
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending (YC W27 listed; terms not disclosed); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Origin (HIRO's first robot); reserve and home pages accessed 2026-11-19; no version number or full specification sheet published
+- 2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://hiroindustries.com/
+- 2026-12-03 | Pending-introduction follow-up | 2026-09-22 | HIRO Industries | Origin first public robot announcement by HIRO Industries | https://www.linkedin.com/posts/hiroindustries\_meet-origin-our-first-robot-a-new-beginning-activity-7507996384026062853-SonW | Scope: Official first-robot introduction; datePublished 2026-09-22T02:57:09.778Z read from the original LinkedIn JSON-LD. Development-stage stationary dual-arm platform; Spring 2027 delivery target is separate.
 - <https://hiroindustries.com/reserve/>
 - <https://hiroindustries.com/>
 - <https://www.ycombinator.com/companies/hiro-industries>

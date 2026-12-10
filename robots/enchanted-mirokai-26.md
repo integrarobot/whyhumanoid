@@ -51,6 +51,10 @@ Maker in judicial liquidation with continued activity after failing to close its
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Mirokai | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://enchanted.tools/
+- 2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/enchantedtools/ → https://www.linkedin.com/company/enchantedtools/ | formatting only (trailing space removed)
+- 2026-12-03 | Introduction-date review | 2022-11-29 | Enchanted Tools | Mirokai public reveal | https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS\_CP-reveal-FR-1.pdf#page=1 | Scope: Contemporaneous issuer release dated Paris 29 November 2022, archived by Business France.
+- 2026-12-09 | Updated: Price / availability, Buyer checks (judicial liquidation with continued activity; takeover offers until 2026-12-11; company statement as reported, court decision not reviewed) | https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/ ; https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer
 - <https://enchanted.tools/>
 - <https://www.linkedin.com/company/enchantedtools/>
 - <https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1>

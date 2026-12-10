@@ -51,6 +51,9 @@ Inherently stable design with power-off brakes (company). Payload not quantified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: MH3 third-generation humanoid, mirsee.com accessed 2026-11-19 (earlier MH2 2023, MH1 2021)
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.mirsee.com/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.mirsee.com/
+- 2026-12-03 | Introduction-date review | 2025 | Mirsee Robotics | MH3 public unveiling year | https://www.youtube.com/watch?v=n177Zja4E4o | Scope: Original maker video published 3 October 2025 explicitly says its recent Humanoids, AI, and Drinks event in Waterloo unveiled MH3. This binds the third-generation record to a public unveiling in 2025. Retain year only because the exact earlier event day is not stated
 - <https://www.mirsee.com/>
 - <https://www.youtube.com/watch?v=n177Zja4E4o>
 

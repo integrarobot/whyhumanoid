@@ -50,6 +50,7 @@ Specify generation when buying; 24/7 availability is not hours per battery
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: MenteeBot; public specifications (generation 3 attribution is not established)
+- 2026-12-03 | Introduction-date review | 2024-04-17 | Mentee Robotics / Business Wire | MenteeBot unveiling | https://www.streetinsider.com/Business%2BWire/Mentee%2BRobotics%2BUnveils%2BMenteeBot%3A%2BA%2BHumanoid%2BRobot%2BThat%2BIntegrates%2BAI%2BAcross%2BAll%2BOperational%2BLayers/23076451.html | Scope: Company-issued announcement, not later V3 or delivery estimate.
 - <https://www.sec.gov/Archives/edgar/data/1910139/000110465926047712/R19.htm>
 - <https://www.menteebot.com/bot/>
 - <https://www.streetinsider.com/Business%2BWire/Mentee%2BRobotics%2BUnveils%2BMenteeBot%3A%2BA%2BHumanoid%2BRobot%2BThat%2BIntegrates%2BAI%2BAcross%2BAll%2BOperational%2BLayers/23076451.html>

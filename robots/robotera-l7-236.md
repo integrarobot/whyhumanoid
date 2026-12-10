@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: L7; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025-07 | ROBOTERA | L7 public launch | https://www.tmxnewsfile.com/release/260326/ROBOTERA-Unveils-ROBOT-L7-A-FullSize-Bipedal-Humanoid-Robot-That-Dances-and-Works | Scope: Company-issued Newsfile release 28 July says recently launched; month precision, not report date as exact event day.
 - <https://www.robotera.com/en/robotics/L7.html>
 - <https://www.robotseuropa.com/eu-es/RobotEra-L7-Bipedal-Humanoid-Robot.htm>
 - <https://www.tmxnewsfile.com/release/260326/ROBOTERA-Unveils-ROBOT-L7-A-FullSize-Bipedal-Humanoid-Robot-That-Dances-and-Works>
