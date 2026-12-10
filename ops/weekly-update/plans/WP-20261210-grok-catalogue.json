@@ -1,0 +1,1171 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261210-grok-catalogue",
+  "created_at": "2026-12-10T06:04:46Z",
+  "created_by": "Codex",
+  "note": "Assessment of eight recovered Grok proposals against current master. Source-announcement identities below are not sent email editions. Preserve older Noble hardware separately; new model technical performance remains Pending_Audit. No claimed upgrade to verification grade.",
+  "basis": {
+    "workbook_modified_time": "2026-12-09T20:06:40.600Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-11-30:china-export-controls",
+      "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_ab666c4987634b348266a49ced981fc8.html",
+      "title": "China legged-robot export controls",
+      "published": "2026-11-30",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-30:embo-cortex",
+      "url": "https://embo.com/cortex",
+      "title": "Embo Cortex physical-control announcement",
+      "published": "2026-11-30",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-03:sunday-memo-beta",
+      "url": "https://www.sunday.ai/blog/beta",
+      "title": "Sunday Memo beta",
+      "published": "2026-12-03",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-04:amazon-far1",
+      "url": "https://far.amazon/blog/far-1-base/",
+      "title": "Amazon FAR-1",
+      "published": "2026-12-04",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-04:geekplus-gino1",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-04/doc-inkayqiq8710094.shtml",
+      "title": "Geekplus Gino 1 batch shipments",
+      "published": "2026-12-04",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:chengdu-honghu2",
+      "url": "https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html",
+      "title": "Honghu II introduction",
+      "published": "2026-12-07",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-08:bigwave-samsungheavy",
+      "url": "https://en.edaily.co.kr/news/eda202612085112/",
+      "title": "Bigwave Samsung Heavy development programme",
+      "published": "2026-12-08",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:noble-moby",
+      "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+      "title": "Noble Machines Moby preorders",
+      "published": "2026-12-09",
+      "section": "Source announcement reviewed from Grok proposal; not an email edition",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "china-export-controls",
+      "edition_id": "source:2026-11-30:china-export-controls",
+      "order": 1,
+      "title": "China legged-robot export controls",
+      "link": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_ab666c4987634b348266a49ced981fc8.html",
+      "new_information": "China legged-robot export controls; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "out_of_scope",
+      "ops": [],
+      "reason": "Verified policy context, not a product capability or a deployment. No model-specific export classification is inferred. Prepare a sourced public Wiki guide through its existing content contract; no native catalogue row is invented."
+    },
+    {
+      "item_id": "embo-cortex",
+      "edition_id": "source:2026-11-30:embo-cortex",
+      "order": 1,
+      "title": "Embo Cortex physical-control announcement",
+      "link": "https://embo.com/cortex",
+      "new_information": "Embo Cortex physical-control announcement; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "sunday-memo-beta",
+      "edition_id": "source:2026-12-03:sunday-memo-beta",
+      "order": 1,
+      "title": "Sunday Memo beta",
+      "link": "https://www.sunday.ai/blog/beta",
+      "new_information": "Sunday Memo beta; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "amazon-far1",
+      "edition_id": "source:2026-12-04:amazon-far1",
+      "order": 1,
+      "title": "Amazon FAR-1",
+      "link": "https://far.amazon/blog/far-1-base/",
+      "new_information": "Amazon FAR-1; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "geekplus-gino1",
+      "edition_id": "source:2026-12-04:geekplus-gino1",
+      "order": 1,
+      "title": "Geekplus Gino 1 batch shipments",
+      "link": "https://finance.sina.com.cn/jjxw/2026-12-04/doc-inkayqiq8710094.shtml",
+      "new_information": "Geekplus Gino 1 batch shipments; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Humanoids row216 availability and official December9 issuer source already published in PR708; customers/sites/units remain undisclosed. No new deployment row."
+    },
+    {
+      "item_id": "chengdu-honghu2",
+      "edition_id": "source:2026-12-07:chengdu-honghu2",
+      "order": 1,
+      "title": "Honghu II introduction",
+      "link": "https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html",
+      "new_information": "Honghu II introduction; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": false,
+        "where": "No matching model/company in current Humanoids master; add one identity, no invented customer deployments."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "bigwave-samsungheavy",
+      "edition_id": "source:2026-12-08:bigwave-samsungheavy",
+      "order": 1,
+      "title": "Bigwave Samsung Heavy development programme",
+      "link": "https://en.edaily.co.kr/news/eda202612085112/",
+      "new_information": "Bigwave Samsung Heavy development programme; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Current master and main reviewed; see operations and assessment."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "noble-moby",
+      "edition_id": "source:2026-12-09:noble-moby",
+      "order": 1,
+      "title": "Noble Machines Moby preorders",
+      "link": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+      "new_information": "Noble Machines Moby preorders; independently reviewed on 2026-12-10 against current source and catalogue.",
+      "entity": {
+        "exists": true,
+        "where": "Earlier unnamed Noble platform row109 retained; new-generation Moby gets its own model row261."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "noble-moby",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 109,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Lab",
+          "value": "Noble Machines"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "Not verified",
+          "proposed": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)"
+        },
+        {
+          "column": "M",
+          "header": "Rounds",
+          "expected_previous": "Not verified",
+          "proposed": "New investment announced 2026-12-09; round size, stage and valuation not disclosed"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/",
+          "proposed": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/\n2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines / Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://news.panasonic.com/global/press/en261209-2",
+          "publisher": "Panasonic",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "noble-moby",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Noble Machines"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "Moby"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://www.noblemachines.ai/"
+        },
+        {
+          "column": "D",
+          "header": "X",
+          "expected_previous": "",
+          "proposed": "https://x.com/NobleMachines"
+        },
+        {
+          "column": "E",
+          "header": "Linkedin",
+          "expected_previous": "",
+          "proposed": "https://www.linkedin.com/company/noble-machines/"
+        },
+        {
+          "column": "F",
+          "header": "Youtube",
+          "expected_previous": "",
+          "proposed": "https://www.youtube.com/@noble-machines"
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "USA"
+        },
+        {
+          "column": "H",
+          "header": "Careers",
+          "expected_previous": "",
+          "proposed": "https://www.noblemachines.ai/company#jobs"
+        },
+        {
+          "column": "I",
+          "header": "B2B Client",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "J",
+          "header": "Stock",
+          "expected_previous": "",
+          "proposed": "Private"
+        },
+        {
+          "column": "K",
+          "header": "Valuation",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "",
+          "proposed": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)"
+        },
+        {
+          "column": "M",
+          "header": "Rounds",
+          "expected_previous": "",
+          "proposed": "New investment announced 2026-12-09; round size, stage and valuation not disclosed"
+        },
+        {
+          "column": "N",
+          "header": "Release",
+          "expected_previous": "",
+          "proposed": "2026-12-09 (next-generation Moby announcement); public debut planned at CES 2027, January 6-9"
+        },
+        {
+          "column": "O",
+          "header": "Height (cm)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "P",
+          "header": "Weight (kg)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "Q",
+          "header": "Walk (km/h)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "R",
+          "header": "Run (km/h)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "Payload/carry (kg)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "T",
+          "header": "Power (hours)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "",
+          "proposed": "Manufacturer describes APIs for whole-body control, learned skills and mission orchestration; access to learned data/skills"
+        },
+        {
+          "column": "V",
+          "header": "Voice",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "W",
+          "header": "Clothed?",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "Moby; next generation announced 2026-12-09. Earlier unnamed Noble platform kept separately; no inherited technical specifications"
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Industrial general-purpose humanoid robot; manufacturer describes indoor and outdoor construction, logistics and manufacturing work"
+        },
+        {
+          "column": "Z",
+          "header": "DoF / grippers",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AA",
+          "header": "Sensors / compute",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AB",
+          "header": "Battery / charging",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. Price not disclosed in the release; no delivery established"
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "Manufacturer describes learning by demonstration and retasking; task success, required supervision and customer-operation results not established by the release"
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines / Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://news.panasonic.com/global/press/en261209-2",
+          "publisher": "Panasonic",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "chengdu-honghu2",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 262,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Honghu II"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Chengdu Humanoid Robot Innovation Center"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "Honghu II"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://www.ruidiculous.com/"
+        },
+        {
+          "column": "D",
+          "header": "X",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "E",
+          "header": "Linkedin",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "F",
+          "header": "Youtube",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "China"
+        },
+        {
+          "column": "H",
+          "header": "Careers",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "I",
+          "header": "B2B Client",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "J",
+          "header": "Stock",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "K",
+          "header": "Valuation",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "M",
+          "header": "Rounds",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "N",
+          "header": "Release",
+          "expected_previous": "",
+          "proposed": "Announced by 2026-12-07 (dated press report; exact unveiling date not established)"
+        },
+        {
+          "column": "O",
+          "header": "Height (cm)",
+          "expected_previous": "",
+          "proposed": "205"
+        },
+        {
+          "column": "P",
+          "header": "Weight (kg)",
+          "expected_previous": "",
+          "proposed": "100"
+        },
+        {
+          "column": "Q",
+          "header": "Walk (km/h)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "R",
+          "header": "Run (km/h)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "Payload/carry (kg)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "T",
+          "header": "Power (hours)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "",
+          "proposed": "MRHD-2M whole-body motion control and in-house perception/planning software, according to center statements relayed by Red Star News"
+        },
+        {
+          "column": "V",
+          "header": "Voice",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "W",
+          "header": "Clothed?",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "Honghu II (鸿鹄贰号); industrial/engineering version introduced in December 2026 reporting. Source review only; not independently audited"
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Full-size bipedal humanoid for industrial and engineering applications, according to the cited report"
+        },
+        {
+          "column": "Z",
+          "header": "DoF / grippers",
+          "expected_previous": "",
+          "proposed": "74 degrees of freedom claimed by the center, relayed by Red Star News; joint/hand breakdown not published in the reviewed source"
+        },
+        {
+          "column": "AA",
+          "header": "Sensors / compute",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AB",
+          "header": "Battery / charging",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Launch reported; price, order terms, customer deliveries and commercial availability not disclosed in the reviewed source"
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "The center claims autonomous perception, planning and execution; independent protocol, interventions and task reliability not established"
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "Height and mass are center-reported. The report also relays a >50 kg generic payload claim without arm configuration, duty cycle or thermal/test conditions, so no comparable numeric payload is assigned. PowerChina/Shudao cooperation describes future engineering use, not a confirmed installation. No world-record ranking adopted"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-10 | Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source. | https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html ; https://sichuan.scol.com.cn/ggxw/202612/83369959.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html",
+          "publisher": "Red Star News",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "sunday-memo-beta",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 122,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Memo"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "Learning models and Skill Capture Glove data collection",
+          "proposed": "ACT-2 model for the Fall 2026 household beta; Skill Capture Glove demonstrations; company describes OTA updates"
+        },
+        {
+          "column": "V",
+          "header": "Voice",
+          "expected_previous": "",
+          "proposed": "Voice commands, physical buttons and companion app, according to Sunday beta report"
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "Beta planned late 2026; general sales later; no final price",
+          "proposed": "Founding Family beta operating in 20 homes, according to Sunday (2026-12-03); applications open; general retail availability and final price not established"
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "Autonomy without in-home teleoperation, according to company; reliability improving",
+          "proposed": "Sunday reports 99.8% of laundry TASK TIME without teleoperator control across 1,860 garments and 121 missions over several weeks in 20 beta homes; remaining 0.2% involved interventions averaging <3 minutes. Single ACT-2 model, no home-specific post-training at deployment. Manufacturer report, not independent task-success measurement"
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "~USD 20,000 prototype cost is not retail price; 7 ft reach is not body height",
+          "proposed": "Beta participation is not general retail or routine commercial operation. The time share is not task-success rate or full-fleet uptime; total task-hours, intervention count, household locations and full inclusion rules remain undisclosed. The 4,400 pre-beta evaluation hours are a separate cohort"
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.sunday.ai/blog/series-b\nhttps://www.sunday.ai/\n2026-11-19 | Added: Careers | https://www.sunday.ai/\n2026-12-03 | Introduction-date review | 2025-11-19 | Sunday | Memo public introduction | https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html | Scope: Issuer emerges from stealth and introduces Memo; late 2026 beta is separate.",
+          "proposed": "2026-10-29 | Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.sunday.ai/blog/series-b\nhttps://www.sunday.ai/\n2026-11-19 | Added: Careers | https://www.sunday.ai/\n2026-12-03 | Introduction-date review | 2025-11-19 | Sunday | Memo public introduction | https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html | Scope: Issuer emerges from stealth and introduces Memo; late 2026 beta is separate.\n2026-12-10 | Updated beta availability, controls and autonomy denominator from dated manufacturer report; existing aggregate beta-programme evidence retained without duplicate rows. | https://www.sunday.ai/blog/beta"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sunday.ai/blog/beta",
+          "publisher": "Sunday Robotics",
+          "published": "2026-12-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "amazon-far1",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 92,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "FAR-1 (Amazon FAR)"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08).",
+          "proposed": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08). Primary FAR post (2026-12-04) additionally reports deployment to about 500 Amazon Robotics production robots and plans an order-of-magnitude increase in 2027. These are Amazon claims, with no robot model/site breakdown; do not infer humanoids, a new installed-robot count, external availability or achieved 2027 expansion."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://far.amazon/blog/far-1-base/",
+          "publisher": "Amazon FAR",
+          "published": "2026-12-04",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "embo-cortex",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 93,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Cortex (Embo)"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated.",
+          "proposed": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated. Separate November 30 announcement (https://embo.com/cortex) describes real humanoids in the company physical test environment, 40+ skills and cloud motor-control inference at 30 Hz; these are company-run demonstrations, not customer deployments or the December 7 generated dream video."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://embo.com/cortex",
+          "publisher": "Embo",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "bigwave-samsungheavy",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 301,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "f26cac72dfb39db617159eeafd269c2dbc1f85152a36cc09a7cf15f4f1204f5c"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01a9695acad9fae35e63e2e69c94686465b020a03b2008f118711e4b931887ac"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e3ff8722146aedf5009519a0e9b152b5a5c50d24e4e9830b721dff6838da16b"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04827547ebb24a84d62d65151970b51902e518e28b060714ffc9cc8380b929d4"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb55e8c313b6c5a9f8ea2a5b5a0bf3a6c593710964c41b8a30a3fa0a8eab3431"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30a682998f4aed41a1cd189729090ecc6336208f0518ff201e726dd7ad452560"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "690a9521fd574ca11ee21f8041552289a7d1e0de1c13b320514b1140773cebb0"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "487e5edf3074442b28f7b542cb759a80ffb098d81295d8ab123be8a258afbe75"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eebfbd388f6ec2bac6109bc946c87da149a45f686ea8f25e83cb479d07d7a915"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "538f7818f41bb4ba777e6a3d5febc5fe790921868f3b253130d3726b39ffb74a"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58dae944b95be697b8a54f1c98cfb96a32ccd04bfb0be1ca9a40d3a6af783015"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "372154727c6518dcd09bd5e26c25ccf9d21771d466c952141c507fc404899700"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3e4079fe739f887104bcc98e8063bf31383eb31a0dc592ab2fc57b75b56153a"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a473826f32dcb13ff65a9ee497ee4a79bc09a8bf81b264df5383f2f30412b0c2"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "330f99880a342594d390b352500c81a1d47edc9bc962ea79992b8201f3301469"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dbf0012ff91eddd9bbf625d400df057371bfa08d2264d92b10c45bfc2b990007"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "441debd104ed72fc74dca88dcaafeeed62cd964970ac9c888495e9beb6aeefa3"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e8c1bb8d5326e58901c88d358120da332f52a19f0e3e42131cf8df2748366c4"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50710e0e793f916e65a5803ed33d5fcc2b01970e5195086adc4c41df7a7562c2"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "febf714df20820d52d404c82bb35818a0431baf82794f8af6dba723bbdb3bb5d"
+        },
+        {
+          "column": "T",
+          "header": "observed_end",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "604163ea81f46ab2fd774b12c651e85067e811c4c3d76ef9f0daa51d34ac4418"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "46d76a3779f8bd740ea1f65eb8a633eeeb1b60d77c068b88426afd8de83d198b"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "267a008bff2e1928299dce83a4e5fa1d8cf40a6a392013a58cb94f88ac80aa71"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a377d7777f9a80219d03571c7099259610143f948a5c592ca397ed3423b54638"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "549ac65ab8cbd32d7dcbe4267b11f862b64224880fdf32dac5f4c08370bf0f96"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4fadd6fd3fee3243bc764797a1c79b71a2f66041e28d339abeeef2a9ba02e42d"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e688ff7bc88ec24e802ca6c7b9e86aa197a0285e6ed370b6619b9089e18b373"
+        },
+        {
+          "column": "AA",
+          "header": "metric_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "90778d52baec47c9c207854217208e1722d44bef436fff8414fbce335712c49e"
+        },
+        {
+          "column": "AB",
+          "header": "metric_operator",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bec7f77b60173d89b289da4a212f9763f9b5a67200b44995f18f178680c78717"
+        },
+        {
+          "column": "AC",
+          "header": "metric_value",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5841a95f282920a91d4274bc3bf035f1ba93d6b3f7d5e9c5429db5f41a22a26"
+        },
+        {
+          "column": "AD",
+          "header": "metric_unit",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ca64bbb30bc5099e940374775aeba6c77d8ac013a90181d54ca782b807cc45d"
+        },
+        {
+          "column": "AE",
+          "header": "metric_period",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "632d3972de55bb384165ac65c813768584509656eff66b4e7c310699e98a0bb0"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "039e8c6a81850b2e740c7acabaff34a09d28bba72ba4ab39760be4dba3e335b5"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6ec28c6adc0293b09e3468094e14423f24e82d16d55c7ecf6cfe0c687f75caa"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "17df6da5d1f6d7730f3963357063f4d23476b1d819019502d4af7f9079572eef"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc54687f34eddde036fd116e4aa33c20694060b9c4c86f5c763438e189759027"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7158231c7eaa1fe491e2ba7e5973e4f3509c6a26bf1766f2a66b0e176e01be7"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c582fabf0d9a08301b8e8792d7392975f79f9e1a2226eac3a848acc7647552b9"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c65d93b8111453ee3ba1e0c2db37140df43f9245d4b9aba89f243e36ed9339f4"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd2c66ef9e1318b3cd886b5c7a5157722780306d57fd650e1392d250bda7adf1"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04e8cb5595d25431298430b6a63f77fd63de471b7572525a0535ddc66023601c"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "713e6fc5ecbe042b7ab2a61b7548607010772c79fe325a0ac574492b8bf23204"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "529725733a2bbbfb1f541e9f253ae053891d5ddc6950d25f296ef370ffe84ea6"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "480357e599ccf6de1b42577a6c0626180548bac23ca9aec8d45ddbfc9e2d5729"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed703fb5af93bcefb5e5b22ca4e202579b715cc0eec1e6572b9fa66c48952ab9"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "64e82da838f85a7b63ef38a65d062488c20826885ea0cc6699cd00f680cd6f6e"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ea32d4f5d9eb5e363a5766cc77d471ff2e9d45a4db49041fee1b87cca81d3fb"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ab9daaeda7f37b8a4196191061d988924ed2b6e9c5b3ff0d43b4dcc2a2dd62f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.edaily.co.kr/news/eda202612085112/",
+          "publisher": "Edaily",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private writer payload retained outside repository",
+    "cells": 47,
+    "sha256": "ca6890a40cf82448e270c5c7307b5fa770ecc358a6ed8cd22f4c0b11d3f41cd6"
+  }
+}
