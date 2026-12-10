@@ -50,6 +50,9 @@ Spec table is image-only; specs not verified. Tien Kung 2.0 treated as earlier e
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 具身天工 3.0 Tien Kung 3.0, x-humanoid.com accessed 2026-11-19 (Beijing Humanoid Robot Innovation Center)
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
+- 2026-12-03 | Introduction-date review | 2026-02-10 | Beijing government | Embodied Tien Kung 3.0 launch | https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202602/t20260212\_4511437.html | Scope: Official government account explicitly dates model launch to 10 February 2026.
 - <https://www.x-humanoid.com/detail/jstg.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>

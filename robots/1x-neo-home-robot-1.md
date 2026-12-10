@@ -56,6 +56,8 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: NEO Home Robot; current specifications accessed 2026-10-29
+- 2026-11-19 | Added: LinkedIn, Careers | https://www.linkedin.com/company/1x-technologies/posts/ ; https://www.1x.tech/
+- 2026-12-03 | Introduction-date review | 2025-10-28 | 1X | NEO Home Robot public introduction | https://www.1x.tech/discover/neo-home-robot | Scope: Current Home Robot generation, not NEO Beta (2024), NEO Gamma or 2026 deliveries.
 - <https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding>
 - <https://www.1x.tech/neo>
 - <https://www.linkedin.com/company/1x-technologies/posts/>

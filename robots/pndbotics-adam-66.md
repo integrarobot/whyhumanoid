@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Adam | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Investors, Rounds | http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html
+- 2026-12-03 | Introduction-date review | 2024 | PNDbotics | Adam public introduction | https://www.youtube.com/watch?v=Nmyymmd7bgE | Scope: Official hardware presentation dated September 2024 identifies its March 2024 paper. June 2023 hardware design is not treated as public unveiling.
 - <https://www.pndbotics.com/>
 - <http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html>
 - <https://www.youtube.com/watch?v=Nmyymmd7bgE>

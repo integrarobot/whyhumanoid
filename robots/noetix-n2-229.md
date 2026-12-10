@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: N2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025-03 | NOETIX Robotics | N2 public introduction | https://www.youtube.com/watch?v=93ePyuyuJrU | Scope: Official model launch video dated 14 March 2025; distinct from prior Dora.
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-Athlete-N2-Universal-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-N2-EDU-Athlete-Humanoid-Robot.htm>

@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: H2 Plus; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-06-01 | Unitree Robotics | H2 Plus public announcement | https://www.prnewswire.com/news-releases/unitree-announces-h2-plus-an-nvidia-isaac-gr00t-reference-humanoid-robot-for-academic-research-302786748.html | Scope: Issuer introduction release 1 June 2026; commercial availability planned later, distinct from H2 base model.
 - <https://www.unitree.com/H2plus/>
 - <https://www.robotseuropa.com/eu-es/Unitree-H2-PLUS-SMART.htm>
 - <https://www.robotseuropa.com/eu-es/Unitree-H2-PLUS-Standard.htm>

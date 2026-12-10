@@ -42,6 +42,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Onero H1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: X, YouTube | https://eu.switch-bot.com/
+- 2026-12-03 | Introduction-date review | 2026-01 | SwitchBot / PRNewswire | Onero H1 public introduction at CES 2026 | https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html | Scope: Issuer announcement dated 4 January 2026; month precision for public show introduction.
 - <https://eu.switch-bot.com/>
 - <https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html>
 

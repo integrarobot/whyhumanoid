@@ -56,6 +56,7 @@ Training and testing at an ASUS group EMS station, not production. 99.5% within 
 - **Last checked**: 2026-11-18
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes); Listing checked (ASUS investor profile)
 - **Model identity**: Gallop, ASUS's first humanoid (Humanoid Robotics BU, Physical AI Solutions Business Group); no version or specification sheet published
+- 2026-12-03 | Introduction-date review | 2026 | ASUS | Gallop public prototype introduction | https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot/ | Scope: Manufacturer identifies recent CNBC introduction and explains current prototype. Planned 2027 pilots and 2028 market availability do not prevent dating public presentation in 2026.
 - <https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot>
 - <https://www.asus.com/EVENT/Investor/about_profile>
 - <https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot/>

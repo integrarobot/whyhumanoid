@@ -48,6 +48,9 @@ Configuration-dependent: confirm arm and hand option
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL KANGAROO, pal-robotics.com/robot/kangaroo accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://pal-robotics.com/
+- 2026-11-19 | Added: Release | https://pal-robotics.com/timeline/
+- 2026-12-03 | Introduction-date review | 2021 | PAL Robotics | Kangaroo launch | https://pal-robotics.com/timeline/ | Scope: Manufacturer timeline, distinct from 2025 sales configuration.
 - <https://pal-robotics.com/robot/kangaroo/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/timeline/>

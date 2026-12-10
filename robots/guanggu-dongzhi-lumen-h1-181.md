@@ -49,6 +49,9 @@ Lumen S1 not reviewed
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Lumen H1 (光子家族) general-purpose service humanoid, hecbot.cn product page accessed 2026-11-19 (光谷东智)
+- 2026-11-19 | Added: Careers | https://www.hecbot.cn/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.hecbot.cn/product.html?type=22
+- 2026-12-03 | Pending-introduction follow-up | 2025 | Hubei Daily; direct retrospective statement by the manufacturer deputy general manager | Lumen H1 first public launch at the third China International Supply Chain Expo | https://news.hubeidaily.net/pc/c\_5545463.html | Scope: 23 May 2026 report explicitly identifies the third expo as 2025 and quotes the maker that it launched its first Lumen H1 there. Keep year precision and do not substitute the 2026 Lumen S1 launch.
 - <https://www.hecbot.cn/product.html?type=22>
 - <https://www.hecbot.cn/>
 - <https://news.hubeidaily.net/pc/c_5545463.html>

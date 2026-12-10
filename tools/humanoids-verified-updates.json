@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-10T08:38:31.015Z",
-    "import_run": "workbook export of 2026-12-10T08:38:31.015Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-10T14:53:13.860Z",
+    "import_run": "workbook export of 2026-12-10T14:53:13.860Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -2259,7 +2259,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,379,591,597,160.00"
+      "value": "1,423,150,990,320.00"
     },
     {
       "id": 86,
@@ -4046,7 +4046,7 @@
         "Youtube": "https://www.youtube.com/channel/UCuKcqTxz_fe1PbrsIAQXr5A",
         "Country": "China",
         "Careers": "Not found",
-        "B2B Client": "Not disclosed",
+        "B2B Client": "Lingyi iTech: Xinmin Evening News via Sina reports Genie G2 loading/unloading AOI trays after one week of customer-led installation and several days of operation. Exact site, robot counts, throughput, success and interventions not disclosed; no independently verified customer outcome.",
         "Stock": "Private",
         "Valuation": null,
         "Investors": null,
@@ -4069,7 +4069,7 @@
         "Price / availability": "Price not disclosed (contact sales)",
         "Autonomy / supervision": "Not quantified",
         "Buyer checks": "Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF and runtime not in page text: verify before use",
-        "Sources / checked": "2026-11-19 | Identity reviewed; specifications not transcribed | Website captured\nhttps://www.agibot.com/products/G2\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html\n2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation."
+        "Sources / checked": "2026-11-19 | Identity reviewed; specifications not transcribed | Website captured\nhttps://www.agibot.com/products/G2\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html\n2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation.\n2026-12-10 | Reported customer AOI tray handling | Xinmin Evening News via Sina | https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml | Customer-led setup and subsequent days of operation are attributed to the report"
       }
     },
     {
@@ -4400,7 +4400,7 @@
         "Run (km/h)": "Not disclosed",
         "Payload/carry (kg)": "20 total / 10 single-arm (test environment)",
         "Power (hours)": "Not disclosed",
-        "Software": "Not disclosed",
+        "Software": "Not disclosed December 10 GITEX release names PuduFM and PuduAgent for the upgraded D9; no version-specific numerical specifications or independent performance supplied.",
         "Voice": "Stereo speaker",
         "Clothed?": "No",
         "Model checked": "PUDU D9 full-size bipedal humanoid, pudurobotics.com/en/products/d9 accessed 2026-11-19",
@@ -4411,7 +4411,7 @@
         "Price / availability": "Price not disclosed (request a demo)",
         "Autonomy / supervision": "Not quantified",
         "Buyer checks": "Payload is test-environment figure. Pudu notes some features are not yet available and shipped version may differ",
-        "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.pudurobotics.com/en/products/d9\n2026-11-19 | Added: YouTube | https://www.pudurobotics.com/\n2026-12-03 | Introduction-date review | 2024-12-19 | Pudu Robotics | D9 unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html | Scope: Company-issued full-size model introduction; not D7 or later commercial deployments."
+        "Sources / checked": "2026-11-19 | Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.pudurobotics.com/en/products/d9\n2026-11-19 | Added: YouTube | https://www.pudurobotics.com/\n2026-12-03 | Introduction-date review | 2024-12-19 | Pudu Robotics | D9 unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html | Scope: Company-issued full-size model introduction; not D7 or later commercial deployments.\n2026-12-10 | Upgraded D9 international exhibit at GITEX | Pudu Robotics / PRNewswire | https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html | Smart Mall trade-show demonstration; existing numeric specifications are not verified for this upgraded revision. No price, customer deployment or measured outcome supplied."
       }
     },
     {

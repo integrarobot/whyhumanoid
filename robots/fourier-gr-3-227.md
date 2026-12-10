@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: GR-3; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025-08-06 | Fourier | GR-3 unveiling | https://www.prnewswire.com/news-releases/meet-gr-3-beyond-function-designed-to-care-fourier-to-unveil-its-first-care-centric-humanoid-302523202.html | Scope: Company-issued release explicitly unveils GR-3 on 6 August 2025.
 - <https://fftai.com/pdf/en/Fourier_GR-3_Product_Brochure_202610.pdf>
 - <https://www.robotseuropa.com/eu-es/Fourier-GR-3-Care-Bot-Humanoid-Robot.htm>
 - <https://www.prnewswire.com/news-releases/meet-gr-3-beyond-function-designed-to-care-fourier-to-unveil-its-first-care-centric-humanoid-302523202.html>

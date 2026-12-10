@@ -52,6 +52,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: TALOS; research platform
+- 2026-11-19 | Added: Careers | https://pal-robotics.com/
+- 2026-11-19 | Corrected: X https://x.com/PALRobotics? → https://x.com/PALRobotics | formatting only (trailing "?" removed)
+- 2026-12-03 | Introduction-date review | 2017 | PAL Robotics | TALOS introduction | https://pal-robotics.com/timeline/ | Scope: Manufacturer chronology explicitly dates TALOS introduction to 2017.
 - <https://pal-robotics.com/robot/talos/>
 - <https://pal-robotics.com/robots/>
 - <https://pal-robotics.com/>

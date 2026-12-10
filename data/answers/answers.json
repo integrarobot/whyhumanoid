@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-9cedaf9608ea",
+ "snapshot_id": "answers-03c51fe23706",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,20 +2108,20 @@
     }
    ],
    "counts": {
-    "cases_total": 173,
-    "records_total": 300,
-    "customer_records_all": 74,
-    "customer_cases_all": 57,
-    "humanoid_cases": 33,
-    "humanoid_cases_exact": 18,
+    "cases_total": 174,
+    "records_total": 302,
+    "customer_records_all": 75,
+    "customer_cases_all": 58,
+    "humanoid_cases": 34,
+    "humanoid_cases_exact": 19,
     "humanoid_cases_family": 15,
-    "humanoid_customer_records": 42,
-    "humanoid_records_publisher_is_org": 27,
+    "humanoid_customer_records": 43,
+    "humanoid_records_publisher_is_org": 28,
     "unresolved_cases": 24,
     "unresolved_records": 32,
     "humanoid_status": {
      "op": 5,
-     "pilot": 18,
+     "pilot": 19,
      "ann": 8,
      "unc": 2
     },
@@ -4598,6 +4598,79 @@
       ]
      ],
      "latest_customer_date": "2023-10-18"
+    },
+    {
+     "id": "dep_ubtech_cruzr_s2_loxxess_bor_2026",
+     "path": "/deployments/ubtech-cruzr-s2-loxxess-bor-2026/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "LOXXESS",
+       "role": "customer_operator",
+       "path": "/companies/loxxess/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-12-08",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-08",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 245,
+       "name": "Cruzr S2 by Ubtech",
+       "path": "/humanoids/ubtech-cruzr-s2-245/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "UBTECH",
+       "model": "Cruzr S2",
+       "version": "Not disclosed",
+       "text": "UBTECH Cruzr S2",
+       "catalogue_reference": {
+        "id": 245,
+        "name": "Cruzr S2 by Ubtech",
+        "path": "/humanoids/ubtech-cruzr-s2-245/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ubtech_loxxess_bor_002",
+       "publisher": "LOXXESS",
+       "title": "LOXXESS: humanoid robotics pilot for palletizing at Bor",
+       "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+       "date": null,
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "LOXXESS",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": null
     }
    ],
    "unresolved": [
@@ -6160,9 +6233,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "33 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 18 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 18 pilot or trial, 8 announced, 2 unconfirmed. Another 24 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 24 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 300 public Deployments records in 173 cases (one case per deployment id). 74 records in 57 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 302 public Deployments records in 174 cases (one case per deployment id). 75 records in 58 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

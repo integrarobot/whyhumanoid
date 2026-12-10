@@ -48,6 +48,9 @@ Social/research robot, not for manipulation-heavy tasks
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL ARI social and collaborative robot, pal-robotics.com/robot/ari accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://pal-robotics.com/
+- 2026-11-19 | Added: Release | https://pal-robotics.com/timeline/
+- 2026-12-03 | Introduction-date review | 2019 | PAL Robotics | ARI unveiling | https://pal-robotics.com/blog/creation-customisable-social-robot-ari/ | Scope: Manufacturer explicitly states introduction in 2019.
 - <https://pal-robotics.com/robot/ari/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/timeline/>

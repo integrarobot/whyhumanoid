@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: E1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | Noetix Robotics | E1 product introduction | https://web.noetixrobotics.com/docs/通用人形机器人/E1%20人形机器人交付文档/ | Scope: Manufacturer manual explicitly states E1 was introduced in 2025.
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-EDU-Embodied-Intelligence-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-Embodied-Intelligence-Humanoid-Robot.htm>

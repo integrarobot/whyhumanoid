@@ -141,6 +141,7 @@ export const RULES = {
     return {
       date,
       statements,
+      notes: String(v ?? '').split('\n').slice(1).map((line) => line.trim()).filter((line) => line && !/^https?:\/\/\S+$/.test(line)),
       website: parts[2] ?? '',
       funding: /checked/i.test(funding) ? 'checked' : /pending/i.test(funding) ? 'pending' : 'unknown',
       specs: /reviewed/i.test(specs) ? 'reviewed' : /inherited/i.test(specs) ? 'inherited' : /not published/i.test(specs) ? 'unpublished' : 'unknown',
@@ -167,7 +168,8 @@ export function buildData(exported, overrides, access) {
         }
         // A reviewed label quotes its evidence: the excerpt must still be in the record (PokeBot: "Wheeled", 25 Nov 2026).
         if (pinned.excerpt && !String(record[field] ?? '').includes(pinned.excerpt)) throw new Error(`Override of record ${record.id} facet ${facet}: "${field}" no longer contains "${pinned.excerpt}"`);
-        model[facet] = pinned.value;
+        // A reviewed legacy check label must not suppress the source field's appended scope notes.
+        model[facet] = facet === 'chk' ? { ...pinned.value, notes: RULES.chk(record[field]).notes } : pinned.value;
       } else model[facet] = RULES[facet](record[field]);
     }
     model.f = fields.map((f) => record[f] ?? '');

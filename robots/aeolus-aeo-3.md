@@ -44,6 +44,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: aeo | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Platform / mobility, Price / availability, Autonomy / supervision | https://aeolusbot.com/
+- 2026-11-19 | Corrected: Release Not disclosed → 2023-01 (aeo dual-arm humanoid debut at CES 2023, per Robotics 24/7 linked on co | https://aeolusbot.com/
+- 2026-12-03 | Introduction-date review | 2023-01 | Security Systems News | aeo dual-arm introduction at CES 2023 | https://www.securitysystemsnews.com/article/aeolus-debuts-humanoid-robot-at-ces | Scope: Contemporaneous event reporting; not Aeolus's earlier CES prototype.
 - <https://aeolusbot.com/>
 - <https://www.securitysystemsnews.com/article/aeolus-debuts-humanoid-robot-at-ces>
 

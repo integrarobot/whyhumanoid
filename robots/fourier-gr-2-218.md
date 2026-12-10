@@ -51,6 +51,7 @@ Confirm hand variant, hardware/software revision and supplied compute. Approx. 3
 - **Last checked**: 2026-12-01
 - **Checks recorded**: OEM GR-2 introduction: product composition, computer performance and core parameter table. Older brochure URL now returns HTML and is not used as a live PDF specification. Launch release issued by Fourier; not independent validation. Shared corporate links/classification inherited, not re-audited.
 - **Model identity**: Fourier GR-2, OEM documentation checked 2026-12-01; standard 6-DoF hands versus optional 12-DoF hands; not GR-1
+- 2026-12-03 | Introduction-date review | 2024-09 | Fourier | GR-2 public unveiling | https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html | Scope: Company-issued September 2024 release; month precision avoids treating international press publication day as exact first local reveal.
 - <https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/>
 - <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262432.html>
 - <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html>

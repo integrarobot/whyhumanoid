@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: T1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-05 | Astribot | T1 public product teaser | https://www.youtube.com/watch?v=1P6gyYLC\_Ag | Scope: Official T1 video 18 May 2026, distinct from S1.
 - <https://www.robotseuropa.com/eu-es/Astribot-T1.htm>
 - <https://www.youtube.com/watch?v=1P6gyYLC_Ag>
 

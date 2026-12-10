@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: K0 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: X, YouTube, LinkedIn | https://www.robotis.us/ ; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-23 | Platform / mobility only reviewed: Official K0 specification: 6 DoF per leg. | https://ai.robotis.com/ai\_sapiens/introduction\_ai\_sapiens.html
+- 2026-12-03 | Introduction-date review | 2026-04 | ROBOTIS America | K0 public teaser introduction | https://robotis.us/blogs/robotis-ir-pr-blog/k0-dynamixel-q | Scope: Issuer April 23 2026 article explicitly introduces K0; later performance demos are separate.
 - <https://robotis.us/>
 - <https://www.robotis.us/>
 - <https://ai.robotis.com/ai_sapiens/introduction_ai_sapiens.html>

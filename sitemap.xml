@@ -762,6 +762,7 @@
   <url><loc>https://whyhumanoid.com/companies/lightberry/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/limx/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lincoln-electric-holdings/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/lingyi-itech/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/linkerbot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/longcheer/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/loxxess/</loc></url>
@@ -1303,7 +1304,9 @@
   <url><loc>https://whyhumanoid.com/other-robots/antagonistic-tendon-driven-continuum-robot/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/nexsys-oxa/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/arduino-simplefoc-balancer/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/slip-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/ax2wdrobot-esp32-rover/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/rivr-amazon-delivery-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bcn3d-moveo/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/berkeley-humanoid-lite-arm-bhl-v1-5/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bipedal-self-balancing-robot/</loc></url>
@@ -2022,6 +2025,7 @@
   <url><loc>https://whyhumanoid.com/deployments/ubtech-cruzr-s2-loxxess-bor-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/casbot-fujian-xinbai-putian/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/bigwave-samsung-heavy-hyper-foundry-development/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/agility/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/</loc></url>

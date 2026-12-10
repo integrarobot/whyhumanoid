@@ -49,6 +49,8 @@ Pre-order stage; verify delivery terms
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galbot ET1 entertainment humanoid, galbot.com/et1 accessed 2026-11-19 (Standard / Pro / Flagship)
+- 2026-11-19 | Added: YouTube, LinkedIn | https://www.galbot.com/; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2026-08 | Galbot | ET1 public introduction at WRC | https://www.youtube.com/watch?v=1nopOx83KTs | Scope: Official introduction video 20 August; Beijing reporting identifies 19 August appearance, so month precision.
 - <https://www.galbot.com/et1>
 - <https://www.galbot.com/>
 - <https://www.youtube.com/watch?v=1nopOx83KTs>

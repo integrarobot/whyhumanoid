@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Bumi; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | Shoucheng Holdings / HKEX | Bumi public launch | https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703021\_c.pdf#page=24 | Scope: Investor's 2025 ESG report explicitly states investee Noetix officially launched Bumi in 2025, not filing year 2026.
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-BUMI-EDU-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-BUMI-EDU-MAX-Humanoid-Robot.htm>

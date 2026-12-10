@@ -49,7 +49,7 @@ h2{font-family:var(--f-mono);font-size:var(--fs-section);letter-spacing:.08em;te
    their own role below or in their page stylesheet. */
 h3{font-family:var(--f-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin:22px 0 6px;color:var(--bone-3)}
 section{margin:30px 0}
-.lede{font-size:var(--fs-intro);line-height:1.5;color:var(--bone);max-width:68ch;margin:0 0 14px}
+.lede{font-size:var(--fs-intro);line-height:1.5;color:var(--bone);max-width:68ch;margin:0 0 14px;overflow-wrap:anywhere}
 .note{background:var(--amber-3);border-left:2px solid var(--amber);padding:10px 14px;color:var(--bone);font-size:14.5px}
 .kv{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
 .kv dt,.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}

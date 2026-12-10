@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: W1 (Hobbs); manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025-12 | RoboHorizon / NOETIX launch footage | Hobbs W1 public introduction | https://robohorizon.com/en-us/videos/noetix-unveils-hobbs-w1-all-rounder-service-bot/ | Scope: Contemporaneous dated 17 December 2025 launch-footage report, corroborated by 16 December launch reports; month precision avoids video upload-day substitution.
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-HOBBS-W1-Bionic-Robot.htm>
 - <https://robohorizon.com/en-us/videos/noetix-unveils-hobbs-w1-all-rounder-service-bot/>

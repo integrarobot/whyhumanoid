@@ -43,6 +43,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: DR01 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.deeprobotics.cn/
+- 2026-11-19 | Added: Investors, Rounds | https://www.deeprobotics.cn/en/news/detail/42.html ; http://static.sse.com.cn/stock/disclosure/announcement/c/202609/002190\_20260928\_NSDJ.pdf
+- 2026-11-23 | Platform / mobility only reviewed: Official DR01 locomotion page; issuer prospectus explicitly identifies bipedal control: https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | https://www.deeprobotics.cn/robot/wap/humanoid.html
+- 2026-12-03 | Introduction-date review | 2024 | Deep Robotics issuer prospectus | DR01 public release | https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | Scope: Issuer prospectus product history table, printed page 1-1-82 / PDF page 83, identifies DR01 release year 2024 and DR02 2025.
 - <https://www.deeprobotics.cn/en/index/humanoid.html>
 - <https://www.deeprobotics.cn/>
 - <https://www.deeprobotics.cn/en/news/detail/42.html>

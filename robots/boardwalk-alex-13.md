@@ -49,6 +49,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Alex; torso independent of lower body
+- 2026-12-03 | Introduction-date review | 2024-08-22 | Boardwalk Robotics | Alex public introduction | https://www.youtube.com/watch?v=tD3FNZUG2kQ | Scope: Official Boardwalk introduction video; distinct from the later IHMC biped also called Alex.
 - <https://boardwalkrobotics.com/>
 - <https://www.youtube.com/watch?v=tD3FNZUG2kQ>
 

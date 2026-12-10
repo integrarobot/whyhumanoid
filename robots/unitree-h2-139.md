@@ -53,6 +53,10 @@ Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does no
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2 and H2 EDU, unitree.com/H2 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.unitree.com/
+- 2026-11-19 | Added: Careers | https://www.unitree.com/position/
+- 2026-11-19 | Added: Release | https://www.bilibili.com/video/BV1mYs3zdEkQ/
+- 2026-12-03 | Introduction-date review | 2025-10-20 | Unitree Robotics | H2 public unveiling | https://www.unitree.com/about/ | Scope: Issuer chronology explicitly names 20 October 2025 H2 introduction.
 - <https://www.unitree.com/H2/>
 - <https://www.unitree.com/>
 - <https://www.unitree.com/position/>

@@ -50,6 +50,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: QUANTA X2; dexterous-hand configuration
+- 2026-11-19 | Added: X, LinkedIn, YouTube, Careers | https://x2robot.com/
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.prnewswire.com/news-releases/x-square-robot-secures-140-million-in-series-a-funding-302659245.html ; https://news.qq.com/rain/a/20260630A05XUO00
+- 2026-12-03 | Introduction-date review | 2025-08 | Sina / WRC on-site reporting | Quanta X2 public unveiling at WRC 2025 | https://finance.sina.com.cn/jjxw/2025-08-14/doc-infkwfyx6005440.shtml | Scope: Contemporaneous 14 August 2025 event report explicitly says X Square first unveiled Quanta X2 at WRC. Earliest announcement reports 8 August; month precision avoids report date as unveiling day.
 - <https://x2robot.com/en/product/quantum2>
 - <https://x2robot.com/>
 - <https://www.prnewswire.com/news-releases/x-square-robot-secures-140-million-in-series-a-funding-302659245.html>

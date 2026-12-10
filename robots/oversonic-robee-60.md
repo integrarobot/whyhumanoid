@@ -46,6 +46,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: RoBee | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.oversonicrobotics.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official specification lists differential and omnidirectional drive. | https://www.oversonicrobotics.com/robee-r/
+- 2026-12-03 | Introduction-date review | 2021 | Province of Trento | RoBee public introduction | https://www.ufficiostampa.provincia.tn.it/content/view/pdf/199244#page=1 | Scope: Official contemporaneous December 2021 release documents already-presented robot; Wired September 2021 report corroborates same year.
 - <https://www.oversonicrobotics.com/>
 - <https://www.oversonicrobotics.com/robee-r/>
 - <https://www.ufficiostampa.provincia.tn.it/content/view/pdf/199244#page=1>

@@ -51,6 +51,8 @@ Manufacturer claims throughout: confirm the exact configuration, duty cycle, pay
 - **Last checked**: 2026-11-27
 - **Checks recorded**: New row: iX identity, specifications and official links from the official product and About pages (rendered)
 - **Model identity**: iX wheeled humanoid (Simplexity Robotics), official product and About pages read in a rendered browser on 2026-11-27; manufacturer claims
+- 2026-11-27 | Funding (Valuation, Investors, Rounds): original Bloomberg report of 2026-11-23 attributing the round terms to chairman and co-founder Wang Kai (public excerpt read); not independently verified
+- 2026-12-03 | Introduction-date review | 2026-11-23 | United Daily News / Bloomberg reporting | iX public unveiling | https://udn.com/news/story/7333/9896803?from=udn-ch1\_breaknews-1-0-news | Scope: Contemporaneous 23 November 2026 report explicitly says second humanoid iX announced today; exact iX, not earlier Simplexity prototype.
 - <https://www.simplexityrobotics.com/products/ix>
 - <https://www.simplexityrobotics.com/about>
 - <https://www.simplexityrobotics.com/news>

@@ -56,6 +56,10 @@ request signed configuration specifications
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Page combines Gen 4 announcement and unversioned 4NE1 table; verify specifications
+- 2026-11-19 | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
+- 2026-11-19 | Corrected: N Not disclosed → 2026-10-22 (4NE1 Gen 4 launch, TUM RoboGym Munich) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
+- 2026-11-19 | Corrected: W No → Yes (black textile outer skin, Gen 4) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
+- 2026-12-03 | Introduction-date review | 2026-10 | NEURA Robotics | 4NE1 Gen 4 reveal at RoboGym opening | https://www.youtube.com/watch?v=\_76mR2pA0mA | Scope: Official opening and reveal video published 26 October 2026; month precision avoids treating upload day as event date. Earlier 4NE1 generations not used.
 - <https://neura-robotics.com/record-series-c/>
 - <https://neura-robotics.com/products/4ne1/>
 - <https://neura-robotics.com/>

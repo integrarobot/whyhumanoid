@@ -50,6 +50,9 @@ Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Linker Humanoid general-purpose humanoid, linkerbot.cn accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.linkerbot.cn/
+- 2026-11-19 | Added: LinkedIn, Stock, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.linkedin.com/posts/linker-bot\_robotics-embodiedai-humanoidrobots-activity-7427742110222712834-29Wn
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.linkerbot.cn/details/LinkerHumanoid
 - <https://www.linkerbot.cn/details/LinkerHumanoid>
 - <https://www.linkerbot.cn/>
 - <https://www.linkedin.com/posts/linker-bot_robotics-embodiedai-humanoidrobots-activity-7427742110222712834-29Wn>

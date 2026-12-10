@@ -52,6 +52,7 @@ Product page content is image-only; specs not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: XMAN-R1 listed under "Humanoid Robot" on keenon.com accessed 2026-11-19 (also XMAN-F1, XMAN-L1)
+- 2026-12-03 | Introduction-date review | 2025-03-30 | KEENON Robotics | XMAN-R1 official introduction | https://www.youtube.com/watch?v=t6K-tCAg1Z0 | Scope: Issuer launch video; later CES 2026 first attendance is not the model introduction.
 - <https://www.keenon.com/en/product/XMAN-R1>
 - <https://www.youtube.com/watch?v=t6K-tCAg1Z0>
 

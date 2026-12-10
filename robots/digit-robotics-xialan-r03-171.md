@@ -49,6 +49,9 @@ Product pages are image-only; specifications not verified. Not related to Agilit
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed (product menu; specs image-only)
 - **Model identity**: 夏澜 R03 bionic humanoid (数字华夏 / Digit Robotics), digit.com.cn product menu accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.digit.com.cn/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.digit.com.cn/ProductsDetail/250.html
+- 2026-12-03 | Pending-introduction follow-up | 2026-07 | Xinhua Daily / Jiaohuidian, on-site interview at WAIC | Xialan R03 public unveiling at WAIC 2026 | https://www.xhby.net/content/s6a5cac88e4b03d9ce7970dcb.html | Scope: 19 July 2026 conference interview identifies the new R03 among product releases; independently corroborated in Gasgoo company launch reporting on 18 August 2026: https://autonews.gasgoo.com/articles/news/seeds-digit-robotics-completes-100-million-yuan-pre-a-round-of-financing-2089710411564998656. Not the older Xialan S01/S02.
 - <https://www.digit.com.cn/>
 - <https://www.digit.com.cn/ProductsDetail/250.html>
 - <https://www.xhby.net/content/s6a5cac88e4b03d9ce7970dcb.html>

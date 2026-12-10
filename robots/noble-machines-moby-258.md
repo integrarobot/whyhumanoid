@@ -39,6 +39,8 @@ Confirm exact hardware version, price, shipment terms, developer access, safety 
 - **Last checked**: 2026-12-10
 - **Checks recorded**: Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned.
 - **Model identity**: Moby; next generation announced 2026-12-09. Earlier unnamed Noble platform kept separately; no inherited technical specifications
+- 2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/
+- 2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210\_1
 - <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
 - <https://news.panasonic.com/global/press/en261209-2>
 - <https://moby.noblemachines.ai/>

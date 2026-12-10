@@ -40,6 +40,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: T230A | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.ti5robot.com/en/
+- 2026-12-03 | Pending-introduction follow-up | 2024 | Ti5robot | T230A introduced in the manufacturer 2024 product chronology | https://www.ti5robot.com/en/h-nd-49.html | Scope: The 31 December 2024 year-end review says T230A was introduced among that year’s new products after T170A. Do not copy the T170A WAIC debut day to T230A.
 - <https://www.ti5robot.com/en/>
 - <https://www.ti5robot.com/en/h-nd-49.html>
 

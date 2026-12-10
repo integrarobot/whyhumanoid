@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Isaac | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: YouTube, Careers | https://www.weaverobotics.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official Isaac 1 page explicitly states wheeled base; the record names Isaac without establishing a generation. | https://www.weaverobotics.com/isaac-1
+- 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | Isaac family public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original exhibit 61 printed page 47 dates Weave Isaac 2024. Current record generic Isaac; this date does not independently date Isaac 0 or Isaac 1 variants.
 - <https://www.weaverobotics.com/>
 - <https://www.weaverobotics.com/isaac-1>
 - <https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf#page=47>

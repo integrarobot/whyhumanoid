@@ -31,6 +31,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Q5; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/Q5.html
+- 2026-12-03 | Pending-introduction follow-up | 2025 | ROBOTERA via Newsfile | Q5 public launch, announced in ROBOTERA maker release of 30 June 2025 | https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5 | Scope: Exact Q5 model; release says recently launched, so preserve year precision rather than treating publication day as exact first unveiling.
 - <https://www.robotera.com/en/robotics/Q5.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm>
 - <https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5>

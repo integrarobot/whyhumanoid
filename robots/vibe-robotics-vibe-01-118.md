@@ -35,6 +35,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Vibe 01; platform for hotel work
+- 2026-11-19 | Added: Careers | https://www.viberobotics.co/
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.viberobotics.co/
+- 2026-12-03 | Introduction-date review | 2026 | Vibe Robotics | Vibe 01 concept and public hotel presentation | https://www.youtube.com/watch?v=-z2jPElrakw | Scope: Original Vibe 01 Concept Film published 13 October 2026 names this exact product; it is a concept presentation, not evidence of physical performance. Same maker original Vibe 01 First Hotel Appearance title dates its public hotel appearance to 8 November 2026; video uploaded 9 November. Retain year only | Corroboration: https://www.youtube.com/watch?v=cuDjKApdbRY
 - <https://www.viberobotics.co/>
 - <https://www.youtube.com/watch?v=-z2jPElrakw>
 - <https://www.youtube.com/watch?v=cuDjKApdbRY>

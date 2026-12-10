@@ -29,7 +29,7 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 ## Market
 
 - **Price and availability**: Price not disclosed (contact sales)
-- **B2B clients**: Not disclosed
+- **B2B clients**: Lingyi iTech: Xinmin Evening News via Sina reports Genie G2 loading/unloading AOI trays after one week of customer-led installation and several days of operation. Exact site, robot counts, throughput, success and interventions not disclosed; no independently verified customer outcome.
 
 ## Company
 
@@ -49,16 +49,22 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 - [Longcheer Technology](https://whyhumanoid.com/deployments/agibot-longcheer-nanchang-2026/)
 - [Not disclosed (Xuhui convenience store operator)](https://whyhumanoid.com/deployments/agibot-g2-xuhui-retail-trial-2026/)
 - [deSter](https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/)
+- [Lingyi iTech](https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/)
 
 ## Sources and checks
 
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Identity reviewed; specifications not transcribed
 - **Model identity**: AGIBOT G2 industrial-grade interactive embodied operation robot, agibot.com/products/G2 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.agibot.com/
+- 2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html
+- 2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation.
+- 2026-12-10 | Reported customer AOI tray handling | Xinmin Evening News via Sina | https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml | Customer-led setup and subsequent days of operation are attributed to the report
 - <https://www.agibot.com/products/G2>
 - <https://www.agibot.com/>
 - <https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html>
 - <https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html>
+- <https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml>
 
 ## Per-attribute verification
 

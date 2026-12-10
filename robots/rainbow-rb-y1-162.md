@@ -48,6 +48,8 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Rainbow Robotics RB-Y1 (A and M versions), rainbow-robotics.com (Korean) accessed 2026-11-19
+- 2026-11-19 | Added: YouTube, Careers | https://rainbow-robotics.com/
+- 2026-12-03 | Introduction-date review | 2024-03 | Rainbow Robotics | RB-Y1 first public unveiling | https://www.rainbowrobotics.com/pr/20240405-1 | Scope: Official release 5 April 2024 explicitly dates first public unveiling to the March 2024 Smart Factory + Automation World exhibition.
 - <https://rainbow-robotics.com/products/rb-y1/>
 - <https://rainbow-robotics.com/>
 - <https://www.rainbowrobotics.com/pr/20240405-1>

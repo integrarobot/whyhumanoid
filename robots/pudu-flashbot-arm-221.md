@@ -52,6 +52,7 @@ Minimum path 65 cm (OEM); dimensions 539x515x1440 mm. Validate doors, access sys
 - **Last checked**: 2026-12-01
 - **Checks recorded**: OEM product page, application sections and Product Overview. Model/version and conditions reviewed; no independent deployment or safety certification established. Official video provides introduction date only. Shared corporate links/classification inherited, not re-audited.
 - **Model identity**: PUDU FlashBot Arm, checked 2026-12-01; semi-humanoid wheeled dual-arm delivery/manipulation robot; distinct from FlashBot, FlashBot Max, D7 and D9
+- 2026-12-03 | Introduction-date review | 2025-03 | Pudu Robotics | FlashBot Arm public unveiling | https://www.newswire.ca/news-releases/pudu-robotics-unveils-flashbot-arm-a-semi-humanoid-embodied-ai-service-robot-for-commercial-applications-859689585.html | Scope: Company-issued release confirms March 2025 introduction; base FlashBot is a different product.
 - <https://www.pudurobotics.com/en/products/flashbot-arm>
 - <https://www.youtube.com/watch?v=WvhUxlcuZAI>
 - <https://www.newswire.ca/news-releases/pudu-robotics-unveils-flashbot-arm-a-semi-humanoid-embodied-ai-service-robot-for-commercial-applications-859689585.html>

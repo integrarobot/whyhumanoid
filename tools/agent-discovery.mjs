@@ -319,6 +319,7 @@ export function renderRobotMarkdown({ site, robot, classification, snapshot, che
     ['Checks recorded', checks.statements.join('; ')],
     ['Model identity', robot.record['Model checked']],
   ]);
-  lines.push('## Sources and checks', [checkDetails, ...sources].filter(Boolean).join('\n') || 'No linked sources or checks recorded.');
+  const sourceNotes = (checks.notes ?? []).map((note) => `- ${plain(note)}`);
+  lines.push('## Sources and checks', [checkDetails, ...sourceNotes, ...sources].filter(Boolean).join('\n') || 'No linked sources or checks recorded.');
   return `${lines.join('\n\n')}\n`;
 }

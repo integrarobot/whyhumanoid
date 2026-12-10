@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: FF Futurist | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: X, LinkedIn, YouTube | https://robotics.ff.com/
+- 2026-12-03 | Introduction-date review | 2026-02-04 | Faraday Future | FF Futurist public introduction | https://www.ff.com/us/NADA2026/ | Scope: NADA2026 launch; later All-New Futurist is not used as the original debut.
 - <https://robotics.ff.com/us/ff-futurist/>
 - <https://robotics.ff.com/>
 - <https://www.ff.com/us/NADA2026/>

@@ -34,6 +34,8 @@ Service rate is not robot price; verify robot, task, intervention and contract
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Nucleus; robotic labor offer, not model specifications
+- 2026-11-19 | Added: Careers | https://nucleuslab.ai/
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://nucleuslab.ai/
 - <https://nucleuslab.ai/>
 
 ## Per-attribute verification

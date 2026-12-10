@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers, LinkedIn | https://www.bot.co/ ; LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.bot.co/
 - <https://www.axios.com/newsletters/axios-pro-rata-179046a7-78b2-47d8-8286-a7d5607bb6d4>
 - <https://www.bot.co/>
 

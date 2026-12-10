@@ -42,6 +42,8 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: DEUX; 35 kg base + 25 kg robot
+- 2026-11-19 | https://xyzcorp.imweb.me/DEUX
+- 2026-12-03 | Introduction-date review | 2026-07-24 | XYZ Robotics | DEUX public introduction | https://www.youtube.com/watch?v=tqhQTiX0NPw | Scope: Official EVERYDAY HUMANOID, DEUX introduction video.
 - <https://xyzcorp.imweb.me/DEUX>
 - <https://www.youtube.com/watch?v=tqhQTiX0NPw>
 

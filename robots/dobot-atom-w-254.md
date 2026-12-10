@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Atom-W; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | Dobot / HKEX | ATOM-W introduction | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf | Scope: Issuer annual report 2025 chairman statement explicitly lists ATOM-W introduced in the reporting year, not filing year 2026.
 - <https://terra-robotics.de/products/dobot-atom-w-serie>
 - <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf>
 

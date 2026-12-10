@@ -39,7 +39,7 @@
 /* ---- entries ---- */
 .sw-lh{font-size:15px;font-family:var(--f-mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-3);margin:22px 0 10px}
 .sw-t{width:100%;font-size:var(--fs-table)}
-.sw-t td{vertical-align:top}
+.sw-t td{vertical-align:top;overflow-wrap:anywhere}
 .sw-t td.sw-n{min-width:180px}
 .sw-t td.sw-c{min-width:220px}
 .sw-t td.sw-c p{margin:6px 0 0;font-size:13px}

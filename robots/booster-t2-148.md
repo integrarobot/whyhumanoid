@@ -49,6 +49,9 @@ Weight and payload marked with \* (conditions) by the company. Check which editi
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Booster T2 Education and Professional, booster.tech/booster-t2 accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.booster.tech/
+- 2026-11-19 | Added: Release | https://www.booster.tech/cn/about-us/
+- 2026-12-03 | Introduction-date review | 2026-07-10 | Booster Robotics | T2 unveiling | https://www.newsfile-prod.tmx.cloud/release/304940/Booster-Robotics-Unveils-Booster-T2-Its-Flagship-Humanoid-Platform-for-Embodied-AI-Development | Scope: Company-issued product announcement.
 - <https://www.booster.tech/booster-t2>
 - <https://www.booster.tech/>
 - <https://www.booster.tech/cn/about-us/>

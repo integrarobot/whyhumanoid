@@ -49,6 +49,12 @@ IntBot also sells partner bodies from AgiBot and Unitree with its software: conf
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision, Buyer checks | https://intbot.ai/
+- 2026-11-19 | Corrected: Height (cm) Not disclosed → 169 | https://intbot.ai/
+- 2026-11-19 | Corrected: Voice Not disclosed → Hears and speaks 50+ languages on device; choice of voices | https://intbot.ai/
+- 2026-11-19 | Corrected: Clothed? Not disclosed → Yes (custom wardrobe offered) | https://intbot.ai/
+- 2026-11-19 | Corrected: Model checked Nylo | technical specifications pending; partial website/funding review → IntBot Nylo (Nylo / Kai / Nemi family), intbot.ai accessed 2026-11-19 | https://intbot.ai/
+- 2026-12-03 | Introduction-date review | 2025 | IntBot / PRNewswire | Nylo public appearance | https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html | Scope: Issuer release 5 January 2026 explicitly records Nylo public interactions at NVIDIA GTC in 2025; no later CES date substituted.
 - <https://intbot.ai/>
 - <https://www.prnewswire.com/news-releases/intbot-to-debut-first-ever-unmanned-ces-booth-run-by-a-robot-humanoid-nylo-takes-the-floor-solo-302652007.html>
 

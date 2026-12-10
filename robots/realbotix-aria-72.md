@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Aria | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | https://www.realbotix.com/
+- 2026-12-03 | Introduction-date review | 2024 | Realbotix | Aria public presentation | https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20241118/SEDAR\_PLUS/CSA\_SEDAR\_PLUS\_NOTICE\_RECORD\_ID\_33332.pdf#page=1 | Scope: Issuer November 2024 release describes Aria as existing flagship to be shown alongside a new CES robot; does not misdate Aria to CES 2025.
 - <https://www.realbotix.com/>
 - <https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20241118/SEDAR_PLUS/CSA_SEDAR_PLUS_NOTICE_RECORD_ID_33332.pdf#page=1>
 

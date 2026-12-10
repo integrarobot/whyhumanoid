@@ -45,6 +45,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Moz | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers, LinkedIn, Investors, Rounds | https://www.spirit-ai.com/ ; LinkedIn company page found via web search (slug and company description match official site) ; https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html ; https://www.spirit-ai.com/news/34
+- 2026-11-23 | Platform / mobility only reviewed: Official mobile-platform component diagram and brake/manual-dragging description. | https://docs.spirit-ai.com/moz1/mechanics.html
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.spirit-ai.com/
+- 2026-12-03 | Remaining-34 introduction-date review | 2025 | Spirit AI manufacturer brochure at World Robot Conference | Moz / Moz1 robot introduction | https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853\_20250719155138A100.pdf | Scope: PDF page 4 explicitly links Moz heading to Moz1; page 2 dates formal Moz1 launch to May 2025. Securities Times contemporaneous WAIC coverage instead says June 2025 (https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml). Preserve year precision, distinguish Moz0 September 2024 and Moz2 July 2026.
 - <https://www.spirit-ai.com/>
 - <https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html>
 - <https://www.spirit-ai.com/news/34>

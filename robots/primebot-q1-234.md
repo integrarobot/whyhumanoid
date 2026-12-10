@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Q1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025-12-31 | PrimeBOT | Q1 Chinese public launch | https://www.prnewswire.com/news-releases/primebot-launches-at-ces-2026-ushering-in-the-personal-robotics-era-302654895.html | Scope: January 2026 issuer release explicitly states Q1 launched across Chinese platforms on 31 December. CES international introduction is later.
 - <https://www.primebot.com/>
 - <https://www.robotseuropa.com/eu-es/PrimeBOT-Q1.htm>
 - <https://www.prnewswire.com/news-releases/primebot-launches-at-ces-2026-ushering-in-the-personal-robotics-era-302654895.html>

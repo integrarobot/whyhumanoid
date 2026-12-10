@@ -29,6 +29,9 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Mornine M1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None
+- 2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology.
+- 2026-12-10 | Chery CE marketing statement reviewed as an attributed, revision-unspecified claim only; no certification grade assigned. | https://cherymotor.com.au/about-us/chery-robots
 - <https://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm>
 - <https://finance.ifeng.com/c/8sLX2u9FTYf>
 - <https://cherymotor.com.au/about-us/chery-robots>

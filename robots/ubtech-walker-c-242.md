@@ -29,6 +29,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Walker C; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2025 | UBTECH / HKEX | Walker C public release | https://www.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf#page=16 | Scope: Issuer interim report 2025 explicitly says Walker C released and showcased at Osaka Expo; distinct from Walker C1.
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-C-Humanoid-Service-Robot.htm>
 - <https://www.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf#page=16>
 

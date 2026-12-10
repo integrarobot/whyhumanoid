@@ -51,6 +51,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Walker S1 | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Software, Sensors / compute | https://www.ubtrobot.com/en/humanoid/products/walker-s1
+- 2026-11-19 | Corrected: Release Not disclosed → 2024-10-14 (Walker S1 introduction, UBTECH on X) | https://x.com/UBTECHRobotics (post 2024-10-14, cited in https://www.roboticgizmos.com/ubtech-walker-s1/)
+- 2026-11-23 | Platform / mobility only reviewed: Official product describes stable walking; official treadmill demonstration https://www.youtube.com/watch?v=UHe1zSQwep0 | https://www.ubtrobot.com/en/humanoid/products/walker-s1
+- 2026-12-03 | Introduction-date review | 2024-10 | UBTECH Robotics | Walker S1 introduction | https://www.youtube.com/watch?v=UBbk18oZbTc | Scope: Official video dated 13 October and China announcement 14 October; month precision avoids timezone ambiguity.
 - <https://www.ubtrobot.com/en/>
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s1>
 - <https://x.com/UBTECHRobotics>

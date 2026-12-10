@@ -40,6 +40,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Codroid | technical specifications pending; partial website/funding review
+- 2026-11-23 | Platform / mobility only reviewed: Official specification: 6 DoF per leg. | https://www.codroid.ai/en/robot-humanoid
+- 2026-12-03 | Introduction-date review | 2025 | Estun Codroid | Codroid 02 public introduction | https://www.codroid.ai/ | Scope: Issuer 2025 exhibition news identifies second-generation Codroid 02. Contemporary launch reporting locates presentation in June 2025.
 - <https://www.codroid.ai/en/>
 - <https://www.codroid.ai/en/robot-humanoid>
 - <https://www.codroid.ai/>

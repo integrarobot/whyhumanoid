@@ -57,6 +57,7 @@ Pre-commercial: demos and benchmarks are company-controlled. Team ~20 people (20
 - **Last checked**: 2026-10-30
 - **Checks recorded**: Funding checked (Pre-A amount undisclosed; investor conflict noted); Specifications not published
 - **Model identity**: Company-level profile: no named robot model or spec sheet published as of 2026-10-30
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://pokebot.com/
 - <https://pokebot.com/>
 - <https://www.tmtpost.com/8091178.html>
 - <https://news.qq.com/rain/a/20260903A0AVBL00>

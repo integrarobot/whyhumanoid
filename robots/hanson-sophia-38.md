@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Sophia | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-12-03 | Introduction-date review | 2016 | Hanson Robotics | Sophia public introduction | https://www.hansonrobotics.com/sophiadao-governance-organization-for-agi-development/ | Scope: Manufacturer identifies original Sophia as 2016, corroborated by official 2016 introduction video.
 - <https://www.hansonrobotics.com/>
 - <https://www.hansonrobotics.com/sophiadao-governance-organization-for-agi-development/>
 

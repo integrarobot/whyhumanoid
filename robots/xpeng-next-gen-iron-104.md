@@ -52,6 +52,10 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: XPENG Next-Gen IRON (2025), xpeng.com/technology/ai\_robot\_iron and AI Day 2025 press release accessed 2026-11-19
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 ; https://www.xpeng.com/technology/ai\_robot\_iron
+- 2026-11-19 | Corrected: row converted to Next-Gen IRON (2025): Robot Iron → Next-Gen IRON; Release 2024 → 2025-11-05; Height 178 → Not published; Weight 70 → Not published; Voice Not disclosed → official description; "Next-Gen IRON (2025):" prefixes removed; gen-1 data moved to Buyer checks | https://www.xpeng.com/technology/ai\_robot\_iron ; https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7
+- 2026-12-02 | Updated: Price / availability, Buyer checks (2026-11-25 release: public-release and store-training targets; its 76-DoF and tactile figures noted, not transferred to the 2025 row) | https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174
+- 2026-12-03 | Introduction-date review | 2025-11-05 | XPENG | Next-Gen IRON public unveiling | https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7 | Scope: Issuer AI Day announcement; original IRON and November 2026 updates are distinct.
 - <https://www.pxing.com/en/index>
 - <https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7>
 - <https://www.xpeng.com/technology/ai_robot_iron>

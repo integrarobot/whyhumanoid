@@ -48,6 +48,9 @@ Site lists dimension ranges (100-138 / 50-70 / 168-200 cm) without labels; forwa
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Taskbot | technical specifications pending; partial website/funding review
+- 2026-11-19 | https://revobots.ai/
+- 2026-11-19 | Corrected: S Not disclosed → 70+ (150 lb+, company claim) | https://revobots.ai/
+- 2026-12-03 | Introduction-date review | 2025-03 | Revobots | TASKBOT unveiling at MWC 2025 | https://revobots.ai/mwc25 | Scope: Issuer announcement explicitly introduces TASKBOT at MWC25; month precision.
 - <https://revobots.ai/>
 - <https://revobots.ai/mwc25>
 

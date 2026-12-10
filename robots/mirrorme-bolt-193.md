@@ -49,6 +49,7 @@ Company claims fastest ground humanoid; peak speed is a company claim
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Bolt full-size high-performance humanoid, mirrormetech.com product page accessed 2026-11-19 (MirrorMe / 镜识科技)
+- 2026-12-03 | Introduction-date review | 2026-02-02 | Gasgoo | Bolt public unveiling | https://autonews.gasgoo.com/articles/news/mirrorme-technology-unveils-full-size-humanoid-robot-2018710186120552449 | Scope: Contemporaneous report explicitly dates unveiling 2 February 2026; no speed claim adopted from it.
 - <https://www.mirrormetech.com/cn/product_5.html>
 - <https://autonews.gasgoo.com/articles/news/mirrorme-technology-unveils-full-size-humanoid-robot-2018710186120552449>
 

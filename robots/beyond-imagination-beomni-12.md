@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Beomni | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Linkedin, Software, Autonomy / supervision | https://www.beyondimagination.com/ ; https://www.linkedin.com/company/beyond-imagination-inc (company page, homepage beomni.ai) ; https://www.beyondimagination.com/ai/
+- 2026-11-19 | Corrected: Web https://www.beomni.ai/ → https://www.beyondimagination.com/ | https://www.beyondimagination.com/
+- 2026-12-03 | Introduction-date review | 2022-01 | Beyond Imagination | Beomni public reveal at CES 2022 | https://www.beyondimagination.com/milestones/ | Scope: Maker distinguishes earlier internal platform versions and pilots from the January 2022 public reveal.
 - <https://www.beomni.ai/>
 - <https://www.beyondimagination.com/>
 - <https://www.linkedin.com/company/beyond-imagination-inc>

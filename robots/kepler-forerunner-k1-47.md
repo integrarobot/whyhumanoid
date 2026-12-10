@@ -43,6 +43,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Forerunner | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Investors, Rounds | https://autonews.gasgoo.com/articles/news/seeds-kepler-secures-100-million-yuan-funding-round-and-announces-major-strategic-upgrade-2042245003034669056 ; https://www.prnasia.com/story/490894-1.shtml
+- 2026-11-19 | Corrected: Robot Forerunner → Forerunner K1 | https://www.gotokepler.com/productDetail (Forerunner 178 cm / 85 kg = K1 series spec)
+- 2026-11-23 | Platform / mobility only reviewed: Official K1 product description and complex-terrain walking illustration; not K2. | https://gotokepler.com/productDetailK1
+- 2026-12-03 | Introduction-date review | 2023 | Morgan Stanley Research | Forerunner K1 introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original research exhibit 61 printed page 47 records 2023, corroborated by Kepler K2 reporting citing November 2023 K1 launch. CES 2024 international appearance came later.
 - <https://www.gotokepler.com/home>
 - <https://autonews.gasgoo.com/articles/news/seeds-kepler-secures-100-million-yuan-funding-round-and-announces-major-strategic-upgrade-2042245003034669056>
 - <https://www.prnasia.com/story/490894-1.shtml>

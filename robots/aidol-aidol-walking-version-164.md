@@ -50,6 +50,8 @@ Company calls it the first Russian anthropomorphic AI robot. No specifications o
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: AIDOL walking version, aidoltech.ru accessed 2026-11-19; a desktop version (upper body) is also offered
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
+- 2026-12-03 | Introduction-date review | 2025-11 | Thomson Reuters | AIDOL walking robot public presentation | https://d2233.cms.socastsrm.com/2025/11/19/ai-powered-robot-dances-for-putin-days-after-another-russian-robot-stumbles/ | Scope: Contemporaneous Reuters report explicitly refers to Moscow presentation days earlier in November 2025; no performance claim inferred.
 - <https://aidoltech.ru/>
 - <https://d2233.cms.socastsrm.com/2025/11/19/ai-powered-robot-dances-for-putin-days-after-another-russian-robot-stumbles/>
 

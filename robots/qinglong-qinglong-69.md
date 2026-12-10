@@ -46,6 +46,7 @@ RMB 1,000M registered capital is not a funding round
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Qinglong / OpenLoong; Shanghai innovation center
+- 2026-12-03 | Introduction-date review | 2024-07 | China Electronics News | Qinglong unveiling at WAIC 2024 | https://epaper.cena.com.cn/pc/content/202407/12/content\_10792.html | Scope: Contemporaneous launch report; exact manufacturer day not established here, month precision.
 - <https://technode.com/2024/07/05/qinglong-chinas-first-full-sized-general-purpose-humanoid-robot-unveiled-at-world-artificial-intelligence-conference-2024/>
 - <https://epaper.cena.com.cn/pc/content/202407/12/content_10792.html>
 

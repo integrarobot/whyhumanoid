@@ -51,6 +51,14 @@ Payload is max carry and may need dynamic-model adjustment; endurance tested wal
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute, Battery / charging, Price / availability, Autonomy / supervision, Buyer checks | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Weight (kg) 36 → 36.5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Walk (km/h) Not disclosed → 5 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Payload/carry (kg) Not disclosed → 15 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Power (hours) Not disclosed → 2 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Voice Not disclosed → Speaker + microphone | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-11-19 | Corrected: Model checked Themis | technical specifications pending; partial website/funding review → THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19 | https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf
+- 2026-12-03 | Introduction-date review | 2024-05 | Westwood Robotics | THEMIS first public appearance at ICRA 2024 | https://www.youtube.com/watch?v=3HPnJay1Fjs | Scope: Issuer explicitly calls it first public appearance; video dated 29 May 2024. Current record is generic THEMIS family, not a separately named 2025 V2 record. Corrects inherited 2025.
 - <https://www.westwoodrobotics.io/>
 - <https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf>
 - <https://www.youtube.com/watch?v=3HPnJay1Fjs>

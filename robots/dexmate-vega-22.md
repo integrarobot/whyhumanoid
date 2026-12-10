@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Vega | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Careers | https://www.dexmate.ai/
+- 2026-11-23 | Platform / mobility only reviewed: Official Vega product identity and mobile-base description; no specifications copied between variants. | https://www.dexmate.com/product/vega-1-pro
+- 2026-12-03 | Introduction-date review | 2025-03-03 | Dexmate | Vega public introduction | https://www.youtube.com/watch?v=PecqfiJNwQI | Scope: Official Introducing Vega video, distinct from later series updates.
 - <https://www.dexmate.ai/>
 - <https://www.dexmate.com/product/vega-1-pro>
 - <https://www.youtube.com/watch?v=PecqfiJNwQI>

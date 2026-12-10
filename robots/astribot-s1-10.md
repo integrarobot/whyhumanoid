@@ -51,6 +51,9 @@ Distinguish hand speed from travel speed; repeat tests with specified load and r
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Astribot S1; current research specifications
+- 2026-11-19 | Added: LinkedIn, Careers | https://astribot.com/
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://www.jiemian.com/article/14525687.html ; https://finance.sina.com.cn/stock/t/2026-10-13/doc-iniuzzhf4981236.shtml ; https://www.prnewswire.com/apac/zh/news-releases/150-302928974.html
+- 2026-12-03 | Introduction-date review | 2024-04-25 | Astribot | S1 public introduction | https://www.youtube.com/watch?v=AePEcHIIk9s | Scope: Official launch video.
 - <https://www.astribot.com/en/product/>
 - <https://www.astribot.com/>
 - <https://astribot.com/>

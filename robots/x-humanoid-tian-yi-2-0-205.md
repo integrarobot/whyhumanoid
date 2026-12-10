@@ -48,6 +48,9 @@ Specs not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 具身天轶 2.0 Tian Yi 2.0, x-humanoid.com accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
+- 2026-12-03 | Introduction-date review | 2025 | Beijing E-Town government | Tian Yi 2.0 public exhibition at WRC 2025 | https://kfqgw.beijing.gov.cn/ywdt/tt/202508/t20250825\_4246631.html | Scope: Official government report explicitly identifies Tian Yi 2.0 demonstrations August 2025. Not Tien Kung or generic 2024 centre launch.
 - <https://www.x-humanoid.com/detail/tianyi.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>

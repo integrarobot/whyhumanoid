@@ -43,6 +43,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kaibot | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review | 2026-04-26 | Embodied Global | KAI / KaiBot public launch | https://embodiedglobal.com/en/article/kinetix-ai-kai-humanoid-robot-unveiled-2026 | Scope: Contemporaneous 28 April report explicitly dates first full-size robot launch to GIFTED event 26 April 2026. No technical capability adopted from report.
 - <https://www.kinetixai.tech/en>
 - <https://embodiedglobal.com/en/article/kinetix-ai-kai-humanoid-robot-unveiled-2026>
 

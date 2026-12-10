@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: T1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-07 | PrimeBOT / IFA exhibitor profile | T1 public introduction | https://www.ifa-berlin.com/exhibitors/primebot | Scope: Issuer exhibitor profile identifies July 2026 launch. Exact day varies across event reports; month precision.
 - <https://www.primebot.com/>
 - <https://www.robotseuropa.com/eu-es/PrimeBOT-T1.htm>
 - <https://www.ifa-berlin.com/exhibitors/primebot>

@@ -50,6 +50,8 @@ Current specifications leave payload and reach unconfirmed
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Kinisi; current Bear Robotics offering
+- 2026-11-19 | https://www.bearrobotics.ai/kinisi
+- 2026-12-03 | Introduction-date review | 2025-07 | Interesting Engineering / Kinisi launch footage | KR1 / Kinisi 01 public introduction | https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops | Scope: Contemporaneous 14 July 2025 report explicitly says unveiled, links manufacturer footage; Bear acquisition June 2026 is separate.
 - <https://www.bearrobotics.ai/kinisi>
 - <https://www.bearrobotics.ai/kinisi?utm_source=kinisi&utm_medium=301>
 - <https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops>

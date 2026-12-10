@@ -50,6 +50,9 @@ specify W01/W02
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Wave is a hand; D01 is a humanoid: distinguish products
+- 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://www.sharpa.com/
+- 2026-11-19 | Added: Valuation, Investors, Rounds | https://kr-asia.com/sharpa-raises-over-rmb-4-5-billion-as-it-puts-robots-to-work-at-dairy-queen
+- 2026-12-03 | Introduction-date review | 2026-09-28 | Sharpa | Droid D01 public unveiling | https://www.sharpa.com/blogs/news/sharpa-launches-three-flagship-products-at-iros-pushing-the-boundaries-of-dexterous-manipulation | Scope: Exact D01 integrated robot; not Wave hand launch or North robot, despite combined catalogue label.
 - <https://www.sharpa.com/>
 - <https://kr-asia.com/sharpa-raises-over-rmb-4-5-billion-as-it-puts-robots-to-work-at-dairy-queen>
 - <https://www.sharpa.com/blogs/news/sharpa-launches-three-flagship-products-at-iros-pushing-the-boundaries-of-dexterous-manipulation>

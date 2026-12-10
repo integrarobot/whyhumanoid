@@ -38,6 +38,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Model.inc home-humanoid prototype shown at January 2026 founder/investor event; product name unpublished; original model.inc domain is historical and is not restored as a current maker website, checked 2026-12-03
+- 2026-11-19 | Corrected: C https://model.inc/ → Not found | https://model.inc/
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found
+- 2026-12-03 | Introduction-date review | 2026 | Andra Keay, Robots &amp; Startups / Silicon Valley Robotics | First public look at Model.inc humanoid prototype | https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit | Scope: First-hand event recap dated 17 January 2026 says Model.inc came out of stealth to give attendees a first look at its new humanoid, naming founders Jonas Blanck, Josh Chen and Tom Jacobs. The historical model.inc link exactly matches the original source domain of this catalogue row. This is a robot presentation, not merely fundraising. Keep year precision and unpublished product name; current parked-domain ownership is not attributed to the maker.
 - <https://model.inc/>
 - <https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit>
 

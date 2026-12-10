@@ -47,6 +47,10 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-27
 - **Checks recorded**: Funding checked on 2026-10-29; Inherited specifications not revalidated; Model identity and former catalogue name checked
 - **Model identity**: Calvin-40 is Wandercraft's industrial humanoid. Calvin is the former catalogue label and also the name Wandercraft uses for the broader family. Technical specifications pending verification.
+- 2026-10-29 | Funding checked (scope in notes); Inherited specifications not revalidated | Website captured
+- 2026-11-19 | Added: YouTube | https://en.wandercraft.eu/
+- 2026-11-19 | Corrected: X https://x.com/exowandercraft → https://x.com/WandercraftHQ | https://www.wandercraft.eu/
+- 2026-12-03 | Introduction-date review | 2025-06-06 | Wandercraft and Renault | Calvin-40 public introduction | https://www.wandercraft.eu/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft | Scope: Issuer announcement introduces Calvin 40; not a company founding date.
 - <https://en.wandercraft.eu/calvin>
 - <https://www.wandercraft.eu/fr/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft>
 - <https://rss.globenewswire.com/news-release/2025/06/11/3097632/0/en/Wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding-secured-for-global-acceleration-of-AI-powered-robotics.html>

@@ -48,6 +48,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: DEEP Robotics DR02 and DR02 Pro, deeprobotics.cn product page accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://www.deeprobotics.cn/
+- 2026-12-03 | Introduction-date review | 2025 | Deep Robotics issuer prospectus | DR02 public release | https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | Scope: Issuer prospectus product history table distinguishes DR01 2024 from DR02 2025.
 - <https://www.deeprobotics.cn/en/products/detail/5.html>
 - <https://www.deeprobotics.cn/>
 - <https://pdf.dfcfw.com/pdf/H2_AN202605181822411069_1.pdf>

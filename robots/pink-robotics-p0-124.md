@@ -38,6 +38,7 @@ Confirm reach and duration of 8 kg rating
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: P0; first prototype according to manufacturer
+- 2026-12-03 | Introduction-date review | 2026 | TU Darmstadt | P0 public prototype presentation | https://www.tu-darmstadt.de/universitaet/aktuelles\_meldungen/einzelansicht\_591040.de.jsp | Scope: University profile 20 November 2026 identifies P0 and describes May–July 2026 development. Prototype-build months are not used as an unveiling date; public prototype is evidenced in 2026.
 - <https://www.pink-robotics.com/>
 - <https://www.tu-darmstadt.de/universitaet/aktuelles_meldungen/einzelansicht_591040.de.jsp>
 

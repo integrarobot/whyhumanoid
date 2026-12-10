@@ -52,6 +52,9 @@ Technical specification table not captured
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: MATRIX-3 third-generation flagship humanoid, matrixrobotics.ai/matrix-3 accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-19 | Added: Software, Clothed?, Sensors / compute, Autonomy / supervision | https://matrixrobotics.ai/matrix-3
+- 2026-12-03 | Introduction-date review | 2026-01-10 | China Informatization Weekly | MATRIX-3 public unveiling | https://www.cio360.net/show-616-104635-1.html | Scope: Contemporaneous industry newspaper explicitly names event date; manufacturer product page confirms exact generation.
 - <https://matrixrobotics.ai/matrix-3>
 - <https://www.cio360.net/show-616-104635-1.html>
 

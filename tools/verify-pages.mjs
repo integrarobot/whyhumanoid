@@ -39,6 +39,11 @@ for (const [value, expected] of [
   if (JSON.stringify(RULES.chk(value).urls) !== JSON.stringify(expected)) fail('Sources and checks: inline, deduplicated and credential-free links must be extracted correctly');
 }
 const { files, model } = buildPages();
+const sourceScope = '2026-12-10 | Upgraded model | Earlier numerical specifications are not verified for this revision.';
+const parsedScope = RULES.chk(`2026-11-19 | Specifications reviewed\nhttps://example.com/model\n${sourceScope}`);
+if (parsedScope.date !== '2026-11-19' || JSON.stringify(parsedScope.notes) !== JSON.stringify([sourceScope])) fail('Source updates must retain their scope without changing the historical whole-record check date or repeating bare URLs');
+const d9Page = read('humanoids/pudu-d9-155/index.html');
+if (!d9Page.includes('existing numeric specifications are not verified for this upgraded revision')) fail('D9 must show the upgraded-revision caveat beside its sources');
 const doc = (path) => new JSDOM(read(`${path.slice(1)}index.html`)).window.document;
 const exists = (href) => {
   const p = href.split('#')[0].split('?')[0];

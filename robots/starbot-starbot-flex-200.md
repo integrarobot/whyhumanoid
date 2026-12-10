@@ -50,6 +50,8 @@ Specs not verified; Nova not verified
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: StarBot Flex foldable wheeled humanoid design, starbotusa.com accessed 2026-11-19
+- 2026-11-19 | https://www.starbotusa.com/
+- 2026-12-03 | Introduction-date review | 2026 | StarBot | Flex public design introduction | https://www.starbotusa.com/ | Scope: Issuer explicitly states Flex introduced in 2026; current product remains a design, not proof of deliveries. Replaces unsupported September precision.
 - <https://www.starbotusa.com/>
 
 ## Per-attribute verification

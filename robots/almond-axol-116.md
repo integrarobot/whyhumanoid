@@ -42,6 +42,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Bimanual Axol; does not include all optional bases
+- 2026-11-19 | Added: Careers | https://www.almond.bot/
+- 2026-12-03 | Introduction-date review | 2026-06-09 | Almond Robotics | Axol public introduction | https://www.youtube.com/watch?v=WjcBwSufr7Q | Scope: Official introduction video, not a date of an earlier unrelated humanoid.
 - <https://www.almond.bot/>
 - <https://www.youtube.com/watch?v=WjcBwSufr7Q>
 

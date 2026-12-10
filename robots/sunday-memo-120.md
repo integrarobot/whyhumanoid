@@ -40,6 +40,9 @@ Beta participation is not general retail or routine commercial operation. The ti
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Memo; 2026 beta program
+- 2026-11-19 | Added: Careers | https://www.sunday.ai/
+- 2026-12-03 | Introduction-date review | 2025-11-19 | Sunday | Memo public introduction | https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html | Scope: Issuer emerges from stealth and introduces Memo; late 2026 beta is separate.
+- 2026-12-10 | Updated beta availability, controls and autonomy denominator from dated manufacturer report; existing aggregate beta-programme evidence retained without duplicate rows. | https://www.sunday.ai/blog/beta
 - <https://www.sunday.ai/blog/series-b>
 - <https://www.sunday.ai/>
 - <https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html>

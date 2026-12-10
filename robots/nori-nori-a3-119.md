@@ -42,6 +42,8 @@ Price and date are manufacturer offers; delivery and performance unverified
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: NORI A3; website announcement / sales offer
+- 2026-11-19 | https://www.norirobotics.com/
+- 2026-12-03 | Introduction-date review | 2026-08 | Electronics360 / Nori announcement | Nori A3 public launch | https://electronics360.globalspec.com/article/24104/nori-a3-us-made-humanoid-robot-unveiled-for-1-688 | Scope: Contemporaneous 24 August 2026 launch report corroborates issuer LinkedIn launch post; no exact first event day established.
 - <https://www.norirobotics.com/>
 - <https://electronics360.globalspec.com/article/24104/nori-a3-us-made-humanoid-robot-unveiled-for-1-688>
 

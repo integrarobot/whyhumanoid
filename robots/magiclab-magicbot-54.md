@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Magicbot | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
+- 2026-11-23 | Platform / mobility only reviewed: Manufacturer brochure explicitly labels MagicBot general-purpose bipedal humanoid. | https://www.magiclabglobal.com/uploads/file/20260716/humanoid-robot-brochure-digital-version-cn-en-1031.pdf
+- 2026-12-03 | Introduction-date review | 2024 | MagicLab | MagicBot first-generation introduction | https://www.magiclab.top/en/news/53 | Scope: Issuer December 2024 account describes existing robot and plans next generation for Q1 2025; corroborated by original Morgan Stanley exhibit 61 and contemporaneous January 2024 introduction reporting.
 - <https://magiclab.top/>
 - <https://www.magiclab.top/en/>
 - <https://www.magiclabglobal.com/uploads/file/20260716/humanoid-robot-brochure-digital-version-cn-en-1031.pdf>

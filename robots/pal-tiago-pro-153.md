@@ -48,6 +48,9 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL TIAGo Pro, pal-robotics.com/robot/tiago-pro accessed 2026-11-19
+- 2026-11-19 | Added: Careers | https://pal-robotics.com/
+- 2026-11-19 | Added: Release | https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/
+- 2026-12-03 | Introduction-date review | 2023-05-19 | PAL Robotics | TIAGo Pro introduction | https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/ | Scope: Issuer article explicitly dated 19 May 2023; original TIAGo dates not inherited.
 - <https://pal-robotics.com/robot/tiago-pro/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/>

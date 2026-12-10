@@ -471,6 +471,13 @@
         "WP-20261210-moby-model-url"
       ],
       "file": "ops/weekly-update/runs/2026-12-10-grok-catalogue.json"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
+      "result": "written_publication_pending",
+      "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
+      "file": "ops/weekly-update/runs/2026-12-10-daily-catalogue.json"
     }
   ],
   "handoffs": [
@@ -1495,6 +1502,53 @@
         }
       },
       "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
+    },
+    {
+      "plan_id": "WP-20261210-daily-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
+      "editions": [
+        "source:2026-12-10:daily-01",
+        "source:2026-12-08:daily-02",
+        "source:2026-12-09:daily-03",
+        "source:2026-12-09:daily-04",
+        "source:2026-12-08:daily-05",
+        "source:2026-12-07:daily-06",
+        "source:2026-12-09:daily-07",
+        "source:2026-12-09:daily-08",
+        "source:2026-12-10:daily-09",
+        "source:2026-12-09:daily-10",
+        "source:2026-12-08:daily-11",
+        "source:2026-12-07:daily-12",
+        "source:2026-12-07:daily-13",
+        "source:2026-12-09:daily-14",
+        "source:2026-12-09:daily-15",
+        "source:2026-12-10:daily-16",
+        "source:2026-12-10:daily-17",
+        "source:undated:daily-18"
+      ],
+      "status": "written",
+      "operations": 26,
+      "cells": 224,
+      "private_cells": 83,
+      "public_plan_sha256": "1a940155f78c5d182b6b8ea99eb5f11408e40807b578bfecba3e4bc5df130cd2",
+      "private_payload": {
+        "sha256": "e9d1c82863629ffb45626681fcd7304a3bb0f83c0eb5d3b37fca622e917dfd53",
+        "delivery": "Private local handoff for the authorized Codex native writer; never in Git"
+      },
+      "preparation": {
+        "sheet": "Software",
+        "columns": "A:C",
+        "slots": "A98:C106",
+        "empty_slots_retained": "A105:C106",
+        "new_entries": 7,
+        "table": "A1:C181",
+        "native_metadata_comparisons": 6183,
+        "differences": 0,
+        "parallel_lists_unchanged": true
+      },
+      "write_receipt": "Codex, 2026-12-10: main plan from PR737, exact head6cce8f22 reviewed, CI48568630091 successful and squash merge53545ef2; public plan and local private payload hashes checked. Fresh native ranges and source basis unchanged before one atomic batch. Wrote exactly224 planned string values. Native readback:224 values exact;7471 cell and metadata comparisons matched the intent,447 hyperlink targets exact;nine new blank Dataset cells take their native TEXT table-column number format. Existing values, formulas, links, validation, chips and layout preserved. Software A1:C181 (two prepared slots left empty), World Models E1:F22 and educational list E1:G489 unchanged; Datasets A1:AH47, Deployments A1:AU303, Other Robots A1:C96. Workbook modified2026-12-10T14:53:13.860Z. No credential, sharing or access change.",
+      "independent_readback": "Fresh complete70-tab native export reconciled by native tab names and header identity. Strict workbook-plan readback:224 cells,0 differences,447 neighbours,0 unexpected changes; allowed live changes1 Humanoids valuation and591 Investment cells. All70 headers preserved. New Software/Other Robot natural keys unique under the importer. This verifies writing, not publication.",
+      "next": "Publish the joint content batch from the written export; exact-head review, CI, merge and Pages, necessary sequential scoped production imports after fresh quota/queue gates; independently verify every new record and field."
     }
   ]
 }

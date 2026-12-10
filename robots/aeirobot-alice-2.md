@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Alice | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube | https://eng.arobot4all.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official ALICE 4/5 platform descriptions; generation ambiguity retained. | https://arobot-eng.imweb.me/logout.cm?back\_url=LzQy
+- 2026-12-03 | Introduction-date review | 2024 | AeiROBOT | ALICE 4 public introduction at RobotWorld 2024 | https://www.arobot4all.com/?bmode=view&amp;idx=125394271 | Scope: Catalogue spans ALICE 4/5; date is for the included ALICE 4 generation, not all later versions. Maker post 5 November 2024 says fourth generation newly shown at RobotWorld.
 - <https://eng.arobot4all.com/>
 - <https://arobot-eng.imweb.me/logout.cm?back_url=LzQy>
 - <https://www.arobot4all.com/?bmode=view&idx=125394271>

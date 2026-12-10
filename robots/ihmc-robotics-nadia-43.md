@@ -42,6 +42,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Nadia | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: X, LinkedIn, Careers | https://robots.ihmc.us/
+- 2026-11-23 | Platform / mobility only reviewed: IHMC primary-source Nadia design page and locomotion research; classification concerns structure, not current production. | https://robots.ihmc.us/humanoid-design
+- 2026-12-03 | Introduction-date review | 2022-10-05 | IHMC | Nadia public introduction video | https://www.ihmc.us/news20221005/ | Scope: Official announcement and accompanying introduction video dated 5 October 2022.
 - <https://robots.ihmc.us/nadia>
 - <https://robots.ihmc.us/>
 - <https://robots.ihmc.us/humanoid-design>

@@ -56,6 +56,36 @@ Separate the 2021 concept, 2022 prototypes, December 2023 Gen 2, later hand deve
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Optimus Gen 2, publicly introduced 2023-12-13. Programme history reviewed 2026-12-07 against the Integrarobot dossier, official Tesla videos, the April 2026 hand application and 2026 investor updates. Concept targets, later hands, Gen 3 plans and production-line generations remain distinct; no verified Gen 3 specification is assigned to Gen 2.
+- 2026-11-19 | https://www.integrarobot.com/p/tesla-optimus
+- 2026-11-19 | Added: H Careers (provided by Javier) | https://www.tesla.com/careers
+- 2026-12-03 | Introduction-date review | 2023-12-13 | Tesla | Optimus Gen 2 public introduction | https://www.youtube.com/watch?v=cpraXaw7dyc | Scope: Official generation-specific introduction video; not Optimus 2021 programme announcement or Gen 1.
+- 2026-12-07 | Deep review of 21 dated dossier sections; generation and evidence scope corrected | https://www.integrarobot.com/p/tesla-optimus
+- 2026-12-07 | Tesla Bot's Leg Actuator Lifting a Half-Ton Piano | https://www.youtube.com/watch?v=dliVT8cKOsc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | We, Robot | Tesla Cybercab Unveil | https://www.youtube.com/watch?v=6v6dbxPlsXs | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla AI Day 2021 | https://www.youtube.com/watch?v=j0z4FweCy4M | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla AI Day 2022 | https://www.youtube.com/watch?v=ODSJsviD\_SU | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Optimus Navigating Around | Tesla | https://www.youtube.com/watch?v=DrNcXgoFv20 | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Optimus catching ball with new hand | https://www.youtube.com/watch?v=pqIbLwIm\_Qk | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla Bot | Actuators Team | https://www.youtube.com/watch?v=1xChD-gv\_pc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Optimus - Gen 2 | Tesla | https://www.youtube.com/watch?v=cpraXaw7dyc | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla Bot Update | Sort &amp; Stretch | https://www.youtube.com/watch?v=D2vj0WcvH5c | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla Bot Update | https://www.youtube.com/watch?v=XiQkeWOFwmk | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Optimus learning to stumble | https://www.youtube.com/watch?v=C6JAuSgn3M8 | Channel identity confirmed with YouTube oEmbed; metadata does not independently validate performance
+- 2026-12-07 | Tesla: Mechanically actuated robotic hand, WO2026080687A1 | https://patents.google.com/patent/WO2026080687A1/en | Published 2026-04-16; paragraphs 0004-0009, 0030-0049; no verified production configuration or 25-actuator count
+- 2026-12-07 | Tesla Master Plan Part IV | https://www.tesla.com/master-plan-part-4 | 2025-09-01; Optimus and autonomy; indexed text read, direct archive returned 403
+- 2026-12-07 | Tesla Q4 and FY 2025 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf | p. 8, Robotics
+- 2026-12-07 | Tesla Q1 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf | p. 6, Robotics
+- 2026-12-07 | Tesla Q2 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf | p. 6, Robotics
+- 2026-12-07 | Tesla Q3 2026 Update | https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf | p. 6, Robotics; p. 9, Outlook
+- 2026-12-07 | Elon Musk at CES 2025, via X Live | https://x.com/Live/status/1877200335443304685 | Dossier identifies interview on 2025-01-09; exact statement not independently replayed
+- 2026-12-07 | Tesla Q4 2024 financial results | https://ir.tesla.com/press-release/tesla-releases-fourth-quarter-and-full-year-2024-financial-results | 2025-01-29; numerical statements transcribed by the editorial dossier, not independently replayed
+- 2026-12-07 | 2025 Annual Shareholder Meeting | Tesla | https://www.youtube.com/watch?v=VGPlvmMjPtE | 2025-11-06; dossier reports pilot line and cost/scale targets; exact technical remarks need clip verification
+- 2026-12-07 | 2026 Annual Shareholder Meeting | Tesla | https://www.youtube.com/watch?v=HuN0vGI3xok | 2026-12-03; official title/channel/date/chapters confirmed; automated captions unavailable. Do not invent exact new claims
+- 2026-12-07 | Original platform oEmbed author/text/date checked | Kovac, 2024-11-28: 22 hand DoF + 3 wrist/forearm DoF; real-time teleoperated lab clip | https://x.com/\_milankovac\_/status/1862167219649818816
+- 2026-12-07 | Original platform oEmbed author/text/date checked | Musk, 2024-01-15: shirt folding not autonomous | https://x.com/elonmusk/status/1746970616060580326
+- 2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2024-05-05: development footage, performance not quantified | https://x.com/Tesla\_Optimus/status/1787027808436330505
+- 2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2025-12-02: lab personal-record update, no numeric speed in post text | https://x.com/Tesla\_Optimus/status/1995973133770350924
+- 2026-12-07 | Original platform oEmbed author/text/date checked | Tesla Optimus, 2026-03-25: recruitment and high-volume goal | https://x.com/Tesla\_Optimus/status/2036637443429183708
 - <https://archive.md/mEWsJ>
 - <https://www.integrarobot.com/p/tesla-optimus>
 - <https://www.tesla.com/careers>

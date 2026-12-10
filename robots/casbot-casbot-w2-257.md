@@ -41,6 +41,7 @@ Confirm payload by end effector and task, battery runtime under load, delivered 
 - **Last checked**: 2026-12-09
 - **Checks recorded**: CASBOT W2 identity, architecture and introduction reviewed. Technical performance not graded.
 - **Model identity**: CASBOT W2, industrial wheeled dual-arm humanoid, checked 2026-12-09. WRC exhibitor listing and contemporaneous April launch coverage identify this model.
+- WRC exhibitor listing: architecture, modularity and control. Haidian's launch report, published 2026-04-14: event on 2026-04-10, dimensions and arm repeatability. Xinhua: WAIC 2026 presentation and industrial intent. Gasgoo: sole-feeding test, separate from robotic-arm validation of other footwear processes.
 - <https://www.worldrobotconference.com/expo/product/496.html>
 - <https://peking.bjd.com.cn/content/s69ddc915e4b0cd719ea08257.html>
 - <https://www.xinhuanet.com/finance/20260718/a82754c01428436a9b5683bdbf10d403/c.html>

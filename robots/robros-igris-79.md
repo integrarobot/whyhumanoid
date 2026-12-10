@@ -42,6 +42,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Igris | technical specifications pending; partial website/funding review
+- 2026-12-03 | Introduction-date review | 2025-02 | ROBROS | IGRIS public unveiling | https://www.robros.co.kr/en/news/62a18152-3813-47f5-a346-daccfb95c739 | Scope: Issuer release 19 February 2025 dates its unveiling to Korea Robot Conference, 12–15 February. No inference of IGRIS-C date.
 - <https://robros.co.kr/>
 - <https://www.robros.co.kr/en/news/62a18152-3813-47f5-a346-daccfb95c739>
 

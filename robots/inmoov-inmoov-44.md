@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: InMoov; printable humanoid, builder-specific configuration
+- 2026-11-19 | Corrected: N Not disclosed → 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr) | https://inmoov.fr/
+- 2026-12-03 | Introduction-date review | 2013-01 | InMoov / Gael Langevin | Integrated InMoov humanoid public presentation | https://inmoov.fr/project/?doing\_wp\_cron=1781482653.9559030532836914062500 | Scope: Project's January 2013 description presents life-size humanoid head and torso. January 2012 date describes earlier hand/project start, not humanoid presentation.
 - <https://inmoov.fr/>
 - <https://inmoov.fr/project/?doing_wp_cron=1781482653.9559030532836914062500>
 

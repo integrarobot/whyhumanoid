@@ -49,6 +49,9 @@ Company claims &gt;1,000 units deployed, a 106.286 km Guinness walk and CR/CE-MD
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT A2 Ultra and A2 Lite, agibot.com accessed 2026-11-19
+- 2026-11-19 | Added: YouTube | https://www.agibot.com/
+- 2026-11-19 | Added: Release | https://www.agibot.com.cn/news/company/post-27
+- 2026-12-03 | Introduction-date review | 2024-08-18 | IT Home | A2 family launch | https://www.ithome.com/0/789/312.htm | Scope: Contemporaneous model launch event report; combined family record counts once, not once per trim.
 - <https://www.agibot.com/products/A2_Ultra>
 - <https://www.agibot.com/>
 - <https://www.agibot.com.cn/news/company/post-27>

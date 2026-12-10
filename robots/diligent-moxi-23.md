@@ -51,6 +51,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Moxi | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision | https://www.diligentrobots.com/moxi
+- 2026-12-03 | Introduction-date review | 2018 | Diligent Robotics | Moxi public beta introduction | https://www.diligentrobots.com/press/prweb | Scope: Issuer October 2019 market-launch release explicitly states Moxi launched into beta previous year. Later Moxi 2.0 separate.
 - <https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-acquire-diligent-robotics-expanding-physical-ai>
 - <https://www.diligentrobots.com/>
 - <https://www.diligentrobots.com/moxi>

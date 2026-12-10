@@ -44,6 +44,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: CASBOT W1 wheeled embodied robot, casbot.tech/product/w1 accessed 2026-11-19
+- 2026-11-19 | Added: LinkedIn, Stock, Investors, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.cs.com.cn/ssgs/01/2026/10/26/detail\_2026102610047252.html
+- 2026-12-03 | Introduction-date review | 2025-07 | CASBOT | CASBOT W1 debut at WAIC 2025 | https://www.linkedin.com/posts/casbot\_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE | Scope: Issuer explicitly names both new robots, corroborated by contemporaneous IT Home 28 July report.
 - <https://casbot.tech/product/w1>
 - <https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html>
 - <https://www.linkedin.com/posts/casbot_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE>

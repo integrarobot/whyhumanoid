@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Torobo | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: YouTube | https://robotics.tokyo/
+- 2026-11-23 | Platform / mobility only reviewed: Official Torobo brochure specifies omnidirectional mobile base. Bipedal prototype mobility is not established for this generation. | https://robotics.tokyo/data/brochure\_Torobo\_v2\_a4\_en\_20240610.pdf
+- 2026-12-03 | Introduction-date review | 2024-06-10 | Tokyo Robotics | Current Torobo generation launch | https://robotics.tokyo/features/ | Scope: Manufacturer explicitly says new models of Torobo and Torobo Hand launched 10 June 2024; catalogue uses current Torobo, not legacy platform.
 - <https://robotics.tokyo/>
 - <https://robotics.tokyo/data/brochure_Torobo_v2_a4_en_20240610.pdf>
 - <https://robotics.tokyo/features/>

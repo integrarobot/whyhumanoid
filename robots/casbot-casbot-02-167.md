@@ -50,6 +50,8 @@ Modular DoF configurations: confirm delivered version
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: CASBOT 02 full-size bipedal humanoid, casbot.tech/product/02 accessed 2026-11-19 (Beijing Zhongke Huiling Robotics)
+- 2026-11-19 | Added: LinkedIn, Stock, Investors, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.cs.com.cn/ssgs/01/2026/10/26/detail\_2026102610047252.html
+- 2026-12-03 | Introduction-date review | 2025 | CASBOT | CASBOT 02 debut | https://www.linkedin.com/posts/casbot\_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE | Scope: Issuer says CASBOT 02 and W1 make debut at WAIC 2025; contemporaneous IT Home 28 July report corroborates. Year precision because earlier secondary June dates not verified.
 - <https://casbot.tech/product/02>
 - <https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html>
 - <https://www.linkedin.com/posts/casbot_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE>

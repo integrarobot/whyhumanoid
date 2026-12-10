@@ -52,6 +52,8 @@ Kit assembled by the buyer
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Asimov 1 open humanoid (build-it-yourself kit), menlo.ai/asimov-1 accessed 2026-11-19 (MenloAI)
+- 2026-11-19 | Added: Careers | https://menlo.ai/
+- 2026-12-03 | Introduction-date review | 2026-04 | Menlo Research | Asimov 1 official launch | https://menlo.ai/handbook/about | Scope: Manufacturer handbook explicitly says officially launched April 2026, distinct from October Product Hunt relaunch.
 - <https://menlo.ai/>
 - <https://menlo.ai/asimov-1>
 - <https://menlo.ai/handbook/about>

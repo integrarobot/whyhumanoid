@@ -34,6 +34,8 @@ Separate ROBOTO 01 from Origin; actuator torque is not robot payload
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: RoboParty; ROBOTO families and RP Hand / ROMOMO components
+- 2026-11-19 | Added: Careers | https://roboparty.com/
+- 2026-12-03 | Introduction-date review | 2026 | RoboParty / PRNewswire | ROBOTO Origin / ROBOTO 01 family public introduction | https://www.prnewswire.com/news-releases/roboparty-unveils-rp1-a-high-performance-full-stack-open-source-humanoid-robot-at-iros-302897662.html | Scope: Combined catalogue entry: Origin open-sourced January 2026; RP1 / ROBOTO 01 global unveiling 28 September 2026. Preserve year only; versions are distinct.
 - <https://roboparty.com/>
 - <https://www.prnewswire.com/news-releases/roboparty-unveils-rp1-a-high-performance-full-stack-open-source-humanoid-robot-at-iros-302897662.html>
 

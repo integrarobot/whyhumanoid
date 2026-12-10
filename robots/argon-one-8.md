@@ -41,6 +41,8 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: One | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn | https://www.argonmech.com/
+- 2026-12-03 | Introduction-date review | 2024-10 | Argon Mechatronics / EINPresswire | Argon One public introduction at FII8 | https://www.einpresswire.com/article/750545940/argon-mechatronics-unveils-argon-one-humanoid-at-fii8-pioneering-humanoid-robotics-for-advanced-manufacturing | Scope: Issuer announcement 29 October, dateline 28 October; FII8 held 29–31 October 2024. Month precision avoids conflating release dateline and demonstration day.
 - <https://www.argonmech.com/>
 - <https://www.einpresswire.com/article/750545940/argon-mechatronics-unveils-argon-one-humanoid-at-fii8-pioneering-humanoid-robotics-for-advanced-manufacturing>
 

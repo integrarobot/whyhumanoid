@@ -52,6 +52,7 @@ Hybrid teleoperation model: measure share of autonomous vs operator time
 - **Last checked**: 2026-11-19
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Avatar Robotics warehouse humanoid; avatarrobotics.com and /platform accessed 2026-11-19; no model name or spec sheet published
+- 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.avatarrobotics.com/
 - <https://www.avatarrobotics.com/>
 - <https://www.avatarrobotics.com/platform>
 

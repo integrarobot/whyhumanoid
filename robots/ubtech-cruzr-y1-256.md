@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Cruzr Y1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- 2026-12-03 | Introduction-date review | 2026-06 | GA Robotics, UBTECH distributor | Cruzr Y1 public announcement | https://ga-robotics.co.jp/pr/42511/ | Scope: Distributor dates announcement 30 June 2026; other sources refer to 25 June appearance. Month precision preserves the distinction.
 - <https://terra-robotics.de/products/ubtech-cruzr-y1-humanoider-roboter>
 - <https://ga-robotics.co.jp/pr/42511/>
 

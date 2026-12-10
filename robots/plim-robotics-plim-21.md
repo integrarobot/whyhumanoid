@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-11-27
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated; Identity and former names checked against the manufacturer's announcement
 - **Model identity**: Plim (formerly Robody), made by Plim Robotics (formerly Devanthro). The manufacturer presents Plim as a home robot with an omnidirectional wheeled base.
+- 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured
+- 2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/robodies/ → https://www.linkedin.com/company/devanthro/ | https://devanthro.com/
+- 2026-12-03 | Introduction-date review | 2026-10-16 | Plim Robotics | Plim public unveiling | https://www.plim.com/de/news | Scope: Current Plim name/design; maker distinguishes prior Robody care use since 2024.
 - <https://www.plim.com/news>
 - <https://www.plim.com/meet-plim>
 - <https://www.devanthro.com/>

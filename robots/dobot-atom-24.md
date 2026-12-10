@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Atom | technical specifications pending; partial website/funding review
+- 2026-11-19 | Added: LinkedIn, YouTube | https://www.dobot-robots.com/
+- 2026-11-23 | Platform / mobility only reviewed: Official ATOM page describes straight-knee walking; ATOM-W is distinct. | https://www.dobot-robots.com/insights/case-studies/dobot-atom.html
+- 2026-12-03 | Introduction-date review | 2025-03 | Dobot / HKEX | ATOM public launch | https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8 | Scope: Interim report 2025 printed page 7 explicitly dates official launch to March 2025.
 - <https://www.gtjai.com/en/docviewer?cat=press_releases&id=130061&lang=en>
 - <https://www.dobot-robots.com/>
 - <https://www.dobot-robots.com/insights/case-studies/dobot-atom.html>
