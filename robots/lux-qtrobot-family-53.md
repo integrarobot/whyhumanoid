@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lux-qtrobot-family-53/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: LuxAI S.A. QTrobot product family; legacy maker label Lux, same luxai.com identity and existing maker-sourced QTrobot image; hardware revision unspecified, checked 2026-12-03
 - <https://luxai.com/>
+- <https://ceur-ws.org/Vol-1861/preface.pdf>
+- <https://luxai.com/humanoid-social-robot-for-research-and-teaching/>
 
 ## Per-attribute verification
 

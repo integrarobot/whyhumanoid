@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/magiclab-magicbot-z1-160/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,7 @@ Torque, payload and battery figures measured in laboratory conditions (company)
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: MagicBot Z1 and Z1 Development Version, magiclab.top/en/z1 accessed 2026-11-19
 - <https://www.magiclab.top/en/z1>
+- <https://www.magiclab.top/news/50>
 
 ## Per-attribute verification
 

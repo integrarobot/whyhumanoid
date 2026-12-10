@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/gento-robotics-gento-luna-178/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,8 @@ Company also lists Gento Skye (wheeled lifting humanoid dev platform, 23 DoF), n
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Gento Luna wheeled foldable robot, gentorobotics.ai/products/gento-luna accessed 2026-11-19
 - <https://www.gentorobotics.ai/products/gento-luna/>
+- <https://www.gentorobotics.ai/>
+- <https://www.youtube.com/watch?v=qo_SeQFmq3o>
 
 ## Per-attribute verification
 

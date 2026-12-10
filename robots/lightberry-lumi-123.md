@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lightberry-lumi-123/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -44,6 +44,9 @@ confirm deliveries and support
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Lumi; adaptation with G1-compatible body
 - <https://lightberry.com/lumi>
+- <https://lightberry.com/>
+- <https://www.launchvideo.com/directory/lightberry>
+- <https://x.com/lightberry/status/2092670038159626632>
 
 ## Per-attribute verification
 

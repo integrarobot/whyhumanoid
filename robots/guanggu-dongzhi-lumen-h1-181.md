@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/guanggu-dongzhi-lumen-h1-181/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Lumen S1 not reviewed
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Lumen H1 (光子家族) general-purpose service humanoid, hecbot.cn product page accessed 2026-11-19 (光谷东智)
 - <https://www.hecbot.cn/product.html?type=22>
+- <https://www.hecbot.cn/>
+- <https://news.hubeidaily.net/pc/c_5545463.html>
 
 ## Per-attribute verification
 

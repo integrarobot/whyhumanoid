@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pudu-flashbot-arm-221/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,7 @@ Minimum path 65 cm (OEM); dimensions 539x515x1440 mm. Validate doors, access sys
 - **Model identity**: PUDU FlashBot Arm, checked 2026-12-01; semi-humanoid wheeled dual-arm delivery/manipulation robot; distinct from FlashBot, FlashBot Max, D7 and D9
 - <https://www.pudurobotics.com/en/products/flashbot-arm>
 - <https://www.youtube.com/watch?v=WvhUxlcuZAI>
+- <https://www.newswire.ca/news-releases/pudu-robotics-unveils-flashbot-arm-a-semi-humanoid-embodied-ai-service-robot-for-commercial-applications-859689585.html>
 
 ## Per-attribute verification
 

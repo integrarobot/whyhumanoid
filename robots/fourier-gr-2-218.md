@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fourier-gr-2-218/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Confirm hand variant, hardware/software revision and supplied compute. Approx. 3
 - **Model identity**: Fourier GR-2, OEM documentation checked 2026-12-01; standard 6-DoF hands versus optional 12-DoF hands; not GR-1
 - <https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/>
 - <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262432.html>
+- <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html>
 
 ## Per-attribute verification
 

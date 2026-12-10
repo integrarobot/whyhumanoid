@@ -1008,6 +1008,106 @@
         "known_exceptions": "two live Valuation formulas (GOOGLEFINANCE) differ from the frozen export; 162 pre-existing result display roundings up to 0.0000005",
         "close": "WH-20261209-1704-maestro-persona-publicado"
       }
+    },
+    {
+      "plan_id": "WP-20261210-grok-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261210-grok-catalogue.json",
+      "editions": [
+        "source:2026-11-30:china-export-controls",
+        "source:2026-11-30:embo-cortex",
+        "source:2026-12-03:sunday-memo-beta",
+        "source:2026-12-04:amazon-far1",
+        "source:2026-12-04:geekplus-gino1",
+        "source:2026-12-07:chengdu-honghu2",
+        "source:2026-12-08:bigwave-samsungheavy",
+        "source:2026-12-09:noble-moby"
+      ],
+      "status": "written",
+      "private_payload": {
+        "sha256": "ca6890a40cf82448e270c5c7307b5fa770ecc358a6ed8cd22f4c0b11d3f41cd6",
+        "channel": "Private writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261210-grok-catalogue",
+        "plan_main": "a15a2aaa5ec231d0881e4dcb8db6602ed70ccf0b",
+        "public_plan_sha256": "0331dcddd6d8969909369f2010abeeb9d6cd3cd578ef57e9c912465667c9505a",
+        "private_payload_sha256": "ca6890a40cf82448e270c5c7307b5fa770ecc358a6ed8cd22f4c0b11d3f41cd6",
+        "cells_checked": 122,
+        "differences": 0,
+        "neighbor_cells_and_metadata_preserved": 371,
+        "existing_cell_formats_validation_chips_and_links_preserved": true,
+        "notes": "Source review appended only on existing cells written; prior notes retained. New rows use safe native style without copied hyperlinks. Native Google-rendered layout unavailable; metadata reviewed.",
+        "native_modified_time": "2026-12-10T06:33:37.867Z",
+        "checked_at_utc": "2026-12-10T06:33:58.190717+00:00",
+        "no_credentials_sharing_or_authentication_identity_change": true
+      },
+      "independent_readback": {
+        "by": "Codex, separate fresh complete native export after write",
+        "receipt": {
+          "plan_id": "WP-20261210-grok-catalogue",
+          "public_plan_sha256": "0331dcddd6d8969909369f2010abeeb9d6cd3cd578ef57e9c912465667c9505a",
+          "private_payload_sha256": "ca6890a40cf82448e270c5c7307b5fa770ecc358a6ed8cd22f4c0b11d3f41cd6",
+          "cells_checked": 122,
+          "differences": 0,
+          "neighbour_cells_checked": 99,
+          "unexpected_changes": 0,
+          "live_market_changes": {
+            "Humanoids": 1,
+            "Investment": 158
+          }
+        },
+        "all_native_tab_names_reconciled": 70
+      },
+      "publication": {
+        "status": "pending reviewed content PR, CI, Pages, scoped production import and public readbacks"
+      },
+      "next": "Publish both plans as one catalogue batch. Preserve original written plan; apply the source-precision plan afterward. Source editions identify announcements, not distributed email editions."
+    },
+    {
+      "plan_id": "WP-20261210-grok-source-precision",
+      "plan": "ops/weekly-update/plans/WP-20261210-grok-source-precision.json",
+      "editions": [
+        "source:2026-12-08:bigwave-samsungheavy-review",
+        "source:2026-12-03:sunday-memo-profile-review"
+      ],
+      "status": "written",
+      "private_payload": {
+        "sha256": "b7740b9fb51d1bff207c3043074bf330c4ea6b5f56fe4d6c46b713351150c504",
+        "channel": "Private writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261210-grok-source-precision",
+        "plan_main": "418dc4f719275a25438d8a6d17aff8223964b912",
+        "public_plan_sha256": "392c62fea0673ea45087c6840d9886e2351ea8aa2bf61daea633ce1f32822b12",
+        "private_payload_sha256": "b7740b9fb51d1bff207c3043074bf330c4ea6b5f56fe4d6c46b713351150c504",
+        "cells_checked": 2,
+        "differences": 0,
+        "neighbor_cells_and_metadata_preserved": 267,
+        "native_modified_time": "2026-12-10T07:04:39.356Z",
+        "no_credentials_permissions_or_authentication_identity_change": true,
+        "checked_at": "2026-12-10T07:05:10.350581+00:00"
+      },
+      "independent_readback": {
+        "by": "Codex, separate fresh complete native export after write",
+        "receipt": {
+          "plan_id": "WP-20261210-grok-source-precision",
+          "public_plan_sha256": "392c62fea0673ea45087c6840d9886e2351ea8aa2bf61daea633ce1f32822b12",
+          "private_payload_sha256": "b7740b9fb51d1bff207c3043074bf330c4ea6b5f56fe4d6c46b713351150c504",
+          "cells_checked": 2,
+          "differences": 0,
+          "neighbour_cells_checked": 77,
+          "unexpected_changes": 0,
+          "live_market_changes": {
+            "Humanoids": 1,
+            "Investment": 156
+          }
+        },
+        "all_native_tab_names_reconciled": 70
+      },
+      "publication": {
+        "status": "pending reviewed content PR, CI, Pages, scoped production import and public readbacks"
+      },
+      "next": "Publish both plans as one catalogue batch. Preserve original written plan; apply the source-precision plan afterward. Source editions identify announcements, not distributed email editions."
     }
   ]
 }

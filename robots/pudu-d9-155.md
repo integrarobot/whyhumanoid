@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pudu-d9-155/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Payload is test-environment figure. Pudu notes some features are not yet availab
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PUDU D9 full-size bipedal humanoid, pudurobotics.com/en/products/d9 accessed 2026-11-19
 - <https://www.pudurobotics.com/en/products/d9>
+- <https://www.pudurobotics.com/>
+- <https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html>
 
 ## Per-attribute verification
 

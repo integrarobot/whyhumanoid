@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-x-219/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,7 @@ Compare the 1.5 kg extended-arm specification only with matching conditions. Pro
 - **Checks recorded**: OEM product page, Core Functions and Parameters and Specifications. Capacities and runtime retain stated conditions; no deployment or certification inferred. Shared corporate links/stock classification inherited, not re-audited.
 - **Model identity**: UBTECH Walker X, OEM specifications checked 2026-12-01; distinct from Walker S, S1 and S2
 - <https://www.ubtrobot.com/en/humanoid/products/walker-x>
+- <https://www.youtube.com/watch?v=4ZL3LgdKNbw>
 
 ## Per-attribute verification
 

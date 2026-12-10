@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-g1-252/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,6 +35,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.generationrobots.com/en/404544-robot-humano%C3%AFde-unitree-g1-plus.html>
 - <https://www.mybotshop.de/Unitree-G1-PLUS>
 - <https://robosavvy.co.uk/unitree-g1plus.html>
+- <https://techshare.co.jp/product/unitree/g1pl/>
 
 ## Per-attribute verification
 

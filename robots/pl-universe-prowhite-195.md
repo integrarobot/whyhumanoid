@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pl-universe-prowhite-195/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Walking speed listed as "&gt;2.5" without clear unit; Zeus 1 not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ProWhite humanoid robot, en.pl-universe.com accessed 2026-11-19
 - <https://en.pl-universe.com/Products/ProWhiteRobot>
+- <https://en.pl-universe.com/article/72/detail/20>
 
 ## Per-attribute verification
 

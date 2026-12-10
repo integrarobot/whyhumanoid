@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/vinmotion-motion-96/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Motion | technical specifications pending; partial website/funding review
 - <https://vinmotion.net/>
+- <https://ircdn.vingroup.net/storage/Uploads/0_Bao%20cao%20thuong%20nien/2025/ENG%20Vingroup%20AR25_Chap%201-6_260507.pdf#page=27>
 
 ## Per-attribute verification
 

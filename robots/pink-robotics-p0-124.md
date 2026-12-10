@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pink-robotics-p0-124/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -39,6 +39,7 @@ Confirm reach and duration of 8 kg rating
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: P0; first prototype according to manufacturer
 - <https://www.pink-robotics.com/>
+- <https://www.tu-darmstadt.de/universitaet/aktuelles_meldungen/einzelansicht_591040.de.jsp>
 
 ## Per-attribute verification
 

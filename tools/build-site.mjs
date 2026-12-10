@@ -136,7 +136,13 @@ export const RULES = {
       website: parts[2] ?? '',
       funding: /checked/i.test(funding) ? 'checked' : /pending/i.test(funding) ? 'pending' : 'unknown',
       specs: /reviewed/i.test(specs) ? 'reviewed' : /inherited/i.test(specs) ? 'inherited' : /not published/i.test(specs) ? 'unpublished' : 'unknown',
-      urls: rest.map((u) => u.trim()).filter((u) => /^https?:\/\//.test(u)),
+      // Reviewed provenance may put sources beside a dated note, or separate them with pipes/semicolons.
+      // Extract individual public links from the whole field instead of dropping inline sources.
+      urls: [...new Set(String(v ?? '').split('\n').flatMap((line) => /^https?:\/\/\S+$/.test(line.trim())
+        ? [line.trim()] : (line.match(/https?:\/\/[^\s|;,<>"']+/g) ?? [])).filter((url) => {
+        try { const u = new URL(url); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password; }
+        catch { return false; }
+      }))],
     };
   },
 };

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aeirobot-alice-2/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Alice | technical specifications pending; partial website/funding review
 - <https://eng.arobot4all.com/>
+- <https://arobot-eng.imweb.me/logout.cm?back_url=LzQy>
+- <https://www.arobot4all.com/?bmode=view&idx=125394271>
 
 ## Per-attribute verification
 

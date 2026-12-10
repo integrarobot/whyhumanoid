@@ -20,11 +20,20 @@ import { projectionProblems } from './export-public.mjs';
 import { presentationProblems, robotDisplayName, robotPresentation } from './robot-presentation.mjs';
 import { makerHeroLinks } from './robot-routes.mjs';
 import { readProfileSpecs, benchmarkProfilePath } from './benchmark-profile-view.mjs';
+import { RULES } from './build-site.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const failures = [];
 const fail = (m) => failures.push(m);
+for (const [value, expected] of [
+  ['2026-12-10 | Identity reviewed | https://example.com/announcement ; https://example.com/investment', ['https://example.com/announcement', 'https://example.com/investment']],
+  ['2026-12-10 | Reviewed\nhttps://example.com/announcement\nhttps://example.com/announcement', ['https://example.com/announcement']],
+  ['2026-12-10 | Reviewed\nhttps://example.com/report?parts=a,b', ['https://example.com/report?parts=a,b']],
+  ['2026-12-10 | https://user:pw@example.com/ javascript:alert(1)', []],
+]) {
+  if (JSON.stringify(RULES.chk(value).urls) !== JSON.stringify(expected)) fail('Sources and checks: inline, deduplicated and credential-free links must be extracted correctly');
+}
 const { files, model } = buildPages();
 const doc = (path) => new JSDOM(read(`${path.slice(1)}index.html`)).window.document;
 const exists = (href) => {

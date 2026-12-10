@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/droidup-moya-174/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,7 @@ Hyper-realistic social humanoid, not a work robot
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Moya fully bionic robot, droidup.com/product/7 accessed 2026-11-19
 - <https://www.droidup.com/product/7>
+- <https://newatlas.com/ai-humanoids/moya-droidup-lifelike-robot>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotis-ai-worker-ffw-bg2-251/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -34,6 +34,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://ai.robotis.com/ai_worker/hardware_ai_worker.html>
 - <https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html>
 - <https://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html>
+- <https://zdnet.co.kr/view/?no=20250607141344>
 
 ## Per-attribute verification
 

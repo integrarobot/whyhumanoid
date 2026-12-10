@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-ari-152/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,9 @@ Social/research robot, not for manipulation-heavy tasks
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL ARI social and collaborative robot, pal-robotics.com/robot/ari accessed 2026-11-19
 - <https://pal-robotics.com/robot/ari/>
+- <https://pal-robotics.com/>
+- <https://pal-robotics.com/timeline/>
+- <https://pal-robotics.com/blog/creation-customisable-social-robot-ari/>
 
 ## Per-attribute verification
 

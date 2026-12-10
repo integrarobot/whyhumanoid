@@ -16,7 +16,7 @@ const model = readWikiModel();
 // 28 articles). A content change needs a new review and a new hash here. The first collection's packet (10 actuation
 // articles, ops/wiki/2026-11-30/review.md) stays as history with its own hash, and its articles and sources are
 // unchanged, field for field, in the combined corpus.
-const REVIEWED_SHA = '0ec689e589b1dc0beaed81af32d198ea34e9801a5998f353d572a4f7b5e7692d';
+const REVIEWED_SHA = '25c7c42309a4e7d233f3b235b10aeec80e3dae8829de55902fda75df2deb5446';
 const COURSE_SHA = 'fe9030f6440885cc06fa8f58626ba49bd9a4cdb2fcdd53fc8c9c410dab34b914';
 const COURSE_PACKET = 'ops/wiki/2026-11-30-course/articles.en.json';
 const FIRST_SHA = 'b31348705ea0bd71f94ee0fc055ec993805fd17c7656b2e1d187bb7d5d7e0832';
@@ -37,13 +37,13 @@ test('the published source is the reviewed packet, unchanged', () => {
   assert.deepEqual(model.sources.slice(0, course.sources.length), course.sources);
   assert.equal(sha(WIKI_FIRST_PACKET), FIRST_SHA, 'the first collection stays as history');
   assert.deepEqual(validateWiki(model), []);
-  assert.equal(model.articles.length, 31);
-  assert.equal(model.sources.length, 79);
+  assert.equal(model.articles.length, 32);
+  assert.equal(model.sources.length, 80);
   const texts = model.articles.flatMap((a) => [a.summary, ...a.sections.flatMap((s) => s.blocks.map((b) => b.text))]);
   assert.equal(texts.reduce((n, t) => n + [...t.matchAll(LINK)].length, 0), 70, 'contextual concept links');
-  assert.equal(model.articles.reduce((n, a) => n + a.sections.reduce((m, s) => m + s.blocks.length, 0), 0), 211, 'cited paragraph blocks');
-  assert.equal(model.articles.reduce((n, a) => n + a.infobox.length, 0), 143, 'infobox fields');
-  assert.deepEqual(model.articles.map((a) => a.slug), [...FIRST_SLUGS, ...NEW_SLUGS, ...CONTROL_SLUGS]);
+  assert.equal(model.articles.reduce((n, a) => n + a.sections.reduce((m, s) => m + s.blocks.length, 0), 0), 213, 'cited paragraph blocks');
+  assert.equal(model.articles.reduce((n, a) => n + a.infobox.length, 0), 145, 'infobox fields');
+  assert.deepEqual(model.articles.map((a) => a.slug), [...FIRST_SLUGS, ...NEW_SLUGS, ...CONTROL_SLUGS, 'china-legged-robot-export-controls']);
   // The first ten articles and seventeen sources are the first collection's, field for field.
   const first = JSON.parse(file(WIKI_FIRST_PACKET));
   assert.deepEqual(model.articles.slice(0, 10), first.articles);
@@ -85,8 +85,8 @@ test('the validator fails on anything a reader could not follow', () => {
 const pages = wikiUrls(model);
 const dom = (path) => new JSDOM(file(`${path.slice(1)}index.html`)).window.document;
 
-test('thirty-eight pages in the shared shell: canonical, indexed, one h1, the confirmed categories in order, Wiki in the footer', () => {
-  assert.equal(pages.length, 38);
+test('thirty-nine pages in the shared shell: canonical, indexed, one h1, the confirmed categories in order, Wiki in the footer', () => {
+  assert.equal(pages.length, 39);
   assert.equal(pages.filter((p) => p.startsWith('/wiki/category/')).length, 6);
   const generated = [];
   const walk = (rel) => { for (const e of readdirSync(new URL(rel, root), { withFileTypes: true })) { if (e.isDirectory()) walk(`${rel}${e.name}/`); else generated.push(`/${rel}`); } };
@@ -180,7 +180,7 @@ test('articles: lead, infobox, contents, sections, see also, numbered references
   assert.ok(index.querySelector(`.wiki-seed a[href="${seed.url}"]`));
   assert.ok(index.querySelector('.wiki-seed').textContent.includes(seed.accessNote));
   allSources.add(seed.id);
-  assert.equal(allSources.size, 79, 'all 79 sources reach a reader');
+  assert.equal(allSources.size, 80, 'all 80 sources reach a reader');
   // The seed belongs to the first collection's history: the main page says so and it supports no later article.
   assert.match(index.querySelector('.wiki-seed').textContent, /first collection/i);
   assert.match(index.querySelector('.wiki-seed').textContent, /does not support the articles added later/);
@@ -200,7 +200,7 @@ test('main page and categories: every article in HTML, search by title, alias, s
   const visible = (w) => [...w.document.querySelectorAll('[data-wiki-list] li')].filter((li) => !li.hidden).map((li) => li.querySelector('a').textContent);
   const type = (w, v) => { const i = w.document.querySelector('[data-wiki-filter]'); i.value = v; i.dispatchEvent(new w.Event('input')); };
   const w = run('/wiki/');
-  assert.equal(visible(w).length, 31, 'all thirty-one without a query');
+  assert.equal(visible(w).length, 32, 'all thirty-two without a query');
   assert.deepEqual(visible(w), [...model.articles].map((a) => a.title).sort((a, b) => a.localeCompare(b, 'en')), 'A to Z');
   assert.ok(w.document.querySelector('label[for=wiki-q]'), 'labelled search');
   type(w, 'Planetary gearbox');
@@ -220,11 +220,11 @@ test('main page and categories: every article in HTML, search by title, alias, s
   assert.equal(w.document.querySelector('[data-wiki-empty]').hidden, false);
   assert.match(w.document.querySelector('[data-wiki-status]').textContent, /0 articles match/);
   type(w, '');
-  assert.equal(visible(w).length, 31);
+  assert.equal(visible(w).length, 32);
   assert.equal(w.document.querySelector('[data-wiki-empty]').hidden, true);
   const fromAddress = run('/wiki/', '?q=roller%20screw');
   assert.equal(fromAddress.document.querySelector('[data-wiki-filter]').value, 'roller screw', 'a query in the address is applied');
-  assert.ok(visible(fromAddress).includes('Planetary roller screw') && visible(fromAddress).length < 31);
+  assert.ok(visible(fromAddress).includes('Planetary roller screw') && visible(fromAddress).length < 32);
   for (const c of WIKI_CATEGORIES) {
     const d = dom(`/wiki/category/${c.slug}/`);
     assert.equal(d.querySelector('h1').textContent, c.name);

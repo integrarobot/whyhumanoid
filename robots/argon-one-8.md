@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/argon-one-8/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -42,6 +42,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: One | technical specifications pending; partial website/funding review
 - <https://www.argonmech.com/>
+- <https://www.einpresswire.com/article/750545940/argon-mechatronics-unveils-argon-one-humanoid-at-fii8-pioneering-humanoid-robotics-for-advanced-manufacturing>
 
 ## Per-attribute verification
 

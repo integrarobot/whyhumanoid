@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/faraday-future-master-225/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Master; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotseuropa.com/eu-es/FF-Master-EDU.htm>
 - <https://www.robotseuropa.com/eu-es/FF-Master-Ultra.htm>
+- <https://www.youtube.com/watch?v=VU7wbDbjGZA>
 
 ## Per-attribute verification
 

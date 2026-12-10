@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/apptronik-apollo-2-7/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -66,6 +66,7 @@ Request Apollo 2 specifications and configuration
 - <https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a>
 - <https://apptronik.com/apollo/apollo-2>
 - <https://apptronik.com/product-page>
+- <https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work>
 
 ## Per-attribute verification
 

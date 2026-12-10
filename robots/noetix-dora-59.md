@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-dora-59/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Dora | technical specifications pending; partial website/funding review
 - <https://en.noetixrobotics.com/products.html>
+- <https://www.caixinglobal.com/2026-03-02/noetix-robotics-raises-nearly-1-billion-yuan-after-spring-festival-gala-skit-102418646.html>
+- <https://cntechpost.com/2026/03/03/noetix-robotics-gets-catl-linked-backing/>
+- <https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf#page=47>
 
 ## Per-attribute verification
 

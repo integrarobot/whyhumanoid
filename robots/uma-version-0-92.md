@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/uma-version-0-92/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - <https://www.linkedin.com/posts/uma-robots_very-first-release-from-us-main-stage-at-activity-7480613398376910848-qOP5>
 - <https://youtu.be/0vc-dAQDIQc>
 - <https://uma.bot/>
+- <https://www.newswire.co.kr/newsRead.php?no=1038241>
 
 ## Per-attribute verification
 

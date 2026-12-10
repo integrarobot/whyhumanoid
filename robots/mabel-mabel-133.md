@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mabel-mabel-133/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -30,6 +30,8 @@ Research open-source build; fingertip reach floor to 2.23 m; parts cost excludes
 - **Last checked**: 2026-11-19
 - **Checks recorded**: https://robotmabel.github.io/website/index.html
 - **Model identity**: MABEL v1.0 open-source mobile bimanual robot (robotmabel.github.io)
+- <https://robotmabel.github.io/website/index.html>
+- <https://arxiv.org/abs/2611.04083>
 
 ## Per-attribute verification
 

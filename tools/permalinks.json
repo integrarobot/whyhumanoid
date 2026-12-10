@@ -780,6 +780,12 @@
     ],
     "257": [
       "casbot-casbot-w2-257"
+    ],
+    "258": [
+      "noble-machines-moby-258"
+    ],
+    "259": [
+      "chengdu-humanoid-robot-innovation-center-honghu-ii-259"
     ]
   },
   "companies": {
@@ -1813,7 +1819,8 @@
         "noble-machines"
       ],
       "robots": [
-        107
+        107,
+        258
       ],
       "organization_ids": []
     },
@@ -6541,6 +6548,24 @@
       "organization_ids": [
         "org_fujian_xinbai_sports"
       ]
+    },
+    "mfr_chengdu_humanoid_robot_innovation_center": {
+      "slugs": [
+        "chengdu-humanoid-robot-innovation-center"
+      ],
+      "robots": [
+        259
+      ],
+      "organization_ids": []
+    },
+    "org_samsung_heavy_industries": {
+      "slugs": [
+        "samsung-heavy-industries"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_samsung_heavy_industries"
+      ]
     }
   },
   "other_robots": {
@@ -8855,6 +8880,9 @@
     ],
     "dep_casbot_fujian_xinbai_putian": [
       "casbot-fujian-xinbai-putian"
+    ],
+    "dep_bigwave_samsung_heavy_hyper_foundry_development": [
+      "bigwave-samsung-heavy-hyper-foundry-development"
     ]
   },
   "software": [
@@ -8947,7 +8975,8 @@
     "/wiki/category/robot-learning/",
     "/wiki/walking-balance/",
     "/wiki/robot-kinematics/",
-    "/wiki/whole-body-control/"
+    "/wiki/whole-body-control/",
+    "/wiki/china-legged-robot-export-controls/"
   ],
   "benchmarks": [
     "/benchmarks/aa-robotics-sim/",

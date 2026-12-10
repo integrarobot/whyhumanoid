@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-h1-2-246/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: H1-2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.unitree.com/h1/>
 - <https://www.robotseuropa.com/eu-es/Unitree-H1-2-Universal-Humanoid-Robot.htm>
+- <https://static.sse.com.cn/stock/disclosure/announcement/c/202603/002178_20260320_OE27.pdf#page=177>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/enactic-openarm-2-0-arms-25/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,6 +48,7 @@ The available page extraction contains zero-valued counters; specifications rema
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: OpenArm: component / bimanual platform; not a complete humanoid
 - <https://openarm.dev/>
+- <https://enactic.ai/>
 
 ## Per-attribute verification
 

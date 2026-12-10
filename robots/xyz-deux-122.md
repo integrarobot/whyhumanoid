@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xyz-deux-122/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -43,6 +43,7 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: DEUX; 35 kg base + 25 kg robot
 - <https://xyzcorp.imweb.me/DEUX>
+- <https://www.youtube.com/watch?v=tqhQTiX0NPw>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mirsee-robotics-mh3-212/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,7 @@ Inherently stable design with power-off brakes (company). Payload not quantified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: MH3 third-generation humanoid, mirsee.com accessed 2026-11-19 (earlier MH2 2023, MH1 2021)
 - <https://www.mirsee.com/>
+- <https://www.youtube.com/watch?v=n177Zja4E4o>
 
 ## Per-attribute verification
 

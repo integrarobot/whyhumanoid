@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pudu-d7-68/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -47,6 +47,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: D7 | technical specifications pending; partial website/funding review
 - <https://www.pudurobotics.com/it/news/917>
+- <https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation>
+- <https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml>
+- <https://www.pudurobotics.com/en/products/d7>
+- <https://www.prnewswire.com/news-releases/pudu-robotics-unveils-their-pudu-d7-semi-humanoid-robot-showcasing-breakthrough-capabilities-and-strategic-vision-for-humanoid-robotics-302253037.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/foundation-phantom-mk1-31/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Phantom MK1 | technical specifications pending; partial website/funding review
 - <https://foundation.bot/>
+- <https://foundation.bot/careers>
+- <https://capitalainvestments.com/wp-content/uploads/2026/03/Newsweek-USA-November-28-2025.pdf#page=20>
 
 ## Per-attribute verification
 

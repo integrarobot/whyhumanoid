@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/gac-group-gomate-33/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,10 @@ Height depends on mode; weight not in GAC release; first deployment on GAC car l
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: GoMate (GAC 3rd-gen embodied humanoid), GAC news 2024-12-27
 - <https://www.gacgroup.com/en-eu>
+- <https://www.gacgroup.com/cn/news/detail?baseid=18961>
+- <http://kjj.gz.gov.cn/ztzl/zzql/ldzs/kjzk/content/post_10215210.html>
+- <https://cnevpost.com/2024/12/26/gac-unveils-humanoid-robot-gomate/>
+- <https://www.gacgroup.com/cn/about/history>
 
 ## Per-attribute verification
 

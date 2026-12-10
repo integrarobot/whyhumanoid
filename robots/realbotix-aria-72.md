@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/realbotix-aria-72/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Aria | technical specifications pending; partial website/funding review
 - <https://www.realbotix.com/>
+- <https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20241118/SEDAR_PLUS/CSA_SEDAR_PLUS_NOTICE_RECORD_ID_33332.pdf#page=1>
 
 ## Per-attribute verification
 

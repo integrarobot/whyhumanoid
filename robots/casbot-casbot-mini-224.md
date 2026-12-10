@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/casbot-casbot-mini-224/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,6 +32,9 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: CASBOT Mini; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotseuropa.com/eu-es/Casbot-Mini-Bipedal-Humanoid-Robot.htm>
+- <https://casbot.tech/>
+- <https://www.xinhuanet.com.cn/finance/20260411/001b10b4e486438b831c4b1eb9dd7e13/c.html>
+- <https://capital.lenovo.com/news/detail/id/1199/s/1.html).>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/asus-gallop-135/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -58,6 +58,7 @@ Training and testing at an ASUS group EMS station, not production. 99.5% within 
 - **Model identity**: Gallop, ASUS's first humanoid (Humanoid Robotics BU, Physical AI Solutions Business Group); no version or specification sheet published
 - <https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot>
 - <https://www.asus.com/EVENT/Investor/about_profile>
+- <https://press.asus.com/blog/factory-proven-physical-ai-asus-gallop-humanoid-robot/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/geek-gino-1-213/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,11 @@ Arm/hand specs only seen in secondary press, not entered
 - **Model identity**: Gino 1 general-purpose warehouse humanoid (Geekplus), official Geekplus news pages accessed 2026-11-19
 - <https://www.geekplus.com/resources/news/geekplus-brings-pioneering-geekplus-brain-embodied-intelligence-and-integrated-robotics-platform-to-logimat-2026>
 - <https://www.geekplus.jp/news/20260818/>
+- <https://www.geekplus.com/>
+- <https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics>
+- <https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf>
+- <https://prtimes.jp/main/html/rd/p/000000048.000060368.html>
+- <https://www.financialcontent.com/article/accwirecq-2026-12-9-geekplus-gino-1-humanoid-robot-ships-in-batches-less-than-five-months-after-debut>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/clone-clone-18/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Clone | technical specifications pending; partial website/funding review
 - <https://www.clonerobotics.com/>
+- <https://www.clonerobotics.com/android>
+- <https://robotsinthehouse.com/companies/clone-robotics/>
 
 ## Per-attribute verification
 

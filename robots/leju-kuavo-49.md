@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/leju-kuavo-49/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -55,6 +55,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kuavo | technical specifications pending; partial website/funding review
 - <https://www.lejurobot.com/en>
+- <https://www.yicai.com/news/102873861.html>
+- <https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html>
+- <https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/>
+- <https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cyborg-robotics-cyborg-r01-169/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,7 @@ Product page not reviewed; specifications not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-R01 full-size bipedal humanoid, cyb-org.cn homepage accessed 2026-11-19 (Shenzhen Cyborg Robotics)
 - <https://www.cyb-org.cn/>
+- <https://www.cyb-org.cn/index.php?id=29>
 
 ## Per-attribute verification
 

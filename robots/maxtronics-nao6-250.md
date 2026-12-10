@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/maxtronics-nao6-250/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -34,6 +34,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://maxtronics.com/en/nao6/>
 - <https://www.generationrobots.com/en/403100-programmable-humanoid-robot-nao-v6.html>
 - <https://www.robotlab.com/store/nao/>
+- <https://www.jtp.co.jp/news/2018-06-27-001-2/>
 
 ## Per-attribute verification
 

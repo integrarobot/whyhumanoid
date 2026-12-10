@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/igus-iggy-rob-42/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -47,6 +47,8 @@ Separate claimed savings/ROI from measured results; request complete-system spec
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Iggy Rob; igus platform
 - <https://www.igus.com/automation/news/humanoid-robot>
+- <https://www.igus.com/>
+- <https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/>
 
 ## Per-attribute verification
 

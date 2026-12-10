@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/menlo-asimov-1-192/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,7 @@ Kit assembled by the buyer
 - **Model identity**: Asimov 1 open humanoid (build-it-yourself kit), menlo.ai/asimov-1 accessed 2026-11-19 (MenloAI)
 - <https://menlo.ai/>
 - <https://menlo.ai/asimov-1>
+- <https://menlo.ai/handbook/about>
 
 ## Per-attribute verification
 

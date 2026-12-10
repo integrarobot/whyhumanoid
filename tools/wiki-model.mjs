@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs';
 
 export const WIKI_SOURCE = 'knowledge/wiki/articles.json';
-export const WIKI_PACKET = 'ops/wiki/2026-12-09-walking-control/articles.en.json';
+export const WIKI_PACKET = 'ops/wiki/2026-12-10-export-controls/articles.en.json';
 // The first reviewed collection (10 actuation articles, 17 sources), kept as history.
 export const WIKI_FIRST_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
 export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';

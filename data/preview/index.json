@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-09T20:06:40.600Z",
+   "snapshot": "2026-12-10T07:04:39.356Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 299,
-   "source_rows_total": 299,
-   "preview_entries": 299,
-   "preview_source_rows": 299,
+   "entries_total": 300,
+   "source_rows_total": 300,
+   "preview_entries": 300,
+   "preview_source_rows": 300,
    "fields": [
     "record_id",
     "organization_id",
@@ -281,7 +281,7 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-09T18:17:13.405Z",
+   "snapshot": "2026-12-10T07:04:39.356Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
    "entries_total": 184,

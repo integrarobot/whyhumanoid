@@ -1,17 +1,17 @@
 {
  "version": 1,
- "snapshot": "2026-12-09T20:06:40.600Z",
+ "snapshot": "2026-12-10T07:04:39.356Z",
  "totals": {
-  "records": 299,
-  "deployments": 172,
-  "organisations": 119
+  "records": 300,
+  "deployments": 173,
+  "organisations": 120
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 31,
    "pilot": 136,
-   "ann": 55,
+   "ann": 56,
    "unc": 77
   },
   "by_sector": [
@@ -100,8 +100,12 @@
     "records": 3
    },
    {
+    "key": "shipbuilding",
+    "records": 3
+   },
+   {
     "key": "other",
-    "records": 30
+    "records": 28
    }
   ],
   "by_country": [
@@ -151,7 +155,7 @@
    },
    {
     "key": "other",
-    "records": 55
+    "records": 56
    }
   ],
   "by_year": [
@@ -173,7 +177,7 @@
    },
    {
     "key": "2026",
-    "records": 197
+    "records": 198
    },
    {
     "key": "other",
@@ -5476,6 +5480,39 @@
     "South Korea"
    ],
    "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "ann",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 1,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_samsung_heavy_industries",
+    "name": "Samsung Heavy Industries"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Unspecified humanoid",
+   "robot": null,
+   "level": null,
+   "sector": "shipbuilding",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
    "country_multiple": false,
    "years": [
     2026,
@@ -10843,7 +10880,8 @@
    "roles": {},
    "countries": [],
    "robots": [
-    107
+    107,
+    258
    ],
    "organization_ids": [],
    "entity": null,
@@ -12373,6 +12411,22 @@
    "countries": [],
    "robots": [
     250
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_chengdu_humanoid_robot_innovation_center",
+   "slug": "chengdu-humanoid-robot-innovation-center",
+   "name": "Chengdu Humanoid Robot Innovation Center",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    259
    ],
    "organization_ids": [],
    "entity": null,
@@ -22169,6 +22223,71 @@
     "source_publisher": "CyberRobooo on X (footage credited to CASBOT)",
     "source_url": "https://x.com/CyberRobooo/status/2130710099878678750",
     "publication_date": "2026-12-09"
+   }
+  },
+  {
+   "id": "org_samsung_heavy_industries",
+   "slug": "samsung-heavy-industries",
+   "name": "Samsung Heavy Industries",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "South Korea"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_samsung_heavy_industries"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 1,
+     "unc": 0
+    },
+    "sectors": [
+     "shipbuilding"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Unspecified humanoid",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 1,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Samsung Heavy Industries",
+    "robot_recorded": "Unspecified humanoid",
+    "country": null,
+    "status": "ann",
+    "verification_status": "media_reported",
+    "source_publisher": "Edaily",
+    "source_url": "https://en.edaily.co.kr/news/eda202612085112/",
+    "publication_date": "2026-12-08"
    }
   }
  ],

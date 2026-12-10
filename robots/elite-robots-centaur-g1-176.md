@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/elite-robots-centaur-g1-176/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,8 @@ Spec table on page is garbled in text capture; full parameter sheet is a downloa
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: Centaur-G1 wheeled humanoid flagship (艾利特 Elite Robots), elibot.com/product/wheeled accessed 2026-11-19
 - <https://www.elibot.com/product/wheeled>
+- <https://www.elibot.com/>
+- <https://www.sipac.gov.cn/szgyyqenglish/News/202606/6768a182bf4e40f691a287a9613f9a03.shtml>
 
 ## Per-attribute verification
 

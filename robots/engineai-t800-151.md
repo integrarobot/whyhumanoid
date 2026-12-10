@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-t800-151/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: EngineAI T800 Basic / Open Source / Pro / Max editions, en.engineai.com.cn/product-t800 accessed 2026-11-19
 - <https://en.engineai.com.cn/product-t800>
+- <https://en.engineai.com.cn/>
+- <https://en.engineai.com.cn/about-news-media/37.html>
+- <https://en.engineai.com.cn/about-news/37.html>
 
 ## Per-attribute verification
 

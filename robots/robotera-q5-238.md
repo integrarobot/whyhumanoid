@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotera-q5-238/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Q5; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotera.com/en/robotics/Q5.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm>
+- <https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5>
 
 ## Per-attribute verification
 

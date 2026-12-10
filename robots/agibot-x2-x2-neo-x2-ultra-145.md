@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-x2-x2-neo-x2-ultra-145/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT X2 Neo and X2 Ultra (new version), agibot.com/products/X2 accessed 2026-11-19
 - <https://www.agibot.com/products/X2>
+- <https://www.agibot.com/>
+- <https://www.yicaiglobal.com/news/chinas-agibot-launches-new-humanoid-robot-starts-recruiting-commercial-allies>
+- <https://www.newsfilecorp.com/company/10589/41Caijing%26pg%3D3?lang=fr>
 
 ## Per-attribute verification
 

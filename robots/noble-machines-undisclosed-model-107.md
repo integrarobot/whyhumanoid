@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noble-machines-undisclosed-model-107/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,8 +33,8 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 - **Company country**: USA
 - **Listing**: Private
 - **Valuation**: Not verified
-- **Rounds**: Not verified
-- **Investors**: Not verified
+- **Rounds**: New investment announced 2026-12-09; round size, stage and valuation not disclosed
+- **Investors**: UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)
 - **Careers**: https://www.noblemachines.ai/company#jobs
 
 [Company profile](https://whyhumanoid.com/companies/noble-machines/)
@@ -50,6 +50,8 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Noble Machines platform; product name unconfirmed
 - <https://www.noblemachines.ai/>
+- <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
+- <https://news.panasonic.com/global/press/en261209-2>
 
 ## Per-attribute verification
 

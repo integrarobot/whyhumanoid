@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tian-yi-2-0-205/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,9 @@ Specs not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 具身天轶 2.0 Tian Yi 2.0, x-humanoid.com accessed 2026-11-19
 - <https://www.x-humanoid.com/detail/tianyi.html>
+- <https://www.x-humanoid.com/m/news-view-246.html>
+- <https://www.caixin.com/2026-02-03/102411100.html>
+- <https://kfqgw.beijing.gov.cn/ywdt/tt/202508/t20250825_4246631.html>
 
 ## Per-attribute verification
 

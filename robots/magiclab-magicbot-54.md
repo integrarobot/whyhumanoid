@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/magiclab-magicbot-54/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Magicbot | technical specifications pending; partial website/funding review
 - <https://magiclab.top/>
 - <https://www.magiclab.top/en/>
+- <https://www.magiclabglobal.com/uploads/file/20260716/humanoid-robot-brochure-digital-version-cn-en-1031.pdf>
+- <https://www.magiclab.top/en/news/53>
 
 ## Per-attribute verification
 

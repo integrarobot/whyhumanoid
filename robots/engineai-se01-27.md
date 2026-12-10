@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-se01-27/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -47,6 +47,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: SE01 | technical specifications pending; partial website/funding review
 - <https://www.engineai.com.cn/>
+- <https://www.engineai.com.cn/about-news-media/55.html>
+- <https://www.duoluntech.com/en/index.php/news/detail/297.html>
+- <https://www.engineai.com.cn/product-se01>
+- <https://en.engineai.com.cn/about-process-se01.html>
 
 ## Per-attribute verification
 

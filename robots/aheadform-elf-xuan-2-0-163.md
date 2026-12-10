@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aheadform-elf-xuan-2-0-163/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,7 @@ Hyper-realistic expressive robot for interaction, not a manipulation/work robot.
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Elf·Xuan 2.0, EIF series upper-body bionic robot, aheadform.com accessed 2026-11-19; Origin F1 / M1 desktop bionic heads not included
 - <https://www.aheadform.com/>
+- <https://www.youtube.com/watch?v=Y04xlNj4giw>
 
 ## Per-attribute verification
 

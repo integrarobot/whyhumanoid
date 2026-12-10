@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unix-wanda-94/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Wanda | technical specifications pending; partial website/funding review
 - <https://www.unix-group.ai/>
+- <https://cn.chinadaily.com.cn/a/202611/09/WS6af1810de4b0e14252fca040.html>
+- <https://www.unix-group.ai/cn/News>
+- <https://www.unix-group.ai/cn/News?page=8>
 
 ## Per-attribute verification
 

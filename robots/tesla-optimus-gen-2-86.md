@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tesla-optimus-gen-2-86/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -57,6 +57,34 @@ Separate the 2021 concept, 2022 prototypes, December 2023 Gen 2, later hand deve
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Optimus Gen 2, publicly introduced 2023-12-13. Programme history reviewed 2026-12-07 against the Integrarobot dossier, official Tesla videos, the April 2026 hand application and 2026 investor updates. Concept targets, later hands, Gen 3 plans and production-line generations remain distinct; no verified Gen 3 specification is assigned to Gen 2.
 - <https://archive.md/mEWsJ>
+- <https://www.integrarobot.com/p/tesla-optimus>
+- <https://www.tesla.com/careers>
+- <https://www.youtube.com/watch?v=cpraXaw7dyc>
+- <https://www.youtube.com/watch?v=dliVT8cKOsc>
+- <https://www.youtube.com/watch?v=6v6dbxPlsXs>
+- <https://www.youtube.com/watch?v=j0z4FweCy4M>
+- <https://www.youtube.com/watch?v=ODSJsviD_SU>
+- <https://www.youtube.com/watch?v=DrNcXgoFv20>
+- <https://www.youtube.com/watch?v=pqIbLwIm_Qk>
+- <https://www.youtube.com/watch?v=1xChD-gv_pc>
+- <https://www.youtube.com/watch?v=D2vj0WcvH5c>
+- <https://www.youtube.com/watch?v=XiQkeWOFwmk>
+- <https://www.youtube.com/watch?v=C6JAuSgn3M8>
+- <https://patents.google.com/patent/WO2026080687A1/en>
+- <https://www.tesla.com/master-plan-part-4>
+- <https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf>
+- <https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf>
+- <https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q2-2026-Update.pdf>
+- <https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf>
+- <https://x.com/Live/status/1877200335443304685>
+- <https://ir.tesla.com/press-release/tesla-releases-fourth-quarter-and-full-year-2024-financial-results>
+- <https://www.youtube.com/watch?v=VGPlvmMjPtE>
+- <https://www.youtube.com/watch?v=HuN0vGI3xok>
+- <https://x.com/_milankovac_/status/1862167219649818816>
+- <https://x.com/elonmusk/status/1746970616060580326>
+- <https://x.com/Tesla_Optimus/status/1787027808436330505>
+- <https://x.com/Tesla_Optimus/status/1995973133770350924>
+- <https://x.com/Tesla_Optimus/status/2036637443429183708>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-bumi-230/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,6 +35,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.robotseuropa.com/eu-es/Noetix-BUMI-EDU-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-BUMI-EDU-MAX-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-BUMI-EDU-PRO-Humanoid-Robot.htm>
+- <https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032703021_c.pdf#page=24>
 
 ## Per-attribute verification
 

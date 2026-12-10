@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/astribot-s1-10/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,11 @@ Distinguish hand speed from travel speed; repeat tests with specified load and r
 - **Model identity**: Astribot S1; current research specifications
 - <https://www.astribot.com/en/product/>
 - <https://www.astribot.com/>
+- <https://astribot.com/>
+- <https://www.jiemian.com/article/14525687.html>
+- <https://finance.sina.com.cn/stock/t/2026-10-13/doc-iniuzzhf4981236.shtml>
+- <https://www.prnewswire.com/apac/zh/news-releases/150-302928974.html>
+- <https://www.youtube.com/watch?v=AePEcHIIk9s>
 
 ## Per-attribute verification
 

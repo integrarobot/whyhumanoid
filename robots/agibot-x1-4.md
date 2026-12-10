@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-x1-4/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -48,6 +48,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - <https://technode.com/2026/10/14/robot-maker-agibot-nears-new-funding-round-at-rmb-50-billion-valuation/>
 - <https://agibot.com/products/X1>
 - <https://www.agibot.com/>
+- <https://github.com/AGIBOTTech/AGIBOT_x1_hardware>
+- <https://www.agibot.com.cn/news/company/post-27>
+- <https://www.ithome.com/0/789/312.htm>
 
 ## Per-attribute verification
 

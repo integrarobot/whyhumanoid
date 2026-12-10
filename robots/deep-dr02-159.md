@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/deep-dr02-159/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: DEEP Robotics DR02 and DR02 Pro, deeprobotics.cn product page accessed 2026-11-19
 - <https://www.deeprobotics.cn/en/products/detail/5.html>
+- <https://www.deeprobotics.cn/>
+- <https://pdf.dfcfw.com/pdf/H2_AN202605181822411069_1.pdf>
 
 ## Per-attribute verification
 

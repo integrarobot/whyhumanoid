@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/model-undisclosed-model-57/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -39,6 +39,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Model.inc home-humanoid prototype shown at January 2026 founder/investor event; product name unpublished; original model.inc domain is historical and is not restored as a current maker website, checked 2026-12-03
 - <https://model.inc/>
+- <https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kaist-drcd-lab-kaist-humanoid-185/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Research robot; specs not published on lab page
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: KAIST Humanoid, "full-size humanoid robot for dynamic locomotion, fully custom actuator system", KAIST Dynamic Robot Control &amp; Design Lab robots page accessed 2026-11-19
 - <https://www.dynamicrobot.kaist.ac.kr/new-page>
+- <https://www.youtube.com/watch?v=HBFZ2a0Dj9s>
 
 ## Per-attribute verification
 

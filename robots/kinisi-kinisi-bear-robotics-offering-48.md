@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kinisi-kinisi-bear-robotics-offering-48/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,7 @@ Current specifications leave payload and reach unconfirmed
 - **Model identity**: Kinisi; current Bear Robotics offering
 - <https://www.bearrobotics.ai/kinisi>
 - <https://www.bearrobotics.ai/kinisi?utm_source=kinisi&utm_medium=301>
+- <https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops>
 
 ## Per-attribute verification
 

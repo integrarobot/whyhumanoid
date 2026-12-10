@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/darwin-darwin-0-134/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -52,6 +52,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - <https://www.ycombinator.com/launches/WnO-darwin-robotics-robot-technicians-for-ai-infrastructure>
 - <https://darwinrobotics.ai/team>
 - <https://darwinrobotics.ai/>
+- <https://x.com/darwin_robotics/status/2115481426061853042>
 
 ## Per-attribute verification
 

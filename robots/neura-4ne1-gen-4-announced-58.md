@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/neura-4ne1-gen-4-announced-58/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -59,6 +59,8 @@ request signed configuration specifications
 - <https://neura-robotics.com/record-series-c/>
 - <https://neura-robotics.com/products/4ne1/>
 - <https://neura-robotics.com/>
+- <https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/>
+- <https://www.youtube.com/watch?v=_76mR2pA0mA>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/simplexity-robotics-ix-216/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -56,6 +56,7 @@ Manufacturer claims throughout: confirm the exact configuration, duty cycle, pay
 - <https://www.simplexityrobotics.com/news>
 - <https://news.bloomberglaw.com/capital-markets/ant-group-bets-on-simplexity-to-thrive-in-chinas-humanoid-race>
 - <https://www.japantimes.co.jp/business/2026/11/23/tech/ant-group-simplexity-china-humanoid/>
+- <https://udn.com/news/story/7333/9896803?from=udn-ch1_breaknews-1-0-news>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cartwheel-yogi-17/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Yogi; original website returns content unrelated to robot specifications
 - <https://www.cartwheelrobotics.com/>
+- <https://www.globenewswire.com/news-release/2025/06/13/3098948/0/en/new-wave-announces-investment-in-cartwheel-robotics-an-advanced-robotics-company-seeking-to-build-humanoids-for-humans.html>
+- <https://webfiles.thecse.com/Humanoid_-_News_Release_dated_October_16_2025_-_Progress_on_Cartwheel_Robotics_Flagship_Humanoid_Yogi.pdf?k2T6083zlU7SdtuC6mW3sZfApjmZSjo9=#page=1>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/casbot-casbot-w1-168/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: CASBOT W1 wheeled embodied robot, casbot.tech/product/w1 accessed 2026-11-19
 - <https://casbot.tech/product/w1>
+- <https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html>
+- <https://www.linkedin.com/posts/casbot_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE>
 
 ## Per-attribute verification
 

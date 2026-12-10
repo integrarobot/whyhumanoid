@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zerith-robotics-zerith-h1-207/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Z1 not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ZERITH H1 series wheeled-arm humanoid (零次方), zerith.com accessed 2026-11-19
 - <https://www.zerith.com/product/ZerithH1/>
+- <https://www.zerith.com/>
+- <https://www.itu.int/en/ITU-T/Workshops-and-Seminars/2025/1010/Documents/Guoping%20Pan_v2.pdf#page=9>
 
 ## Per-attribute verification
 

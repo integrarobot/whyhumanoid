@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/dobot-atom-24/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Atom | technical specifications pending; partial website/funding review
 - <https://www.gtjai.com/en/docviewer?cat=press_releases&id=130061&lang=en>
 - <https://www.dobot-robots.com/>
+- <https://www.dobot-robots.com/insights/case-studies/dobot-atom.html>
+- <https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8>
 
 ## Per-attribute verification
 

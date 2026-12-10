@@ -1,7 +1,7 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-09T18:17:13.405Z",
- "directory_snapshot": "2026-12-09T18:17:13.405Z",
+ "snapshot": "2026-12-10T07:04:39.356Z",
+ "directory_snapshot": "2026-12-10T07:04:39.356Z",
  "reviewed_at": "2026-11-30",
  "counts": {
   "memberships": 184,
@@ -3892,7 +3892,7 @@
    "list": "software",
    "name": "FAR-1 (Amazon FAR)",
    "url": "https://far.amazon/blog/far-1-base/",
-   "description": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08).",
+   "description": "FAR-1 (Amazon Frontier AI & Robotics): internal robotics-native 'omni' base model with 62B parameters (a 1B vision encoder with decoders and a 60B decoder-only mixture-of-experts any-to-any transformer) that takes and produces text, images, segmentation and depth, built as the foundation for Amazon's physical-AI applications. AWS says it is being proven across Amazon's robotics fleets and that externalization has not been determined (AWS re:Invent recap, 2026-12-08). Primary FAR post (2026-12-04) additionally reports deployment to about 500 Amazon Robotics production robots and plans an order-of-magnitude increase in 2027. These are Amazon claims, with no robot model/site breakdown; do not infer humanoids, a new installed-robot count, external availability or achieved 2027 expansion.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],
@@ -3917,7 +3917,7 @@
    "list": "software",
    "name": "Cortex (Embo)",
    "url": "https://embo.com/dream",
-   "description": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated.",
+   "description": "Cortex (Embo): 35B-parameter transformer that Embo calls its humanoid brain, trained to simulate the world from pixels and used both as an agent and as a world model; it jointly models the humanoid's motor, proprioception and stereo video streams and generates 360p video at 30 Hz for each eye. The 'dream' footage published on 2026-12-07 is imagined by the model, not a real robot; Embo says earlier posts showed Cortex controlling real humanoids in long chores. Company claims; no weights, API or public access stated. Separate November 30 announcement (https://embo.com/cortex) describes real humanoids in the company physical test environment, 40+ skills and cloud motor-control inference at 30 Hz; these are company-run demonstrations, not customer deployments or the December 7 generated dream video.",
    "group": null,
    "canonical": true,
    "also_listed_as": [],

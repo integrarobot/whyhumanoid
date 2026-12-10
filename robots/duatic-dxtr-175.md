@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/duatic-dxtr-175/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,8 @@ Weight and runtime listed as TBD by the company
 - <https://www.duatic.com/dxtr>
 - <https://www.duatic.com/duatorso>
 - <https://www.duatic.com/duarover>
+- <https://www.duatic.com/>
+- <https://www.youtube.com/watch?v=96GEOCxmO88>
 
 ## Per-attribute verification
 

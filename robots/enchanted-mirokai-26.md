@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/enchanted-mirokai-26/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,10 @@ Maker in judicial liquidation with continued activity after failing to close its
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Mirokai | technical specifications pending; partial website/funding review
 - <https://enchanted.tools/>
+- <https://www.linkedin.com/company/enchantedtools/>
+- <https://event.businessfrance.fr/nrf/wp-content/uploads/sites/1360/2024/12/ENCHANTED-TOOLS_CP-reveal-FR-1.pdf#page=1>
+- <https://www.maddyness.com/2026/12/03/robotique-la-startup-enchanted-tools-placee-en-liquidation-judiciaire/>
+- <https://www.humanoidsdaily.com/news/enchanted-tools-judicial-liquidation-mirokai-buyer>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/limx-oli-51/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -47,6 +47,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Oli | technical specifications pending; partial website/funding review
 - <https://www.limxdynamics.com/en/news/BK000064>
 - <https://www.limxdynamics.com/en>
+- <https://www.limxdynamics.com/>
+- <https://www.limxdynamics.com/en/products/oli>
+- <https://www.limxdynamics.com/en/news/BK000043>
 
 ## Per-attribute verification
 

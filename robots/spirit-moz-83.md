@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/spirit-moz-83/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -46,6 +46,11 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Moz | technical specifications pending; partial website/funding review
 - <https://www.spirit-ai.com/>
+- <https://www.caixinglobal.com/2026-04-08/chinese-robotics-startup-spirit-ai-raises-145-million-102431806.html>
+- <https://www.spirit-ai.com/news/34>
+- <https://docs.spirit-ai.com/moz1/mechanics.html>
+- <https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853_20250719155138A100.pdf>
+- <https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml).>
 
 ## Per-attribute verification
 

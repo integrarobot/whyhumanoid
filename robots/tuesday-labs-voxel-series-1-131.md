@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tuesday-labs-voxel-series-1-131/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -36,6 +36,9 @@ Website describes company as venture-backed; investor names and amount not ident
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Voxel Series-1; household robotics company
 - <https://tuesdaylabs.com/>
+- <https://x.com/make_robot_go/status/2112565146354860151>
+- <https://doomers.ai/launches/tuesday-labs.>
+- <https://tuesdaylabs.com/robot.>
 
 ## Per-attribute verification
 

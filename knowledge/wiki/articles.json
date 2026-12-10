@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "language": "en",
-  "status": "reviewed-walking-control-expansion",
+  "status": "reviewed-export-control-context",
   "basePath": "/wiki/",
   "seedSourceId": "cernbasher",
   "editorialNote": "Original English explanations of robotics concepts, selected from the initial actuation collection, the humanoid robotics course and foundations for humanoid walking and control. Each technical claim cites public primary sources.",
@@ -725,6 +725,16 @@
       "accessed": "2026-12-09",
       "kind": "Model documentation",
       "locator": "model card, supported platform and stated research evidence"
+    },
+    {
+      "id": "mofcom-legged-robot-controls-2026",
+      "title": "MOFCOM and General Administration of Customs Announcement No. 63 of 2026",
+      "author": "Ministry of Commerce and General Administration of Customs of China",
+      "published": "2026-11-30",
+      "accessed": "2026-12-10",
+      "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_ab666c4987634b348266a49ced981fc8.html",
+      "kind": "Official export-control notice",
+      "accessNote": "Chinese original read on 10 December; the notice takes effect on 29 December 2026. Category scope is distinct from any individual product classification."
     }
   ],
   "articles": [
@@ -4932,6 +4942,71 @@
         "bipedal-locomotion",
         "center-of-mass",
         "vision-language-action-model"
+      ]
+    },
+    {
+      "id": "china-legged-robot-export-controls",
+      "slug": "china-legged-robot-export-controls",
+      "title": "China’s legged-robot export controls",
+      "reviewedOn": "2026-12-10",
+      "aliases": [
+        "2B905",
+        "2D905",
+        "2E905"
+      ],
+      "categories": [
+        "Humanoid robotics"
+      ],
+      "summary": "China’s November 2026 notice adds export licensing for specified legged-robot hardware, integrated joints, software and technologies, effective 29 December 2026. Hardware exclusions and software coverage have different scopes.",
+      "summarySourceIds": [
+        "mofcom-legged-robot-controls-2026"
+      ],
+      "infobox": [
+        {
+          "label": "Issued",
+          "value": "30 November 2026",
+          "sourceIds": [
+            "mofcom-legged-robot-controls-2026"
+          ]
+        },
+        {
+          "label": "Takes effect",
+          "value": "29 December 2026",
+          "sourceIds": [
+            "mofcom-legged-robot-controls-2026"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "hardware-and-software",
+          "title": "Hardware and software have different scopes",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The hardware lists cover footed and wheel-legged robots meeting stated weight or capability thresholds, plus certain joints designed for controlled robots. Monopods and bipeds that cannot be assembled into controlled hardware are excluded from that hardware category. That exclusion does not extend to every software or technology category. The notice separately lists operating systems, simulation, cloud-edge platforms, data collection and training software designed for all types of legged robots. Listed technologies include dexterous hands and motion control; a specific basic-research exception applies to motion and work control.",
+              "citations": [
+                "mofcom-legged-robot-controls-2026"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "procurement-check",
+          "title": "What to establish before procurement",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For a particular purchase, establish the exact configuration, export item classification, software and technology scope, and licensing responsibility with the exporter. This notice alone does not establish that a named robot is controlled, prohibited from sale or cleared for export.",
+              "citations": [
+                "mofcom-legged-robot-controls-2026"
+              ]
+            }
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "bipedal-locomotion"
       ]
     }
   ]

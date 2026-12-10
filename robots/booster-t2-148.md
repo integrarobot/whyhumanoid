@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-t2-148/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,9 @@ Weight and payload marked with \* (conditions) by the company. Check which editi
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Booster T2 Education and Professional, booster.tech/booster-t2 accessed 2026-11-19
 - <https://www.booster.tech/booster-t2>
+- <https://www.booster.tech/>
+- <https://www.booster.tech/cn/about-us/>
+- <https://www.newsfile-prod.tmx.cloud/release/304940/Booster-Robotics-Unveils-Booster-T2-Its-Flagship-Humanoid-Platform-for-Embodied-AI-Development>
 
 ## Per-attribute verification
 

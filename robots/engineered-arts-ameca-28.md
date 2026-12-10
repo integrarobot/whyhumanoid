@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineered-arts-ameca-28/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,7 @@ confirm cloud connectivity and privacy
 - <https://app.dealroom.co/companies/engineered_arts>
 - <https://engineeredarts.com/tritium/robots/ameca>
 - <https://engineeredarts.com/>
+- <https://www.youtube.com/watch?v=IPukuYb9xWw>
 
 ## Per-attribute verification
 

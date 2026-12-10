@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-n2-229/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -34,6 +34,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-Athlete-N2-Universal-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-N2-EDU-Athlete-Humanoid-Robot.htm>
+- <https://www.youtube.com/watch?v=93ePyuyuJrU>
 
 ## Per-attribute verification
 

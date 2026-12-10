@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xpeng-next-gen-iron-104/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,9 @@ First-gen IRON (2024) was 178 cm / 70 kg; XPENG has not published Next-Gen IRON 
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: XPENG Next-Gen IRON (2025), xpeng.com/technology/ai\_robot\_iron and AI Day 2025 press release accessed 2026-11-19
 - <https://www.pxing.com/en/index>
+- <https://www.xpeng.com/pressroom/news/019a56f54fe99a2a0a8d8a0282e402b7>
+- <https://www.xpeng.com/technology/ai_robot_iron>
+- <https://www.xpeng.com/pressroom/news/01a212b0d830a1e838d68a02a2110174>
 
 ## Per-attribute verification
 

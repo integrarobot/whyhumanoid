@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/hiro-industries-origin-137/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,7 @@ Pre-delivery: the deposit buys a queue place, not a delivered unit. Kitting and 
 - <https://hiroindustries.com/reserve/>
 - <https://hiroindustries.com/>
 - <https://www.ycombinator.com/companies/hiro-industries>
+- <https://www.linkedin.com/posts/hiroindustries_meet-origin-our-first-robot-a-new-beginning-activity-7507996384026062853-SonW>
 
 ## Per-attribute verification
 
