@@ -1222,7 +1222,6 @@
           48517513584,
           48517710381
         ],
-        "production_snapshot": "2026-12-10T09:45:04.000Z",
         "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
         "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
         "worker_traffic_percentage": 100,
@@ -1236,7 +1235,13 @@
           "imports_removed_records": 0
         },
         "checked_at": "2026-12-10T10:11:02.311876+00:00",
-        "email_state_changed": false
+        "email_state_changed": false,
+        "last_import_snapshot": "2026-12-10T09:45:04.000Z",
+        "scope_snapshots": {
+          "newsletter-catalogue": "2026-12-10T09:41:40.000Z",
+          "datasets": "2026-12-10T09:43:56.000Z",
+          "component-links-products": "2026-12-10T09:45:04.000Z"
+        }
       },
       "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
@@ -1293,7 +1298,6 @@
           48517513584,
           48517710381
         ],
-        "production_snapshot": "2026-12-10T09:45:04.000Z",
         "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
         "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
         "worker_traffic_percentage": 100,
@@ -1307,7 +1311,13 @@
           "imports_removed_records": 0
         },
         "checked_at": "2026-12-10T10:11:02.311876+00:00",
-        "email_state_changed": false
+        "email_state_changed": false,
+        "last_import_snapshot": "2026-12-10T09:45:04.000Z",
+        "scope_snapshots": {
+          "newsletter-catalogue": "2026-12-10T09:41:40.000Z",
+          "datasets": "2026-12-10T09:43:56.000Z",
+          "component-links-products": "2026-12-10T09:45:04.000Z"
+        }
       },
       "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
@@ -1363,7 +1373,6 @@
           48517513584,
           48517710381
         ],
-        "production_snapshot": "2026-12-10T09:45:04.000Z",
         "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
         "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
         "worker_traffic_percentage": 100,
@@ -1377,7 +1386,13 @@
           "imports_removed_records": 0
         },
         "checked_at": "2026-12-10T10:11:02.311876+00:00",
-        "email_state_changed": false
+        "email_state_changed": false,
+        "last_import_snapshot": "2026-12-10T09:45:04.000Z",
+        "scope_snapshots": {
+          "newsletter-catalogue": "2026-12-10T09:41:40.000Z",
+          "datasets": "2026-12-10T09:43:56.000Z",
+          "component-links-products": "2026-12-10T09:45:04.000Z"
+        }
       },
       "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     },
@@ -1458,7 +1473,6 @@
           48517513584,
           48517710381
         ],
-        "production_snapshot": "2026-12-10T09:45:04.000Z",
         "worker_version": "85cf79c4-0a0b-4c5e-a3e0-ebbc1e5ca11c",
         "worker_deployment": "f4c5f36b-06ee-4ab6-a032-70cb4d528de8",
         "worker_traffic_percentage": 100,
@@ -1472,7 +1486,13 @@
           "imports_removed_records": 0
         },
         "checked_at": "2026-12-10T10:11:02.311876+00:00",
-        "email_state_changed": false
+        "email_state_changed": false,
+        "last_import_snapshot": "2026-12-10T09:45:04.000Z",
+        "scope_snapshots": {
+          "newsletter-catalogue": "2026-12-10T09:41:40.000Z",
+          "datasets": "2026-12-10T09:43:56.000Z",
+          "component-links-products": "2026-12-10T09:45:04.000Z"
+        }
       },
       "next": "Published and independently verified; retain unresolved source gaps separately. No email send is inferred."
     }
