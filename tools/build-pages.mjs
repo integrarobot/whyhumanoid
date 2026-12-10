@@ -301,6 +301,15 @@ export function publicModel(registry = readRegistry(), opts = {}) {
     c.listings.push(r);
     c.categories.add('investment');
   }
+  // Reviewed company identities can describe an engineering partner network without inventing a robot, product
+  // or deployment. Read only the existing public Entities fields; provenance and notes remain private.
+  for (const e of entities.values()) {
+    if (e.entity_type !== 'engineering_and_manufacturing_partner_network') continue;
+    if (!/^org_[a-z0-9_]+$/.test(e.entity_id) || !e.canonical_name || !/^https:\/\//.test(e.reference_url ?? '') || !/^\d{4}-\d{2}-\d{2}$/.test(e.reviewed_at ?? '')) throw new Error('Reviewed company identity needs an organisation id, name, source and check date');
+    const c = join(e.canonical_name, e.reference_url, () => ({ id: e.entity_id, name: e.canonical_name }));
+    c.reviewedCompanyIdentity = true;
+    c.entity ??= Object.fromEntries(['canonical_name', 'entity_type', 'reference_url', 'reviewed_at'].map(k => [k, e[k] ?? null]));
+  }
   // Components (subscription; product catalogue since 23 Nov 2026): the organisations of the public products, as the
   // reviewed tools/components-makers.json names them (public products only). An organisation joins the company with
   // the same name or website; otherwise it is a company under the name as recorded. Roles are the record's own.
@@ -700,11 +709,13 @@ export function companyFacts(c) {
     out.push(['Component catalogue', `<a href="#components">${c.components.length} linked product${c.components.length === 1 ? '' : 's'}</a>${roles.length ? ` · roles as recorded: ${esc(roles.join('; '))}` : ''}`]);
   }
   if (c.orMaker?.models.length) out.push(['Other robot models', esc(c.orMaker.models.join('; '))]);
+  if (c.reviewedCompanyIdentity) out.push(['Company role as stated', `${esc(human(c.entity.entity_type))} · <a href="${esc(c.entity.reference_url)}">Company source ↗</a>`], ['Source checked', esc(c.entity.reviewed_at)]);
   if (nvidiaCompany(c)) out.push(...nvidiaKeyFacts());
   return out.filter(([, value]) => nz(value));
 }
 function companySummary(c) {
   const parts = [];
+  if (c.reviewedCompanyIdentity) parts.push(`${c.name} is recorded as an engineering and manufacturing partner network, as described by its company source.`);
   if (c.manufacturingIdentity) parts.push(`${c.name} presents ${c.manufacturingIdentity.models}. Its manufacturing claims and their source limits are documented below.`);
   if (c.robotList.length) {
     const country = [...new Set(c.robotList.map((rb) => rb.record.Country).filter(known))];
@@ -800,8 +811,8 @@ ${companySafetyHtml(safetySnapshot(), c.path)}${c.cases?.length ? `<p class="cta
 // ---------- index pages, redirects, sitemap, 404 ----------
 function companiesIndex(model) {
   const rows = [...model.companies].sort((a, b) => a.name.localeCompare(b.name)).map((c) =>
-    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', c.manufacturingIdentity ? 'Personal robot manufacturer' : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}<td>${manufacturingSummary(c)}</td></tr>`).join('');
-  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1>${nvidiaResearchFeature()}${teslaResearchFeature()}<p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records and the makers those records name. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The News columns count reviewed Integrarobot items and give their latest publication date; manufacturing evidence links to dated source claims; the table is alphabetical, not a ranking.</p>
+    `<tr><td><a href="${c.path}">${esc(c.name)}</a></td><td>${[c.robotList.length ? `Maker of ${c.robotList.map((rb) => `<a href="${rb.path}">${esc(rb.name)}</a>`).join(', ')}` : '', c.orMaker ? 'Maker of robots in Other Robots' : '', c.manufacturingIdentity ? 'Personal robot manufacturer' : '', c.reviewedCompanyIdentity ? human(c.entity.entity_type) : '', esc(Object.keys(c.roles || {}).filter((k) => k !== 'maker' || !c.robotList.length).map((k) => ROLE[k] || human(k)).join(', '))].filter(Boolean).join('; ')}</td><td>${(c.as_organisation?.records ?? 0) + (c.as_maker?.records ?? 0)}</td><td>${esc([...new Set([...c.robotList.map((rb) => rb.record.Country).filter(known), ...(c.countries || [])])].join(', '))}</td>${directoryNewsCells(c, model.news?.byCompany.get(c.path))}<td>${manufacturingSummary(c)}</td></tr>`).join('');
+  const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Companies']])}<h1>Companies</h1>${nvidiaResearchFeature()}${teslaResearchFeature()}<p class="lede">All ${model.companies.length} companies in Why Humanoid?, one page each: the listed companies of Investment, the integrators, the makers of the catalogue robots, the organisations named in deployment records, the makers those records name and reviewed engineering and manufacturing partner identities. Each page shows public facts and a summary of its deployment records; the records in full are with the Deployments subscription. The News columns count reviewed Integrarobot items and give their latest publication date; manufacturing evidence links to dated source claims; the table is alphabetical, not a ranking.</p>
 <p><a href="#manufacturing-coverage">Manufacturing capacity: coverage and definitions ↓</a></p>
 <div class="scroll"><table><thead><tr><th scope="col">Company</th><th scope="col">Role</th><th scope="col">Deployment records</th><th scope="col">Country as recorded</th><th scope="col">Integrarobot news</th><th scope="col">Latest coverage</th><th scope="col">Manufacturing evidence</th></tr></thead><tbody>${rows}</tbody></table></div>${renderManufacturingCoverage()}`;
   return page({ title: 'Companies: humanoid robot makers and operators · Why Humanoid?', description: `All ${model.companies.length} companies in Why Humanoid?: humanoid robot makers and the organisations in deployment records, with public facts and record summaries.`, path: '/companies/', body, head: manufacturingHead() + `<link rel="stylesheet" href="/assets/nvidia-robotics.css?v=${assetVersion('assets/nvidia-robotics.css')}">` });

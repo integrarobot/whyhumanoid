@@ -926,6 +926,13 @@
     "role": "Designer and product provider",
     "url": "https://www.nvidia.com/en-us/edge-computing/products/igx/"
    }
+  ],
+  "CMP-ACT-007": [
+   {
+    "name": "maxon",
+    "role": "Manufacturer",
+    "url": null
+   }
   ]
  },
  "related": [

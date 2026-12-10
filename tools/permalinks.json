@@ -6566,6 +6566,13 @@
       "organization_ids": [
         "org_samsung_heavy_industries"
       ]
+    },
+    "org_hardin_robotics_partners": {
+      "slugs": [
+        "hardin-robotics-partners"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
