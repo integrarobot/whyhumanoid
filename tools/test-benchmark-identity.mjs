@@ -84,3 +84,17 @@ test('conflict_of_interest false is reserved for a central evaluator', () => {
   reg.reporters.find((r) => r.role === 'benchmark_authors').conflict_of_interest = false;
   assert.ok(validateRegistry(reg, atlas).some((p) => p.includes('only to a central evaluator')));
 });
+
+test('the /benchmarks/ section sits above the existing views and keeps them', async () => {
+  const html = readFileSync(new URL('benchmarks/index.html', root), 'utf8');
+  const at = (s) => html.indexOf(s);
+  assert.ok(at('id="evidence-grades"') > 0);
+  for (const id of ['id="industrial-gaps"', 'id="results"', 'id="landscape"', 'id="compare"', 'id="observations"', 'id="resources"', 'id="atlas-method"']) {
+    assert.ok(at(id) > at('id="evidence-grades"'), `${id} stays below the new section`);
+  }
+  const { renderIdentitySection } = await import('./benchmark-identity-view.mjs');
+  const section = renderIdentitySection(read(OUT), read(ATLAS));
+  assert.ok(html.includes(section));
+  assert.doesNotMatch(section, /<script/);
+  assert.doesNotMatch(section, /\b(?:ranking|ranked|winner|best model|leader)\b/i);
+});

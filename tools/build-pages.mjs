@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { renderIdentitySection } from './benchmark-identity-view.mjs';
 import { teslaCompany, loadTeslaRobotics, renderTeslaRobotics, teslaResearchFeature } from './tesla-robotics-view.mjs';
 import { companyDocs } from '../server/src/search/index.js';
 import { norm } from '../server/src/search/normalize.js';
@@ -1404,12 +1405,13 @@ function benchmarksCategory(model) {
   const n = atlas.counts;
   const profiles = profileLinks();
   const gapMap = renderBenchmarkGaps(atlas, model.cases, profiles);
+  const identitySection = renderIdentitySection(read('data/benchmarks/identity.json'), atlas);
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
-${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles, gapMap, featuredProfiles: benchmarkProfileSpecs().filter((p) => p.entry_label), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
+${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles, gapMap, identitySection, featuredProfiles: benchmarkProfileSpecs().filter((p) => p.entry_label), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
     title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
-    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
+    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n<link rel="stylesheet" href="/assets/benchmark-identity.css?v=${assetVersion('assets/benchmark-identity.css')}">\n<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     tail: `\n<script src="/assets/atlas-core.js?v=${assetVersion('assets/atlas-core.js')}" defer></script>\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,
   });

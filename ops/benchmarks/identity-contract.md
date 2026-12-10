@@ -2,7 +2,12 @@
 
 Phase 1 of the evidence layer approved by Javier on 10 December 2026. It answers two questions the Atlas could not:
 which results are about the same model or checkpoint, and who ran and reported each result. It adds no result
-values and no new facts, and it changes no web page, API, MCP tool, D1 table, access rule or price.
+values and no new facts, and it changes no API, MCP tool, D1 table, access rule or price.
+
+On /benchmarks/ it adds the static section «Evidence grades and model identity» (`#evidence-grades`,
+`tools/benchmark-identity-view.mjs`, `assets/benchmark-identity.css`) above every existing Atlas view, which stay
+unchanged below it (Javier, 10 December 2026). It reads only `data/benchmarks/identity.json` and the Atlas snapshot,
+needs no JavaScript and never ranks models.
 
 ## Files
 
@@ -82,5 +87,5 @@ fall into `unresolved_names` and are mapped in a later review; they never block 
 
 ## Next phases (not in this contract)
 
-Embodiment and harness identity, a page view of grades and checkpoints, API and MCP exposure, and any index. Each
+Embodiment and harness identity, grades inside each result view, API and MCP exposure, and any index. Each
 needs a separate decision.
