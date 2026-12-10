@@ -109,15 +109,21 @@
      "CMP-MAT-009"
     ],
     "exported_at": "2026-12-07T06:36:00.000Z"
+   },
+   {
+    "ids": [
+     "CMP-ACT-007"
+    ],
+    "exported_at": "2026-12-10T08:13:00Z"
    }
   ]
  },
  "counts": {
-  "products": 122,
+  "products": 123,
   "software": 1,
-  "references": 236,
+  "references": 238,
   "by_class": {
-   "commercial": 107,
+   "commercial": 108,
    "early_access": 1,
    "discontinued": 1,
    "research": 13
@@ -130,13 +136,13 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 102,
+   "not_applicable": 103,
    "unclassified": 1
   },
   "by_family": {
    "Tactile sensor": 18,
    "Tactile robotic hand": 1,
-   "Integrated rotary actuator": 3,
+   "Integrated rotary actuator": 4,
    "Strain-wave reducer component set": 2,
    "Cycloidal precision reducer": 2,
    "Servo positioning controller": 1,
@@ -217,7 +223,7 @@
   "by_component_class": {
    "tactile_sensor": 19,
    "tactile_hand": 1,
-   "actuator": 6,
+   "actuator": 7,
    "reducer": 5,
    "motion_controller": 3,
    "dexterous_hand": 8,
@@ -236,7 +242,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 103
+   "checked": 104
   },
   "notes_rows": 24
  },
@@ -363,7 +369,8 @@
    "CMP-MAT-006",
    "CMP-MAT-007",
    "CMP-MAT-008",
-   "CMP-MAT-009"
+   "CMP-MAT-009",
+   "CMP-ACT-007"
   ],
   "software": [
    "CMP-TAC-008"

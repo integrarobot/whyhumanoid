@@ -16,6 +16,18 @@ function shell(name) {
   return script.split('\n').map(line => line.startsWith('          ') ? line.slice(10) : line).join('\n');
 }
 const prepare = shell('Relations config from this commit').split('# Only the scopes')[0];
+const configScript = shell('Relations config from this commit');
+const scopeStart = configScript.indexOf('case "$SCOPE" in');
+const scopeSelector = configScript.slice(scopeStart, configScript.indexOf('case "$DRY_RUN" in', scopeStart)) + '\nprintf "%s" "$datasets"\n';
+test('entities scope imports only identities; deployments scope and unknown-scope rejection stay unchanged', () => {
+  assert.match(workflow, /options: \[all, datasets, benchmarks-datasets, deployments, entities,/);
+  for (const [scope, expected] of [['entities', ['entities']], ['deployments', ['deployments', 'entities', 'evidence-links']]]) {
+    const r = spawnSync('bash', ['-eu', '-c', scopeSelector], { encoding: 'utf8', env: { ...process.env, SCOPE: scope } });
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout), expected);
+  }
+  assert.notEqual(spawnSync('bash', ['-eu', '-c', scopeSelector], { env: { ...process.env, SCOPE: 'unknown-scope' } }).status, 0);
+});
 const route = shell('Import into Cloudflare D1').split('if [ -n "$schema_route" ]; then')[0]
   + '\nprintf "%s\\n%s\\n" "$worker" "$schema_route"\n';
 function run(script, extra = {}) {

@@ -215,13 +215,13 @@
   },
   {
    "id": "entities",
-   "snapshot": "2026-11-26T06:38:00Z",
+   "snapshot": "2026-12-10T08:13:00Z",
    "title": "Entities",
    "description": "Canonical organisations, models and resources with identity scope and review date.",
-   "entries_total": 32,
-   "source_rows_total": 32,
-   "preview_entries": 32,
-   "preview_source_rows": 32,
+   "entries_total": 33,
+   "source_rows_total": 33,
+   "preview_entries": 33,
+   "preview_source_rows": 33,
    "fields": [
     "entity_id",
     "entity_type",
@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 122,
-   "source_rows_total": 122,
-   "preview_entries": 122,
-   "preview_source_rows": 121,
+   "entries_total": 123,
+   "source_rows_total": 123,
+   "preview_entries": 123,
+   "preview_source_rows": 122,
    "fields": [
     "name",
     "group",
@@ -676,6 +676,12 @@
       "CMP-MAT-009"
      ],
      "snapshot": "2026-12-07T06:36:00Z"
+    },
+    {
+     "ids": [
+      "CMP-ACT-007"
+     ],
+     "snapshot": "2026-12-10T08:13:00Z"
     }
    ],
    "public": "all"
