@@ -112,8 +112,13 @@
    },
    {
     "ids": [
-     "CMP-RED-006",
      "CMP-ACT-007"
+    ],
+    "exported_at": "2026-12-10T08:13:00Z"
+   },
+   {
+    "ids": [
+     "CMP-RED-006"
     ],
     "exported_at": "2026-12-10T08:38:31.015Z"
    }
@@ -372,8 +377,8 @@
    "CMP-MAT-007",
    "CMP-MAT-008",
    "CMP-MAT-009",
-   "CMP-RED-006",
-   "CMP-ACT-007"
+   "CMP-ACT-007",
+   "CMP-RED-006"
   ],
   "software": [
    "CMP-TAC-008"

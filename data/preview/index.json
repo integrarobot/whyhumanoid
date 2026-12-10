@@ -215,7 +215,7 @@
   },
   {
    "id": "entities",
-   "snapshot": "2026-12-10T08:38:31.015Z",
+   "snapshot": "2026-12-10T08:13:00Z",
    "title": "Entities",
    "description": "Canonical organisations, models and resources with identity scope and review date.",
    "entries_total": 33,
@@ -679,8 +679,13 @@
     },
     {
      "ids": [
-      "CMP-RED-006",
       "CMP-ACT-007"
+     ],
+     "snapshot": "2026-12-10T08:13:00Z"
+    },
+    {
+     "ids": [
+      "CMP-RED-006"
      ],
      "snapshot": "2026-12-10T08:38:31.015Z"
     }
