@@ -1,0 +1,60 @@
+{
+  "id": "WH-20261210-0957-maxon-hej90-hardin",
+  "tarea": "Publicar por fuentes públicas el actuador HEJ 90 y la identidad de Hardin Robotics Partners",
+  "origen": "Javier; ampliación autorizada del catálogo y revisión de fuentes públicas",
+  "fecha": "2026-12-10T09:57:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Añadido HEJ 90 de maxon con especificaciones atribuidas, pico y continuo separados, condiciones no documentadas explícitas y referencia LEVA limitada a un prototipo académico cuadrúpedo con ruedas. No se atribuye el componente a AEON ni una operación habitual.",
+    "Añadida una identidad y ficha de Hardin Robotics Partners como red de ingeniería y fabricación, a partir de su fuente empresarial. Sin robot completo, producto propio, despliegue o volumen de fabricación inferidos.",
+    "Añadido el alcance exclusivo entities al flujo existente de importación. Los casos se leen de la base ya servida al reconstruir su grafo; no se importan los cambios de Deployments del maestro. Conservados los 122 productos y 32 identidades anteriores. Sin cambios de acceso ni correspondencia privada en Git."
+  ],
+  "urls": [
+    {
+      "etiqueta": "HEJ 90",
+      "url": "https://whyhumanoid.com/components/cmp-act-007/"
+    },
+    {
+      "etiqueta": "Hardin Robotics Partners",
+      "url": "https://whyhumanoid.com/companies/hardin-robotics-partners/"
+    },
+    {
+      "etiqueta": "PR731",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/731"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48506186116"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48508725341"
+    },
+    {
+      "etiqueta": "Importación acotada del componente",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48503657462"
+    },
+    {
+      "etiqueta": "Ensayo exclusivo de identidades",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48508787019"
+    },
+    {
+      "etiqueta": "Aplicación exclusiva de identidades",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48508917021"
+    }
+  ],
+  "despliegue": [
+    "PR731 fusionado como 78669d3229f883269d051628d6d32564fbb1f907, CI completo correcto sobre ba8f6ac57f73163afcddb5594cfbfadb071753a3 y Pages 48508725341 correcto. Perfiles públicos comprobados en Chromium sin ventana a 1365 y 390 píxeles, sin desbordamiento.",
+    "Importaciones ensayadas y aplicadas: solo CMP-ACT-007 añadido, 122 productos intactos y ningún vínculo cambiado; solo org_hardin_robotics_partners añadido, 32 identidades intactas y ningún caso importado."
+  ],
+  "verificaciones": [
+    "57 valores canónicos releídos sin diferencias. Conservadas las filas anteriores de las dos pestañas y ampliado únicamente el límite de la tabla de productos.",
+    "41 pruebas de importación acotada y seis de rutas del workflow correctas, incluida la conservación de casos ante cambios ajenos presentes en el origen. Siete pruebas de empresas, guardias de datos públicos y reservados, enlaces y CSP correctos. CI completo correcto antes de fusionar.",
+    "Los 43 campos del componente y los siete campos públicos de la identidad coinciden con el MCP y los datos publicados. Los JSON públicos y el índice de Companies devuelven las altas esperadas y el enlace de Hardin. El acceso de pago a otros campos permanece igual.",
+    "Lectores HTTP genéricos bloqueados por Cloudflare 1010; la comprobación pública final se completó con Chromium normal sin ventana, sin modificar Cloudflare, resolver desafíos o activar aplicaciones."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las limitaciones publicadas; cualquier futura atribución a un robot o cambio de fase necesita evidencia específica nueva."
+}
