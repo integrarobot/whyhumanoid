@@ -6,6 +6,210 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-10-why-humanoid-daily/01": {
+      "content_sha256": "886ff8d7428b720b10fa9ae39f284d7ffd8c4c50322bba9b095ba69cf51f3aab",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Black Forest Labs",
+        "mimic robotics"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/02": {
+      "content_sha256": "00f8c5a1b92eceb3b8b697c26e2a7e322e1e6d20a0188ec588b550b8e6305746",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Reflection Robotics"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/03": {
+      "content_sha256": "016b9e48a565cfebe6ec2edf48199e02355925782cb1f64e68a2a2901bdf1e01",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject"
+        }
+      ],
+      "note": "NVIDIA is the named research organisation. No physical robot model or model-provider partnership is inferred."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/04": {
+      "content_sha256": "1aafe538b7311274e7d816517ae80dc19b96948d373700fe9d9ba58b72826e3a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "not_company_specific",
+      "note": "Academic articulated-asset research; MuJoCo is a simulator, and the paragraph identifies no company-specific commercial event."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/05": {
+      "content_sha256": "a20041b282278913c5bb26d5e945394c8a3ea0a043d5f6b8bb1684a95bbc4f6b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Generalist"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/06": {
+      "content_sha256": "b08af56c73d50778cc9c692734fa23ffa0165b011acc5d4d89054b1fee254d1c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "ACE Robotics"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/07": {
+      "content_sha256": "df67e1320fe9c6c409cb7cc4e3972d4039caa712bb02d45d11759e86bbd87f5d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "RoboForce"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/08": {
+      "content_sha256": "aed7536922c00f4839bb1f1f8a09f70bc0066532e8ba15d727abc066825ba02c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_noble_machines",
+          "company_path": "/companies/noble-machines/",
+          "relation": "subject",
+          "robot": 258
+        }
+      ],
+      "unmatched_names": [
+        "Panasonic Corporation",
+        "Ricoh Company Ltd."
+      ],
+      "note": "Exact new Moby identity, separate from the earlier undisclosed Noble platform. Panasonic Corporation is not Panasonic Energy; the Japanese Ricoh parent is not Ricoh USA. No relation is assigned to those different catalogue entities."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/09": {
+      "content_sha256": "3353917bf12089f60881f83f23945286a9207dd324882c436c7f98eb62e28444",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_galbot",
+          "company_path": "/companies/galbot/",
+          "relation": "subject"
+        }
+      ],
+      "note": "The new full-size humanoid is unnamed; do not attach existing G1, S1 or ET1 specifications or model identity."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/10": {
+      "content_sha256": "bc19f70d79a9d4e0dc4647bdbb966f87afff749ee7e4b6d3915fee4f36b231cd",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_pudu",
+          "company_path": "/companies/pudu/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Pudu is explicit. The upgraded D9 has no numerical version specifications in this release; model-version correspondence remains for catalogue review, so no legacy robot specifications or model-specific relation is inferred."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/11": {
+      "content_sha256": "f70d1caabfec55dab8d4e13eb4ac0673b08263a51ee47430d8cfe545ea0be695",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "World Mechanics",
+        "Andreessen Horowitz"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/12": {
+      "content_sha256": "3b3dce7deb20ccc9e35e1d7fe866b5617d4fad41905326cf9766c1082907c447",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Slip Robotics",
+        "Event Horizon Capital"
+      ],
+      "note": "Event Horizon Capital is the named investor. Horizon Robotics is an unrelated generic-name match and is rejected."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/13": {
+      "content_sha256": "6546b474801687f2dfe08a67ad105cbd031c616c40d00cae320be44c8e243ec0",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "LatentWorlds",
+        "Northzone"
+      ]
+    },
+    "roundup-2026-12-10-why-humanoid-daily/14": {
+      "content_sha256": "3154adc3a0d68ca17185659447b40cec75144db0cca26d1da7d5862502285633",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_samsung_heavy_industries",
+          "company_path": "/companies/samsung-heavy-industries/",
+          "relation": "participant"
+        }
+      ],
+      "unmatched_names": [
+        "Bigwave Robotics"
+      ],
+      "note": "Samsung Heavy is the named planned recipient. Bigwave is not a resolved catalogue company here. No robot model, site, contract or operation is inferred."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/15": {
+      "content_sha256": "de8e9f84673be5e59dad8f6b0f44f3056fc5c8709f7204f6604aecd8327fa70d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_agibot",
+          "company_path": "/companies/agibot/",
+          "relation": "platform_used",
+          "robot": 146
+        }
+      ],
+      "unmatched_names": [
+        "Lingyi iTech"
+      ],
+      "note": "Customer use of the explicitly named AgiBot Genie G2, not G2 Max or Air. Lingyi is unresolved. Generic Not disclosed matches belong to unrelated cases and are rejected."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/16": {
+      "content_sha256": "0baa7fe45e4a781da39e1571cf43e11277f3d6b0cac92afcb36107d12e9bc82d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "RIVR"
+      ],
+      "note": "Official About Amazon release identifies Amazon in context; this is not an inference from an AWS role. RIVR has no resolved company/model identity here."
+    },
+    "roundup-2026-12-10-why-humanoid-daily/17": {
+      "content_sha256": "ee57b756732cf39a94f54bbc5f64203d7037810ba0cdb0e42bb56910528956e2",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-10",
+      "disposition": "not_company_specific",
+      "note": "Official city-production statement reported by press and a future policy target; no individual manufacturer or customer output is allocated."
+    },
     "nl-2026-12-09-persona-el-framework-para-involucrar/01": {
       "content_sha256": "f478727a96e299e12e7b731e26ff48bf6134235a43c462bb59d249179b8b8d60",
       "reviewer": "Claude",
