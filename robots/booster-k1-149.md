@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-k1-149/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Runtime differs strongly by edition
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Booster K1 Geek / Education / Professional, booster.tech/booster-k1 accessed 2026-11-19
 - <https://www.booster.tech/booster-k1>
+- <https://www.booster.tech/>
+- <https://www.prnewswire.com/news-releases/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents-302599614.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/goblin-gbln-01-37/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: GBLN-01 | technical specifications pending; partial website/funding review
 - <https://www.goblinrobotics.com/>
+- <https://x.com/GoblinRobotics/status/1823128721500631234>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/figure-figure-03-30/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -60,6 +60,7 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - <https://www.figure.ai/>
 - <https://www.figure.ai/news/introducing-figure-03>
 - <https://www.figure.ai/news/f-03-at-bmw>
+- <https://www.figure.ai/news>
 
 ## Per-attribute verification
 

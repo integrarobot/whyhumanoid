@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/matrix-robotics-matrix-3-190/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Technical specification table not captured
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: MATRIX-3 third-generation flagship humanoid, matrixrobotics.ai/matrix-3 accessed 2026-11-19
 - <https://matrixrobotics.ai/matrix-3>
+- <https://www.cio360.net/show-616-104635-1.html>
 
 ## Per-attribute verification
 

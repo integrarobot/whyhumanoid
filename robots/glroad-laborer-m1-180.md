@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/glroad-laborer-m1-180/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, &gt;
 - **Model identity**: Laborer (劳动者) family M1, "first 50 kg-class heavy-load humanoid" (company), glroad.com accessed 2026-11-19
 - <https://www.glroad.com/>
 - <https://www.glroad.com/HumanoidRobots/index.aspx>
+- <https://www.glroad.com/CompanyNews/info.aspx?itemid=409>
 
 ## Per-attribute verification
 

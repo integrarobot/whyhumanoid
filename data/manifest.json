@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-09T18:30:47.058Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-09T18:30:47.058Z",
-  "record_count": 254,
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-10T07:04:39.356Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-10T07:04:39.356Z",
+  "record_count": 256,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-09T18:30:47.058Z",
-    "import_run": "workbook export of 2026-12-09T18:30:47.058Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-10T07:04:39.356Z",
+    "import_run": "workbook export of 2026-12-10T07:04:39.356Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -2408,6 +2408,14 @@
       },
       {
         "id": 107,
+        "field": "Investors"
+      },
+      {
+        "id": 107,
+        "field": "Rounds"
+      },
+      {
+        "id": 107,
         "field": "Release"
       },
       {
@@ -2657,6 +2665,26 @@
       {
         "id": 120,
         "field": "Release"
+      },
+      {
+        "id": 120,
+        "field": "Software"
+      },
+      {
+        "id": 120,
+        "field": "Voice"
+      },
+      {
+        "id": 120,
+        "field": "Price / availability"
+      },
+      {
+        "id": 120,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 120,
+        "field": "Buyer checks"
       },
       {
         "id": 120,
@@ -3335,6 +3363,14 @@
       {
         "id": 257,
         "sheet_row": 260
+      },
+      {
+        "id": 258,
+        "sheet_row": 261
+      },
+      {
+        "id": 259,
+        "sheet_row": 262
       }
     ],
     "moved": [
@@ -3353,7 +3389,7 @@
     ]
   },
   "full_database": {
-    "humanoid_records": 254,
+    "humanoid_records": 256,
     "other_datasets": 12,
     "other_datasets_public_rule": "free tabs: every row and field; Deployments and Components: every row at its public fields (server/src/access/fields.js); claim-to-evidence links and tabs outside the offer: counted, not listed",
     "access": "data subscription, US$100 per year, billed annually, no free trial: every field of complete Deployments and complete Components, with search and agent API keys over them; every other category is free"
@@ -3462,12 +3498,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "4cd91af8429302ca5e833fd5f1766dae9d15a004fc5b850ae6e64538ea481e39",
-      "bytes": 594229
+      "sha256": "26beb82dfada122d8085d0c87887fbbf028f3bec212319aef49f8d64fb465c39",
+      "bytes": 601064
     },
     "humanoids-catalogue.csv": {
-      "sha256": "16c8cab7831bbc7d391223a94abb3530592d60e640af5bc45ad01cd089402e3c",
-      "bytes": 411671
+      "sha256": "cef010e876ef7e37080609752974b58b383d3fc4ab64d1d7843a1e671fdb9cb3",
+      "bytes": 417106
     }
   }
 }

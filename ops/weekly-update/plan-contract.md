@@ -185,3 +185,11 @@ It uses the existing normalisation, identity reconciliation, graph and search re
 checks. It neither reads nor replaces Components, so a product missing from the workbook is not deleted by a
 newsletter release. The structured Other Robots atlas keeps its separate existing publication path.
 Content phases continue to use the established workflow without modifying it.
+
+## Daily news inputs and catalogue assessment (Javier, 10 December 2026)
+
+The news workflow also receives the verified Why Humanoid? Daily intake, Grok's automatic robotics radar and Javier's daily submissions through Dot. These supplement the Spanish Wednesday newsletter. A story may update catalogue facts before it is emailed, or after it was already published editorially; neither a sent receipt nor a published News article proves its catalogue facts are incorporated.
+
+For each input, assess the specific facts against the current master and every relevant published category: manufacturers/models, availability, software, datasets, components, integrators, funding and deployment evidence. Retain the story identity, sources, source/event dates, exact hardware generation, changed facts, existing record identities and per-category outcome. Reuse an existing fact, merge corroborating sources, or prepare a bounded plan; record an explicit evidence gap where a claim cannot be accepted. Never invent a model, deployment or new table to force an input into the catalogue.
+
+The current plan contract can name each primary source announcement as a source edition with its real public URL and publication date. Such an identity is an assessment input, not an email edition or proof of distribution. The same HMAC boundaries, native writer/readback, immutable verification history, source preservation, reviewed PR, CI, Pages and necessary scoped production import apply. Maintain separate editorial and catalogue states and resume existing work without duplicate writes, sends, imports or publications. A quiet news day is not permission to fabricate or repeat news.

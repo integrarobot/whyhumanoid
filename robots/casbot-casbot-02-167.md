@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/casbot-casbot-02-167/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Modular DoF configurations: confirm delivered version
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: CASBOT 02 full-size bipedal humanoid, casbot.tech/product/02 accessed 2026-11-19 (Beijing Zhongke Huiling Robotics)
 - <https://casbot.tech/product/02>
+- <https://www.cs.com.cn/ssgs/01/2026/10/26/detail_2026102610047252.html>
+- <https://www.linkedin.com/posts/casbot_waic2025-casbot-humanoidrobot-activity-7354809335501262848-cAoE>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-h1-93/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,8 @@ Published 3.3 m/s; &gt;5 m/s is potential. H1-2's 21 kg peak / 7 kg rated payloa
 - **Model identity**: Original H1; H1-2 is a different configuration
 - <https://www.sse.com.cn/disclosure/announcement/listing/ipo/c/c_20260818_10829204.shtml>
 - <https://www.unitree.com/h1/>
+- <https://www.unitree.com/position/>
+- <https://www.unitree.com/about/>
 
 ## Per-attribute verification
 

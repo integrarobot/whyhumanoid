@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tiangong-omni-206/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,9 @@ Specifications from official product page; not independently tested
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 天工 Omni open small humanoid platform, x-humanoid.com accessed 2026-11-19
 - <https://www.x-humanoid.com/detail/omni.html>
+- <https://www.x-humanoid.com/m/news-view-246.html>
+- <https://www.caixin.com/2026-02-03/102411100.html>
+- <https://www.youtube.com/watch?v=T8fiUStWED0>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-g1-147/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ DoF discrepancy on the page (20 vs 26). Obstacle mounting up to 20 mm. Not a bip
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: AGIBOT G1 general-purpose robot for data collection and model inference, agibot.com/products/G1 accessed 2026-11-19; G1 Max listed separately
 - <https://www.agibot.com/products/G1>
+- <https://www.agibot.com/>
+- <https://www.stcn.com/article/detail/3384386.html>
 
 ## Per-attribute verification
 

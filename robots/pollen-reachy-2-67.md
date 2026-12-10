@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pollen-reachy-2-67/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Distinguish the base's 80 kg payload from 3 kg per arm
 - <https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition>
 - <https://pollen-robotics.com/reachy-2/>
 - <https://pollen-robotics.com/>
+- <https://www.pollen-robotics.com/wp-content/uploads/2024/10/Reachy2-Single-Arm-with-mobile-base-Datasheet.pdf#page=6>
 
 ## Per-attribute verification
 

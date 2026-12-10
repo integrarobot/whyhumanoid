@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/jaka-robotics-jaka-184/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,10 @@ Verified only through JAKA news items; no spec page captured. JAKA K1 and JAKA K
 - **Checks recorded**: Funding verification pending; Identity reviewed (official news items)
 - **Model identity**: JAKA π child-sized lightweight humanoid, jaka.com news items accessed 2026-11-19 (competed at 2026 World Humanoid Robot Games)
 - <https://www.jaka.com/>
+- <https://finance.sina.com.cn/stock/marketresearch/2025-07-05/doc-infepnsn5417693.shtml>
+- <https://basic.10jqka.com.cn/A06253/event.html>
+- <https://www.jaka.com/en/home/>
+- <https://www.youtube.com/watch?v=ZBskEvd7Bwg>
 
 ## Per-attribute verification
 

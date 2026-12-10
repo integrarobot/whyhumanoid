@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ugo-ugo-nova-203/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Specifications from official product page; not independently tested
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: ugo Nova, ugo.plus/ai/ugo-nova accessed 2026-11-19 (ugo Inc.)
 - <https://ugo.plus/ai/ugo-nova/>
+- <https://ugo.plus/information/2026/09/16/ugo-nova/>
 
 ## Per-attribute verification
 

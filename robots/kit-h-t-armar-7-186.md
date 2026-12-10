@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kit-h-t-armar-7-186/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,7 @@ Research robot; specs not captured
 - **Model identity**: ARMAR-7 humanoid assistive robot, KIT High Performance Humanoid Technologies (H²T) site accessed 2026-11-19
 - <https://h2t.iar.kit.edu/>
 - <https://h2t.iar.kit.edu/106.php>
+- <https://h2t.iar.kit.edu/pdf/Kossev2024.pdf#page=1>
 
 ## Per-attribute verification
 

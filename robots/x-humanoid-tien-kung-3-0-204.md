@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tien-kung-3-0-204/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,9 @@ Spec table is image-only; specs not verified. Tien Kung 2.0 treated as earlier e
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 具身天工 3.0 Tien Kung 3.0, x-humanoid.com accessed 2026-11-19 (Beijing Humanoid Robot Innovation Center)
 - <https://www.x-humanoid.com/detail/jstg.html>
+- <https://www.x-humanoid.com/m/news-view-246.html>
+- <https://www.caixin.com/2026-02-03/102411100.html>
+- <https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202602/t20260212_4511437.html>
 
 ## Per-attribute verification
 

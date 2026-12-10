@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/heima-a-d-a-m-39/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,6 +48,7 @@ Confirm specifications, payload, runtime, safety and support; figures not indepe
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: A.D.A.M.; corporate platform specifications
 - <https://www.heimarobotics.com/>
+- <https://www.prnewswire.com/news-releases/heima-inc-introduces-adam-the-future-of-home-living-302400883.html>
 
 ## Per-attribute verification
 

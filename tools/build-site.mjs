@@ -124,7 +124,15 @@ export const RULES = {
     return 'No data';
   },
   chk: (v) => {
-    const [first = '', ...rest] = (v ?? '').split('\n');
+    const [first = ''] = (v ?? '').split('\n');
+    const sourceUrl = (candidate) => {
+      let url = candidate.replace(/\.+$/, '');
+      // Remove prose wrappers while preserving balanced URL characters, such as Wikipedia_(robot).
+      for (const [open, close] of [['(', ')'], ['[', ']'], ['{', '}']]) {
+        while (url.endsWith(close) && url.split(close).length > url.split(open).length) url = url.slice(0, -1);
+      }
+      return url;
+    };
     const parts = first.split(' | ');
     const date = /^\d{4}-\d{2}-\d{2}$/.test(parts[0] ?? '') ? parts[0] : null;
     const statements = parts[1] ? splitClauses(parts[1]) : [];
@@ -136,7 +144,13 @@ export const RULES = {
       website: parts[2] ?? '',
       funding: /checked/i.test(funding) ? 'checked' : /pending/i.test(funding) ? 'pending' : 'unknown',
       specs: /reviewed/i.test(specs) ? 'reviewed' : /inherited/i.test(specs) ? 'inherited' : /not published/i.test(specs) ? 'unpublished' : 'unknown',
-      urls: rest.map((u) => u.trim()).filter((u) => /^https?:\/\//.test(u)),
+      // Reviewed provenance may put sources beside a dated note, or separate them with pipes/semicolons.
+      // Extract individual public links from the whole field instead of dropping inline sources.
+      urls: [...new Set(String(v ?? '').split('\n').flatMap((line) => /^https?:\/\/\S+$/.test(line.trim())
+        ? [line.trim()] : (line.match(/https?:\/\/[^\s|;,<>"']+/g) ?? [])).map(sourceUrl).filter((url) => {
+        try { const u = new URL(url); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password; }
+        catch { return false; }
+      }))],
     };
   },
 };

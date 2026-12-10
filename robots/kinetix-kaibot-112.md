@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kinetix-kaibot-112/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Kaibot | technical specifications pending; partial website/funding review
 - <https://www.kinetixai.tech/en>
+- <https://embodiedglobal.com/en/article/kinetix-ai-kai-humanoid-robot-unveiled-2026>
 
 ## Per-attribute verification
 

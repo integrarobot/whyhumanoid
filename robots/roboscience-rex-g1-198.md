@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/roboscience-rex-g1-198/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,8 @@ Specifications from official product page; not independently tested
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: REX G1 wheeled humanoid general manipulation robot, robosci.com/rex-g1 accessed 2026-11-19
 - <https://www.robosci.com/rex-g1/>
+- <https://www.robosci.com/>
+- <https://autonews.gasgoo.com/articles/news/roboscience-launches-rex-g1-wheeled-humanoid-robot-2089717721930678273>
 
 ## Per-attribute verification
 

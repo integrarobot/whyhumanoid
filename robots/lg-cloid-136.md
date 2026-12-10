@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lg-cloid-136/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -58,6 +58,7 @@ LG's CES releases call it a home robot; LG lists it among its humanoid robots in
 - <https://lg.co.kr/media/release/29743>
 - <https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-presents-lg-cloid-home-robot-to-demonstrate-zero-labor-home-at-ces-2026/>
 - <https://www.lg.co.kr/media/release/30790>
+- <https://www.lg.com/us/newsroom/corporate/lg-electronics-unveils-its-approach-to-ai-in-action>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/jingchu-humanoid-jingchu-elf-183/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,9 @@ Page gives both 70 kg and 80 kg
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 荆楚精灵 Jingchu Elf wheeled humanoid, jingchurobot.cn product page accessed 2026-11-19
 - <https://www.jingchurobot.cn/product_detail/3.html>
+- <https://www.jingchurobot.cn/>
+- <https://news.hubeidaily.net/pc/c_4739928.html>
+- <https://news.hubeidaily.net/pc/c_4591499.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-h2-139/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,10 @@ Rated 7 kg vs peak 15 kg arm payload: use rated value for tasks. Base H2 does no
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2 and H2 EDU, unitree.com/H2 accessed 2026-11-19
 - <https://www.unitree.com/H2/>
+- <https://www.unitree.com/>
+- <https://www.unitree.com/position/>
+- <https://www.bilibili.com/video/BV1mYs3zdEkQ/>
+- <https://www.unitree.com/about/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/dobot-atom-w-254/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -30,6 +30,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: Atom-W; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://terra-robotics.de/products/dobot-atom-w-serie>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033001520.pdf>
 
 ## Per-attribute verification
 

@@ -4922,6 +4922,26 @@
           "detail": "official exhibitor render (gallery image A175), native alpha kept; only fully transparent margins trimmed; prepared 2712 × 3722 with 20 px padding."
         }
       ]
+    },
+    "258": {
+      "recorded": {
+        "Lab": "Noble Machines",
+        "Robot": "Moby"
+      },
+      "status": "queued",
+      "page": "https://www.noblemachines.ai/",
+      "result": "Queued 10 December 2026 after the sourced catalogue addition. No model-specific full-body image has been reviewed for publication in this batch; no image or cutout is assigned.",
+      "sources": []
+    },
+    "259": {
+      "recorded": {
+        "Lab": "Chengdu Humanoid Robot Innovation Center",
+        "Robot": "Honghu II"
+      },
+      "status": "queued",
+      "page": "https://www.ruidiculous.com/",
+      "result": "Queued 10 December 2026 after the sourced catalogue addition. No model-specific full-body image has been reviewed for publication in this batch; no image or cutout is assigned.",
+      "sources": []
     }
   },
   "scopes": [
@@ -4958,9 +4978,12 @@
         "Every record ends published and verified, or with a concrete stated limitation.",
         "Exception to the no-props preference (Codex, 27 Nov 2026): an object the robot is holding in the official source stays as it is (DXTR carrying a box, Moxi holding a marker). Nothing is erased from the image or reconstructed, and no limb is cropped."
       ],
-      "state": "closed_with_pending_sources",
+      "state": "new_records_queued",
       "closed": "2026-11-27",
-      "summary": "18 C/D records reviewed: 15 with an image (10 in batch 4, 5 in batch 5, DR01 with a resolution debt), 3 still without a valid image after source review (no_valid_source: Yogi 17, Darwin-0 134, Moya 174). Not every C/D record has an image."
+      "summary": "18 C/D records reviewed: 15 with an image (10 in batch 4, 5 in batch 5, DR01 with a resolution debt), 3 still without a valid image after source review (no_valid_source: Yogi 17, Darwin-0 134, Moya 174). Not every C/D record has an image.",
+      "previous_state_at_reopening": "closed_with_pending_sources",
+      "reopened": "2026-12-10",
+      "reopening_note": "Honghu II (259) was added after the historical November27 closeout; its image is queued. The earlier closeout date, summary, assets and verdicts are preserved."
     },
     {
       "name": "E/F makers",

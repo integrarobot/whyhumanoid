@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -58,6 +58,9 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Model identity**: NEO Home Robot; current specifications accessed 2026-10-29
 - <https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding>
 - <https://www.1x.tech/neo>
+- <https://www.linkedin.com/company/1x-technologies/posts/>
+- <https://www.1x.tech/>
+- <https://www.1x.tech/discover/neo-home-robot>
 
 ## Per-attribute verification
 

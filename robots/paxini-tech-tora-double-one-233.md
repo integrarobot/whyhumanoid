@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/paxini-tech-tora-double-one-233/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: TORA DOUBLE ONE; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://paxini.com/cn/robot/doubleOne>
 - <https://www.robotseuropa.com/eu-es/Paxini-TORA-DOUBLE-ONE-Wheeled-Humanoid-Robot.htm>
+- <https://www.rockingrobots.com/chinese-robotics-company-paxini-demonstrates-humanoids-at-irex/>
 
 ## Per-attribute verification
 

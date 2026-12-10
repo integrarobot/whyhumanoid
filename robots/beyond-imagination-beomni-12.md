@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/beyond-imagination-beomni-12/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Beomni | technical specifications pending; partial website/funding review
 - <https://www.beomni.ai/>
+- <https://www.beyondimagination.com/>
+- <https://www.linkedin.com/company/beyond-imagination-inc>
+- <https://www.beyondimagination.com/ai/>
+- <https://www.beyondimagination.com/milestones/>
 
 ## Per-attribute verification
 

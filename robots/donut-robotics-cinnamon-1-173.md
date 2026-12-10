@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/donut-robotics-cinnamon-1-173/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Specifications not published. Successor Cinnamon 2 announced
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Cinnamon 1 humanoid, donutrobotics.com accessed 2026-11-19; Cinnamon 2 announced for autumn unveiling
 - <https://www.donutrobotics.com/en>
+- <https://prtimes.jp/main/html/rd/p/000000041.000057944.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/generative-bionics-gene-01-36/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: GENE.01 | technical specifications pending; partial website/funding review
 - <https://gbionics.ai/downloads/PRESS_RELEASE.pdf>
 - <https://gbionics.ai/>
+- <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf#page=1>
 
 ## Per-attribute verification
 

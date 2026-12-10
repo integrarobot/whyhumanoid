@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/plim-robotics-plim-21/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -46,6 +46,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - <https://www.plim.com/news>
 - <https://www.plim.com/meet-plim>
 - <https://www.devanthro.com/>
+- <https://www.linkedin.com/company/robodies/>
+- <https://www.linkedin.com/company/devanthro/>
+- <https://devanthro.com/>
+- <https://www.plim.com/de/news>
 
 ## Per-attribute verification
 

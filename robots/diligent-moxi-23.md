@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/diligent-moxi-23/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -53,6 +53,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Moxi | technical specifications pending; partial website/funding review
 - <https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-acquire-diligent-robotics-expanding-physical-ai>
 - <https://www.diligentrobots.com/>
+- <https://www.diligentrobots.com/moxi>
+- <https://www.diligentrobots.com/press/prweb>
 
 ## Per-attribute verification
 

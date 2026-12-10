@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-tiago-pro-153/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,8 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL TIAGo Pro, pal-robotics.com/robot/tiago-pro accessed 2026-11-19
 - <https://pal-robotics.com/robot/tiago-pro/>
+- <https://pal-robotics.com/>
+- <https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/>
 
 ## Per-attribute verification
 

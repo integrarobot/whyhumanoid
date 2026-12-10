@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zeroth-robotics-jupiter-208/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,8 @@ Sean not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Zeroth Jupiter compact humanoid, zeroth0.com/products/jupiter accessed 2026-11-19
 - <https://www.zeroth0.com/products/jupiter>
+- <https://www.prnewswire.com/news-releases/zeroth-robotics-launches-into-the-us-with-debut-lineup-of-interactive-ai-robots-for-consumer-and-commercial-buyers-302652162.html>
+- <https://pandaily.com/zeroth-intelligence-unveils-full-size-humanoid-robot-jupiter-in-global-ces-debut/>
 
 ## Per-attribute verification
 

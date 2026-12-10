@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galbot-g1-35/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -54,6 +54,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: G1 | technical specifications pending; partial website/funding review
 - <https://www.linkedin.com/posts/galbot-robotics_galbot-humanoidrobotics-embodiedai-activity-7409150979117617154-dGxi>
 - <https://www.galbot.com/>
+- <https://www.galbot.com/g1>
+- <https://www.youtube.com/watch?v=9ML9mOcHSQA>
 
 ## Per-attribute verification
 

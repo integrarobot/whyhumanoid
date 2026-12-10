@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-t1-14/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,8 @@ inherited mass/battery need a specification sheet
 - <https://www.booster.tech/>
 - <https://docs.booster.tech/docs/product-manual/t1/getting-started/overview/>
 - <https://www.booster.tech/?target=en&utm_source=chatgpt.com>
+- <https://www.cs.utexas.edu/~AustinVilla/humanoid/assets/qualification_materials/2026/Booster_T1_specification.pdf>
+- <https://www.booster.tech/about-us/?target=en>
 
 ## Per-attribute verification
 

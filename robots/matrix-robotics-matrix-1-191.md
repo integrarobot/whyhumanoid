@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/matrix-robotics-matrix-1-191/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Only menu listing verified; specs not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed (site menu only)
 - **Model identity**: MATRIX-1 earlier-generation humanoid listed in matrixrobotics.ai menu, accessed 2026-11-19
 - <https://matrixrobotics.ai/>
+- <https://www.bilibili.com/video/BV1pGCiYXEdG/>
 
 ## Per-attribute verification
 

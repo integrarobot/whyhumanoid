@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-r1-141/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,10 @@ Arm figure is listed by Unitree under arm joint torque but given in kg; confirm 
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree R1 / R1 AIR / R1 EDU, unitree.com/R1 accessed 2026-11-19; R1-A / R1-A-D are separate application variants
 - <https://www.unitree.com/R1/>
+- <https://www.unitree.com/>
+- <https://www.unitree.com/position/>
+- <https://www.reuters.com/technology/chinas-unitree-prices-new-humanoid-robot-deep-discount-2024-model-2025-07-25/>
+- <https://www.youtube.com/watch?v=v1Q4Su54iho>
 
 ## Per-attribute verification
 

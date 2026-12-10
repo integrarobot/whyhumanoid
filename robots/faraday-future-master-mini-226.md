@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/faraday-future-master-mini-226/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,6 +35,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.robotseuropa.com/eu-es/FF-Master-Mini-Ultra.htm>
 - <https://www.robotseuropa.com/eu-es/ff-master-mini-humanoid-robot.htm>
 - <https://www.robotseuropa.com/eu-es/ff-master-mini-pro-humanoid-robot.htm>
+- <https://www.sec.gov/Archives/edgar/data/1805521/000121390026069623/ea029514301ex99-1.htm>
 
 ## Per-attribute verification
 

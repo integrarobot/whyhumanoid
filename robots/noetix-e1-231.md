@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-e1-231/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -34,6 +34,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-EDU-Embodied-Intelligence-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-Embodied-Intelligence-Humanoid-Robot.htm>
+- <https://web.noetixrobotics.com/docs/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/E1%20%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A4%E4%BB%98%E6%96%87%E6%A1%A3/>
 
 ## Per-attribute verification
 

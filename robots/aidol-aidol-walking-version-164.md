@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aidol-aidol-walking-version-164/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Company calls it the first Russian anthropomorphic AI robot. No specifications o
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: AIDOL walking version, aidoltech.ru accessed 2026-11-19; a desktop version (upper body) is also offered
 - <https://aidoltech.ru/>
+- <https://d2233.cms.socastsrm.com/2025/11/19/ai-powered-robot-dances-for-putin-days-after-another-russian-robot-stumbles/>
 
 ## Per-attribute verification
 

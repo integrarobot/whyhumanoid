@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-g2-146/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -56,6 +56,9 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 - **Checks recorded**: Identity reviewed; specifications not transcribed
 - **Model identity**: AGIBOT G2 industrial-grade interactive embodied operation robot, agibot.com/products/G2 accessed 2026-11-19
 - <https://www.agibot.com/products/G2>
+- <https://www.agibot.com/>
+- <https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html>
+- <https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html>
 
 ## Per-attribute verification
 

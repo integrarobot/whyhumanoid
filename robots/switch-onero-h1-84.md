@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/switch-onero-h1-84/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -43,6 +43,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Onero H1 | technical specifications pending; partial website/funding review
 - <https://eu.switch-bot.com/>
+- <https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html>
 
 ## Per-attribute verification
 

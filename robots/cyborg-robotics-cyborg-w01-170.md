@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cyborg-robotics-cyborg-w01-170/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,7 @@ Product page not reviewed; specifications not verified. Company also sells the C
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-W01 wheeled humanoid, cyb-org.cn homepage accessed 2026-11-19
 - <https://www.cyb-org.cn/>
+- <https://www.cyb-org.cn/index.php?id=38>
 
 ## Per-attribute verification
 

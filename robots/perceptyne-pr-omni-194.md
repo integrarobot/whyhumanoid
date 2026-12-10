@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/perceptyne-pr-omni-194/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -53,6 +53,7 @@ Atlas name PR-34D not on site; company also lists PR-Duo
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: PR-OMNI semi-humanoid, perceptyne.com/product/omni accessed 2026-11-19
 - <https://www.perceptyne.com/product/omni>
+- <https://www.perceptyne.com/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rainbow-rb-y1-162/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,8 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Rainbow Robotics RB-Y1 (A and M versions), rainbow-robotics.com (Korean) accessed 2026-11-19
 - <https://rainbow-robotics.com/products/rb-y1/>
+- <https://rainbow-robotics.com/>
+- <https://www.rainbowrobotics.com/pr/20240405-1>
 
 ## Per-attribute verification
 

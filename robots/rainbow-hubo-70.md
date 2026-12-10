@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rainbow-hubo-70/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Hubo | technical specifications pending; partial website/funding review
 - <https://news.samsung.com/sg/samsung-electronics-to-become-largest-shareholder-in-rainbow-robotics-accelerating-future-robot-development>
 - <https://www.rainbow-robotics.com/>
+- <https://rainbow-robotics.com/en/company/heritage-story/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-kangaroo-154/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,8 @@ Configuration-dependent: confirm arm and hand option
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: PAL KANGAROO, pal-robotics.com/robot/kangaroo accessed 2026-11-19
 - <https://pal-robotics.com/robot/kangaroo/>
+- <https://pal-robotics.com/>
+- <https://pal-robotics.com/timeline/>
 
 ## Per-attribute verification
 

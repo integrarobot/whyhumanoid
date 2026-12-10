@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotera-m7-237/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,8 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: M7; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotera.com/en/robotics/M7.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm>
+- <https://m.lejucaijing.com/news-7397095572492711186.html>
+- <https://www.jszn.cn/article/93741897247374849>
 
 ## Per-attribute verification
 

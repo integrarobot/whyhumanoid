@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/westwood-themis-99/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,8 @@ Payload is max carry and may need dynamic-model adjustment; endurance tested wal
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: THEMIS TH02 Gen2.5, official brochure (2026-05) accessed 2026-11-19
 - <https://www.westwoodrobotics.io/>
+- <https://www.westwoodrobotics.io/wp-content/uploads/2026/05/THEMIS-2.5-Brochure.pdf>
+- <https://www.youtube.com/watch?v=3HPnJay1Fjs>
 
 ## Per-attribute verification
 

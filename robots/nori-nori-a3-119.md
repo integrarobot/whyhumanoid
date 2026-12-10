@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/nori-nori-a3-119/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -43,6 +43,7 @@ Price and date are manufacturer offers; delivery and performance unverified
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: NORI A3; website announcement / sales offer
 - <https://www.norirobotics.com/>
+- <https://electronics360.globalspec.com/article/24104/nori-a3-us-made-humanoid-robot-unveiled-for-1-688>
 
 ## Per-attribute verification
 

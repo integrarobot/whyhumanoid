@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galbot-et1-158/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Pre-order stage; verify delivery terms
 - **Model identity**: Galbot ET1 entertainment humanoid, galbot.com/et1 accessed 2026-11-19 (Standard / Pro / Flagship)
 - <https://www.galbot.com/et1>
 - <https://www.galbot.com/>
+- <https://www.youtube.com/watch?v=1nopOx83KTs>
 
 ## Per-attribute verification
 

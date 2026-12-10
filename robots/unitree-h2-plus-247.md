@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-h2-plus-247/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,6 +35,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.robotseuropa.com/eu-es/Unitree-H2-PLUS-SMART.htm>
 - <https://www.robotseuropa.com/eu-es/Unitree-H2-PLUS-Standard.htm>
 - <https://www.robotseuropa.com/eu-es/Unitree-H2-PLUS-ULTIMATE-A.htm>
+- <https://www.prnewswire.com/news-releases/unitree-announces-h2-plus-an-nvidia-isaac-gr00t-reference-humanoid-robot-for-academic-research-302786748.html>
 
 ## Per-attribute verification
 

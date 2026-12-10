@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-c1-243/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Walker C1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-C1-Humanoid-Service-Robot.htm>
 - <https://terra-robotics.de/products/ubtech-walker-c1-humanoider-roboter>
+- <https://ga-robotics.co.jp/pr/42500/>
 
 ## Per-attribute verification
 

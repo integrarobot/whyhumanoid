@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/addverb-elixis-105/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -45,6 +45,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Elixis | technical specifications pending; partial website/funding review
 - <https://addverb.com/press-release/reliance-acquires-54-stake-in-addverb-technologies-for-132-million/>
 - <https://addverb.ai/elixis>
+- <https://addverb.ai/>
+- <https://addverb.ai/humanoid-robot-elixis>
+- <https://addverb.ai/blog/addverbs-leap-into-humanoid-robotics>
 
 ## Per-attribute verification
 

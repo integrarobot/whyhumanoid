@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-a3-ultra-217/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,7 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 - <https://www.agibot.com/products/A3Ultra>
 - <https://www.agibot.com/DOCS/OS/a3/ultra-user-manual>
 - <https://cms-tos.agibot.com/editorial/en/todo-20261119/db9978bf80ea0b43-a3-spec-fixed.png>
+- <https://www.agibot.com/news/newsroom/post-85>
 
 ## Per-attribute verification
 

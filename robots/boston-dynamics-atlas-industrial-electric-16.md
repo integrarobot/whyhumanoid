@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/boston-dynamics-atlas-industrial-electric-16/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -61,6 +61,8 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - <https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf>
 - <https://bostondynamics.com/products/atlas/>
 - <https://bostondynamics.com/news/boston-dynamics-globalfoundries-expand-robotics-collaboration/>
+- <https://bostondynamics.com/>
+- <https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/>
 
 ## Per-attribute verification
 

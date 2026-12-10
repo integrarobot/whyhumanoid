@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-tienkung-244/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,6 +32,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Intelligence-Humanoid-Humanoid-Robot.htm>
 - <https://funduino.com/products/ubtech-walker-tienkung>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf#page=127>
 
 ## Per-attribute verification
 

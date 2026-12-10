@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/wandercraft-calvin-40-97/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -51,6 +51,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - <https://www.wandercraft.eu/fr/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft>
 - <https://rss.globenewswire.com/news-release/2025/06/11/3097632/0/en/Wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding-secured-for-global-acceleration-of-AI-powered-robotics.html>
 - <https://en.wandercraft.eu/>
+- <https://x.com/exowandercraft>
+- <https://x.com/WandercraftHQ>
+- <https://www.wandercraft.eu/>
+- <https://www.wandercraft.eu/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft>
 
 ## Per-attribute verification
 

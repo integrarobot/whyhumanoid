@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fourier-gr-1-32/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,9 @@ Pro weighs ~60 kg
 - **Model identity**: Standard GR-1; L / Pro variants separate
 - <https://www.fftai.com/uploads/upload/files/20250515/3f8dfafee28ab3d5c6688016d8e36eaf.pdf>
 - <https://fftai.com/>
+- <https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF>
+- <http://support.fftai.cn/main/en/concepts/about_gr1/>
+- <https://gdc.einnews.com/pr_news/643987640/fourier-intelligence-debuts-groundbreaking-general-purpose-humanoid-robotics-gr-1-at-waic>
 
 ## Per-attribute verification
 

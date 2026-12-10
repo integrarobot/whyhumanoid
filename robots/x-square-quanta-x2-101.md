@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-square-quanta-x2-101/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: QUANTA X2; dexterous-hand configuration
 - <https://x2robot.com/en/product/quantum2>
 - <https://x2robot.com/>
+- <https://www.prnewswire.com/news-releases/x-square-robot-secures-140-million-in-series-a-funding-302659245.html>
+- <https://news.qq.com/rain/a/20260630A05XUO00>
+- <https://finance.sina.com.cn/jjxw/2025-08-14/doc-infkwfyx6005440.shtml>
 
 ## Per-attribute verification
 

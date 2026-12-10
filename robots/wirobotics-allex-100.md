@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/wirobotics-allex-100/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -42,6 +42,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Allex | technical specifications pending; partial website/funding review
 - <https://www.wirobotics.com/>
+- <https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html>
+- <https://www.hankyung.com/article/202605159559O>
+- <https://corp.wirobotics.com/en/product/allex>
+- <https://www.prnewswire.com/news-releases/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness-302532078.html>
 
 ## Per-attribute verification
 

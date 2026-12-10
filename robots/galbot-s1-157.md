@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galbot-s1-157/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galbot S1 industrial heavy-load embodied robot, galbot.com/s1 (Chinese) accessed 2026-11-19
 - <https://www.galbot.com/s1>
+- <https://www.galbot.com/>
+- <https://www.youtube.com/watch?v=3ezq-WJbPJw>
 
 ## Per-attribute verification
 

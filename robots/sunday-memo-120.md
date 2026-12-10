@@ -2,22 +2,23 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/sunday-memo-120/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-~USD 20,000 prototype cost is not retail price; 7 ft reach is not body height
+Beta participation is not general retail or routine commercial operation. The time share is not task-success rate or full-fleet uptime; total task-hours, intervention count, household locations and full inclusion rules remain undisclosed. The 4,400 pre-beta evaluation hours are a separate cohort Earlier catalogue cautions retained: ~USD 20,000 prototype cost is not retail price; 7 ft reach is not body height.
 
 ## Specifications
 
 - **Unveiled**: 2025-11-19 (Memo public introduction)
 - **Platform and mobility**: Household robot with wheeled base and passive stability
-- **Software**: Learning models and Skill Capture Glove data collection
-- **Autonomy and supervision**: Autonomy without in-home teleoperation, according to company; reliability improving
+- **Software**: ACT-2 model for the Fall 2026 household beta; Skill Capture Glove demonstrations; company describes OTA updates
+- **Voice**: Voice commands, physical buttons and companion app, according to Sunday beta report
+- **Autonomy and supervision**: Sunday reports 99.8% of laundry TASK TIME without teleoperator control across 1,860 garments and 121 missions over several weeks in 20 beta homes; remaining 0.2% involved interventions averaging &lt;3 minutes. Single ACT-2 model, no home-specific post-training at deployment. Manufacturer report, not independent task-success measurement
 
 ## Market
 
-- **Price and availability**: Beta planned late 2026; general sales later; no final price
+- **Price and availability**: Founding Family beta operating in 20 homes, according to Sunday (2026-12-03); applications open; general retail availability and final price not established
 
 ## Company
 
@@ -41,6 +42,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Memo; 2026 beta program
 - <https://www.sunday.ai/blog/series-b>
 - <https://www.sunday.ai/>
+- <https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html>
+- <https://www.sunday.ai/blog/beta>
 
 ## Per-attribute verification
 

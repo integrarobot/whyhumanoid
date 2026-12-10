@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galaxea-kengo-161/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -46,6 +46,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Galaxea Kengo bipedal robot, official store page accessed 2026-11-19
 - <https://galaxea-dynamics.com/products/galaxea-kengo-proprietary-embodied-ai-bipedal-robot>
+- <https://galaxea-dynamics.com/>
+- <https://www.youtube.com/watch?v=t9sIxPqrc0E>
 
 ## Per-attribute verification
 

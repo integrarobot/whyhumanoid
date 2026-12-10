@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/eden-eden-i-114/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,8 @@ Extraction contains legal notices and design content; no usable technical parame
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Eden I industrial semi-humanoid; original Eden Robotics launch video explicitly names the robot, checked 2026-12-03
 - <https://edenrobotics.ai/>
+- <https://edenrobotics.ai/about/careers>
+- <https://www.youtube.com/watch?v=oKlgnHUq0jo>
 
 ## Per-attribute verification
 

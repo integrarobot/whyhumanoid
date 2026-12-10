@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-panda-239/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -33,6 +33,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Panda; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.ubtrobot.com/en/humanoid/products/panda-robot>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Panda-Robot.htm>
+- <https://www.linkedin.com/posts/ubtech-robotics_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-talos-61/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -54,6 +54,10 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: TALOS; research platform
 - <https://pal-robotics.com/robot/talos/>
 - <https://pal-robotics.com/robots/>
+- <https://pal-robotics.com/>
+- <https://x.com/PALRobotics?>
+- <https://x.com/PALRobotics>
+- <https://pal-robotics.com/timeline/>
 
 ## Per-attribute verification
 

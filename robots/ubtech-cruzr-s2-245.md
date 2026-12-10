@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-cruzr-s2-245/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,6 +35,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Cruzr S2; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotseuropa.com/eu-es/Ubtech-Cruzr-S2-Wheeled-Humanoid-Robot.htm>
 - <https://terra-robotics.de/products/ubtech-cruzr-s2>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf>
 
 ## Per-attribute verification
 

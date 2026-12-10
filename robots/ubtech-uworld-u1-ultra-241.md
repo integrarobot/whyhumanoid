@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-uworld-u1-ultra-241/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,6 +32,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.prnewswire.com/news-releases/ubtech-launches-uworld-u1-the-worlds-first-full-size-mass-produced-ultra-bionic-humanoid-robot-302815272.html>
 - <https://www.robotseuropa.com/eu-es/UBTECH-U1-Ultra-Female.htm>
 - <https://www.robotseuropa.com/eu-es/UBTECH-U1-Ultra.htm>
+- <https://www.aap.com.au/aapreleases/cision20260630ae95566/>
 
 ## Per-attribute verification
 

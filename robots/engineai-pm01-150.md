@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-pm01-150/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,9 @@ Max torque 164 N·m is peak. Speed is "hardware supported"
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: EngineAI PM01, 2026 Education and Navigation editions, en.engineai.com.cn/product-pm01 accessed 2026-11-19
 - <https://en.engineai.com.cn/product-pm01>
+- <https://en.engineai.com.cn/>
+- <https://en.engineai.com.cn/about-process.html>
+- <https://www.newsfilecorp.com/release/235198>
 
 ## Per-attribute verification
 

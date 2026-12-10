@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zj-humanoid-naviai-i3-209/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Specifications from official product page; not independently tested
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI i3 (智御卫士) all-terrain bipedal robot, zj-humanoid.com accessed 2026-11-19 (Zhejiang Humanoid Robot Innovation Center)
 - <https://www.zj-humanoid.com/zujian/2>
+- <https://www.zj-humanoid.com/>
+- <https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content_245755.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/jingchu-humanoid-jingchu-1-182/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,8 @@ Knee linear actuators (planetary roller screw); confirm hand option
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 荆楚一号 JingChu 1, jingchurobot.cn product page accessed 2026-11-19 (Hubei Jingchu Humanoid Robot)
 - <https://www.jingchurobot.cn/product_detail/1.html>
+- <https://www.jingchurobot.cn/>
+- <https://epaper.hubeidaily.net/pc/attachment/202502/25/1a60a0ed-529f-4307-83a4-7407183bbe57.pdf#page=1>
 
 ## Per-attribute verification
 

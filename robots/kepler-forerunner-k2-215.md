@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kepler-forerunner-k2-215/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -55,6 +55,7 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Forerunner K2 (Basic, Bipedal Development and Wheeled Development versions), gotokepler.com/productDetailK2 accessed 2026-11-19
 - <https://www.gotokepler.com/productDetailK2>
 - <https://www.prnewswire.com/news-releases/kepler-k2-bumblebee-debuts-at-icra-2025-captivating-attendees-302471503.html>
+- <https://www.streetinsider.com/PRNewswire/Kepler%2BDebuts%2BForerunner%2BK2%2BHumanoid%2BRobot%2C%2BAccelerating%2BCommercial%2BDeployment/23855441.html>
 
 ## Per-attribute verification
 

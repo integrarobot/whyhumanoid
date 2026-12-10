@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-yanshee-249/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -32,6 +32,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://funduino.com/products/ubtech-yanshee>
 - <https://funduino.com/products/ubtech-yanshee-sensorenpaket>
 - <https://robosavvy.co.uk/ubtech-yanshee-small-humanoid-robot.html>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/11018852/sehk23082502236.pdf#page=45>
 
 ## Per-attribute verification
 

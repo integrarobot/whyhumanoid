@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/k-scale-labs-k-bot-46/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -48,6 +48,9 @@ Verify K-Scale repositories and announcement before reserving; shop domain faile
 - **Model identity**: K-Bot; commercial status pending primary-source verification
 - <https://www.humanoidrobots.systems/kscale/kbot>
 - <https://shop.kscale.dev/>
+- <https://docs.kscale.dev/assets/files/kbot_wiring-2050d8f261272e568e30bbf04f744f83.pdf>
+- <https://github.com/kscalelabs/kbot>
+- <https://www.alihkw.com/news/>
 
 ## Per-attribute verification
 

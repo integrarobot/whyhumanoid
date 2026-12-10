@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/westlake-robotics-westlake-o1-211/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,9 @@ Atlas lists it as "Totan O1"; specs not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: 西湖o1 humanoid with GAE system, wlrobo.com accessed 2026-11-19 (Westlake Robotics / WL Robotics, Westlake University spin-off)
 - <https://wlrobo.com/>
+- <https://news.qq.com/rain/a/20260214A038QF00>
+- <https://finance.jrj.com.cn/2026/02/13182055855107.shtml>
+- <https://en.westlake.edu.cn/news_events/westlakenews/UniversityNews/202605/t20260519_66764.html>
 
 ## Per-attribute verification
 

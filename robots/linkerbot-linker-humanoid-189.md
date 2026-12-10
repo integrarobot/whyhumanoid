@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/linkerbot-linker-humanoid-189/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Linker Humanoid general-purpose humanoid, linkerbot.cn accessed 2026-11-19
 - <https://www.linkerbot.cn/details/LinkerHumanoid>
+- <https://www.linkerbot.cn/>
+- <https://www.linkedin.com/posts/linker-bot_robotics-embodiedai-humanoidrobots-activity-7427742110222712834-29Wn>
 
 ## Per-attribute verification
 

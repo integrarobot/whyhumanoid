@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/svaya-robotics-bimanual-humanoid-robot-201/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -52,6 +52,8 @@ Specifications from official product page; not independently tested
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Svaya Bimanual Humanoid Robot, svayarobotics.com/product accessed 2026-11-19
 - <https://svayarobotics.com/product/>
+- <https://svayarobotics.com/>
+- <https://www.youtube.com/watch?v=Dp51VeT54k4>
 
 ## Per-attribute verification
 

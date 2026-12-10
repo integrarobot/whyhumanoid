@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/genisom-ne01-177/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Only the product-menu entry was verified; company is mainly a quadruped maker. S
 - **Checks recorded**: Funding verification pending; Identity reviewed (product menu only)
 - **Model identity**: 银毅 NE01 humanoid listed under 人形机器人 in genisomai.com product menu, accessed 2026-11-19 (智身科技 GENISOM AI)
 - <https://www.genisomai.com/>
+- <https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446>
 
 ## Per-attribute verification
 

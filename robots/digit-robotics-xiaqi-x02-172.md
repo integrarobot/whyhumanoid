@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/digit-robotics-xiaqi-x02-172/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,7 @@ Product pages are image-only; specifications not verified
 - **Model identity**: 夏起 X02 general-purpose humanoid, digit.com.cn product menu accessed 2026-11-19
 - <https://www.digit.com.cn/>
 - <https://www.digit.com.cn/ProductsDetail/93.html>
+- <https://www.zgjssw.gov.cn/shixianchuanzhen/nanjing/202503/t20250327_8470688.shtml>
 
 ## Per-attribute verification
 

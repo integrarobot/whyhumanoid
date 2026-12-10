@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/sanctuary-ai-phoenix-80/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -51,6 +51,9 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: Phoenix | technical specifications pending; partial website/funding review
 - <https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/>
 - <https://sanctuary.ai/resources/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>
+- <https://sanctuary.ai/>
+- <https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/>
+- <https://sanctuary.ai/news/a-retrospective-look-phoenix-and-carbon-unveiling/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unitree-h2-x-140/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -50,6 +50,11 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 - **Checks recorded**: Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Unitree H2-X and H2-X EDU, unitree.com/H2-X accessed 2026-11-19 ("next-generation full-size humanoid")
 - <https://www.unitree.com/H2-X/>
+- <https://www.unitree.com/>
+- <https://www.unitree.com/position/>
+- <https://x.com/UnitreeRobotics>
+- <https://www.techrepublic.com/article/news-unitree-h2-x-humanoid-robot-security-rescue-china-apac/>
+- <https://www.youtube.com/watch?v=Y3zb4o47yqA>
 
 ## Per-attribute verification
 

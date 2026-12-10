@@ -66,6 +66,7 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 - [Backdrivability](https://whyhumanoid.com/wiki/backdrivability/): Backdrivability is the ability of a transmission’s output to drive its input when an external load is applied.
 - [Bipedal locomotion](https://whyhumanoid.com/wiki/bipedal-locomotion/): Bipedal locomotion moves a robot using two legs and a changing sequence of contacts with the environment.
 - [Center of mass](https://whyhumanoid.com/wiki/center-of-mass/): The center of mass is the mass-weighted average position of a body's material.
+- [China’s legged-robot export controls](https://whyhumanoid.com/wiki/china-legged-robot-export-controls/): China’s November 2026 notice adds export licensing for specified legged-robot hardware, integrated joints, software and technologies, effective 29 December 2026.
 - [Computer vision](https://whyhumanoid.com/wiki/computer-vision/): Computer vision uses computational methods to infer information about a scene from images or image sequences.
 - [Cycloidal drive](https://whyhumanoid.com/wiki/cycloidal-drive/): A cycloidal drive is a rotary transmission that uses eccentric motion and engagement between a lobed disc or gear and surrounding pins or rollers to obtain speed reduction.
 - [Degrees of freedom](https://whyhumanoid.com/wiki/degrees-of-freedom/): The number of degrees of freedom (DOF) of a robot is the number of independent coordinates needed to describe its configuration.

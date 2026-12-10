@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xiaomi-cyber-one-102/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -49,6 +49,8 @@ Arm span 168 cm; 300 Nm peak hip torque; tech demonstrator
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: CyberOne (Xiaomi Robotics Lab), mi.com product page
 - <https://www.mi.com/global/discover/article?id=2754>
+- <https://prtimes.jp/main/html/rd/p/000000013.000098799.html>
+- <https://www.mi.com/tr/product/xiaomi-cyberone/>
 
 ## Per-attribute verification
 

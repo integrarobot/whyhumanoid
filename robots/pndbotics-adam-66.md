@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pndbotics-adam-66/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -44,6 +44,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Adam | technical specifications pending; partial website/funding review
 - <https://www.pndbotics.com/>
+- <http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html>
+- <https://www.youtube.com/watch?v=Nmyymmd7bgE>
 
 ## Per-attribute verification
 

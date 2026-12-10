@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zj-humanoid-naviai-wa2-210/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Locomotion type not confirmed in text capture; Navigator 2 not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: NAVIAI WA2 (全能搭档), zj-humanoid.com accessed 2026-11-19
 - <https://www.zj-humanoid.com/zujian/10>
+- <https://www.zj-humanoid.com/>
+- <https://news.zol.com.cn/1157/11571813.html>
 
 ## Per-attribute verification
 

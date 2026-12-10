@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/limx-luna-156/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say.
 - **Model identity**: LimX Luna full-size interactive humanoid, limxdynamics.com accessed 2026-11-19
 - <https://www.limxdynamics.com/en/products/luna>
 - <https://www.limxdynamics.com/en>
+- <https://www.limxdynamics.com/>
+- <https://www.limxdynamics.com/en/about>
 
 ## Per-attribute verification
 

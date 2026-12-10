@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/digit-robotics-xialan-r03-171/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-09. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -51,6 +51,8 @@ Product pages are image-only; specifications not verified. Not related to Agilit
 - **Model identity**: 夏澜 R03 bionic humanoid (数字华夏 / Digit Robotics), digit.com.cn product menu accessed 2026-11-19
 - <https://www.digit.com.cn/>
 - <https://www.digit.com.cn/ProductsDetail/250.html>
+- <https://www.xhby.net/content/s6a5cac88e4b03d9ce7970dcb.html>
+- <https://autonews.gasgoo.com/articles/news/seeds-digit-robotics-completes-100-million-yuan-pre-a-round-of-financing-2089710411564998656>
 
 ## Per-attribute verification
 
