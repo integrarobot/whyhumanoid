@@ -50,3 +50,22 @@ test('missing information stays missing and provider limitations are not promote
   assert(values.some(([k,v]) => k === 'Stated service coverage' && v.includes('broader site coverage not established')));
   assert(values.some(([k,v]) => k === 'Provider roles as stated' && v.includes('support in development')));
 });
+
+test('reviewed engineering company identity has its own sourced profile without invented products or deployments', () => {
+  const c = model.companies.find(c => c.id === 'org_hardin_robotics_partners');
+  assert(c);
+  assert.equal(c.path, '/companies/hardin-robotics-partners/');
+  assert.equal(c.robotList.length, 0);
+  assert.equal(c.components?.length ?? 0, 0);
+  assert.equal(c.as_organisation?.records ?? 0, 0);
+  assert.equal(c.as_maker?.records ?? 0, 0);
+  const dom = page(c);
+  try {
+    const doc = dom.window.document, text = doc.body.textContent;
+    assert(text.includes('engineering and manufacturing partner network'));
+    assert(doc.querySelector('a[href="https://hardinrobotics.com/"]'));
+    assert(text.includes('2026-12-10'));
+    assert(!text.includes('No complete robot, component SKU'));
+    assert(!/javier@|identity_scope|source_rows/.test(text));
+  } finally { dom.window.close(); }
+});
