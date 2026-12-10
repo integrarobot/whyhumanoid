@@ -1,0 +1,130 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261210-grok-source-precision",
+  "created_at": "2026-12-10T06:41:50Z",
+  "created_by": "Codex",
+  "note": "Follow-up source-precision review before publication. The original written plan remains immutable. Customer country does not establish a deployment-site country; preserve earlier buyer caveats alongside the beta update.",
+  "basis": {
+    "workbook_modified_time": "2026-12-10T06:33:37.867Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-08:bigwave-samsungheavy-review",
+      "url": "https://en.edaily.co.kr/news/eda202612085112/",
+      "title": "Bigwave Samsung Heavy source precision review",
+      "published": "2026-12-08",
+      "section": "Source review; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-03:sunday-memo-profile-review",
+      "url": "https://www.sunday.ai/blog/beta",
+      "title": "Memo buyer caveats retained with beta update",
+      "published": "2026-12-03",
+      "section": "Source review; not an email edition",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "bigwave-site-country",
+      "edition_id": "source:2026-12-08:bigwave-samsungheavy-review",
+      "order": 1,
+      "title": "Unspecified deployment site",
+      "link": "https://en.edaily.co.kr/news/eda202612085112/",
+      "new_information": "The cited announcement does not locate the programme. Keep the separately recorded customer country; leave the deployment-site country unknown.",
+      "entity": {
+        "exists": true,
+        "where": "The existing planned programme; not an additional deployment"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "memo-buyer-cautions",
+      "edition_id": "source:2026-12-03:sunday-memo-profile-review",
+      "order": 1,
+      "title": "Memo buyer caveats",
+      "link": "https://www.sunday.ai/blog/beta",
+      "new_information": "Keep the earlier catalogue warnings about prototype cost versus retail price and reach versus body height together with the newly reviewed beta limitations. No new measured specification is asserted.",
+      "entity": {
+        "exists": true,
+        "where": "Existing Memo model"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "bigwave-site-country",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 301,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "744c31bad66ba51ee9ac56eca31591151c9bc1bb211c64529004f6c26addb06a"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "country",
+          "private": true,
+          "proposed_hmac": "e4392a5ab7a037766ace2d8a6791030e8b6dfc9aed0031d143a2869a7fc7e4a9",
+          "expected_previous_hmac": "c18b23172a9acb4e3f9448e616be32e28d019f7b77616c0dc2b32e11577a8392"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.edaily.co.kr/news/eda202612085112/",
+          "publisher": "Edaily",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "memo-buyer-cautions",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 122,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Memo"
+        }
+      },
+      "cells": [
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Beta participation is not general retail or routine commercial operation. The time share is not task-success rate or full-fleet uptime; total task-hours, intervention count, household locations and full inclusion rules remain undisclosed. The 4,400 pre-beta evaluation hours are a separate cohort",
+          "proposed": "Beta participation is not general retail or routine commercial operation. The time share is not task-success rate or full-fleet uptime; total task-hours, intervention count, household locations and full inclusion rules remain undisclosed. The 4,400 pre-beta evaluation hours are a separate cohort Earlier catalogue cautions retained: ~USD 20,000 prototype cost is not retail price; 7 ft reach is not body height."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sunday.ai/blog/beta",
+          "publisher": "Sunday Robotics",
+          "published": "2026-12-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private writer payload retained outside repository",
+    "cells": 1,
+    "sha256": "b7740b9fb51d1bff207c3043074bf330c4ea6b5f56fe4d6c46b713351150c504"
+  }
+}
