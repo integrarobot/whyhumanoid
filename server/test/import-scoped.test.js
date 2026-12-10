@@ -52,6 +52,26 @@ const others = async (db) => ({
   docs: await table(db, "SELECT scope, dataset, row_id, haystack FROM search_docs WHERE dataset NOT IN ('deployments', 'companies') ORDER BY scope, dataset, row_id"),
 });
 
+test('identities-only import ignores incoming deployment edits and preserves every other dataset', async () => {
+  const db = createTestDb();
+  await runImport(db, base(), T0, { relationsConfig: config });
+  const untouched = () => table(db, "SELECT dataset, row_id, data, snapshot_id FROM premium_rows WHERE dataset != 'entities' ORDER BY dataset, row_id");
+  const before = await untouched(), entityBefore = await rowsState(db, 'entities');
+  const values = edited(), entity = DATASETS_BY_ID.get('entities');
+  const added = { entity_id: 'org_fixture_engineering_partners', entity_type: 'engineering_and_manufacturing_partner_network', canonical_name: 'Fixture Engineering Partners', reference_url: 'https://engineering.example.com/', reviewed_at: '2026-12-10' };
+  values[entity.tab].push(entity.headers.map(h => added[h] ?? ''));
+  const dry = await runScopedImport(db, values, T0 + 60, { datasets: ['entities'], relationsConfig: config, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(Object.keys(dry.changes), ['entities']);
+  assert.equal(dry.changes.entities.added, 1);
+  assert.deepEqual(await rowsState(db, 'entities'), entityBefore);
+  assert.deepEqual(await untouched(), before);
+  const applied = await runScopedImport(db, values, T0 + 60, { datasets: ['entities'], relationsConfig: config });
+  assert.equal(applied.ok, true, applied.error);
+  assert.deepEqual(applied.changes, dry.changes);
+  assert.deepEqual(await untouched(), before, 'even conflicting deployment rows in the source are ignored');
+});
+
 test('a scoped Deployments import ends exactly where a full import of the same workbook ends, and touches nothing else', async () => {
   const scoped = createTestDb();
   assert.equal((await runImport(scoped, base(), T0, { relationsConfig: config })).ok, true);
@@ -214,7 +234,7 @@ test('the workflow step that builds the request refuses unknown scopes and never
   const full = run({ SCOPE: 'all', DRY_RUN: 'false' });
   assert.equal(full.status, 0, full.stdout);
   assert.ok(!('datasets' in full.body) && !('dry_run' in full.body) && full.body.relations_config);
-  const expected = { deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'], software: ['software'], 'software-other-robots': ['software', 'other-robots'], 'software-benchmarks': ['software', 'benchmarks', 'benchmark-results'], 'deployment-updates': ['deployment-updates'] };
+  const expected = { entities: ['entities'], deployments: ['deployments', 'entities', 'evidence-links'], stocks: ['stocks'], 'stocks-humanoids': ['stocks', 'humanoids'], integrators: ['integrators'], 'stocks-humanoids-integrators': ['stocks', 'humanoids', 'integrators'], components: ['hardware', 'component-software'], benchmarks: ['benchmarks', 'benchmark-results'], 'component-links': ['component-classification', 'component-robot-relations'], software: ['software'], 'software-other-robots': ['software', 'other-robots'], 'software-benchmarks': ['software', 'benchmarks', 'benchmark-results'], 'deployment-updates': ['deployment-updates'] };
   for (const [SCOPE, datasets] of Object.entries(expected)) {
     for (const dry of [true, false]) {
       const r = run({ SCOPE, DRY_RUN: String(dry) });
