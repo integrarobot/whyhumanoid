@@ -59,7 +59,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - **Model identity**: UBTECH Walker S2 industrial humanoid, product page accessed 2026-11-19
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s2>
 - <https://x.com/UBTECHRobotics>
-- <https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/)>
+- <https://technews.tw/2025/07/22/ubtech-walker-s2-self-swap-battery/>
 - <https://www.youtube.com/watch?v=mHP1WGlw5Wk>
 
 ## Per-attribute verification

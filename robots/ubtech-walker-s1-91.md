@@ -54,7 +54,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - <https://www.ubtrobot.com/en/>
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s1>
 - <https://x.com/UBTECHRobotics>
-- <https://www.roboticgizmos.com/ubtech-walker-s1/)>
+- <https://www.roboticgizmos.com/ubtech-walker-s1/>
 - <https://www.youtube.com/watch?v=UHe1zSQwep0>
 - <https://www.youtube.com/watch?v=UBbk18oZbTc>
 

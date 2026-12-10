@@ -31,7 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: LUMO L1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://terra-robotics.de/products/dobot-lumo-l1-humanoider-roboter>
 - <https://www.dobot-robots.com/insights/news/dobot-unveils-three-new-products-at-its-2026-european-ecosystem-conference.html>
-- <https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en.>
+- <https://www.dobot-robots.com/products/humanoid-robots/lumo.html?lang=en>
 
 ## Per-attribute verification
 

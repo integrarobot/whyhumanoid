@@ -31,6 +31,10 @@ for (const [value, expected] of [
   ['2026-12-10 | Reviewed\nhttps://example.com/announcement\nhttps://example.com/announcement', ['https://example.com/announcement']],
   ['2026-12-10 | Reviewed\nhttps://example.com/report?parts=a,b', ['https://example.com/report?parts=a,b']],
   ['2026-12-10 | https://user:pw@example.com/ javascript:alert(1)', []],
+  ['2026-12-10 | Reviewed (https://example.com/announcement).', ['https://example.com/announcement']],
+  ['2026-12-10 | See [https://example.com/report].', ['https://example.com/report']],
+  ['2026-12-10 | https://example.com/wiki/Model_(robot)', ['https://example.com/wiki/Model_(robot)']],
+  ['2026-12-10 | Source https://[2001:db8::1]/report.', ['https://[2001:db8::1]/report']],
 ]) {
   if (JSON.stringify(RULES.chk(value).urls) !== JSON.stringify(expected)) fail('Sources and checks: inline, deduplicated and credential-free links must be extracted correctly');
 }

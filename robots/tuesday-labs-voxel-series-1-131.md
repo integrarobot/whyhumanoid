@@ -37,8 +37,8 @@ Website describes company as venture-backed; investor names and amount not ident
 - **Model identity**: Voxel Series-1; household robotics company
 - <https://tuesdaylabs.com/>
 - <https://x.com/make_robot_go/status/2112565146354860151>
-- <https://doomers.ai/launches/tuesday-labs.>
-- <https://tuesdaylabs.com/robot.>
+- <https://doomers.ai/launches/tuesday-labs>
+- <https://tuesdaylabs.com/robot>
 
 ## Per-attribute verification
 

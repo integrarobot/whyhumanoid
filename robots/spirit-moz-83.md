@@ -50,7 +50,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 - <https://www.spirit-ai.com/news/34>
 - <https://docs.spirit-ai.com/moz1/mechanics.html>
 - <https://www.worldrobotconference.com/profile/robot/download/2025/07/19/20250719155138000853_20250719155138A100.pdf>
-- <https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml).>
+- <https://finance.sina.com.cn/roll/2025-07-27/doc-infhxqvq2460659.shtml>
 
 ## Per-attribute verification
 

@@ -52,7 +52,7 @@ Product pages are image-only; specifications not verified. Not related to Agilit
 - <https://www.digit.com.cn/>
 - <https://www.digit.com.cn/ProductsDetail/250.html>
 - <https://www.xhby.net/content/s6a5cac88e4b03d9ce7970dcb.html>
-- <https://autonews.gasgoo.com/articles/news/seeds-digit-robotics-completes-100-million-yuan-pre-a-round-of-financing-2089710411564998656.>
+- <https://autonews.gasgoo.com/articles/news/seeds-digit-robotics-completes-100-million-yuan-pre-a-round-of-financing-2089710411564998656>
 
 ## Per-attribute verification
 

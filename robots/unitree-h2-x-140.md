@@ -53,7 +53,7 @@ Security-patrol positioning: check intended use and local rules. Weight varies b
 - <https://www.unitree.com/>
 - <https://www.unitree.com/position/>
 - <https://x.com/UnitreeRobotics>
-- <https://www.techrepublic.com/article/news-unitree-h2-x-humanoid-robot-security-rescue-china-apac/)>
+- <https://www.techrepublic.com/article/news-unitree-h2-x-humanoid-robot-security-rescue-china-apac/>
 - <https://www.youtube.com/watch?v=Y3zb4o47yqA>
 
 ## Per-attribute verification

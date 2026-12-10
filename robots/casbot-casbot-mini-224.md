@@ -34,7 +34,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - <https://www.robotseuropa.com/eu-es/Casbot-Mini-Bipedal-Humanoid-Robot.htm>
 - <https://casbot.tech/>
 - <https://www.xinhuanet.com.cn/finance/20260411/001b10b4e486438b831c4b1eb9dd7e13/c.html>
-- <https://capital.lenovo.com/news/detail/id/1199/s/1.html).>
+- <https://capital.lenovo.com/news/detail/id/1199/s/1.html>
 
 ## Per-attribute verification
 
