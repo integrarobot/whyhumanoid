@@ -32,7 +32,7 @@
    order. Phones stack the copy,
    the field, the consent and a full-width button. Same fields, labels and script as /news/; a higher-contrast field and
    the hero's button style. */
-.ds.ds-home{max-width:none;margin:0 0 28px;padding:clamp(18px,2vw,24px) clamp(16px,2.2vw,28px);background-color:var(--ink-2);background-image:linear-gradient(90deg,rgba(8,10,11,.88) 0%,rgba(8,10,11,.48) 43%,rgba(8,10,11,.82) 62%,rgba(8,10,11,1) 78%,rgba(8,10,11,1) 100%),url("./newsletter-optimus.jpeg?v=0219c55b9066");background-size:cover;background-position:center;background-repeat:no-repeat}
+.ds.ds-home{max-width:none;margin:0 0 28px;padding:clamp(18px,2vw,24px) clamp(16px,2.2vw,28px);background:var(--ink-2)}
 .ds-home .ds-copy{min-width:0;margin:0 0 18px}
 .ds-home .ds-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;letter-spacing:.12em}
 .ds-home .ds-eyebrow::before{content:"";width:8px;height:8px;flex:none;background:var(--neon)}
@@ -66,6 +66,7 @@
 }
 @media (max-width:420px){.ds-actions{gap:4px 20px}}
 
-@media (max-width:899px){.ds.ds-home{background-position:45% center;background-image:linear-gradient(rgba(8,10,11,.76),rgba(8,10,11,.9)),url("./newsletter-optimus.jpeg?v=0219c55b9066")}}
-
-@media (min-width:900px){.ds.ds-home{background-size:cover,100% auto;background-position:center,-18vw center}}
+/* Keep the complete source height visible, with the robot centred behind the copy. */
+.ds.ds-home{position:relative;isolation:isolate;background-image:none}
+.ds.ds-home::before{content:"";position:absolute;inset:0 45% 0 0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(8,10,11,.4),rgba(8,10,11,.5)),url("./newsletter-optimus.jpeg?v=0219c55b9066");background-size:cover,auto 100%;background-position:center;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 78%,transparent)}
+@media (max-width:899px){.ds.ds-home::before{right:0;background-image:linear-gradient(rgba(8,10,11,.76),rgba(8,10,11,.9)),url("./newsletter-optimus.jpeg?v=0219c55b9066")}}
