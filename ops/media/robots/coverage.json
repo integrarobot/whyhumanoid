@@ -4928,10 +4928,17 @@
         "Lab": "Noble Machines",
         "Robot": "Moby"
       },
-      "status": "queued",
-      "page": "https://www.noblemachines.ai/",
-      "result": "Queued 10 December 2026 after the sourced catalogue addition. No model-specific full-body image has been reviewed for publication in this batch; no image or cutout is assigned.",
-      "sources": []
+      "status": "integrated",
+      "page": "https://moby.noblemachines.ai/",
+      "result": "Official native transparent full-body Moby product image from the December2026 model page; PNG copied without pixel edits, lossless WebP twin. Integration pending CI, merge and live verification.",
+      "sources": [
+        {
+          "file": "https://moby.noblemachines.ai/media/noble-moby-robot-transparent.png",
+          "by": "Noble Machines; reviewed by Codex",
+          "date": "2026-12-10",
+          "verdict": "usable_original"
+        }
+      ]
     },
     "259": {
       "recorded": {

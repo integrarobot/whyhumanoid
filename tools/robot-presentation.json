@@ -2522,6 +2522,21 @@
         "credit": "Image: CASBOT, via World Robot Conference",
         "provenance": "ops/media/robots/casbot-w2/PROVENANCE.md"
       }
+    },
+    "258": {
+      "recorded": {
+        "Lab": "Noble Machines",
+        "Robot": "Moby"
+      },
+      "image": {
+        "src": "/assets/robots/noble-machines-moby/noble-machines-moby-full-body.webp",
+        "fallback": "/assets/robots/noble-machines-moby/noble-machines-moby-full-body.png",
+        "width": 1208,
+        "height": 1920,
+        "alt": "Noble Machines Moby, full-body official product image, front three-quarter view",
+        "credit": "Image: Noble Machines, official Moby product image (2026)",
+        "provenance": "ops/media/robots/noble-machines-moby/PROVENANCE.md"
+      }
     }
   }
 }
