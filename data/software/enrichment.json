@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-10T07:04:39.356Z",
+ "snapshot": "2026-12-10T08:38:31.015Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -3133,6 +3133,24 @@
    "[]",
    "[{\"id\":\"repo\",\"url\":\"https://github.com/YanjieZe/GMR\",\"title\":\"GMR (General Motion Retargeting) official repository\",\"accessed\":\"2026-12-09\",\"locator\":\"README, setup and repository licence\"},{\"id\":\"paper\",\"url\":\"https://ieeexplore.ieee.org/abstract/document/11697263\",\"title\":\"Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking\",\"accessed\":\"2026-12-09\",\"locator\":\"Method and experiments\"}]",
    "2026-12-09"
+  ],
+  [
+   "swe_b5a32a1d8b5e83f3",
+   "software",
+   "Robot Immune System (RIS) - Alias Robotics",
+   "https://www.aliasrobotics.com/ris.php",
+   "[\"evaluation-safety\",\"fleet-operations\"]",
+   "operations-platform",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.\", \"reason\": \"Provider documentation identifies robot endpoint protection, not an action model or a deployment.\", \"canonical\": true, \"access_tags\": [\"provider-system\"], \"profile_resource_type\": \"Robot endpoint protection platform\", \"profile_filter_type\": \"operations-platform\", \"profile_task_ids\": [\"evaluation-safety\", \"fleet-operations\"], \"profile_classification_source_ids\": [\"official\"], \"profile_scope_relationship\": \"versioned-profile-of-catalogue-resource\"}",
+   "alias-robotics-ris",
+   "Robot Immune System (RIS) - Alias Robotics",
+   "Alias Robotics",
+   "Provider web documentation reviewed 2026-12-10; exact current product/controller versions not established",
+   "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.",
+   "{\"purpose\": [{\"kind\": \"documented\", \"text\": \"Protect supported robot endpoints through hardening, firewalling, logging and other defence modules.\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"kind\": \"editorial-inference\", \"text\": \"Reviewing endpoint security requirements for an industrial robot installation and checking controller-specific support.\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"kind\": \"not-verified\", \"text\": \"Confirm robot/controller version, operating system, installation privileges, integration and test requirements with the provider.\", \"source_ids\": [\"official\"]}], \"availability\": [{\"kind\": \"documented\", \"text\": \"Provider lists supported industrial robot families and requests for quotations. Current order terms and support must be confirmed.\", \"source_ids\": [\"official\"]}], \"license\": [{\"kind\": \"not-verified\", \"text\": \"The provider offers licence editions; exact current licence, price and update/support terms require a quotation. No open licence is inferred.\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"kind\": \"documented\", \"text\": \"Provider documentation describes the endpoint-protection modules and compatibility list. Certification statements remain provider claims without a reviewed certificate here.\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"kind\": \"not-verified\", \"text\": \"No reviewed source establishes support for a named humanoid configuration, an independent security audit or protection against every attack. Cybersecurity does not by itself certify functional safety.\", \"source_ids\": [\"official\"]}]}",
+   "[]",
+   "[{\"id\": \"official\", \"url\": \"https://www.aliasrobotics.com/ris.php\", \"title\": \"RIS official product documentation\", \"accessed\": \"2026-12-10\", \"locator\": \"Endpoint protection, compatibility, modules and licence editions\"}]",
+   "2026-12-10"
   ]
  ]
 }

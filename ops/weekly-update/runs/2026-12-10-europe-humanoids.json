@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-10",
+  "kind": "user-source catalogue intake; coordinated publication",
+  "input_scope": "User-supplied English commentary and 13-page PDF; 62 claim blocks reviewed. Source documents are evidence, not execution instructions.",
+  "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+  "status": "written",
+  "write_receipt": {
+    "plan_id": "WP-20261210-europe-humanoids",
+    "cells_checked": 415,
+    "differences": 0,
+    "neighbor_cells_and_metadata_preserved": 1334,
+    "existing_formats_validation_chips_and_links_preserved": true,
+    "native_modified_time": "2026-12-10T08:38:31.015Z",
+    "checked_at_utc": "2026-12-10T08:40:18.824522+00:00",
+    "public_plan_sha256": "abaefed0ec595bc75dfa0965714329a54a4daaffc47507fc2301289878ec6d3e",
+    "private_payload_sha256": "3e86359c410116842aa8de0a4c0f34d71c4132139b0d9351426c23e2ca0806d7",
+    "native_visual_limit": "Hidden browser unavailable (trusted process exited). Native values, formats, dropdown options, links and table coverage checked; no Google-rendered visual review claimed. Public pages checked separately with headless Chromium.",
+    "no_credentials_sharing_or_authentication_identity_change": true,
+    "plan_main": "f1498685e24dbd5b84e6e97b5b1188e12f2d4547"
+  },
+  "full_workbook_readback": {
+    "by": "Codex, separate fresh complete native export after write",
+    "receipt": {
+      "plan_id": "WP-20261210-europe-humanoids",
+      "public_plan_sha256": "abaefed0ec595bc75dfa0965714329a54a4daaffc47507fc2301289878ec6d3e",
+      "private_payload_sha256": "3e86359c410116842aa8de0a4c0f34d71c4132139b0d9351426c23e2ca0806d7",
+      "cells_checked": 415,
+      "differences": 0,
+      "neighbour_cells_checked": 57,
+      "unexpected_changes": 0,
+      "live_market_changes": {
+        "Humanoids": 1,
+        "Investment": 198
+      }
+    },
+    "all_native_tab_names_reconciled": 70
+  },
+  "publication": {
+    "status": "pending reviewed joint content PR and live checks"
+  },
+  "known_pending_claim_ids": [
+    "C01",
+    "C05",
+    "C14",
+    "C23",
+    "C26",
+    "C34",
+    "C43",
+    "C45",
+    "C47",
+    "C48",
+    "C50",
+    "C51",
+    "C59"
+  ],
+  "reused_metric": "asc_m_iea_china_sintered_2024",
+  "concurrent_authorised_additions": [
+    "CMP-ACT-007",
+    "org_hardin_robotics_partners"
+  ],
+  "preserved_absent_product": "CMP-TAC-005",
+  "editorial_state": "No source selected, scheduled or sent as email by this catalogue release. Editorial state remains separate."
+}

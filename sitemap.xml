@@ -52,6 +52,7 @@
   <url><loc>https://whyhumanoid.com/software/bitmetrics-pick-plus/</loc></url>
   <url><loc>https://whyhumanoid.com/software/protomotions/</loc></url>
   <url><loc>https://whyhumanoid.com/software/qualia/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/alias-robotics-ris/</loc></url>
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/thingworx-ptc/</loc></url>
   <url><loc>https://whyhumanoid.com/software/v-jepa-2/</loc></url>
@@ -661,6 +662,7 @@
   <url><loc>https://whyhumanoid.com/companies/halma/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/han-s-laser-technology-industry-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hanson/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/hardin-robotics-partners/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/harmonic-drive-llc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/harmonic-drive-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hd-hyundai/</loc></url>
@@ -1712,6 +1714,11 @@
   <url><loc>https://whyhumanoid.com/reports/mckinsey-physical-ai-breaking-out-of-the-box-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/a16z-infinite-hands-healthcare-robotics-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/counterpoint-humanoid-shipments-q3-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/crunchbase-robotics-funding-q3-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/counterpoint-humanoid-shipments-h1-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/eurostat-enterprise-ai-use-2025/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/eu-ai-act-implementation-timeline/</loc></url>
+  <url><loc>https://whyhumanoid.com/reports/eu-machinery-regulation-2023-1230/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-002/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-003/</loc></url>
@@ -1834,6 +1841,8 @@
   <url><loc>https://whyhumanoid.com/components/cmp-mat-007/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-mat-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-mat-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-red-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-007/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>

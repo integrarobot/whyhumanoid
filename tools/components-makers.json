@@ -926,6 +926,20 @@
     "role": "Designer and product provider",
     "url": "https://www.nvidia.com/en-us/edge-computing/products/igx/"
    }
+  ],
+  "CMP-RED-006": [
+   {
+    "name": "Schaeffler",
+    "role": "Manufacturer of the announced formed strain-wave gearbox family",
+    "url": "https://www.schaeffler.com/"
+   }
+  ],
+  "CMP-ACT-007": [
+   {
+    "name": "maxon",
+    "role": "Manufacturer",
+    "url": "https://global.maxongroup.com/high-efficiency-joints"
+   }
   ]
  },
  "related": [

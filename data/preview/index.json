@@ -215,13 +215,13 @@
   },
   {
    "id": "entities",
-   "snapshot": "2026-11-26T06:38:00Z",
+   "snapshot": "2026-12-10T08:38:31.015Z",
    "title": "Entities",
    "description": "Canonical organisations, models and resources with identity scope and review date.",
-   "entries_total": 32,
-   "source_rows_total": 32,
-   "preview_entries": 32,
-   "preview_source_rows": 32,
+   "entries_total": 33,
+   "source_rows_total": 33,
+   "preview_entries": 33,
+   "preview_source_rows": 33,
    "fields": [
     "entity_id",
     "entity_type",
@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-10T07:04:39.356Z",
+   "snapshot": "2026-12-10T08:38:31.015Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 184,
-   "canonical_entries": 181,
+   "entries_total": 185,
+   "canonical_entries": 182,
    "memberships": 3,
-   "source_rows_total": 164,
-   "preview_entries": 184,
-   "preview_source_rows": 164,
+   "source_rows_total": 165,
+   "preview_entries": 185,
+   "preview_source_rows": 165,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 164,
+    "software": 165,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 190,
-    "rows": 184,
-    "entries": 181,
+    "source_entries": 191,
+    "rows": 185,
+    "entries": 182,
     "excluded": [
      {
       "sheet_row": 98,
@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 122,
-   "source_rows_total": 122,
-   "preview_entries": 122,
-   "preview_source_rows": 121,
+   "entries_total": 124,
+   "source_rows_total": 124,
+   "preview_entries": 124,
+   "preview_source_rows": 123,
    "fields": [
     "name",
     "group",
@@ -676,6 +676,13 @@
       "CMP-MAT-009"
      ],
      "snapshot": "2026-12-07T06:36:00Z"
+    },
+    {
+     "ids": [
+      "CMP-RED-006",
+      "CMP-ACT-007"
+     ],
+     "snapshot": "2026-12-10T08:38:31.015Z"
     }
    ],
    "public": "all"

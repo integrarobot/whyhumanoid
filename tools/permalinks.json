@@ -6566,6 +6566,13 @@
       "organization_ids": [
         "org_samsung_heavy_industries"
       ]
+    },
+    "org_hardin_robotics_partners": {
+      "slugs": [
+        "hardin-robotics-partners"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8362,6 +8369,21 @@
     ],
     "rpt_counterpoint_2026_q3-shipments": [
       "counterpoint-humanoid-shipments-q3-2026"
+    ],
+    "rpt_crunchbase_robotics_funding_q3_2026": [
+      "crunchbase-robotics-funding-q3-2026"
+    ],
+    "rpt_counterpoint_humanoid_shipments_h1_2026": [
+      "counterpoint-humanoid-shipments-h1-2026"
+    ],
+    "rpt_eurostat_enterprise_ai_use_2025": [
+      "eurostat-enterprise-ai-use-2025"
+    ],
+    "rpt_eu_ai_act_implementation_timeline": [
+      "eu-ai-act-implementation-timeline"
+    ],
+    "rpt_eu_machinery_regulation_2023_1230": [
+      "eu-machinery-regulation-2023-1230"
     ]
   },
   "deployments": {
@@ -8935,7 +8957,8 @@
     "/software/warp/",
     "/software/act/",
     "/software/diffusion-policy/",
-    "/software/gmr/"
+    "/software/gmr/",
+    "/software/alias-robotics-ris/"
   ],
   "wiki": [
     "/wiki/",

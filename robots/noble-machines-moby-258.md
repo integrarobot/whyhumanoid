@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 
 ## Before comparing
 
-Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers
+Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers. Manufacturer labels model-page task videos as animated renderings; customer testimonials do not identify delivered hardware generation, site, units or operating results
 
 ## Specifications
 
@@ -17,19 +17,19 @@ Confirm exact hardware version, price, shipment terms, developer access, safety 
 
 ## Market
 
-- **Price and availability**: Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. Price not disclosed in the release; no delivery established
+- **Price and availability**: Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. No public price observed in the reviewed release or model landing page; no next-generation delivery established
 
 ## Company
 
 - **Company country**: USA
 - **Listing**: Private
 - **Rounds**: New investment announced 2026-12-09; round size, stage and valuation not disclosed
-- **Investors**: UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)
+- **Investors**: UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)
 - **Careers**: https://www.noblemachines.ai/company#jobs
 
 [Company profile](https://whyhumanoid.com/companies/noble-machines/)
 
-- [Website](<https://www.noblemachines.ai/>)
+- [Website](<https://moby.noblemachines.ai/>)
 - [X](<https://x.com/NobleMachines>)
 - [LinkedIn](<https://www.linkedin.com/company/noble-machines/>)
 - [YouTube](<https://www.youtube.com/@noble-machines>)
@@ -41,6 +41,8 @@ Confirm exact hardware version, price, shipment terms, developer access, safety 
 - **Model identity**: Moby; next generation announced 2026-12-09. Earlier unnamed Noble platform kept separately; no inherited technical specifications
 - <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
 - <https://news.panasonic.com/global/press/en261209-2>
+- <https://moby.noblemachines.ai/>
+- <https://www.ricoh.com/release/2026/1210_1>
 
 ## Per-attribute verification
 
