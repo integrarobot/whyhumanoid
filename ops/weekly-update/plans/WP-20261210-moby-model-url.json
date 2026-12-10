@@ -1,0 +1,307 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261210-moby-model-url",
+  "created_at": "2026-12-10T07:53:46Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-10T07:04:39.356Z"
+  },
+  "note": "Follow-up to the no-write production comparison of PR727: Moby and the older unnamed platform shared the company home URL, which made the import identity ambiguous. Use the actual model-specific URL explicitly linked by Noble, verified HTTP200 and read on December10. Retain all public profile IDs, the older robot and its registered API ID. Add the independently read Ricoh confirmation and distinguish animated landing-page material from observed physical operation. Prior written plans remain immutable.",
+  "editions": [
+    {
+      "edition_id": "source:2026-12-09:noble-moby-official-model-page",
+      "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+      "title": "Noble next-generation Moby official product page",
+      "published": "2026-12-09",
+      "section": "Source review; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-10:ricoh-noble-confirmation",
+      "url": "https://www.ricoh.com/release/2026/1210_1",
+      "title": "Ricoh confirms its Noble investment through Innovation Fund II",
+      "published": "2026-12-10",
+      "section": "Source review; not an email edition",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "moby-official-model-url",
+      "edition_id": "source:2026-12-09:noble-moby-official-model-page",
+      "order": 1,
+      "title": "Moby official model URL and source scope",
+      "link": "https://moby.noblemachines.ai/",
+      "new_information": "The Noble release explicitly identifies the model-specific page; HTTP200 and page text verified. The product page labels task videos animated renderings. No next-generation operation, measured specifications or price is inferred. This separates the actual model page from the older platform and preserves its backend identity.",
+      "entity": {
+        "exists": true,
+        "where": "Existing Moby profile, static id258; older unnamed platform preserved"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-005",
+        "op-006",
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "ricoh-confirmation",
+      "edition_id": "source:2026-12-10:ricoh-noble-confirmation",
+      "order": 1,
+      "title": "Ricoh source refinement for Noble",
+      "link": "https://www.ricoh.com/release/2026/1210_1",
+      "new_information": "Ricoh independently confirms its investment through Innovation Fund II. Retain the same December9 funding announcement, without inventing a second round or a model-specific deployment.",
+      "entity": {
+        "exists": true,
+        "where": "Existing Noble company fields on both catalogue records"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-002",
+        "op-003",
+        "op-004"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "moby-official-model-url",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "https://www.noblemachines.ai/",
+          "proposed": "https://moby.noblemachines.ai/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "ricoh-confirmation",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 109,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Not disclosed"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)",
+          "proposed": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://www.ricoh.com/release/2026/1210_1",
+          "publisher": "Ricoh",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "ricoh-confirmation",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)",
+          "proposed": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://www.ricoh.com/release/2026/1210_1",
+          "publisher": "Ricoh",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "ricoh-confirmation",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 109,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Not disclosed"
+        }
+      },
+      "cells": [
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/\n2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2",
+          "proposed": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/\n2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Ricoh primary source reviewed | Fund II designation confirmed; Japan opportunities are exploratory, not established robot customer operation | https://www.ricoh.com/release/2026/1210_1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://www.ricoh.com/release/2026/1210_1",
+          "publisher": "Ricoh",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "moby-official-model-url",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2",
+          "proposed": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "moby-official-model-url",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers",
+          "proposed": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers. Manufacturer labels model-page task videos as animated renderings; customer testimonials do not identify delivered hardware generation, site, units or operating results"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "moby-official-model-url",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. Price not disclosed in the release; no delivery established",
+          "proposed": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. No public price observed in the reviewed release or model landing page; no next-generation delivery established"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+          "publisher": "Noble Machines via Business Wire",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "undated_source_observations": [
+    {
+      "url": "https://moby.noblemachines.ai/",
+      "publisher": "Noble Machines",
+      "observed": "2026-12-10",
+      "publication_date": "Not stated on the page",
+      "http_status": 200,
+      "scope": "Model-specific official page linked by the dated Noble release; landing-page text read, not a physical robot test"
+    }
+  ]
+}
