@@ -1,0 +1,2564 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261210-daily-catalogue",
+  "created_at": "2026-12-10T14:29:45Z",
+  "created_by": "Codex, authorized daily catalogue maintenance",
+  "basis": {
+    "workbook_modified_time": "2026-12-10T14:02:43.362Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-10:daily-01",
+      "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "title": "Black Forest Labs acquires mimic robotics",
+      "published": "2026-12-10",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-08:daily-02",
+      "url": "https://en.edaily.co.kr/news/eda202612085112/",
+      "title": "Bigwave announces a humanoid development programme with Samsung Heavy",
+      "published": "2026-12-08",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-03",
+      "url": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+      "title": "Noble opens Moby preorders; Panasonic and Ricoh confirm investments",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-04",
+      "url": "https://reflectionrobotics.co/blog/rm-1",
+      "title": "Reflection reports RM-1 results on electronics assembly",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-08:daily-05",
+      "url": "https://robota-ai.github.io/robota-rsi/",
+      "title": "Robota-RSI improves instructions and tools while keeping model weights fixed",
+      "published": "2026-12-08",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:daily-06",
+      "url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+      "title": "RoboCodeVerse generates articulated objects and checks them in simulation",
+      "published": "2026-12-07",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-07",
+      "url": "https://worldmechanics.ai/blog/letter-from-our-ceo/",
+      "title": "World Mechanics launches with a $30 million pre-seed round",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-08",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/09/content_627278.html",
+      "title": "Galbot presents a new full-size humanoid and a developer platform",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-10:daily-09",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+      "title": "Lingyi reportedly deploys Genie G2 for inspection-line tray handling",
+      "published": "2026-12-10",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-10",
+      "url": "https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/",
+      "title": "Slip Robotics announces a $60 million Series C",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-08:daily-11",
+      "url": "https://generalistai.com/blog/gen-1.6",
+      "title": "Generalist claims a large reduction in GEN-1.6 pretraining compute",
+      "published": "2026-12-08",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:daily-12",
+      "url": "https://github.com/kairos-agi/kairos32",
+      "title": "ACE Robotics releases Kairos-Data annotations for 26,000-plus video hours",
+      "published": "2026-12-07",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:daily-13",
+      "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+      "title": "Amazon tests supervised doorstep delivery robots in Austin",
+      "published": "2026-12-07",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-14",
+      "url": "https://www.roboforce.ai/rf-0-5",
+      "title": "RoboForce reports a 24-hour RF-0.5 manipulation test",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:daily-15",
+      "url": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+      "title": "LatentWorlds raises $31 million for physical AI data infrastructure",
+      "published": "2026-12-09",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-10:daily-16",
+      "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
+      "title": "Pudu shows its upgraded D9 at GITEX",
+      "published": "2026-12-10",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-10:daily-17",
+      "url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrnaq6489777.shtml",
+      "title": "Shanghai officials report production figures and a factory deployment target",
+      "published": "2026-12-10",
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:daily-18",
+      "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+      "title": "LOXXESS primary operator statement for the existing Bor pilot",
+      "published": null,
+      "section": "Verified news input for catalogue maintenance",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item-001",
+      "edition_id": "source:2026-12-10:daily-01",
+      "order": 1,
+      "title": "Black Forest Labs acquires mimic robotics",
+      "link": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "new_information": "Black Forest Labs has acquired Zurich-based mimic robotics, which will operate as Black Forest Labs Robotics. The December 10 announcement says more than 60 staff will join a division combining world-action models with robot hardware, control and industrial deployment. BFL plans to offer complete systems for manufacturers and models through open weights, APIs and enterprise products. Its blog gives no exact purchase price.",
+      "entity": {
+        "exists": true,
+        "where": "Software row 70 (update_cells, key Mimic Video); Software row 77 (update_cells, key FLUX-mimic (mimic robotics))"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-016",
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "item-002",
+      "edition_id": "source:2026-12-08:daily-02",
+      "order": 1,
+      "title": "Bigwave announces a humanoid development programme with Samsung Heavy",
+      "link": "https://en.edaily.co.kr/news/eda202612085112/",
+      "new_information": "In a December 8 report, Bigwave says it will supply humanoid robots and its Hyper Foundry platform to Samsung Heavy Industries. The programme would use manufacturing-site data to train movements and test them in simulation. Robot models, unit counts, exact site and delivery schedule are undisclosed. The announcement does not establish delivered robots or routine shipyard operation.",
+      "entity": {
+        "exists": true,
+        "where": "Current full master and PR732 baseline checked by identity and specific fields; see per-category assessment"
+      },
+      "outcome": "already_incorporated",
+      "reason": "Published and verified in PR732 and its scoped imports; source-specific facts compared in the current master. No duplicate write."
+    },
+    {
+      "item_id": "item-003",
+      "edition_id": "source:2026-12-09:daily-03",
+      "order": 1,
+      "title": "Noble opens Moby preorders; Panasonic and Ricoh confirm investments",
+      "link": "https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future",
+      "new_information": "Noble Machines opened early-access preorders for its next-generation Moby on December 9, with customer shipments planned from Q2 2027. Panasonic and Ricoh separately confirmed investments; Ricoh plans to explore applications starting in Japan. The announcements give no robot price or round amount. The shipment date is a plan, not evidence that the new Moby is operating at customer sites.",
+      "entity": {
+        "exists": true,
+        "where": "Current full master and PR732 baseline checked by identity and specific fields; see per-category assessment"
+      },
+      "outcome": "already_incorporated",
+      "reason": "Published and verified in PR732 and its scoped imports; source-specific facts compared in the current master. No duplicate write."
+    },
+    {
+      "item_id": "item-004",
+      "edition_id": "source:2026-12-09:daily-04",
+      "order": 1,
+      "title": "Reflection reports RM-1 results on electronics assembly",
+      "link": "https://reflectionrobotics.co/blog/rm-1",
+      "new_information": "Reflection Robotics reports 99.77% success across 883 individual steps and 98.91% across 92 complete assemblies in two one-hour internal runs. The December 9 launch distinguishes its single-demonstration example from these results, which used task-specific post-training and included recovery retries. RM-1 targets existing factory arms; customer factory trials remain a next step.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 98 (fill_list_slot, key RM-1 (Reflection Robotics)); Software row 191 (append_row, key swe_422cdf39fe8e1121)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "item-005",
+      "edition_id": "source:2026-12-08:daily-05",
+      "order": 1,
+      "title": "Robota-RSI improves instructions and tools while keeping model weights fixed",
+      "link": "https://robota-ai.github.io/robota-rsi/",
+      "new_information": "NVIDIA researchers refine a robot agent's strategy and executable tools from execution feedback. In the December 8 report, Opus 5.5 improves from 31 to 168 successes across 340 RoboDojo simulation trials, or 9.1% to 49.4%. These are development layouts used during refinement. Separate physical dual-arm demonstrations do not establish the same success rate on real robots.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 99 (fill_list_slot, key Robota-RSI (NVIDIA)); Software row 192 (append_row, key swe_ca25bf870856411e)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-003",
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "item-006",
+      "edition_id": "source:2026-12-07:daily-06",
+      "order": 1,
+      "title": "RoboCodeVerse generates articulated objects and checks them in simulation",
+      "link": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+      "new_information": "The December 7 preprint uses code generation and MuJoCo to build movable training objects. Across 200 matched descriptions, 51.0% passed the authors' checks with simulation feedback, versus 7.5% without it. Separately, a simulation-trained policy opened one physical microwave door in nine of ten trials, with an operator indicating the handle area.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 100 (fill_list_slot, key RoboCodeVerse); Software row 193 (append_row, key swe_e231e6f9763acedf); Datasets row 47 (append_row, key ds-robocodeverse-assets)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-005",
+        "op-006",
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "item-007",
+      "edition_id": "source:2026-12-09:daily-07",
+      "order": 1,
+      "title": "World Mechanics launches with a $30 million pre-seed round",
+      "link": "https://worldmechanics.ai/blog/letter-from-our-ceo/",
+      "new_information": "World Mechanics announced a $30 million pre-seed round led by Andreessen Horowitz on December 9. The lab develops methods to inspect what physical AI models represent and why they fail. Its initial commercial focus is evaluating models from their internal computations; it says it is already working with partners in surgical AI and security.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 101 (fill_list_slot, key World Mechanics); Software row 194 (append_row, key swe_c4bd9ec8e3d427b5)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-007",
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "item-008",
+      "edition_id": "source:2026-12-09:daily-08",
+      "order": 1,
+      "title": "Galbot presents a new full-size humanoid and a developer platform",
+      "link": "https://www.stdaily.com/web/gdxw/2026-12/09/content_627278.html",
+      "new_information": "Science and Technology Daily reports that Galbot presented its WAM world-action model, Kitt developer platform and a new full-size humanoid at its December 9 Beijing conference. The report gives no name, specifications, price or delivery date for that humanoid. Galbot's separate industrial operating figures cover its existing activities and cannot be assigned to the newly shown robot.",
+      "entity": {
+        "exists": true,
+        "where": "Current full master and PR732 baseline checked by identity and specific fields; see per-category assessment"
+      },
+      "outcome": "pending_verification",
+      "reason": "Named WAM/Kitt software and unnamed new hardware require version/identity details from primary company material. Existing G1/S1/ET1 retained; no aggregate industrial figures assigned to an unnamed model."
+    },
+    {
+      "item_id": "item-009",
+      "edition_id": "source:2026-12-10:daily-09",
+      "order": 1,
+      "title": "Lingyi reportedly deploys Genie G2 for inspection-line tray handling",
+      "link": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+      "new_information": "A December 10 Xinmin Evening News report says Lingyi iTech's team installed AgiBot Genie G2 robots on an automated optical inspection line to load and unload trays. The reported setup took one week without an AgiBot engineering team on site, followed by several days of operation. Robot counts, throughput, success rates and interventions are not disclosed.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 149 (update_cells, key G2); Deployments row 302 (append_row, key private identity retained in payload)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-018",
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "item-010",
+      "edition_id": "source:2026-12-09:daily-10",
+      "order": 1,
+      "title": "Slip Robotics announces a $60 million Series C",
+      "link": "https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/",
+      "new_information": "Slip Robotics announced a $60 million Series C led by Event Horizon Capital, bringing disclosed funding to $105 million. The company plans to expand production, deployment teams and support for heavier loads. Its autonomous material-moving robots are offered as a service; they are mobile industrial systems rather than humanoids. Operational scale figures in the release are company-reported.",
+      "entity": {
+        "exists": false,
+        "where": "Other Robots row 95 (fill_list_slot, key Slip Robotics)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "item-011",
+      "edition_id": "source:2026-12-08:daily-11",
+      "order": 1,
+      "title": "Generalist claims a large reduction in GEN-1.6 pretraining compute",
+      "link": "https://generalistai.com/blog/gen-1.6",
+      "new_information": "Generalist's December 8 update says GEN-1.6 outperforms GEN-1.5 using 1.4% of its pretraining compute, training in one day rather than eight months. It reports 15% lower average prediction error on unseen physical tasks. These are company comparisons, not independently replicated robot-task success rates. The models are available to early-access partners, with an API waitlist.",
+      "entity": {
+        "exists": true,
+        "where": "Software row 40 (update_cells, key Generalist)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "item-012",
+      "edition_id": "source:2026-12-07:daily-12",
+      "order": 1,
+      "title": "ACE Robotics releases Kairos-Data annotations for 26,000-plus video hours",
+      "link": "https://github.com/kairos-agi/kairos32",
+      "new_information": "The Kairos 3.2 repository dates the Kairos-Data release to December 7: instruction-tree annotations covering more than 26,000 hours of egocentric and robot video. The model weights and technical report appeared earlier. The release adds training and deployment resources; its code licence does not automatically settle the reuse terms of every third-party video source.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 102 (fill_list_slot, key Kairos 3.2 (ACE Robotics)); Software row 195 (append_row, key swe_43d547b859b79203); Datasets row 46 (append_row, key ds-kairos-data)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-009",
+        "op-010",
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "item-013",
+      "edition_id": "source:2026-12-07:daily-13",
+      "order": 1,
+      "title": "Amazon tests supervised doorstep delivery robots in Austin",
+      "link": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+      "new_information": "Amazon's December 7 announcement describes small-scale Austin tests of delivery robots following its earlier acquisition of RIVR. The robots carry packages from vehicles to doorsteps alongside delivery associates, under close supervision by Amazon Safety Ambassadors. The company gives no robot count, task-success rate or rollout date. This is an exploratory field test.",
+      "entity": {
+        "exists": false,
+        "where": "Other Robots row 96 (fill_list_slot, key RIVR / Amazon delivery robots)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "item-014",
+      "edition_id": "source:2026-12-09:daily-14",
+      "order": 1,
+      "title": "RoboForce reports a 24-hour RF-0.5 manipulation test",
+      "link": "https://www.roboforce.ai/rf-0-5",
+      "new_information": "RoboForce's December 9 report describes RF-0.5 learning geometry and touch alongside actions. On research arms, the company reports successful handling of 99.1% of 1,430 parts over 24 hours, counting retries that eventually succeeded. The measure covers picking, handovers and placement. It is not defect-detection accuracy or an RF-0.5 deployment on the company's TITAN robot.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 103 (fill_list_slot, key RF-0.5 (RoboForce)); Software row 196 (append_row, key swe_85f49a21f5ed3555)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-011",
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "item-015",
+      "edition_id": "source:2026-12-09:daily-15",
+      "order": 1,
+      "title": "LatentWorlds raises $31 million for physical AI data infrastructure",
+      "link": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+      "new_information": "LatentWorlds announced a $31 million seed round led by Northzone on December 9. The company is building infrastructure to collect robot recordings, store and retrieve multimodal data, and turn it into training datasets. TU Delft separately describes the work of its alumni-founded team. The company plans to expand deployments and open a San Francisco office in 2027.",
+      "entity": {
+        "exists": false,
+        "where": "Software row 104 (fill_list_slot, key LatentWorlds); Software row 197 (append_row, key swe_cd424f8924554356)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-013",
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "item-016",
+      "edition_id": "source:2026-12-10:daily-16",
+      "order": 1,
+      "title": "Pudu shows its upgraded D9 at GITEX",
+      "link": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
+      "new_information": "Pudu's December 10 release presents the upgraded D9 humanoid to international audiences at GITEX in Dubai, powered by PuduFM and PuduAgent. A Smart Mall demonstration pairs it with the company's other robots for reception, goods handling, inspection and cleaning. The release supplies no new D9 numerical specifications, price or measured customer outcomes. This is a trade-show demonstration.",
+      "entity": {
+        "exists": true,
+        "where": "Humanoids row 158 (update_cells, key D9)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "item-017",
+      "edition_id": "source:2026-12-10:daily-17",
+      "order": 1,
+      "title": "Shanghai officials report production figures and a factory deployment target",
+      "link": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrnaq6489777.shtml",
+      "new_information": "Xinmin Evening News reports that officials at a December 9 Yangpu conference put Shanghai's 2026 humanoid production at nearly 20,000 units. They also described a target of putting 8,000 humanoids into factories before 2028. The report provides no manufacturer breakdown. Production is distinct from sales or operating robots, and the factory figure remains a future target.",
+      "entity": {
+        "exists": true,
+        "where": "Current full master and PR732 baseline checked by identity and specific fields; see per-category assessment"
+      },
+      "outcome": "pending_verification",
+      "reason": "City production and factory targets are attributed in media, not a manufacturer-level report. Original authority scope/period and methodology remain missing; no shipment, installed-base or factory record is inferred."
+    },
+    {
+      "item_id": "item-018",
+      "edition_id": "source:undated:daily-18",
+      "order": 1,
+      "title": "LOXXESS primary operator statement for the existing Bor pilot",
+      "link": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+      "new_information": "LOXXESS operator release describes the existing Bor palletizing pilot with a UBTECH Cruzr S2 and separate PUDU MP2000 pallet transport. The same case was covered in News on December9. No new units, throughput, interventions or sustained-operation results are established.",
+      "entity": {
+        "exists": true,
+        "where": "Deployments row 294 (update_cells, key private identity retained in payload); Deployments row 303 (append_row, key private identity retained in payload)"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-025",
+        "op-026"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "item-004",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 98,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "RM-1 (Reflection Robotics)"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "RM-1 (Reflection Robotics)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://reflectionrobotics.co/blog/rm-1"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Reflection Robotics model for precise manipulation on existing industrial arms. Two internal one-hour, task-post-trained runs report 91/92 complete assemblies (98.91%) and 881/883 individual operations (99.77%), including recovery retries. The single-demonstration zero-shot example is separate. Customer factory trials are a next step; no general reliability or first-pass yield is established. Source: https://reflectionrobotics.co/blog/rm-1 (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://reflectionrobotics.co/blog/rm-1",
+          "publisher": "reflectionrobotics.co",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "item-004",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 191,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_422cdf39fe8e1121"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_422cdf39fe8e1121"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "RM-1 (Reflection Robotics)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://reflectionrobotics.co/blog/rm-1"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\", \"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "model"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Reflection Robotics model for precise manipulation on existing industrial arms. Two internal one-hour, task-post-trained runs report 91/92 complete assemblies (98.91%) and 881/883 individual operations (99.77%), including recovery retries. The single-demonstration zero-shot example is separate. Customer factory trials are a next step; no general reliability or first-pass yield is established. Source: https://reflectionrobotics.co/blog/rm-1 (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:97\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://reflectionrobotics.co/blog/rm-1",
+          "publisher": "reflectionrobotics.co",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "item-005",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 99,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Robota-RSI (NVIDIA)"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Robota-RSI (NVIDIA)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://robota-ai.github.io/robota-rsi/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Research method that revises a robot agent strategy and executable tool library from execution feedback while model weights stay fixed, producing Robota-Harness. Authors report 31/340 versus 168/340 successes on RoboDojo development layouts; these are not an independent held-out leaderboard or physical-robot rate. Physical dual-arm YAM demonstrations are separate. Code release is announced for later. Source: https://robota-ai.github.io/robota-rsi/ (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robota-ai.github.io/robota-rsi/",
+          "publisher": "robota-ai.github.io",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "item-005",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 192,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_ca25bf870856411e"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_ca25bf870856411e"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Robota-RSI (NVIDIA)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://robota-ai.github.io/robota-rsi/"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"development\", \"robot-learning\", \"evaluation-safety\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Research method that revises a robot agent strategy and executable tool library from execution feedback while model weights stay fixed, producing Robota-Harness. Authors report 31/340 versus 168/340 successes on RoboDojo development layouts; these are not an independent held-out leaderboard or physical-robot rate. Physical dual-arm YAM demonstrations are separate. Code release is announced for later. Source: https://robota-ai.github.io/robota-rsi/ (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:98\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robota-ai.github.io/robota-rsi/",
+          "publisher": "robota-ai.github.io",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "item-006",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 100,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "RoboCodeVerse"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "RoboCodeVerse"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://adonis-galaxy.github.io/RoboCodeVerse/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Research framework generating articulated training assets as Blender code and URDF, with MuJoCo checks and iterative feedback. Authors report 51.0% versus 7.5% asset verification on 200 matched descriptions; this is not robot-task success. A separate microwave experiment achieved 9/10 opening attempts on one object with human handle indication, not general autonomous deployment. Source: https://adonis-galaxy.github.io/RoboCodeVerse/ (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+          "publisher": "adonis-galaxy.github.io",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "item-006",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 193,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_e231e6f9763acedf"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_e231e6f9763acedf"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "RoboCodeVerse"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://adonis-galaxy.github.io/RoboCodeVerse/"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"simulation\", \"data-collection\", \"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Research framework generating articulated training assets as Blender code and URDF, with MuJoCo checks and iterative feedback. Authors report 51.0% versus 7.5% asset verification on 200 matched descriptions; this is not robot-task success. A separate microwave experiment achieved 9/10 opening attempts on one object with human handle indication, not general autonomous deployment. Source: https://adonis-galaxy.github.io/RoboCodeVerse/ (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:99\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+          "publisher": "adonis-galaxy.github.io",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "item-007",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 101,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "World Mechanics"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "World Mechanics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://worldmechanics.ai/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Physical-AI interpretability laboratory developing methods to examine model representations and failure modes, with model evaluation as its initial commercial focus. Its December 9 launch announces a USD 30M pre-seed led by a16z. This company entry does not establish a released foundation model, generally available toolkit or clinical/robot deployment. Source: https://worldmechanics.ai/blog/letter-from-our-ceo/ (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://worldmechanics.ai/blog/letter-from-our-ceo/",
+          "publisher": "worldmechanics.ai",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "item-007",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 194,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_c4bd9ec8e3d427b5"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_c4bd9ec8e3d427b5"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "World Mechanics"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://worldmechanics.ai/"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"evaluation-safety\", \"development\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "company"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Physical-AI interpretability laboratory developing methods to examine model representations and failure modes, with model evaluation as its initial commercial focus. Its December 9 launch announces a USD 30M pre-seed led by a16z. This company entry does not establish a released foundation model, generally available toolkit or clinical/robot deployment. Source: https://worldmechanics.ai/blog/letter-from-our-ceo/ (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:100\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://worldmechanics.ai/blog/letter-from-our-ceo/",
+          "publisher": "worldmechanics.ai",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "item-012",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 102,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Kairos 3.2 (ACE Robotics)"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Kairos 3.2 (ACE Robotics)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/kairos-agi/kairos32"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "World-action model release with Base and Generalist checkpoints, inference and post-training code. Model release (November 27) and technical report (November 30) precede the December 7 Kairos-Data annotation release. The released video collection is distinct from the larger pretraining mixture; code, weights and upstream data have separate terms. Source: https://github.com/kairos-agi/kairos32 (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/kairos-agi/kairos32",
+          "publisher": "github.com",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "item-012",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 195,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_43d547b859b79203"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_43d547b859b79203"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Kairos 3.2 (ACE Robotics)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/kairos-agi/kairos32"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\", \"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "model"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"World-action model release with Base and Generalist checkpoints, inference and post-training code. Model release (November 27) and technical report (November 30) precede the December 7 Kairos-Data annotation release. The released video collection is distinct from the larger pretraining mixture; code, weights and upstream data have separate terms. Source: https://github.com/kairos-agi/kairos32 (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:101\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/kairos-agi/kairos32",
+          "publisher": "github.com",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "item-014",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 103,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "RF-0.5 (RoboForce)"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "RF-0.5 (RoboForce)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.roboforce.ai/rf-0-5"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "World-action model research combining geometry, touch and actions. On UR5e research arms, RoboForce reports 99.1% successful handling of 1,430 parts over 24 hours, counting successful retries and including downtime in throughput. This is handling, not defect-detection accuracy; the report distinguishes these tests from prior RF-0 on TITAN. No RF-0.5 TITAN deployment is established. Source: https://www.roboforce.ai/rf-0-5 (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.roboforce.ai/rf-0-5",
+          "publisher": "www.roboforce.ai",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "item-014",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 196,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_85f49a21f5ed3555"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_85f49a21f5ed3555"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "RF-0.5 (RoboForce)"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.roboforce.ai/rf-0-5"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\", \"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "model"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"World-action model research combining geometry, touch and actions. On UR5e research arms, RoboForce reports 99.1% successful handling of 1,430 parts over 24 hours, counting successful retries and including downtime in throughput. This is handling, not defect-detection accuracy; the report distinguishes these tests from prior RF-0 on TITAN. No RF-0.5 TITAN deployment is established. Source: https://www.roboforce.ai/rf-0-5 (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:102\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.roboforce.ai/rf-0-5",
+          "publisher": "www.roboforce.ai",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "item-015",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 104,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "LatentWorlds"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "LatentWorlds"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Company developing infrastructure to collect, store, retrieve and prepare multimodal robot recordings for training. December 9 announcement reports a USD 31M seed led by Northzone and planned expansion in 2027. This is infrastructure, not an independently reviewed downloadable dataset; no customer model, licence or fivefold performance improvement is inferred. Source: https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI (reviewed 2026-12-10)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+          "publisher": "www.businesswire.com",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "item-015",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 197,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_cd424f8924554356"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_cd424f8924554356"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "LatentWorlds"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"data-collection\", \"development\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "company"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Company developing infrastructure to collect, store, retrieve and prepare multimodal robot recordings for training. December 9 announcement reports a USD 31M seed led by Northzone and planned expansion in 2027. This is infrastructure, not an independently reviewed downloadable dataset; no customer model, licence or fivefold performance improvement is inferred. Source: https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI (reviewed 2026-12-10).\", \"reason\": \"The source-qualified description explicitly identifies this resource and its use; no independent performance or deployment is inferred.\", \"canonical\": true, \"published_key_at_review\": \"software:103\", \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20261209071256/en/LatentWorlds-Raises-%2431M-Seed-to-Build-the-Modern-Data-Infrastructure-Stack-for-Physical-AI",
+          "publisher": "www.businesswire.com",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "item-011",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 40,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Generalist"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Generalist AI: company building embodied foundation models (GEN-1, GEN-1.5) for general-purpose robot manipulation, trained on large-scale physical experience.",
+          "proposed": "Generalist AI: company building embodied foundation models (GEN-1, GEN-1.5) for general-purpose robot manipulation, trained on large-scale physical experience. December8 GEN-1.6 update: Generalist reports outperforming GEN-1.5 with 1.4% of its pretraining compute and 15% lower average prediction error on unseen physical tasks. These are provider comparisons, not robot-task reliability. Available to Early Access Partners; API waitlist. Source: https://generalistai.com/blog/gen-1.6"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://generalistai.com/blog/gen-1.6",
+          "publisher": "generalistai.com",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 70,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Mimic Video"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "mimic-video (mimic robotics, ETH Zurich, Microsoft Zurich): Video-Action Model that grounds robot policies in pretrained video models instead of vision-language backbones.",
+          "proposed": "mimic-video (mimic robotics, ETH Zurich, Microsoft Zurich): Video-Action Model that grounds robot policies in pretrained video models instead of vision-language backbones. Ownership update (2026-12-10): Black Forest Labs announced acquiring mimic robotics, which will operate as Black Forest Labs Robotics. The blog gives no exact purchase price. This does not rename this historical model or establish a new release. Source: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+          "publisher": "bfl.ai",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 77,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "FLUX-mimic (mimic robotics)"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Video-action model trained on top of Black Forest Labs' FLUX 3 for data-efficient dexterous industrial manipulation",
+          "proposed": "Video-action model trained on top of Black Forest Labs' FLUX 3 for data-efficient dexterous industrial manipulation Ownership update (2026-12-10): Black Forest Labs announced acquiring mimic robotics, which will operate as Black Forest Labs Robotics. The blog gives no exact purchase price. This does not rename this historical model or establish a new release. Source: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+          "publisher": "bfl.ai",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "item-009",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 149,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "G2"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "B2B Client",
+          "expected_previous": "Not disclosed",
+          "proposed": "Lingyi iTech: Xinmin Evening News via Sina reports Genie G2 loading/unloading AOI trays after one week of customer-led installation and several days of operation. Exact site, robot counts, throughput, success and interventions not disclosed; no independently verified customer outcome."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-11-19 | Identity reviewed; specifications not transcribed; funding: see company row 5 | Website captured\nhttps://www.agibot.com/products/G2\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html\n2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation.",
+          "proposed": "2026-11-19 | Identity reviewed; specifications not transcribed; funding: see company row 5 | Website captured\nhttps://www.agibot.com/products/G2\n2026-11-19 | Added: YouTube | https://www.agibot.com/\n2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html\n2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation.\n2026-12-10 | Reported customer AOI tray handling | Xinmin Evening News via Sina | https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml | Customer-led setup and subsequent days of operation are attributed to the report; do not infer a site, fleet count, JCET case or autonomous reliability."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+          "publisher": "finance.sina.com.cn",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "item-016",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 158,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "D9"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "Not disclosed",
+          "proposed": "Not disclosed December 10 GITEX release names PuduFM and PuduAgent for the upgraded D9; no version-specific numerical specifications or independent performance supplied."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-11-19 | Specifications / identity reviewed (limitations in notes); funding: see company row 70 | Website captured\nhttps://www.pudurobotics.com/en/products/d9\n2026-11-19 | Added: YouTube | https://www.pudurobotics.com/\n2026-12-03 | Introduction-date review | 2024-12-19 | Pudu Robotics | D9 unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html | Scope: Company-issued full-size model introduction; not D7 or later commercial deployments.",
+          "proposed": "2026-11-19 | Specifications / identity reviewed (limitations in notes); funding: see company row 70 | Website captured\nhttps://www.pudurobotics.com/en/products/d9\n2026-11-19 | Added: YouTube | https://www.pudurobotics.com/\n2026-12-03 | Introduction-date review | 2024-12-19 | Pudu Robotics | D9 unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-pudu-d9-a-full-sized-humanoid-robot-driving-commercially-viable-embodied-intelligence-302336126.html | Scope: Company-issued full-size model introduction; not D7 or later commercial deployments.\n2026-12-10 | Upgraded D9 international exhibit at GITEX | Pudu Robotics / PRNewswire | https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html | Smart Mall trade-show demonstration; existing numeric specifications are not verified for this upgraded revision. No price, customer deployment or measured outcome supplied."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
+          "publisher": "www.prnewswire.com",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "item-010",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 95,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Slip Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Slip Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Provider of autonomous industrial material-moving systems offered as a service. Its December 9 release reports a USD 60M Series C led by Event Horizon Capital and USD 105M cumulative funding. Production and field-support expansion are plans; operational scale is company-reported. No humanoid payload or named-site installation is inferred. Source: https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai-online.com/2026/12/slip-robotics-raises-60-million-to-make-moving-the-heaviest-loads-simple/",
+          "publisher": "ai-online.com",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "item-013",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 96,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RIVR / Amazon delivery robots"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "RIVR / Amazon delivery robots"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Amazon says it acquired RIVR earlier in 2026 and is conducting small-scale Austin doorstep-delivery experiments alongside Delivery Associates, closely supervised by Safety Ambassadors. Its December 7 announcement gives no model identity, robot count, success rate or rollout date. This is an exploratory field test, not unsupervised operation. Source: https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+          "publisher": "www.aboutamazon.com",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "item-012",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 46,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-kairos-data"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Kairos-Data"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/ACERobotics/Kairos-Data"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "The release reports more than 26,000 video hours from 16 source datasets, paired with Instruction Tree annotations. Clips overlap upstream corpora and are not new independent robot experience."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-kairos-data"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Dataset / data resource"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "mixed"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "Multiple human egocentric and robot video sources"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "human_video;rgb;language;task_metadata"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Existing source videos segmented into clips and annotated with temporal Instruction Trees"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "egocentric perception;multimodal learning;cross-embodiment;policy learning"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "Parquet shards containing MP4 bytes and annotation JSON"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "download_instructions"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "Instruction Tree annotations: CC BY-NC 4.0. Video clips retain each upstream dataset licence; Apache-2.0 code does not license all data."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "December 7, 2026 release; distinct from 200K-hour model pretraining mixture"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "The release reports more than 26,000 video hours from 16 source datasets, paired with Instruction Tree annotations. Clips overlap upstream corpora and are not new independent robot experience."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/kairos-agi/kairos32/blob/main/dataset/README.md"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Data collection; Data format; License"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary resource documentation reviewed; files not independently audited"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Upstream sources overlap other corpora; do not sum them as independent experience. Files not independently counted."
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "aggregate"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-07"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "official_announcement"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/kairos-agi/kairos32"
+        },
+        {
+          "column": "AF",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Latest News: December 7 Kairos-Data release"
+        },
+        {
+          "column": "AG",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Release of annotations, not original capture dates or first model release."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/kairos-agi/kairos32",
+          "publisher": "github.com",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://github.com/kairos-agi/kairos32/blob/main/dataset/README.md",
+          "publisher": "github.com",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "item-006",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 47,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-robocodeverse-assets"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "RoboCodeVerse assets"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Downloadable articulated environment assets; verification flags are per asset, not a guarantee of robot task success."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-robocodeverse-assets"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Dataset / data resource"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "simulation"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "No robot: articulated object assets for simulated manipulation"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "object_assets;object_mesh;scene_geometry;language;task_metadata"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Code-generated articulated assets with simulator checks, programs, joints and evaluation metadata"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "simulation;manipulation;policy learning;physical understanding"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "Asset archives plus Parquet metadata, programs and URDF"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "download_instructions"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "Dataset card: CC BY 4.0; check the selected files and repository code terms separately."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Current official dataset card reviewed 2026-12-10; exact release date not established"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "Downloadable articulated environment assets; verification flags are per asset, not a guarantee of robot task success."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Dataset card; schemas and files"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary resource documentation reviewed; files not independently audited"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Generated assets can fail checks; model realism and sim-to-real transfer need task-specific validation. Metadata rows are not physical robot episodes."
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "simulation_assets"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://adonis-galaxy.github.io/RoboCodeVerse/",
+          "publisher": "adonis-galaxy.github.io",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets",
+          "publisher": "huggingface.co",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "item-009",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 302,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "713aeedcd3466bfd3327020a4f9b00b31f9480563b75d54cb04f594be9327298"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e264cbf84b0f857aa804e08518531e06b4dacc0ca1d6e902186f51bda598558"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "52d5ed76717f51559ba54ef254309b6da6bda59bcc0e187eb0a38eb132a5396a"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "070f6c3aa92f100e3c75fdce28e3d48741424f8a0634981073e71a7eeb1d2b03"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4588ff783a13f2d060b4441e5e8fc2041f426ebd2f2990001f9bb0cff7f34f92"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "073026d4dd6078efdffc0f556aa9896b2fd71a96d6518fece78bf37612a1a13f"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "863e2e9422cd2d06089b641e639c365ac436120942364b62b53cf425188f4b2b"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c0d66d2445a98d8fc586531e6e904364f7ead492a34b00460b01d562b903e0c8"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "187762fafbd9a9ae9c55cc9e6295c3e9bfd184c897635d29a6bc94c8fe338587"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8787d52553c60e79d7c696cd6879568db3fe10a9e1162197e9441dc68ba47f33"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "accf3277cd414fe102b193352e3c978ce2f51ffab1bb945e652e17e032f46a74"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e57f8286bd16bef33d53bae661125100a434a2a8fc8ab3b92effac4a66f2af95"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4dcef18a8e2639b2b6510747e9951987179d002a4e34aea4250dc5122a4442c4"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f357ed350cd9d4f7066d029a28eb70af1923f7b4d7ea66bd211906d55e150b63"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5426d8b534be24c68833abaa00803ba60bee0be9213f445d31089391d3249753"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd3a58df76f0520ccf3870d38ca364855759eab25037d6c306f7663c6ff86ead"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a679586dd8d0f2d07f619852f45c65a00d8fed35612445cde00af0a6c0932f5"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ab83fd4e8c75c973573fce90efbea8fb0d8468c4e2306fd1c8539e79d9a6de9"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f1f0aabb1788adea40a222b7839c09d9032974a75f3355a67dfb09c5818df25"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc39604a5f20793309de993efca0688b4212f758bac7d6b040c0537596ad87f6"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a66589918d4d6936e7553e29c6c910c702039b9c29f38a66be0f89d427ca83e7"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7f50456c9acf611104f881289e21ad497c0bbc391df1287ed9698e232aa86ddd"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21cbdc57b2ba347aa213e64fbeaed7f719c66587c3323cbcebc584d547ecc38f"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "52fe0739ec83b4653e81cf692ba909a5f0622ecfea49908fe9266a698cb37f72"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ceee386908ca3929986da2a87ef54e9951666ae78d88319e076b844be071228e"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d7c74c9f312a49ce262b59bbf5d31294b3f75b140423d01083987671db0e6bbb"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c54173c387a6f76e2c6587c000ae003f8f4c08a7639a8c25871bdad884d5f65"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "238ad878cab37a89eaa903e1c4e90f997a689ed1f5078316deaa1ce85dfec489"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b2952f52b437259c9d5cf28028aeb1eb708eeff811eae27b9136cbb97be5ae9"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fa06931cd6dda8dd7fa6198347148edca3485b46eb1a163b2bc650cb99df5a3"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e043d5af8fbf0dfe84348711c190f7856a5dfbf81f470bbf53cdaf0558d7f10"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68bab0e8463df5bf89b1dc3e7000b5373f8599578b73d07f07021fd0ef3aee09"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "310f1fdcc84dd03cb191c19c50696a84e6e47296af06971b3fb6b1e0d396b39b"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2649cfdbea1e4d633fbe108e418b718a174d988836d148a42079356d0a676b8d"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b1cc6ee47b355f56c3d79a008a5b66cec0216234e1e3b5e699bcaf6ee46e4eb"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "235bd7bc5921494336933b3f60cbbf68dfe9f2659810e89a1fb4a59d01c47613"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1039b27d76dddc58f7b65d0aae72ea6a28705e904558de26c010d98d055a6b4"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "347806bd6c3eef945d176bfd1d4007ebd65b8622a597a2d080d30d593cd327e5"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ff694bf1dc7223f9fd40caec764984046d32d1272790a8b75ccb5af97a2af1a"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04429a060d88d8ce2d5368358a631e19706be6d7da9c46c2c9d3decf0003bb3e"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6eb73f6ed3a1a4f40c232cb753c76480aa54dd0fdcedaef34936e40fc25198e"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1bafe1817e295f4a70c3c2ac5be3522c80af5589d9a37c1dfdfd0a640c6c920"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
+          "publisher": "finance.sina.com.cn",
+          "published": "2026-12-10",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "item-018",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 294,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "b41c6fb4bc0363df65bece9a678bfe1f6c6f67b68cb47ec6c055e5614af4cd8b"
+        }
+      },
+      "cells": [
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "private": true,
+          "proposed_hmac": "c74e587ef3302468dafda6900ac47948bcd824ae26c12336c1f1f72f68b3855d",
+          "expected_previous_hmac": "b179f10f1c2db8e352d0813b5147778ab188deb02fcbca29fc197b55fb7f84ec"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+          "publisher": "www.loxxess.com",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "item-018",
+      "kind": "append_row",
+      "sheet": "Deployments",
+      "row": 303,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "dbfe13da8da090687a19296f4c3fbf6c0eb3054077d72a22579e2bde827d313d"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "record_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a6d466e7aece8a3a82afc6d48091dbb2f3b5b5a41e1719adacf748132fb23a6"
+        },
+        {
+          "column": "B",
+          "header": "organization_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0341f9df119153dd8b81e8497281c1595153867d0535f529366168e353f2c820"
+        },
+        {
+          "column": "C",
+          "header": "organization_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a89b899dc7e0dee77f3d75a6a210db9765f27b1138ec4e8ac6c9f5327490588"
+        },
+        {
+          "column": "D",
+          "header": "organization_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b10fc23fb98693b64706e0bf56e70d5514bc2de9009b3c40126d7232bf04f604"
+        },
+        {
+          "column": "E",
+          "header": "organization_country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98dcf7d1dbe9bf2f2437dc8c381a162468d39e72113ec57156d05d16e762179d"
+        },
+        {
+          "column": "F",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "831494553b5f6f246cfb28e236e59e8ad483bc38afd241d7d8543eb5d8a50b55"
+        },
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a38a28afd4e2f6247f6d92ec69416ed93d6a08f5bdb5d5851834d4bcdb629216"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ea43e4f71867ca65fbf033780184ed5f17f0d148c6cd9b2843c6a393e1e3ea4"
+        },
+        {
+          "column": "I",
+          "header": "robot_version",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58b5b0a7529af84d6c2d0ac35e5a9c7e92ae34db4d7535c55de13965efe28c26"
+        },
+        {
+          "column": "J",
+          "header": "site_name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2f3cf266ddac8f8eba0bcb87038d4b89bbf28b2585bb004b0fba851b17319b8"
+        },
+        {
+          "column": "K",
+          "header": "city",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ad4e8d82671e2f5a83b6ac86605698e68915fffd0344d46d7f1cab4675cd7b5b"
+        },
+        {
+          "column": "L",
+          "header": "region",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb56de51e0311c84503d5f69ccc4f5d8d057536e0b41a519bf811ee30b7e3480"
+        },
+        {
+          "column": "M",
+          "header": "country",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e6946c25f95984f9fd57f9160b42fa295e0ef71b1b1a70f1fc76153ca7b2f1d"
+        },
+        {
+          "column": "N",
+          "header": "sector",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a2562818c19594f6b733ea902fe6e09b9ecc58f57a81abf780e59ec9b8cfcce"
+        },
+        {
+          "column": "O",
+          "header": "environment",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5c5fea0eda7379f63930ba518571f2dd7bbe2ae8cfcf811297cb3cb8d6ec3aa"
+        },
+        {
+          "column": "P",
+          "header": "relationship_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa0314da57cb89d1a46293ee8f114a0bd2dc68c870b5ef54e0e381e75e98f124"
+        },
+        {
+          "column": "Q",
+          "header": "commercial_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "317e6ab0e983d1897137313e2060cd0bb399ef3c3444fc1905b4ce15d1228f13"
+        },
+        {
+          "column": "R",
+          "header": "operational_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d15208a8a938bb68c08e2347f84b3a31a21041ac600aebbc747905babb7af688"
+        },
+        {
+          "column": "S",
+          "header": "observed_start",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f2c638fc275346974572183d806e64fe4c378df399a4390b7ae7d45460062f8"
+        },
+        {
+          "column": "T",
+          "header": "observed_end",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dfb2115c5044f8c6118c2017dc2b8d2b00dc04e499e52f91169652da9873e22b"
+        },
+        {
+          "column": "U",
+          "header": "task_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "75ed2626800be16aed02448fd77b9b63e472c2fc81c64b2383c6c402771c2c3a"
+        },
+        {
+          "column": "V",
+          "header": "task_category",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1da3abdc3e11761a912f2c0ddd6b0d36644dc8652858e320cfae019216ed13c1"
+        },
+        {
+          "column": "W",
+          "header": "task_description",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7609a3b1f101ae96e7ce4099795668879682b0605f47e7f81808c3d737062eb1"
+        },
+        {
+          "column": "X",
+          "header": "workflow_from",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba185c44e3bde7a08df5bd9e75c37fe5f3da922886fffdc7ab18ace5196ce0ed"
+        },
+        {
+          "column": "Y",
+          "header": "workflow_to",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd9484aa0de80a37f0fbb3ff9f69fcf7dcaf5d221b1a024c407f0b57f0549f2c"
+        },
+        {
+          "column": "Z",
+          "header": "integration_dependencies",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2bcc9903af45e4849d8996d7f008e869339d521dd4a61fb94a5d65ac53c7555a"
+        },
+        {
+          "column": "AF",
+          "header": "claim_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95fb680ff325c5ee0fa0dc606b158b63892d26d9780a22827e3062c5ca2728db"
+        },
+        {
+          "column": "AG",
+          "header": "claim_text",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d3ea4bdd2364b3ed8a830b84c311797576ee626fc7a7685cbb4360e7a8558b2"
+        },
+        {
+          "column": "AH",
+          "header": "claim_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61efc415cdeae7c4d32ebd3409ad4c450f2ed0d7943f80120ed2c516e5309413"
+        },
+        {
+          "column": "AI",
+          "header": "evidence_level",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "847e548d010aa4f151f62b2ac661d730e908e5661e9114907e99dacefb00a42b"
+        },
+        {
+          "column": "AJ",
+          "header": "confidence",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61e4f8755d7aaec8516476da965109a6d10a1b1dbb4c662ba2199b5276c644d2"
+        },
+        {
+          "column": "AK",
+          "header": "verification_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e5f9650183ae7afd458554f3b0595685c97edb511368b7885671da6fb5347fc0"
+        },
+        {
+          "column": "AL",
+          "header": "source_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "15fbc8e4e78f3203b3ea5236bc039551297c28d6ef87147efbafc7b19594460d"
+        },
+        {
+          "column": "AM",
+          "header": "source_title",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "947576f9b7ee8f3bc2756cee57adc7fe1096b6e795aa2ed0feceb890a2148b9c"
+        },
+        {
+          "column": "AN",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "177d5980b705b11ed73cbb85ab1a8f8bb30477a6a7c58e8b25455b37e1d0d906"
+        },
+        {
+          "column": "AO",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3993fa92ba5a4c7dd01ac6c685b9dba58aca8266caf6bfc76f09b543b09e8910"
+        },
+        {
+          "column": "AP",
+          "header": "source_role",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "555fcacf30bde494f4b415c023824639a2b2e0283710ed97846b0f081352cdc7"
+        },
+        {
+          "column": "AQ",
+          "header": "source_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9d28791b41e2a902da370da70c600a2ad8b6ca5c844969f3712c0a9ff218957a"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5487579d5960d67070406bc58fc61f8b3d8c15d4ddfcd3e4e6cb07be4f70526e"
+        },
+        {
+          "column": "AT",
+          "header": "language",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b03c23f94174bef343b1e336f6ed701016571cf8b5fe6bd9849f0e5be89c396"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5ee217170226cb39f169acd7f868c7f799392a084948e352755ab3fcadd6237"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+          "publisher": "www.loxxess.com",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Daily catalogue facts are independent of email/News status. No email or X send. Prepared Software slots are A98:C106; parallel lists and enrichment preserved.",
+    "PuduFM and PuduAgent remain named in the D9 source update, without two ambiguous standalone Software identities sharing a press-release URL. Galbot new unnamed hardware and its named software require a primary version/identity follow-up; Shanghai statistics require the original official scope before a Reports entry. Previously published Moby and Bigwave are not rewritten."
+  ],
+  "private_payload": {
+    "delivery": "Private local handoff for the authorized Codex native writer; retained outside Git",
+    "cells": 83,
+    "sha256": "e9d1c82863629ffb45626681fcd7304a3bb0f83c0eb5d3b37fca622e917dfd53"
+  }
+}
