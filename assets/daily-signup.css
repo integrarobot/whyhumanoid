@@ -32,12 +32,12 @@
    order. Phones stack the copy,
    the field, the consent and a full-width button. Same fields, labels and script as /news/; a higher-contrast field and
    the hero's button style. */
-.ds.ds-home{max-width:none;margin:0 0 28px;padding:clamp(18px,2vw,24px) clamp(16px,2.2vw,28px);background:var(--ink-2)}
+.ds.ds-home{max-width:none;margin:0 0 28px;padding:clamp(18px,2vw,24px) clamp(16px,2.2vw,28px);background-color:var(--ink-2);background-image:linear-gradient(90deg,rgba(8,10,11,.88) 0%,rgba(8,10,11,.48) 43%,rgba(8,10,11,.82) 62%,rgba(8,10,11,1) 78%,rgba(8,10,11,1) 100%),url("./newsletter-optimus.jpeg");background-size:cover;background-position:center;background-repeat:no-repeat}
 .ds-home .ds-copy{min-width:0;margin:0 0 18px}
 .ds-home .ds-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;letter-spacing:.12em}
 .ds-home .ds-eyebrow::before{content:"";width:8px;height:8px;flex:none;background:var(--neon)}
 .ds-home h2{margin:0 0 8px}
-.ds-home .ds-about{margin:0;font-size:15px;line-height:1.55;color:var(--bone-2);max-width:52ch}
+.ds-home .ds-about{margin:0;font-size:15px;line-height:1.55;color:var(--bone);max-width:52ch}
 .ds-home .ds-first{color:var(--bone)}
 .ds-home .ds-form{min-width:0}
 .ds-home .ds-label{font-family:var(--f-mono);font-size:var(--fs-label);font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--bone);margin:0 0 8px}
@@ -52,7 +52,7 @@
 .ds-sample{display:inline-flex;align-items:center;min-height:44px;font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .ds-sample::after{content:"→";margin-left:8px}
 .ds-sample:hover{text-decoration:underline}
-.ds-home .ds-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--bone-3)}
+.ds-home .ds-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--bone-2)}
 @media (min-width:900px){
   .ds.ds-home{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,4vw,64px);align-items:center}
   .ds-home .ds-copy{margin:0}
@@ -65,3 +65,7 @@
   .ds-home .ds-actions{margin:12px 0 0}
 }
 @media (max-width:420px){.ds-actions{gap:4px 20px}}
+
+@media (max-width:899px){.ds.ds-home{background-position:45% center;background-image:linear-gradient(rgba(8,10,11,.76),rgba(8,10,11,.9)),url("./newsletter-optimus.jpeg")}}
+
+@media (min-width:900px){.ds.ds-home{background-size:cover,100% auto;background-position:center,-18vw center}}
