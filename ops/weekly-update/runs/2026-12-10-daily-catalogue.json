@@ -2,19 +2,64 @@
   "date": "2026-12-10",
   "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
   "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
-  "status": "written_publication_pending",
+  "status": "published_verified",
   "news_inputs": 18,
   "distinct_queue_inputs_assessed": 31,
   "source_news_state": "Editorial statuses and frozen editions unchanged",
   "baseline": "All66 active native headers exact; full70-tab export matches verified morning publication except308 live Investment quote cells.17 complete API/MCP tables exact to that publication. Morning PR732/imports are not repeated.",
   "native_write": "Codex, 2026-12-10: main plan from PR737, exact head6cce8f22 reviewed, CI48568630091 successful and squash merge53545ef2; public plan and local private payload hashes checked. Fresh native ranges and source basis unchanged before one atomic batch. Wrote exactly224 planned string values. Native readback:224 values exact;7471 cell and metadata comparisons matched the intent,447 hyperlink targets exact;nine new blank Dataset cells take their native TEXT table-column number format. Existing values, formulas, links, validation, chips and layout preserved. Software A1:C181 (two prepared slots left empty), World Models E1:F22 and educational list E1:G489 unchanged; Datasets A1:AH47, Deployments A1:AU303, Other Robots A1:C96. Workbook modified2026-12-10T14:53:13.860Z. No credential, sharing or access change.",
-  "full_readback": "Fresh complete70-tab native export reconciled by native tab names and header identity. Strict workbook-plan readback:224 cells,0 differences,447 neighbours,0 unexpected changes; allowed live changes1 Humanoids valuation and591 Investment cells. All70 headers preserved. New Software/Other Robot natural keys unique under the importer. This verifies writing, not publication.",
-  "publication": null,
+  "full_readback": "Fresh complete70-tab native export reconciled by native tab names and header identity. Strict workbook-plan readback:224 cells,0 differences,447 neighbours,0 unexpected changes; allowed live changes1 Humanoids valuation and591 Investment cells. All70 headers preserved. New Software/Other Robot natural keys unique under the importer. This verifies writing, not publication. Publication separately verified in the reviewed PR, native production imports, all17 API tables,19 atlases and public pages.",
+  "publication": {
+    "pr": 738,
+    "reviewed_head": "b57a30820f06327b0069dbd491ef1910575f87ba",
+    "commit": "8339963366ff925492a52b7f7f3a34ab92b8761a",
+    "ci": 48579780500,
+    "main_ci": 48593052257,
+    "pages": 48593049282,
+    "imports": [
+      {
+        "scope": [
+          "humanoids",
+          "software",
+          "other-robots",
+          "deployments",
+          "entities",
+          "evidence-links"
+        ],
+        "run": 48594624148,
+        "snapshot": "2026-12-10T16:35:54.000Z",
+        "estimated_rows_written": 7744
+      },
+      {
+        "scope": [
+          "datasets",
+          "dataset-metrics"
+        ],
+        "run": 48594997313,
+        "snapshot": "2026-12-10T16:37:43.000Z",
+        "estimated_rows_written": 152
+      }
+    ],
+    "worker_version": "2b5a84bc-f370-4511-a342-1878a04ad2e4",
+    "worker_deployment": "ba9f7004-30a2-4080-aa32-79a148d38889",
+    "verification": {
+      "api_tables": 17,
+      "api_source_fields": 109205,
+      "all_previous_ids_preserved": true,
+      "http_mcp_atlases": 19,
+      "public_files_exact": 29,
+      "headless_checks": 32,
+      "native_differences": 0,
+      "unjustified_removals": 0,
+      "subscriber_detail": "Full stored rows compared by authorized existing postapply dry workflow; no authenticated subscriber UI claimed"
+    }
+  },
   "remaining_evidence": [
     "Galbot new unnamed hardware and WAM/Kitt version/product materials",
     "Shanghai original authority notice and statistical scope",
     "Mecka official domain/round/acquisition/ARR scope",
     "Distinct primary PuduFM/PuduAgent product references before standalone Software identities",
     "Other per-category evidence gaps retained separately in the private shared intake assessments"
-  ]
+  ],
+  "google_sheet_visual_status": "Automatic approval review rejected the read-only CUA inventory before execution because it might conflict with preserving user browser focus/control. No retry or bypass; native values, formulas, links, formats, validation, chips and tables were verified. No Google-rendered Sheet inspection claimed."
 }
