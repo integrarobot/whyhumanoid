@@ -61,6 +61,23 @@ const split = () => {
   return { plan, payload, bytes: Buffer.from(payloadText) };
 };
 
+test('undated source pages keep publication unknown and a separate observation; omissions cannot become dates', () => {
+  const d = draft();
+  d.editions[0] = { ...d.editions[0], edition_id: 'source:undated:fx-page', published: null, publication_date_status: 'not_stated', observed_at: '2099-01-01' };
+  for (const it of d.items) it.edition_id = 'source:undated:fx-page';
+  d.operations[0].sources[0] = { ...d.operations[0].sources[0], published: null, publication_date_status: 'not_stated' };
+  const { plan } = splitDraft(d, 'a'.repeat(64));
+  assert.deepEqual(validatePlan(plan), []);
+  const noObservation = structuredClone(plan); delete noObservation.editions[0].observed_at;
+  assert.ok(validatePlan(noObservation).some((p) => p.includes('publication provenance')));
+  const fabricatedDate = structuredClone(plan); fabricatedDate.editions[0].published = '2099-01-01';
+  assert.ok(validatePlan(fabricatedDate).some((p) => p.includes('publication provenance')));
+  const datedNewsletter = structuredClone(plan); datedNewsletter.editions[0].edition_id = 'fx:2099-01-01:fx-edition';
+  assert.ok(validatePlan(datedNewsletter).some((p) => p.includes('publication provenance')));
+  const noStatus = structuredClone(plan); delete noStatus.operations[0].sources[0].publication_date_status;
+  assert.ok(validatePlan(noStatus).some((p) => p.includes('publication provenance')));
+});
+
 test('a draft splits into a valid public plan and a private payload; private values never stay in clear', () => {
   const { plan, payload, bytes } = split();
   assert.deepEqual(validatePlan(plan, { payload, payloadBytes: bytes }), []);

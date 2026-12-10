@@ -1,0 +1,3465 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261210-europe-humanoids",
+  "created_at": "2026-12-10T07:57:33.588985Z",
+  "created_by": "Codex",
+  "note": "User authorised source-backed inclusion and web/API/MCP publication. Historical inputs are not new email editions. Preserve existing ids, access and prior evidence. Unsupported PDF/text claims remain outside writes; no robot attribute verification grade is assigned. IEA 94% already incorporated; do not duplicate.",
+  "basis": {
+    "workbook_modified_time": "2026-12-10T07:04:39.356Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-08-13:schaeffler-formed",
+      "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+      "title": "Schaeffler formed strain-wave gearbox",
+      "published": "2026-08-13",
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-03:agibot-theme3",
+      "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+      "title": "AGIBOT WORLD 2026 Theme 3",
+      "published": "2026-09-03",
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:alias-ris",
+      "url": "https://www.aliasrobotics.com/ris.php",
+      "title": "Alias Robotics Robot Immune System",
+      "published": null,
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    },
+    {
+      "edition_id": "source:undated:mornine-ce",
+      "url": "https://cherymotor.com.au/about-us/chery-robots",
+      "title": "Mornine CE manufacturer statement",
+      "published": null,
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    },
+    {
+      "edition_id": "source:2026-10-27:crunchbase-q3",
+      "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+      "title": "Robotics startup funding: Q3 2026 and year-to-date country totals",
+      "published": "2026-10-27",
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-20:counterpoint-h1",
+      "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026",
+      "title": "Global humanoid robot shipments in H1 2026",
+      "published": "2026-08-20",
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:eurostat-ai",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+      "title": "Use of AI technologies in EU enterprises, 2025",
+      "published": null,
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    },
+    {
+      "edition_id": "source:undated:eu-ai-timeline",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "title": "AI Act implementation timeline, current EU service-desk guidance",
+      "published": null,
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    },
+    {
+      "edition_id": "source:2026-07-27:eu-machinery",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/en",
+      "title": "Machinery Regulation (EU) 2023/1230: application and self-evolving safety functions",
+      "published": "2026-07-27",
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:iea-magnets",
+      "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+      "title": "China share of sintered permanent-magnet production",
+      "published": null,
+      "section": "Source review for catalogue maintenance; not an email edition",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-10"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "schaeffler-formed",
+      "edition_id": "source:2026-08-13:schaeffler-formed",
+      "order": 1,
+      "title": "Schaeffler formed strain-wave gearbox",
+      "link": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+      "new_information": "Schaeffler formed strain-wave gearbox; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": true,
+        "where": "Schaeffler planetary actuator CMP-ACT-006 exists; formed reducer is a distinct product family"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002",
+        "op-003",
+        "op-004",
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "agibot-theme3",
+      "edition_id": "source:2026-09-03:agibot-theme3",
+      "order": 1,
+      "title": "AGIBOT WORLD 2026 Theme 3",
+      "link": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+      "new_information": "AGIBOT WORLD 2026 Theme 3; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": true,
+        "where": "Colosseo ds-agibot-world exists; the 2026 Theme 3 release is distinct"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-006",
+        "op-007",
+        "op-008",
+        "op-009",
+        "op-010",
+        "op-011",
+        "op-012",
+        "op-013",
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "alias-ris",
+      "edition_id": "source:undated:alias-ris",
+      "order": 1,
+      "title": "Alias Robotics Robot Immune System",
+      "link": "https://www.aliasrobotics.com/ris.php",
+      "new_information": "Alias Robotics Robot Immune System; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No matching resource in current master or published MCP"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-015",
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "mornine-ce",
+      "edition_id": "source:undated:mornine-ce",
+      "order": 1,
+      "title": "Mornine CE manufacturer statement",
+      "link": "https://cherymotor.com.au/about-us/chery-robots",
+      "new_information": "Mornine CE manufacturer statement; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": true,
+        "where": "Mornine M1 exists; exact revision of the marketing statement is not identified"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "crunchbase-q3",
+      "edition_id": "source:2026-10-27:crunchbase-q3",
+      "order": 1,
+      "title": "Robotics startup funding: Q3 2026 and year-to-date country totals",
+      "link": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+      "new_information": "Robotics startup funding: Q3 2026 and year-to-date country totals; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No current Reports row for this source/edition"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "counterpoint-h1",
+      "edition_id": "source:2026-08-20:counterpoint-h1",
+      "order": 1,
+      "title": "Global humanoid robot shipments in H1 2026",
+      "link": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026",
+      "new_information": "Global humanoid robot shipments in H1 2026; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No current Reports row for this source/edition"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "eurostat-ai",
+      "edition_id": "source:undated:eurostat-ai",
+      "order": 1,
+      "title": "Use of AI technologies in EU enterprises, 2025",
+      "link": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+      "new_information": "Use of AI technologies in EU enterprises, 2025; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No current Reports row for this source/edition"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "eu-ai-timeline",
+      "edition_id": "source:undated:eu-ai-timeline",
+      "order": 1,
+      "title": "AI Act implementation timeline, current EU service-desk guidance",
+      "link": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "new_information": "AI Act implementation timeline, current EU service-desk guidance; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No current Reports row for this source/edition"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "eu-machinery",
+      "edition_id": "source:2026-07-27:eu-machinery",
+      "order": 1,
+      "title": "Machinery Regulation (EU) 2023/1230: application and self-evolving safety functions",
+      "link": "https://eur-lex.europa.eu/eli/reg/2023/1230/en",
+      "new_information": "Machinery Regulation (EU) 2023/1230: application and self-evolving safety functions; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": false,
+        "where": "No current Reports row for this source/edition"
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "iea-magnets",
+      "edition_id": "source:undated:iea-magnets",
+      "order": 1,
+      "title": "China share of sintered permanent-magnet production",
+      "link": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+      "new_information": "China share of sintered permanent-magnet production; current master and published catalogue checked 2026-12-10",
+      "entity": {
+        "exists": true,
+        "where": "asc_m_iea_china_sintered_2024 already records 94% for 2024 with the IEA source"
+      },
+      "outcome": "already_incorporated",
+      "ops": [],
+      "reason": "Exact fact already in Actuation Supply Chain Metrics; preserve and verify rather than duplicate."
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "schaeffler-formed",
+      "kind": "append_row",
+      "sheet": "Components",
+      "row": 123,
+      "record": {
+        "key": {
+          "column": "AF",
+          "header": "Component ID",
+          "value": "CMP-RED-006"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "No.",
+          "expected_previous": "",
+          "proposed": "123"
+        },
+        {
+          "column": "B",
+          "header": "Sensor",
+          "expected_previous": "",
+          "proposed": "Formed strain-wave gearbox family"
+        },
+        {
+          "column": "C",
+          "header": "Group",
+          "expected_previous": "",
+          "proposed": "Research / open hardware"
+        },
+        {
+          "column": "D",
+          "header": "Manufacturer / laboratory",
+          "expected_previous": "",
+          "proposed": "Schaeffler"
+        },
+        {
+          "column": "E",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Germany"
+        },
+        {
+          "column": "F",
+          "header": "Year (launch / publication)",
+          "expected_previous": "",
+          "proposed": "2026-08-13 (product-family announcement)"
+        },
+        {
+          "column": "G",
+          "header": "Current status",
+          "expected_previous": "",
+          "proposed": "Announced product family; mass manufacturing planned for 2027, starting in Germany"
+        },
+        {
+          "column": "H",
+          "header": "Sensing principle",
+          "expected_previous": "",
+          "proposed": "Strain-wave gearing"
+        },
+        {
+          "column": "I",
+          "header": "Measured quantities",
+          "expected_previous": "",
+          "proposed": "Not applicable: passive transmission"
+        },
+        {
+          "column": "J",
+          "header": "No. of taxels / camera resolution",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "K",
+          "header": "Spatial resolution",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "L",
+          "header": "Force range",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "M",
+          "header": "Force resolution",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "N",
+          "header": "Sampling rate / fps",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "O",
+          "header": "Dimensions",
+          "expected_previous": "",
+          "proposed": "Not disclosed for a configured variant"
+        },
+        {
+          "column": "P",
+          "header": "Weight",
+          "expected_previous": "",
+          "proposed": "Not disclosed"
+        },
+        {
+          "column": "Q",
+          "header": "Sensing surface / shape",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "R",
+          "header": "Interface / connectivity",
+          "expected_previous": "",
+          "proposed": "Mechanical input/output interfaces; variant-specific interfaces not disclosed"
+        },
+        {
+          "column": "S",
+          "header": "Software / SDK / ROS",
+          "expected_previous": "",
+          "proposed": "Not applicable: passive transmission"
+        },
+        {
+          "column": "T",
+          "header": "Durability / replaceable skin",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "U",
+          "header": "List price (currency, date, source)",
+          "expected_previous": "",
+          "proposed": "Not disclosed"
+        },
+        {
+          "column": "V",
+          "header": "Estimated BOM cost (open hardware)",
+          "expected_previous": "",
+          "proposed": "Not disclosed"
+        },
+        {
+          "column": "W",
+          "header": "Where to buy",
+          "expected_previous": "",
+          "proposed": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241"
+        },
+        {
+          "column": "X",
+          "header": "Open-source license",
+          "expected_previous": "",
+          "proposed": "No open hardware licence established; proprietary product family"
+        },
+        {
+          "column": "Y",
+          "header": "Repository / design",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "Z",
+          "header": "Key paper (title, journal/conference, year)",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AA",
+          "header": "Known users / integrations",
+          "expected_previous": "",
+          "proposed": "No named humanoid installation established"
+        },
+        {
+          "column": "AB",
+          "header": "Advantages",
+          "expected_previous": "",
+          "proposed": "Supplier reports forming steps in seconds rather than minutes, with >25% lower manufacturing cost and >75% lower material consumption for the process"
+        },
+        {
+          "column": "AC",
+          "header": "Drawbacks",
+          "expected_previous": "",
+          "proposed": "Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions."
+        },
+        {
+          "column": "AD",
+          "header": "Main source URL",
+          "expected_previous": "",
+          "proposed": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241"
+        },
+        {
+          "column": "AE",
+          "header": "Notes / uncertainties",
+          "expected_previous": "",
+          "proposed": "Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions."
+        },
+        {
+          "column": "AF",
+          "header": "Component ID",
+          "expected_previous": "",
+          "proposed": "CMP-RED-006"
+        },
+        {
+          "column": "AG",
+          "header": "Component family",
+          "expected_previous": "",
+          "proposed": "Formed strain-wave reducer family"
+        },
+        {
+          "column": "AH",
+          "header": "Review status",
+          "expected_previous": "",
+          "proposed": "Primary manufacturer source checked 2026-12-10; identity and attributed manufacturing plan only"
+        },
+        {
+          "column": "AI",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AJ",
+          "header": "Sources and evidence",
+          "expected_previous": "",
+          "proposed": "Schaeffler press release, 2026-08-13\nhttps://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241\nChecked: 2026-12-10. Manufacturer statement; no independent performance test."
+        },
+        {
+          "column": "AK",
+          "header": "Comparison summary",
+          "expected_previous": "",
+          "proposed": "Strain-wave reducer manufactured using forming; distinct from the existing planetary actuator platform. Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions."
+        },
+        {
+          "column": "AL",
+          "header": "COMPONENT_CLASS",
+          "expected_previous": "",
+          "proposed": "reducer"
+        },
+        {
+          "column": "AM",
+          "header": "FUNCTION",
+          "expected_previous": "",
+          "proposed": "Reduces speed and transmits rotary motion in compact humanoid joints."
+        },
+        {
+          "column": "AN",
+          "header": "APPLICATIONS",
+          "expected_previous": "",
+          "proposed": "Humanoid-joint engineering; exact configured application requires qualification"
+        },
+        {
+          "column": "AO",
+          "header": "TECHNICAL_SPECIFICATIONS",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "AP",
+          "header": "INTEGRATION_REQUIREMENTS",
+          "expected_previous": "",
+          "proposed": "Obtain exact variant, torque/load curve, reduction ratio, stiffness, mechanical interfaces, life test and delivery terms."
+        },
+        {
+          "column": "AQ",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions."
+        },
+        {
+          "column": "AR",
+          "header": "EVIDENCE_SCOPE",
+          "expected_previous": "",
+          "proposed": "manufacturer_webpage"
+        },
+        {
+          "column": "AS",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+          "publisher": "Schaeffler",
+          "published": "2026-08-13",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "schaeffler-formed",
+      "kind": "append_row",
+      "sheet": "Component Classification",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "component_id",
+          "value": "CMP-RED-006"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "component_id",
+          "expected_previous": "",
+          "proposed": "CMP-RED-006"
+        },
+        {
+          "column": "B",
+          "header": "product_type",
+          "expected_previous": "",
+          "proposed": "reducer"
+        },
+        {
+          "column": "C",
+          "header": "transmission_mechanism",
+          "expected_previous": "",
+          "proposed": "strain_wave"
+        },
+        {
+          "column": "D",
+          "header": "output_motion",
+          "expected_previous": "",
+          "proposed": "rotary"
+        },
+        {
+          "column": "E",
+          "header": "transmission_stages",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "F",
+          "header": "source_url",
+          "expected_previous": "",
+          "proposed": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241"
+        },
+        {
+          "column": "G",
+          "header": "source_locator",
+          "expected_previous": "",
+          "proposed": "Product-family description and forming technology section"
+        },
+        {
+          "column": "H",
+          "header": "checked_at",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+          "publisher": "Schaeffler",
+          "published": "2026-08-13",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "schaeffler-formed",
+      "kind": "append_row",
+      "sheet": "Actuation Supply Chain Nodes",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "node_id",
+          "value_hmac": "18843e7fe0ce122370cfd3e7dc11d9fe137e51d8b03dd7321148ca431877def0"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "node_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7420b11b84658507b773da3973d49e3b03c8c22f61ab920dacc20683c7cc4d48"
+        },
+        {
+          "column": "B",
+          "header": "branch_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "685d904f3b2b675e959b6de8f7cfd968f5d321c837dc1ecc485ec4ea954bc9c2"
+        },
+        {
+          "column": "C",
+          "header": "display_order",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b0c6a73f6eeef8167f28b646449fc74438f3c60ea1924859896a16fbdcd898e"
+        },
+        {
+          "column": "D",
+          "header": "node_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53de7c285c2784943361063aedab5b5d5dae74974f68b23258ae418d85b40e39"
+        },
+        {
+          "column": "E",
+          "header": "name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3041b2fb7772f0d686de19456b084e2c6a1580e115a5f937d9b2ba00d9ce5ac4"
+        },
+        {
+          "column": "F",
+          "header": "function",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4bfe97107262f340aa5c8b3d47df202a28562e055c7d590fc33bd14b529c139d"
+        },
+        {
+          "column": "G",
+          "header": "component_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9fd4e4e7230bd1cb5084d824bd9c475a46d350b063851d02bd05dadd85609863"
+        },
+        {
+          "column": "H",
+          "header": "organisation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "464262b90abcab1f612ec5a458692ced6caeab20e644e698ac84bd6f8c573e0d"
+        },
+        {
+          "column": "I",
+          "header": "architecture_scope",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c8e128b9b0d3673696c93a03db9f65069ddc199957c11c0c51d79c91e592db6"
+        },
+        {
+          "column": "J",
+          "header": "sources",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "206204f6dc23bb3e14a6f0d0712af201b06d5c062765971cc454e8744ed26557"
+        },
+        {
+          "column": "K",
+          "header": "checked_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "69fcf65f7158355997a23963d2823e07f9552742f12322a02cba7cc23ac4bece"
+        },
+        {
+          "column": "L",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18143b2c564b7dfa7e906694f28e8d493614afaafff29a7a7a61cf6e2609b7e6"
+        },
+        {
+          "column": "M",
+          "header": "open_questions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e04d5e9849bb608251b77812454aa9c344512660540a072b96840ca44e4ffe42"
+        },
+        {
+          "column": "N",
+          "header": "status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "403fb784c661ad1e8437ea34a87a2a49a3ee24d0b73b6aea60818d8b0a5ed298"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+          "publisher": "Schaeffler",
+          "published": "2026-08-13",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "schaeffler-formed",
+      "kind": "append_row",
+      "sheet": "Actuation Supply Chain Nodes",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "node_id",
+          "value_hmac": "111e9d7dd1390d14049a9e99699b642bd59606570be2bae54588986dffd9ca5f"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "node_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7da4c56a1fbd6027d30f9c35b205d62975e9e66e396c64d8cac2444cfc993d88"
+        },
+        {
+          "column": "B",
+          "header": "branch_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "491215bb1456ae8631d511088f45c7532a078db5a2549355d21e687f1eab301a"
+        },
+        {
+          "column": "C",
+          "header": "display_order",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8432b1ee8e3efc586f067ae9baf0562bac65af2de6df18f61adcbfe8a4b792c4"
+        },
+        {
+          "column": "D",
+          "header": "node_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d5b45b3191aefbbf9471a5f1e3f80a01f00e1a7acbf0c9e42dd3f7fc2e47b1bc"
+        },
+        {
+          "column": "E",
+          "header": "name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b0fa2a66faa97fba0f4bdc7824af4bf04f7b91dbeb6db69bd2e8b9a4ea0f490"
+        },
+        {
+          "column": "F",
+          "header": "function",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "44882fe73ff4a1e4690b7502ba71857f01635d2a18e8cff6ffaa5a87d9e7d705"
+        },
+        {
+          "column": "G",
+          "header": "component_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f0988625f3f27ee664555fc08e93742810e4d715a41b2ae1dbfe32373c48be3f"
+        },
+        {
+          "column": "H",
+          "header": "organisation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0137cab3b490b06a55e85eeae227f1bd9094910bc27c2bb5045383536a99e25b"
+        },
+        {
+          "column": "I",
+          "header": "architecture_scope",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7c627173233d66e0058564359db7a4b4f507fe13a2e47ecb253a970ac1101b12"
+        },
+        {
+          "column": "J",
+          "header": "sources",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e834b6a1ddd1009478f4a106dd6ae04a2359506af5fe75406716f90d54687b1"
+        },
+        {
+          "column": "K",
+          "header": "checked_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e33900c4189a9b9b669c5de2d971db8ae7a8323266a81cc249e8f272cc73914"
+        },
+        {
+          "column": "L",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7b5822b67bfa9d5fa5d16fb05e5b6e96196270039d86e8bff0e3ad656396e594"
+        },
+        {
+          "column": "M",
+          "header": "open_questions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "69cca924aeb0e94643857f343b00a722edf3b8f0fa5127c52844014d22cf7600"
+        },
+        {
+          "column": "N",
+          "header": "status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07cc7fe3240de9d4b36a0ad5daa8398cd0946d9a39a61c0da4a6f20f766e8114"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+          "publisher": "Schaeffler",
+          "published": "2026-08-13",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "schaeffler-formed",
+      "kind": "append_row",
+      "sheet": "Actuation Supply Chain Relations",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "relation_id",
+          "value_hmac": "8b0c59257d293c61fd741bebb3493d22f14fc2f2e6d6030415949cb09e792afa"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "relation_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31662e0c8d25619136ff2825636c10689f519e53cba882223d90e1a17a26b36f"
+        },
+        {
+          "column": "B",
+          "header": "from_node_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "afb0e053e76696583283344bb0098a5f2452ea22975bf2c37c73fd38fe4050f9"
+        },
+        {
+          "column": "C",
+          "header": "to_node_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6799589677b69352bcca4741fec5c19f4f23eee16560606ec51ed6c54091f4de"
+        },
+        {
+          "column": "D",
+          "header": "relation_type",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c624f49518462f8049cb5c6bb1e0ccbc728fbd067c36048f2365251441c71f74"
+        },
+        {
+          "column": "E",
+          "header": "evidence_status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "043805a16dcea574d3541145623a4c8d50834783665b85c7ba45e18b23895a2f"
+        },
+        {
+          "column": "F",
+          "header": "claim",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6db52f172a636b2810c0f8dfd32a4dc9a7a24a37bb5969facd5dfb394118915c"
+        },
+        {
+          "column": "G",
+          "header": "scope",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "90aa4d28354db14eef2360241e4a6de1d1b00218723115879628af2b8c52e295"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c2499e45b26728357297ab8410a76d327404716531832ddb444ff34d52b3056"
+        },
+        {
+          "column": "I",
+          "header": "source_publisher",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "acd37ea4789a91ece3c9f6e39e759b65c5859c2570e573af1e803e3406a5efc8"
+        },
+        {
+          "column": "J",
+          "header": "source_locator",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04f666ca2cf4a5e009d64e0d886fd43f31c5739d97c68640e0f0ea953d909b2b"
+        },
+        {
+          "column": "K",
+          "header": "source_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec1bf1966e29553dcbba4f76787275f6e27ebfa37ea248aad5f6e40c6ab0a4dd"
+        },
+        {
+          "column": "L",
+          "header": "checked_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f31bbabb171e2d75ea0db00d851ef05c00ab361a456e0d6ffa998c9cda30d79"
+        },
+        {
+          "column": "M",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d783de45f4946bfe87de66b9d3c92e8bb2606117736d0b5f795c301ff37d5132"
+        },
+        {
+          "column": "N",
+          "header": "status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70ad4eb325216e672890611cfed45d64a5ca54279b63908aae474700c8305938"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+          "publisher": "Schaeffler",
+          "published": "2026-08-13",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 45,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-agibot-world-2026-theme3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "AGIBOT WORLD 2026 Theme 3: Reinforcement Learning"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Real-world G2 experience for policy learning: expert demonstrations, autonomous successes/failures and human-in-the-loop corrections. Theme 3 release metrics are separate from Colosseo."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Real-world robot experience dataset"
+        },
+        {
+          "column": "F",
+          "header": "RELATED_BENCHMARK_IDS",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "G",
+          "header": "RELATED_BENCHMARK_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9701f2b3fd84bd0f28465b5b88882dbb726f0a096ffac0245dd0fc42d5bb634c"
+        },
+        {
+          "column": "H",
+          "header": "CLASSIFICATION_NOTE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4766676429f4c2bbe06eb0ac64862b5d4781fa7886ea8170464dc1611a64f48d"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "AGIBOT G2 dual-arm mobile manipulation platform; according to the current dataset card"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "rgb; joint_state; action; language; task_metadata"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Expert demonstrations, autonomous policy rollouts and human-in-the-loop correction trajectories"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "manipulation; bimanual; policy learning; evaluation; diagnostics; contact; precision"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "LeRobot-compatible Parquet episodes and associated video; consult the release schema"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "download_instructions"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "Current project card lists CC BY-NC-SA 4.0. Non-commercial restriction; confirm terms and exact files of the selected Theme 3 revision before use."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "AGIBOT WORLD 2026 Theme 3 first batch; announcement dateline 2026-09-01, webpage published 2026-09-03"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "Preserves failures and corrective interventions as learning evidence; selected rollouts are not the complete dataset denominator."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch; From Demonstration to Deployment and Correction; Fine-grained Annotation. Current format/licence: https://huggingface.co/datasets/agibot-world/AgiBotWorld2026"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer release and current dataset card read; files not downloaded or independently counted"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "11,430 trajectories include demonstrations and corrections. 1,024 successes and 1,369 failures cover selected policy rollouts, not all trajectories or a production success rate. Annotation segments can overlap and are not extra trajectories. Licence describes the current project card, not an authenticated historical file snapshot."
+        },
+        {
+          "column": "X",
+          "header": "PARENT_DATASET_IDS",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "corpus"
+        },
+        {
+          "column": "Z",
+          "header": "ATTACHMENT_REF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e8ee86299cc7b0fdb7ff16e988611bd26ac20469fde0329547d66d7024947c2"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "official_announcement"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "AF",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Published timestamp 2026-09-03; release dateline 2026-09-01"
+        },
+        {
+          "column": "AG",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of the reviewed Theme 3 release webpage, not first availability of the entire 2026 initiative; dateline is two days earlier."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        },
+        {
+          "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld2026",
+          "publisher": "AGIBOT / Hugging Face",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 76,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-trajectories"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-trajectories"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "trajectories"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "11430"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "trajectories"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "All trajectories in the first Theme 3 batch"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "real_robot_trajectories"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 77,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-tasks"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-tasks"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "tasks"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "14"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "tasks"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Industrial and household tasks in the first Theme 3 batch"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 78,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-successful-policy-rollouts"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-successful-policy-rollouts"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "successful_policy_rollouts"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "1024"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "rollouts"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Successful selected autonomous policy rollouts; subset of all trajectories"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "agibot_theme3_rollouts_subset"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 79,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-failed-policy-rollouts"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-failed-policy-rollouts"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "failed_policy_rollouts"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "1369"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "rollouts"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Failed selected autonomous policy rollouts; subset of all trajectories"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "agibot_theme3_rollouts_subset"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 80,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-annotated-subtask-intervals"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-annotated-subtask-intervals"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "annotated_subtask_intervals"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "98159"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "intervals"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Subtask intervals with completion-status labels"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 81,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-disturbance-segments"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-disturbance-segments"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "disturbance_segments"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "26493"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "segments"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Annotated disturbances, not trajectories"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 82,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-error-state-segments"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-error-state-segments"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "error_state_segments"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "5795"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "segments"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Annotated error states, not trajectories"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "agibot-theme3",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 83,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-agibot-theme3-human-intervention-segments"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-agibot-theme3-human-intervention-segments"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world-2026-theme3"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "Theme 3 first batch, September 2026"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "human_intervention_segments"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "10684"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "segments"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Annotated interventions, not a count of supervised robots or missions"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "real_robot"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "First batch and Fine-grained Annotation"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-09-03"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Webpage publication; announcement dateline 2026-09-01"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Manufacturer-reported release counts; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Rollout counts are subsets. Annotation intervals/segments may overlap; never add them to trajectories."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No production success rate, deployment reliability or dataset-duration figure follows from this count."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-releases-agibot-world-2026-theme-95",
+          "publisher": "AGIBOT",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "alias-ris",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 172,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Robot Immune System (RIS) - Alias Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Robot Immune System (RIS) - Alias Robotics"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.aliasrobotics.com/ris.php"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliasrobotics.com/ris.php",
+          "publisher": "Alias Robotics",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "alias-ris",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 190,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_b5a32a1d8b5e83f3"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_b5a32a1d8b5e83f3"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Robot Immune System (RIS) - Alias Robotics"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.aliasrobotics.com/ris.php"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"evaluation-safety\",\"fleet-operations\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "operations-platform"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.\", \"reason\": \"Provider documentation identifies robot endpoint protection, not an action model or a deployment.\", \"canonical\": true, \"access_tags\": [\"provider-system\"], \"profile_resource_type\": \"Robot endpoint protection platform\", \"profile_filter_type\": \"operations-platform\", \"profile_task_ids\": [\"evaluation-safety\", \"fleet-operations\"], \"profile_classification_source_ids\": [\"official\"], \"profile_scope_relationship\": \"versioned-profile-of-catalogue-resource\"}"
+        },
+        {
+          "column": "O",
+          "header": "PROFILE_ID",
+          "expected_previous": "",
+          "proposed": "alias-robotics-ris"
+        },
+        {
+          "column": "P",
+          "header": "PROFILE_NAME",
+          "expected_previous": "",
+          "proposed": "Robot Immune System (RIS) - Alias Robotics"
+        },
+        {
+          "column": "Q",
+          "header": "PROVIDER",
+          "expected_previous": "",
+          "proposed": "Alias Robotics"
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Provider web documentation reviewed 2026-12-10; exact current product/controller versions not established"
+        },
+        {
+          "column": "S",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "proposed": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established."
+        },
+        {
+          "column": "T",
+          "header": "FACTS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"purpose\": [{\"kind\": \"documented\", \"text\": \"Protect supported robot endpoints through hardening, firewalling, logging and other defence modules.\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"kind\": \"editorial-inference\", \"text\": \"Reviewing endpoint security requirements for an industrial robot installation and checking controller-specific support.\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"kind\": \"not-verified\", \"text\": \"Confirm robot/controller version, operating system, installation privileges, integration and test requirements with the provider.\", \"source_ids\": [\"official\"]}], \"availability\": [{\"kind\": \"documented\", \"text\": \"Provider lists supported industrial robot families and requests for quotations. Current order terms and support must be confirmed.\", \"source_ids\": [\"official\"]}], \"license\": [{\"kind\": \"not-verified\", \"text\": \"The provider offers licence editions; exact current licence, price and update/support terms require a quotation. No open licence is inferred.\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"kind\": \"documented\", \"text\": \"Provider documentation describes the endpoint-protection modules and compatibility list. Certification statements remain provider claims without a reviewed certificate here.\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"kind\": \"not-verified\", \"text\": \"No reviewed source establishes support for a named humanoid configuration, an independent security audit or protection against every attack. Cybersecurity does not by itself certify functional safety.\", \"source_ids\": [\"official\"]}]}"
+        },
+        {
+          "column": "U",
+          "header": "ROBOT_RELATIONS_JSON",
+          "expected_previous": "",
+          "proposed": "[]"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES_JSON",
+          "expected_previous": "",
+          "proposed": "[{\"id\": \"official\", \"url\": \"https://www.aliasrobotics.com/ris.php\", \"title\": \"RIS official product documentation\", \"accessed\": \"2026-12-10\", \"locator\": \"Endpoint protection, compatibility, modules and licence editions\"}]"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aliasrobotics.com/ris.php",
+          "publisher": "Alias Robotics",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "mornine-ce",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 225,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Mornine M1"
+        }
+      },
+      "cells": [
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
+          "proposed": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review. Chery Australia describes Mornine hardware/software as CE certified and claims a world first. Exact model/revision, EU declaration, conformity route, assessor and independent evidence for primacy were not obtained; do not treat this as independent certification of Mornine M1 or of an installation."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology.",
+          "proposed": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology.\n2026-12-10 | Chery CE marketing statement reviewed as an attributed, revision-unspecified claim only; no certification grade assigned. | https://cherymotor.com.au/about-us/chery-robots"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cherymotor.com.au/about-us/chery-robots",
+          "publisher": "Chery Australia",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "crunchbase-q3",
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "S",
+          "header": "Report ID",
+          "value_hmac": "081169339b664a01ac858d6a15fb85027c256d08c2adb5a4c465d31a66243ff4"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ac3b359cc2161ad9fa92f418cc5c322570f428e08ffa2830b9012009bef7c1a"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e961ec333f3d96c63c8f1f4a7f218c02787eb4cf0e4c85e710c88a37fdaaf9f5"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f28b7b0011babc7dd26103da270a85207d8d6e699eeb810eaca59f7f252eeb3"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da42d84cdf690bf029e7ecf1aeb66431c6cdab972caf51d225769933a2fd158c"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cf50a26446b43bcf0b9cb0358b5685ec1e6c878b7390412bfa01dc2dcc790a49"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af52187cf3e496e7b002d6ec6908aed4840069f9989ec9ffef747090d838f10f"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "acc7ff537192ffe97baa0b04e682d7cdcbbd16d1fc6a3bb528a980abd6c7925d"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c448106808ee21c76defc0f52e54c151ed81644282bf07f9d1c7cb48f96246df"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62ce2dfe8539e63ff574773609b0adb56ee9458a21f6f9d1ebf55638ab287341"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c921472548325e2b8d983a1bf4ce3225f2f1854d3e2a1c30557e2c60e16e0fa"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "649e9cf55762fc476aa4de1b947094f8866e084bfdb32c36435abf4cb05b64cc"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16e1e75b066a7c4df248942883cc5ad5d8b492d87bb779d4b73446836475db40"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "05d0a77fa373e84ff1cdcbd38de3f9e4a297395b85e78d205e63b5ab6eabdefe"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dbdacd08ff75e20d17248c5cd80d45f302737b844fe6da62d5e6be300a23c199"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "729bdaa7ef1187eeedd153ad858901374965d53c97a66c59c28242fdc823f383"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2bac05d21951d55eb608f88df84c20101e5a69586140545ea0d36499fc1ab073"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2678582766fdabb2fce6acee1a3c38925360bf1aa17ea30479e75e8bf48b997f"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aaae2f8001b480d951119197f6f9d73eea9f207fe6a2818504f14dae33abc8ca"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5b888b7f5df75b9151c3a3e81fd7c38ddc1ecc278ef2d5398c43bb371849b3b"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6867497878f4df2ebe5e087748d732e25076638033349b13fd3f5938fc8555e1"
+        },
+        {
+          "column": "U",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f32623a0600a60b048372fbb7eb84fa7bfe5ad512958fc419d60a5212d604362"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+          "publisher": "Crunchbase News / Gene Teare",
+          "published": "2026-10-27",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "counterpoint-h1",
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "S",
+          "header": "Report ID",
+          "value_hmac": "bfda745abab825f0f147eebaa61a1a95fdc7f5c8772a940b513f8a108b9f7cf2"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5eff1e7a7c7d16a327cf6429535c4f49dc7bbd363510dea7cf0a849a577a7bce"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "260f2d431edabb12d66e7b78e6093f0685e6508bf9c0daf005a5e383b829ae26"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9fc4f791b6b998aa11bbd3d31574749b8c0b15097a7bc677ae2a70eba7d18ca6"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6837a31df78484ea9630c68935b0d2f17298aae0007cd9a3b0f31c00f0420385"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c4ce992d6416dd22cb9818c4723003d62a1cb17afa323370fd04c0d2e23b7509"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2494cc40f0d2c617cb23465e500bd1bdefd835279d56f0da6266a2adbb992808"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7fd74ed78a2f1214b638fe310671230db05e1d0b06079022befacdd2e101274"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "922773a9fd4b5dd83330fb68ca27e1f58f6d5d8f78c8492b965f75f28be63a14"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a2769cab5f87272923a350e4111d8efb11b6499efb95073c399f72f60a59455"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f935627c5d42a57b36879033143f3c2bdb6e0aa7c1d9ee99339223deced38b8b"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "179439467265d3d907684efd09fb7be3caf659928f41e11459e25256830eb25e"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f90d829d0c4ee6cb4ed9e7ee3660228ac244af130665b61ca3e2faf3ebd3d6c5"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a560db55a47fe0d69ac0bc4dc91765b971d519d60e5b3af653a13846cb2f376"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5669b803d46c731eb0772e5bc97cba171ea420c747de90254317907f75c729ce"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "868c0a4380db66052d34a6c0b0d09ab9f5ddc5c36b9af6f662ca8581b732f3bc"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f4d9ef44f3d9b580df03668d3c8b745986d9e423a4f64a004a69f08fe6110e15"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10bbd82ca2c3a29d6d6b2a3fee521dd13c4f7031a603e91ca207cbe1010474c1"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8f3069f13382469132c8a109c5adef31b9f88ce8909479091b28608f68abe08"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2cdf2fe13d45f4d64e330a6bf158f56620932f23348ee1e0a6250c4b7ded7178"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60bb317f4d1a1623ed8e031836a41f74204f5ae67c989850d2a281e932fd47f3"
+        },
+        {
+          "column": "U",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00a92a5220d0b54f332adc784369339fb211849865188412eb9e9793903bd3fb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026",
+          "publisher": "Counterpoint Research",
+          "published": "2026-08-20",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "eurostat-ai",
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "S",
+          "header": "Report ID",
+          "value_hmac": "c57d6303dba44f46857703e7f3f74b2669fefbbc632c857d1c225cc26d0495ee"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2776a0af78a35dd461f112dc2cfd1c5576626a97d11e4cab2bd0d1f7a0fb2a25"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e67bcbf8ec3c3951d200fb23c021fb574c5d7cb417eca5ed1094f715c764b87"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a268f7266c1c5de704f8bc1ffb2acff5c23f592357ca4015ab09236da0b30df4"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b0e17ce58a8a2614d2f0d0553cee379a221e37326d95d3195c9a497c9f9a34b"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dce651257152b5d2b6f71a6b9d42cd671a13924292da32eb049706601b93ae49"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bbbec254d4661e4472a23307a980e7e0b844ee74b278565244597038063acc4c"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6081356f53842399a38392f7fb874a6dbf3305119ceb0bf876b52e626a045257"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "928cb9504d51dcbd9845a852aa3671ad31922845d7b5ceab116bfbf105a06ce1"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b606bf2cfe55979cadfeddef865f8ffffa1a5e776c4667c8bf519bc2976af58"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a5c6f45ba908cbdec8842b6c3d37de0fb6ef7ac2f19868ca5af20da779016537"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0591b61efcb31a7df17b25b40c9681f9e9ed0771e932dbd9616265678e7e3126"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7cc662131257165be21fcb46a6f07388a2ce8622a48ab6c785b2d41e676c23e7"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80f654650dbf8cbd16413980630c3118d38180c7d7ce4f36eeba676cdedcd501"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d1037588f3d16b875cf8944ddc26203cf2095420558ca32b187ee1c02340012"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "148ded0b801c97b4afdb191708521d87937082e2cf8a2edd44db575d1a436ebe"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8af28b797003e5539ed3548cbd0ea7174090eda0d77f5bcd3ee845998fc09726"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7587b40f0c934bb7404fea77ea98d8deefc2eb8204cfad282b0f90a39493be31"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "797360bd64daee1ef52661334f809f7eae0f0bf989b2b291e16afdf6e5efbb74"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95ebe9d38dd04d952f06bcbffb0fc3e77a3c1b055abc04e48a46fbfbfed95213"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6323a11338ff3ca40d4149989280bcfee947ea26aa18bd240a13cb7455424cf1"
+        },
+        {
+          "column": "U",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e70d5cadcee56a76b571250fbd82f6eab581117126d60c565b1ae7b078841ab"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+          "publisher": "Eurostat",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "eu-ai-timeline",
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "S",
+          "header": "Report ID",
+          "value_hmac": "583fccb9ba285f59e83d3eb2a266cc570c66f65edf4d5014b9298d17edc048b0"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30cc17db3a75078a72e54a290d62b5c65bc49a3960ca00de00bea81cf5902782"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2ba315fd9df548adbaf567b3a976805a4319898f5e9f22a75b45fea4bf98255"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "017b166214d71d7600b71f54d53d81e3b03d0d56621bf170847d9625660ff666"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd297a3ee7dce068c8a15a98bf21a4068b00e8e7467a248432210111b1f28f34"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "178fe3d9b57286d6137e46e3d8b1f532b434e87f38e4fe2a15c72e3949df9b89"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3147ff1b4c4155cacc478f73eb7ff316e7a5e5b2e4801290208f5e121d9a2384"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1dbaaefdf5fb546e17e2e209f8470ecbc54779d3ca12a34de46ba2e8ad56522c"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "656b0c77cc2017602850323244ee438c611150cae42204713cd8541c77835364"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8c384e4a60752019475d12c48449282dbb1f45b6585e948a3d5a41c1cd25ffc"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "923a0904334668a7c79c5b174cb101ad5b98592b8125a041290398b1893bdfba"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea4851e0b75a13406bb76d45e82becb8a712d139004f8bd059e57c71015e13b7"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e47a7397e343a4e48da9d0bd91da0d8db287637afa5622e4da4ffc5327795c6"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd8704dee99163097c72d6e5158816cb023b380b7e1991ba5097d12f1de42632"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a5929059431486f8f12c09a09e54b9dea6434963d10f1d7dab48a47e4488116"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "239ee02c60c3da87e3316edcdd479910b34317db3f6b919533a31a016647099e"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ec35d9481c1403b1b75c678e70cfaadc3d9fa3484f0833620d4606691b712da"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7f27957efd2251d4ca91a1d42f24650f67c61252cf4870f5118b34f21e056a64"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3802da1edd8115a52723593e44e29f11d44643b1f2e854b60bb5f188e40b197e"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af5d6609c881bbe900ef6ac04615766ee58c20a5b7ca8d832a542b710e944c6c"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "790d3fe196939658ee53e7932f7d536b7aee73cc6bb744942103591c3d632d13"
+        },
+        {
+          "column": "U",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "950cae2a6a4b6367b2bc741c4159bb153bee0d6822707f8316428021bc6011d3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+          "publisher": "European Commission / AI Act Service Desk",
+          "published": null,
+          "reviewed": "2026-12-10",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "eu-machinery",
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "S",
+          "header": "Report ID",
+          "value_hmac": "cf0fc022a155f56e7101a33e6904484ac828eb86b61e50b6e34bc6fac258c9c7"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "918900277aeadee034b1a3a5d005093cb8658cff3ffb93e664cd5d5c7a2b7c7c"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42a45ab224fd5ced9050fa2651bc727f5e3727d472c344fb861ac314bcb17751"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04ddda5d308196a1e92e4e7357992cdd068bb2c8757204543602674e86ab4bc6"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66e39d1024e376f230d568bf12b94bab691466f2154aeef19a8827e3fcd88bd8"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ce57e4462ab2c0538515038948c2202254c8768200049be32a3622a6f6461f3"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8397c8e89ece87267bb1d246d3c90e812fa904295ebbf517a09fad76fa05639c"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "064a51e77a457a82f5d974fba8072e29833ef8d6ceff09c21d5c0f9db730d61d"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "366fec8510c1fad883f34d786474f172319ee02a59cc708f552e3392d8fdd140"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "589df5f17c5b20875dbc2c322f870fac6ee5d8a29ddce0fb96b7199f074859f4"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "298a509c77e65430d0e51ec1ac146d3b7c449ec93142624779bc57a8bd5ea31a"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1bab3aec835e743782ce3562facb759dad28245ffdb96073f4de53cb7cfd6e49"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5757bc63ef98ac72609475cf35d5f63e81956415324b5d87f42c60c128aa9990"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc0fa3c6d676ea5709e96781d12c5acd765ededf280e86f047ff786872306cec"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0acb2ccef2e9e46e91bf28e8bba4a09bd870163c57152b39d6ba3ee4e0e77a52"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96ef99d83adb8539384df8da162a85e90b9bba7a15a345fb12373c0529c05e8d"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ccc95d384a1277fb03caa4b180dc63771ac20a22ab4464e19978ecd373ef250"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b1b514bb3ef0855fe14e90169df33e4d80b288ee1fe5449515da2dfcebb680db"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a138fc91aac4bfa552f3ffd1871c852dee6a786789f1590f43b52ddabd3b93d8"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c3b2884983870114c775221e71d2f0428cc138714c7f3e8155c73cf55772f06"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b2de551a251fd8ae2a69e104045675602896691ab6e9d6a16343cca67b742a6"
+        },
+        {
+          "column": "U",
+          "header": "Source workbook",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e2f03f40f6eaf14536c0dd3a5bdcad0c6c56c0f97e5bb29b302e03b8369b7fbe"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/en",
+          "publisher": "European Union",
+          "published": "2026-07-27",
+          "reviewed": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private native-writer payload retained outside repository",
+    "cells": 150,
+    "sha256": "7ae5ebd166ab20e05da556b0d6f099fd64986155f93bbebd7b8ea12bcbccbec5"
+  }
+}

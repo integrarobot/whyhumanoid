@@ -188,6 +188,8 @@ Content phases continue to use the established workflow without modifying it.
 
 ## Daily news inputs and catalogue assessment (Javier, 10 December 2026)
 
+Undated official product/documentation pages retain `published: null`; never substitute the review date. The additive source-only edition identity is `source:undated:<slug>`, with `publication_date_status: "not_stated"` and the real observation date in `observed_at` (YYYY-MM-DD). Its operation sources likewise use `published: null` and `publication_date_status: "not_stated"`, with their dated `reviewed` field. Dated source editions and newsletter editions retain the existing required publication date. This does not change plan hashes, HMAC boundaries, writer preconditions or publication gates.
+
 The news workflow also receives the verified Why Humanoid? Daily intake, Grok's automatic robotics radar and Javier's daily submissions through Dot. These supplement the Spanish Wednesday newsletter. A story may update catalogue facts before it is emailed, or after it was already published editorially; neither a sent receipt nor a published News article proves its catalogue facts are incorporated.
 
 For each input, assess the specific facts against the current master and every relevant published category: manufacturers/models, availability, software, datasets, components, integrators, funding and deployment evidence. Retain the story identity, sources, source/event dates, exact hardware generation, changed facts, existing record identities and per-category outcome. Reuse an existing fact, merge corroborating sources, or prepare a bounded plan; record an explicit evidence gap where a claim cannot be accepted. Never invent a model, deployment or new table to force an input into the catalogue.
