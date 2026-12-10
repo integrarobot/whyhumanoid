@@ -170,7 +170,7 @@ test('a dry run can never become a full import: every other shape is refused bef
 test('the workflow stops a dry run outside the scoped import; the snapshot column is in no index', async () => {
   const { readFileSync } = await import('node:fs');
   const wf = readFileSync(new URL('../../.github/workflows/import-workbook.yml', import.meta.url), 'utf8');
-  assert.match(wf, /options: \[all, datasets, benchmarks-datasets, deployments, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids\]/);
+  assert.match(wf, /options: \[all, datasets, benchmarks-datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids\]/);
   assert.ok(wf.indexOf('unknown scope') < wf.indexOf('/v1/admin/import'), 'the guards run before the import request');
   const sql = ['0001_init.sql', '0002_relations.sql', '0003_search.sql', '0004_report_orders.sql', '0005_report_orders_one_pending.sql']
     .map((m) => readFileSync(new URL(`../migrations/${m}`, import.meta.url), 'utf8')).join('\n');
