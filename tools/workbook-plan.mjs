@@ -75,9 +75,13 @@ export function validatePlan(plan, { text = JSON.stringify(plan), payload = null
 
   const editions = new Map();
   for (const e of plan?.editions ?? []) {
-    if (!/^[a-z0-9-]+:\d{4}-\d{2}-\d{2}:[a-z0-9-]+$/.test(e.edition_id ?? '')) bad(`edition_id "${e.edition_id}" must look like source:AAAA-MM-DD:slug`);
+    // Undated product/documentation pages retain an unknown publication date. A dated observation is
+    // provenance only: it is never substituted for publication or a dated newsletter edition.
+    const undated = /^source:undated:[a-z0-9-]+$/.test(e.edition_id ?? '');
+    if (!undated && !/^[a-z0-9-]+:\d{4}-\d{2}-\d{2}:[a-z0-9-]+$/.test(e.edition_id ?? '')) bad(`edition_id "${e.edition_id}" must look like source:AAAA-MM-DD:slug or source:undated:slug`);
     if (editions.has(e.edition_id)) bad(`edition ${e.edition_id} is repeated`);
-    if (!https(e.url) || !e.title || !DAY.test(e.published ?? '') || !e.section) bad(`edition ${e.edition_id}: url, title, published and section are required`);
+    const dateOk = undated ? e.published === null && e.publication_date_status === 'not_stated' && /^\d{4}-\d{2}-\d{2}$/.test(e.observed_at ?? '') : DAY.test(e.published ?? '');
+    if (!https(e.url) || !e.title || !dateOk || !e.section) bad(`edition ${e.edition_id}: url, title, publication provenance and section are required`);
     if (!Number.isInteger(e.item_count) || e.item_count < 0) bad(`edition ${e.edition_id}: item_count must be a whole number`);
     editions.set(e.edition_id, e);
   }
@@ -115,7 +119,7 @@ export function validatePlan(plan, { text = JSON.stringify(plan), payload = null
     if (!Number.isInteger(op.row) || op.row < 2) bad(`${at}: row must be a sheet row below the header`);
     if (op.header_row !== undefined && (!Number.isInteger(op.header_row) || op.header_row >= op.row)) bad(`${at}: header_row must be above row`);
     if (!(op.sources ?? []).length) bad(`${at}: at least one source is required`);
-    for (const s of op.sources ?? []) if (!https(s.url) || !s.publisher || !s.published || !DAY.test(s.reviewed ?? '')) bad(`${at}: each source needs url (https), publisher, published and reviewed (AAAA-MM-DD)`);
+    for (const s of op.sources ?? []) if (!https(s.url) || !s.publisher || !(s.published || s.published === null && s.publication_date_status === 'not_stated') || !DAY.test(s.reviewed ?? '')) bad(`${at}: each source needs url (https), publisher, publication provenance and reviewed (AAAA-MM-DD)`);
     const key = op.record?.key;
     if (!key?.column || !key?.header || (key.value === undefined) === (key.value_hmac === undefined)) bad(`${at}: record.key needs column, header and exactly one of value or value_hmac`);
     else if (isPrivateCell(op.sheet, key.header) ? key.value !== undefined : key.value_hmac !== undefined) bad(`${at}: record.key must be ${isPrivateCell(op.sheet, key.header) ? 'an HMAC (private tab or column)' : 'in clear'}`);
