@@ -6,7 +6,7 @@ Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review. Chery Australia describes Mornine hardware/software as CE certified and claims a world first. Exact model/revision, EU declaration, conformity route, assessor and independent evidence for primacy were not obtained
 
 ## Specifications
 
@@ -31,6 +31,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Mornine M1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - <https://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm>
 - <https://finance.ifeng.com/c/8sLX2u9FTYf>
+- <https://cherymotor.com.au/about-us/chery-robots>
 
 ## Per-attribute verification
 

@@ -10,6 +10,7 @@
 //   node --no-warnings tools/export-datasets.mjs --from <export.json> --exported-at <ISO time of the workbook export>
 //   node tools/export-datasets.mjs --check        validates the committed snapshot without the source
 
+import { pathToFileURL } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { DATASETS_BY_ID, tabValues } from '../server/src/datasets.js';
 import { normalizeTab } from '../server/src/import/normalize.js';
@@ -37,7 +38,7 @@ export function atlasFromExport(values, { exportedAt, builtAt }) {
   return atlas;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const from = arg('--from');
   if (from) {
     const exportedAt = arg('--exported-at');

@@ -301,8 +301,8 @@ export function publicModel(registry = readRegistry(), opts = {}) {
     c.listings.push(r);
     c.categories.add('investment');
   }
-  // Reviewed company identities can describe an engineering partner network without inventing a robot, product
-  // or deployment. Read only the existing public Entities fields; provenance and notes remain private.
+  // An explicitly recorded engineering partner network can have a sourced company page without a product or case.
+  // Only public identity fields are projected; provenance and notes remain private.
   for (const e of entities.values()) {
     if (e.entity_type !== 'engineering_and_manufacturing_partner_network') continue;
     if (!/^org_[a-z0-9_]+$/.test(e.entity_id) || !e.canonical_name || !/^https:\/\//.test(e.reference_url ?? '') || !/^\d{4}-\d{2}-\d{2}$/.test(e.reviewed_at ?? '')) throw new Error('Reviewed company identity needs an organisation id, name, source and check date');
@@ -709,8 +709,8 @@ export function companyFacts(c) {
     out.push(['Component catalogue', `<a href="#components">${c.components.length} linked product${c.components.length === 1 ? '' : 's'}</a>${roles.length ? ` · roles as recorded: ${esc(roles.join('; '))}` : ''}`]);
   }
   if (c.orMaker?.models.length) out.push(['Other robot models', esc(c.orMaker.models.join('; '))]);
-  if (c.reviewedCompanyIdentity) out.push(['Company role as stated', `${esc(human(c.entity.entity_type))} · <a href="${esc(c.entity.reference_url)}">Company source ↗</a>`], ['Source checked', esc(c.entity.reviewed_at)]);
   if (nvidiaCompany(c)) out.push(...nvidiaKeyFacts());
+  if (c.reviewedCompanyIdentity) out.push(['Company role as stated', `${esc(human(c.entity.entity_type))} · <a href="${esc(c.entity.reference_url)}">Company source ↗</a>`], ['Source checked', esc(c.entity.reviewed_at)]);
   return out.filter(([, value]) => nz(value));
 }
 function companySummary(c) {

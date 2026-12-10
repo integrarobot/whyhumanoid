@@ -1,17 +1,17 @@
 {
  "note": "Public snapshot of the Software category (tools/export-software.mjs): every directory entry as published, with its editorial task and type classification and the reviewed resource profiles. Classifications are editorial readings of the catalogue descriptions, not primary-source verification. Profile sources are citations, not independent performance verification. A catalogue entry keeps its own type; a reviewed profile has its own. Free.",
- "snapshot": "2026-12-10T07:04:39.356Z",
- "directory_snapshot": "2026-12-10T07:04:39.356Z",
+ "snapshot": "2026-12-10T08:38:31.015Z",
+ "directory_snapshot": "2026-12-10T08:38:31.015Z",
  "reviewed_at": "2026-11-30",
  "counts": {
-  "memberships": 184,
-  "entries": 181,
-  "classified": 173,
+  "memberships": 185,
+  "entries": 182,
+  "classified": 174,
   "not_classified": 11,
-  "with_task": 139,
+  "with_task": 140,
   "without_task": 42,
   "type_unknown": 61,
-  "profiles": 45
+  "profiles": 46
  },
  "tasks": [
   {
@@ -42,7 +42,7 @@
    "id": "fleet-operations",
    "label": "Operate and inspect fleets",
    "definition": "Explicit fleet management, mission orchestration or fleet-data operations. OSMO workload orchestration is excluded from this task.",
-   "count": 10
+   "count": 11
   },
   {
    "id": "development",
@@ -54,7 +54,7 @@
    "id": "evaluation-safety",
    "label": "Evaluate behaviour",
    "definition": "Explicit benchmarks, evaluation tools and failure detection. Compliance-control research alone is not a safety certification.",
-   "count": 9
+   "count": 10
   }
  ],
  "types": [
@@ -85,7 +85,7 @@
   },
   {
    "id": "operations-platform",
-   "count": 11,
+   "count": 12,
    "label": "Operations platform"
   },
   {
@@ -123,7 +123,7 @@
   {
    "id": "provider-system",
    "label": "Provider-controlled system",
-   "count": 21
+   "count": 22
   },
   {
    "id": "source-code",
@@ -6373,6 +6373,43 @@
    "robots": [],
    "identity": "e183",
    "no_task": false
+  },
+  {
+   "key": "swe_b5a32a1d8b5e83f3",
+   "list": "software",
+   "name": "Robot Immune System (RIS) - Alias Robotics",
+   "url": "https://www.aliasrobotics.com/ris.php",
+   "description": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.",
+   "group": "Robotics research and industrial software",
+   "canonical": true,
+   "also_listed_as": [],
+   "other_names": [],
+   "other_descriptions": [],
+   "other_groups": [],
+   "classified": true,
+   "task_ids": [
+    "evaluation-safety",
+    "fleet-operations"
+   ],
+   "resource_type": "operations-platform",
+   "basis": {
+    "kind": "catalogue-description",
+    "excerpt": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.",
+    "reason": "Provider documentation identifies robot endpoint protection, not an action model or a deployment."
+   },
+   "classified_at": "2026-12-10",
+   "profile": "alias-robotics-ris",
+   "profile_type": "operations-platform",
+   "profile_task_ids": [
+    "evaluation-safety",
+    "fleet-operations"
+   ],
+   "access_tags": [
+    "provider-system"
+   ],
+   "robots": [],
+   "identity": "e184",
+   "no_task": false
   }
  ],
  "profiles": [
@@ -11128,6 +11165,115 @@
      "robot-learning",
      "data-collection",
      "evaluation-safety"
+    ]
+   }
+  },
+  {
+   "id": "alias-robotics-ris",
+   "name": "Robot Immune System (RIS) - Alias Robotics",
+   "provider": "Alias Robotics",
+   "version_scope": "Provider web documentation reviewed 2026-12-10; exact current product/controller versions not established",
+   "summary": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.",
+   "resource_type_label": "Robot endpoint protection platform",
+   "filter_type": "operations-platform",
+   "task_ids": [
+    "evaluation-safety",
+    "fleet-operations"
+   ],
+   "classification_source_ids": [
+    "official"
+   ],
+   "scope_relationship": "versioned-profile-of-catalogue-resource",
+   "access_tags": [
+    "provider-system"
+   ],
+   "facts": {
+    "purpose": [
+     {
+      "text": "Protect supported robot endpoints through hardening, firewalling, logging and other defence modules.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "best_for": [
+     {
+      "text": "Reviewing endpoint security requirements for an industrial robot installation and checking controller-specific support.",
+      "kind": "editorial-inference",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "text": "Confirm robot/controller version, operating system, installation privileges, integration and test requirements with the provider.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "availability": [
+     {
+      "text": "Provider lists supported industrial robot families and requests for quotations. Current order terms and support must be confirmed.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "license": [
+     {
+      "text": "The provider offers licence editions; exact current licence, price and update/support terms require a quotation. No open licence is inferred.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "text": "Provider documentation describes the endpoint-protection modules and compatibility list. Certification statements remain provider claims without a reviewed certificate here.",
+      "kind": "documented",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ],
+    "limitations": [
+     {
+      "text": "No reviewed source establishes support for a named humanoid configuration, an independent security audit or protection against every attack. Cybersecurity does not by itself certify functional safety.",
+      "kind": "not-verified",
+      "source_ids": [
+       "official"
+      ]
+     }
+    ]
+   },
+   "robot_relations": [],
+   "sources": [
+    {
+     "id": "official",
+     "url": "https://www.aliasrobotics.com/ris.php",
+     "title": "RIS official product documentation",
+     "accessed": "2026-12-10",
+     "locator": "Endpoint protection, compatibility, modules and licence editions"
+    }
+   ],
+   "enrichment_id": "swe_b5a32a1d8b5e83f3",
+   "reviewed_at": "2026-12-10",
+   "catalogue": {
+    "list": "software",
+    "name": "Robot Immune System (RIS) - Alias Robotics",
+    "url": "https://www.aliasrobotics.com/ris.php",
+    "description": "Robot endpoint protection platform: hardening, adaptive firewalling, logging and other protection modules installed in supported robots/components. Provider compatibility includes selected industrial robots and ROS; no named humanoid compatibility or deployment established.",
+    "group": "Robotics research and industrial software",
+    "resource_type": "operations-platform",
+    "task_ids": [
+     "evaluation-safety",
+     "fleet-operations"
     ]
    }
   },

@@ -134,6 +134,136 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "outcome": "pending_verification",
       "needs": "Mecka's official product page for a Software entry, and a company announcement or filing for the round"
+    },
+    {
+      "claim_id": "C01",
+      "item": "China >97% of H1 2026 humanoid shipments and AGIBOT about 8,400 units",
+      "needs": "Authenticate the SAG original, period and denominator. Do not mix it with the separately attributed Counterpoint H1 series.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C05",
+      "item": "2023 AI venture capital: EU USD8B, US USD68B and China USD15B",
+      "needs": "An original source and common investment methodology; keep broad AI and robotics funding apart.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C14",
+      "item": "German shares of precision-bearing and encoder capacity",
+      "needs": "Original source, year, geography, product universe and whether each figure measures capacity, output or sales.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C23",
+      "item": "NEURA 6,000 units in 2026 and 10,000 in 2027",
+      "needs": "A primary company statement identifying scope, period and targets versus realised output. Secondary Hurun coverage is retained as a lead.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C26",
+      "item": "AiMOGA 2,000 deliveries across more than 60 markets",
+      "needs": "A dated primary breakdown by product. Never transfer robot-dog or portfolio totals to Mornine.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C34",
+      "item": "More than 100,000 global humanoid shipments expected for all of 2026",
+      "needs": "An identifiable original forecast, publication date, scope and scenario.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C43",
+      "item": "Turing chip topology and IRON 1,500 tactile points",
+      "needs": "A version-specific specification distinguishing per-chip figures from whole-system totals.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C45",
+      "item": "USD165B humanoid actuator market",
+      "needs": "Original estimate, target year, scenario and market definition.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C47",
+      "item": "Visual or acoustic metrology as a demonstrated manufacturing-yield improvement",
+      "needs": "A named product or process, source protocol and measured outcome before any component or deployment record.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C48",
+      "item": "NEURA software licences, Aura/Omnisensor and TÜV PL e stack",
+      "needs": "Version-specific NEURA documentation and the actual certificate with its exact certified scope; no whole-robot inference.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C50",
+      "item": "BMW Figure cycle times of 84 seconds and 37 seconds",
+      "needs": "A dated technical source and the meaning, task, hardware version and denominator of each duration.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C51",
+      "item": "Figure 03 wiring changes eliminate thermal failure modes",
+      "needs": "Version-specific maker evidence; a shown design change is not proof that all failure modes disappeared.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "claim_id": "C59",
+      "item": "Machinery law universally requires intelligible robot speech, gestures and movement",
+      "needs": "Exact Annex III provisions and intended-use applicability; do not infer that every robot must speak.",
+      "input": "User-supplied Europe humanoids text and 13-page PDF; original attachment retained privately",
+      "found": "2026-12-10",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "outcome": "pending_verification",
+      "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
     }
   ],
   "runs": [
@@ -319,6 +449,14 @@
       "plan": "ops/weekly-update/plans/WP-20261209-integrarobot-persona.json",
       "file": "ops/weekly-update/runs/2026-12-09.json",
       "close": "WH-20261209-1704-maestro-persona-publicado"
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "source catalogue intake",
+      "subject": "Source-reviewed Europe/PDF additions, coordinated Moby identity correction and concurrent industrial supplier identities",
+      "result": "written",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "file": "ops/weekly-update/runs/2026-12-10-europe-humanoids.json"
     }
   ],
   "handoffs": [
@@ -1108,6 +1246,121 @@
         "status": "pending reviewed content PR, CI, Pages, scoped production import and public readbacks"
       },
       "next": "Publish both plans as one catalogue batch. Preserve original written plan; apply the source-precision plan afterward. Source editions identify announcements, not distributed email editions."
+    },
+    {
+      "plan_id": "WP-20261210-moby-model-url",
+      "plan": "ops/weekly-update/plans/WP-20261210-moby-model-url.json",
+      "editions": [
+        "source:2026-12-09:noble-moby-official-model-page",
+        "source:2026-12-10:ricoh-noble-confirmation"
+      ],
+      "status": "written",
+      "write_receipt": {
+        "plan_id": "WP-20261210-moby-model-url",
+        "plan_main": "d534061b5526d4c8f860fd974b95fa36b6d7799a",
+        "public_plan_sha256": "627be554515cbfcc72d041a956821fdd9363260d7a74c9e40cc464d82b6ae9d0",
+        "private_cells": 0,
+        "private_payload_sha256": null,
+        "cells_checked": 7,
+        "differences": 0,
+        "neighbor_cells_and_metadata_preserved": 217,
+        "native_modified_time": "2026-12-10T08:10:31.495Z",
+        "hyperlink_target_changed_only_for_model_Web": true,
+        "existing_notes_retained": true,
+        "no_credentials_permissions_or_authentication_identity_change": true,
+        "checked_at": "2026-12-10T08:11:19.945832+00:00"
+      },
+      "independent_readback": {
+        "by": "Codex, separate fresh complete native export after write",
+        "receipt": {
+          "plan_id": "WP-20261210-moby-model-url",
+          "public_plan_sha256": "627be554515cbfcc72d041a956821fdd9363260d7a74c9e40cc464d82b6ae9d0",
+          "private_payload_sha256": null,
+          "cells_checked": 7,
+          "differences": 0,
+          "neighbour_cells_checked": 57,
+          "unexpected_changes": 0,
+          "live_market_changes": {
+            "Humanoids": 1,
+            "Investment": 135
+          }
+        },
+        "all_native_tab_names_reconciled": 70
+      },
+      "publication": {
+        "status": "pending joint content publication and no-removal production import"
+      },
+      "next": "Use this export as baseline for the coordinated Europe lot. Preserve all prior written plans; do not apply the earlier ambiguous import comparison."
+    },
+    {
+      "plan_id": "WP-20261210-europe-humanoids",
+      "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
+      "editions": [
+        "source:2026-08-13:schaeffler-formed",
+        "source:2026-09-03:agibot-theme3",
+        "source:undated:alias-ris",
+        "source:undated:mornine-ce",
+        "source:2026-10-27:crunchbase-q3",
+        "source:2026-08-20:counterpoint-h1",
+        "source:undated:eurostat-ai",
+        "source:undated:eu-ai-timeline",
+        "source:2026-07-27:eu-machinery",
+        "source:undated:iea-magnets"
+      ],
+      "status": "written",
+      "rebased_from": {
+        "public_plan_sha256": "a9d12f76f7fe3e97e219c6840358dc1ef9f0d859247fd7a6ce5e689397d28194",
+        "reason": "Initial plan was never written. An unrelated authorised insertion occupied Components row 123; use vacant row 124 and preserve maxon HEJ 90."
+      },
+      "preparation": {
+        "operation": "Insert one blank Components row before 124; preserve empty separator before notes",
+        "checked_at": "2026-12-10T08:21:17.213723+00:00",
+        "cells_and_metadata_compared": 5745,
+        "differences": 0,
+        "old_rows_1_123_unchanged": true,
+        "old_rows_124_156_shifted_one_row": true,
+        "new_row_124_empty": true,
+        "native_modified_time": "2026-12-10T08:20:49.933Z"
+      },
+      "private_payload": {
+        "sha256": "3e86359c410116842aa8de0a4c0f34d71c4132139b0d9351426c23e2ca0806d7",
+        "channel": "Private writer payload outside Git"
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261210-europe-humanoids",
+        "cells_checked": 415,
+        "differences": 0,
+        "neighbor_cells_and_metadata_preserved": 1334,
+        "existing_formats_validation_chips_and_links_preserved": true,
+        "native_modified_time": "2026-12-10T08:38:31.015Z",
+        "checked_at_utc": "2026-12-10T08:40:18.824522+00:00",
+        "public_plan_sha256": "abaefed0ec595bc75dfa0965714329a54a4daaffc47507fc2301289878ec6d3e",
+        "private_payload_sha256": "3e86359c410116842aa8de0a4c0f34d71c4132139b0d9351426c23e2ca0806d7",
+        "native_visual_limit": "Hidden browser unavailable (trusted process exited). Native values, formats, dropdown options, links and table coverage checked; no Google-rendered visual review claimed. Public pages checked separately with headless Chromium.",
+        "no_credentials_sharing_or_authentication_identity_change": true,
+        "plan_main": "f1498685e24dbd5b84e6e97b5b1188e12f2d4547"
+      },
+      "independent_readback": {
+        "by": "Codex, separate fresh complete native export after write",
+        "receipt": {
+          "plan_id": "WP-20261210-europe-humanoids",
+          "public_plan_sha256": "abaefed0ec595bc75dfa0965714329a54a4daaffc47507fc2301289878ec6d3e",
+          "private_payload_sha256": "3e86359c410116842aa8de0a4c0f34d71c4132139b0d9351426c23e2ca0806d7",
+          "cells_checked": 415,
+          "differences": 0,
+          "neighbour_cells_checked": 57,
+          "unexpected_changes": 0,
+          "live_market_changes": {
+            "Humanoids": 1,
+            "Investment": 198
+          }
+        },
+        "all_native_tab_names_reconciled": 70
+      },
+      "publication": {
+        "status": "pending reviewed joint content PR, CI, Pages, scoped production imports and live web/API/MCP readbacks"
+      },
+      "next": "Publish the joint source-backed catalogue batch; preserve the historical component absent from the master and all existing IDs. Unsupported inputs remain in known_pending."
     }
   ]
 }

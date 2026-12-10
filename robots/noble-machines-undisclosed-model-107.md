@@ -34,7 +34,7 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 - **Listing**: Private
 - **Valuation**: Not verified
 - **Rounds**: New investment announced 2026-12-09; round size, stage and valuation not disclosed
-- **Investors**: UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)
+- **Investors**: UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)
 - **Careers**: https://www.noblemachines.ai/company#jobs
 
 [Company profile](https://whyhumanoid.com/companies/noble-machines/)
@@ -52,6 +52,7 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 - <https://www.noblemachines.ai/>
 - <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
 - <https://news.panasonic.com/global/press/en261209-2>
+- <https://www.ricoh.com/release/2026/1210_1>
 
 ## Per-attribute verification
 

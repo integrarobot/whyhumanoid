@@ -1,6 +1,6 @@
 {
  "note": "Documented relations between a Components product and a catalogue robot (documented_use), or a robot and a technology without a named part (mechanism_only), as the cited sources state them. A relation covers what its sources show and nothing more: a robot version or subsystem the sources do not state is null.",
- "snapshot": "2026-11-30T11:19:41Z",
+ "snapshot": "2026-12-10T08:38:31.015Z",
  "vocabulary": {
   "evidence_status": [
    {
@@ -146,15 +146,6 @@
    "limitations": "Factory Reachy 2 as documented in its hardware guide; exact hardware revision is not specified. Earlier Reachy versions are not covered.",
    "robot_path": "/humanoids/pollen-reachy-2-67/",
    "component_path": "/components/cmp-act-005/"
-  }
- ],
- "additions": [
-  {
-   "ids": [
-    "CRR-002",
-    "CRR-003"
-   ],
-   "exported_at": "2026-12-01T16:02:24.595Z"
   }
  ]
 }

@@ -425,6 +425,141 @@
     "note": "Checked against the public original by Codex as independent source reader, through its own readback of the full article body and metadata (not a complete HTML or PDF capture; a direct download was refused). All eight findings checked; a retained local excerpt file covers two of the phrases.",
     "checked_on": "2026-12-09"
    }
+  },
+  {
+   "id": "RPT-017",
+   "page_id": "rpt_crunchbase_robotics_funding_q3_2026",
+   "slug": "crunchbase-robotics-funding-q3-2026",
+   "title": "Robotics startup funding: Q3 2026 and year-to-date country totals",
+   "short": "Crunchbase / Robotics funding",
+   "publisher": "Crunchbase News / Gene Teare",
+   "authors": null,
+   "published": "2026-10-27",
+   "published_note": "Source publication date is unknown where null; review date is not a publication date.",
+   "format": "Public web publication",
+   "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+   "host_note": null,
+   "access": "public",
+   "scope": "Q3 2026 robotics funding and 2026 year-to-date country totals reported on 27 October; exact cut-off of the country totals is not specified. Crunchbase analysis excludes defence-related companies. Not a humanoid-only series.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-10"
+   }
+  },
+  {
+   "id": "RPT-018",
+   "page_id": "rpt_counterpoint_humanoid_shipments_h1_2026",
+   "slug": "counterpoint-humanoid-shipments-h1-2026",
+   "title": "Global humanoid robot shipments in H1 2026",
+   "short": "Counterpoint / H1 2026 shipments",
+   "publisher": "Counterpoint Research",
+   "authors": null,
+   "published": "2026-08-20",
+   "published_note": "Source publication date is unknown where null; review date is not a publication date.",
+   "format": "Public web publication",
+   "url": "https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026",
+   "host_note": null,
+   "access": "public",
+   "scope": "Market-tracker estimates for H1 2026 and a dated full-year forecast. Methodology and the definition of shipments should remain attached to this series; not an installation audit.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-10"
+   }
+  },
+  {
+   "id": "RPT-019",
+   "page_id": "rpt_eurostat_enterprise_ai_use_2025",
+   "slug": "eurostat-enterprise-ai-use-2025",
+   "title": "Use of AI technologies in EU enterprises, 2025",
+   "short": "Eurostat / Enterprise AI use",
+   "publisher": "Eurostat",
+   "authors": null,
+   "published": null,
+   "published_note": "Source publication date is unknown where null; review date is not a publication date.",
+   "format": "Public web publication",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+   "host_note": null,
+   "access": "public",
+   "scope": "Official enterprise ICT statistics, reference year 2025. In-scope enterprises have at least ten persons employed; this is broad AI adoption, not robot adoption.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-10"
+   }
+  },
+  {
+   "id": "RPT-020",
+   "page_id": "rpt_eu_ai_act_implementation_timeline",
+   "slug": "eu-ai-act-implementation-timeline",
+   "title": "AI Act implementation timeline, current EU service-desk guidance",
+   "short": "European Commission / AI timeline",
+   "publisher": "European Commission / AI Act Service Desk",
+   "authors": null,
+   "published": null,
+   "published_note": "Source publication date is unknown where null; review date is not a publication date.",
+   "format": "Public web publication",
+   "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+   "host_note": null,
+   "access": "public",
+   "scope": "Current official implementation timeline reviewed 2026-12-10, taking account of Digital Omnibus on AI. A timeline summary, not a robot-specific compliance opinion.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-10"
+   }
+  },
+  {
+   "id": "RPT-021",
+   "page_id": "rpt_eu_machinery_regulation_2023_1230",
+   "slug": "eu-machinery-regulation-2023-1230",
+   "title": "Machinery Regulation (EU) 2023/1230: application and self-evolving safety functions",
+   "short": "European Union / Machinery Regulation",
+   "publisher": "European Union",
+   "authors": null,
+   "published": "2026-07-27",
+   "published_note": "Source publication date is unknown where null; review date is not a publication date.",
+   "format": "Public web publication",
+   "url": "https://eur-lex.europa.eu/eli/reg/2023/1230/en",
+   "host_note": null,
+   "access": "public",
+   "scope": "Consolidated regulation, version 27 July 2026; selected provisions reviewed through EUR-Lex. This is legal-source context, not a certificate or site assessment.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-10"
+   }
   }
  ],
  "findings": [
@@ -5354,6 +5489,344 @@
     "page": null
    },
    "scope": "Humanoid robots shipped worldwide, as tracked by Counterpoint"
+  },
+  {
+   "id": "crunchbase-2026-ytd-china",
+   "report": "RPT-017",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "Crunchbase reported US$13.2bn of robotics startup funding for China in its 27 October 2026 article. These are year-to-date country totals; the exact country-series cut-off is not specified.",
+   "attribution": "Crunchbase News / Gene Teare",
+   "locator": "China and the US lead",
+   "geography": "China",
+   "scope": "Robotics broadly; 2026 year-to-date country totals reported 27 October",
+   "limits": "Excludes defence-related companies. Not a humanoid-only series or a measure of productive robot adoption.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "2026 year-to-date robotics startup funding reported 27 October: China US$13.2bn; United States US$12.1bn; Germany US$1.7bn. Exact country-series cut-off not specified. Global Q3 funding US$9.9bn. Q1-Q3 funding up about 185% year on year."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "$13.2 billion",
+    "page": null
+   },
+   "value": 13200000000.0,
+   "unit": "USD"
+  },
+  {
+   "id": "crunchbase-2026-ytd-us",
+   "report": "RPT-017",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "Crunchbase reported US$12.1bn of robotics startup funding for United States in its 27 October 2026 article. These are year-to-date country totals; the exact country-series cut-off is not specified.",
+   "attribution": "Crunchbase News / Gene Teare",
+   "locator": "China and the US lead",
+   "geography": "United States",
+   "scope": "Robotics broadly; 2026 year-to-date country totals reported 27 October",
+   "limits": "Excludes defence-related companies. Not a humanoid-only series or a measure of productive robot adoption.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "2026 year-to-date robotics startup funding reported 27 October: China US$13.2bn; United States US$12.1bn; Germany US$1.7bn. Exact country-series cut-off not specified. Global Q3 funding US$9.9bn. Q1-Q3 funding up about 185% year on year."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "$12.1 billion",
+    "page": null
+   },
+   "value": 12100000000.0,
+   "unit": "USD"
+  },
+  {
+   "id": "crunchbase-2026-ytd-germany",
+   "report": "RPT-017",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "Crunchbase reported US$1.7bn of robotics startup funding for Germany in its 27 October 2026 article. These are year-to-date country totals; the exact country-series cut-off is not specified.",
+   "attribution": "Crunchbase News / Gene Teare",
+   "locator": "China and the US lead",
+   "geography": "Germany",
+   "scope": "Robotics broadly; 2026 year-to-date country totals reported 27 October",
+   "limits": "Excludes defence-related companies. Not a humanoid-only series or a measure of productive robot adoption.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "2026 year-to-date robotics startup funding reported 27 October: China US$13.2bn; United States US$12.1bn; Germany US$1.7bn. Exact country-series cut-off not specified. Global Q3 funding US$9.9bn. Q1-Q3 funding up about 185% year on year."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "$1.7 billion",
+    "page": null
+   },
+   "value": 1700000000.0,
+   "unit": "USD"
+  },
+  {
+   "id": "crunchbase-2026-q3-global",
+   "report": "RPT-017",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "estimate",
+   "statement": "Crunchbase reports US$9.9bn in global robotics startup funding in Q3 2026.",
+   "attribution": "Crunchbase News / Gene Teare",
+   "locator": "Opening funding paragraph",
+   "geography": "Global",
+   "scope": "Q3 2026; broad robotics startups, excluding defence-related companies",
+   "limits": "Do not combine a quarterly flow with year-to-date country totals as if the periods matched.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "2026 year-to-date robotics startup funding reported 27 October: China US$13.2bn; United States US$12.1bn; Germany US$1.7bn. Exact country-series cut-off not specified. Global Q3 funding US$9.9bn. Q1-Q3 funding up about 185% year on year."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "$9.9 billion in Q3",
+    "page": null
+   },
+   "value": 9900000000.0,
+   "unit": "USD"
+  },
+  {
+   "id": "crunchbase-2026-nine-month-growth",
+   "report": "RPT-017",
+   "theme": "investment",
+   "metric": "funding_flow",
+   "kind": "qualitative",
+   "statement": "Crunchbase reports about 185% year-on-year growth in robotics startup funding over Q1-Q3 2026.",
+   "attribution": "Crunchbase News / Gene Teare",
+   "locator": "Paragraph before China and the US lead",
+   "geography": "Global",
+   "scope": "Nine-month year-on-year funding growth, not funding level or humanoid growth",
+   "limits": "Separate period and denominator from the country totals.",
+   "cell": {
+    "column": "Investment / funding",
+    "excerpt": "2026 year-to-date robotics startup funding reported 27 October: China US$13.2bn; United States US$12.1bn; Germany US$1.7bn. Exact country-series cut-off not specified. Global Q3 funding US$9.9bn. Q1-Q3 funding up about 185% year on year."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "185% year over year",
+    "page": null
+   }
+  },
+  {
+   "id": "counterpoint-h1-2026-global",
+   "report": "RPT-018",
+   "theme": "market",
+   "metric": "shipments_period",
+   "kind": "estimate",
+   "statement": "Counterpoint estimates more than 22,000 humanoid robot shipments worldwide in H1 2026.",
+   "attribution": "Counterpoint Research",
+   "locator": "Opening dateline and market estimate",
+   "geography": "Global",
+   "scope": "Worldwide H1 2026 humanoid shipments in the Counterpoint tracker",
+   "limits": "Tracker estimate; shipments are not installations or productive robot-hours.",
+   "cell": {
+    "column": "Humanoid unit sales / shipments forecast",
+    "excerpt": "H1 2026 worldwide humanoid robot shipments exceeded 22,000 units. The August note projected more than 50,000 worldwide shipments for full-year 2026."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "topped 22,000 units",
+    "page": null
+   },
+   "value": 22000,
+   "unit": "units",
+   "qualifier": "more than"
+  },
+  {
+   "id": "counterpoint-h1-2026-agibot-units",
+   "report": "RPT-018",
+   "theme": "investment",
+   "metric": "shipments_period",
+   "kind": "estimate",
+   "statement": "Counterpoint estimates about 9,700 AGIBOT humanoid shipments in H1 2026.",
+   "attribution": "Counterpoint Research",
+   "locator": "AGIBOT vendor paragraph",
+   "geography": "Global",
+   "scope": "AGIBOT H1 2026 shipments in the Counterpoint tracker",
+   "limits": "Retain separately from the SAG and IDC estimates; product coverage may differ.",
+   "cell": {
+    "column": "Key companies highlighted",
+    "excerpt": "AGIBOT: approximately 9,700 H1 shipments and more than 43% of worldwide tracked shipments."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "around 9,700 units",
+    "page": null
+   },
+   "value": 9700,
+   "unit": "units",
+   "qualifier": "approximately"
+  },
+  {
+   "id": "counterpoint-h1-2026-agibot-share",
+   "report": "RPT-018",
+   "theme": "investment",
+   "metric": "vendor_shipment_share",
+   "kind": "estimate",
+   "statement": "Counterpoint estimates AGIBOT held more than 43% of tracked worldwide humanoid shipments in H1 2026.",
+   "attribution": "Counterpoint Research",
+   "locator": "AGIBOT vendor paragraph",
+   "geography": "Global",
+   "scope": "Worldwide H1 2026 humanoid shipments tracked by Counterpoint",
+   "limits": "A shipment share, not share of active robots or task performance.",
+   "cell": {
+    "column": "Key companies highlighted",
+    "excerpt": "AGIBOT: approximately 9,700 H1 shipments and more than 43% of worldwide tracked shipments."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "over 43%",
+    "page": null
+   },
+   "value": 43,
+   "unit": "%",
+   "qualifier": "more than",
+   "denominator": "Worldwide H1 2026 humanoid robot shipments in the Counterpoint tracker"
+  },
+  {
+   "id": "counterpoint-august-2026-year-forecast",
+   "report": "RPT-018",
+   "theme": "market",
+   "metric": "shipments_annual",
+   "kind": "forecast",
+   "statement": "In August 2026, Counterpoint projected more than 50,000 worldwide humanoid shipments for the full year.",
+   "attribution": "Counterpoint Research",
+   "locator": "Full-year outlook",
+   "geography": "Global",
+   "scope": "Dated August 2026 forecast for calendar 2026",
+   "limits": "Historical forecast, not an observed annual result or an update of the later Q3 note.",
+   "cell": {
+    "column": "Humanoid unit sales / shipments forecast",
+    "excerpt": "H1 2026 worldwide humanoid robot shipments exceeded 22,000 units. The August note projected more than 50,000 worldwide shipments for full-year 2026."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "exceed 50,000 units in 2026",
+    "page": null
+   },
+   "value": 50000,
+   "unit": "units",
+   "qualifier": "more than",
+   "target_year": 2026
+  },
+  {
+   "id": "eurostat-eu-enterprise-ai-2025",
+   "report": "RPT-019",
+   "theme": "adoption",
+   "metric": "survey_stage",
+   "kind": "observed",
+   "statement": "Eurostat reports that 19.95% of in-scope EU enterprises used at least one of the specified AI technologies in 2025.",
+   "attribution": "Eurostat",
+   "locator": "Use of artificial intelligence technologies, 2025",
+   "geography": "European Union",
+   "scope": "Enterprise ICT survey, reference year 2025",
+   "limits": "Broad AI adoption, not humanoid use or the readiness of any particular factory.",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "In 2025, 19.95% of in-scope EU enterprises used at least one of the specified AI technologies (approximately 20%)."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "19.95%",
+    "page": null
+   },
+   "value": 19.95,
+   "unit": "%",
+   "denominator": "In-scope EU enterprises with at least ten persons employed",
+   "reference_year": 2025
+  },
+  {
+   "id": "eu-ai-act-annex-iii-date",
+   "report": "RPT-020",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The current European Commission service-desk timeline gives 2 December 2027 for Annex III high-risk AI systems.",
+   "attribution": "European Commission / AI Act Service Desk",
+   "locator": "Timeline item 7",
+   "geography": "European Union",
+   "scope": "Annex III high-risk use cases; current official timeline reviewed 2026-12-10",
+   "limits": "A source summary, not a robot-specific classification. Apply the current law and intended-purpose conditions.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "The official timeline distinguishes 2 December 2027 for Annex III high-risk systems and 2 August 2028 for high-risk AI embedded in regulated products covered by Annex I."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "02 Dec 2027",
+    "page": null
+   },
+   "constraint": "safety_regulation"
+  },
+  {
+   "id": "eu-ai-act-annex-i-date",
+   "report": "RPT-020",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The current European Commission service-desk timeline gives 2 August 2028 for high-risk AI embedded in regulated products covered by Annex I.",
+   "attribution": "European Commission / AI Act Service Desk",
+   "locator": "Timeline item 8",
+   "geography": "European Union",
+   "scope": "High-risk AI embedded in Annex I regulated products",
+   "limits": "Not a universal date for every AI feature or humanoid; the timeline takes account of the AI Omnibus amendment.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "The official timeline distinguishes 2 December 2027 for Annex III high-risk systems and 2 August 2028 for high-risk AI embedded in regulated products covered by Annex I."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "02 Aug 2028",
+    "page": null
+   },
+   "constraint": "safety_regulation"
+  },
+  {
+   "id": "eu-machinery-application-date",
+   "report": "RPT-021",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The Machinery Regulation generally applies from 20 January 2027 under Article 54.",
+   "attribution": "European Union",
+   "locator": "Consolidated text, Article 54",
+   "geography": "European Union",
+   "scope": "Regulation (EU) 2023/1230, consolidated version 27 July 2026",
+   "limits": "Selected provision reviewed through EUR-Lex indexing; no conformity assessment or legal opinion on a particular robot is established.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "The Machinery Regulation generally applies from 20 January 2027 (Article 54). Article 25 and Annex I Part A distinguish conformity-assessment categories for specified self-evolving machine-learning safety components and related machinery."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "20 January 2027",
+    "page": null
+   },
+   "constraint": "safety_regulation"
+  },
+  {
+   "id": "eu-machinery-self-evolving-safety",
+   "report": "RPT-021",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The regulation distinguishes conformity-assessment categories for specified self-evolving machine-learning safety components and related machinery.",
+   "attribution": "European Union",
+   "locator": "Consolidated text, Annex I Part A points 5-6 and Article 25",
+   "geography": "European Union",
+   "scope": "Specified safety-function categories, not every robot that uses machine learning",
+   "limits": "Not independent certification of a complete robot or installation. Technical and legal applicability requires the exact intended use and configuration.",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "The Machinery Regulation generally applies from 20 January 2027 (Article 54). Article 25 and Annex I Part A distinguish conformity-assessment categories for specified self-evolving machine-learning safety components and related machinery."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "self-evolving behaviour",
+    "page": null
+   },
+   "constraint": "safety_regulation"
   }
  ]
 }

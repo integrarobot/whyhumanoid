@@ -9,6 +9,7 @@
 //   node --no-warnings tools/export-components.mjs --from <export.json> --exported-at <ISO time of the workbook export>
 //   node tools/export-components.mjs --check
 
+import { pathToFileURL } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { DATASETS_BY_ID, tabValues } from '../server/src/datasets.js';
@@ -102,7 +103,7 @@ export function addToCoverage(current, values, ids, { exportedAt }) {
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (arg('--from') && arg('--add-ids')) {
     const exportedAt = arg('--exported-at');
     if (!exportedAt || Number.isNaN(Date.parse(exportedAt))) { console.error('--exported-at <ISO time of the workbook export> is required'); process.exit(2); }

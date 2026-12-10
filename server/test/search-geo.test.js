@@ -32,6 +32,28 @@ function workbook() {
   values[d.tab] = [d.headers, ...[1, 2, 3].map((i) => d.headers.map((f) => DEP(i)[f] ?? `fx_${f}_${i}`))];
   return values;
 }
+// Set comparisons must include every page: the real Reports atlas can exceed the 20-result page size.
+// Ranking may legitimately differ between query spellings; geographic membership must not.
+async function allSearch(ctx, qs, options = {}) {
+  const params = new URLSearchParams(qs);
+  params.set('page', '1');
+  const response = await ctx.call('GET', `/v1/search?${params}`, options);
+  assert.equal(response.status, 200);
+  const first = await response.json();
+  const results = [...first.results];
+  for (let page = 2; page <= first.pages; page += 1) {
+    params.set('page', String(page));
+    const response = await ctx.call('GET', `/v1/search?${params}`, options);
+    assert.equal(response.status, 200);
+    const next = await response.json();
+    assert.equal(next.page, page);
+    assert.equal(next.total, first.total);
+    results.push(...next.results);
+  }
+  assert.equal(results.length, first.total);
+  assert.equal(new Set(results.map(r => `${r.category}:${r.id}`)).size, first.total);
+  return { ...first, results };
+}
 async function subscriber(ctx) {
   const { session, accountId } = await signIn(ctx);
   await upsertStripeEntitlement(ctx.db, { accountId, subscriptionId: 'sub_geo', status: 'active', currentPeriodEnd: T0 + 365 * 86400, cancelAtPeriodEnd: false, eventCreated: T0, now: T0 });
@@ -60,7 +82,7 @@ test('the convention covers every vocabulary country and service territory; alia
 
 test('Europe in every alias finds the same recorded identities; prose, URLs and customers never make a row European', async () => {
   const ctx = await setup({ workbook: workbook() });
-  const get = async (q, token) => (await ctx.call('GET', `/v1/search?q=${encodeURIComponent(q)}`, { token })).json();
+  const get = (q, token) => allSearch(ctx, `q=${encodeURIComponent(q)}`, { token });
   const base = await get('europe');
   for (const q of ['Europa', 'European', 'europeo', 'europea', 'europeos', 'europeas']) assert.deepEqual(ids(await get(q)), ids(base), q);
   // Germany, UK, Norway, Switzerland, Spain and the USA / UK row; not the US or Chinese rows whose prose says Europe.
@@ -86,7 +108,7 @@ test('Europe in every alias finds the same recorded identities; prose, URLs and 
 
 test('the European Union is not geographic Europe; other regions and multiword aliases', async () => {
   const ctx = await setup({ workbook: workbook() });
-  const get = async (q) => (await ctx.call('GET', `/v1/search?q=${encodeURIComponent(q)}`)).json();
+  const get = q => allSearch(ctx, `q=${encodeURIComponent(q)}`);
   const eu = await get('European Union');
   assert.deepEqual(robots(eu), ['Geo Robot 1', 'Geo Robot 5'], 'the UK, Norway, Switzerland and USA / UK are out of the EU');
   for (const q of ['UE', 'Unión Europea', 'EU']) assert.deepEqual(ids(await get(q)), ids(eu), q);
@@ -103,15 +125,16 @@ test('the European Union is not geographic Europe; other regions and multiword a
 test('compound searches are AND; country searches still work in both languages; filters and pages hold', async () => {
   const ctx = await setup({ workbook: workbook() });
   const get = async (qs) => (await ctx.call('GET', `/v1/search?${qs}`)).json();
-  const europe = new Set(ids(await get('q=europe')));
-  const hum = await get(`q=${encodeURIComponent('humanoides europeos')}`);
+  const getAll = qs => allSearch(ctx, qs);
+  const europe = new Set(ids(await getAll('q=europe')));
+  const hum = await getAll(`q=${encodeURIComponent('humanoides europeos')}`);
   assert.ok(hum.total > 0 && ids(hum).every((x) => europe.has(x)), 'humanoides europeos is a subset of Europe');
   assert.ok(robots(hum).length === 6);
-  const log = await get('q=logistics+Europe');
+  const log = await getAll('q=logistics+Europe');
   assert.deepEqual(log.results.map((r) => r.title.split(' · ')[0]).filter((t) => t.startsWith('Geocorp')).sort(), ['Geocorp 1', 'Geocorp 2']);
   assert.ok(ids(log).every((x) => europe.has(x)));
   // Old country searches: English and Spanish names find the same rows as before (text and tags).
-  assert.deepEqual(ids(await get('q=germany')), ids(await get('q=alemania')));
+  assert.deepEqual(ids(await getAll('q=germany')), ids(await getAll('q=alemania')));
   assert.ok(robots(await get('q=germany')).includes('Geo Robot 1'));
   assert.ok(robots(await get('q=espa%C3%B1a')).includes('Geo Robot 5'));
   // Category and tag filters combine with the region.
@@ -127,23 +150,34 @@ test('compound searches are AND; country searches still work in both languages; 
 
 test('public and subscriber scopes stay apart: no paid value in a geographic result; MCP returns the same', async () => {
   const ctx = await setup({ workbook: workbook() });
-  const pub = await (await ctx.call('GET', '/v1/search?q=europe')).json();
+  const pub = await allSearch(ctx, 'q=europe');
   assert.equal(pub.scope, 'preview');
   // Paid values never appear: the task description and sites as text, the evidence level as a whole value or field
   // (a substring test for "E2" would also match random generated identifiers).
   assert.doesNotMatch(JSON.stringify(pub), /Europe expansion planned|Site 1|Site 2/);
   assert.doesNotMatch(JSON.stringify(pub), /"E2"|"evidence_level"/);
   const session = await subscriber(ctx);
-  const full = await (await ctx.call('GET', '/v1/search?q=europe', { token: session })).json();
+  const full = await allSearch(ctx, 'q=europe', { token: session });
   assert.equal(full.scope, 'full');
   assert.deepEqual(ids(full, 'humanoids'), ids(pub, 'humanoids'));
   assert.ok(!full.results.some((r) => r.title.startsWith('Geocorp 3')), 'the subscriber scope does not read prose either');
   const fetchImpl = async (url, init = {}) => ctx.call(init.method ?? 'GET', new URL(url).pathname, { body: init.body, headers: Object.fromEntries(new Headers(init.headers).entries()) });
   const client = new Client({ name: 'geo-test', version: '1.0.0' });
   await client.connect(new StreamableHTTPClientTransport(new URL('https://api.test/mcp'), { fetch: fetchImpl }));
-  const mcp = JSON.parse((await client.callTool({ name: 'search_catalogue', arguments: { query: 'Europa' } })).content[0].text);
-  assert.equal(mcp.total, pub.total);
-  assert.deepEqual(ids(mcp), ids(pub));
+  try {
+    const first = JSON.parse((await client.callTool({ name: 'search_catalogue', arguments: { query: 'Europa', page: 1 } })).content[0].text);
+    const results = [...first.results];
+    assert.ok(first.pages <= 50, 'fixture stays within the MCP pagination bound');
+    for (let page = 2; page <= first.pages; page += 1) {
+      const next = JSON.parse((await client.callTool({ name: 'search_catalogue', arguments: { query: 'Europa', page } })).content[0].text);
+      assert.equal(next.page, page);
+      assert.equal(next.total, first.total);
+      results.push(...next.results);
+    }
+    assert.equal(first.total, pub.total);
+    assert.equal(results.length, first.total);
+    assert.deepEqual(ids({ results }), ids(pub));
+  } finally { await client.close(); }
 });
 
 test('Reports: a finding matches by its geography field; Global matches no region', async () => {

@@ -115,18 +115,24 @@
      "CMP-ACT-007"
     ],
     "exported_at": "2026-12-10T08:13:00Z"
+   },
+   {
+    "ids": [
+     "CMP-RED-006"
+    ],
+    "exported_at": "2026-12-10T08:38:31.015Z"
    }
   ]
  },
  "counts": {
-  "products": 123,
+  "products": 124,
   "software": 1,
-  "references": 238,
+  "references": 239,
   "by_class": {
    "commercial": 108,
    "early_access": 1,
    "discontinued": 1,
-   "research": 13
+   "research": 14
   },
   "by_principle": {
    "optical_camera": 10,
@@ -136,7 +142,7 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 103,
+   "not_applicable": 104,
    "unclassified": 1
   },
   "by_family": {
@@ -218,13 +224,14 @@
    "Polycarbonate resin family": 1,
    "Titanium alloy": 1,
    "Electrical steel": 1,
-   "PEEK bearing material": 1
+   "PEEK bearing material": 1,
+   "Formed strain-wave reducer family": 1
   },
   "by_component_class": {
    "tactile_sensor": 19,
    "tactile_hand": 1,
    "actuator": 7,
-   "reducer": 5,
+   "reducer": 6,
    "motion_controller": 3,
    "dexterous_hand": 8,
    "gripper": 7,
@@ -242,7 +249,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 104
+   "checked": 105
   },
   "notes_rows": 24
  },
@@ -370,7 +377,8 @@
    "CMP-MAT-007",
    "CMP-MAT-008",
    "CMP-MAT-009",
-   "CMP-ACT-007"
+   "CMP-ACT-007",
+   "CMP-RED-006"
   ],
   "software": [
    "CMP-TAC-008"

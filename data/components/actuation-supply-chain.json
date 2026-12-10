@@ -1,6 +1,6 @@
 {
  "version": 1,
- "exported_at": "2026-12-08T19:55:22.000Z",
+ "exported_at": "2026-12-10T08:38:31.015Z",
  "branches": [
   {
    "branch_id": "asc_b_pm_motor",
@@ -600,6 +600,62 @@
    "limitations": "Maker statements, not independent tests. A measuring system does not establish the accuracy of any catalogued product.",
    "open_questions": [],
    "status": "published"
+  },
+  {
+   "node_id": "asc_n_schaeffler_formed_reducer",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 10,
+   "node_type": "component_reference",
+   "name": "Schaeffler formed strain-wave gearbox",
+   "function": "Transmit rotary motion with compact strain-wave reduction.",
+   "component_ids": [
+    "CMP-RED-006"
+   ],
+   "organisation": "Schaeffler",
+   "architecture_scope": "Announced formed strain-wave reducer family for humanoid joints; not a universal robot architecture.",
+   "sources": [
+    {
+     "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+     "publisher": "Schaeffler",
+     "locator": "Announcement and innovative forming technology",
+     "source_date": "2026-08-13"
+    }
+   ],
+   "checked_at": "2026-12-10",
+   "limitations": "Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions.",
+   "open_questions": [
+    "Which SKU, rated torque, ratio and delivery terms apply to the intended joint?"
+   ],
+   "status": "published"
+  },
+  {
+   "node_id": "asc_n_schaeffler_gear_forming",
+   "branch_ids": [
+    "asc_b_geared_transmission"
+   ],
+   "display_order": 11,
+   "node_type": "process",
+   "name": "Forming of strain-wave gearbox parts",
+   "function": "Form key precision gear components using high pressing forces instead of removing material.",
+   "component_ids": [],
+   "organisation": "Schaeffler",
+   "architecture_scope": "Manufacturer-described forming route for its announced humanoid strain-wave gearbox family.",
+   "sources": [
+    {
+     "url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+     "publisher": "Schaeffler",
+     "locator": "Announcement and innovative forming technology",
+     "source_date": "2026-08-13"
+    }
+   ],
+   "checked_at": "2026-12-10",
+   "limitations": "No process equipment supplier or production yield established. The claimed cost/material reductions concern the manufacturing process, not the complete robot.",
+   "open_questions": [
+    "Which production equipment, tooling and acceptance tests support the selected part?"
+   ],
+   "status": "published"
   }
  ],
  "relations": [
@@ -954,6 +1010,22 @@
    "checked_at": "2026-12-08",
    "limitations": "Maker statement, not an independent test.",
    "status": "published"
+  },
+  {
+   "relation_id": "asc_r_schaeffler_formed_process",
+   "from_node_id": "asc_n_schaeffler_formed_reducer",
+   "to_node_id": "asc_n_schaeffler_gear_forming",
+   "relation_type": "made_by_process",
+   "evidence_status": "documented_relationship",
+   "claim": "Schaeffler describes forming as the manufacturing route for key components of this strain-wave gearbox family.",
+   "scope": "Announced product family; not a supplier link for any named humanoid.",
+   "source_url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
+   "source_publisher": "Schaeffler",
+   "source_locator": "Innovative forming technology for strain wave gearboxes",
+   "source_date": "2026-08-13",
+   "checked_at": "2026-12-10",
+   "limitations": "The source establishes the process relationship and the 2027 plan, not completed mass manufacturing or independently audited savings.",
+   "status": "published"
   }
  ],
  "metrics": [
@@ -979,17 +1051,17 @@
  ],
  "counts": {
   "branches": 2,
-  "nodes": 21,
+  "nodes": 23,
   "nodes_by_type": {
-   "component_reference": 3,
+   "component_reference": 4,
    "material_family": 4,
    "part_family": 4,
-   "process": 7,
+   "process": 8,
    "equipment": 3
   },
-  "relations": 22,
+  "relations": 23,
   "relations_by_evidence": {
-   "documented_relationship": 3,
+   "documented_relationship": 4,
    "general_dependency": 16,
    "hypothesis": 3
   },

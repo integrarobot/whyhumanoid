@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Actuation supply chain: motor and gear routes, from product to process · Why Humanoid?</title>
-<meta name="description" content="Actuation supply chain pilot: 2 illustrative branches, permanent-magnet motor and geared transmission, with 21 sourced nodes from catalogue products to materials, processes and equipment. Documented, general and not established links are kept apart.">
+<meta name="description" content="Actuation supply chain pilot: 2 illustrative branches, permanent-magnet motor and geared transmission, with 23 sourced nodes from catalogue products to materials, processes and equipment. Documented, general and not established links are kept apart.">
 <link rel="canonical" href="https://whyhumanoid.com/components/actuation-supply-chain/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/components/actuation-supply-chain/">
 <meta property="og:title" content="Actuation supply chain: motor and gear routes, from product to process · Why Humanoid?">
-<meta property="og:description" content="Actuation supply chain pilot: 2 illustrative branches, permanent-magnet motor and geared transmission, with 21 sourced nodes from catalogue products to materials, processes and equipment. Documented, general and not established links are kept apart.">
+<meta property="og:description" content="Actuation supply chain pilot: 2 illustrative branches, permanent-magnet motor and geared transmission, with 23 sourced nodes from catalogue products to materials, processes and equipment. Documented, general and not established links are kept apart.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -54,7 +54,7 @@
 </header>
 <section class="asc-legend" id="asc-evidence" aria-labelledby="asc-evidence-h">
 <h2 id="asc-evidence-h">How to read it</h2>
-<ul><li><span class="asc-ev asc-ev-doc"><span class="asc-ev-mark" aria-hidden="true"></span>Documented relationship</span> <span>The source explicitly supports the parties and the relationship within the stated scope.</span> <b class="asc-n">3</b></li><li><span class="asc-ev asc-ev-gen"><span class="asc-ev-mark" aria-hidden="true"></span>General technical dependency</span> <span>Explains a family or architecture, not a product&#39;s bill of materials or commercial supplier.</span> <b class="asc-n">16</b></li><li><span class="asc-ev asc-ev-hyp"><span class="asc-ev-mark" aria-hidden="true"></span>Not established</span> <span>A hypothesis or open link. Not a supply relationship.</span> <b class="asc-n">3</b></li></ul>
+<ul><li><span class="asc-ev asc-ev-doc"><span class="asc-ev-mark" aria-hidden="true"></span>Documented relationship</span> <span>The source explicitly supports the parties and the relationship within the stated scope.</span> <b class="asc-n">4</b></li><li><span class="asc-ev asc-ev-gen"><span class="asc-ev-mark" aria-hidden="true"></span>General technical dependency</span> <span>Explains a family or architecture, not a product&#39;s bill of materials or commercial supplier.</span> <b class="asc-n">16</b></li><li><span class="asc-ev asc-ev-hyp"><span class="asc-ev-mark" aria-hidden="true"></span>Not established</span> <span>A hypothesis or open link. Not a supply relationship.</span> <b class="asc-n">3</b></li></ul>
 <p class="asc-dim">Not a serial chain that every joint follows: direct-drive joints need no reducer, not every motor uses rare-earth magnets, and gear routes depend on geometry, material and tolerance. No supplier relationship is documented in this pilot. Manufacturer statements are attributed, not independent tests.</p>
 </section>
 <div class="asc-root" data-asc>
@@ -287,7 +287,9 @@
 <li><a class="asc-node asc-node-equipment" href="#asc_n_gleason_80ps" data-asc-node="asc_n_gleason_80ps" data-links="asc_n_gear_cutting"><span class="asc-type asc-type-equipment">Equipment</span><span class="asc-node-n">Gleason 80PS</span></a></li>
 <li><a class="asc-node asc-node-equipment" href="#asc_n_cutting_tools_workholding" data-asc-node="asc_n_cutting_tools_workholding" data-links="asc_n_gear_cutting"><span class="asc-type asc-type-equipment">Equipment</span><span class="asc-node-n">Cutting tools and workholding</span></a></li>
 <li><a class="asc-node asc-node-process" href="#asc_n_gear_metrology" data-asc-node="asc_n_gear_metrology" data-links="asc_n_strain_wave_parts asc_n_planetary_parts asc_n_gleason_175gms_nano"><span class="asc-type asc-type-process">Process</span><span class="asc-node-n">Gear inspection and metrology</span></a></li>
-<li><a class="asc-node asc-node-equipment" href="#asc_n_gleason_175gms_nano" data-asc-node="asc_n_gleason_175gms_nano" data-links="asc_n_gear_metrology"><span class="asc-type asc-type-equipment">Equipment</span><span class="asc-node-n">Gleason 175GMS nano</span></a></li></ol></nav>
+<li><a class="asc-node asc-node-equipment" href="#asc_n_gleason_175gms_nano" data-asc-node="asc_n_gleason_175gms_nano" data-links="asc_n_gear_metrology"><span class="asc-type asc-type-equipment">Equipment</span><span class="asc-node-n">Gleason 175GMS nano</span></a></li>
+<li><a class="asc-node asc-node-component_reference" href="#asc_n_schaeffler_formed_reducer" data-asc-node="asc_n_schaeffler_formed_reducer" data-links="asc_n_schaeffler_gear_forming"><span class="asc-type asc-type-component_reference">Catalogue product</span><span class="asc-node-n">Schaeffler formed strain-wave gearbox</span><span class="asc-node-c">CMP-RED-006</span></a></li>
+<li><a class="asc-node asc-node-process" href="#asc_n_schaeffler_gear_forming" data-asc-node="asc_n_schaeffler_gear_forming" data-links="asc_n_schaeffler_formed_reducer"><span class="asc-type asc-type-process">Process</span><span class="asc-node-n">Forming of strain-wave gearbox parts</span></a></li></ol></nav>
 <div class="asc-details" data-asc-details>
 <article class="asc-detail" id="asc_n_csg20_component_set" data-node="asc_n_csg20_component_set" aria-labelledby="asc_n_csg20_component_set-h">
 <header><p class="asc-eye"><span class="asc-type asc-type-component_reference">Catalogue product</span> <span class="asc-dim">Harmonic Drive</span></p><h4 id="asc_n_csg20_component_set-h" tabindex="-1">Harmonic Drive CSG-20-100-2A-GR component set</h4></header>
@@ -418,6 +420,30 @@
 <h5>Sources</h5><ul class="asc-srcs"><li><a href="https://www.gleason.com/en/products/trends/humanoid-robots" rel="noopener noreferrer" target="_blank">Gleason <span aria-hidden="true">↗</span></a> · Inspection and Analysis of Robotic Parts</li></ul>
 <p class="asc-back"><a href="#asc_b_geared_transmission-map">Back to the geared transmission map</a></p>
 </article>
+<article class="asc-detail" id="asc_n_schaeffler_formed_reducer" data-node="asc_n_schaeffler_formed_reducer" aria-labelledby="asc_n_schaeffler_formed_reducer-h">
+<header><p class="asc-eye"><span class="asc-type asc-type-component_reference">Catalogue product</span> <span class="asc-dim">Schaeffler</span></p><h4 id="asc_n_schaeffler_formed_reducer-h" tabindex="-1">Schaeffler formed strain-wave gearbox</h4></header>
+<p class="asc-fn">Transmit rotary motion with compact strain-wave reduction.</p>
+<dl class="asc-kv"><dt>Catalogue product</dt><dd><a href="/components/cmp-red-006/">Formed strain-wave gearbox family</a> <span class="asc-dim">CMP-RED-006 · Schaeffler</span></dd><dt>Architecture and scope</dt><dd>Announced formed strain-wave reducer family for humanoid joints; not a universal robot architecture.</dd><dt>Limitations</dt><dd>Family announced for humanoid joints; no reviewed SKU, numeric torque/ratio/efficiency curve, price, order terms or named robot installation. Mass manufacturing is planned for 2027, without a confirmed month. Supplier-reported process savings are not independently validated robot cost reductions.</dd><dt>Checked</dt><dd>2026-12-10</dd></dl>
+<h5>Links</h5><ul class="asc-rels"><li class="asc-rel asc-rel-doc" id="asc_r_schaeffler_formed_process" data-evidence="documented_relationship" data-relation-type="made_by_process">
+<p class="asc-rel-h"><span class="asc-ev asc-ev-doc"><span class="asc-ev-mark" aria-hidden="true"></span>Documented relationship</span> <b>Schaeffler formed strain-wave gearbox</b> <span class="asc-verb">is made by</span> <a href="#asc_n_schaeffler_gear_forming" data-asc-go="asc_n_schaeffler_gear_forming">Forming of strain-wave gearbox parts</a></p>
+<p>Schaeffler describes forming as the manufacturing route for key components of this strain-wave gearbox family.</p><p class="asc-dim">Scope: Announced product family; not a supplier link for any named humanoid.</p><p class="asc-lim">The source establishes the process relationship and the 2027 plan, not completed mass manufacturing or independently audited savings.</p><p class="asc-src">Source: <a href="https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241" rel="noopener noreferrer" target="_blank">Schaeffler <span aria-hidden="true">↗</span></a> · Innovative forming technology for strain wave gearboxes · 2026-08-13 · checked 2026-12-10</p></li></ul>
+
+<h5>Open questions</h5><ul class="asc-q"><li>Which SKU, rated torque, ratio and delivery terms apply to the intended joint?</li></ul>
+<h5>Sources</h5><ul class="asc-srcs"><li><a href="https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241" rel="noopener noreferrer" target="_blank">Schaeffler <span aria-hidden="true">↗</span></a> · Announcement and innovative forming technology · 2026-08-13</li></ul>
+<p class="asc-back"><a href="#asc_b_geared_transmission-map">Back to the geared transmission map</a></p>
+</article>
+<article class="asc-detail" id="asc_n_schaeffler_gear_forming" data-node="asc_n_schaeffler_gear_forming" aria-labelledby="asc_n_schaeffler_gear_forming-h">
+<header><p class="asc-eye"><span class="asc-type asc-type-process">Process</span> <span class="asc-dim">Schaeffler</span></p><h4 id="asc_n_schaeffler_gear_forming-h" tabindex="-1">Forming of strain-wave gearbox parts</h4></header>
+<p class="asc-fn">Form key precision gear components using high pressing forces instead of removing material.</p>
+<dl class="asc-kv"><dt>Architecture and scope</dt><dd>Manufacturer-described forming route for its announced humanoid strain-wave gearbox family.</dd><dt>Limitations</dt><dd>No process equipment supplier or production yield established. The claimed cost/material reductions concern the manufacturing process, not the complete robot.</dd><dt>Checked</dt><dd>2026-12-10</dd></dl>
+<h5>Links</h5><ul class="asc-rels"><li class="asc-rel asc-rel-doc" data-evidence="documented_relationship" data-relation-type="made_by_process">
+<p class="asc-rel-h"><span class="asc-ev asc-ev-doc"><span class="asc-ev-mark" aria-hidden="true"></span>Documented relationship</span> <a href="#asc_n_schaeffler_formed_reducer" data-asc-go="asc_n_schaeffler_formed_reducer">Schaeffler formed strain-wave gearbox</a> <span class="asc-verb">is made by</span> <b>Forming of strain-wave gearbox parts</b></p>
+<p>Schaeffler describes forming as the manufacturing route for key components of this strain-wave gearbox family.</p><p class="asc-dim">Scope: Announced product family; not a supplier link for any named humanoid.</p><p class="asc-lim">The source establishes the process relationship and the 2027 plan, not completed mass manufacturing or independently audited savings.</p><p class="asc-src">Source: <a href="https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241" rel="noopener noreferrer" target="_blank">Schaeffler <span aria-hidden="true">↗</span></a> · Innovative forming technology for strain wave gearboxes · 2026-08-13 · checked 2026-12-10</p></li></ul>
+
+<h5>Open questions</h5><ul class="asc-q"><li>Which production equipment, tooling and acceptance tests support the selected part?</li></ul>
+<h5>Sources</h5><ul class="asc-srcs"><li><a href="https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241" rel="noopener noreferrer" target="_blank">Schaeffler <span aria-hidden="true">↗</span></a> · Announcement and innovative forming technology · 2026-08-13</li></ul>
+<p class="asc-back"><a href="#asc_b_geared_transmission-map">Back to the geared transmission map</a></p>
+</article>
 <p class="asc-hint" data-asc-hint hidden>Choose a node to see what it does, its links, sources and open questions.</p></div>
 </div>
 <div class="asc-gap"><h4>Knowledge gap</h4><p>The catalogue reducer and actuator sources do not state how their gear parts are cut, heat-treated or finished, or which machines or suppliers make them. The equipment shown is documented process capability, not the route of any catalogued product.</p><h4>Qualification question</h4><p>For a candidate gear supplier: which tooth geometry, material, heat treatment, accuracy grade and surface finish does the drawing require, which process route reaches it repeatably at volume, and how is every lot measured and traced?</p></div>
@@ -425,10 +451,10 @@
 </div>
 <section class="asc-method" id="asc-method" aria-labelledby="asc-method-h">
 <h2 id="asc-method-h">Scope and method</h2>
-<p>This pilot holds 2 branches and 21 nodes (3 catalogue products, 4 material families, 4 part families, 7 processes, 3 equipment examples) with 22 links and 1 context figure. The pilot's generic family, process and equipment nodes are counted separately from the 123 product records of the Components catalogue; the linked product and material examples, such as an electrical steel grade, keep their existing catalogue record.</p>
+<p>This pilot holds 2 branches and 23 nodes (4 catalogue products, 4 material families, 4 part families, 8 processes, 3 equipment examples) with 23 links and 1 context figure. The pilot's generic family, process and equipment nodes are counted separately from the 124 product records of the Components catalogue; the linked product and material examples, such as an electrical steel grade, keep their existing catalogue record.</p>
 <p>The catalogue products shown are separate examples, not a compatible assembly: their coexistence here establishes no installed bill of materials, composition or supplier. The anatomy joint on the Components page stays an illustrative drawing; nothing here says these products are installed in Calvin, G1, Optimus or any other robot.</p>
 <p>A context figure keeps its own period, geography and denominator; it is not a robot-specific dependency, a forecast or a risk score. Unknown values are left empty, never zero. Sources were checked on the dates shown; checking does not make an older statement current.</p>
-<p>The same data is available as JSON: <a href="/data/components/actuation-supply-chain.json">the published snapshot</a>, <code>GET /v1/atlases/actuation-supply-chain</code> (optional <code>node</code> or <code>component</code>) and the MCP tool <code>get_atlas</code> with <code>name=actuation-supply-chain</code>. Exported 2026-12-08.</p>
+<p>The same data is available as JSON: <a href="/data/components/actuation-supply-chain.json">the published snapshot</a>, <code>GET /v1/atlases/actuation-supply-chain</code> (optional <code>node</code> or <code>component</code>) and the MCP tool <code>get_atlas</code> with <code>name=actuation-supply-chain</code>. Exported 2026-12-10.</p>
 </section>
 </article>
 </main>

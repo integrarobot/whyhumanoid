@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-10T07:04:39.356Z",
-    "import_run": "workbook export of 2026-12-10T07:04:39.356Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-10T08:38:31.015Z",
+    "import_run": "workbook export of 2026-12-10T08:38:31.015Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -3004,7 +3004,7 @@
     {
       "id": 107,
       "field": "Investors",
-      "value": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)"
+      "value": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)"
     },
     {
       "id": 107,
@@ -3019,7 +3019,7 @@
     {
       "id": 107,
       "field": "Sources / checked",
-      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/\n2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2"
+      "value": "2026-10-29 | Funding verification pending; Specifications / identity reviewed (limitations in notes) | Website captured\nhttps://www.noblemachines.ai/\n2026-11-19 | Added: Careers | https://www.noblemachines.ai/\n2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/\n2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Ricoh primary source reviewed | Fund II designation confirmed; Japan opportunities are exploratory, not established robot customer operation | https://www.ricoh.com/release/2026/1210_1"
     },
     {
       "id": 108,
@@ -6956,8 +6956,8 @@
         "Battery / charging": null,
         "Price / availability": "Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.",
         "Autonomy / supervision": "Autonomy and required human assistance were not assessed for this configuration.",
-        "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.",
-        "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology."
+        "Buyer checks": "Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review. Chery Australia describes Mornine hardware/software as CE certified and claims a world first. Exact model/revision, EU declaration, conformity route, assessor and independent evidence for primacy were not obtained",
+        "Sources / checked": "2026-12-03 | Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.\nhttps://www.robotseuropa.com/eu-es/AiMOGA-Mornine-Multilingual-AI-Powered-Humanoid-Robot.htm\n2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: None\n2026-12-03 | Introduction-date review | 2025-03 | Economic Observer via Phoenix Finance | Mornine M1 presentation at Chery intelligent strategy event | https://finance.ifeng.com/c/8sLX2u9FTYf | Scope: Economic Observer report dated 15 April 2026 explicitly names Mornine M1 shown at Chery intelligent strategy presentation in March 2025. Keep month precision; distinguish 2024 Mornine prototype, January 2025 company formation, April deliveries and April 2026 retail opening. Technical performance and exact retail hardware revision are not established by this chronology.\n2026-12-10 | Chery CE marketing statement reviewed as an attributed, revision-unspecified claim only; no certification grade assigned. | https://cherymotor.com.au/about-us/chery-robots"
       }
     },
     {
@@ -8296,7 +8296,7 @@
       "values": {
         "Lab": "Noble Machines",
         "Robot": "Moby",
-        "Web": "https://www.noblemachines.ai/",
+        "Web": "https://moby.noblemachines.ai/",
         "X": "https://x.com/NobleMachines",
         "Linkedin": "https://www.linkedin.com/company/noble-machines/",
         "Youtube": "https://www.youtube.com/@noble-machines",
@@ -8305,7 +8305,7 @@
         "B2B Client": null,
         "Stock": "Private",
         "Valuation": null,
-        "Investors": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund; Shimizu (company release, 2026-12-09; ownership percentages not disclosed)",
+        "Investors": "UP.Partners; South Park Commons; Strategic Development Fund (SDF); Panasonic Kurashi Visionary Fund; RICOH Innovation Fund II; Shimizu (company release, 2026-12-09; Ricoh fund designation confirmed 2026-12-10; ownership percentages not disclosed)",
         "Rounds": "New investment announced 2026-12-09; round size, stage and valuation not disclosed",
         "Release": "2026-12-09 (next-generation Moby announcement); public debut planned at CES 2027, January 6-9",
         "Height (cm)": null,
@@ -8322,10 +8322,10 @@
         "DoF / grippers": null,
         "Sensors / compute": null,
         "Battery / charging": null,
-        "Price / availability": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. Price not disclosed in the release; no delivery established",
+        "Price / availability": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. No public price observed in the reviewed release or model landing page; no next-generation delivery established",
         "Autonomy / supervision": "Manufacturer describes learning by demonstration and retasking; task success, required supervision and customer-operation results not established by the release",
-        "Buyer checks": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers",
-        "Sources / checked": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2"
+        "Buyer checks": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers. Manufacturer labels model-page task videos as animated renderings; customer testimonials do not identify delivered hardware generation, site, units or operating results",
+        "Sources / checked": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1"
       }
     },
     {

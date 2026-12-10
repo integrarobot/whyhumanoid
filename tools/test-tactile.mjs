@@ -199,7 +199,8 @@ test('the published snapshot, when present, equals the reviewed rows and is link
   assert.match(readFileSync(new URL('sitemap.xml', root), 'utf8'), /\/components\/tactile-sensing-supply-chain\//);
 });
 
+// Current actuation baseline includes the source-reviewed Schaeffler addition (WP-20261210-europe-humanoids).
 test('the actuation snapshot is unchanged byte for byte', () => {
   const h = createHash('sha256').update(readFileSync(new URL('data/components/actuation-supply-chain.json', root))).digest('hex');
-  assert.equal(h, 'aa4ce9d05c93f2e37f5e3922c5e53d0a18efb23e667bdd5513440a4ef7ec33a0');
+  assert.equal(h, 'd8c1a3f84c17217bfae9a99d9e9890bcb78848400c98b7ed96c6604024e3f67a');
 });

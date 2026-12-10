@@ -9,6 +9,7 @@
 //   node --no-warnings tools/export-reports.mjs --from <export.json> --exported-at <ISO> [--originals <dir>]
 //   node tools/export-reports.mjs --check
 
+import { pathToFileURL } from 'node:url';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { atlasProblems, buildAtlas, reportRows, snapshotProblems } from '../server/src/reports/atlas.js';
 
@@ -52,7 +53,7 @@ export function atlasFromExport(values, { exportedAt, builtAt, originals = null 
   return atlas;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (arg('--from')) {
     const exportedAt = arg('--exported-at');
     if (!exportedAt || Number.isNaN(Date.parse(exportedAt))) { console.error('--exported-at <ISO time of the workbook export> is required'); process.exit(2); }
