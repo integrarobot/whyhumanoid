@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261210-2238-benchmarks-identidad-publicada",
+  "tarea": "Publicar la fase 1 de identidad de modelos y grados de evidencia en /benchmarks/, encima de las vistas existentes.",
+  "origen": "Javier en el hilo del proyecto (10/12/2026): «adelante, publícalo, pero no borres todo lo que había antes, déjalo más abajo».",
+  "fecha": "2026-12-10T22:38:03+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Nueva sección estática «Evidence grades and model identity» (#evidence-grades) en /benchmarks/, encima de Industrial evidence gaps, Results, Landscape, Compare, Observations, All resources y el método, que siguen debajo sin cambios.",
+    "Muestra la distribución de grados E1-E5, los 28 modelos con sus checkpoints y el nombre exacto de cada fuente, y la tabla de quién informa cada una de las 34 fuentes.",
+    "Vista tools/benchmark-identity-view.mjs y estilos assets/benchmark-identity.css; prueba de orden de secciones en tools/test-benchmark-identity.mjs.",
+    "Sin cambios de API, MCP, D1, acceso ni precios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Sección nueva",
+      "url": "https://whyhumanoid.com/benchmarks/#evidence-grades"
+    },
+    {
+      "etiqueta": "Datos abiertos",
+      "url": "https://whyhumanoid.com/data/benchmarks/identity.json"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/744"
+    }
+  ],
+  "despliegue": [
+    "PR 744 fusionado en main (acf0a9766b6530668607e9ae98a19d826c1cbac6) con CI del head 52c00709 en verde; CI de main 48652500332: success; Pages 48652497016: success."
+  ],
+  "verificaciones": [
+    "Producción: /benchmarks/ muestra la sección con 1.714/2.739 resultados con informante revisado, 861/2.739 unidos a un checkpoint y 11 modelos en dos o más benchmarks, antes de Industrial evidence gaps y Results.",
+    "Producción: /data/benchmarks/identity.json con contrato benchmark-identity/1 y grados E1 123, E2 1.284, E3 307, E4 0, E5 0, sin graduar 1.025.",
+    "Local: test-benchmark-identity 10/10, check-csp sin problemas, check-public, check-public-text, verify-pages y test-benchmarks-ui en verde; navegador a 1280 y 400 px sin desbordamiento ni errores."
+  ],
+  "pendientes": [
+    "Revisión del registro por Javier o Codex (estado proposed).",
+    "1.025 resultados sin graduar y 339 nombres de modelo sin unir a un checkpoint."
+  ],
+  "siguiente_accion": "Revisar los roles de RoboArena, RoboColosseum y Poke and Wiggle y la cola de nombres; las fases 2 y 3 necesitan decisión aparte."
+}
