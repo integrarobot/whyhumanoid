@@ -8,6 +8,7 @@
 // (server/src/search/vocabulary.js). An unknown value gets no tag: add it to the vocabulary only if it is a real
 // synonym of an existing term, with a reason in the PR; otherwise leave it untagged. The import log shows counts only.
 
+import {seedPrivateExportHistory,historyFilesFromArgs} from './private-export-history.mjs';
 import { readFileSync } from 'node:fs';
 import { createTestDb } from '../server/test/helpers.js';
 import { runImport } from '../server/src/import/run.js';
@@ -18,6 +19,7 @@ import { relationsConfig } from './relations.mjs';
 const from = process.argv.includes('--from') ? process.argv[process.argv.indexOf('--from') + 1] : null;
 if (!from) { console.error('usage: node tools/search-tags.mjs --from <export.json>'); process.exit(2); }
 const db = createTestDb();
+  await seedPrivateExportHistory(db, historyFilesFromArgs());
 const result = await runImport(db, JSON.parse(readFileSync(from, 'utf8')), Math.floor(Date.now() / 1000), { relationsConfig: relationsConfig() });
 if (!result.ok) { console.error(`import failed: ${result.error}`); process.exit(1); }
 console.log(`search documents: full ${result.search.full}, preview ${result.search.preview}; unknown values ${result.search.unmapped_values}`);

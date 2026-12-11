@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {seedPrivateExportHistory,historyFilesFromArgs} from './private-export-history.mjs';
 import { pathToFileURL } from 'node:url';
 // Regenerates tools/humanoids-verified-updates.json from a saved copy of the backend's public Humanoids preview,
 // so the free catalogue keeps equal to what a verified import serves.
@@ -62,6 +63,7 @@ async function previewFromExport(file, snapshot) {
   const { createTestDb } = await import('../server/test/helpers.js');
   const { runImport } = await import('../server/src/import/run.js');
   const db = createTestDb();
+  await seedPrivateExportHistory(db, historyFilesFromArgs());
   const result = await runImport(db, JSON.parse(readFileSync(file, 'utf8')), Math.floor(Date.parse(snapshot) / 1000));
   if (!result.ok) throw new Error(`import failed: ${result.error}`);
   const { results } = await db.prepare("SELECT sheet_row, data, preview_data FROM premium_rows WHERE dataset = 'humanoids' AND visibility = 'customer' ORDER BY position").all();

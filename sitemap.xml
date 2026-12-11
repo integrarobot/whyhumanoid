@@ -730,6 +730,7 @@
   <url><loc>https://whyhumanoid.com/companies/honprecision/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/horiba/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/horizon-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/huatian-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/huawei-cloudrobo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/humanoid/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/humanoid-robot-solutions/</loc></url>
@@ -895,6 +896,7 @@
   <url><loc>https://whyhumanoid.com/companies/sunday-founding-family-beta-households/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/nova/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/novanta/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/novares/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/nsd/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/nucleus/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/nuvoton-technology/</loc></url>
@@ -984,6 +986,7 @@
   <url><loc>https://whyhumanoid.com/companies/ricoh-usa/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/rigaku-holdings/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/riken-keiki/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/rivr/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/rls/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/robo-inc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/robonex/</loc></url>
@@ -1139,6 +1142,7 @@
   <url><loc>https://whyhumanoid.com/companies/weave/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/wehumanoid/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/weride-inc-adr/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/jrwest/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/westlake-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/westwood/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/wiredworkers/</loc></url>
@@ -2069,6 +2073,9 @@
   <url><loc>https://whyhumanoid.com/deployments/casbot-fujian-xinbai-putian/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/bigwave-samsung-heavy-hyper-foundry-development/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/amazon-rivr-austin-delivery-field-test-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/agibot-g2-huatian-nanjing-chip-testing-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/unitree-novares-sesena-poc-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/agility/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/</loc></url>

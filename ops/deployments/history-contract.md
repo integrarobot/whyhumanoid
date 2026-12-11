@@ -273,3 +273,10 @@ A ledger stored from now on records what Why Humanoid? published and when; it do
    (`/app/#case/<deployment_id>`), with words that fit its coverage; under review it names no latest update.
    Every milestone has a stable address in the app, `/app/#case/<deployment_id>/<update_id>`, which scrolls to it below
    the header, highlights it and survives reload; each public What changed entry links to it.
+
+
+## Static export with reviewed corrections (11 December 2026)
+
+A fresh in-memory export has no private record revision store. For a workbook containing a `catalogue_correction`, supply authentic, retained private workbook exports with `--history-from <private-export.json>` (repeatable) to `tools/export-database.mjs`, `tools/audit-deployments.mjs`, `tools/check-workbook.mjs`, `tools/search-tags.mjs` and `tools/sync-humanoids.mjs --from-export`. The tool validates their Deployments schemas and computes the shared canonical revisions into only the fresh private cache; it imports neither their current catalogue rows nor their history milestones. No payload, revision hash or private path enters public output. An unavailable or wrong prior payload still fails validation. The source and its independent native readback must be recorded in the release evidence.
+
+This supports reproducible static checks; it is not evidence that a revision exists in production. The unchanged live `deployments` then `deployment-updates` dry runs and imports must validate the exact old hash in D1, current served records, immutable milestones and the same-case supersession before publication is complete.

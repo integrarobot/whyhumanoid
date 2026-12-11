@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-d77362927196",
+ "snapshot_id": "answers-094c67dbdaae",
  "inputs": [
   {
    "id": "humanoids",
@@ -2108,17 +2108,17 @@
     }
    ],
    "counts": {
-    "cases_total": 174,
-    "records_total": 302,
-    "customer_records_all": 75,
-    "customer_cases_all": 58,
+    "cases_total": 177,
+    "records_total": 317,
+    "customer_records_all": 85,
+    "customer_cases_all": 60,
     "humanoid_cases": 34,
     "humanoid_cases_exact": 19,
     "humanoid_cases_family": 15,
     "humanoid_customer_records": 43,
     "humanoid_records_publisher_is_org": 28,
-    "unresolved_cases": 24,
-    "unresolved_records": 32,
+    "unresolved_cases": 26,
+    "unresolved_records": 42,
     "humanoid_status": {
      "op": 5,
      "pilot": 19,
@@ -4679,6 +4679,64 @@
    ],
    "unresolved": [
     {
+     "id": "dep_amazon_rivr_austin_delivery_field_test_2026",
+     "path": "/deployments/amazon-rivr-austin-delivery-field-test-2026/",
+     "records": 1,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Amazon",
+       "role": "customer_operator",
+       "path": "/companies/amazon/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-07",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "RIVR (Amazon)",
+       "model": "Delivery robot (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "RIVR (Amazon) Delivery robot (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_amazon_rivr_austin_001",
+       "publisher": "Amazon",
+       "title": "Innovating the delivery experience with new, collaborative technology",
+       "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+       "date": "2026-12-07",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Amazon",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-07"
+    },
+    {
      "id": "dep_mitsubishi_estate_tokyo_agibot_hq_cargo_poc",
      "path": "/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/",
      "records": 1,
@@ -5097,6 +5155,178 @@
      "latest_customer_date": "2026-11-17"
     },
     {
+     "id": "dep_unitree_novares_sesena_poc_2026",
+     "path": "/deployments/unitree-novares-sesena-poc-2026/",
+     "records": 9,
+     "records_customer": 8,
+     "organisations": [
+      {
+       "name": "Novares",
+       "role": "customer_operator",
+       "path": "/companies/novares/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-11-17",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Unitree",
+       "model": "Humanoid (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Unitree Humanoid (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_novares_sesena_001",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_002",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_003",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_004",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_005",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_006",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_007",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_novares_sesena_008",
+       "publisher": "Novares",
+       "title": "PoC conducted at Novares’ Seseña Plant delivers first results",
+       "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+       "date": "2026-11-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Novares",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "partner_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-17"
+    },
+    {
      "id": "dep_agile_audi_ingolstadt_production_lab",
      "path": "/deployments/agile-audi-ingolstadt-production-lab/",
      "records": 1,
@@ -5256,6 +5486,87 @@
      ],
      "other_classifications": [],
      "latest_customer_date": "2026-10-20"
+    },
+    {
+     "id": "dep_jrwest_multifunctional_railway_machinery",
+     "path": "/deployments/jrwest-multifunctional-railway-machinery/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Nishinihon Electric System (JR-West Group)",
+       "role": "customer_operator",
+       "path": "/companies/nishinihon-electric-system/"
+      },
+      {
+       "name": "West Japan Railway Company (JR-West)",
+       "role": "customer_operator",
+       "path": "/companies/jrwest/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-10-16",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-16",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+       "model": "Multifunctional railway heavy machinery",
+       "version": "Not disclosed",
+       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+       "model": "ZIZAI multifunctional railway heavy machinery",
+       "version": "Original introduced in July 2024; not the new 2026 models",
+       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) ZIZAI multifunctional railway heavy machinery",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "several_makers"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_jrwest_railway_machinery_002",
+       "publisher": "West Japan Railway Company (JR-West)",
+       "title": "JR-West introduces two new types of multifunctional railway heavy machinery on operating lines",
+       "url": "https://prtimes.jp/main/html/rd/p/000002408.000095753.html",
+       "date": "2026-10-16",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "West Japan Railway Company (JR-West)",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_jrwest_railway_machinery_001",
+       "publisher": "JR-West Group",
+       "title": "JR-West Group Integrated Report 2024, pages 47-48",
+       "url": "https://www.westjr.co.jp/global/en/ir/library/annual-report/2024/pdf/jr_west_integrated_report_2024.pdf",
+       "date": "2024",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "Nishinihon Electric System (JR-West Group)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-10-16"
     },
     {
      "id": "dep_dexterity_fedex_hagerstown",
@@ -6052,64 +6363,6 @@
      "latest_customer_date": "2024-08-07"
     },
     {
-     "id": "dep_jrwest_multifunctional_railway_machinery",
-     "path": "/deployments/jrwest-multifunctional-railway-machinery/",
-     "records": 1,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "Nishinihon Electric System (JR-West Group)",
-       "role": "customer_operator",
-       "path": "/companies/nishinihon-electric-system/"
-      }
-     ],
-     "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": "2024",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2024",
-        "key": "op"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
-       "model": "Multifunctional railway heavy machinery",
-       "version": "Not disclosed",
-       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "several_makers"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_jrwest_railway_machinery_001",
-       "publisher": "JR-West Group",
-       "title": "JR-West Group Integrated Report 2024, pages 47-48",
-       "url": "https://www.westjr.co.jp/global/en/ir/library/annual-report/2024/pdf/jr_west_integrated_report_2024.pdf",
-       "date": "2024",
-       "status_recorded": "operational",
-       "publisher_is_organisation": false,
-       "organisation": "Nishinihon Electric System (JR-West Group)",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [],
-     "latest_customer_date": "2024"
-    },
-    {
      "id": "dep_humanoid_schaeffler_erlangen_poc_2025",
      "path": "/deployments/humanoid-schaeffler-erlangen-poc-2025/",
      "records": 2,
@@ -6237,9 +6490,9 @@
      "latest_customer_date": null
     }
    ],
-   "short": "34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 24 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 302 public Deployments records in 174 cases (one case per deployment id). 75 records in 58 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 317 public Deployments records in 177 cases (one case per deployment id). 85 records in 60 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",

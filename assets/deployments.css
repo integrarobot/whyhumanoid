@@ -68,3 +68,6 @@
 .dc-jump a:first-child{border-color:var(--amber);color:var(--amber-hi)}
 .dc-jump a:hover{border-color:var(--amber);color:var(--amber-hi)}
 .dc-s .st,.lede .st{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+
+/* Joint makers and distinct source model names can form a long public case subtitle. */
+.deployment-case-title em{white-space:normal}

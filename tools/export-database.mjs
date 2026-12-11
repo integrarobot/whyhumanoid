@@ -7,6 +7,8 @@
 // NEVER write full rows of a subscription tab to the repository or the site.
 //
 //   node --no-warnings tools/export-database.mjs --from <export.json> [--snapshot <ISO time>]
+// With reviewed catalogue corrections, add --history-from <retained-private-export.json> (repeatable);
+// prior payloads seed only the fresh private cache. Live D1 validation is unchanged.
 //   node tools/export-database.mjs --check        (validates the committed preview files without the source)
 //
 // <export.json> maps each tab name to its rows (header row first), as the Sheets API returns them. It stays outside
@@ -17,6 +19,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { DATASETS_BY_ID, DATASETS, publicDatasetList } from '../server/src/datasets.js';
+import {seedPrivateExportHistory,historyFilesFromArgs} from './private-export-history.mjs';
 
 const root = new URL('../', import.meta.url);
 const DIR = new URL('data/preview/', root);
@@ -74,11 +77,12 @@ export function readDatabase() {
   return { index, tabs };
 }
 
-async function build(from, snapshot) {
+async function build(from, snapshot, historyFrom = []) {
   const { createTestDb } = await import('../server/test/helpers.js');
   const { runImport } = await import('../server/src/import/run.js');
   const values = JSON.parse(readFileSync(from, 'utf8'));
   const db = createTestDb();
+  await seedPrivateExportHistory(db, historyFrom, Math.floor(Date.parse(snapshot) / 1000));
   const result = await runImport(db, values, Math.floor(Date.parse(snapshot) / 1000));
   if (!result.ok) throw new Error(`import failed: ${result.error}`);
   const list = new Map(publicDatasetList().map((d) => [d.id, d]));
@@ -127,10 +131,11 @@ async function build(from, snapshot) {
 }
 
 // The backend import of a private export, in memory: what production D1 will hold. Used by the Deployments audit.
-export async function importInMemory(from, snapshot = new Date().toISOString()) {
+export async function importInMemory(from, snapshot = new Date().toISOString(), historyFrom = []) {
   const { createTestDb } = await import('../server/test/helpers.js');
   const { runImport } = await import('../server/src/import/run.js');
   const db = createTestDb();
+  await seedPrivateExportHistory(db, historyFrom, Math.floor(Date.parse(snapshot) / 1000));
   const result = await runImport(db, JSON.parse(readFileSync(from, 'utf8')), Math.floor(Date.parse(snapshot) / 1000));
   if (!result.ok) throw new Error(`import failed: ${result.error}`);
   return { db, counts: result.counts };
@@ -195,7 +200,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // product table holds or lacks (PX-6AX, the unreviewed batch). The whole workbook is still imported in memory.
     if (arg('--only') !== 'hardware') throw new Error('--add-ids works with --only hardware');
     const ids = arg('--add-ids').split(',').map((x) => x.trim()).filter(Boolean);
-    const fresh = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString());
+    const fresh = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString(), historyFilesFromArgs());
     const current = readDatabase();
     const tab = current.tabs.hardware;
     const published = new Set(tab.rows.map((r) => r.component_id));
@@ -220,7 +225,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const only = arg('--only').split(',').map((x) => x.trim()).filter(Boolean);
     for (const id of only) if (!OTHER_TABS.includes(id)) throw new Error(`--only: ${id} is not a preview tab`);
     const snapshot = arg('--snapshot') ?? new Date().toISOString();
-    const fresh = await build(arg('--from'), snapshot);
+    const fresh = await build(arg('--from'), snapshot, historyFilesFromArgs());
     const current = readDatabase();
     const keep = new Map((current?.index.tabs ?? []).map((t) => [t.id, t]));
     const index = { ...(current?.index ?? fresh.index), note: INDEX_NOTE, tabs: OTHER_TABS.map((id) => (only.includes(id) ? { ...fresh.index.tabs.find((t) => t.id === id), snapshot } : keep.get(id))).filter(Boolean) };
@@ -231,7 +236,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const id of only) writeFileSync(new URL(`${id}.json`, DIR), `${JSON.stringify(tabs[id])}\n`);
     for (const id of only) { const t = index.tabs.find((x) => x.id === id); console.log(`${id.padEnd(19)} preview ${String(t.preview_entries).padStart(3)} of ${String(t.entries_total).padStart(4)}  fields ${t.fields.length}`); }
   } else {
-    const { index, tabs, counts } = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString());
+    const { index, tabs, counts } = await build(arg('--from'), arg('--snapshot') ?? new Date().toISOString(), historyFilesFromArgs());
     const problems = validateDatabase(index, tabs);
     if (problems.length) throw new Error(problems.join('; '));
     mkdirSync(DIR, { recursive: true });

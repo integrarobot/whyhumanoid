@@ -13,6 +13,7 @@
 //    is English). A heuristic: it flags, it does not decide.
 // Exit 1 on a missing tab, header drift or a failed import.
 
+import {seedPrivateExportHistory,historyFilesFromArgs} from './private-export-history.mjs';
 import { readFileSync } from 'node:fs';
 
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
@@ -48,6 +49,7 @@ if (extra.length) console.log(`Tabs in the workbook the import does not read: ${
 let result = null;
 if (!problems.length) {
   const db = createTestDb();
+  await seedPrivateExportHistory(db, historyFilesFromArgs());
   result = await runImport(db, live, Math.floor(Date.now() / 1000), { relationsConfig: relationsConfig() });
   if (!result.ok) problems.push(`import failed: ${result.error}`);
   else {

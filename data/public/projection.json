@@ -1,38 +1,38 @@
 {
  "version": 1,
- "snapshot": "2026-12-11T09:23:23.182Z",
+ "snapshot": "2026-12-11T13:27:46.727Z",
  "totals": {
-  "records": 302,
-  "deployments": 174,
-  "organisations": 121
+  "records": 317,
+  "deployments": 177,
+  "organisations": 124
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 31,
-   "pilot": 137,
+   "op": 32,
+   "pilot": 147,
    "ann": 56,
-   "unc": 78
+   "unc": 82
   },
   "by_sector": [
    {
     "key": "automotive_manufacturing",
-    "records": 51
+    "records": 60
    },
    {
     "key": "logistics",
-    "records": 41
+    "records": 42
    },
    {
     "key": "manufacturing",
     "records": 37
    },
    {
-    "key": "automotive_components",
-    "records": 16
+    "key": "semiconductor_manufacturing",
+    "records": 19
    },
    {
-    "key": "semiconductor_manufacturing",
+    "key": "automotive_components",
     "records": 16
    },
    {
@@ -100,22 +100,26 @@
     "records": 3
    },
    {
+    "key": "railway",
+    "records": 3
+   },
+   {
     "key": "shipbuilding",
     "records": 3
    },
    {
     "key": "other",
-    "records": 29
+    "records": 28
    }
   ],
   "by_country": [
    {
     "key": "China",
-    "records": 103
+    "records": 107
    },
    {
     "key": "United States",
-    "records": 67
+    "records": 68
    },
    {
     "key": "Germany",
@@ -124,6 +128,10 @@
    {
     "key": "Multiple countries (not named)",
     "records": 14
+   },
+   {
+    "key": "Spain",
+    "records": 9
    },
    {
     "key": "South Korea",
@@ -135,7 +143,7 @@
    },
    {
     "key": "Japan",
-    "records": 4
+    "records": 5
    },
    {
     "key": "Canada",
@@ -169,7 +177,7 @@
    },
    {
     "key": "2024",
-    "records": 23
+    "records": 24
    },
    {
     "key": "2025",
@@ -177,7 +185,7 @@
    },
    {
     "key": "2026",
-    "records": 200
+    "records": 214
    },
    {
     "key": "other",
@@ -455,12 +463,12 @@
    "dated": true,
    "tie": false,
    "status": {
-    "op": 1,
+    "op": 2,
     "pilot": 0,
     "ann": 0,
     "unc": 0
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_nishinihon_electric_system",
     "name": "Nishinihon Electric System (JR-West Group)"
@@ -874,6 +882,39 @@
    "country_multiple": false,
    "years": [
     2023,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 1,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 1,
+   "organisation": {
+    "company": "org_amazon",
+    "name": "Amazon"
+   },
+   "maker": {
+    "company": "mfr_rivr",
+    "name": "RIVR"
+   },
+   "robot_recorded": "RIVR (Amazon) Delivery robot (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "logistics",
+   "countries": [
+    "United States"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
     2026
    ]
   },
@@ -2597,6 +2638,39 @@
    "tie": false,
    "status": {
     "op": 0,
+    "pilot": 9,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 9,
+   "organisation": {
+    "company": "org_novares",
+    "name": "Novares"
+   },
+   "maker": {
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
+   },
+   "robot_recorded": "Unitree Humanoid (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
+   "countries": [
+    "Spain"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
     "pilot": 8,
     "ann": 0,
     "unc": 0
@@ -3624,9 +3698,9 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
-    "unc": 1
+    "unc": 2
    },
-   "records": 1,
+   "records": 2,
    "organisation": {
     "company": "org_chimelong",
     "name": "Chimelong Group"
@@ -3876,6 +3950,39 @@
    "country_notes": [],
    "country_multiple": false,
    "years": null
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 3
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_huatian_technology",
+    "name": "Huatian Technology"
+   },
+   "maker": {
+    "company": "mfr_agibot",
+    "name": "AgiBot"
+   },
+   "robot_recorded": "AGIBOT G2",
+   "robot": 146,
+   "level": "model",
+   "sector": "semiconductor_manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "unc",
@@ -6028,7 +6135,7 @@
    "name": "AgiBot",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 23
+    "maker": 27
    },
    "countries": [],
    "robots": [
@@ -6043,12 +6150,12 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 23,
+    "records": 27,
     "status": {
      "op": 1,
      "pilot": 8,
      "ann": 2,
-     "unc": 12
+     "unc": 16
     },
     "sectors": [
      "automotive_components",
@@ -6059,6 +6166,7 @@
      "logistics",
      "multiple",
      "retail",
+     "semiconductor_manufacturing",
      "semiconductors"
     ],
     "site_countries": [
@@ -6108,6 +6216,42 @@
       "records": 3
      },
      {
+      "name": "Huatian Technology",
+      "company": "org_huatian_technology",
+      "robot_recorded": "AGIBOT G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 3
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     },
+     {
+      "name": "Chimelong Group",
+      "company": "org_chimelong",
+      "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     },
+     {
       "name": "Fulin Precision (富临精工)",
       "company": "org_fulin_precision",
       "robot_recorded": "Agibot A2-W",
@@ -6142,24 +6286,6 @@
        2026
       ],
       "records": 2
-     },
-     {
-      "name": "Chimelong Group",
-      "company": "org_chimelong",
-      "robot_recorded": "AgiBot Mixed robot fleet (model-specific scope not established)",
-      "robot": null,
-      "level": null,
-      "status": {
-       "op": 0,
-       "pilot": 0,
-       "ann": 0,
-       "unc": 1
-      },
-      "years": [
-       2026,
-       2026
-      ],
-      "records": 1
      },
      {
       "name": "China Mobile (Hangzhou) Information Technology",
@@ -10329,7 +10455,7 @@
    "name": "Unitree Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 9,
+    "maker": 18,
     "customer_operator": 1
    },
    "countries": [
@@ -10350,14 +10476,15 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 9,
+    "records": 18,
     "status": {
      "op": 0,
-     "pilot": 8,
+     "pilot": 17,
      "ann": 1,
      "unc": 0
     },
     "sectors": [
+     "automotive_manufacturing",
      "electricity_transmission",
      "logistics",
      "logistics_technology",
@@ -10370,6 +10497,7 @@
     "site_countries": [
      "China",
      "Germany",
+     "Spain",
      "United Kingdom",
      "United States"
     ],
@@ -10378,6 +10506,24 @@
      2026
     ],
     "counterparts": [
+     {
+      "name": "Novares",
+      "company": "org_novares",
+      "robot_recorded": "Unitree Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 9,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 9
+     },
      {
       "name": "NC State University",
       "company": "org_nc_state_university",
@@ -10526,14 +10672,14 @@
    },
    "as_organisation": null,
    "evidence": {
-    "organization_name": "ID Logistics",
-    "robot_recorded": "Unitree G1",
-    "country": "Germany",
+    "organization_name": "Novares",
+    "robot_recorded": "Unitree Humanoid (model not disclosed)",
+    "country": "Spain",
     "status": "pilot",
     "verification_status": "customer_confirmed",
-    "source_publisher": "ID Logistics",
-    "source_url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
-    "publication_date": "2026-11"
+    "source_publisher": "Novares",
+    "source_url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+    "publication_date": "2026-11-17"
    }
   },
   {
@@ -13998,6 +14144,69 @@
    }
   },
   {
+   "id": "mfr_rivr",
+   "slug": "rivr",
+   "name": "RIVR",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 1
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 1,
+    "status": {
+     "op": 0,
+     "pilot": 1,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "logistics"
+    ],
+    "site_countries": [
+     "United States"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Amazon",
+      "company": "org_amazon",
+      "robot_recorded": "RIVR (Amazon) Delivery robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Amazon",
+    "robot_recorded": "RIVR (Amazon) Delivery robot (model not disclosed)",
+    "country": "United States",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Amazon",
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "publication_date": "2026-12-07"
+   }
+  },
+  {
    "id": "org_gxo",
    "slug": "gxo",
    "name": "GXO Logistics",
@@ -14357,7 +14566,7 @@
    "name": "Amazon",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 3
    },
    "countries": [
     "United States"
@@ -14374,15 +14583,16 @@
    },
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 3,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 2,
      "ann": 0,
      "unc": 1
     },
     "sectors": [
-     "ecommerce_logistics"
+     "ecommerce_logistics",
+     "logistics"
     ],
     "site_countries": [
      "United States"
@@ -14409,18 +14619,36 @@
        2026
       ],
       "records": 2
+     },
+     {
+      "name": "RIVR",
+      "company": "mfr_rivr",
+      "robot_recorded": "RIVR (Amazon) Delivery robot (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 1,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 1
      }
     ]
    },
    "evidence": {
     "organization_name": "Amazon",
-    "robot_recorded": "Agility Robotics Digit",
+    "robot_recorded": "RIVR (Amazon) Delivery robot (model not disclosed)",
     "country": "United States",
     "status": "pilot",
     "verification_status": "customer_confirmed",
     "source_publisher": "Amazon",
-    "source_url": "https://www.aboutamazon.com/news/operations/amazon-introduces-new-robotics-solutions",
-    "publication_date": "2023-10-18"
+    "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
+    "publication_date": "2026-12-07"
    }
   },
   {
@@ -21078,7 +21306,7 @@
    "name": "Chimelong Group",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 1
+    "customer_operator": 2
    },
    "countries": [
     "China"
@@ -21090,12 +21318,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 1,
+    "records": 2,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 0,
-     "unc": 1
+     "unc": 2
     },
     "sectors": [
      "hospitality and entertainment"
@@ -21118,13 +21346,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 1
+       "unc": 2
       },
       "years": [
        2026,
        2026
       ],
-      "records": 1
+      "records": 2
      }
     ]
    },
@@ -21135,8 +21363,8 @@
     "status": "unc",
     "verification_status": "vendor_reported",
     "source_publisher": "AGIBOT",
-    "source_url": "https://www.prnewswire.com/apac/news-releases/agibot-and-chimelong-launch-large-scale-embodied-ai-theme-park-with-more-than-300-robots-302888863.html",
-    "publication_date": "2026-09-24"
+    "source_url": "https://www.agibot.com/news/newsroom/agibot-signs-agreements-with-macao-and-hengqin-a-au2n43",
+    "publication_date": "2026-12-04"
    }
   },
   {
@@ -22418,6 +22646,207 @@
     "source_publisher": "Xinmin Evening News / Shangguan, republished by Sina",
     "source_url": "https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml",
     "publication_date": "2026-12-10"
+   }
+  },
+  {
+   "id": "org_huatian_technology",
+   "slug": "huatian-technology",
+   "name": "Huatian Technology",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 3
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_huatian_technology"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 3,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 3
+    },
+    "sectors": [
+     "semiconductor_manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "AgiBot",
+      "company": "mfr_agibot",
+      "robot_recorded": "AGIBOT G2",
+      "robot": 146,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 3
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Huatian Technology",
+    "robot_recorded": "AGIBOT G2",
+    "country": "China",
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "AGIBOT",
+    "source_url": "https://www.agibot.com.cn/news/company/article-nbf38d",
+    "publication_date": "2026-12-08"
+   }
+  },
+  {
+   "id": "org_novares",
+   "slug": "novares",
+   "name": "Novares",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 9
+   },
+   "countries": [
+    "France"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_novares"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 9,
+    "status": {
+     "op": 0,
+     "pilot": 9,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "Spain"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree Humanoid (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 9,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 9
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Novares",
+    "robot_recorded": "Unitree Humanoid (model not disclosed)",
+    "country": "Spain",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "Novares",
+    "source_url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+    "publication_date": "2026-11-17"
+   }
+  },
+  {
+   "id": "org_jrwest",
+   "slug": "jrwest",
+   "name": "West Japan Railway Company (JR-West)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 1
+   },
+   "countries": [
+    "Japan"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_jrwest"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 1,
+    "status": {
+     "op": 1,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "railway"
+    ],
+    "site_countries": [
+     "Japan"
+    ],
+    "years": [
+     2024,
+     2024
+    ],
+    "counterparts": [
+     {
+      "name": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+      "company": null,
+      "robot_recorded": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) ZIZAI multifunctional railway heavy machinery",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 1,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2024,
+       2024
+      ],
+      "records": 1
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "West Japan Railway Company (JR-West)",
+    "robot_recorded": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) ZIZAI multifunctional railway heavy machinery",
+    "country": "Japan",
+    "status": "op",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "West Japan Railway Company (JR-West)",
+    "source_url": "https://prtimes.jp/main/html/rd/p/000002408.000095753.html",
+    "publication_date": "2026-10-16"
    }
   }
  ],
@@ -24440,18 +24869,19 @@
    }
   },
   "146": {
-   "records": 12,
+   "records": 15,
    "status": {
     "op": 1,
     "pilot": 2,
     "ann": 0,
-    "unc": 9
+    "unc": 12
    },
    "sectors": [
     "consumer_electronics_manufacturing",
     "electronics_manufacturing",
     "foodservice_packaging_manufacturing",
-    "retail"
+    "retail",
+    "semiconductor_manufacturing"
    ],
    "site_countries": [
     "China"
@@ -24478,6 +24908,24 @@
       2026
      ],
      "records": 9
+    },
+    {
+     "name": "Huatian Technology",
+     "company": "org_huatian_technology",
+     "robot_recorded": "AGIBOT G2",
+     "robot": 146,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 0,
+      "ann": 0,
+      "unc": 3
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 3
     },
     {
      "name": "deSter",
