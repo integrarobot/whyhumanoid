@@ -129,7 +129,7 @@ test('freshness: every category card names its own date and kind; no blanket exp
   assert.ok(fresh.every((f) => /^(records checked up to|data snapshot of|originals checked) \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(f)), fresh.join(' | '));
   assert.ok(!/Humanoids free · exported/.test(home));
   const reportCount = json('data/reports/atlas.json').reports.length;
-  assert.ok(home.includes(`<b>${reportCount}</b> external reports · 1 Why Humanoid? analysis listed separately`));
+  assert.ok(home.includes(`<b>${reportCount}</b> external report editions in the Research library · 1 Why Humanoid? analysis listed separately`));
 });
 
 // Countries (27 Nov 2026): the Humanoids country filter counts countries, not localities, with the same reading as the

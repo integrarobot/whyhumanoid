@@ -392,6 +392,7 @@ function benchmarks(atlas, review) {
     summary: `${points.length} benchmarks with a dated paper or announcement, from ${points[0].date.slice(0, 4)} to ${points.at(-1).date.slice(0, 4)}: ${rows.map((x) => `${points.filter((p) => p.row === x.key).length} ${x.label.toLowerCase()}`).join(', ')}. ${points.filter((p) => +p.date.slice(0, 4) >= 2025).length} of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.`,
     coverage: {
       included: points.length, total: atlas.benchmarks.length, unit: 'benchmarks',
+      summary: `${points.length} dated benchmarks plotted; ${atlas.benchmarks.length} benchmarks in the full catalogue; ${undated.length} without a checked date.`,
       excluded: undated.map((b) => ({ reason: `${b.name}: no checked date of a paper or announcement`, count: 1 })),
       note: `Meanings: ${meanings.map((m) => `${points.filter((p) => p.meaning === m).length} ${MEANINGS[m].label.toLowerCase()}`).join('; ')}. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission.`,
     },
@@ -495,13 +496,14 @@ function reports(atlas, review) {
     summary: `For 2025, the two past-year estimates are ${points.filter((p) => p.x === 2025).map((p) => `${p.y.toLocaleString('en-US')} (${series.find((s) => s.key === p.series).label})`).join(' and ')}. For 2035, published forecasts range from ${Math.min(...points.filter((p) => p.x === 2035).map((p) => p.y)).toLocaleString('en-US')} to ${Math.max(...points.filter((p) => p.x === 2035).map((p) => p.y)).toLocaleString('en-US')} units, made in different years with different scopes.`,
     coverage: {
       included: points.length, total: candidates.length, unit: 'findings',
+      summary: `${points.length} original estimates plotted from ${candidates.length} annual-shipment findings. Full Research library: ${atlas.reports.length} report editions and ${atlas.findings.length} findings across all topics.`,
       excluded: [
         { reason: 'Repetitions of an estimate already drawn (one point per original estimate)', count: usable.length - points.length },
         ...excluded.map((f) => ({ reason: `${f.id}: ${!f.numeric || !Number.isFinite(f.value) ? 'a range or no single value' : f.check?.status !== 'verified' ? 'not yet checked against the original' : 'different unit, geography or no target year'}`, count: 1 })),
       ],
       note: 'Installed base, revenue and other metrics are separate measures and are not drawn on this scale.',
     },
-    status: 'partial', status_note: `${points.length} original estimates from ${candidates.length} shipment findings; one comparable measure (global annual shipments in units), so the other report metrics are not on this chart.`,
+    status: 'partial', status_note: `${points.length} original estimates plotted from ${candidates.length} annual-shipment findings. The full Research library contains ${atlas.reports.length} report editions and ${atlas.findings.length} findings across all topics. This chart covers global annual shipments in units only.`,
     sources: [{ label: `Research Conclusions Atlas, checked ${snapshot}`, url: '/data/reports/atlas.json' }],
     table: { head: ['Published', 'Publisher', 'Year described', 'Kind', 'Value', 'First carried by'], rows: points.map((p) => [p.published, series.find((s) => s.key === p.series).label, String(p.x), `${p.kind}${p.scenario ? ` (${p.scenario})` : ''}`, p.value, p.via]) },
   };
