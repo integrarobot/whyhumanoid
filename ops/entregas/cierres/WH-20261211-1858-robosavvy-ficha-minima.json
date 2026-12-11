@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261211-1858-robosavvy-ficha-minima",
+  "tarea": "Publicar la ficha mínima verificada de RoboSavvy y mantener RSL pendiente",
+  "origen": "Javier, autorización expresa de publicación del 11 de diciembre de 2026",
+  "fecha": "2026-12-11T18:58:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicada RoboSavvy como proveedor y distribuidor británico de hardware robótico para educación e investigación. Sus listados son oferta comercial, sin atribuirles despliegues, stock, SLA ni autorización de Unitree verificada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de RoboSavvy",
+      "url": "https://whyhumanoid.com/companies/robosavvy/"
+    },
+    {
+      "etiqueta": "PR775",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/775"
+    }
+  ],
+  "despliegue": [
+    "PR775 fusionado en 1ec440cf28dc1b695e4e80311997d8d6d60e51ad; CI48838935177 y Pages48841428014 correctos. Ensayo48838614304 e importación exclusiva de Integrators48841758461 correctos: un alta y 67 proveedores intactos. Sin despliegue del Worker."
+  ],
+  "verificaciones": [
+    "26 campos idénticos entre maestro, web, API y MCP; cero cambios inesperados. 53 pruebas locales pertinentes, 35 comprobaciones de revisión de evidencia, 236 de Integrators y ocho comprobaciones públicas de escritorio/móvil con y sin JavaScript. Cinco originales públicos conservados."
+  ],
+  "pendientes": [
+    "RSL Robotics permanece separada y sin publicar hasta confirmar adjudicatario y alcance con fuentes primarias."
+  ],
+  "siguiente_accion": "Conservar la ficha mínima publicada. Revisar RSL solo cuando lleguen fuentes primarias suficientes, sin inferir modelos, recepción o puesta en marcha."
+}
