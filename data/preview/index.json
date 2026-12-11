@@ -4,13 +4,13 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-11T13:27:46.727Z",
+   "snapshot": "2026-12-11T15:37:25.661Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
-   "entries_total": 317,
-   "source_rows_total": 317,
-   "preview_entries": 317,
-   "preview_source_rows": 317,
+   "entries_total": 321,
+   "source_rows_total": 321,
+   "preview_entries": 321,
+   "preview_source_rows": 321,
    "fields": [
     "record_id",
     "organization_id",
@@ -281,15 +281,15 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-10T14:53:13.860Z",
+   "snapshot": "2026-12-11T15:37:25.661Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
-   "entries_total": 192,
-   "canonical_entries": 189,
+   "entries_total": 193,
+   "canonical_entries": 190,
    "memberships": 3,
-   "source_rows_total": 172,
-   "preview_entries": 192,
-   "preview_source_rows": 172,
+   "source_rows_total": 173,
+   "preview_entries": 193,
+   "preview_source_rows": 173,
    "fields": [
     "list",
     "name",
@@ -308,13 +308,13 @@
    "category": "software",
    "public": "all",
    "lists": {
-    "software": 172,
+    "software": 173,
     "world_model": 20
    },
    "reconciliation": {
-    "source_entries": 198,
-    "rows": 192,
-    "entries": 189,
+    "source_entries": 199,
+    "rows": 193,
+    "entries": 190,
     "excluded": [
      {
       "sheet_row": 107,
@@ -752,12 +752,12 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-10T14:53:13.860Z",
+   "snapshot": "2026-12-11T15:37:25.661Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
-   "entries_total": 575,
+   "entries_total": 577,
    "source_rows_total": 488,
-   "preview_entries": 575,
+   "preview_entries": 577,
    "preview_source_rows": 488,
    "fields": [
     "list",
@@ -776,12 +776,12 @@
    "public": "all",
    "lists": {
     "edubot": 488,
-    "other_robot": 87
+    "other_robot": 89
    },
    "reconciliation": {
-    "source_entries": 575,
-    "rows": 575,
-    "entries": 575,
+    "source_entries": 577,
+    "rows": 577,
+    "entries": 577,
     "excluded": [],
     "merged": [],
     "memberships": [],

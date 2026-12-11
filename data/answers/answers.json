@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-094c67dbdaae",
+ "snapshot_id": "answers-ec92ca22d109",
  "inputs": [
   {
    "id": "humanoids",
@@ -38,7 +38,7 @@
   {
    "id": "software",
    "label": "Software profiles",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "meaning": "snapshot export date"
   },
   {
@@ -2108,8 +2108,8 @@
     }
    ],
    "counts": {
-    "cases_total": 177,
-    "records_total": 317,
+    "cases_total": 178,
+    "records_total": 321,
     "customer_records_all": 85,
     "customer_cases_all": 60,
     "humanoid_cases": 34,
@@ -6492,7 +6492,7 @@
    ],
    "short": "34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 317 public Deployments records in 177 cases (one case per deployment id). 85 records in 60 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 321 public Deployments records in 178 cases (one case per deployment id). 85 records in 60 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -6538,7 +6538,7 @@
     {
      "id": "software",
      "label": "Software profiles",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "snapshot export date"
     },
     {
