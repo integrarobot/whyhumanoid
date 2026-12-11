@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261211-0941-radar-humanoides-11-diciembre",
+  "tarea": "Entregar y publicar el radar de robots humanoides de Integrarobot del 5 al 11 de diciembre de 2026",
+  "origen": "Tarea programada de Integrarobot",
+  "fecha": "2026-12-11T09:41:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Siete noticias entregadas por correo en español y publicadas en inglés en el mismo orden y con las mismas fuentes.",
+    "Cinco fichas de empresa actualizadas junto con el índice News y su archivo anual."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Radar en News",
+      "url": "https://whyhumanoid.com/news/#roundup-2026-12-11-humanoid-robots"
+    },
+    {
+      "etiqueta": "Archivo anual",
+      "url": "https://whyhumanoid.com/news/2026/#roundup-2026-12-11-humanoid-robots"
+    },
+    {
+      "etiqueta": "PR editorial",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/756"
+    },
+    {
+      "etiqueta": "Publicación en GitHub Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48746739455"
+    }
+  ],
+  "despliegue": [
+    "PR 756 fusionado como 94e4401a8de71ef13ff334b84e2cea7c515d50bd después de aprobar CI 48743729808 sobre la rama integrada con la actualización de benchmarks.",
+    "Pages 48746739455 publicó el commit descendiente bb3212833740801a78efed0deb368a8e30728428, que incluye la edición."
+  ],
+  "verificaciones": [
+    "51 pruebas editoriales y de empresas correctas, regeneración reproducible y control de datos públicos en verde.",
+    "Comparadas las siete páginas públicas con el paquete guardado, incluidos cuerpos y fuentes. Confirmados el orden en los dos índices, los enlaces recíprocos de las cinco fichas y los recuentos del directorio.",
+    "Confirmado el envío del informe en español mediante Gmail. La evidencia de LOXXESS ya figura en el maestro para el mismo piloto."
+  ],
+  "pendientes": [
+    "Rendimiento del piloto en Bor, primeras entregas y condiciones de acceso a los datos de Moby, y condiciones de ensayo de la carga del Honghu-2."
+  ],
+  "siguiente_accion": "Seguir los resultados y las entregas en las próximas ediciones."
+}
