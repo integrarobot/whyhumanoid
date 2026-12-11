@@ -2,7 +2,7 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-11T13:18:46.259Z",
+ "exported_at": "2026-12-11T13:27:46.727Z",
  "counts": {
   "updates": 75,
   "cases": 45,
@@ -1014,10 +1014,10 @@
    "first_published_at": null
   },
   {
-   "update_id": "du_b4c7eff179da",
+   "update_id": "du_001d1e35f94e",
    "deployment_id": "dep_robotera_chinapost_hangzhou",
    "change_types": [
-    "additional_evidence"
+    "catalogue_correction"
    ],
    "record_ids": [
     "rec_robotera_chinapost_hz_001"
