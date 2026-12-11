@@ -3,7 +3,7 @@
  "framework_version": "1.0.0",
  "cutoff": "2026-12-11",
  "reviewed_at": "2026-12-11",
- "reviewer": "Claude; Codex (wehumanoid public-source review)",
+ "reviewer": "Claude; Codex (wehumanoid public-source review); Codex (RoboSavvy minimal profile)",
  "nota": "Revisión de fuentes del catálogo, no hoja de proyecto. Cita IDs inmutables y extractos literales del corpus público; no añade hechos. Cada proveedor guarda la huella de sus registros fuente. La actualización del 08/12 revisa solo los datos y la interpretación afectados de DART; conserva las revisiones anteriores de los demás proveedores. La ampliación del 11/12 añade solo wehumanoid y conserva las revisiones anteriores de los demás proveedores; no implica una nueva revisión de todas sus fuentes.",
  "providers": {
   "int_1x_dynamics": {
@@ -28579,6 +28579,240 @@
         "future_services"
        ],
        "reason": "No support-capacity commitment, dependency inventory, version lifecycle, spare-parts scope or exit procedure is established."
+      }
+     ],
+     "next_question": "What support, dependency, spare-parts and handover commitments survive an OEM or software change?"
+    }
+   }
+  },
+  "int_robosavvy": {
+   "source_sha256": "068119c586bdf5063fa5a4d335a2dc2b53d1f78e73e488b4c8e25862a635dcad",
+   "considered": [],
+   "nota_interna": "Ficha mínima de proveedor británico. No proyecto documentado ni evidencia de prestación a cliente. RSL queda fuera de esta ficha.",
+   "criteria": {
+    "paid_repetition": {
+     "coverage": "unknown",
+     "summary": "RoboSavvy lists humanoid hardware for education and research. A supplier role is offered; named customers, paid work, operating months and repeated deployments are not established in the reviewed records.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "provider_role",
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "reason": "RoboSavvy lists humanoid hardware for education and research. A supplier role is offered; named customers, paid work, operating months and repeated deployments are not established in the reviewed records."
+      }
+     ],
+     "next_question": "Which paid project, customer reference and operating period can be documented separately from this event?"
+    },
+    "fleet_performance": {
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy record is a hardware offering. No site cohort, operating exposure, intervention rate, accepted output or measured availability is reported.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "reason": "The reviewed RoboSavvy record is a hardware offering. No site cohort, operating exposure, intervention rate, accepted output or measured availability is reported."
+      }
+     ],
+     "next_question": "Which measured performance and intervention data exist for a comparable workload?"
+    },
+    "operations_integration": {
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy profile does not document a humanoid operating workflow or service commitments. Quadruped services are not generalised to its humanoid listings.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "reason": "The reviewed RoboSavvy profile does not document a humanoid operating workflow or service commitments. Quadruped services are not generalised to its humanoid listings."
+      }
+     ],
+     "next_question": "What interfaces, response commitments and human supervision would a scoped project require?"
+    },
+    "repeatable_delivery": {
+     "coverage": "unknown",
+     "summary": "No comparable customer deliveries, commissioning effort, reused interfaces or second-site cost are established for RoboSavvy in the reviewed record.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "reason": "No comparable customer deliveries, commissioning effort, reused interfaces or second-site cost are established for RoboSavvy in the reviewed record."
+      }
+     ],
+     "next_question": "What comparable projects document commissioning effort and the changes needed at a second site?"
+    },
+    "economics_contract": {
+     "coverage": "unknown",
+     "summary": "RoboSavvy has a public hardware offering, but this profile establishes no scoped project quotation, complete operating cost, acceptance terms or matched payback.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "reason": "RoboSavvy has a public hardware offering, but this profile establishes no scoped project quotation, complete operating cost, acceptance terms or matched payback."
+      }
+     ],
+     "next_question": "Can a project-specific quote separate integration, human assistance, maintenance, acceptance and exit costs?"
+    },
+    "data_learning": {
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy record does not allocate data rights, remote access, retention, portability or measured learning on a stated robot version.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "reason": "The reviewed RoboSavvy record does not allocate data rights, remote access, retention, portability or measured learning on a stated robot version."
+      }
+     ],
+     "next_question": "What data rights, remote-access controls and versioned learning tests would apply to this project?"
+    },
+    "team_domain": {
+     "coverage": "unknown",
+     "summary": "RoboSavvy is identified as a UK robotics hardware supplier and distributor. Accountable project staff, customer references and physical deployment experience are not established by this minimal record.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "reason": "RoboSavvy is identified as a UK robotics hardware supplier and distributor. Accountable project staff, customer references and physical deployment experience are not established by this minimal record."
+      }
+     ],
+     "next_question": "Who is accountable for delivery and support, and which comparable physical projects can be referenced?"
+    },
+    "continuity_exit": {
+     "coverage": "unknown",
+     "summary": "The minimal RoboSavvy profile does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments.",
+     "evidence": [
+      {
+       "src": "catalogue",
+       "id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "attribution": "catalogue",
+       "claim": "boundary"
+      }
+     ],
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "reason": "The minimal RoboSavvy profile does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments."
       }
      ],
      "next_question": "What support, dependency, spare-parts and handover commitments survive an OEM or software change?"

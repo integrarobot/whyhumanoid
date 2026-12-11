@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-ec92ca22d109",
+ "snapshot_id": "answers-7f4573a9ba3e",
  "inputs": [
   {
    "id": "humanoids",
@@ -8143,6 +8143,16 @@
       "support"
      ],
      "platforms_text": "Unitree G1/H2; AGIBOT and EngineAI sourcing subject to availability"
+    },
+    {
+     "id": "int_robosavvy",
+     "name": "RoboSavvy Limited",
+     "status": "humanoid",
+     "path": "/companies/robosavvy/",
+     "roles": [
+      "distribution"
+     ],
+     "platforms_text": "Unitree G1+, R1, H1/H1-2; Robotis AI Worker, as shop listings"
     }
    ],
    "counts": {
@@ -8158,7 +8168,7 @@
     "quote_routes": 1,
     "software_relations": 4,
     "software_profiles": 3,
-    "integrators_humanoid": 22,
+    "integrators_humanoid": 23,
     "verification_current": 2,
     "verification_history": 0,
     "hardware_facts": 4,
