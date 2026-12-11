@@ -1,0 +1,462 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-radar-catalogue",
+  "created_at": "2026-12-11T08:27:23.011Z",
+  "created_by": "Why Humanoid editorial",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T07:09:46.136Z"
+  },
+  "note": "Draft. Existing Bor evidence precision, two independent source enhancements and a research benchmark. No new deployment or changed evidence grade. Highlanders remains unplanned until a native empty slot is prepared. Reviewed public split and fresh full native preflight are required before applying.",
+  "editions": [
+    {
+      "edition_id": "source:2026-12-08:loxxess-bor-source-date",
+      "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+      "title": "LOXXESS dates its existing Bor palletizing pilot statement",
+      "published": "2026-12-08",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:moby-direct-source",
+      "url": "https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby",
+      "title": "Primary release on announced Moby developer access",
+      "published": "2026-12-09",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:humanoiddojo",
+      "url": "https://arxiv.org/abs/2612.11989",
+      "title": "HumanoidDojo research benchmark",
+      "published": "2026-12-07",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-10:pudu-d9-gitex",
+      "url": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
+      "title": "Pudu D9 international exhibition at GITEX",
+      "published": "2026-12-10",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:honghu-ii-source",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html",
+      "title": "Honghu II attributed launch figures",
+      "published": "2026-12-07",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-09:highlanders-n",
+      "url": "https://prtimes.jp/main/html/rd/p/000000014.000156831.html",
+      "title": "Highlanders N walks at SEMICON Japan",
+      "published": "2026-12-09",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-08:adx-robots-etf",
+      "url": "https://apigateway.adx.ae/adx/cdn/1.0/content/download/6284053",
+      "title": "Lunate ROBOTS begins trading on ADX",
+      "published": "2026-12-08",
+      "section": "December 5–11 source reconciliation, not an email edition",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "loxxess-bor-source-date",
+      "title": "LOXXESS dates its existing Bor palletizing pilot statement",
+      "edition_id": "source:2026-12-08:loxxess-bor-source-date",
+      "order": 1,
+      "link": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+      "new_information": "Publisher dateline and datePublished metadata agree. No precise trial start, new installation, productivity or measured performance established.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Bor deployment profile; two evidence items, same trial."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "moby-direct-source",
+      "title": "Primary release on announced Moby developer access",
+      "edition_id": "source:2026-12-09:moby-direct-source",
+      "order": 1,
+      "link": "https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby",
+      "new_information": "Manufacturer release confirms intended client access to learned data and skills. Existing announced availability language and model identity remain unchanged.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Public model 258; earlier unnamed platform is separate."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "humanoiddojo",
+      "title": "HumanoidDojo research benchmark",
+      "edition_id": "source:2026-12-07:humanoiddojo",
+      "order": 1,
+      "link": "https://arxiv.org/abs/2612.11989",
+      "new_information": "The v1 preprint has a simulation suite and separate physical robot tests for loco-manipulation; not evidence of field operation.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No prior benchmark at checked primary identity and URL."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "pudu-d9-gitex",
+      "title": "Pudu D9 international exhibition at GITEX",
+      "edition_id": "source:2026-12-10:pudu-d9-gitex",
+      "order": 1,
+      "link": "https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html",
+      "new_information": "The D9 was exhibited; D7 and T300 handled and transported boxes in the fair demonstration. No customer deployment.",
+      "outcome": "already_incorporated",
+      "entity": {
+        "exists": true,
+        "where": "Existing D9 profile 155 already records manufacturer exhibition and source."
+      },
+      "reason": "No new model or operation."
+    },
+    {
+      "item_id": "honghu-ii-source",
+      "title": "Honghu II attributed launch figures",
+      "edition_id": "source:2026-12-07:honghu-ii-source",
+      "order": 1,
+      "link": "https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html",
+      "new_information": "Additional report attributes launch figures to the centre. Retain the generic payload as not comparable; no numeric payload field is added.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Public model 259; distinct from Changhong’s household concept."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "highlanders-n",
+      "title": "Highlanders N walks at SEMICON Japan",
+      "edition_id": "source:2026-12-09:highlanders-n",
+      "order": 1,
+      "link": "https://prtimes.jp/main/html/rd/p/000000014.000156831.html",
+      "new_information": "Prototype demonstration reported by manufacturer; possible 2027 production and Mitsubishi investigation are not production or installation.",
+      "outcome": "pending_decision",
+      "entity": {
+        "exists": false,
+        "where": "No current model identity on the read basis."
+      },
+      "reason": "Sheet grid is full at row 262. Prepare one empty end row with the native grid/table rules, recheck duplicate identity, then plan the typed model entry."
+    },
+    {
+      "item_id": "adx-robots-etf",
+      "title": "Lunate ROBOTS begins trading on ADX",
+      "edition_id": "source:2026-12-08:adx-robots-etf",
+      "order": 1,
+      "link": "https://apigateway.adx.ae/adx/cdn/1.0/content/download/6284053",
+      "new_information": "Listing identity only; no dated portfolio or overlap result is adopted.",
+      "outcome": "out_of_scope",
+      "entity": {
+        "exists": false,
+        "where": "Investment static fund registry uses a separate reviewed proposal."
+      },
+      "reason": "Tracked in dedicated fund-registry PR 757; workbook import is not the path for this fund directory."
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "loxxess-bor-source-date",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 303,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "e9c991c67643be85983e5a6644fe847b7ee928ac1c52171104e16dfa1d0b24af"
+        }
+      },
+      "cells": [
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0883a5f9058bbb938caf41c7b319f06122ea0192aa08c4ad5cb0c015bde21d08"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "private": true,
+          "proposed_hmac": "c27a3a80c71dd574e95f707356974a61de4fe29c4780c41aef87ac2672b9aff1",
+          "expected_previous_hmac": "2d4667f4c57e5812239a3f2ec367fc592dca25443153311a0e9700ce9e85e307"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+          "publisher": "LOXXESS",
+          "published": "2026-12-08",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "moby-direct-source",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 261,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Moby"
+        }
+      },
+      "cells": [
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1",
+          "proposed": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1\n2026-12-11 | Direct Noble release confirms opening of early-access preorders and announced customer access to learned data and skills. No tested portability, clarified access terms or shipped operation | https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby",
+          "publisher": "Noble Machines",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "humanoiddojo",
+      "kind": "append_row",
+      "sheet": "Benchmarks",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "BENCHMARK_ID",
+          "value": "bm-humanoiddojo"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://humanoiddojo.github.io/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "HumanoidDojo"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://humanoiddojo.github.io/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Humanoid loco-manipulation benchmark with 40 main tasks across four simulated environments, dexterous and tactile modules, and four physical tasks on a Unitree G1."
+        },
+        {
+          "column": "D",
+          "header": "BENCHMARK_ID",
+          "expected_previous": "",
+          "proposed": "bm-humanoiddojo"
+        },
+        {
+          "column": "E",
+          "header": "CATEGORY",
+          "expected_previous": "",
+          "proposed": "Robotics evaluation"
+        },
+        {
+          "column": "F",
+          "header": "EVALUATES",
+          "expected_previous": "",
+          "proposed": "Whole-body loco-manipulation by humanoid policies"
+        },
+        {
+          "column": "G",
+          "header": "ENVIRONMENT",
+          "expected_previous": "",
+          "proposed": "Simulation and real robot"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "",
+          "proposed": "40 main simulation tasks; separate Dex4 and Tac8 modules; four physical Unitree G1 tasks"
+        },
+        {
+          "column": "I",
+          "header": "METRICS",
+          "expected_previous": "",
+          "proposed": "Staged progress score and task success; keep simulation and physical protocols separate"
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "",
+          "proposed": "Preprint version 1. Main tasks span four simulated environments. Dex4 and Tac8 use separate configurations. Real4 exercises experimental physical tasks; use each split’s original denominator and protocol."
+        },
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark"
+        },
+        {
+          "column": "O",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2612.11989"
+        },
+        {
+          "column": "P",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "arXiv v1, Sections 3–5"
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-11"
+        },
+        {
+          "column": "R",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary source checked"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Preprint results are protocol-specific; no field reliability, customer operation or pooled simulation-to-real ranking established. No benchmark results imported in this addition."
+        },
+        {
+          "column": "U",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "Humanoid in simulation; physical Unitree G1 for Real4"
+        },
+        {
+          "column": "V",
+          "header": "CAPABILITY_TAGS",
+          "expected_previous": "",
+          "proposed": "whole-body; locomotion; manipulation; dexterity; tactile"
+        },
+        {
+          "column": "X",
+          "header": "RESULTS_COVERAGE",
+          "expected_previous": "",
+          "proposed": "Benchmark protocol only; no scores imported"
+        },
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-07"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2612.11989"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "arXiv submission history, v1"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-11"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.11989",
+          "publisher": "HumanoidDojo authors",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "honghu-ii-source",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 262,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Honghu II"
+        }
+      },
+      "cells": [
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "2026-12-10 | Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source. | https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html ; https://sichuan.scol.com.cn/ggxw/202612/83369959.html",
+          "proposed": "2026-12-10 | Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source. | https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html ; https://sichuan.scol.com.cn/ggxw/202612/83369959.html\n2026-12-11 | Science and Technology Daily relays centre-reported dimensions and payload claim; no comparable payload conditions or customer use | https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html",
+          "publisher": "Science and Technology Daily",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Local private payload; never committed or shared",
+    "cells": 2,
+    "sha256": "548b864b866e3689d11d6a85c21a10ac76f2fea606ab7f30c1e44619cc02f120"
+  }
+}
