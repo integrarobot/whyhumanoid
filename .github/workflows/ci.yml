@@ -128,7 +128,7 @@ jobs:
         run: node tools/build-pages.mjs --check && node tools/export-public.mjs --check && node --no-warnings --test tools/test-deployment-titles.mjs
       - name: Headless render of the page; sitemap lastmod policy and JSON-LD (test-seo-metadata)
         working-directory: tools
-        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-robot-history.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
+        run: npm ci && node verify-site.mjs && node verify-premium-app.mjs && node verify-history-mobile.mjs && node verify-pages.mjs && node verify-components.mjs && node verify-comparator.mjs && node verify-editorial.mjs && node --no-warnings --test test-reports.mjs test-benchmarks-ui.mjs test-benchmark-explorer.mjs test-wiki.mjs test-benchmark-profile.mjs test-economics.mjs test-safety.mjs test-robot-routes.mjs test-robot-hardware.mjs test-robot-history.mjs test-anatomy.mjs test-deployment-updates.mjs test-robot-model-explorer.mjs test-seo-metadata.mjs
       - name: NVIDIA and Tesla research maps, public links and source scope
         run: node --no-warnings --test tools/test-nvidia-robotics.mjs tools/test-tesla-robotics.mjs
       - name: Company search and populated key facts across the public profiles

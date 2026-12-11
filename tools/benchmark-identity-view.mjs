@@ -61,7 +61,7 @@ export function renderIdentitySection(identity, atlas) {
       const grades = Object.entries(c.grades).sort().map(([k, v]) => `<span class="idg-chip ${k === 'none' ? 'g0' : `g${k.slice(1)}`}" title="${fmt(v)} results">${esc(k === 'none' ? 'NG' : k)} ${fmt(v)}</span>`).join(' ');
       return `<li class="idg-ck"><b>${esc(c.label)}</b> <small>${esc(ADAPTATION_LABELS[c.adaptation] ?? c.adaptation)} · ${fmt(c.results)} results</small> ${grades}<ul class="idg-names">${names}</ul></li>`;
     }).join('');
-    return `<details class="idg-model"><summary><span class="idg-mname">${esc(x.name)}</span><span class="idg-fam">${esc(x.family?.name ?? '')}</span><span class="idg-meta">${x.benchmarks.length} benchmark${x.benchmarks.length === 1 ? '' : 's'} · ${x.checkpoints.length} checkpoint${x.checkpoints.length === 1 ? '' : 's'} · ${fmt(x.results)} results</span></summary><ul class="idg-cks">${cks}</ul></details>`;
+    return `<details class="idg-model" id="model-${esc(x.id)}"><summary><span class="idg-mname">${esc(x.name)}</span><span class="idg-fam">${esc(x.family?.name ?? '')}</span><span class="idg-meta">${x.benchmarks.length} benchmark${x.benchmarks.length === 1 ? '' : 's'} · ${x.checkpoints.length} checkpoint${x.checkpoints.length === 1 ? '' : 's'} · ${fmt(x.results)} results</span></summary><ul class="idg-cks">${cks}</ul></details>`;
   }).join('');
   const repRows = m.reporters.slice().sort((a, b) => a.benchmark.localeCompare(b.benchmark) || a.id.localeCompare(b.id)).map((r) => {
     const indep = r.role !== 'central_evaluator' ? '' : r.conflict_of_interest === false ? 'No model of its own' : r.conflict_of_interest === true ? 'Has an interest' : 'Not reviewed';
