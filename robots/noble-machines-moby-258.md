@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noble-machines-moby-258/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-11. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -41,10 +41,12 @@ Confirm exact hardware version, price, shipment terms, developer access, safety 
 - **Model identity**: Moby; next generation announced 2026-12-09. Earlier unnamed Noble platform kept separately; no inherited technical specifications
 - 2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/
 - 2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210\_1
+- 2026-12-11 | Direct Noble release confirms opening of early-access preorders and announced customer access to learned data and skills. No tested portability, clarified access terms or shipped operation | https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby
 - <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
 - <https://news.panasonic.com/global/press/en261209-2>
 - <https://moby.noblemachines.ai/>
 - <https://www.ricoh.com/release/2026/1210_1>
+- <https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby>
 
 ## Per-attribute verification
 

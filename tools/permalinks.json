@@ -786,6 +786,9 @@
     ],
     "259": [
       "chengdu-humanoid-robot-innovation-center-honghu-ii-259"
+    ],
+    "260": [
+      "highlanders-n-260"
     ]
   },
   "companies": {
@@ -6588,6 +6591,15 @@
         "wehumanoid"
       ],
       "robots": [],
+      "organization_ids": []
+    },
+    "mfr_highlanders": {
+      "slugs": [
+        "highlanders"
+      ],
+      "robots": [
+        260
+      ],
       "organization_ids": []
     }
   },
