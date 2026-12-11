@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261211-1450-daily-enviada-y-publicada",
+  "tarea": "Comprobar el envío del diario del 11 de diciembre y publicar la misma edición íntegra en News",
+  "origen": "Tarea programada comprobar-why-humanoid-daily; autorización permanente de Javier",
+  "fecha": "2026-12-11T14:50:25+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "3 noticias confirmadas sent por Resend y conciliadas en la cola compartida.",
+    "Publicada la misma copia completa arriba de News; la edición del 10 pasa al archivo conservando todas las direcciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición permanente",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-11/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/767"
+    }
+  ],
+  "despliegue": [
+    "PR 767, head 215673b86e53012abcfe8c8ded1e0a47daa5dbf8, fusión 4eedeed63e21e10975bdd6c1704bc3f886fb8c08.",
+    "CI 48790613835 y Pages 48795469002 correctos; producción verificada."
+  ],
+  "verificaciones": [
+    "Identidad, integridad, segmento y tema de producción coincidentes con recibo real sent. Entrega individual sin acreditar.",
+    "63 pruebas focalizadas y controles editoriales, empresas, CSP, datos públicos y páginas correctos.",
+    "390/1440 px con y sin JavaScript: 3 noticias con textos, orden, fecha y fuentes exactos; 899 direcciones anteriores y 21 URLs HTTP 200 conservados.",
+    "CI pasó en el segundo intento del mismo head: el primero tuvo una espera de navegación de RoboBuilder; su control no se cambió ni se omitió."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las comprobaciones y publicar próximas ediciones realmente enviadas, sin reenviar para corregir la web."
+}
