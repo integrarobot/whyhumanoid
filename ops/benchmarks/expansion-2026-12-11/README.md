@@ -1,6 +1,6 @@
 # Source-checked evidence expansion, 11 December 2026
 
-Additive implementation of the original Claude proposal. This batch adds four resources and 543 observations to the native master, preserving all 31 previous resource objects and all 2,739 previous observations. It does not claim that every phase of the proposal is complete.
+Additive implementation of the original Claude proposal. This batch adds four resources and 543 observations to the native master, preserving the source fields of all 31 previous resources and all 2,739 previous observations. The AA-Sim derived observation count increases from 307 to 310. It does not claim that every phase of the proposal is complete.
 
 ## Primary-source review
 
