@@ -1,0 +1,81 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-duraloy-source-month",
+  "created_at": "2026-12-11T15:17:34Z",
+  "created_by": "Codex, authorized catalogue source-date precision",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T15:06:30.021Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-10:instinct-duraloy-source-precision",
+      "url": "https://x.com/weiyezha/status/2131087969486348660",
+      "title": "Instinct Robotics announcement and historical Duraloy source context",
+      "published": "2026-12-10",
+      "section": "Verified catalogue source precision",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item-001",
+      "edition_id": "source:2026-12-10:instinct-duraloy-source-precision",
+      "order": 1,
+      "title": "Preserve month precision of the Duraloy vendor case publication",
+      "link": "https://www.instinct-robotics.com/duraloy-technologies",
+      "new_information": "The first-party case page explicitly displays December 2026 without a day. Preserve 2026-12 in publication_date; it is source publication, not an installed or operational start date.",
+      "entity": {
+        "exists": true,
+        "where": "The already-written historical Duraloy case; exact record identity retained in the private payload."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 320,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "84e94eea243144eec3a9258ad70cab4b9440dc90818d996f0e6bb6b12efad155"
+        }
+      },
+      "cells": [
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36e848c1e9377a93ff852aab7eab5c439d8e0bf47d6bc21e1bb808be0e98e2ae"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.instinct-robotics.com/duraloy-technologies",
+          "publisher": "Instinct Robotics",
+          "published": "2026-12",
+          "reviewed": "2026-12-11",
+          "precision": "month",
+          "note": "Visible month label; no exact day or operating start is inferred."
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private local payload retained outside Git for the authorized native writer",
+    "cells": 1,
+    "sha256": "8f4263f767ede2cc0a0fa99976444ac5272fba653ea892114b02318e526af8ea"
+  },
+  "notes": [
+    "The original WP-20261211-daily-catalogue plan is written, immutable and verified at 190 values. This separate one-cell precision plan does not amend or replay it. Both are published together after independent readback."
+  ]
+}
