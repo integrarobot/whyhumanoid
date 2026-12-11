@@ -1,0 +1,235 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-robosavvy-minimal",
+  "created_at": "2026-12-11T17:05:23.724Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T15:37:25.661Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:robosavvy-minimal",
+      "url": "https://robosavvy.co.uk/about-us",
+      "title": "RoboSavvy minimal supplier identity",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "section": "Catalogue source review, not newsletter",
+      "item_count": 1,
+      "observed_at": "2026-12-11"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "robosavvy-provider",
+      "edition_id": "source:undated:robosavvy-minimal",
+      "order": 1,
+      "title": "RoboSavvy UK hardware supplier",
+      "link": "https://robosavvy.co.uk/about-us",
+      "new_information": "Minimal supplier profile from public identity and shop listings",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": false
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "robosavvy-provider",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 69,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_robosavvy"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "RoboSavvy"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://robosavvy.co.uk/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "UK supplier and distributor of robotics hardware for education and research. Its shop lists humanoid platforms, including Unitree G1+, R1 and H1/H1-2, and Robotis AI Worker."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_robosavvy"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "RoboSavvy Limited"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Robotics hardware supplier; distributor"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "United Kingdom"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Unitree G1+, R1, H1/H1-2; Robotis AI Worker, as shop listings"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Education; research"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Public humanoid hardware offering"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Commercial hardware offering; no customer deployment established in the reviewed public sources."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": ""
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://robosavvy.co.uk/about-us\nhttps://robosavvy.co.uk/\nhttps://robosavvy.co.uk/brands/unitree.html\nhttps://robosavvy.co.uk/unitree-g1plus.html\nhttps://find-and-update.company-information.service.gov.uk/company/05239169"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Undated seller pages; review date is not a launch or delivery date."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-11"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "UK legal identity listed by Companies House (05239169). Product listings and offered support are seller statements."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids."
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid hardware offering for education and research; distributor role, not a confirmed deployment lead."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robosavvy.co.uk/about-us",
+          "publisher": "RoboSavvy",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://robosavvy.co.uk/brands/unitree.html",
+          "publisher": "RoboSavvy",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+          "publisher": "Companies House",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}

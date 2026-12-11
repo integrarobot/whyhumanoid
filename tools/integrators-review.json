@@ -318,6 +318,10 @@
     "int_wehumanoid": {
       "group": "provider_project",
       "basis": "Provider-reported G2 event demonstration; host and organiser corroborate the event and participation, not robot task performance."
+    },
+    "int_robosavvy": {
+      "group": "offering",
+      "basis": "Commercial hardware offering; no customer deployment established in the reviewed public sources."
     }
   },
   "project_types": {

@@ -6651,6 +6651,13 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_robosavvy.co.uk": {
+      "slugs": [
+        "robosavvy"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

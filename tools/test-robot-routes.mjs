@@ -187,7 +187,8 @@ test('model over the real pages: exact providers need a confirmed platform; refe
   assert.deepEqual(h1.providers.family.map((p) => p.id), ['int_saphai']);
   const ids = [...h1.providers.exact, ...h1.providers.family, ...h1.providers.maker].map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length, 'one card per provider');
-  assert.equal(h1.references, 1, 'Reply references H1 without a confirmed supply role');
+  assert.equal(h1.references, 2, 'Reply and the minimal RoboSavvy shop listing remain references, not reviewed H1 supply routes');
+  assert.ok(!exact.includes('int_robosavvy') && !h1.providers.maker.some((p) => p.id === 'int_robosavvy'), 'a shop listing does not establish a reviewed model-specific supply route');
   assert.ok(!exact.includes('int_reply') && !h1.providers.maker.some((p) => p.id === 'int_reply'), 'a provider that only references H1 is not a route');
   assert.ok(!exact.includes('int_generation_robots') && h1.providers.maker.some((p) => p.id === 'int_generation_robots'), 'an unconfirmed H1 mention stays at maker scope');
   const d5 = all.find((r) => r.robotId === 6);

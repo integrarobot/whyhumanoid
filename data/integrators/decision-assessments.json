@@ -9,8 +9,8 @@
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 67,
-   "snapshot": "2026-12-11T06:49:19.696Z"
+   "providers": 68,
+   "snapshot": "2026-12-11T17:06:43.795Z"
   },
   "linked_evidence": {
    "tabs": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 67,
-  "records": 536,
+  "providers": 68,
+  "records": 544,
   "by_criterion": {
    "paid_repetition": {
     "limited": 31,
     "stated_only": 29,
-    "unknown": 7
+    "unknown": 8
    },
    "fleet_performance": {
     "limited": 27,
     "stated_only": 5,
-    "unknown": 35
+    "unknown": 36
    },
    "operations_integration": {
     "limited": 18,
     "stated_only": 47,
-    "unknown": 2
+    "unknown": 3
    },
    "repeatable_delivery": {
     "limited": 9,
     "stated_only": 22,
-    "unknown": 36
+    "unknown": 37
    },
    "economics_contract": {
     "limited": 3,
     "stated_only": 49,
-    "unknown": 15
+    "unknown": 16
    },
    "data_learning": {
     "limited": 5,
     "stated_only": 18,
-    "unknown": 44
+    "unknown": 45
    },
    "team_domain": {
     "limited": 39,
     "stated_only": 27,
-    "unknown": 1
+    "unknown": 2
    },
    "continuity_exit": {
     "limited": 5,
     "stated_only": 60,
-    "unknown": 2
+    "unknown": 3
    }
   },
   "by_coverage": {
    "limited": 137,
    "stated_only": 257,
-   "unknown": 142
+   "unknown": 150
   }
  },
  "providers": [
@@ -36422,6 +36422,512 @@
        "sources": [
         {
          "url": "https://robonex.ch/en/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "int_robosavvy",
+   "name": "RoboSavvy Limited",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-11",
+   "source_sha256": "068119c586bdf5063fa5a4d335a2dc2b53d1f78e73e488b4c8e25862a635dcad",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "unknown",
+     "summary": "RoboSavvy lists humanoid hardware for education and research. A supplier role is offered; named customers, paid work, operating months and repeated deployments are not established in the reviewed records.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "provider_role",
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "This provider's role in the work",
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "RoboSavvy lists humanoid hardware for education and research. A supplier role is offered; named customers, paid work, operating months and repeated deployments are not established in the reviewed records."
+      }
+     ],
+     "next_question": "Which paid project, customer reference and operating period can be documented separately from this event?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy record is a hardware offering. No site cohort, operating exposure, intervention rate, accepted output or measured availability is reported.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "The reviewed RoboSavvy record is a hardware offering. No site cohort, operating exposure, intervention rate, accepted output or measured availability is reported."
+      }
+     ],
+     "next_question": "Which measured performance and intervention data exist for a comparable workload?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy profile does not document a humanoid operating workflow or service commitments. Quadruped services are not generalised to its humanoid listings.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "The reviewed RoboSavvy profile does not document a humanoid operating workflow or service commitments. Quadruped services are not generalised to its humanoid listings."
+      }
+     ],
+     "next_question": "What interfaces, response commitments and human supervision would a scoped project require?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "No comparable customer deliveries, commissioning effort, reused interfaces or second-site cost are established for RoboSavvy in the reviewed record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "No comparable customer deliveries, commissioning effort, reused interfaces or second-site cost are established for RoboSavvy in the reviewed record."
+      }
+     ],
+     "next_question": "What comparable projects document commissioning effort and the changes needed at a second site?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "RoboSavvy has a public hardware offering, but this profile establishes no scoped project quotation, complete operating cost, acceptance terms or matched payback.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "RoboSavvy has a public hardware offering, but this profile establishes no scoped project quotation, complete operating cost, acceptance terms or matched payback."
+      }
+     ],
+     "next_question": "Can a project-specific quote separate integration, human assistance, maintenance, acceptance and exit costs?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "The reviewed RoboSavvy record does not allocate data rights, remote access, retention, portability or measured learning on a stated robot version.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "The reviewed RoboSavvy record does not allocate data rights, remote access, retention, portability or measured learning on a stated robot version."
+      }
+     ],
+     "next_question": "What data rights, remote-access controls and versioned learning tests would apply to this project?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "RoboSavvy is identified as a UK robotics hardware supplier and distributor. Accountable project staff, customer references and physical deployment experience are not established by this minimal record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "RoboSavvy is identified as a UK robotics hardware supplier and distributor. Accountable project staff, customer references and physical deployment experience are not established by this minimal record."
+      }
+     ],
+     "next_question": "Who is accountable for delivery and support, and which comparable physical projects can be referenced?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "The minimal RoboSavvy profile does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "The minimal RoboSavvy profile does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments."
+      }
+     ],
+     "next_question": "What support, dependency, spare-parts and handover commitments survive an OEM or software change?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_robosavvy",
+       "field": "limitations",
+       "excerpt": "No verified customer deployment, delivery, stock, price or SLA is established here. Seller claims of Unitree authorisation and distributor history are not independently confirmed by Unitree. Quadruped services are not generalised to humanoids.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated seller pages; review date is not a launch or delivery date.",
+       "sources": [
+        {
+         "url": "https://robosavvy.co.uk/about-us",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/brands/unitree.html",
+         "locator": null
+        },
+        {
+         "url": "https://robosavvy.co.uk/unitree-g1plus.html",
+         "locator": null
+        },
+        {
+         "url": "https://find-and-update.company-information.service.gov.uk/company/05239169",
          "locator": null
         }
        ]
