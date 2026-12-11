@@ -1,0 +1,224 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-weekly-history-correction",
+  "created_at": "2026-12-11T13:26:50.036Z",
+  "created_by": "Codex, authorized weekly master reconciliation",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T13:18:46.259Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-11:weekly-history-correction",
+      "url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+      "title": "Record the reviewed evidence-grade correction without rewriting history",
+      "published": "2026-11-26",
+      "section": "Weekly catalogue reconciliation",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item-001",
+      "edition_id": "source:2026-12-11:weekly-history-correction",
+      "order": 1,
+      "title": "Supersede the interpretation tied to the previous evidence revision",
+      "link": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+      "new_information": "Explicit history of the already-reviewed classification correction; no new operational claim or metric.",
+      "entity": {
+        "exists": true,
+        "where": "Existing evidence and reviewed history; private identifiers and prior revision hash remain in the protected payload."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Deployment Updates",
+      "row": 24,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "03a201953b889ca71acb98df98ac5b74323c866de4110b1827c6e4e3afb62120"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "review_state",
+          "private": true,
+          "proposed_hmac": "b463a0a98958d211e7e05d5ec9ec353c8ff38865ada4681d855339c989ab8938",
+          "expected_previous_hmac": "936bbdf2041c111b8c06c28c1cf03e4e499025a41e0ef8838ec8371526c81e8f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+          "publisher": "ROBOTERA / PR Newswire",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "item-001",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 77,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "2721eef9ba7f00ca95b603f73380dbe87939a6095d7c907debcf9c238cf0899b"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "129dc6b6955094792444cf4001c2abfbc7b3c79ffc327d022cab362f6185e3fd"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "08134b36c15c5223261df8117876d009ffafaa628f6dc09d547d8439a4907abe"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6501bae150b0b8939d2eaba816a44c5be7e7e7edbf27f224695bc21cefa02ab5"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a83839aea5add6198f09a04d35aa46f5a8cb218759042900dd42e88818381ad"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "effadc1cbb212c888a4df87d6cbccde280d12864fb2a5c8b6553fd18a29ff350"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bcd7ee9738da0815502380bbc6faec94a384630cc82fbd01fb4f1ca6de73beac"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb80f8d22f1f2db068828fcf67a227962a628bdc00a982ed3b48d9d637929e37"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aea3b2927827410ab5a5c40201b24bf2b81e7c47a31ffd4647e23bba87353032"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4cc9766f48a2f2e0608e781270785f2d7cf4e7ea6d9be2ecd766e51323e9f220"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a5dda611a3fc552bdbfa004267c88d4bccc5e036dfb019d9eed4e8c9bfba4eb"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed6fe72a04161c3ffd9f67f4a3fe1a623c30bc88f66d4343e6d4653fb4239e42"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2538c08710cb2894999305a18aa920506d885773292a0a74f52b71e9b9147db2"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "35879b32a2df45c2790046b8c0cae001f64adb0fa2b29b11a33d1545976c98fc"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4206564a733e957297108e9c1c667a06b777b8d70beb64f8cf2e813bdec398ef"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "11cb7fa32a202b667cc87907f7c0b3351e6b524cb38b41e20e245b064724dd76"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1099f53ed34a413ae4de61de9b716abddd3b9043ff263ef35333ea1bb8812e2a"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1c76fb423aa7267a754728281520752c0152180148b434e3024783d1999c42e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/robotera-puts-45-humanoid-robots-into-large-scale-fleet-operations-at-china-post-302951216.html",
+          "publisher": "ROBOTERA / PR Newswire",
+          "published": "2026-11-26",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private local handoff for the authorized Codex native writer; retained outside Git",
+    "cells": 18,
+    "sha256": "9ff18c8fc5afaf0603d2cc94ea09f20ec61aa9fed3cdd6f577464dad96a116aa"
+  },
+  "notes": [
+    "The previously written weekly-history-completion plan is immutable and unchanged. Preserve the old row and all prior payloads; withdraw only by a reviewed same-case successor with the exact prior revision reference."
+  ]
+}
