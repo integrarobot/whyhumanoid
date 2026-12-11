@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "source_digest": "74ee27248812f797ed87c429b01527aba8844807fbdc7ab64d46be5b5613bb3a",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-11",
+    "edition_id": "wh-daily-2026-12-11",
+    "subject": "Instinct announces $8M; robots that cook and learn",
+    "preheader": "Metal grinding, cooking arms and simulation-guided robot agents: three developments, with the evidence in view.",
+    "review": {
+      "reviewed_at": "2026-12-11T13:05:30+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "Three developments today: new funding for robotic metal grinding, a language-to-action agent and cooking arms moving beyond the lab. We separate the announcements from earlier installations and planned access.",
+    "glance": [
+      "Funding: Instinct Robotics announces $8 million; its Duraloy installation was reported earlier.",
+      "Industry: Runtime describes a simulation-guided agent; Gambit shows cooking arms."
+    ],
+    "lead": {
+      "id": "daily-2026-12-11-01",
+      "title": "Instinct Robotics announces $8 million for AI-powered metal grinding",
+      "summary": "Instinct Robotics CEO Weiye Zhao announced $8 million in funding on December 10. Its InstinctGrind cell scans metal castings and generates grinding paths without CAD files or manual robot programming. The vendor estimates about 10 minutes for initial setup of a new part, followed by an engineer's path review and first-piece validation. Separately, an October report by the Steel Founders' Society of America documented an installation with Duraloy Technologies, where an operator identifies the areas to grind. The funding announcement gives no round stage, investors or valuation; the earlier installation is not a new rollout.",
+      "sources": [
+        "https://x.com/weiyezha/status/2131087969486348660",
+        "https://www.instinct-robotics.com/instinctgrind",
+        "https://www.sfsa.org/sfsa-casteel-reporter-october-2026/#casteel-commentary"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-11-02",
+        "title": "Runtime announces a language-to-action robotics agent",
+        "summary": "Runtime's December 10 announcement describes an agent that takes natural-language instructions, explores possible actions in simulation, then executes a selected strategy on a physical robot. The company says it remembers successful strategies for reuse and plans to provide access through one API. An earlier founder-authored Y Combinator post lists early access for January. Neither announcement establishes a generally available API or routine customer operation.",
+        "sources": [
+          "https://x.com/runtimesi/status/2130823587569537331",
+          "https://www.ycombinator.com/launches/Wkk-runtime-fast-reliable-agentic-robotics",
+          "https://runtime.si/"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-11-03",
+        "title": "Gambit Robotics shows coordinated arms for cooking",
+        "summary": "Gambit Robotics is developing coordinated cooking arms that combine colour and thermal cameras to track food and adjust heat, stirring and other actions as a dish cooks. In a December 10 post, co-founder Nicole Maffeo says the robots cook without teleoperation and are moving beyond the lab. Its website invites discussions about pilots. No named customer kitchen, installation date or production performance is established by these sources.",
+        "sources": [
+          "https://gambitrobotics.ai/",
+          "https://x.com/nicole_maffeo/status/2131088747362177495"
+        ],
+        "topic": "industry"
+      }
+    ]
+  }
+}
