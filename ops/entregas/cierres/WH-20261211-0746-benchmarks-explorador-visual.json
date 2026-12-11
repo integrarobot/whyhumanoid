@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261211-0746-benchmarks-explorador-visual",
+  "tarea": "Publicar arriba de Benchmarks las vistas visuales sustentadas por los datos existentes de la propuesta de Claude y conservar todo lo anterior debajo.",
+  "origen": "Javier, 11/12/2026, pidió recuperar e implementar la propuesta y después pedir a Claude guardarla en la carpeta compartida.",
+  "fecha": "2026-12-11T07:46:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Explorador visual nuevo: rendimiento frente a coste y tiempo de AA-Robotics-Sim, pares POLARIS y matriz de cobertura de modelos con evidencia.",
+    "28 modelos, 30 pares y 9 configuraciones con telemetría; ausencias explícitas, condiciones exactas y enlaces a los resultados originales.",
+    "El texto y los datos anteriores permanecen íntegros debajo; se añaden anclas a los modelos.",
+    "Propuesta completa y maquetas originales exportadas por Claude y recuperadas en la carpeta compartida."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Explorador",
+      "url": "https://whyhumanoid.com/benchmarks/#physical-ai-explorer"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/751"
+    },
+    {
+      "etiqueta": "Propuesta y maquetas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/750"
+    }
+  ],
+  "despliegue": [
+    "PR751 fusionado en a7b93e764fda143f040a07dd784b6085032a4aa4, con CI 48727917371 correcto en la cabeza 10beda16701bbb8bb8aa913d9532cd96ab6314b4.",
+    "Pages 48730415019 correcto. Producción comprobada a 320/390/900/1440 píxeles, con y sin JavaScript.",
+    "Propuesta y maquetas compartidas en PR750, fusionado con CI correcto en 74d0c136ccf251b725c575704c3dcb6af4baf820."
+  ],
+  "verificaciones": [
+    "43 pruebas locales de interfaz, identidad, CSP y exactitud de joins correctas; guardias públicas, build reproducible y verify-pages correctos.",
+    "Ocho recorridos de navegador a 320/390/900/1440, con y sin JavaScript: sin desbordamiento ni errores, fuentes correctas, filtro y anclas de modelo operativos.",
+    "Retirar el explorador nuevo deja idéntico todo el texto anterior de la página.",
+    "La comparación de la página pública confirma que todo el texto anterior permanece idéntico después de retirar el explorador nuevo."
+  ],
+  "pendientes": [
+    "El roadmap original no está completo: faltan revisión completa de identidades, datos nuevos y mediciones de hardware verificadas.",
+    "Índice propio y medición propia requieren las decisiones y datos que dejó pendientes la propuesta; esta entrega no los inventa ni activa.",
+    "El registro de grados original conserva el estado proposed y sus nombres sin resolver."
+  ],
+  "siguiente_accion": "Revisar la identidad y nuevas fuentes del roadmap antes de ampliar las comparaciones o construir un índice."
+}
