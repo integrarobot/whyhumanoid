@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fraunhofer",
+    "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+    "resolved_url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+    "captured_at": "2026-12-11T07:04:22.971493+00:00",
+    "sha256": "14cf01ce922cb033a05e3088a0f2bc397213d285818a0d6bfffbbb8dd0dcc9ca",
+    "bytes": 41797,
+    "content_type": "text/html;charset=utf-8",
+    "archive_access": "Private review capture; original source linked. A checksum records captured bytes, not independent replication."
+  },
+  {
+    "id": "aa-real",
+    "url": "https://artificialanalysis.ai/articles/aa-robotics",
+    "resolved_url": "https://artificialanalysis.ai/articles/aa-robotics",
+    "captured_at": "2026-12-11T07:04:23.514247+00:00",
+    "sha256": "7a8971ef3a2fc9c32e991b67bfea8514b13b7f91031209984633d6626a47c9d3",
+    "bytes": 681947,
+    "content_type": "text/html; charset=utf-8",
+    "archive_access": "Private review capture; original source linked. A checksum records captured bytes, not independent replication."
+  },
+  {
+    "id": "aa-sim",
+    "url": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+    "resolved_url": "https://artificialanalysis.ai/articles/aa-robotics-sim",
+    "captured_at": "2026-12-11T07:04:23.851053+00:00",
+    "sha256": "d7924b9e69c6d595d7ce5acbc227c243264706a7dc0490a03469c273417b5186",
+    "bytes": 555027,
+    "content_type": "text/html; charset=utf-8",
+    "archive_access": "Private review capture; original source linked. A checksum records captured bytes, not independent replication."
+  },
+  {
+    "id": "robochallenge",
+    "url": "https://arxiv.org/html/2510.17950v1",
+    "resolved_url": "https://arxiv.org/html/2510.17950v1",
+    "captured_at": "2026-12-11T07:04:23.999610+00:00",
+    "sha256": "2294e466823f3b748b90af7f2e7601e86282004321419163a1760c71821060bd",
+    "bytes": 170154,
+    "content_type": "text/html; charset=utf-8",
+    "archive_access": "Private review capture; original source linked. A checksum records captured bytes, not independent replication."
+  },
+  {
+    "id": "vla-replica",
+    "url": "https://arxiv.org/html/2605.20774v2",
+    "resolved_url": "https://arxiv.org/html/2605.20774v2",
+    "captured_at": "2026-12-11T07:04:24.164469+00:00",
+    "sha256": "37bb5fb7a2b4b04047a8a556680e49c7abb9ba5bbea8ac8bbf2e4976f3c05b4c",
+    "bytes": 1102057,
+    "content_type": "text/html; charset=utf-8",
+    "archive_access": "Private review capture; original source linked. A checksum records captured bytes, not independent replication."
+  }
+]

@@ -123,11 +123,16 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the committed snapshot covers 31 resources (including the RoboBuilder batch), with one awaiting results, and preserves the original 34 values', () => {
-  const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
-  assert.deepEqual(snapshotProblems(atlas), []);
-  const c = atlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [31, 30, 2739, 1]);
+test('the expanded snapshot covers 35 resources and preserves all historical resource groups and original 34 values', () => {
+  const fullAtlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
+  assert.deepEqual(snapshotProblems(fullAtlas), []);
+  const batch=JSON.parse(readFileSync(new URL('../../ops/benchmarks/expansion-2026-12-11/native-readback.json',import.meta.url),'utf8'));
+  const resultIds=new Set(batch.results.map(r=>r[0])),benchmarkIds=new Set(batch.benchmarks.map(r=>r[3]));
+  assert.equal(resultIds.size,543);assert.equal(benchmarkIds.size,4);
+  const atlas={...fullAtlas,benchmarks:fullAtlas.benchmarks.filter(b=>!benchmarkIds.has(b.id)),results:fullAtlas.results.filter(r=>!resultIds.has(r.id))};
+  assert.equal(atlas.results.length,2739);assert.equal(atlas.benchmarks.length,31);
+  const c = fullAtlas.counts;
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [35, 34, 3282, 1]);
   assert.deepEqual(atlas.results.filter((r) => r.benchmark_id === 'bm-robobuilder').map((r) => [r.value, r.n_evals, r.unit]), [[0, 15, 'designs'], [18, 67, 'designs'], [5, 67, 'designs']]);
   // The AGENTIC3 batch (added by id on 2026-12-08 from the native read-back): ENPIRE and four pooled PAW verdict counts.
   const agentic = (r) => r.benchmark_id === 'bm-enpire' || r.id.startsWith('res-paw-agentic-verdict-');
@@ -144,8 +149,8 @@ test('the committed snapshot covers 31 resources (including the RoboBuilder batc
   assert.ok(paw.filter((r) => !/Overall/.test(r.track)).every((r) => r.n_evals === null));
   assert.deepEqual([piq.filter((r) => r.benchmark_version === 'Original').length, piq.filter((r) => r.benchmark_version === 'Verified').length], [8, 2]);
   for (const g of new Set(piq.map((r) => r.comparability_group))) assert.equal(new Set(piq.filter((r) => r.comparability_group === g).map((r) => r.benchmark_version)).size, 1, `${g} mixes variants`);
-  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks', 'Kendall tau-a x100', 'MAE x100 on 1-5 reward scale', 'points (0-100)', 'episodes', 'USD/episode', 'min/episode', 's/episode', 'designs']);
-  for (const r of atlas.results) {
+  const nativeUnits = new Set(['%', 'fraction', 'fraction (native success-derived score)', 'PS points (native published table scale)', 'rating points', 'return', 'score [0,1]', 'score points', 'seconds', 'source-native units', 'tasks', 'Kendall tau-a x100', 'MAE x100 on 1-5 reward scale', 'points (0-100)', 'episodes', 'USD/episode', 'min/episode', 's/episode', 'designs', 'USD/task', 'min', 'N']);
+  for (const r of fullAtlas.results) {
     assert.ok(nativeUnits.has(r.unit), `${r.id}: reviewed source-native unit`);
     assert.equal(typeof r.value, 'number', `${r.id}: a transcribed numerical observation`);
     if (r.unit === '%') assert.ok(r.value >= 0 && r.value <= 100, `${r.id}: percentages use 0–100, including legitimate values below 1%`);
@@ -254,12 +259,17 @@ test('the Qualia batch (30 Nov 2026): three video-evaluation protocols and five 
   assert.match(q.find((r) => r.unit.startsWith('MAE')).conditions, /MAE 0\.377, not 37\.7% success/);
 });
 
-test('AA-Robotics-Sim v0.1 (30 Nov 2026): 307 observations in 31 own groups, native units and denominators, announcement date only', () => {
+test('AA-Sim preserves 307 historical observations and separately adds three Sol Max telemetry records with unknown N', () => {
   const atlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   const b = atlas.benchmarks.find((x) => x.id === 'bm-aa-robotics-sim');
   assert.deepEqual([b.public_date, b.public_date_meaning, b.environment, b.setting], ['2026-11-25', 'official_announcement', 'Simulation (Isaac Sim)', 'sim']);
   assert.match(b.public_date_note, /Evaluation run dates are undisclosed/);
-  const r = atlas.results.filter((x) => x.benchmark_id === 'bm-aa-robotics-sim');
+  const batch=JSON.parse(readFileSync(new URL('../../ops/benchmarks/expansion-2026-12-11/native-readback.json',import.meta.url),'utf8'));
+  const added=new Set(batch.results.map(r=>r[0]));
+  const extra=atlas.results.filter(r=>r.benchmark_id==='bm-aa-robotics-sim'&&added.has(r.id));
+  assert.deepEqual(extra.map(r=>[r.model,r.value,r.unit,r.n_evals]),[['GPT-6.2 Sol',1.78,'USD/episode',null],['GPT-6.2 Sol',27.3,'min/episode',null],['GPT-6.2 Sol',40,'s/episode',null]]);
+  assert.ok(extra.every(r=>r.model_configuration==='max reasoning effort; OpenAI'&&r.track==='Evaluation telemetry'));
+  const r = atlas.results.filter((x) => x.benchmark_id === 'bm-aa-robotics-sim'&&!added.has(x.id));
   assert.equal(r.length, 307);
   assert.ok(r.every((x) => x.result_date === null && x.date_meaning === null), 'no evaluation run date is invented');
   assert.ok(r.every((x) => x.source_url.startsWith('https://artificialanalysis.ai/articles/aa-robotics-sim')), 'every value cites the article');

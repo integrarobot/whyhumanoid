@@ -9,13 +9,13 @@ const atlas=read('data/benchmarks/atlas.json'), identity=read('data/benchmarks/i
 const fresh=()=>structuredClone(atlas);
 test('cost joins the exact configuration, never the other Sol reasoning effort; missing stays missing',()=>{
  const m=explorerData(atlas,identity);
- assert.equal(m.performance.length,10);assert.equal(m.performance.filter(p=>p.cost).length,9);
+ assert.equal(m.performance.length,10);assert.equal(m.performance.filter(p=>p.cost).length,10);
  const sol=m.performance.filter(p=>p.score.model==='GPT-6.2 Sol');
  assert.equal(sol.find(p=>p.score.model_configuration.startsWith('xhigh')).cost.value,.98);
- assert.equal(sol.find(p=>p.score.model_configuration.startsWith('max')).cost,null);
+ assert.equal(sol.find(p=>p.score.model_configuration.startsWith('max')).cost.value,1.78);
  for(const p of m.performance.filter(p=>p.cost)){
   assert.equal(p.score.model_configuration,p.cost.model_configuration);
-  assert.equal(p.score.n_evals,100);assert.equal(p.cost.n_evals,110);
+  assert.equal(p.score.n_evals,100);assert.equal(p.cost.n_evals,p.score.model==='GPT-6.2 Sol'&&p.score.model_configuration.startsWith('max')?null:110);
  }
  const a=fresh();const cost=a.results.find(r=>r.id.endsWith('gpt-6-2-sol-evaluation-telemetry-mean-cost'));
  cost.benchmark_version='Different protocol';
@@ -48,9 +48,9 @@ test('coverage counts only explicitly mapped checkpoints and keeps all grades in
 test('charts and every source link work without JavaScript; all previous sections remain below',()=>{
  const html=readFileSync(new URL('benchmarks/index.html',root),'utf8');const dom=new JSDOM(html,{url:'https://whyhumanoid.com/benchmarks/'});const d=dom.window.document;
  const explorer=d.querySelector('#physical-ai-explorer');assert.ok(explorer);
- assert.equal(d.querySelector('main h2').id,'bex-h');
+ assert.equal(d.querySelector('main h2').textContent,'From model scores to tested systems');
  for(const id of ['evidence-grades','evolution','evolution-results','industrial-gaps','results','landscape','compare','observations','resources','atlas-method'])assert.ok(html.indexOf(`id="${id}"`)>html.indexOf('id="physical-ai-explorer"'));
- assert.equal(explorer.querySelectorAll('#performance-cost svg[aria-labelledby^="bex-cost"] circle').length,9);
+ assert.equal(explorer.querySelectorAll('#performance-cost svg[aria-labelledby^="bex-cost"] circle').length,10);
  assert.equal(explorer.querySelectorAll('#simulation-real svg circle').length,30);
  const documents=new Map();
  for(const a of explorer.querySelectorAll('a[href]')){
@@ -74,4 +74,12 @@ test('task highlights do not drop pairs or fetch data; coverage links reveal the
  assert.equal(w.document.querySelectorAll('[data-bex-task]').length,30);assert.equal(w.document.querySelectorAll('.bex-dim').length,25);
  select.value='all';select.dispatchEvent(new w.Event('change'));assert.equal(w.document.querySelectorAll('.bex-dim').length,0);
  const model=w.document.querySelector('#model-md_pi05');assert.ok(model?.open);dom.window.close();
+});
+test('new comparator loads on request, preserves scope warnings and can recover a failed fetch',async()=>{
+ const dom=new JSDOM(readFileSync(new URL('benchmarks/index.html',root),'utf8'),{url:'https://whyhumanoid.com/benchmarks/',runScripts:'outside-only'}),w=dom.window;let calls=0;
+ w.fetch=async()=>{calls++;return calls===1?{ok:false}:{ok:true,json:async()=>structuredClone(atlas)}};
+ w.eval(readFileSync(new URL('assets/benchmark-evidence-core.js',root),'utf8'));w.eval(readFileSync(new URL('assets/benchmark-evidence.js',root),'utf8'));
+ assert.equal(calls,0);const button=w.document.querySelector('[data-bev-load]');button.click();await new Promise(r=>setTimeout(r,0));assert.equal(calls,1);assert.equal(button.disabled,false);assert.equal(w.document.querySelector('[data-bev-controls]').hidden,true);
+ button.click();await new Promise(r=>setTimeout(r,0));assert.equal(calls,2);assert.equal(w.document.querySelector('[data-bev-controls]').hidden,false);assert.match(w.document.querySelector('[data-bev-output]').textContent,/Same recorded comparison group/);
+ const selector=w.document.querySelector('[data-bev-benchmark]');selector.value='bm-fraunhofer-humanoid';selector.dispatchEvent(new w.Event('change'));assert.match(w.document.querySelector('[data-bev-output]').textContent,/Different evaluation scopes/);assert.match(w.document.querySelector('[data-bev-output]').textContent,/Standing still/);dom.window.close();
 });
