@@ -28617,7 +28617,7 @@
        "reason": "RoboSavvy lists humanoid hardware for education and research. A supplier role is offered; named customers, paid work, operating months and repeated deployments are not established in the reviewed records."
       }
      ],
-     "next_question": "Which paid project, customer reference and operating period can be documented separately from this event?"
+     "next_question": "Which paid customer project, reference and operating period can be documented beyond the hardware offering?"
     },
     "fleet_performance": {
      "coverage": "unknown",
