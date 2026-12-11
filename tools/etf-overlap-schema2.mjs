@@ -102,11 +102,14 @@ export const FUND_REGISTRY = {
   HUMN: { name: 'Roundhill Humanoid Robotics ETF', issuer: 'Roundhill Investments', listing: 'Cboe BZX (US)', isin_fund: 'US77926X6500' },
   WDRN: { name: 'WisdomTree Physical AI, Humanoids, and Drones Fund', issuer: 'WisdomTree', listing: 'Cboe BZX (US)', isin_fund: 'US97717Y1881' },
   IBOT: { name: 'VanEck Robotics ETF', issuer: 'VanEck', listing: 'Nasdaq (US)', isin_fund: 'US92189Y4026' },
+  // Listed 8 Dec 2026. Registry identity only; no reviewed holdings date or overlap is implied.
+  // Sources: https://etfs.lunate.com/en/etf/robots and https://apigateway.adx.ae/adx/cdn/1.0/content/download/6284053
+  ROBOTS: { name: 'Boreas VettaFi Humanoid Robots UCITS ETF', issuer: 'Lunate', listing: 'Abu Dhabi Securities Exchange (UAE)', isin_fund: 'IE000F8CMS69' },
 };
 export const REGISTRY_ORDER = Object.keys(FUND_REGISTRY);
 export const REGISTRY_FIELDS = ['name', 'issuer', 'listing', 'isin_fund'];
 export const GROUP_MIN = 2;
-// The upper size is the register itself: every reviewed fund at one holdings date (today ten funds, 45 pairs).
+// The upper size is the register itself: every reviewed fund at one holdings date (currently eleven funds, up to 55 pairs).
 export const GROUP_MAX = REGISTRY_ORDER.length;
 // The id of a group: its tickers in register order, lower case, joined by hyphens (KOID, BOTZ, ROBO, ROBT → koid-botz-robo-robt).
 export const groupIdOf = (fs) => fs.map((f) => f.toLowerCase()).join('-');
