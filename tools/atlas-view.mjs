@@ -67,6 +67,7 @@ function head(atlas, c) {
 <p class="kicker">Category ${c.index} of ${c.total} · Benchmarks${c.badge ?? ''}</p>
 <h1>Robotics Evaluation Atlas</h1>
 <p class="lede">Explore what robotics benchmarks test, what models achieve, and where evidence is still missing.</p>
+${c.identitySection ?? ''}
 ${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${esc(c.profiles[p.benchmark_id])}">${esc(p.entry_label)}</a></p>`).join('')}
 <dl class="atlas-counts">
 <div><dt>Benchmarks with numerical results</dt><dd>${n.resources_with_results} / ${n.resources}</dd></div>
@@ -286,7 +287,6 @@ function method(atlas) {
 export function renderAtlas(atlas, c) {
   return `<div class="atlas" id="atlas" data-atlas="${esc(c.dataUrl ?? '/data/benchmarks/atlas.json')}">
 ${head(atlas, c)}
-${c.identitySection ?? ''}
 ${c.gapMap ?? ''}
 <section class="atlas-sec" id="results" aria-labelledby="res-h">
 <div class="sec-h"><h2 id="res-h">Results</h2><p>What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
