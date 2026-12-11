@@ -6601,6 +6601,40 @@
         260
       ],
       "organization_ids": []
+    },
+    "org_huatian_technology": {
+      "slugs": [
+        "huatian-technology"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_huatian_technology"
+      ]
+    },
+    "org_novares": {
+      "slugs": [
+        "novares"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_novares"
+      ]
+    },
+    "mfr_rivr": {
+      "slugs": [
+        "rivr"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_jrwest": {
+      "slugs": [
+        "jrwest"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_jrwest"
+      ]
     }
   },
   "other_robots": {
@@ -8942,6 +8976,15 @@
     ],
     "dep_agibot_lingyi_aoi_tray_handling": [
       "agibot-lingyi-aoi-tray-handling"
+    ],
+    "dep_amazon_rivr_austin_delivery_field_test_2026": [
+      "amazon-rivr-austin-delivery-field-test-2026"
+    ],
+    "dep_agibot_g2_huatian_nanjing_chip_testing_2026": [
+      "agibot-g2-huatian-nanjing-chip-testing-2026"
+    ],
+    "dep_unitree_novares_sesena_poc_2026": [
+      "unitree-novares-sesena-poc-2026"
     ]
   },
   "software": [

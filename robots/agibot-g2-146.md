@@ -50,6 +50,7 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 - [Not disclosed (Xuhui convenience store operator)](https://whyhumanoid.com/deployments/agibot-g2-xuhui-retail-trial-2026/)
 - [deSter](https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/)
 - [Lingyi iTech](https://whyhumanoid.com/deployments/agibot-lingyi-aoi-tray-handling/)
+- [Huatian Technology](https://whyhumanoid.com/deployments/agibot-g2-huatian-nanjing-chip-testing-2026/)
 
 ## Sources and checks
 

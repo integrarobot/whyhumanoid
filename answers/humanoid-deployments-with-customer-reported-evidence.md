@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-d77362927196` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-094c67dbdaae` · Editorial review 2026-12-07 by Claude
 
-34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 24 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -43,14 +43,17 @@
 
 ## Listed separately (robot not resolved to a catalogue humanoid)
 
+- [Amazon](<https://whyhumanoid.com/deployments/amazon-rivr-austin-delivery-field-test-2026/>): RIVR (Amazon) Delivery robot (model not disclosed) (version as recorded: Not disclosed)
 - [Mitsubishi Estate Co., Ltd.](<https://whyhumanoid.com/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/>): AGIBOT A3 Ultra; G2 (version as recorded: Not disclosed)
 - [XPeng](<https://whyhumanoid.com/deployments/xpeng-iron-stores-plan-2027/>): XPeng IRON (version as recorded: Advanced version shown at XPeng AI Day 2026)
 - [Bleckmann](<https://whyhumanoid.com/deployments/bleckmann-europe-humanoid-training-plan/>): Robot not recorded (version as recorded: Not disclosed)
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-burlington/>): Boston Dynamics Spot (version as recorded: Not disclosed)
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-inspection-program/>): Boston Dynamics Spot (version as recorded: Not disclosed)
 - [GlobalFoundries](<https://whyhumanoid.com/deployments/bd-spot-gf-singapore/>): Boston Dynamics Spot (version as recorded: Not disclosed)
+- [Novares](<https://whyhumanoid.com/deployments/unitree-novares-sesena-poc-2026/>): Unitree Humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Audi AG](<https://whyhumanoid.com/deployments/agile-audi-ingolstadt-production-lab/>): Agile Robots Mobile humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/schaeffler-taicang-lighthouse-2026/>): Robot not recorded (version as recorded: Not disclosed)
+- [Nishinihon Electric System (JR-West Group) and West Japan Railway Company (JR-West)](<https://whyhumanoid.com/deployments/jrwest-multifunctional-railway-machinery/>): JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery (version as recorded: Not disclosed); JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) ZIZAI multifunctional railway heavy machinery (version as recorded: Original introduced in July 2024; not the new 2026 models)
 - [FedEx](<https://whyhumanoid.com/deployments/dexterity-fedex-hagerstown/>): Dexterity Mech (version as recorded: Not disclosed)
 - [Catalyst Brands](<https://whyhumanoid.com/deployments/figure-catalyst-reno/>): Figure AI Humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Vodafone Procure & Connect](<https://whyhumanoid.com/deployments/accenture-vodafone-duisburg/>): Robot not recorded (version as recorded: Not disclosed)
@@ -64,13 +67,12 @@
 - [HD Hyundai](<https://whyhumanoid.com/deployments/persona-hdhyundai-shipyards/>): Persona AI Welding humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Network Rail](<https://whyhumanoid.com/deployments/networkrail-eric-essex-culvert/>): Unitree Eric (Unitree quadruped; model not disclosed) (version as recorded: Not disclosed)
 - [BMW Group (Plant Spartanburg)](<https://whyhumanoid.com/deployments/figure-bmw-spartanburg-2024/>): Figure AI Figure 02 (version as recorded: Not disclosed)
-- [Nishinihon Electric System (JR-West Group)](<https://whyhumanoid.com/deployments/jrwest-multifunctional-railway-machinery/>): JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Multifunctional railway heavy machinery (version as recorded: Not disclosed)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/humanoid-schaeffler-erlangen-poc-2025/>): Humanoid HMND 01 pre-alpha (version as recorded: Pre-alpha)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/schaeffler-multi-oem-factories/>): Multiple / not disclosed Humanoid systems (version as recorded: Not disclosed)
 
 ## How this answer is derived
 
-- Universe: all 302 public Deployments records in 174 cases (one case per deployment id). 75 records in 58 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 317 public Deployments records in 177 cases (one case per deployment id). 85 records in 60 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.

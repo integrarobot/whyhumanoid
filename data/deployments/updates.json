@@ -2,9 +2,9 @@
  "title": "Deployment case history",
  "version": 1,
  "note": "Reviewed milestones of deployment cases, public fields only: which existing records each groups, its change types, the publication dates of its sources (with their own precision), its origin and, for a product update, when Why Humanoid? first published it. Historical backfill has no product publication time. Summaries, limitations and the interpreted timeline come with the data subscription. Records are claims as their sources state them, not verified facts.",
- "exported_at": "2026-12-08T18:49:18.611Z",
+ "exported_at": "2026-12-11T13:18:46.259Z",
  "counts": {
-  "updates": 74,
+  "updates": 75,
   "cases": 45,
   "product_updates": 0,
   "published": 0,
@@ -88,6 +88,21 @@
    ],
    "source_publication_dates": [
     "2026-09-24"
+   ],
+   "origin": "historical_backfill",
+   "first_published_at": null
+  },
+  {
+   "update_id": "du_fa715ec18a85",
+   "deployment_id": "dep_agibot_chimelong_spaceship_2026",
+   "change_types": [
+    "additional_evidence"
+   ],
+   "record_ids": [
+    "rec_agibot_chimelong_002"
+   ],
+   "source_publication_dates": [
+    "2026-12-04"
    ],
    "origin": "historical_backfill",
    "first_published_at": null

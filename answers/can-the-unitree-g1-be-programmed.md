@@ -1,6 +1,6 @@
 # Can the Unitree G1 be programmed?
 
-[Canonical page](<https://whyhumanoid.com/answers/can-the-unitree-g1-be-programmed/>) · Answer snapshot `answers-d77362927196` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/can-the-unitree-g1-be-programmed/>) · Answer snapshot `answers-094c67dbdaae` · Editorial review 2026-12-07 by Claude
 
 Secondary development (programming with the Unitree SDK) is supported on the G1 EDU configuration, as the catalogue records it from the maker’s page; the catalogue also records that the base G1 does not support secondary development. Which configuration a listing sells matters: of 85 reviewed store and quote routes for the Unitree G1, 54 name an EDU configuration, 6 name the base, and 19 do not say which. 3 reviewed software profiles document work with the G1 at their own scope; none of them grants a licence or SDK rights for a particular unit. Confirm the configuration, SDK rights and support with the seller before buying.
 
