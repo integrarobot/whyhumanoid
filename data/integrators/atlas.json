@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-08T18:51:00Z",
+ "snapshot": "2026-12-11T06:49:19.696Z",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 66
+  "rows": 67
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 61,
+   "count": 62,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -76,7 +76,8 @@
     "int_pal_robotics",
     "int_asylon_robotics",
     "int_ctag",
-    "int_nort3d"
+    "int_nort3d",
+    "int_wehumanoid"
    ]
   },
   {
@@ -116,7 +117,7 @@
    "status": "humanoid",
    "label": "Named project, provider-reported",
    "explanation": "A named project or operated robot described by the provider itself, without customer or partner corroboration in the reviewed sources.",
-   "count": 15
+   "count": 16
   },
   {
    "id": "partnership",
@@ -162,10 +163,10 @@
   }
  ],
  "counts": {
-  "providers": 66,
-  "humanoid": 61,
+  "providers": 67,
+  "humanoid": 62,
   "projects": 8,
-  "linked_projects": 25,
+  "linked_projects": 26,
   "capabilities": 93,
   "tasks": [
    {
@@ -292,7 +293,7 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 33,
+  "named_projects": 34,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
@@ -303,7 +304,7 @@
    {
     "id": "demonstration",
     "label": "Demonstration",
-    "count": 6
+    "count": 7
    },
    {
     "id": "trial",
@@ -330,7 +331,7 @@
    {
     "id": "integration",
     "label": "System integration",
-    "count": 49
+    "count": 50
    },
    {
     "id": "software",
@@ -340,7 +341,7 @@
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 18
+    "count": 19
    },
    {
     "id": "training",
@@ -362,7 +363,7 @@
    {
     "id": "assessment",
     "label": "Assessment and selection",
-    "count": 23
+    "count": 24
    },
    {
     "id": "design",
@@ -372,12 +373,12 @@
    {
     "id": "integration",
     "label": "Integration and commissioning",
-    "count": 44
+    "count": 45
    },
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 33
+    "count": 34
    },
    {
     "id": "teleoperation",
@@ -402,7 +403,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 28
+    "count": 29
    },
    {
     "id": "operations",
@@ -464,7 +465,7 @@
    {
     "id": "agibot",
     "label": "AgiBot",
-    "count": 8
+    "count": 9
    },
    {
     "id": "fourier",
@@ -526,7 +527,7 @@
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 37
+    "count": 38
    },
    {
     "id": "logistics",
@@ -551,7 +552,7 @@
    {
     "id": "events",
     "label": "Events and demonstrations",
-    "count": 13
+    "count": 14
    },
    {
     "id": "inspection",
@@ -723,7 +724,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 11
+    "count": 12
    }
   ]
  },
@@ -731,61 +732,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 59,
+   "established": 60,
    "unknown": 7
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 56,
+   "established": 57,
    "unknown": 10
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 62,
+   "established": 63,
    "unknown": 4
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
-   "established": 42,
+   "established": 43,
    "unknown": 24
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 46,
+   "established": 47,
    "unknown": 20
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
-   "established": 25,
+   "established": 26,
    "unknown": 41
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 43,
+   "established": 44,
    "unknown": 23
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 65,
+   "established": 66,
    "unknown": 1
   },
   {
    "field": "pricing",
    "label": "Pricing",
-   "established": 7,
+   "established": 8,
    "unknown": 59
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 52,
+   "established": 53,
    "unknown": 14
   }
  ],
@@ -1527,13 +1528,13 @@
  },
  "evidence": {
   "version": 1,
-  "exported_at": "2026-12-08T18:51:00.000Z",
+  "exported_at": "2026-12-11T06:48:54.922Z",
   "present": {
    "capabilities": true,
    "projects": true
   },
   "capabilities": 93,
-  "projects": 25,
+  "projects": 26,
   "linked_to_reviewed": [
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
@@ -11477,6 +11478,99 @@
     "software": null,
     "makers": []
    }
+  },
+  {
+   "id": "int_wehumanoid",
+   "sheet_row": 67,
+   "name": "wehumanoid",
+   "display_name": "wehumanoid GmbH",
+   "url": "https://www.we-humanoid.com/",
+   "status": "humanoid",
+   "group": "provider_project",
+   "basis": "Provider-reported G2 event demonstration; host and organiser corroborate the event and participation, not robot task performance.",
+   "tags": {
+    "roles": [
+     "integration",
+     "engineering"
+    ],
+    "services": [
+     "assessment",
+     "integration",
+     "software",
+     "support"
+    ],
+    "platforms": [
+     "agibot"
+    ],
+    "sectors": [
+     "manufacturing",
+     "events"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "wehumanoid",
+    "url": "https://www.we-humanoid.com/",
+    "description": "Independent humanoid system integrator in Ulm. It reports presenting an AGIBOT G2 at Pfizer's AI Experience Day in Freiburg; this is an event demonstration.",
+    "provider_id": "int_wehumanoid",
+    "canonical_name": "wehumanoid GmbH",
+    "roles": "Independent system integrator; humanoid application engineering",
+    "evidenced_location": "Ulm, Germany",
+    "service_coverage": "Ulm base; an event appearance in Freiburg does not establish a general service territory.",
+    "humanoid_platforms": "AGIBOT G2 at the Pfizer event; the company describes additional platform partnerships.",
+    "services": "Feasibility; integration; AI training; support, as offered",
+    "sectors": "Industrial manufacturing; pharmaceutical event demonstration",
+    "humanoid_claim_status": "Explicit humanoid integration offering and provider-reported event activity",
+    "evidence_stage": "Provider-reported G2 event demonstration; host and organiser corroborate the event and participation, not robot task performance.",
+    "humanoid_project": "AI Experience Day, Pfizer, Freiburg: AGIBOT G2 at the wehumanoid stand, illustrating a pharmaceutical use case.",
+    "software_stack": "AI model training and integration offered; exact project software and interfaces not disclosed.",
+    "teleoperation_and_data": "Event control, teleoperation, training data and intervention conditions not disclosed.",
+    "support": "Service offered; response times, availability and SLA not validated.",
+    "delivery_model": "Project-based integration offering; no customer contract or paid operation established.",
+    "pricing": "Project price not disclosed.",
+    "source_urls": "https://www.we-humanoid.com/en/about/\nhttps://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0\nhttps://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI\nhttps://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+    "source_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+    "reviewed_at": "2026-12-11",
+    "verification": "Company identity and integration role stated by wehumanoid. G2 model attributed to the provider; Pfizer confirms the event, and the organiser names wehumanoid.",
+    "limitations": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit humanoid integration scope; public event activity kept separate from customer operational evidence."
+   },
+   "unknown": [],
+   "sources": [
+    "https://www.we-humanoid.com/en/about/",
+    "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+    "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+    "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq"
+   ],
+   "projects": [
+    "proj_wehumanoid_pfizer_freiburg_g2_demo"
+   ],
+   "capabilities": [],
+   "links": {
+    "robots": [
+     {
+      "id": 146,
+      "name": "Agibot G2",
+      "excerpt": "AGIBOT G2"
+     }
+    ],
+    "software": null,
+    "makers": [
+     "AgiBot"
+    ]
+   }
   }
  ],
  "projects": [
@@ -13122,6 +13216,62 @@
       "evidence_stage": "provider_documented"
      }
     ]
+   }
+  },
+  {
+   "id": "proj_wehumanoid_pfizer_freiburg_g2_demo",
+   "name": "wehumanoid G2 demonstration at Pfizer AI Experience Day",
+   "type": "linked",
+   "type_label": "Demonstration",
+   "summary": null,
+   "providers": [
+    {
+     "id": "int_wehumanoid",
+     "role": "Provider-reported event stand and G2 presentation"
+    }
+   ],
+   "results_note": null,
+   "results": [],
+   "deployment_case": null,
+   "dossier": {
+    "evidence_id": "proj_wehumanoid_pfizer_freiburg_g2_demo",
+    "name": "wehumanoid G2 demonstration at Pfizer AI Experience Day",
+    "customer": "Pfizer (event host; no customer deployment relationship established)",
+    "site": "Pfizer AI Experience Day, Freiburg; exact building or line not disclosed",
+    "country": "Germany",
+    "platforms": "AGIBOT G2",
+    "task": "Presentation of a pharmaceutical use case; exact physical task not disclosed",
+    "tasks": [],
+    "stage": "demonstration",
+    "participants": [
+     {
+      "provider_id": "int_wehumanoid",
+      "role": "Provider-reported event stand and G2 presentation",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Single-day event; exact event and source publication dates not established.",
+    "results": "Provider reports showing G2 and introducing employees to humanoid robotics. Host confirms the event; organiser names wehumanoid. No task-performance result established.",
+    "conditions": "Event setting; control mode, autonomy, supervision and intervention conditions not disclosed.",
+    "sources": [
+     {
+      "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+      "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+     },
+     {
+      "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+      "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+     },
+     {
+      "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+      "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+     }
+    ],
+    "checked_at": "2026-12-11",
+    "limitations": "Not a production pilot, deployment, contract, autonomy validation or evidence that another exhibitor's DOBOT was the G2. No exact event day or task inferred.",
+    "unknown": [],
+    "reported": []
    }
   },
   {

@@ -6582,6 +6582,13 @@
       "organization_ids": [
         "org_lingyi_itech"
       ]
+    },
+    "int_we-humanoid.com": {
+      "slugs": [
+        "wehumanoid"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

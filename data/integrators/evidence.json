@@ -2,7 +2,7 @@
  "title": "Integrators linked evidence",
  "version": 1,
  "note": "Source-backed capability statements and project dossiers for the providers in Integrators, from two public tabs of the Why Humanoid? master workbook. A capability is what one source says; it is not verified performance and not a verified service territory. A headquarters never establishes coverage. A shared project is one record. Free.",
- "exported_at": "2026-12-08T18:51:00.000Z",
+ "exported_at": "2026-12-11T06:48:54.922Z",
  "source": {
   "tabs": [
    "Integrator Capabilities",
@@ -15,9 +15,9 @@
  },
  "counts": {
   "capabilities": 93,
-  "projects": 25,
+  "projects": 26,
   "providers_with_capabilities": 63,
-  "providers_in_projects": 23
+  "providers_in_projects": 24
  },
  "vocab": {
   "evidence_stages": [
@@ -3039,6 +3039,44 @@
    ],
    "checked_at": "2026-12-01",
    "limitations": "Not independently corroborated; no attribution to local UBTECH resellers",
+   "unknown": []
+  },
+  {
+   "id": "proj_wehumanoid_pfizer_freiburg_g2_demo",
+   "name": "wehumanoid G2 demonstration at Pfizer AI Experience Day",
+   "customer": "Pfizer (event host; no customer deployment relationship established)",
+   "site": "Pfizer AI Experience Day, Freiburg; exact building or line not disclosed",
+   "country": "Germany",
+   "platforms": "AGIBOT G2",
+   "task": "Presentation of a pharmaceutical use case; exact physical task not disclosed",
+   "tasks": [],
+   "stage": "demonstration",
+   "participants": [
+    {
+     "provider_id": "int_wehumanoid",
+     "role": "Provider-reported event stand and G2 presentation",
+     "kind": null
+    }
+   ],
+   "dates": "Single-day event; exact event and source publication dates not established.",
+   "results": "Provider reports showing G2 and introducing employees to humanoid robotics. Host confirms the event; organiser names wehumanoid. No task-performance result established.",
+   "conditions": "Event setting; control mode, autonomy, supervision and intervention conditions not disclosed.",
+   "sources": [
+    {
+     "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+     "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+    },
+    {
+     "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+     "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+    },
+    {
+     "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+     "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+    }
+   ],
+   "checked_at": "2026-12-11",
+   "limitations": "Not a production pilot, deployment, contract, autonomy validation or evidence that another exhibitor's DOBOT was the G2. No exact event day or task inferred.",
    "unknown": []
   },
   {

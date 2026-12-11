@@ -314,6 +314,10 @@
     "int_nort3d": {
       "group": "partnership",
       "basis": "Announced HUBE R&D partnership; WP2 customization lead, not a completed deployment"
+    },
+    "int_wehumanoid": {
+      "group": "provider_project",
+      "basis": "Provider-reported G2 event demonstration; host and organiser corroborate the event and participation, not robot task performance."
     }
   },
   "project_types": {
@@ -513,6 +517,13 @@
       "lab": "Unitree",
       "robot": "G1",
       "platform": "unitree-g1"
+    },
+    {
+      "provider": "int_wehumanoid",
+      "field": "humanoid_platforms",
+      "excerpt": "AGIBOT G2",
+      "lab": "Agibot",
+      "robot": "G2"
     }
   ],
   "software_links": [

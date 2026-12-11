@@ -1539,13 +1539,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "16 dated projects, partnerships and test results from 14 of 66 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "16 dated projects, partnerships and test results from 14 of 67 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-08"
+    "end": "2026-12-11"
    },
    "rows": [
     {
@@ -1787,12 +1787,12 @@
    "summary": "16 dated events from 2024 to 2026-11-18: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 4 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 14,
-    "total": 66,
+    "total": 67,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 52
+      "count": 53
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1891,6 +1891,10 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: wehumanoid G2 demonstration at Pfizer AI Experience Day",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: lululemon Wuhan distribution-centre parcel application",
       "count": 1
      },
@@ -1910,10 +1914,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "14 of 66 providers have dated evidence; 52 have none on their reviewed pages.",
+   "status_note": "14 of 67 providers have dated evidence; 53 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-08",
+     "label": "Integrators atlas, snapshot 2026-12-11",
      "url": "/data/integrators/atlas.json"
     }
    ],

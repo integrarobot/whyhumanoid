@@ -1,0 +1,421 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-wehumanoid-pfizer",
+  "created_at": "2026-12-11T06:47:56.365Z",
+  "created_by": "Codex",
+  "private_payload": {
+    "delivery": "Local private payload; never committed or shared",
+    "cells": 16,
+    "sha256": "de2f40ce893c058acd720139230319cb0526b7e0d260fcc3aeaf55ef70de0c53"
+  },
+  "basis": {
+    "workbook_modified_time": "2026-12-10T14:53:13.860Z"
+  },
+  "note": "Public-source maintenance delegated by Javier. No email, newsletter, Deployments row, critical robot attribute or unverified production claim. Preserve historic records and unknown event date.",
+  "editions": [
+    {
+      "edition_id": "source:undated:wehumanoid-public-evidence",
+      "url": "https://www.we-humanoid.com/en/about/",
+      "title": "wehumanoid identity and Pfizer event public evidence",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-11",
+      "section": "Catalogue source review, not an email edition",
+      "item_count": 2
+    }
+  ],
+  "items": [
+    {
+      "item_id": "wehumanoid-provider",
+      "edition_id": "source:undated:wehumanoid-public-evidence",
+      "order": 1,
+      "title": "wehumanoid independent integrator",
+      "link": "https://www.we-humanoid.com/en/about/",
+      "new_information": "Independent integrator identity in Ulm",
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ],
+      "entity": {
+        "exists": false
+      }
+    },
+    {
+      "item_id": "wehumanoid-pfizer-demo",
+      "edition_id": "source:undated:wehumanoid-public-evidence",
+      "order": 2,
+      "title": "Pfizer Freiburg event demonstration",
+      "link": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+      "new_information": "Provider-reported G2 event participation with host/organiser context",
+      "outcome": "planned",
+      "ops": [
+        "op-002"
+      ],
+      "entity": {
+        "exists": false
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "wehumanoid-provider",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 68,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_wehumanoid"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "wehumanoid"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.we-humanoid.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Independent humanoid system integrator in Ulm. It reports presenting an AGIBOT G2 at Pfizer's AI Experience Day in Freiburg; this is an event demonstration."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_wehumanoid"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "wehumanoid GmbH"
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Independent system integrator; humanoid application engineering"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Ulm, Germany"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Ulm base; an event appearance in Freiburg does not establish a general service territory."
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "AGIBOT G2 at the Pfizer event; the company describes additional platform partnerships."
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Feasibility; integration; AI training; support, as offered"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industrial manufacturing; pharmaceutical event demonstration"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid integration offering and provider-reported event activity"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider-reported G2 event demonstration; host and organiser corroborate the event and participation, not robot task performance."
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "AI Experience Day, Pfizer, Freiburg: AGIBOT G2 at the wehumanoid stand, illustrating a pharmaceutical use case."
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "AI model training and integration offered; exact project software and interfaces not disclosed."
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Event control, teleoperation, training data and intervention conditions not disclosed."
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Service offered; response times, availability and SLA not validated."
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Project-based integration offering; no customer contract or paid operation established."
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Project price not disclosed."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.we-humanoid.com/en/about/\nhttps://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0\nhttps://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI\nhttps://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Undated company page; event and source publication dates not established from the reviewed public text."
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-11"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Company identity and integration role stated by wehumanoid. G2 model attributed to the provider; Pfizer confirms the event, and the organiser names wehumanoid."
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established."
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid integration scope; public event activity kept separate from customer operational evidence."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.we-humanoid.com/en/about/",
+          "publisher": "wehumanoid",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+          "publisher": "Benedikt Herter / wehumanoid",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+          "publisher": "Pfizer",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+          "publisher": "Peter Neske, event organiser",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "wehumanoid-pfizer-demo",
+      "kind": "append_row",
+      "sheet": "Integrator Projects",
+      "row": 27,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROJECT ID",
+          "value_hmac": "386d34b2803adadc06c3ade6b23d96652b8a71bdaa1f3fe26bd93b8a72c1a81c"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROJECT ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e54a96c407c0496ed567538509fc6b1814426c6a33f0b11ed7de594a6495c3b7"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6924fe4663c5e3d28bcf6d701855c4b4d7dec05df1fe33ee64c3943b9f43d0c9"
+        },
+        {
+          "column": "C",
+          "header": "CUSTOMER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31b1ab5945ca4788ddcd609086e37d663667da432cb8830092c9b80eae6f8f34"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3ddbc5f507971a42517ce2cf9bb7266496772b998b71838168d9c5324811e09"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "56612823e1ae25ad685148012f68d3302ec7aa038aa1d83a61e5598ac9813109"
+        },
+        {
+          "column": "F",
+          "header": "PLATFORMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9676a0fca2b2b2d1b0c9f69f5d55b6249e9d58db65e11cd8889fc3107ec4f7dd"
+        },
+        {
+          "column": "G",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "16ae9c3092a4eaaea0fed10ccda5fd71eab1ecd582897b0cfa1b0dae99c293dd"
+        },
+        {
+          "column": "H",
+          "header": "STAGE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc4409d95d4ad40b5e064b5f8d5ed3bab157ec481c5c39b0b666508292cc2e7d"
+        },
+        {
+          "column": "I",
+          "header": "PARTICIPANTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1dba7ff07e8b62acea840f49f60105f6675c3366df166f58a7cb9b1a675a29a8"
+        },
+        {
+          "column": "J",
+          "header": "DATES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d5db853b4462d6c36e125a8f1e123f4a1a2c1271270d8237dec664af38ba6649"
+        },
+        {
+          "column": "K",
+          "header": "RESULTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d60cf67498fbe9c52d601d26ea2cd610ee157d60c903318178662b1c345e4894"
+        },
+        {
+          "column": "L",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4cf5c6886a1d3ef165a3dc3d849cf108b13ee95825bd6d7bae6a37799cbdb696"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86903ee64c856690d546293004c5cc82495a4cae5149bb4234cec1c6c5b2da28"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATORS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e6470a1bda8de5940bd043fa9621eddfca2ffa6d9fab68feedcce45ea148d259"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "17f3bc8a5e8509284304f7d6d151944bd1fc3189b8bb77aa55a2aa3f31644466"
+        },
+        {
+          "column": "P",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7462d18601c775934fed6c01cffbdc6fafecf94048cb70df2d50858cdae771d9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.we-humanoid.com/en/about/",
+          "publisher": "wehumanoid",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+          "publisher": "Benedikt Herter / wehumanoid",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+          "publisher": "Pfizer",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+          "publisher": "Peter Neske, event organiser",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}
