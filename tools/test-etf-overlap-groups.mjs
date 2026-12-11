@@ -83,18 +83,19 @@ test('the published groups: the overlaps checked independently by Codex, in exac
 // ---------- schema 3: the register is the cap ----------
 test('group funds: two up to the whole reviewed register, distinct, in register order, all known', () => {
   assert.equal(GROUP_MAX, REGISTRY_ORDER.length);
-  assert.deepEqual(REGISTRY_ORDER, ['KOID', 'BOTZ', 'ROBO', 'RBOT', 'BOTT', 'ARKQ', 'ROBT', 'HUMN', 'WDRN', 'IBOT']);
-  assert.deepEqual(groupFundsProblems(REGISTRY_ORDER), [], 'all ten');
-  assert.equal(groupIdOf(REGISTRY_ORDER), 'koid-botz-robo-rbot-bott-arkq-robt-humn-wdrn-ibot');
+  assert.deepEqual(REGISTRY_ORDER, ['KOID', 'BOTZ', 'ROBO', 'RBOT', 'BOTT', 'ARKQ', 'ROBT', 'HUMN', 'WDRN', 'IBOT', 'ROBOTS']);
+  assert.deepEqual(groupFundsProblems(REGISTRY_ORDER), [], 'the entire registry');
+  assert.equal(groupIdOf(REGISTRY_ORDER), 'koid-botz-robo-rbot-bott-arkq-robt-humn-wdrn-ibot-robots');
   // The three funds added on 3 Dec 2026, with the identity Codex confirmed from their sources.
   assert.deepEqual(FUND_REGISTRY.HUMN, { name: 'Roundhill Humanoid Robotics ETF', issuer: 'Roundhill Investments', listing: 'Cboe BZX (US)', isin_fund: 'US77926X6500' });
   assert.deepEqual(FUND_REGISTRY.WDRN, { name: 'WisdomTree Physical AI, Humanoids, and Drones Fund', issuer: 'WisdomTree', listing: 'Cboe BZX (US)', isin_fund: 'US97717Y1881' });
   assert.deepEqual(FUND_REGISTRY.IBOT, { name: 'VanEck Robotics ETF', issuer: 'VanEck', listing: 'Nasdaq (US)', isin_fund: 'US92189Y4026' });
+  assert.deepEqual(FUND_REGISTRY.ROBOTS, { name: 'Boreas VettaFi Humanoid Robots UCITS ETF', issuer: 'Lunate', listing: 'Abu Dhabi Securities Exchange (UAE)', isin_fund: 'IE000F8CMS69' });
   assert.deepEqual(groupFundsProblems(['KOID', 'BOTZ', 'RBOT', 'BOTT', 'ROBT', 'HUMN', 'WDRN', 'IBOT']), [], 'the eight funds of 30 September 2026');
   assert.deepEqual(groupFundsProblems(['BOTT', 'ARKQ']), []);
-  assert.match(groupFundsProblems(['KOID']).join(), /compares 2 to 10 funds, not 1/);
+  assert.match(groupFundsProblems(['KOID']).join(), /compares 2 to 11 funds, not 1/);
   assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /XYZ is not in the reviewed fund register/);
-  assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /not 11/);
+  assert.match(groupFundsProblems([...REGISTRY_ORDER, 'XYZ']).join(), /not 12/);
   assert.match(groupFundsProblems(['ARKQ', 'BOTT']).join(), /register order/);
   assert.match(groupFundsProblems(['BOTZ', 'BOTZ']).join(), /distinct/);
 });
@@ -110,7 +111,7 @@ test('schema 3 refuses: the weekly wording, another date on a fund, an identity 
   assert.match(edit((y) => { y.funds.BOTT.listing = 'US-listed'; }), /BOTT: listing must be Nasdaq \(US\)/);
   assert.match(edit((y) => { y.group_id = 'arkq-bott'; }), /group_id must be bott-arkq/);
   assert.match(edit((y) => { y.schema_version = 2; }), /schema_version/);
-  assert.match(edit((y) => { y.funds = { BOTT: y.funds.BOTT }; }), /compares 2 to 10 funds, not 1/);
+  assert.match(edit((y) => { y.funds = { BOTT: y.funds.BOTT }; }), /compares 2 to 11 funds, not 1/);
 });
 
 test('the builder: a group from its audit, seven funds with 21 pairs; group fields without a group are refused', () => {
