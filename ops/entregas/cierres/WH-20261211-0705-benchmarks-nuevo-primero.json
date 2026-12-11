@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261211-0705-benchmarks-nuevo-primero",
+  "tarea": "Colocar primero la fase publicada de la propuesta de Claude para Benchmarks y conservar las vistas anteriores debajo.",
+  "origen": "Javier, 11/12/2026, en este chat; hilo de Claude identificado mediante la sesión enlazada en PR744.",
+  "fecha": "2026-12-11T07:05:34+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Evidence grades and model identity pasa inmediatamente después del título y la entradilla, antes de cobertura y cronologías.",
+    "Todos los contenidos y datos existentes permanecen idénticos; solo cambia el orden.",
+    "La regresión de orden cubre también cobertura y ambas cronologías."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "PR",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/748"
+    }
+  ],
+  "despliegue": [
+    "PR748 fusionado en c1cabd521756a2492952462b79a651dbef9d659a; CI 48722917039 correcto en el head 651bfd0227017f9be1b1ed3fe26e6e9fc14ae1b7.",
+    "Pages 48724840612 correcto; navegador público a 1280 y 390 px confirma la sección primero, sin desbordamiento ni errores."
+  ],
+  "verificaciones": [
+    "37 pruebas de identidad, CSP e interfaz correctas; guardias públicas, CSP, build y verify-pages correctos.",
+    "Comparación de HTML confirma la preservación completa, aparte de orden y espacios en blanco.",
+    "Producción conserva el bloque de identidad y el resto de contenidos debajo; capturas públicas a 1280 y 390 px."
+  ],
+  "pendientes": [
+    "El registro de identidad original sigue proposed y conserva sus nombres sin resolver; esta corrección de posición no lo convierte en revisado.",
+    "Hilo completo inaccesible por búsqueda web/CUA; revisión automática rechazó confirmar confianza amplia para Claude CLI. No se concedió ese permiso. Alcance contrastado con PR744 y contrato."
+  ],
+  "siguiente_accion": "Ninguna para el orden de la página. Revisar la propuesta completa si Javier aporta su texto y concretar las fases posteriores."
+}
