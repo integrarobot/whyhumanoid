@@ -9,6 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { JSDOM } from 'jsdom';
 import { benchmarkProfilePath, configKey, profileModel, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
+import {modelEvidencePaths} from './benchmark-evidence-view.mjs';
 import { addFromReceipt } from './export-benchmarks.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -160,7 +161,7 @@ test('the generated page: every number is an Atlas observation of the right grou
   const text = d.getElementById('protocol').textContent;
   assert.match(text, /Environment\. Simulation \(Isaac Sim\)/);
   assert.match(text, /25 November 2026 \(official announcement\)/);
-  assert.match(text, /Not disclosed: none of the 307 observations carries a run date/);
+  assert.ok(text.includes(`Not disclosed: none of the ${atlas.results.filter(r=>r.benchmark_id==='bm-aa-robotics-sim').length} observations carries a run date`));
   assert.match(d.querySelector('.bp-cards').textContent, /71\.0 points \(0-100\)[\s\S]*61\/100/);
   // Outcomes: completed, not completed (derived), incident, each with denominator; outside the index.
   const astra = [...d.querySelectorAll('.bp-outcomes tbody tr')].find((tr) => tr.querySelector('th').textContent.startsWith('GPT-6.2 Astra'));
@@ -182,7 +183,7 @@ test('integration: the Atlas links the profile, the sitemap and the registry lis
   assert.ok(file('sitemap.xml').includes(`<loc>https://whyhumanoid.com${PATH}</loc>`));
   // The registry holds the profiles, since 1 Dec 2026 the Atlas results pages and, since 7 Dec 2026 (WH-EVAL3), the
   // evaluated-configurations page, nothing else.
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, '/benchmarks/robobuilder/', '/benchmarks/configurations/', ...atlasCore.resultsPaths(atlas)].sort());
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).benchmarks.sort(), [PATH, G1_PATH, '/benchmarks/robobuilder/', '/benchmarks/configurations/', ...atlasCore.resultsPaths(atlas), ...modelEvidencePaths()].sort());
   // The Atlas keeps its observation views, filters, comparison and deep links; every observation is on a results page.
   assert.ok(atlasPage.querySelectorAll('#obs tbody tr').length > 0);
   for (const id of ['obs-bm', 'cmp-group', 'results', 'compare', 'observations', 'resources']) assert.ok(atlasPage.getElementById(id), id);

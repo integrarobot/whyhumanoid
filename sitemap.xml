@@ -112,6 +112,46 @@
   <url><loc>https://whyhumanoid.com/benchmarks/results/six-easy-tasks/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/enpire/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/robobuilder/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-real/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/fraunhofer-humanoid/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/vla-replica/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/vla-replica/2/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/2/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/3/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/4/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_pi0/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_pi0_fast/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_pi05/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gr00t_n15/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gr00t_n17/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gr00t_unstated/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_openvla/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_octo_base/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_octo_small/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_octo_unstated/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_rt1/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_rt1x/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_rt2x/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_act/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_xvla/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_smolvla/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt55/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt6_astra/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt61_sol/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt62_astra/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt62_sol/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_claude_fable51/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_claude_fable52/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_claude_opus55/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gemini4_argon/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gemini4_neon/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gemini4_carbon/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gemini4_hydrogen/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_dit_d/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_dit_f/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_molmoact2_so100_101/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/configurations/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/newton/</loc></url>

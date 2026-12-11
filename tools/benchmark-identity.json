@@ -59,6 +59,16 @@
       "id": "mf_gemini",
       "name": "Gemini",
       "kind": "language_model_agent"
+    },
+    {
+      "id": "mf_dit_baselines",
+      "name": "DiT imitation-learning baselines",
+      "kind": "policy_method"
+    },
+    {
+      "id": "mf_molmoact",
+      "name": "MolmoAct",
+      "kind": "vla_policy"
     }
   ],
   "models": [
@@ -201,6 +211,21 @@
       "id": "md_gemini4_hydrogen",
       "family_id": "mf_gemini",
       "name": "Gemini 4 Hydrogen"
+    },
+    {
+      "id": "md_dit_d",
+      "family_id": "mf_dit_baselines",
+      "name": "DiT-D"
+    },
+    {
+      "id": "md_dit_f",
+      "family_id": "mf_dit_baselines",
+      "name": "DiT-F"
+    },
+    {
+      "id": "md_molmoact2_so100_101",
+      "family_id": "mf_molmoact",
+      "name": "MolmoAct2-SO100_101"
     }
   ],
   "checkpoints": [
@@ -823,6 +848,11 @@
           "benchmark_id": "bm-robocolosseum",
           "model": "gpt-6-astra-yam",
           "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
+          "model": "GPT-6 Astra",
+          "basis": "same_label"
         }
       ]
     },
@@ -834,6 +864,11 @@
       "aliases": [
         {
           "benchmark_id": "bm-aa-robotics-sim",
+          "model": "GPT-6.1 Sol",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
           "model": "GPT-6.1 Sol",
           "basis": "same_label"
         }
@@ -898,6 +933,11 @@
       "aliases": [
         {
           "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Claude Fable 5.1",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
           "model": "Claude Fable 5.1",
           "basis": "same_label"
         }
@@ -971,6 +1011,11 @@
           "benchmark_id": "bm-robocolosseum",
           "model": "claude-opus-5-5-yam",
           "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
+          "model": "Claude Opus 5.5",
+          "basis": "same_label"
         }
       ]
     },
@@ -987,6 +1032,11 @@
         },
         {
           "benchmark_id": "bm-paw",
+          "model": "Gemini 4 Argon",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
           "model": "Gemini 4 Argon",
           "basis": "same_label"
         }
@@ -1033,6 +1083,123 @@
           "benchmark_id": "bm-robocolosseum",
           "model": "gemini-4-hydrogen-yam",
           "basis": "label_variant"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_act",
+      "model_id": "md_act",
+      "label": "ACT trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "ACT",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_dit_d",
+      "model_id": "md_dit_d",
+      "label": "DiT-D trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "DiT-D",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_dit_f",
+      "model_id": "md_dit_f",
+      "label": "DiT-F trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "trained_per_benchmark",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "DiT-F",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_smolvla",
+      "model_id": "md_smolvla",
+      "label": "SmolVLA trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "SmolVLA",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_xvla",
+      "model_id": "md_xvla",
+      "label": "X-VLA trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "X-VLA",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_pi0",
+      "model_id": "md_pi0",
+      "label": "π0 trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "π0",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_pi05",
+      "model_id": "md_pi05",
+      "label": "π0.5 trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "π0.5",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_molmoact2_so100_101",
+      "model_id": "md_molmoact2_so100_101",
+      "label": "MolmoAct2-SO100_101 trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "MolmoAct2-SO100_101",
+          "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_vla_replica_v2_gr00t_n17",
+      "model_id": "md_gr00t_n17",
+      "label": "GR00T N1.7 trained for VLA-REPLICA v2 on SO-101",
+      "adaptation": "fine_tuned",
+      "aliases": [
+        {
+          "benchmark_id": "bm-vla-replica",
+          "model": "GR00T N1.7",
+          "basis": "source_description"
         }
       ]
     }
@@ -1479,6 +1646,58 @@
       "model_verifiable": null,
       "per_trial_records": null,
       "basis": "Results in the benchmark paper, run by its authors."
+    },
+    {
+      "id": "rp_aa_robotics_real",
+      "benchmark_id": "bm-aa-robotics-real",
+      "source_url_prefix": "https://artificialanalysis.ai/articles/aa-robotics",
+      "role": "central_evaluator",
+      "evaluator": "Artificial Analysis",
+      "conflict_of_interest": false,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Artificial Analysis ran the five published model configurations on its physical NexArm setup. Provider-specific coding harnesses differ; no own model appears in this evaluation.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_fraunhofer_humanoid",
+      "benchmark_id": "bm-fraunhofer-humanoid",
+      "source_url_prefix": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+      "role": "central_evaluator",
+      "evaluator": "Fraunhofer IPA",
+      "conflict_of_interest": false,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Fraunhofer reports its laboratory tests of a Unitree G1 EDU-4, firmware 1.04. The measured robot is supplied by Unitree, not Fraunhofer; source report, not independent replication by Why Humanoid?.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_vla_replica",
+      "benchmark_id": "bm-vla-replica",
+      "source_url_prefix": "https://arxiv.org/html/2605.20774v2",
+      "role": "benchmark_authors",
+      "evaluator": "VLA-REPLICA authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Paper v2 Tables 4 and 5 describe author-run baseline training and three evaluation rounds. No independent laboratory replication is claimed.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_robochallenge_table30",
+      "benchmark_id": "bm-robochallenge-table30",
+      "source_url_prefix": "https://arxiv.org/html/2510.17950v1",
+      "role": "benchmark_authors",
+      "evaluator": "RoboChallenge authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Paper v1 Figure 9 and Sections 3.2 and 4.1 report author-run evaluation. Task-specific and machine-generalist training remain separate; not a current live leaderboard.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
     }
   ]
 }

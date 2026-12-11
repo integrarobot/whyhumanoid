@@ -9,13 +9,13 @@ const atlas=read('data/benchmarks/atlas.json'), identity=read('data/benchmarks/i
 const fresh=()=>structuredClone(atlas);
 test('cost joins the exact configuration, never the other Sol reasoning effort; missing stays missing',()=>{
  const m=explorerData(atlas,identity);
- assert.equal(m.performance.length,10);assert.equal(m.performance.filter(p=>p.cost).length,9);
+ assert.equal(m.performance.length,10);assert.equal(m.performance.filter(p=>p.cost).length,10);
  const sol=m.performance.filter(p=>p.score.model==='GPT-6.2 Sol');
  assert.equal(sol.find(p=>p.score.model_configuration.startsWith('xhigh')).cost.value,.98);
- assert.equal(sol.find(p=>p.score.model_configuration.startsWith('max')).cost,null);
+ assert.equal(sol.find(p=>p.score.model_configuration.startsWith('max')).cost.value,1.78);
  for(const p of m.performance.filter(p=>p.cost)){
   assert.equal(p.score.model_configuration,p.cost.model_configuration);
-  assert.equal(p.score.n_evals,100);assert.equal(p.cost.n_evals,110);
+  assert.equal(p.score.n_evals,100);assert.equal(p.cost.n_evals,p.score.model==='GPT-6.2 Sol'&&p.score.model_configuration.startsWith('max')?null:110);
  }
  const a=fresh();const cost=a.results.find(r=>r.id.endsWith('gpt-6-2-sol-evaluation-telemetry-mean-cost'));
  cost.benchmark_version='Different protocol';
@@ -48,9 +48,9 @@ test('coverage counts only explicitly mapped checkpoints and keeps all grades in
 test('charts and every source link work without JavaScript; all previous sections remain below',()=>{
  const html=readFileSync(new URL('benchmarks/index.html',root),'utf8');const dom=new JSDOM(html,{url:'https://whyhumanoid.com/benchmarks/'});const d=dom.window.document;
  const explorer=d.querySelector('#physical-ai-explorer');assert.ok(explorer);
- assert.equal(d.querySelector('main h2').id,'bex-h');
+ assert.equal(d.querySelector('main h2').textContent,'From model scores to tested systems');
  for(const id of ['evidence-grades','evolution','evolution-results','industrial-gaps','results','landscape','compare','observations','resources','atlas-method'])assert.ok(html.indexOf(`id="${id}"`)>html.indexOf('id="physical-ai-explorer"'));
- assert.equal(explorer.querySelectorAll('#performance-cost svg[aria-labelledby^="bex-cost"] circle').length,9);
+ assert.equal(explorer.querySelectorAll('#performance-cost svg[aria-labelledby^="bex-cost"] circle').length,10);
  assert.equal(explorer.querySelectorAll('#simulation-real svg circle').length,30);
  const documents=new Map();
  for(const a of explorer.querySelectorAll('a[href]')){

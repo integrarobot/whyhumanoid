@@ -9,7 +9,7 @@
  },
  "atlas_snapshot": {
   "exported_at": "2026-12-07T06:31:05.291Z",
-  "built_at": "2026-12-09T08:05:26.857Z",
+  "built_at": "2026-12-11T07:10:34.485Z",
   "added_by_id": [
    {
     "receipt": "2026-12-07-benchmarks-master-receipt.json",
@@ -42,6 +42,562 @@
     ],
     "results": 3,
     "added_at": "2026-12-09T08:05:26.857Z"
+   },
+   {
+    "receipt": "native-readback.json",
+    "benchmark_ids": [
+     "bm-aa-robotics-real",
+     "bm-fraunhofer-humanoid",
+     "bm-vla-replica",
+     "bm-robochallenge-table30"
+    ],
+    "results": 543,
+    "result_ids": [
+     "res-aa-real-v01-gpt-6-astra-press-the-red-button",
+     "res-aa-real-v01-gpt-6-1-sol-press-the-red-button",
+     "res-aa-real-v01-gemini-4-argon-press-the-red-button",
+     "res-aa-real-v01-claude-opus-5-5-press-the-red-button",
+     "res-aa-real-v01-claude-fable-5-1-press-the-red-button",
+     "res-aa-real-v01-gpt-6-astra-place-the-crocodile-toy-in-the-rectangle",
+     "res-aa-real-v01-gpt-6-1-sol-place-the-crocodile-toy-in-the-rectangle",
+     "res-aa-real-v01-gemini-4-argon-place-the-crocodile-toy-in-the-rectangle",
+     "res-aa-real-v01-claude-opus-5-5-place-the-crocodile-toy-in-the-rectangle",
+     "res-aa-real-v01-claude-fable-5-1-place-the-crocodile-toy-in-the-rectangle",
+     "res-aa-real-v01-gpt-6-astra-pour-the-drink-into-the-cup",
+     "res-aa-real-v01-gpt-6-1-sol-pour-the-drink-into-the-cup",
+     "res-aa-real-v01-gemini-4-argon-pour-the-drink-into-the-cup",
+     "res-aa-real-v01-claude-opus-5-5-pour-the-drink-into-the-cup",
+     "res-aa-real-v01-claude-fable-5-1-pour-the-drink-into-the-cup",
+     "res-aa-real-v01-gpt-6-astra-tidy-the-blocks-into-the-box",
+     "res-aa-real-v01-gpt-6-1-sol-tidy-the-blocks-into-the-box",
+     "res-aa-real-v01-gemini-4-argon-tidy-the-blocks-into-the-box",
+     "res-aa-real-v01-claude-opus-5-5-tidy-the-blocks-into-the-box",
+     "res-aa-real-v01-claude-fable-5-1-tidy-the-blocks-into-the-box",
+     "res-aa-real-v01-gpt-6-astra-complete-the-shape-matching-challenge",
+     "res-aa-real-v01-gpt-6-1-sol-complete-the-shape-matching-challenge",
+     "res-aa-real-v01-gemini-4-argon-complete-the-shape-matching-challenge",
+     "res-aa-real-v01-claude-opus-5-5-complete-the-shape-matching-challenge",
+     "res-aa-real-v01-claude-fable-5-1-complete-the-shape-matching-challenge",
+     "res-aa-real-v01-gpt-6-astra-write-hello-world",
+     "res-aa-real-v01-gpt-6-1-sol-write-hello-world",
+     "res-aa-real-v01-gemini-4-argon-write-hello-world",
+     "res-aa-real-v01-claude-opus-5-5-write-hello-world",
+     "res-aa-real-v01-claude-fable-5-1-write-hello-world",
+     "res-aa-real-v01-gpt-6-astra-build-the-tallest-tower",
+     "res-aa-real-v01-gpt-6-1-sol-build-the-tallest-tower",
+     "res-aa-real-v01-gemini-4-argon-build-the-tallest-tower",
+     "res-aa-real-v01-claude-opus-5-5-build-the-tallest-tower",
+     "res-aa-real-v01-claude-fable-5-1-build-the-tallest-tower",
+     "res-aa-real-v01-gpt-6-astra-measure-the-box",
+     "res-aa-real-v01-gpt-6-1-sol-measure-the-box",
+     "res-aa-real-v01-gemini-4-argon-measure-the-box",
+     "res-aa-real-v01-claude-opus-5-5-measure-the-box",
+     "res-aa-real-v01-claude-fable-5-1-measure-the-box",
+     "res-aa-real-v01-gpt-6-astra-index",
+     "res-aa-real-v01-gpt-6-1-sol-index",
+     "res-aa-real-v01-gemini-4-argon-index",
+     "res-aa-real-v01-claude-opus-5-5-index",
+     "res-aa-real-v01-claude-fable-5-1-index",
+     "res-aa-real-v01-gpt-6-astra-mean-cost",
+     "res-aa-real-v01-gpt-6-1-sol-mean-cost",
+     "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-mean-cost",
+     "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-agent-time",
+     "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-robot-time",
+     "res-fraunhofer-g1-edu4-fw104-standing-still",
+     "res-fraunhofer-g1-edu4-fw104-mixed-standing-and-walking",
+     "res-fraunhofer-g1-edu4-fw104-collision-test",
+     "res-vla-replica-v2-act-id-1-bread-on-plate",
+     "res-vla-replica-v2-dit-d-id-1-bread-on-plate",
+     "res-vla-replica-v2-dit-f-id-1-bread-on-plate",
+     "res-vla-replica-v2-smolvla-id-1-bread-on-plate",
+     "res-vla-replica-v2-x-vla-id-1-bread-on-plate",
+     "res-vla-replica-v2-pi0-id-1-bread-on-plate",
+     "res-vla-replica-v2-pi0-5-id-1-bread-on-plate",
+     "res-vla-replica-v2-molmoact2-so100-101-id-1-bread-on-plate",
+     "res-vla-replica-v2-gr00t-n1-7-id-1-bread-on-plate",
+     "res-vla-replica-v2-act-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-dit-d-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-dit-f-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-smolvla-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-x-vla-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-pi0-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-pi0-5-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-molmoact2-so100-101-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-gr00t-n1-7-id-2-bowl-on-coaster",
+     "res-vla-replica-v2-act-id-3-stack-blocks",
+     "res-vla-replica-v2-dit-d-id-3-stack-blocks",
+     "res-vla-replica-v2-dit-f-id-3-stack-blocks",
+     "res-vla-replica-v2-smolvla-id-3-stack-blocks",
+     "res-vla-replica-v2-x-vla-id-3-stack-blocks",
+     "res-vla-replica-v2-pi0-id-3-stack-blocks",
+     "res-vla-replica-v2-pi0-5-id-3-stack-blocks",
+     "res-vla-replica-v2-molmoact2-so100-101-id-3-stack-blocks",
+     "res-vla-replica-v2-gr00t-n1-7-id-3-stack-blocks",
+     "res-vla-replica-v2-act-id-4-blocks-into-box",
+     "res-vla-replica-v2-dit-d-id-4-blocks-into-box",
+     "res-vla-replica-v2-dit-f-id-4-blocks-into-box",
+     "res-vla-replica-v2-smolvla-id-4-blocks-into-box",
+     "res-vla-replica-v2-x-vla-id-4-blocks-into-box",
+     "res-vla-replica-v2-pi0-id-4-blocks-into-box",
+     "res-vla-replica-v2-pi0-5-id-4-blocks-into-box",
+     "res-vla-replica-v2-molmoact2-so100-101-id-4-blocks-into-box",
+     "res-vla-replica-v2-gr00t-n1-7-id-4-blocks-into-box",
+     "res-vla-replica-v2-act-id-5-fold-towel",
+     "res-vla-replica-v2-dit-d-id-5-fold-towel",
+     "res-vla-replica-v2-dit-f-id-5-fold-towel",
+     "res-vla-replica-v2-smolvla-id-5-fold-towel",
+     "res-vla-replica-v2-x-vla-id-5-fold-towel",
+     "res-vla-replica-v2-pi0-id-5-fold-towel",
+     "res-vla-replica-v2-pi0-5-id-5-fold-towel",
+     "res-vla-replica-v2-molmoact2-so100-101-id-5-fold-towel",
+     "res-vla-replica-v2-gr00t-n1-7-id-5-fold-towel",
+     "res-vla-replica-v2-act-id-6-open-oven",
+     "res-vla-replica-v2-dit-d-id-6-open-oven",
+     "res-vla-replica-v2-dit-f-id-6-open-oven",
+     "res-vla-replica-v2-smolvla-id-6-open-oven",
+     "res-vla-replica-v2-x-vla-id-6-open-oven",
+     "res-vla-replica-v2-pi0-id-6-open-oven",
+     "res-vla-replica-v2-pi0-5-id-6-open-oven",
+     "res-vla-replica-v2-molmoact2-so100-101-id-6-open-oven",
+     "res-vla-replica-v2-gr00t-n1-7-id-6-open-oven",
+     "res-vla-replica-v2-act-id-7-erase-whiteboard",
+     "res-vla-replica-v2-dit-d-id-7-erase-whiteboard",
+     "res-vla-replica-v2-dit-f-id-7-erase-whiteboard",
+     "res-vla-replica-v2-smolvla-id-7-erase-whiteboard",
+     "res-vla-replica-v2-x-vla-id-7-erase-whiteboard",
+     "res-vla-replica-v2-pi0-id-7-erase-whiteboard",
+     "res-vla-replica-v2-pi0-5-id-7-erase-whiteboard",
+     "res-vla-replica-v2-molmoact2-so100-101-id-7-erase-whiteboard",
+     "res-vla-replica-v2-gr00t-n1-7-id-7-erase-whiteboard",
+     "res-vla-replica-v2-act-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-dit-d-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-dit-f-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-smolvla-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-x-vla-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-pi0-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-pi0-5-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-id-8-shake-pepper-n-times",
+     "res-vla-replica-v2-act-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-dit-d-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-dit-f-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-smolvla-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-x-vla-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-pi0-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-pi0-5-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-id-9-lift-bowl-n-times",
+     "res-vla-replica-v2-act-id-10-press-button-n-times",
+     "res-vla-replica-v2-dit-d-id-10-press-button-n-times",
+     "res-vla-replica-v2-dit-f-id-10-press-button-n-times",
+     "res-vla-replica-v2-smolvla-id-10-press-button-n-times",
+     "res-vla-replica-v2-x-vla-id-10-press-button-n-times",
+     "res-vla-replica-v2-pi0-id-10-press-button-n-times",
+     "res-vla-replica-v2-pi0-5-id-10-press-button-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-id-10-press-button-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-id-10-press-button-n-times",
+     "res-vla-replica-v2-act-id-overall",
+     "res-vla-replica-v2-dit-d-id-overall",
+     "res-vla-replica-v2-dit-f-id-overall",
+     "res-vla-replica-v2-smolvla-id-overall",
+     "res-vla-replica-v2-x-vla-id-overall",
+     "res-vla-replica-v2-pi0-id-overall",
+     "res-vla-replica-v2-pi0-5-id-overall",
+     "res-vla-replica-v2-molmoact2-so100-101-id-overall",
+     "res-vla-replica-v2-gr00t-n1-7-id-overall",
+     "res-vla-replica-v2-act-ood-1-bread-on-plate",
+     "res-vla-replica-v2-dit-d-ood-1-bread-on-plate",
+     "res-vla-replica-v2-dit-f-ood-1-bread-on-plate",
+     "res-vla-replica-v2-smolvla-ood-1-bread-on-plate",
+     "res-vla-replica-v2-x-vla-ood-1-bread-on-plate",
+     "res-vla-replica-v2-pi0-ood-1-bread-on-plate",
+     "res-vla-replica-v2-pi0-5-ood-1-bread-on-plate",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-1-bread-on-plate",
+     "res-vla-replica-v2-gr00t-n1-7-ood-1-bread-on-plate",
+     "res-vla-replica-v2-act-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-dit-d-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-dit-f-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-smolvla-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-x-vla-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-pi0-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-pi0-5-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-gr00t-n1-7-ood-2-bowl-on-coaster",
+     "res-vla-replica-v2-act-ood-3-stack-blocks",
+     "res-vla-replica-v2-dit-d-ood-3-stack-blocks",
+     "res-vla-replica-v2-dit-f-ood-3-stack-blocks",
+     "res-vla-replica-v2-smolvla-ood-3-stack-blocks",
+     "res-vla-replica-v2-x-vla-ood-3-stack-blocks",
+     "res-vla-replica-v2-pi0-ood-3-stack-blocks",
+     "res-vla-replica-v2-pi0-5-ood-3-stack-blocks",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-3-stack-blocks",
+     "res-vla-replica-v2-gr00t-n1-7-ood-3-stack-blocks",
+     "res-vla-replica-v2-act-ood-4-blocks-into-box",
+     "res-vla-replica-v2-dit-d-ood-4-blocks-into-box",
+     "res-vla-replica-v2-dit-f-ood-4-blocks-into-box",
+     "res-vla-replica-v2-smolvla-ood-4-blocks-into-box",
+     "res-vla-replica-v2-x-vla-ood-4-blocks-into-box",
+     "res-vla-replica-v2-pi0-ood-4-blocks-into-box",
+     "res-vla-replica-v2-pi0-5-ood-4-blocks-into-box",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-4-blocks-into-box",
+     "res-vla-replica-v2-gr00t-n1-7-ood-4-blocks-into-box",
+     "res-vla-replica-v2-act-ood-5-fold-towel",
+     "res-vla-replica-v2-dit-d-ood-5-fold-towel",
+     "res-vla-replica-v2-dit-f-ood-5-fold-towel",
+     "res-vla-replica-v2-smolvla-ood-5-fold-towel",
+     "res-vla-replica-v2-x-vla-ood-5-fold-towel",
+     "res-vla-replica-v2-pi0-ood-5-fold-towel",
+     "res-vla-replica-v2-pi0-5-ood-5-fold-towel",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-5-fold-towel",
+     "res-vla-replica-v2-gr00t-n1-7-ood-5-fold-towel",
+     "res-vla-replica-v2-act-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-dit-d-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-dit-f-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-smolvla-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-x-vla-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-pi0-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-pi0-5-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-ood-8-shake-pepper-n-times",
+     "res-vla-replica-v2-act-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-dit-d-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-dit-f-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-smolvla-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-x-vla-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-pi0-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-pi0-5-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-ood-9-lift-bowl-n-times",
+     "res-vla-replica-v2-act-ood-10-press-button-n-times",
+     "res-vla-replica-v2-dit-d-ood-10-press-button-n-times",
+     "res-vla-replica-v2-dit-f-ood-10-press-button-n-times",
+     "res-vla-replica-v2-smolvla-ood-10-press-button-n-times",
+     "res-vla-replica-v2-x-vla-ood-10-press-button-n-times",
+     "res-vla-replica-v2-pi0-ood-10-press-button-n-times",
+     "res-vla-replica-v2-pi0-5-ood-10-press-button-n-times",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-10-press-button-n-times",
+     "res-vla-replica-v2-gr00t-n1-7-ood-10-press-button-n-times",
+     "res-vla-replica-v2-act-ood-overall",
+     "res-vla-replica-v2-dit-d-ood-overall",
+     "res-vla-replica-v2-dit-f-ood-overall",
+     "res-vla-replica-v2-smolvla-ood-overall",
+     "res-vla-replica-v2-x-vla-ood-overall",
+     "res-vla-replica-v2-pi0-ood-overall",
+     "res-vla-replica-v2-pi0-5-ood-overall",
+     "res-vla-replica-v2-molmoact2-so100-101-ood-overall",
+     "res-vla-replica-v2-gr00t-n1-7-ood-overall",
+     "res-robochallenge-v1-pi05-overall-success",
+     "res-robochallenge-v1-pi05-overall-progress",
+     "res-robochallenge-v1-pi0-overall-success",
+     "res-robochallenge-v1-pi0-overall-progress",
+     "res-robochallenge-v1-cogact-overall-success",
+     "res-robochallenge-v1-cogact-overall-progress",
+     "res-robochallenge-v1-pi05-multi-overall-success",
+     "res-robochallenge-v1-pi05-multi-overall-progress",
+     "res-robochallenge-v1-pi0-multi-overall-success",
+     "res-robochallenge-v1-pi0-multi-overall-progress",
+     "res-robochallenge-v1-pi05-arrange-flowers-success",
+     "res-robochallenge-v1-pi05-arrange-flowers-progress",
+     "res-robochallenge-v1-pi0-arrange-flowers-success",
+     "res-robochallenge-v1-pi0-arrange-flowers-progress",
+     "res-robochallenge-v1-cogact-arrange-flowers-success",
+     "res-robochallenge-v1-cogact-arrange-flowers-progress",
+     "res-robochallenge-v1-pi05-multi-arrange-flowers-success",
+     "res-robochallenge-v1-pi05-multi-arrange-flowers-progress",
+     "res-robochallenge-v1-pi0-multi-arrange-flowers-success",
+     "res-robochallenge-v1-pi0-multi-arrange-flowers-progress",
+     "res-robochallenge-v1-pi05-arrange-fruits-in-basket-success",
+     "res-robochallenge-v1-pi05-arrange-fruits-in-basket-progress",
+     "res-robochallenge-v1-pi0-arrange-fruits-in-basket-success",
+     "res-robochallenge-v1-pi0-arrange-fruits-in-basket-progress",
+     "res-robochallenge-v1-cogact-arrange-fruits-in-basket-success",
+     "res-robochallenge-v1-cogact-arrange-fruits-in-basket-progress",
+     "res-robochallenge-v1-pi05-multi-arrange-fruits-in-basket-success",
+     "res-robochallenge-v1-pi05-multi-arrange-fruits-in-basket-progress",
+     "res-robochallenge-v1-pi0-multi-arrange-fruits-in-basket-success",
+     "res-robochallenge-v1-pi0-multi-arrange-fruits-in-basket-progress",
+     "res-robochallenge-v1-pi05-arrange-paper-cups-success",
+     "res-robochallenge-v1-pi05-arrange-paper-cups-progress",
+     "res-robochallenge-v1-pi0-arrange-paper-cups-success",
+     "res-robochallenge-v1-pi0-arrange-paper-cups-progress",
+     "res-robochallenge-v1-cogact-arrange-paper-cups-success",
+     "res-robochallenge-v1-cogact-arrange-paper-cups-progress",
+     "res-robochallenge-v1-pi05-multi-arrange-paper-cups-success",
+     "res-robochallenge-v1-pi05-multi-arrange-paper-cups-progress",
+     "res-robochallenge-v1-pi0-multi-arrange-paper-cups-success",
+     "res-robochallenge-v1-pi0-multi-arrange-paper-cups-progress",
+     "res-robochallenge-v1-pi05-clean-dining-table-success",
+     "res-robochallenge-v1-pi05-clean-dining-table-progress",
+     "res-robochallenge-v1-pi0-clean-dining-table-success",
+     "res-robochallenge-v1-pi0-clean-dining-table-progress",
+     "res-robochallenge-v1-cogact-clean-dining-table-success",
+     "res-robochallenge-v1-cogact-clean-dining-table-progress",
+     "res-robochallenge-v1-pi05-multi-clean-dining-table-success",
+     "res-robochallenge-v1-pi05-multi-clean-dining-table-progress",
+     "res-robochallenge-v1-pi0-multi-clean-dining-table-success",
+     "res-robochallenge-v1-pi0-multi-clean-dining-table-progress",
+     "res-robochallenge-v1-pi05-fold-dishcloth-success",
+     "res-robochallenge-v1-pi05-fold-dishcloth-progress",
+     "res-robochallenge-v1-pi0-fold-dishcloth-success",
+     "res-robochallenge-v1-pi0-fold-dishcloth-progress",
+     "res-robochallenge-v1-cogact-fold-dishcloth-success",
+     "res-robochallenge-v1-cogact-fold-dishcloth-progress",
+     "res-robochallenge-v1-pi05-multi-fold-dishcloth-success",
+     "res-robochallenge-v1-pi05-multi-fold-dishcloth-progress",
+     "res-robochallenge-v1-pi0-multi-fold-dishcloth-success",
+     "res-robochallenge-v1-pi0-multi-fold-dishcloth-progress",
+     "res-robochallenge-v1-pi05-hang-toothbrush-cup-success",
+     "res-robochallenge-v1-pi05-hang-toothbrush-cup-progress",
+     "res-robochallenge-v1-pi0-hang-toothbrush-cup-success",
+     "res-robochallenge-v1-pi0-hang-toothbrush-cup-progress",
+     "res-robochallenge-v1-cogact-hang-toothbrush-cup-success",
+     "res-robochallenge-v1-cogact-hang-toothbrush-cup-progress",
+     "res-robochallenge-v1-pi05-multi-hang-toothbrush-cup-success",
+     "res-robochallenge-v1-pi05-multi-hang-toothbrush-cup-progress",
+     "res-robochallenge-v1-pi0-multi-hang-toothbrush-cup-success",
+     "res-robochallenge-v1-pi0-multi-hang-toothbrush-cup-progress",
+     "res-robochallenge-v1-pi05-make-vegetarian-sandwich-success",
+     "res-robochallenge-v1-pi05-make-vegetarian-sandwich-progress",
+     "res-robochallenge-v1-pi0-make-vegetarian-sandwich-success",
+     "res-robochallenge-v1-pi0-make-vegetarian-sandwich-progress",
+     "res-robochallenge-v1-cogact-make-vegetarian-sandwich-success",
+     "res-robochallenge-v1-cogact-make-vegetarian-sandwich-progress",
+     "res-robochallenge-v1-pi05-multi-make-vegetarian-sandwich-success",
+     "res-robochallenge-v1-pi05-multi-make-vegetarian-sandwich-progress",
+     "res-robochallenge-v1-pi0-multi-make-vegetarian-sandwich-success",
+     "res-robochallenge-v1-pi0-multi-make-vegetarian-sandwich-progress",
+     "res-robochallenge-v1-pi05-open-the-drawer-success",
+     "res-robochallenge-v1-pi05-open-the-drawer-progress",
+     "res-robochallenge-v1-pi0-open-the-drawer-success",
+     "res-robochallenge-v1-pi0-open-the-drawer-progress",
+     "res-robochallenge-v1-cogact-open-the-drawer-success",
+     "res-robochallenge-v1-cogact-open-the-drawer-progress",
+     "res-robochallenge-v1-pi05-multi-open-the-drawer-success",
+     "res-robochallenge-v1-pi05-multi-open-the-drawer-progress",
+     "res-robochallenge-v1-pi0-multi-open-the-drawer-success",
+     "res-robochallenge-v1-pi0-multi-open-the-drawer-progress",
+     "res-robochallenge-v1-pi05-place-shoes-on-rack-success",
+     "res-robochallenge-v1-pi05-place-shoes-on-rack-progress",
+     "res-robochallenge-v1-pi0-place-shoes-on-rack-success",
+     "res-robochallenge-v1-pi0-place-shoes-on-rack-progress",
+     "res-robochallenge-v1-cogact-place-shoes-on-rack-success",
+     "res-robochallenge-v1-cogact-place-shoes-on-rack-progress",
+     "res-robochallenge-v1-pi05-multi-place-shoes-on-rack-success",
+     "res-robochallenge-v1-pi05-multi-place-shoes-on-rack-progress",
+     "res-robochallenge-v1-pi0-multi-place-shoes-on-rack-success",
+     "res-robochallenge-v1-pi0-multi-place-shoes-on-rack-progress",
+     "res-robochallenge-v1-pi05-plug-in-network-cable-success",
+     "res-robochallenge-v1-pi05-plug-in-network-cable-progress",
+     "res-robochallenge-v1-pi0-plug-in-network-cable-success",
+     "res-robochallenge-v1-pi0-plug-in-network-cable-progress",
+     "res-robochallenge-v1-cogact-plug-in-network-cable-success",
+     "res-robochallenge-v1-cogact-plug-in-network-cable-progress",
+     "res-robochallenge-v1-pi05-multi-plug-in-network-cable-success",
+     "res-robochallenge-v1-pi05-multi-plug-in-network-cable-progress",
+     "res-robochallenge-v1-pi0-multi-plug-in-network-cable-success",
+     "res-robochallenge-v1-pi0-multi-plug-in-network-cable-progress",
+     "res-robochallenge-v1-pi05-pour-fries-into-plate-success",
+     "res-robochallenge-v1-pi05-pour-fries-into-plate-progress",
+     "res-robochallenge-v1-pi0-pour-fries-into-plate-success",
+     "res-robochallenge-v1-pi0-pour-fries-into-plate-progress",
+     "res-robochallenge-v1-cogact-pour-fries-into-plate-success",
+     "res-robochallenge-v1-cogact-pour-fries-into-plate-progress",
+     "res-robochallenge-v1-pi05-multi-pour-fries-into-plate-success",
+     "res-robochallenge-v1-pi05-multi-pour-fries-into-plate-progress",
+     "res-robochallenge-v1-pi0-multi-pour-fries-into-plate-success",
+     "res-robochallenge-v1-pi0-multi-pour-fries-into-plate-progress",
+     "res-robochallenge-v1-pi05-press-three-buttons-success",
+     "res-robochallenge-v1-pi05-press-three-buttons-progress",
+     "res-robochallenge-v1-pi0-press-three-buttons-success",
+     "res-robochallenge-v1-pi0-press-three-buttons-progress",
+     "res-robochallenge-v1-cogact-press-three-buttons-success",
+     "res-robochallenge-v1-cogact-press-three-buttons-progress",
+     "res-robochallenge-v1-pi05-multi-press-three-buttons-success",
+     "res-robochallenge-v1-pi05-multi-press-three-buttons-progress",
+     "res-robochallenge-v1-pi0-multi-press-three-buttons-success",
+     "res-robochallenge-v1-pi0-multi-press-three-buttons-progress",
+     "res-robochallenge-v1-pi05-put-cup-on-coaster-success",
+     "res-robochallenge-v1-pi05-put-cup-on-coaster-progress",
+     "res-robochallenge-v1-pi0-put-cup-on-coaster-success",
+     "res-robochallenge-v1-pi0-put-cup-on-coaster-progress",
+     "res-robochallenge-v1-cogact-put-cup-on-coaster-success",
+     "res-robochallenge-v1-cogact-put-cup-on-coaster-progress",
+     "res-robochallenge-v1-pi05-multi-put-cup-on-coaster-success",
+     "res-robochallenge-v1-pi05-multi-put-cup-on-coaster-progress",
+     "res-robochallenge-v1-pi0-multi-put-cup-on-coaster-success",
+     "res-robochallenge-v1-pi0-multi-put-cup-on-coaster-progress",
+     "res-robochallenge-v1-pi05-put-opener-in-drawer-success",
+     "res-robochallenge-v1-pi05-put-opener-in-drawer-progress",
+     "res-robochallenge-v1-pi0-put-opener-in-drawer-success",
+     "res-robochallenge-v1-pi0-put-opener-in-drawer-progress",
+     "res-robochallenge-v1-cogact-put-opener-in-drawer-success",
+     "res-robochallenge-v1-cogact-put-opener-in-drawer-progress",
+     "res-robochallenge-v1-pi05-multi-put-opener-in-drawer-success",
+     "res-robochallenge-v1-pi05-multi-put-opener-in-drawer-progress",
+     "res-robochallenge-v1-pi0-multi-put-opener-in-drawer-success",
+     "res-robochallenge-v1-pi0-multi-put-opener-in-drawer-progress",
+     "res-robochallenge-v1-pi05-put-pen-into-pencil-case-success",
+     "res-robochallenge-v1-pi05-put-pen-into-pencil-case-progress",
+     "res-robochallenge-v1-pi0-put-pen-into-pencil-case-success",
+     "res-robochallenge-v1-pi0-put-pen-into-pencil-case-progress",
+     "res-robochallenge-v1-cogact-put-pen-into-pencil-case-success",
+     "res-robochallenge-v1-cogact-put-pen-into-pencil-case-progress",
+     "res-robochallenge-v1-pi05-multi-put-pen-into-pencil-case-success",
+     "res-robochallenge-v1-pi05-multi-put-pen-into-pencil-case-progress",
+     "res-robochallenge-v1-pi0-multi-put-pen-into-pencil-case-success",
+     "res-robochallenge-v1-pi0-multi-put-pen-into-pencil-case-progress",
+     "res-robochallenge-v1-pi05-scan-qr-code-success",
+     "res-robochallenge-v1-pi05-scan-qr-code-progress",
+     "res-robochallenge-v1-pi0-scan-qr-code-success",
+     "res-robochallenge-v1-pi0-scan-qr-code-progress",
+     "res-robochallenge-v1-cogact-scan-qr-code-success",
+     "res-robochallenge-v1-cogact-scan-qr-code-progress",
+     "res-robochallenge-v1-pi05-multi-scan-qr-code-success",
+     "res-robochallenge-v1-pi05-multi-scan-qr-code-progress",
+     "res-robochallenge-v1-pi0-multi-scan-qr-code-success",
+     "res-robochallenge-v1-pi0-multi-scan-qr-code-progress",
+     "res-robochallenge-v1-pi05-search-green-boxes-success",
+     "res-robochallenge-v1-pi05-search-green-boxes-progress",
+     "res-robochallenge-v1-pi0-search-green-boxes-success",
+     "res-robochallenge-v1-pi0-search-green-boxes-progress",
+     "res-robochallenge-v1-cogact-search-green-boxes-success",
+     "res-robochallenge-v1-cogact-search-green-boxes-progress",
+     "res-robochallenge-v1-pi05-multi-search-green-boxes-success",
+     "res-robochallenge-v1-pi05-multi-search-green-boxes-progress",
+     "res-robochallenge-v1-pi0-multi-search-green-boxes-success",
+     "res-robochallenge-v1-pi0-multi-search-green-boxes-progress",
+     "res-robochallenge-v1-pi05-set-the-plates-success",
+     "res-robochallenge-v1-pi05-set-the-plates-progress",
+     "res-robochallenge-v1-pi0-set-the-plates-success",
+     "res-robochallenge-v1-pi0-set-the-plates-progress",
+     "res-robochallenge-v1-cogact-set-the-plates-success",
+     "res-robochallenge-v1-cogact-set-the-plates-progress",
+     "res-robochallenge-v1-pi05-multi-set-the-plates-success",
+     "res-robochallenge-v1-pi05-multi-set-the-plates-progress",
+     "res-robochallenge-v1-pi0-multi-set-the-plates-success",
+     "res-robochallenge-v1-pi0-multi-set-the-plates-progress",
+     "res-robochallenge-v1-pi05-shred-scrap-paper-success",
+     "res-robochallenge-v1-pi05-shred-scrap-paper-progress",
+     "res-robochallenge-v1-pi0-shred-scrap-paper-success",
+     "res-robochallenge-v1-pi0-shred-scrap-paper-progress",
+     "res-robochallenge-v1-cogact-shred-scrap-paper-success",
+     "res-robochallenge-v1-cogact-shred-scrap-paper-progress",
+     "res-robochallenge-v1-pi05-multi-shred-scrap-paper-success",
+     "res-robochallenge-v1-pi05-multi-shred-scrap-paper-progress",
+     "res-robochallenge-v1-pi0-multi-shred-scrap-paper-success",
+     "res-robochallenge-v1-pi0-multi-shred-scrap-paper-progress",
+     "res-robochallenge-v1-pi05-sort-books-success",
+     "res-robochallenge-v1-pi05-sort-books-progress",
+     "res-robochallenge-v1-pi0-sort-books-success",
+     "res-robochallenge-v1-pi0-sort-books-progress",
+     "res-robochallenge-v1-cogact-sort-books-success",
+     "res-robochallenge-v1-cogact-sort-books-progress",
+     "res-robochallenge-v1-pi05-multi-sort-books-success",
+     "res-robochallenge-v1-pi05-multi-sort-books-progress",
+     "res-robochallenge-v1-pi0-multi-sort-books-success",
+     "res-robochallenge-v1-pi0-multi-sort-books-progress",
+     "res-robochallenge-v1-pi05-sort-electronic-products-success",
+     "res-robochallenge-v1-pi05-sort-electronic-products-progress",
+     "res-robochallenge-v1-pi0-sort-electronic-products-success",
+     "res-robochallenge-v1-pi0-sort-electronic-products-progress",
+     "res-robochallenge-v1-cogact-sort-electronic-products-success",
+     "res-robochallenge-v1-cogact-sort-electronic-products-progress",
+     "res-robochallenge-v1-pi05-multi-sort-electronic-products-success",
+     "res-robochallenge-v1-pi05-multi-sort-electronic-products-progress",
+     "res-robochallenge-v1-pi0-multi-sort-electronic-products-success",
+     "res-robochallenge-v1-pi0-multi-sort-electronic-products-progress",
+     "res-robochallenge-v1-pi05-stack-bowls-success",
+     "res-robochallenge-v1-pi05-stack-bowls-progress",
+     "res-robochallenge-v1-pi0-stack-bowls-success",
+     "res-robochallenge-v1-pi0-stack-bowls-progress",
+     "res-robochallenge-v1-cogact-stack-bowls-success",
+     "res-robochallenge-v1-cogact-stack-bowls-progress",
+     "res-robochallenge-v1-pi05-multi-stack-bowls-success",
+     "res-robochallenge-v1-pi05-multi-stack-bowls-progress",
+     "res-robochallenge-v1-pi0-multi-stack-bowls-success",
+     "res-robochallenge-v1-pi0-multi-stack-bowls-progress",
+     "res-robochallenge-v1-pi05-stack-color-blocks-success",
+     "res-robochallenge-v1-pi05-stack-color-blocks-progress",
+     "res-robochallenge-v1-pi0-stack-color-blocks-success",
+     "res-robochallenge-v1-pi0-stack-color-blocks-progress",
+     "res-robochallenge-v1-cogact-stack-color-blocks-success",
+     "res-robochallenge-v1-cogact-stack-color-blocks-progress",
+     "res-robochallenge-v1-pi05-multi-stack-color-blocks-success",
+     "res-robochallenge-v1-pi05-multi-stack-color-blocks-progress",
+     "res-robochallenge-v1-pi0-multi-stack-color-blocks-success",
+     "res-robochallenge-v1-pi0-multi-stack-color-blocks-progress",
+     "res-robochallenge-v1-pi05-stick-tape-to-box-success",
+     "res-robochallenge-v1-pi05-stick-tape-to-box-progress",
+     "res-robochallenge-v1-pi0-stick-tape-to-box-success",
+     "res-robochallenge-v1-pi0-stick-tape-to-box-progress",
+     "res-robochallenge-v1-cogact-stick-tape-to-box-success",
+     "res-robochallenge-v1-cogact-stick-tape-to-box-progress",
+     "res-robochallenge-v1-pi05-multi-stick-tape-to-box-success",
+     "res-robochallenge-v1-pi05-multi-stick-tape-to-box-progress",
+     "res-robochallenge-v1-pi0-multi-stick-tape-to-box-success",
+     "res-robochallenge-v1-pi0-multi-stick-tape-to-box-progress",
+     "res-robochallenge-v1-pi05-sweep-the-rubbish-success",
+     "res-robochallenge-v1-pi05-sweep-the-rubbish-progress",
+     "res-robochallenge-v1-pi0-sweep-the-rubbish-success",
+     "res-robochallenge-v1-pi0-sweep-the-rubbish-progress",
+     "res-robochallenge-v1-cogact-sweep-the-rubbish-success",
+     "res-robochallenge-v1-cogact-sweep-the-rubbish-progress",
+     "res-robochallenge-v1-pi05-multi-sweep-the-rubbish-success",
+     "res-robochallenge-v1-pi05-multi-sweep-the-rubbish-progress",
+     "res-robochallenge-v1-pi0-multi-sweep-the-rubbish-success",
+     "res-robochallenge-v1-pi0-multi-sweep-the-rubbish-progress",
+     "res-robochallenge-v1-pi05-move-objects-into-box-success",
+     "res-robochallenge-v1-pi05-move-objects-into-box-progress",
+     "res-robochallenge-v1-pi0-move-objects-into-box-success",
+     "res-robochallenge-v1-pi0-move-objects-into-box-progress",
+     "res-robochallenge-v1-cogact-move-objects-into-box-success",
+     "res-robochallenge-v1-cogact-move-objects-into-box-progress",
+     "res-robochallenge-v1-pi05-multi-move-objects-into-box-success",
+     "res-robochallenge-v1-pi05-multi-move-objects-into-box-progress",
+     "res-robochallenge-v1-pi0-multi-move-objects-into-box-success",
+     "res-robochallenge-v1-pi0-multi-move-objects-into-box-progress",
+     "res-robochallenge-v1-pi05-turn-on-faucet-success",
+     "res-robochallenge-v1-pi05-turn-on-faucet-progress",
+     "res-robochallenge-v1-pi0-turn-on-faucet-success",
+     "res-robochallenge-v1-pi0-turn-on-faucet-progress",
+     "res-robochallenge-v1-cogact-turn-on-faucet-success",
+     "res-robochallenge-v1-cogact-turn-on-faucet-progress",
+     "res-robochallenge-v1-pi05-multi-turn-on-faucet-success",
+     "res-robochallenge-v1-pi05-multi-turn-on-faucet-progress",
+     "res-robochallenge-v1-pi0-multi-turn-on-faucet-success",
+     "res-robochallenge-v1-pi0-multi-turn-on-faucet-progress",
+     "res-robochallenge-v1-pi05-turn-on-light-switch-success",
+     "res-robochallenge-v1-pi05-turn-on-light-switch-progress",
+     "res-robochallenge-v1-pi0-turn-on-light-switch-success",
+     "res-robochallenge-v1-pi0-turn-on-light-switch-progress",
+     "res-robochallenge-v1-cogact-turn-on-light-switch-success",
+     "res-robochallenge-v1-cogact-turn-on-light-switch-progress",
+     "res-robochallenge-v1-pi05-multi-turn-on-light-switch-success",
+     "res-robochallenge-v1-pi05-multi-turn-on-light-switch-progress",
+     "res-robochallenge-v1-pi0-multi-turn-on-light-switch-success",
+     "res-robochallenge-v1-pi0-multi-turn-on-light-switch-progress",
+     "res-robochallenge-v1-pi05-water-potted-plant-success",
+     "res-robochallenge-v1-pi05-water-potted-plant-progress",
+     "res-robochallenge-v1-pi0-water-potted-plant-success",
+     "res-robochallenge-v1-pi0-water-potted-plant-progress",
+     "res-robochallenge-v1-cogact-water-potted-plant-success",
+     "res-robochallenge-v1-cogact-water-potted-plant-progress",
+     "res-robochallenge-v1-pi05-multi-water-potted-plant-success",
+     "res-robochallenge-v1-pi05-multi-water-potted-plant-progress",
+     "res-robochallenge-v1-pi0-multi-water-potted-plant-success",
+     "res-robochallenge-v1-pi0-multi-water-potted-plant-progress",
+     "res-robochallenge-v1-pi05-wipe-the-table-success",
+     "res-robochallenge-v1-pi05-wipe-the-table-progress",
+     "res-robochallenge-v1-pi0-wipe-the-table-success",
+     "res-robochallenge-v1-pi0-wipe-the-table-progress",
+     "res-robochallenge-v1-cogact-wipe-the-table-success",
+     "res-robochallenge-v1-cogact-wipe-the-table-progress",
+     "res-robochallenge-v1-pi05-multi-wipe-the-table-success",
+     "res-robochallenge-v1-pi05-multi-wipe-the-table-progress",
+     "res-robochallenge-v1-pi0-multi-wipe-the-table-success",
+     "res-robochallenge-v1-pi0-multi-wipe-the-table-progress"
+    ],
+    "added_at": "2026-12-11T07:10:34.485Z"
    }
   ]
  },
@@ -78,19 +634,19 @@
   }
  ],
  "counts": {
-  "results": 2739,
-  "results_resolved": 861,
-  "results_unresolved": 1878,
-  "model_names": 419,
-  "model_names_resolved": 80,
-  "families": 11,
-  "models": 28,
-  "checkpoints": 54,
-  "reporters": 34,
+  "results": 3282,
+  "results_resolved": 1091,
+  "results_unresolved": 2191,
+  "model_names": 439,
+  "model_names_resolved": 94,
+  "families": 13,
+  "models": 31,
+  "checkpoints": 63,
+  "reporters": 38,
   "by_grade": {
    "E1": 123,
-   "E2": 1284,
-   "E3": 307,
+   "E2": 1774,
+   "E3": 360,
    "E4": 0,
    "E5": 0,
    "not_graded": 1025
@@ -151,6 +707,16 @@
    "id": "mf_gemini",
    "name": "Gemini",
    "kind": "language_model_agent"
+  },
+  {
+   "id": "mf_dit_baselines",
+   "name": "DiT imitation-learning baselines",
+   "kind": "policy_method"
+  },
+  {
+   "id": "mf_molmoact",
+   "name": "MolmoAct",
+   "kind": "vla_policy"
   }
  ],
  "models": [
@@ -293,6 +859,21 @@
    "id": "md_gemini4_hydrogen",
    "family_id": "mf_gemini",
    "name": "Gemini 4 Hydrogen"
+  },
+  {
+   "id": "md_dit_d",
+   "family_id": "mf_dit_baselines",
+   "name": "DiT-D"
+  },
+  {
+   "id": "md_dit_f",
+   "family_id": "mf_dit_baselines",
+   "name": "DiT-F"
+  },
+  {
+   "id": "md_molmoact2_so100_101",
+   "family_id": "mf_molmoact",
+   "name": "MolmoAct2-SO100_101"
   }
  ],
  "checkpoints": [
@@ -915,6 +1496,11 @@
      "benchmark_id": "bm-robocolosseum",
      "model": "gpt-6-astra-yam",
      "basis": "label_variant"
+    },
+    {
+     "benchmark_id": "bm-aa-robotics-real",
+     "model": "GPT-6 Astra",
+     "basis": "same_label"
     }
    ]
   },
@@ -926,6 +1512,11 @@
    "aliases": [
     {
      "benchmark_id": "bm-aa-robotics-sim",
+     "model": "GPT-6.1 Sol",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-aa-robotics-real",
      "model": "GPT-6.1 Sol",
      "basis": "same_label"
     }
@@ -990,6 +1581,11 @@
    "aliases": [
     {
      "benchmark_id": "bm-aa-robotics-sim",
+     "model": "Claude Fable 5.1",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-aa-robotics-real",
      "model": "Claude Fable 5.1",
      "basis": "same_label"
     }
@@ -1063,6 +1659,11 @@
      "benchmark_id": "bm-robocolosseum",
      "model": "claude-opus-5-5-yam",
      "basis": "label_variant"
+    },
+    {
+     "benchmark_id": "bm-aa-robotics-real",
+     "model": "Claude Opus 5.5",
+     "basis": "same_label"
     }
    ]
   },
@@ -1079,6 +1680,11 @@
     },
     {
      "benchmark_id": "bm-paw",
+     "model": "Gemini 4 Argon",
+     "basis": "same_label"
+    },
+    {
+     "benchmark_id": "bm-aa-robotics-real",
      "model": "Gemini 4 Argon",
      "basis": "same_label"
     }
@@ -1125,6 +1731,123 @@
      "benchmark_id": "bm-robocolosseum",
      "model": "gemini-4-hydrogen-yam",
      "basis": "label_variant"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_act",
+   "model_id": "md_act",
+   "label": "ACT trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "trained_per_benchmark",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "ACT",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_dit_d",
+   "model_id": "md_dit_d",
+   "label": "DiT-D trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "trained_per_benchmark",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "DiT-D",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_dit_f",
+   "model_id": "md_dit_f",
+   "label": "DiT-F trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "trained_per_benchmark",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "DiT-F",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_smolvla",
+   "model_id": "md_smolvla",
+   "label": "SmolVLA trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "SmolVLA",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_xvla",
+   "model_id": "md_xvla",
+   "label": "X-VLA trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "X-VLA",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_pi0",
+   "model_id": "md_pi0",
+   "label": "π0 trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "π0",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_pi05",
+   "model_id": "md_pi05",
+   "label": "π0.5 trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "π0.5",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "model_id": "md_molmoact2_so100_101",
+   "label": "MolmoAct2-SO100_101 trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "MolmoAct2-SO100_101",
+     "basis": "source_description"
+    }
+   ]
+  },
+  {
+   "id": "ck_vla_replica_v2_gr00t_n17",
+   "model_id": "md_gr00t_n17",
+   "label": "GR00T N1.7 trained for VLA-REPLICA v2 on SO-101",
+   "adaptation": "fine_tuned",
+   "aliases": [
+    {
+     "benchmark_id": "bm-vla-replica",
+     "model": "GR00T N1.7",
+     "basis": "source_description"
     }
    ]
   }
@@ -1503,6 +2226,50 @@
    "model_verifiable": null,
    "per_trial_records": null,
    "basis": "Results in the benchmark paper, run by its authors."
+  },
+  {
+   "id": "rp_aa_robotics_real",
+   "benchmark_id": "bm-aa-robotics-real",
+   "source_url_prefix": "https://artificialanalysis.ai/articles/aa-robotics",
+   "role": "central_evaluator",
+   "evaluator": "Artificial Analysis",
+   "conflict_of_interest": false,
+   "model_verifiable": null,
+   "per_trial_records": null,
+   "basis": "Artificial Analysis ran the five published model configurations on its physical NexArm setup. Provider-specific coding harnesses differ; no own model appears in this evaluation."
+  },
+  {
+   "id": "rp_fraunhofer_humanoid",
+   "benchmark_id": "bm-fraunhofer-humanoid",
+   "source_url_prefix": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+   "role": "central_evaluator",
+   "evaluator": "Fraunhofer IPA",
+   "conflict_of_interest": false,
+   "model_verifiable": null,
+   "per_trial_records": null,
+   "basis": "Fraunhofer reports its laboratory tests of a Unitree G1 EDU-4, firmware 1.04. The measured robot is supplied by Unitree, not Fraunhofer; source report, not independent replication by Why Humanoid?."
+  },
+  {
+   "id": "rp_vla_replica",
+   "benchmark_id": "bm-vla-replica",
+   "source_url_prefix": "https://arxiv.org/html/2605.20774v2",
+   "role": "benchmark_authors",
+   "evaluator": "VLA-REPLICA authors",
+   "conflict_of_interest": null,
+   "model_verifiable": null,
+   "per_trial_records": null,
+   "basis": "Paper v2 Tables 4 and 5 describe author-run baseline training and three evaluation rounds. No independent laboratory replication is claimed."
+  },
+  {
+   "id": "rp_robochallenge_table30",
+   "benchmark_id": "bm-robochallenge-table30",
+   "source_url_prefix": "https://arxiv.org/html/2510.17950v1",
+   "role": "benchmark_authors",
+   "evaluator": "RoboChallenge authors",
+   "conflict_of_interest": null,
+   "model_verifiable": null,
+   "per_trial_records": null,
+   "basis": "Paper v1 Figure 9 and Sections 3.2 and 4.1 report author-run evaluation. Task-specific and machine-generalist training remain separate; not a current live leaderboard."
   }
  ],
  "results": [
@@ -20678,6 +21445,3807 @@
    "reporter_id": "rp_robobuilder",
    "grade": "E1",
    "grade_reason": "reported_by_method_authors"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-press-the-red-button",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-press-the-red-button",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-press-the-red-button",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-press-the-red-button",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-press-the-red-button",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-place-the-crocodile-toy-in-the-rectangle",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-place-the-crocodile-toy-in-the-rectangle",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-place-the-crocodile-toy-in-the-rectangle",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-place-the-crocodile-toy-in-the-rectangle",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-place-the-crocodile-toy-in-the-rectangle",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-pour-the-drink-into-the-cup",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-pour-the-drink-into-the-cup",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-pour-the-drink-into-the-cup",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-pour-the-drink-into-the-cup",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-pour-the-drink-into-the-cup",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-tidy-the-blocks-into-the-box",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-tidy-the-blocks-into-the-box",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-tidy-the-blocks-into-the-box",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-tidy-the-blocks-into-the-box",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-tidy-the-blocks-into-the-box",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-complete-the-shape-matching-challenge",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-complete-the-shape-matching-challenge",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-complete-the-shape-matching-challenge",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-complete-the-shape-matching-challenge",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-complete-the-shape-matching-challenge",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-write-hello-world",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-write-hello-world",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-write-hello-world",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-write-hello-world",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-write-hello-world",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-build-the-tallest-tower",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-build-the-tallest-tower",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-build-the-tallest-tower",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-build-the-tallest-tower",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-build-the-tallest-tower",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-measure-the-box",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-measure-the-box",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-measure-the-box",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-measure-the-box",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-measure-the-box",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-index",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-index",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gemini-4-argon-index",
+   "checkpoint_id": "ck_gemini4_argon_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-opus-5-5-index",
+   "checkpoint_id": "ck_claude_opus55_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-claude-fable-5-1-index",
+   "checkpoint_id": "ck_claude_fable51_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-astra-mean-cost",
+   "checkpoint_id": "ck_gpt6_astra_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-real-v01-gpt-6-1-sol-mean-cost",
+   "checkpoint_id": "ck_gpt61_sol_api",
+   "reporter_id": "rp_aa_robotics_real",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-mean-cost",
+   "checkpoint_id": "ck_gpt62_sol_api",
+   "reporter_id": "rp_aa_robotics_sim",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-agent-time",
+   "checkpoint_id": "ck_gpt62_sol_api",
+   "reporter_id": "rp_aa_robotics_sim",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-aa-robotics-sim-v01-gpt-6-2-sol-max-evaluation-telemetry-robot-time",
+   "checkpoint_id": "ck_gpt62_sol_api",
+   "reporter_id": "rp_aa_robotics_sim",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-fraunhofer-g1-edu4-fw104-standing-still",
+   "checkpoint_id": null,
+   "reporter_id": "rp_fraunhofer_humanoid",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-fraunhofer-g1-edu4-fw104-mixed-standing-and-walking",
+   "checkpoint_id": null,
+   "reporter_id": "rp_fraunhofer_humanoid",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-fraunhofer-g1-edu4-fw104-collision-test",
+   "checkpoint_id": null,
+   "reporter_id": "rp_fraunhofer_humanoid",
+   "grade": "E3",
+   "grade_reason": "central_evaluation"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-6-open-oven",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-7-erase-whiteboard",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-id-overall",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-1-bread-on-plate",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-2-bowl-on-coaster",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-3-stack-blocks",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-4-blocks-into-box",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-5-fold-towel",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-8-shake-pepper-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-9-lift-bowl-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-10-press-button-n-times",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-act-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_act",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-d-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_dit_d",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-dit-f-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_dit_f",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-smolvla-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_smolvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-x-vla-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_xvla",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_pi0",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-pi0-5-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_pi05",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-molmoact2-so100-101-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_molmoact2_so100_101",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-vla-replica-v2-gr00t-n1-7-ood-overall",
+   "checkpoint_id": "ck_vla_replica_v2_gr00t_n17",
+   "reporter_id": "rp_vla_replica",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-overall-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-overall-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-overall-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-overall-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-overall-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-overall-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-overall-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-overall-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-overall-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-overall-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-flowers-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-flowers-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-flowers-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-flowers-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-flowers-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-flowers-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-flowers-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-flowers-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-flowers-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-flowers-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-fruits-in-basket-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-fruits-in-basket-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-fruits-in-basket-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-fruits-in-basket-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-fruits-in-basket-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-fruits-in-basket-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-fruits-in-basket-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-fruits-in-basket-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-fruits-in-basket-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-fruits-in-basket-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-paper-cups-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-arrange-paper-cups-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-paper-cups-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-arrange-paper-cups-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-paper-cups-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-arrange-paper-cups-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-paper-cups-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-arrange-paper-cups-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-paper-cups-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-arrange-paper-cups-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-clean-dining-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-clean-dining-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-clean-dining-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-clean-dining-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-clean-dining-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-clean-dining-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-clean-dining-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-clean-dining-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-clean-dining-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-clean-dining-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-fold-dishcloth-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-fold-dishcloth-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-fold-dishcloth-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-fold-dishcloth-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-fold-dishcloth-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-fold-dishcloth-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-fold-dishcloth-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-fold-dishcloth-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-fold-dishcloth-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-fold-dishcloth-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-hang-toothbrush-cup-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-hang-toothbrush-cup-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-hang-toothbrush-cup-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-hang-toothbrush-cup-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-hang-toothbrush-cup-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-hang-toothbrush-cup-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-hang-toothbrush-cup-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-hang-toothbrush-cup-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-hang-toothbrush-cup-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-hang-toothbrush-cup-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-make-vegetarian-sandwich-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-make-vegetarian-sandwich-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-make-vegetarian-sandwich-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-make-vegetarian-sandwich-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-make-vegetarian-sandwich-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-make-vegetarian-sandwich-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-make-vegetarian-sandwich-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-make-vegetarian-sandwich-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-make-vegetarian-sandwich-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-make-vegetarian-sandwich-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-open-the-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-open-the-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-open-the-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-open-the-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-open-the-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-open-the-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-open-the-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-open-the-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-open-the-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-open-the-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-place-shoes-on-rack-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-place-shoes-on-rack-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-place-shoes-on-rack-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-place-shoes-on-rack-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-place-shoes-on-rack-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-place-shoes-on-rack-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-place-shoes-on-rack-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-place-shoes-on-rack-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-place-shoes-on-rack-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-place-shoes-on-rack-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-plug-in-network-cable-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-plug-in-network-cable-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-plug-in-network-cable-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-plug-in-network-cable-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-plug-in-network-cable-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-plug-in-network-cable-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-plug-in-network-cable-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-plug-in-network-cable-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-plug-in-network-cable-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-plug-in-network-cable-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-pour-fries-into-plate-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-pour-fries-into-plate-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-pour-fries-into-plate-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-pour-fries-into-plate-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-pour-fries-into-plate-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-pour-fries-into-plate-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-pour-fries-into-plate-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-pour-fries-into-plate-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-pour-fries-into-plate-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-pour-fries-into-plate-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-press-three-buttons-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-press-three-buttons-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-press-three-buttons-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-press-three-buttons-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-press-three-buttons-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-press-three-buttons-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-press-three-buttons-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-press-three-buttons-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-press-three-buttons-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-press-three-buttons-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-cup-on-coaster-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-cup-on-coaster-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-cup-on-coaster-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-cup-on-coaster-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-cup-on-coaster-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-cup-on-coaster-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-cup-on-coaster-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-cup-on-coaster-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-cup-on-coaster-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-cup-on-coaster-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-opener-in-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-opener-in-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-opener-in-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-opener-in-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-opener-in-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-opener-in-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-opener-in-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-opener-in-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-opener-in-drawer-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-opener-in-drawer-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-pen-into-pencil-case-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-put-pen-into-pencil-case-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-pen-into-pencil-case-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-put-pen-into-pencil-case-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-pen-into-pencil-case-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-put-pen-into-pencil-case-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-pen-into-pencil-case-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-put-pen-into-pencil-case-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-pen-into-pencil-case-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-put-pen-into-pencil-case-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-scan-qr-code-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-scan-qr-code-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-scan-qr-code-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-scan-qr-code-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-scan-qr-code-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-scan-qr-code-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-scan-qr-code-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-scan-qr-code-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-scan-qr-code-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-scan-qr-code-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-search-green-boxes-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-search-green-boxes-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-search-green-boxes-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-search-green-boxes-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-search-green-boxes-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-search-green-boxes-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-search-green-boxes-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-search-green-boxes-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-search-green-boxes-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-search-green-boxes-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-set-the-plates-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-set-the-plates-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-set-the-plates-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-set-the-plates-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-set-the-plates-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-set-the-plates-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-set-the-plates-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-set-the-plates-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-set-the-plates-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-set-the-plates-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-shred-scrap-paper-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-shred-scrap-paper-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-shred-scrap-paper-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-shred-scrap-paper-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-shred-scrap-paper-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-shred-scrap-paper-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-shred-scrap-paper-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-shred-scrap-paper-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-shred-scrap-paper-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-shred-scrap-paper-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sort-books-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sort-books-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sort-books-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sort-books-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sort-books-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sort-books-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sort-books-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sort-books-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sort-books-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sort-books-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sort-electronic-products-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sort-electronic-products-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sort-electronic-products-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sort-electronic-products-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sort-electronic-products-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sort-electronic-products-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sort-electronic-products-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sort-electronic-products-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sort-electronic-products-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sort-electronic-products-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stack-bowls-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stack-bowls-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stack-bowls-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stack-bowls-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stack-bowls-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stack-bowls-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stack-bowls-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stack-bowls-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stack-bowls-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stack-bowls-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stack-color-blocks-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stack-color-blocks-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stack-color-blocks-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stack-color-blocks-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stack-color-blocks-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stack-color-blocks-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stack-color-blocks-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stack-color-blocks-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stack-color-blocks-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stack-color-blocks-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stick-tape-to-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-stick-tape-to-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stick-tape-to-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-stick-tape-to-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stick-tape-to-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-stick-tape-to-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stick-tape-to-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-stick-tape-to-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stick-tape-to-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-stick-tape-to-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sweep-the-rubbish-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-sweep-the-rubbish-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sweep-the-rubbish-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-sweep-the-rubbish-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sweep-the-rubbish-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-sweep-the-rubbish-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sweep-the-rubbish-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-sweep-the-rubbish-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sweep-the-rubbish-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-sweep-the-rubbish-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-move-objects-into-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-move-objects-into-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-move-objects-into-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-move-objects-into-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-move-objects-into-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-move-objects-into-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-move-objects-into-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-move-objects-into-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-move-objects-into-box-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-move-objects-into-box-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-turn-on-faucet-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-turn-on-faucet-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-turn-on-faucet-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-turn-on-faucet-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-turn-on-faucet-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-turn-on-faucet-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-turn-on-faucet-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-turn-on-faucet-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-turn-on-faucet-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-turn-on-faucet-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-turn-on-light-switch-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-turn-on-light-switch-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-turn-on-light-switch-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-turn-on-light-switch-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-turn-on-light-switch-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-turn-on-light-switch-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-turn-on-light-switch-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-turn-on-light-switch-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-turn-on-light-switch-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-turn-on-light-switch-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-water-potted-plant-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-water-potted-plant-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-water-potted-plant-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-water-potted-plant-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-water-potted-plant-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-water-potted-plant-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-water-potted-plant-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-water-potted-plant-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-water-potted-plant-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-water-potted-plant-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-wipe-the-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-wipe-the-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-wipe-the-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-wipe-the-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-wipe-the-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-cogact-wipe-the-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-wipe-the-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi05-multi-wipe-the-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-wipe-the-table-success",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
+  },
+  {
+   "id": "res-robochallenge-v1-pi0-multi-wipe-the-table-progress",
+   "checkpoint_id": null,
+   "reporter_id": "rp_robochallenge_table30",
+   "grade": "E2",
+   "grade_reason": "reported_by_benchmark_authors"
   }
  ],
  "unresolved_names": [
@@ -20699,6 +25267,31 @@
   {
    "benchmark_id": "bm-humanoidbench",
    "model": "TD-MPC2",
+   "results": 62
+  },
+  {
+   "benchmark_id": "bm-robochallenge-table30",
+   "model": "CogACT",
+   "results": 62
+  },
+  {
+   "benchmark_id": "bm-robochallenge-table30",
+   "model": "Pi0",
+   "results": 62
+  },
+  {
+   "benchmark_id": "bm-robochallenge-table30",
+   "model": "Pi0/multi",
+   "results": 62
+  },
+  {
+   "benchmark_id": "bm-robochallenge-table30",
+   "model": "Pi05",
+   "results": 62
+  },
+  {
+   "benchmark_id": "bm-robochallenge-table30",
+   "model": "Pi05/multi",
    "results": 62
   },
   {
@@ -21170,6 +25763,11 @@
    "benchmark_id": "bm-robodojo",
    "model": "Xiaomi-Robotics-0",
    "results": 4
+  },
+  {
+   "benchmark_id": "bm-fraunhofer-humanoid",
+   "model": "Unitree G1 EDU-4 (physical robot)",
+   "results": 3
   },
   {
    "benchmark_id": "bm-gensim2",
