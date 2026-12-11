@@ -3350,6 +3350,7 @@
     "included": 31,
     "total": 36,
     "unit": "benchmarks",
+    "summary": "31 dated benchmarks plotted; 36 benchmarks in the full catalogue; 5 without a checked date.",
     "excluded": [
      {
       "reason": "SpatialBench: no checked date of a paper or announcement",
@@ -4091,6 +4092,7 @@
     "included": 10,
     "total": 14,
     "unit": "findings",
+    "summary": "10 original estimates plotted from 14 annual-shipment findings. Full Research library: 21 report editions and 216 findings across all topics.",
     "excluded": [
      {
       "reason": "Repetitions of an estimate already drawn (one point per original estimate)",
@@ -4104,7 +4106,7 @@
     "note": "Installed base, revenue and other metrics are separate measures and are not drawn on this scale."
    },
    "status": "partial",
-   "status_note": "10 original estimates from 14 shipment findings; one comparable measure (global annual shipments in units), so the other report metrics are not on this chart.",
+   "status_note": "10 original estimates plotted from 14 annual-shipment findings. The full Research library contains 21 report editions and 216 findings across all topics. This chart covers global annual shipments in units only.",
    "sources": [
     {
      "label": "Research Conclusions Atlas, checked 2026-11-24",

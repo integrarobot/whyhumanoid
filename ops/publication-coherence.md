@@ -21,3 +21,5 @@ Before publishing:
 The text guard rejects editorial instructions, internal placeholders, obsolete metric labels and known Spanish interface fragments. It deliberately permits genuine manufacturer specification sheets, names in source material and safety advice. It is a regression guard, not a proof of language or source correctness.
 
 The two home interfaces live in same-origin external scripts (`assets/home-catalogue.js`, `assets/database-browser.js`). Builds version their URLs by content hash. No new inline CSP hash or weaker policy is needed.
+
+Research and Benchmarks chart counts name their populations explicitly. Research counts report editions in the library separately from findings across topics, annual-shipment findings and deduplicated original estimates plotted. Benchmarks counts the full catalogue separately from dated benchmarks plotted and entries without a checked date. The carousel and section use the same chart model; replay readouts keep their plotted unit. Never describe a fraction of estimates over findings as a fraction of reports.
