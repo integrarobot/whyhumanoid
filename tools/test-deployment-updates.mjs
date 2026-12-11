@@ -254,4 +254,3 @@ test('case pages: every case gets the contextual app link to its own timeline an
     assert.doesNotMatch(line.replace(/href="[^"]*"/g, ''), /fx_dep_/, 'the reader never needs the technical id');
   }
 });
-
