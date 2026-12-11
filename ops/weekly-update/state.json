@@ -1654,17 +1654,70 @@
         "source:2026-12-09:highlanders-n",
         "source:2026-12-08:adx-robots-etf"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 4,
       "cells": 29,
       "private_cells": 2,
       "public_plan_sha256": "4404a2382fd0839597fc3218a0a9fa2c205df82dbaf5a1f26dfc4111e0980b90",
       "write_receipt": "2026-12-11; plan PR #759; 29 cells in scope; 112 neighbour values checked; zero unexpected changes or readback differences. Native master: Bor published date, Moby and Honghu references and protocol-only HumanoidDojo benchmark. One vocabulary token required a separately reviewed follow-up.",
       "independent_readback": "Fresh complete workbook export after native write; all other values preserved except accepted live market calculation fields. The public candidate is generated from that readback.",
-      "next": "Publish through reviewed CI and Pages, then authorized scoped backend import with quota and production surface checks. Do not repeat the native write.",
+      "next": "The shared catalogue batch was published and verified. Follow up only on separately recorded evidence gaps.",
       "private_payload": {
         "sha256": "548b864b866e3689d11d6a85c21a10ac76f2fea606ab7f30c1e44619cc02f120",
         "delivery": "Native writer private local payload; never in Git"
+      },
+      "publication": {
+        "status": "published_verified",
+        "pr": 762,
+        "reviewed_head": "d4913618a95322b625700d5950100e829dd1214b",
+        "commit": "f90514398014fb9848875947ff796ec96ba1af04",
+        "ci": 48754617755,
+        "pages": 48758196439,
+        "pages_job": 149891585143,
+        "pages_deploy_completed_at": "2026-12-11T09:57:50Z",
+        "web_verified_at": "2026-12-11T09:58:09.009392Z",
+        "imports": [
+          {
+            "scope": [
+              "humanoids",
+              "software",
+              "other-robots",
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "run": 48764793742,
+            "job": 149913644156,
+            "snapshot": "2026-12-11T10:34:01.000Z",
+            "removed_records": 0,
+            "relations_verified": true
+          },
+          {
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "run": 48764997869,
+            "job": 149914340336,
+            "snapshot": "2026-12-11T10:35:15.000Z",
+            "removed_records": 0,
+            "benchmark": "bm-humanoiddojo",
+            "prior_results_preserved": 3282,
+            "results_added": 0
+          }
+        ],
+        "verification": {
+          "surfaces": [
+            "web",
+            "MCP"
+          ],
+          "loxxess": "Bor pilot; publication date 2026-12-08",
+          "highlanders_n": "prototype",
+          "moby": "direct manufacturer source verified",
+          "honghu_ii": "new direct source verified",
+          "humanoiddojo": "protocol only; no scores",
+          "evidence_event": "be_d12d6d4d4daf3938"
+        }
       }
     },
     {
@@ -1674,14 +1727,67 @@
         "source:2026-12-07:humanoiddojo-vocabulary-review",
         "source:2026-12-09:highlanders-n-catalogue"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 2,
       "cells": 13,
       "private_cells": 0,
       "public_plan_sha256": "575a2230d0a866cd68dd794b5d23a2c26dad2fb6d7b9755c26eafaff87a9ceb8",
       "write_receipt": "2026-12-11; plan PR #761; 13 cells in scope; 49 neighbour values checked; zero unexpected changes or readback differences. Native master: valid existing taxonomy and Highlanders N prototype. The extra room was prepared and verified blank before writing.",
       "independent_readback": "Fresh complete workbook export after native write; all other values preserved except accepted live market calculation fields. The public candidate is generated from that readback.",
-      "next": "Publish through reviewed CI and Pages, then authorized scoped backend import with quota and production surface checks. Do not repeat the native write."
+      "next": "The shared catalogue batch was published and verified. Follow up only on separately recorded evidence gaps.",
+      "publication": {
+        "status": "published_verified",
+        "pr": 762,
+        "reviewed_head": "d4913618a95322b625700d5950100e829dd1214b",
+        "commit": "f90514398014fb9848875947ff796ec96ba1af04",
+        "ci": 48754617755,
+        "pages": 48758196439,
+        "pages_job": 149891585143,
+        "pages_deploy_completed_at": "2026-12-11T09:57:50Z",
+        "web_verified_at": "2026-12-11T09:58:09.009392Z",
+        "imports": [
+          {
+            "scope": [
+              "humanoids",
+              "software",
+              "other-robots",
+              "deployments",
+              "entities",
+              "evidence-links"
+            ],
+            "run": 48764793742,
+            "job": 149913644156,
+            "snapshot": "2026-12-11T10:34:01.000Z",
+            "removed_records": 0,
+            "relations_verified": true
+          },
+          {
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "run": 48764997869,
+            "job": 149914340336,
+            "snapshot": "2026-12-11T10:35:15.000Z",
+            "removed_records": 0,
+            "benchmark": "bm-humanoiddojo",
+            "prior_results_preserved": 3282,
+            "results_added": 0
+          }
+        ],
+        "verification": {
+          "surfaces": [
+            "web",
+            "MCP"
+          ],
+          "loxxess": "Bor pilot; publication date 2026-12-08",
+          "highlanders_n": "prototype",
+          "moby": "direct manufacturer source verified",
+          "honghu_ii": "new direct source verified",
+          "humanoiddojo": "protocol only; no scores",
+          "evidence_event": "be_d12d6d4d4daf3938"
+        }
+      }
     }
   ]
 }

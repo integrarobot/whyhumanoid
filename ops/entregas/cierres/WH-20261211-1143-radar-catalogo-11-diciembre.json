@@ -1,0 +1,50 @@
+{
+  "id": "WH-20261211-1143-radar-catalogo-11-diciembre",
+  "tarea": "Cerrar la trazabilidad del catálogo del radar de robots humanoides del 5 al 11 de diciembre de 2026",
+  "origen": "Radar semanal de Integrarobot; conciliación de recibos de producción aportados por Dot",
+  "fecha": "2026-12-11T11:43:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Los planes WP-20261211-radar-catalogue y WP-20261211-radar-catalogue-completion figuran publicados y verificados con los recibos del mismo lote.",
+    "Se selló el hito be_d12d6d4d4daf3938 de HumanoidDojo con el primer despliegue confirmado de Pages. Registra la incorporación del protocolo.",
+    "Se conservó la edición de Integrarobot que figura como última procesada. Este cierre concilia los recibos existentes y no modifica las noticias ni genera un envío."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR de publicación del catálogo",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/762"
+    },
+    {
+      "etiqueta": "Validación del PR de catálogo",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48754617755"
+    },
+    {
+      "etiqueta": "Publicación de Pages del catálogo",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48758196439"
+    },
+    {
+      "etiqueta": "Importación de catálogo en producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48764793742"
+    },
+    {
+      "etiqueta": "Importación acotada de HumanoidDojo en producción",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48764997869"
+    },
+    {
+      "etiqueta": "Atlas público de benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    }
+  ],
+  "despliegue": [
+    "PR 762, commit f90514398014fb9848875947ff796ec96ba1af04. Pages 48758196439, despliegue 149891585143 terminado el 11 de diciembre a las 10:57:50 Europe/Madrid; la primera lectura pública se verificó a las 10:58:09.",
+    "Importaciones de producción 48764793742 (catálogo, relaciones verificadas) y 48764997869 (solo HumanoidDojo). Cero eliminaciones y 3.282 resultados anteriores preservados."
+  ],
+  "verificaciones": [
+    "Confirmados en GitHub el PR, los controles de su revisión, Pages y las dos ejecuciones en producción. Contrastadas las fichas públicas de Bor, Highlanders N, Moby y Honghu II y el atlas de HumanoidDojo con los recibos de lectura en MCP.",
+    "Bor consta como piloto con fecha de publicación 2026-12-08. Highlanders N consta como prototipo. Moby y Honghu II conservan sus nuevas fuentes. HumanoidDojo consta como protocolo, sin nuevas puntuaciones."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Cerrar el seguimiento de este lote. Registrar futuras novedades cuando sus fuentes las acrediten."
+}
