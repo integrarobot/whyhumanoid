@@ -1,0 +1,47 @@
+{
+  "id": "WH-20261211-1559-sincronizacion-semanal-maestro-publicada",
+  "tarea": "Conciliar el maestro completo con web y backend y publicar las novedades pendientes",
+  "origen": "Automatización semanal autorizada por Javier, viernes a las 14:00 Europe/Madrid",
+  "fecha": "2026-12-11T15:59:09+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicadas quince evidencias y una corrección de clasificación: 317 evidencias y 177 casos, sin interpretar evidencias como nuevas instalaciones.",
+    "Completadas dos actualizaciones protegidas del historial con 35 valores nativos; conservada la revisión sustituida.",
+    "Publicados los cambios mediante PR 768 y dos importaciones acotadas sin eliminaciones; refrescados tres contadores de búsqueda.",
+    "Conservadas la edición Daily concurrente y sus recibos; añadidos los estados reales de revisión, sin inventar fechas de publicación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Publicación de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/768"
+    },
+    {
+      "etiqueta": "Importación de evidencias",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48802008397"
+    },
+    {
+      "etiqueta": "Importación de historial",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48802686364"
+    }
+  ],
+  "despliegue": [
+    "PR 768 revisado en 78493db194a812d61f279fc19f66a0095d569e5d y fusionado en d96dbf7155ba139ce5f45732b2ed12239c2f4c58. CI 48796707507 y 48800244019 y Pages 48800241382 completados correctamente.",
+    "Importaciones 48802008397 y 48802686364 verificadas con recibos reales. Worker 51da0326-43b4-47f8-b435-765d0e53e870 al 100%, despliegue 26409f28-1279-49bc-9368-1e8734523552; conservados código de ejecución, activos y 46 enlaces de configuración."
+  ],
+  "verificaciones": [
+    "Revisadas las 66 pestañas activas de 70 totales; excluidas cuatro históricas ocultas. Treinta y cinco valores escritos y releídos, sin cambios inesperados.",
+    "Verificadas 17 tablas, 5376 registros y 123536 campos. Todos los registros e instantáneas iguales antes y después del refresco del Worker.",
+    "Conciliados 317 registros de evidencia de 47 campos, 76 filas históricas y 1369 registros de ámbito sin diferencias pendientes.",
+    "Comprobados 19 atlas, 30 archivos públicos, 22 artefactos nativos adicionales, 32 comprobaciones de navegador y nueve contadores de empresas.",
+    "Corregida la ubicación de una prueba en CI sin reducir sus comprobaciones; CI final completo aprobado.",
+    "Verificados formato, rangos y estructura mediante conector nativo. No se realizó inspección visual de Sheets ni sesión de suscriptor en primer plano. Las declaraciones de fabricantes conservan su atribución."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar las rutinas diaria y semanal; no reimportar este lote. Integrar y comprobar los recibos y este cierre mediante su propio PR."
+}
