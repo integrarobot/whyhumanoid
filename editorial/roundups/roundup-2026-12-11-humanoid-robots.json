@@ -1,0 +1,49 @@
+{
+  "id": "roundup-2026-12-11-humanoid-robots",
+  "title": "Humanoid robot news, 5–11 December 2026",
+  "publication": "Integrarobot",
+  "published_on": "2026-12-11",
+  "language": "en",
+  "review": {
+    "status": "reviewed",
+    "by": "Codex",
+    "evidence": "Compared all seven items against the Spanish radar and the source material, checking the sequence, dates, source links, attributions and the distinction between plans, trials, physical demonstrations and measured research."
+  },
+  "items": [
+    {
+      "position": 1,
+      "headline": "LOXXESS confirms the palletising workflow in its Bor pilot",
+      "body_markdown": "**8 December.** The operator confirmed that UBTECH’s Cruzr S2 picks up filled small load carriers at a transfer station and stacks them. A PUDU MP2000 supplies empty pallets and takes the loaded ones to dispatch. The operator’s account adds detail to the case covered on Wednesday. The project remains a pilot, and LOXXESS has yet to publish throughput, interventions or productivity results.\n\n[LOXXESS](https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/)"
+    },
+    {
+      "position": 2,
+      "headline": "Noble Machines opens early access to Moby pre-orders",
+      "body_markdown": "**9 December.** The company introduced a new version of Moby for construction, logistics and manufacturing. It says customers will have access to the data and skills the robot learns. It plans to start shipping in the second quarter of 2027. The announcement confirms early access to pre-orders. Initial deliveries and the practical terms for reusing the data and skills remain to be seen.\n\n[Noble Machines](https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby)"
+    },
+    {
+      "position": 3,
+      "headline": "HumanoidDojo benchmarks tasks that combine walking and manipulation",
+      "body_markdown": "**7 December.** The preprint presents 40 core tasks across four simulated environments, plus hand-dexterity and tactile modules and four physical-robot tasks. Its stage-by-stage scoring helps pinpoint where a sequence fails. It is a research tool for comparing models that control humanoid robots.\n\n[Preprint](https://arxiv.org/abs/2612.11989)"
+    },
+    {
+      "position": 4,
+      "headline": "Pudu gives the upgraded D9 its international debut",
+      "body_markdown": "**10 December.** Pudu showed the bipedal D9 at GITEX Global in Dubai. The company presents it as a robot for manipulation and interaction in commercial settings. In the shopping-mall demonstration, two other robots, the D7 and T300, handled and transported boxes. The D9 was showcased at the trade fair, and the release gives no example of commercial use for the upgraded model.\n\n[Pudu Robotics release](https://www.prnewswire.com/ae/news-releases/pudu-robotics-debuts-upgraded-pudu-d9-humanoid-showcases-multi-robot-smart-mall-at-gitex-global-2026-302963121.html)"
+    },
+    {
+      "position": 5,
+      "headline": "Chengdu’s humanoid innovation centre unveils the industrial Honghu-2",
+      "body_markdown": "**7 December.** The Chengdu Humanoid Robot Innovation Center unveiled Honghu-2 for industrial and engineering work. According to the centre’s figures reported by Science and Technology Daily, it stands 2.05 m tall, weighs 100 kg and can carry more than 50 kg. These are launch figures. Comparable test conditions and customer-use data remain undisclosed.\n\n[Science and Technology Daily](https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html)"
+    },
+    {
+      "position": 6,
+      "headline": "Highlanders shows its N humanoid walking in Tokyo",
+      "body_markdown": "**9 December.** Highlanders demonstrated N walking at SEMICON Japan. The company says it is working with Mitsubishi Motors to prepare for the start of series production in 2027. This week’s development is the physical demonstration. The production date remains a target.\n\n[Highlanders release](https://prtimes.jp/main/html/rd/p/000000014.000156831.html) · [Earlier Mitsubishi Motors agreement](https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2026/20260709_1.html)"
+    },
+    {
+      "position": 7,
+      "headline": "Abu Dhabi lists Lunate’s humanoid robotics ETF",
+      "body_markdown": "**8 December.** The Abu Dhabi Securities Exchange confirmed the start of trading in the Boreas VettaFi Humanoid Robots UCITS ETF under the symbol ROBOTS. Its index covers 41 companies in Asia, the United States and Europe, including semiconductor, component and software suppliers. The start of trading is the new development following the original announcement in November.\n\n[Abu Dhabi Securities Exchange](https://apigateway.adx.ae/adx/cdn/1.0/content/download/6284053) · [Lunate](https://etfs.lunate.com/en/etf/robots)"
+    }
+  ]
+}
