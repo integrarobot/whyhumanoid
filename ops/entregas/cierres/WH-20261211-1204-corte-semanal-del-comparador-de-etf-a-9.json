@@ -1,0 +1,59 @@
+{
+  "id": "WH-20261211-1204-corte-semanal-del-comparador-de-etf-a-9",
+  "tarea": "Corte semanal del comparador de ETF a 9 de diciembre de 2026 (KOID, BOTZ, ROBO y RBOT), añadido sin modificar el historial",
+  "origen": "Javier, transmitido por Codex el 2026-12-11: corte verificado del 9 de diciembre tras los del 1 y el 2 de diciembre, con continuidad hasta producción",
+  "fecha": "2026-12-11T12:04:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude; revisión del head exacto y verificación en producción por Codex",
+  "cambios": [
+    "Nuevo data/investment/etf-overlap/2026-12-09.json (SHA-256 c6eddce9261d14c82c1944e47033cf67d870acb38cc64a74f36631531a392834), añadido con tools/etf-overlap-history.mjs append tras una simulación; index.json conserva el 1 y el 2 de diciembre y añade el 9 de diciembre (SHA-256 9d2e415a40449faa13439776c97e3efbedaceaa4a4125befe1d01c18c961afce), idéntico al paquete entregado (SHA-256 del paquete descomprimido 9827e8ef55158755e58a58d6409aeb65acf18b842e68ff7c853e08f97f2d78eb), decodificado fuera de Git.",
+    "Nueva dirección permanente /investment/etf-overlap/four-funds/2026-12-09/ en el sitemap y en tools/permalinks.json; se conservan las de los cortes del 1 y el 2 de diciembre.",
+    "En el selector de /investment/, los seis pares de los cuatro fondos toman el corte del 9 de diciembre (data-as-of 2026-12-09) y nunca se combinan fechas; se mantienen el registro de once fondos, con ROBOTS solo como identidad y sin cartera ni solapamientos, los selectores en blanco, el título dorado y el alcance de la comparación.",
+    "Las 28 fichas de empresa con valores exactos muestran «ETF holdings (9 Dec 2026)»; sin valores nuevos en la clasificación (270 referencias existentes).",
+    "Sin cambios de bytes en 2026-12-01.json, 2026-12-02.json, el archivo original de dos fondos (data/investment/etf-overlap.json y /investment/etf-overlap/2026-12-02/) ni en los JSON de los tres grupos y su índice; las páginas de los cortes anteriores y de grupos solo cambian en la navegación por fechas.",
+    "Las pruebas que fijaban el corte activo del 2 de diciembre lo comprueban ahora como corte histórico y fijan aparte el corte activo del 9 de diciembre (pares, filas y categorías)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Compare Robotics ETFs",
+      "url": "https://whyhumanoid.com/investment/#etf-overlap"
+    },
+    {
+      "etiqueta": "Corte del 9 de diciembre de 2026",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/four-funds/2026-12-09/"
+    },
+    {
+      "etiqueta": "Historial de cortes",
+      "url": "https://whyhumanoid.com/investment/etf-overlap/"
+    },
+    {
+      "etiqueta": "PR763",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/763"
+    },
+    {
+      "etiqueta": "CI requerida 48766316556",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48766316556"
+    },
+    {
+      "etiqueta": "Fusión 741a44e9",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/741a44e9972e2435596436e03e015ce70f9c24ce"
+    },
+    {
+      "etiqueta": "Pages 48769060518",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/48769060518"
+    }
+  ],
+  "despliegue": [
+    "PR763 fusionado con fusión normal fijada al head revisado f50b22303b904bef71b8545b7b4595f2f2fd4615, con la CI requerida 48766316556 en verde; commit de fusión 741a44e9972e2435596436e03e015ce70f9c24ce.",
+    "El despliegue 48768664409 quedó sustituido por el del PR764; Pages 48769060518 publicó el cambio en el descendiente e943cf930efa91c82366e4d08718687a656930de, que no modifica ningún fichero de ETF. Datos públicos derivados: sin Worker, D1, importación ni escritura en el maestro."
+  ],
+  "verificaciones": [
+    "Local en el head: test-etf-overlap 23/23, -build 8/8, -history 13/13 y -groups 15/15; etf-overlap.mjs --check, etf-overlap-build.mjs --check y fixtures del historial --check; etf-overlap-history --check contra origin/main (3 cortes, activo 2026-12-09, solo añadido); etf-overlap-groups --check (3 grupos, sin cambios); build-pages y build-site --check; check-csp sin problemas, test-csp 7/7 y check-public correcto.",
+    "Recálculo independiente sobre el fichero añadido: KOID/BOTZ 17 y 20.81000%, KOID/ROBO 16 y 19.50000%, KOID/RBOT 11 y 7.42380%, BOTZ/ROBO 28 y 28.61000%, BOTZ/RBOT 25 y 17.59239%, ROBO/RBOT 39 y 26.30178%, cada solapamiento igual a la suma de mínimos de sus valores compartidos; los 28 totales por categoría coinciden; 414 filas oficiales (60 + 85 + 80 + 189) y 367 líneas de renta variable; descriptores de fondo iguales al corte del 2 de diciembre y ningún fichero de emisor repetido.",
+    "Codex, en el head exacto: instantánea e índice idénticos a los bytes auditados y preparados; seis pares, recuentos y enlaces oficiales correctos en la portada y la página fechada; 16 grupos de navegador a 320, 390 y 1440 px con y sin JavaScript, incluidos los seis pares de los dos cortes semanales anteriores y el archivo de dos fondos; registro de once fondos sin cifras inventadas para ROBOTS; ficheros semanales previos, JSON y HTML originales de dos fondos, índice de grupos y los tres JSON de grupo iguales a los bytes previos.",
+    "Producción, verificada por Codex el 2026-12-11 a las 12:03:17 (Europe/Madrid): SHA-256 de los datos públicos igual al candidato auditado, índice con el 1, el 2 y el 9 de diciembre, seis pares correctos, fuentes oficiales y 16 grupos de navegador a 320, 390 y 1440 px con y sin JavaScript; cortes semanales anteriores y archivo de dos fondos visibles; datos previos, HTML de dos fondos (quitando solo la meta de descubrimiento de agentes que inyecta el borde) y JSON de grupos con su índice idénticos a los bytes verificados; 414 filas oficiales, 367 líneas de renta variable, 270 referencias de clasificación existentes y ninguna clase nueva."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna para este corte; Codex y Javier confirman el aviso y la entrega."
+}
