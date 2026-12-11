@@ -6,6 +6,103 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-11-humanoid-robots/01": {
+      "content_sha256": "e3f49d703bbab924d1dfe9fdb642532ecb726d20195caa1b93d5e250ca4cb8eb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_loxxess",
+          "company_path": "/companies/loxxess/",
+          "relation": "subject"
+        },
+        {
+          "company": "mfr_ubtech",
+          "company_path": "/companies/ubtech/",
+          "relation": "platform_used",
+          "robot": 245
+        },
+        {
+          "company": "mfr_pudu",
+          "company_path": "/companies/pudu/",
+          "relation": "participant",
+          "note": "The named MP2000 moves pallets and supplies empty ones; it is a separate AMR."
+        }
+      ]
+    },
+    "roundup-2026-12-11-humanoid-robots/02": {
+      "content_sha256": "63bac2fcb46f93a5cce215e26c590a1473dfeaa9975d94d1ea173eb6f9c8f94c",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_noble_machines",
+          "company_path": "/companies/noble-machines/",
+          "relation": "subject",
+          "robot": 258
+        }
+      ]
+    },
+    "roundup-2026-12-11-humanoid-robots/03": {
+      "content_sha256": "d602d330b8569f816345f7fd5f78fca6b52fae2565da51d45fac4e148b85a2c6",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "not_company_specific"
+    },
+    "roundup-2026-12-11-humanoid-robots/04": {
+      "content_sha256": "c1f0ba62195e5474f73536f512c9012873e9ad1d4dcec4810f080079b0c2fe74",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_pudu",
+          "company_path": "/companies/pudu/",
+          "relation": "subject",
+          "robot": 155,
+          "note": "The D9 is the subject of the release. The other named robots illustrate the separate booth demonstration."
+        }
+      ]
+    },
+    "roundup-2026-12-11-humanoid-robots/05": {
+      "content_sha256": "97ae8287d46ce17b70432399409ff66db87e59be113657e805135611c89e3e92",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_chengdu_humanoid_robot_innovation_center",
+          "company_path": "/companies/chengdu-humanoid-robot-innovation-center/",
+          "relation": "subject",
+          "robot": 259,
+          "note": "The catalogue uses Honghu II; the developer’s model is also rendered Honghu-2."
+        }
+      ]
+    },
+    "roundup-2026-12-11-humanoid-robots/06": {
+      "content_sha256": "35b22b5780271eb20828b7f84edd5eb797c7f18195b80baffe23860ad3d3d4ab",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Highlanders",
+        "Mitsubishi Motors"
+      ],
+      "note": "No canonical entries for the named manufacturer or vehicle company. Tokyo is the event location."
+    },
+    "roundup-2026-12-11-humanoid-robots/07": {
+      "content_sha256": "81e390ac928886b75b8151472ac6750bddd8bad00eaa13bfc326bf4fe9249c21",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Lunate",
+        "Abu Dhabi Securities Exchange",
+        "VettaFi"
+      ]
+    },
     "roundup-2026-12-10-why-humanoid-daily/01": {
       "content_sha256": "886ff8d7428b720b10fa9ae39f284d7ffd8c4c50322bba9b095ba69cf51f3aab",
       "reviewer": "Codex",
