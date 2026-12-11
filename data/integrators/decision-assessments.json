@@ -3,23 +3,23 @@
  "version": "1.0.0",
  "framework_version": "1.0.0",
  "note": "The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue's existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by Why Humanoid?. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.",
- "cutoff": "2026-12-08",
- "reviewed_at": "2026-12-08",
+ "cutoff": "2026-12-11",
+ "reviewed_at": "2026-12-11",
  "source_review_dates": "Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.",
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 66,
-   "snapshot": "2026-12-08T18:51:00Z"
+   "providers": 67,
+   "snapshot": "2026-12-11T06:49:19.696Z"
   },
   "linked_evidence": {
    "tabs": [
     "Integrator Capabilities",
     "Integrator Projects"
    ],
-   "exported_at": "2026-12-08T18:51:00.000Z",
+   "exported_at": "2026-12-11T06:48:54.922Z",
    "capabilities": 93,
-   "projects": 25
+   "projects": 26
   }
  },
  "criteria": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 66,
-  "records": 528,
+  "providers": 67,
+  "records": 536,
   "by_criterion": {
    "paid_repetition": {
-    "limited": 30,
+    "limited": 31,
     "stated_only": 29,
     "unknown": 7
    },
    "fleet_performance": {
     "limited": 27,
     "stated_only": 5,
-    "unknown": 34
+    "unknown": 35
    },
    "operations_integration": {
     "limited": 18,
     "stated_only": 47,
-    "unknown": 1
+    "unknown": 2
    },
    "repeatable_delivery": {
     "limited": 9,
     "stated_only": 22,
-    "unknown": 35
+    "unknown": 36
    },
    "economics_contract": {
     "limited": 3,
     "stated_only": 49,
-    "unknown": 14
+    "unknown": 15
    },
    "data_learning": {
     "limited": 5,
     "stated_only": 18,
-    "unknown": 43
+    "unknown": 44
    },
    "team_domain": {
     "limited": 39,
     "stated_only": 27,
-    "unknown": 0
+    "unknown": 1
    },
    "continuity_exit": {
     "limited": 5,
     "stated_only": 60,
-    "unknown": 1
+    "unknown": 2
    }
   },
   "by_coverage": {
-   "limited": 136,
+   "limited": 137,
    "stated_only": 257,
-   "unknown": 135
+   "unknown": 142
   }
  },
  "providers": [
@@ -49332,6 +49332,486 @@
         },
         {
          "url": "https://vhroboticsusa.com/",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "int_wehumanoid",
+   "name": "wehumanoid GmbH",
+   "status": "humanoid",
+   "group": "provider_project",
+   "group_label": "Named project, provider-reported",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-11",
+   "source_sha256": "a59bb338d0c1e7d75e7c4f97191b74ded80904b5586db9a39b4e850d792bf413",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "limited",
+     "summary": "wehumanoid reports presenting an AGIBOT G2 at the Pfizer event in Freiburg. This establishes only its reported presentation role; a paid customer deployment or repeat operation is not established.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "reported",
+       "note": "wehumanoid reports an event stand and G2 presentation, with the organiser naming its participation.",
+       "remaining": "Its responsibility for a production integration, paid service or repeated customer operation is not established.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "An event host is not an established paying customer reference; unit count, operating months, paid status and renewal are undisclosed."
+      }
+     ],
+     "next_question": "Which paid project, customer reference and operating period can be documented separately from this event?",
+     "evidence": [
+      {
+       "source_kind": "project",
+       "record_id": "proj_wehumanoid_pfizer_freiburg_g2_demo",
+       "field": "results",
+       "excerpt": "Provider reports showing G2 and introducing employees to humanoid robotics. Host confirms the event; organiser names wehumanoid. No task-performance result established.",
+       "excerpt_type": "Project record excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "reported_activity",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Single-day event; exact event and source publication dates not established.",
+       "project_stage": "demonstration",
+       "sources": [
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": "Benedikt Herter: opening event account and model; Pfizer: AI Experience Day in Freiburg; Peter Neske: participant acknowledgements."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "Fleet performance is unestablished. The Freiburg event account supplies no exposure, intervention, failure or accepted-output measure.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "The event account gives no cohort, robot-hours, quality baseline or sustained performance result for wehumanoid."
+      }
+     ],
+     "next_question": "Which measured performance and intervention data exist for a comparable workload?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "unknown",
+     "summary": "Operational integration remains unestablished. Services are offered, but the Freiburg account does not identify a production interface or human operating model.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "No site-specific support commitment, system interface, maintenance plan or remaining human labour is established."
+      }
+     ],
+     "next_question": "What interfaces, response commitments and human supervision would a scoped project require?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "Repeatable delivery is unestablished. One reported event stand does not document comparable sites, engineering effort or reuse between deliveries.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The record identifies an event presentation, with no second-site commissioning time, cost or reusable integration result."
+      }
+     ],
+     "next_question": "What comparable projects document commissioning effort and the changes needed at a second site?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "Economics and contract terms are unestablished. The profile discloses no scoped price, acceptance agreement or paid operation at Pfizer.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "A public event appearance supplies no quote, full task cost, recurring charge, warranty or same-demand payback."
+      }
+     ],
+     "next_question": "Can a project-specific quote separate integration, human assistance, maintenance, acceptance and exit costs?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "Data and learning terms are unestablished. AI training is offered, but the event account does not establish data rights, access controls or measured learning.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "No customer-data ownership, training permission, security, retention, portability or versioned learning result is established."
+      }
+     ],
+     "next_question": "What data rights, remote-access controls and versioned learning tests would apply to this project?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "unknown",
+     "summary": "Team and domain delivery experience remains unestablished. Presenting a pharmaceutical use case at an event is not evidence of pharmaceutical process acceptance.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "process_expertise",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "Process and quality expertise",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "No named operational delivery team, accepted customer reference, staffing continuity or failure-response record is established."
+      }
+     ],
+     "next_question": "Who is accountable for delivery and support, and which comparable physical projects can be referenced?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "Continuity and exit terms are unestablished. General support is offered, without a verified service capacity, version-support commitment or handover arrangement.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "No support-capacity commitment, dependency inventory, version lifecycle, spare-parts scope or exit procedure is established."
+      }
+     ],
+     "next_question": "What support, dependency, spare-parts and handover commitments survive an OEM or software change?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_wehumanoid",
+       "field": "limitations",
+       "excerpt": "One-day event account; no exact day, specific physical task, control mode, unit count, operational metrics, production deployment or contract established.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-11",
+       "record_dates": "Undated company page; event and source publication dates not established from the reviewed public text.",
+       "sources": [
+        {
+         "url": "https://www.we-humanoid.com/en/about/",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI",
+         "locator": null
+        },
+        {
+         "url": "https://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
          "locator": null
         }
        ]

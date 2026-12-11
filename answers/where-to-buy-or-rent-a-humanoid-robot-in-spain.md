@@ -1,6 +1,6 @@
 # Where can I buy or rent a humanoid robot in Spain?
 
-[Canonical page](<https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/>) · Answer snapshot `answers-03c51fe23706` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/>) · Answer snapshot `answers-398dd3589ec6` · Editorial review 2026-12-07 by Claude
 
 To buy: 4 reviewed store listings for 4 catalogue humanoids state Spain as the territory (A3 by Agibot, G1 by Unitree, K1 by Booster, X2 by Agibot), and 14 more are Spanish or EU storefronts where delivery to Spain still has to be confirmed. A listing is not stock or authorised-reseller status. 6 humanoid providers name Spain in their own stated coverage (5 with a distribution role); 6 more only document a project or facility in Spain. To rent: no rental or RaaS offer for an exact humanoid model with explicit Spain coverage is established in the reviewed offers.
 
@@ -61,7 +61,7 @@ No rental or RaaS offer for an exact humanoid model with explicit Spain coverage
 - Humanoids catalogue: 2026-12-10 (catalogue export (snapshot) date)
 - Robot commercial links: 2026-12-03 (snapshot export date)
 - Commercial offers: 2026-12-03 (snapshot export date)
-- Integrators: 2026-12-08 (snapshot date)
+- Integrators: 2026-12-11 (snapshot date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)
