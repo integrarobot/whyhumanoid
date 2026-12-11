@@ -5,7 +5,7 @@
 // the backend database; since 24 Nov 2026 the site publishes every sheet row at the public fields of
 // server/src/access/fields.js (before, the first 10 sheet rows in full).
 //
-//   node tools/audit-deployments.mjs --from <export.json> [--json]
+//   node tools/audit-deployments.mjs --from <export.json> [--json] [--history-from <retained-private-export.json>]
 //
 // Checks, on the same private export export-database.mjs reads (it stays outside Git):
 //   1. the backend import of the export (in memory, the code production runs) holds every sheet row, column and
@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { importInMemory } from './export-database.mjs';
+import {historyFilesFromArgs} from './private-export-history.mjs';
 import { queryDatasetRows } from '../server/src/datasets.js';
 import { PUBLIC_FIELDS } from '../server/src/access/fields.js';
 import { publicText } from '../server/src/public/text.js';
@@ -77,7 +78,7 @@ if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(fileURLToPath
   const index = JSON.parse(readFileSync(new URL('data/preview/index.json', root), 'utf8'));
   const meta = index.tabs.find((t) => t.id === 'deployments');
   // 1. What subscribers get: the backend import, every row, in order.
-  const { db } = await importInMemory(from);
+  const { db } = await importInMemory(from, undefined, historyFilesFromArgs());
   const page = await queryDatasetRows(db, 'deployments', { limit: 100000, offset: 0, q: null });
   const served = page.rows.map(({ id, ...r }, i) => ({ _row: i + 1, ...r }));
   const full = auditDeployments(values, served, { tabs: [{ ...meta, entries_total: served.length, source_rows_total: served.length }] });
