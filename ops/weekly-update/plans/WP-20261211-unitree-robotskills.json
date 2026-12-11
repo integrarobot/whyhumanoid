@@ -1,0 +1,255 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-unitree-robotskills",
+  "created_at": "2026-12-11T14:31:45Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T13:27:46.727Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-11:unitree-robotskills",
+      "url": "https://x.com/UnitreeRobotics/status/2131336838388515136",
+      "title": "Unitree RobotSkills December showcase",
+      "published": "2026-12-11",
+      "section": "Unitree Robotics announcement",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "unitree-robotskills",
+      "edition_id": "source:2026-12-11:unitree-robotskills",
+      "order": 1,
+      "title": "Unitree RobotSkills",
+      "link": "https://github.com/unitreerobotics/unitree_robotskills",
+      "new_information": "The December showcase expands an October release. Add one Software directory entry and its source-reviewed profile; distinguish documented hardware from customer deployment and separate the main repository licence from dependency terms.",
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ],
+      "entity": {
+        "exists": false,
+        "where": "Unitree Robotics already has a canonical company profile; no matching RobotSkills entry in the Software directory or enrichment block."
+      }
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "unitree-robotskills",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 106,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Unitree RobotSkills"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://github.com/unitreerobotics/unitree_robotskills"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/unitreerobotics/unitree_robotskills"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Unitree's open-source library of task instructions and code tools for AI agents using specific Unitree robots. Includes documented motion and manipulation examples for R1-D, R1-7a and G1-D. The main repository uses Apache-2.0."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/UnitreeRobotics/status/2131336838388515136",
+          "publisher": "Unitree Robotics",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/README.md",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/commit/bb9e32e2628c6880c565d2a589a9377a497e17a4",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-10-28",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/pull/3",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "unitree-robotskills",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 199,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_ea166c6b8d73bd5b"
+        },
+        "unique": [
+          {
+            "column": "O",
+            "header": "PROFILE_ID",
+            "value": "unitree-robotskills"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_ea166c6b8d73bd5b"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/unitreerobotics/unitree_robotskills"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"motion-control\",\"development\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "framework"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\":\"catalogue-description\",\"excerpt\":\"Unitree's open-source library of task instructions and code tools for AI agents using specific Unitree robots. Includes documented motion and manipulation examples for R1-D, R1-7a and G1-D. The main repository uses Apache-2.0.\",\"reason\":\"The official repository supplies agent-facing tools for developing robot software and documents motion, navigation and manipulation examples.\",\"canonical\":true,\"access_tags\":[\"source-code\"],\"profile_resource_type\":\"Framework or library\",\"profile_filter_type\":\"framework\",\"profile_task_ids\":[\"motion-control\",\"development\"],\"profile_classification_source_ids\":[\"readme\"],\"profile_scope_relationship\":\"versioned-profile-of-catalogue-resource\"}"
+        },
+        {
+          "column": "O",
+          "header": "PROFILE_ID",
+          "expected_previous": "",
+          "proposed": "unitree-robotskills"
+        },
+        {
+          "column": "P",
+          "header": "PROFILE_NAME",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "Q",
+          "header": "PROVIDER",
+          "expected_previous": "",
+          "proposed": "Unitree Robotics"
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Source reviewed at the 11 December 2026 RobotSkills revision (ee11abb), when the G1-D shirt-folding skill was merged."
+        },
+        {
+          "column": "S",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills is an open-source library of task instructions and code tools for AI agents using specific Unitree robots. Unitree documents examples of navigation and manipulation with different robot models."
+        },
+        {
+          "column": "T",
+          "header": "FACTS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"purpose\":[{\"text\":\"The library gives AI agents task instructions and code tools for navigation and manipulation on specific Unitree hardware.\",\"kind\":\"documented\",\"source_ids\":[\"readme\"]}],\"best_for\":[{\"text\":\"Developers evaluating how agent instructions and robot tools work together can use the examples as starting points on the documented hardware.\",\"kind\":\"editorial-inference\",\"source_ids\":[\"readme\"]}],\"requirements\":[{\"text\":\"Each skill specifies its own robot, setup and dependencies. Unitree documents agent harnesses including Codex and Claude Code.\",\"kind\":\"documented\",\"source_ids\":[\"readme\"]}],\"availability\":[{\"text\":\"The public repository supplies the skill instructions and code. Its initial public release was on 28 October 2026. The 11 December showcase presented an expanded set of examples.\",\"kind\":\"documented\",\"source_ids\":[\"readme\",\"launch\",\"announcement\"]}],\"license\":[{\"text\":\"The main repository uses Apache-2.0. Bundled third-party components retain their own licences, and other dependencies have separate terms.\",\"kind\":\"documented\",\"source_ids\":[\"apache\",\"readme\"]}],\"evidence\":[{\"text\":\"Unitree shows navigation and sandwich making on the R1-D and marker sorting on the R1-7a arm. The G1-D shirt-folding skill was merged on 11 December.\",\"kind\":\"provider-claim\",\"source_ids\":[\"readme\",\"folding\"]}],\"limitations\":[{\"text\":\"Unitree says it sped up the videos and trimmed waiting time. The material gives no independent success rates or evidence of routine customer operation or general autonomy.\",\"kind\":\"not-verified\",\"source_ids\":[\"readme\",\"announcement\"]}]}"
+        },
+        {
+          "column": "U",
+          "header": "ROBOT_RELATIONS_JSON",
+          "expected_previous": "",
+          "proposed": "[{\"robot\":\"Unitree R1-D / R1-A7-D\",\"relationship\":\"documented-embodiment-and-provider-demo\",\"evidence\":\"The showcase names the wheeled R1-A7-D mobile manipulator. The pinned project documentation labels its navigation and sandwich-making demos R1-D.\",\"source_ids\":[\"readme\",\"r1-d\",\"announcement\"]},{\"robot\":\"Unitree R1-7a\",\"relationship\":\"documented-embodiment-and-provider-demo\",\"evidence\":\"The project documents marker sorting and tidying with this arm.\",\"source_ids\":[\"readme\",\"r1-7a\"]},{\"robot\":\"Unitree G1-D\",\"relationship\":\"documented-embodiment-and-provider-demo\",\"evidence\":\"The project lists G1-D skills and added a shirt-folding routine in the reviewed revision.\",\"source_ids\":[\"readme\",\"g1-d\",\"folding\"]}]"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES_JSON",
+          "expected_previous": "",
+          "proposed": "[{\"id\":\"readme\",\"url\":\"https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/README.md\",\"title\":\"Unitree RobotSkills README\",\"accessed\":\"2026-12-11\",\"locator\":\"Pinned revision; highlights, videos, skills and access\"},{\"id\":\"apache\",\"url\":\"https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/LICENSE\",\"title\":\"Unitree RobotSkills licence\",\"accessed\":\"2026-12-11\",\"locator\":\"Apache License, version 2.0\"},{\"id\":\"launch\",\"url\":\"https://github.com/unitreerobotics/unitree_robotskills/commit/bb9e32e2628c6880c565d2a589a9377a497e17a4\",\"title\":\"Initial public release\",\"accessed\":\"2026-12-11\",\"locator\":\"28 October 2026 commit\"},{\"id\":\"announcement\",\"url\":\"https://x.com/UnitreeRobotics/status/2131336838388515136\",\"title\":\"Unitree's December RobotSkills showcase\",\"accessed\":\"2026-12-11\",\"locator\":\"11 December 2026; names the R1-A7-D\"},{\"id\":\"folding\",\"url\":\"https://github.com/unitreerobotics/unitree_robotskills/pull/3\",\"title\":\"Add G1-D shirt folding skill\",\"accessed\":\"2026-12-11\",\"locator\":\"Merged 11 December 2026\"},{\"id\":\"r1-d\",\"url\":\"https://www.unitree.com/R1-D\",\"title\":\"Unitree R1-D\",\"accessed\":\"2026-12-11\",\"locator\":\"Manufacturer model page\"},{\"id\":\"r1-7a\",\"url\":\"https://www.unitree.com/R1-7a\",\"title\":\"Unitree R1-7a\",\"accessed\":\"2026-12-11\",\"locator\":\"Manufacturer arm page\"},{\"id\":\"g1-d\",\"url\":\"https://www.unitree.com/G1-D\",\"title\":\"Unitree G1-D\",\"accessed\":\"2026-12-11\",\"locator\":\"Manufacturer model page\"}]"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-11"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/UnitreeRobotics/status/2131336838388515136",
+          "publisher": "Unitree Robotics",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/README.md",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/commit/bb9e32e2628c6880c565d2a589a9377a497e17a4",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-10-28",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills/pull/3",
+          "publisher": "Unitree Robotics GitHub",
+          "published": "2026-12-11",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}
