@@ -182,7 +182,12 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   assert.deepEqual(robobuilder.map((m) => [m.benchmark_id, m.change_class]), [['bm-robobuilder', 'coverage_expansion']]);
   const expansion = upd.filter(m=>m.batch.id==='benchmarks-expansion-2026-12-11');
   assert.equal(expansion.length,5);assert.ok(expansion.every(m=>m.change_class==='coverage_expansion'));
-  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length);
+  const radar = upd.filter((m) => m.batch.id === 'radar-catalogue-2026-12-11');
+  assert.deepEqual(radar.map((m) => [m.benchmark_id, m.change_class]), [['bm-humanoiddojo', 'coverage_expansion']]);
+  assert.deepEqual(radar[0].observations, []);
+  assert.deepEqual(radar[0].measured_changes, []);
+  assert.equal(Boolean(radar[0].first_published_at), Boolean(radar[0].receipt));
+  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');

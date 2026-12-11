@@ -1641,6 +1641,47 @@
           "g2_profile_reused": true
         }
       }
+    },
+    {
+      "plan_id": "WP-20261211-radar-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261211-radar-catalogue.json",
+      "editions": [
+        "source:2026-12-08:loxxess-bor-source-date",
+        "source:2026-12-09:moby-direct-source",
+        "source:2026-12-07:humanoiddojo",
+        "source:2026-12-10:pudu-d9-gitex",
+        "source:2026-12-07:honghu-ii-source",
+        "source:2026-12-09:highlanders-n",
+        "source:2026-12-08:adx-robots-etf"
+      ],
+      "status": "written",
+      "operations": 4,
+      "cells": 29,
+      "private_cells": 2,
+      "public_plan_sha256": "4404a2382fd0839597fc3218a0a9fa2c205df82dbaf5a1f26dfc4111e0980b90",
+      "write_receipt": "2026-12-11; plan PR #759; 29 cells in scope; 112 neighbour values checked; zero unexpected changes or readback differences. Native master: Bor published date, Moby and Honghu references and protocol-only HumanoidDojo benchmark. One vocabulary token required a separately reviewed follow-up.",
+      "independent_readback": "Fresh complete workbook export after native write; all other values preserved except accepted live market calculation fields. The public candidate is generated from that readback.",
+      "next": "Publish through reviewed CI and Pages, then authorized scoped backend import with quota and production surface checks. Do not repeat the native write.",
+      "private_payload": {
+        "sha256": "548b864b866e3689d11d6a85c21a10ac76f2fea606ab7f30c1e44619cc02f120",
+        "delivery": "Native writer private local payload; never in Git"
+      }
+    },
+    {
+      "plan_id": "WP-20261211-radar-catalogue-completion",
+      "plan": "ops/weekly-update/plans/WP-20261211-radar-catalogue-completion.json",
+      "editions": [
+        "source:2026-12-07:humanoiddojo-vocabulary-review",
+        "source:2026-12-09:highlanders-n-catalogue"
+      ],
+      "status": "written",
+      "operations": 2,
+      "cells": 13,
+      "private_cells": 0,
+      "public_plan_sha256": "575a2230d0a866cd68dd794b5d23a2c26dad2fb6d7b9755c26eafaff87a9ceb8",
+      "write_receipt": "2026-12-11; plan PR #761; 13 cells in scope; 49 neighbour values checked; zero unexpected changes or readback differences. Native master: valid existing taxonomy and Highlanders N prototype. The extra room was prepared and verified blank before writing.",
+      "independent_readback": "Fresh complete workbook export after native write; all other values preserved except accepted live market calculation fields. The public candidate is generated from that readback.",
+      "next": "Publish through reviewed CI and Pages, then authorized scoped backend import with quota and production surface checks. Do not repeat the native write."
     }
   ]
 }

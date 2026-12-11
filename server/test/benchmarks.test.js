@@ -123,16 +123,21 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the expanded snapshot covers 35 resources and preserves all historical resource groups and original 34 values', () => {
+test('the snapshot adds HumanoidDojo protocol without scores and preserves the historical measurements', () => {
   const fullAtlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
   assert.deepEqual(snapshotProblems(fullAtlas), []);
   const batch=JSON.parse(readFileSync(new URL('../../ops/benchmarks/expansion-2026-12-11/native-readback.json',import.meta.url),'utf8'));
   const resultIds=new Set(batch.results.map(r=>r[0])),benchmarkIds=new Set(batch.benchmarks.map(r=>r[3]));
   assert.equal(resultIds.size,543);assert.equal(benchmarkIds.size,4);
-  const atlas={...fullAtlas,benchmarks:fullAtlas.benchmarks.filter(b=>!benchmarkIds.has(b.id)),results:fullAtlas.results.filter(r=>!resultIds.has(r.id))};
+  const atlas={...fullAtlas,benchmarks:fullAtlas.benchmarks.filter(b=>!benchmarkIds.has(b.id) && b.id !== 'bm-humanoiddojo'),results:fullAtlas.results.filter(r=>!resultIds.has(r.id))};
   assert.equal(atlas.results.length,2739);assert.equal(atlas.benchmarks.length,31);
   const c = fullAtlas.counts;
-  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [35, 34, 3282, 1]);
+  assert.deepEqual([c.resources, c.resources_with_results, c.observations, c.resources_awaiting_results], [36, 34, 3282, 2]);
+  const dojo = fullAtlas.benchmarks.find((b) => b.id === 'bm-humanoiddojo');
+  assert.equal(dojo.observations, 0);
+  assert.match(dojo.tasks, /40 main simulation tasks/);
+  assert.match(dojo.tasks, /four physical Unitree G1 tasks/);
+  assert.ok(fullAtlas.results.every((r) => r.benchmark_id !== dojo.id));
   assert.deepEqual(atlas.results.filter((r) => r.benchmark_id === 'bm-robobuilder').map((r) => [r.value, r.n_evals, r.unit]), [[0, 15, 'designs'], [18, 67, 'designs'], [5, 67, 'designs']]);
   // The AGENTIC3 batch (added by id on 2026-12-08 from the native read-back): ENPIRE and four pooled PAW verdict counts.
   const agentic = (r) => r.benchmark_id === 'bm-enpire' || r.id.startsWith('res-paw-agentic-verdict-');

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/chengdu-humanoid-robot-innovation-center-honghu-ii-259/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-10. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-11. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -35,8 +35,10 @@ Height and mass are center-reported. The report also relays a &gt;50 kg generic 
 - **Last checked**: 2026-12-10
 - **Checks recorded**: Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source.
 - **Model identity**: Honghu II (鸿鹄贰号); industrial/engineering version introduced in December 2026 reporting. Source review only; not independently audited
+- 2026-12-11 | Science and Technology Daily relays centre-reported dimensions and payload claim; no comparable payload conditions or customer use | https://www.stdaily.com/web/gdxw/2026-12/07/content\_625885.html
 - <https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html>
 - <https://sichuan.scol.com.cn/ggxw/202612/83369959.html>
+- <https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html>
 
 ## Per-attribute verification
 

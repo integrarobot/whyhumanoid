@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-10T14:53:13.860Z",
+ "snapshot": "2026-12-11T09:23:23.182Z",
  "totals": {
   "records": 302,
   "deployments": 174,
@@ -177,11 +177,11 @@
    },
    {
     "key": "2026",
-    "records": 199
+    "records": 200
    },
    {
     "key": "other",
-    "records": 9
+    "records": 8
    }
   ]
  },
@@ -10304,7 +10304,7 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": null
+    "publication_date": "2026-12-08"
    }
   },
   {
@@ -12478,6 +12478,22 @@
    "countries": [],
    "robots": [
     259
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_highlanders",
+   "slug": "highlanders",
+   "name": "Highlanders",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    260
    ],
    "organization_ids": [],
    "entity": null,
@@ -22188,7 +22204,7 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": null
+    "publication_date": "2026-12-08"
    }
   },
   {
@@ -24674,7 +24690,7 @@
     "verification_status": "customer_confirmed",
     "source_publisher": "LOXXESS",
     "source_url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-    "publication_date": null
+    "publication_date": "2026-12-08"
    }
   },
   "256": {

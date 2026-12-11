@@ -2,18 +2,18 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-398dd3589ec6",
+ "snapshot_id": "answers-d77362927196",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "meaning": "catalogue export (snapshot) date"
   },
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "meaning": "public preview export date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -80,7 +80,7 @@
     }
    ],
    "counts": {
-    "catalogue_robots": 255,
+    "catalogue_robots": 256,
     "catalogue_with_amount": 20,
     "humanoid_links": 364,
     "humanoid_links_with_price": 271,
@@ -505,7 +505,7 @@
    ],
    "short": "A published humanoid robot price usually covers one hardware configuration and little else that is certain. In the 7 attributed examples below, tax and shipping are sometimes included, sometimes excluded and sometimes charged separately; developer software can be a different configuration or an optional extra; and none of them states import charges. Installation, integration and operation are rarely priced. A list price is not the installed or operating cost.",
    "filters": [
-    "Catalogue denominator: 255 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 20 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.",
+    "Catalogue denominator: 256 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 20 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.",
     "Listing denominator: 364 reviewed commercial links for catalogue humanoids, 271 with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.",
     "Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites."
    ],
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -2097,13 +2097,13 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "catalogue export (snapshot) date"
     },
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "public preview export date"
     }
    ],
@@ -2128,6 +2128,83 @@
     "humanoid_undated_status": 0
    },
    "cases": [
+    {
+     "id": "dep_ubtech_cruzr_s2_loxxess_bor_2026",
+     "path": "/deployments/ubtech-cruzr-s2-loxxess-bor-2026/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "LOXXESS",
+       "role": "customer_operator",
+       "path": "/companies/loxxess/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-12-08",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-08",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-08",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 245,
+       "name": "Cruzr S2 by Ubtech",
+       "path": "/humanoids/ubtech-cruzr-s2-245/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "UBTECH",
+       "model": "Cruzr S2",
+       "version": "Not disclosed",
+       "text": "UBTECH Cruzr S2",
+       "catalogue_reference": {
+        "id": 245,
+        "name": "Cruzr S2 by Ubtech",
+        "path": "/humanoids/ubtech-cruzr-s2-245/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ubtech_loxxess_bor_002",
+       "publisher": "LOXXESS",
+       "title": "LOXXESS: humanoid robotics pilot for palletizing at Bor",
+       "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+       "date": "2026-12-08",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "LOXXESS",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-12-08"
+    },
     {
      "id": "dep_hexagon_aeon_volvo_ghent_2026",
      "path": "/deployments/hexagon-aeon-volvo-ghent-2026/",
@@ -4598,79 +4675,6 @@
       ]
      ],
      "latest_customer_date": "2023-10-18"
-    },
-    {
-     "id": "dep_ubtech_cruzr_s2_loxxess_bor_2026",
-     "path": "/deployments/ubtech-cruzr-s2-loxxess-bor-2026/",
-     "records": 2,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "LOXXESS",
-       "role": "customer_operator",
-       "path": "/companies/loxxess/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-12-08",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-12-08",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [
-      {
-       "id": 245,
-       "name": "Cruzr S2 by Ubtech",
-       "path": "/humanoids/ubtech-cruzr-s2-245/",
-       "level": "model"
-      }
-     ],
-     "scope": "model",
-     "recorded_robots": [
-      {
-       "manufacturer": "UBTECH",
-       "model": "Cruzr S2",
-       "version": "Not disclosed",
-       "text": "UBTECH Cruzr S2",
-       "catalogue_reference": {
-        "id": 245,
-        "name": "Cruzr S2 by Ubtech",
-        "path": "/humanoids/ubtech-cruzr-s2-245/",
-        "level": "model"
-       }
-      }
-     ],
-     "unresolved_reasons": [],
-     "customer_sources": [
-      {
-       "record_id": "rec_ubtech_loxxess_bor_002",
-       "publisher": "LOXXESS",
-       "title": "LOXXESS: humanoid robotics pilot for palletizing at Bor",
-       "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
-       "date": null,
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "LOXXESS",
-       "robot_level": "model"
-      }
-     ],
-     "other_classifications": [
-      [
-       "media_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": null
     }
    ],
    "unresolved": [
@@ -6244,7 +6248,7 @@
    "dates": {
     "sources": {
      "from": "2023",
-     "to": "2026-11-26"
+     "to": "2026-12-08"
     }
    },
    "url": "https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/",
@@ -6263,7 +6267,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -7944,7 +7948,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-10",
+     "date": "2026-12-11",
      "meaning": "catalogue export (snapshot) date"
     },
     {

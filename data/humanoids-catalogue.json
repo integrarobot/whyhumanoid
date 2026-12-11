@@ -1,7 +1,7 @@
 {
  "dataset": "humanoids",
  "access": "free",
- "snapshot": "2026-12-10T14:53:13.860Z",
+ "snapshot": "2026-12-11T09:23:23.182Z",
  "fields": [
   "Lab",
   "Robot",
@@ -9215,7 +9215,7 @@
    "Price / availability": "Early-access preorders announced 2026-12-09; customer shipments planned from Q2 2027. No public price observed in the reviewed release or model landing page; no next-generation delivery established",
    "Autonomy / supervision": "Manufacturer describes learning by demonstration and retasking; task success, required supervision and customer-operation results not established by the release",
    "Buyer checks": "Confirm exact hardware version, price, shipment terms, developer access, safety and assistance requirements. No payload/runtime/speed figures transferred from the older homepage or secondary reporting; named partners are not verified robot customers. Manufacturer labels model-page task videos as animated renderings; customer testimonials do not identify delivered hardware generation, site, units or operating results",
-   "Sources / checked": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1"
+   "Sources / checked": "2026-12-10 | Identity, company investment and preorder plan reviewed; specifications and independent performance remain pending. Announced shipments are future plans; CES appearance is planned. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2\n2026-12-10 | Official model page reviewed | Product URL linked by the Noble release; landing-page task videos are labelled animated renderings. Customer quotes do not establish this generation, site, unit count or delivered operation | https://moby.noblemachines.ai/\n2026-12-10 | Ricoh primary source reviewed | RICOH Innovation Fund II participation confirmed; investment is not a robot delivery | https://www.ricoh.com/release/2026/1210_1\n2026-12-11 | Direct Noble release confirms opening of early-access preorders and announced customer access to learned data and skills. No tested portability, clarified access terms or shipped operation | https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby"
   },
   {
    "id": 259,
@@ -9251,7 +9251,43 @@
    "Price / availability": "Launch reported; price, order terms, customer deliveries and commercial availability not disclosed in the reviewed source",
    "Autonomy / supervision": "The center claims autonomous perception, planning and execution; independent protocol, interventions and task reliability not established",
    "Buyer checks": "Height and mass are center-reported. The report also relays a >50 kg generic payload claim without arm configuration, duty cycle or thermal/test conditions, so no comparable numeric payload is assigned. PowerChina/Shudao cooperation describes future engineering use, not a confirmed installation. No world-record ranking adopted",
-   "Sources / checked": "2026-12-10 | Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source. | https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html ; https://sichuan.scol.com.cn/ggxw/202612/83369959.html"
+   "Sources / checked": "2026-12-10 | Product identity and attributed dimensions reviewed through Red Star News, 2026-12-07; primary model-specific specification sheet not obtained. General company homepage found separately; not treated as a specification source. | https://static.cdsb.com/micropub/Articles/202612/bd7562460f7b9a8c0e36f22bfe0addf5.html ; https://sichuan.scol.com.cn/ggxw/202612/83369959.html\n2026-12-11 | Science and Technology Daily relays centre-reported dimensions and payload claim; no comparable payload conditions or customer use | https://www.stdaily.com/web/gdxw/2026-12/07/content_625885.html"
+  },
+  {
+   "id": 260,
+   "sheet_row": 263,
+   "Lab": "Highlanders",
+   "Robot": "N",
+   "Web": "https://highlanders.co.jp/en/n",
+   "X": null,
+   "Linkedin": null,
+   "Youtube": null,
+   "Country": "Japan",
+   "Careers": null,
+   "B2B Client": null,
+   "Stock": null,
+   "Valuation": null,
+   "Investors": null,
+   "Rounds": null,
+   "Release": null,
+   "Height (cm)": null,
+   "Weight (kg)": null,
+   "Walk (km/h)": null,
+   "Run (km/h)": null,
+   "Payload/carry (kg)": null,
+   "Power (hours)": null,
+   "Software": "Highlanders describes its in-house Kepler Physical AI system. No operational performance verified.",
+   "Voice": null,
+   "Clothed?": null,
+   "Model checked": "N prototype. Highlanders reported a walking demonstration at SEMICON Japan in Tokyo in December 2026; this is not a customer deployment.",
+   "Platform / mobility": "Bipedal humanoid prototype",
+   "DoF / grippers": "31 degrees of freedom, according to the manufacturer.",
+   "Sensors / compute": null,
+   "Battery / charging": null,
+   "Price / availability": "Mass production targets summer 2027, according to the manufacturer; no customer delivery, commitment or price established.",
+   "Autonomy / supervision": "The model page shows a separate teleoperation demonstration. Control mode for the SEMICON walk and operating autonomy at customer sites are not established.",
+   "Buyer checks": "Manufacturer describes 8 kg per arm or 12 kg with both arms; conditions and duty cycle are not stated, so these are not treated as a comparable load measurement. Mitsubishi Motors signed an exploratory MOU; no operating installation is claimed.",
+   "Sources / checked": "2026-12-11 | Manufacturer model page: prototype identity, reported specifications and planned production | https://highlanders.co.jp/en/n\n2026-12-11 | Manufacturer SEMICON release: walking demonstration, not customer operation | https://prtimes.jp/main/html/rd/p/000000014.000156831.html\n2026-12-11 | Mitsubishi Motors source: July exploratory MOU | https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2026/20260709_1.html"
   }
  ],
  "excluded": [],

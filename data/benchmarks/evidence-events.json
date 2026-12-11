@@ -111,6 +111,9 @@
    },
    "bm-robochallenge-table30": {
     "name": "RoboChallenge Table30 (paper v1)"
+   },
+   "bm-humanoiddojo": {
+    "name": "HumanoidDojo"
    }
   },
   "protocols": {
@@ -1051,7 +1054,8 @@
    "bm-aa-robotics-real": "9c3468a6da527af0",
    "bm-fraunhofer-humanoid": "f66dd982431e80a7",
    "bm-vla-replica": "37db54b0b61b8484",
-   "bm-robochallenge-table30": "3fb1bcab92b5bc98"
+   "bm-robochallenge-table30": "3fb1bcab92b5bc98",
+   "bm-humanoiddojo": "2e9f19741d8c82b7"
   },
   "results": {
    "res-paw-agentic-d10-1-1": "a33f2ffcafb400d5",
@@ -18311,6 +18315,36 @@
     "2026-05-20"
    ],
    "summary": "Benchmark added: 1; Observations added: 180."
+  },
+  {
+   "event_id": "be_d12d6d4d4daf3938",
+   "benchmark_id": "bm-humanoiddojo",
+   "origin": "product_update",
+   "change_class": "coverage_expansion",
+   "batch": {
+    "id": "radar-catalogue-2026-12-11",
+    "detected_at": "2026-12-11T09:24:12.795Z",
+    "atlas_exported_at": "2026-12-11T09:23:23.182Z"
+   },
+   "first_published_at": null,
+   "receipt": null,
+   "changes": [
+    {
+     "kind": "benchmark_added",
+     "ids": [
+      "bm-humanoiddojo"
+     ]
+    }
+   ],
+   "observations": [],
+   "measured_changes": [],
+   "protocol_ids": [],
+   "configuration_ids": [],
+   "task_keys": [],
+   "source_publication_dates": [
+    "2026-12-07"
+   ],
+   "summary": "Benchmark added: 1."
   }
  ]
 }
