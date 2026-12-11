@@ -109,8 +109,8 @@ function body(c, compactView) {
   return b;
 }
 
-const unitOne = (c) => ({ models: 'model', cases: 'case', products: 'product', events: 'event', papers: 'paper', results: 'result' })[c.unit] ?? 'estimate';
-const unitMany = (c) => (c.type === 'scatter' ? 'estimates' : c.type === 'panels' ? 'results' : c.unit);
+const unitOne = (c) => c.type === 'scatter' ? 'original estimate' : c.id === 'benchmarks' && c.type === 'lanes' ? 'dated benchmark' : ({ models: 'model', cases: 'case', products: 'product', events: 'event', papers: 'paper', results: 'result' })[c.unit] ?? 'estimate';
+const unitMany = (c) => (c.type === 'scatter' ? 'original estimates' : c.id === 'benchmarks' && c.type === 'lanes' ? 'dated benchmarks' : c.type === 'panels' ? 'results' : c.unit);
 
 // The chart itself: plot, axis, legend and the replay readout (date cursor and count). Shared by both views.
 function chartHtml(c, { compactView = false, idp = '' } = {}) {
@@ -156,8 +156,9 @@ export function renderEvolutionCarousel(doc) {
   const n = doc.charts.length;
   const tabs = doc.charts.map((c, i) => `<a role="tab" id="evo-t-${i}" href="${esc(c.path)}#evolution" data-i="${i}" aria-controls="evo-s-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(c.label)}</a>`).join('');
   const slides = doc.charts.map((c, i) => `<div class="evo-slide${i === 0 ? ' on' : ''}" role="tabpanel" id="evo-s-${i}" aria-labelledby="evo-t-${i}" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(c.label)}">
-<p class="evo-st2"><span class="lbl hi">${esc(c.label)}</span><span class="lbl">${esc(c.status === 'complete' ? 'Complete coverage' : `Partial: ${c.coverage.included} of ${c.coverage.total} ${c.coverage.unit}`)}</span></p>
+<p class="evo-st2"><span class="lbl hi">${esc(c.label)}</span><span class="lbl">${esc(c.coverage.summary ? 'Chart subset' : c.status === 'complete' ? 'Complete coverage' : `Partial: ${c.coverage.included} of ${c.coverage.total} ${c.coverage.unit}`)}</span></p>
 <h3>${esc(c.title)}</h3>
+${c.coverage.summary ? `<p class="evo-cov">${esc(c.coverage.summary)}</p>` : ''}
 ${chartHtml(c, { compactView: true, idp: `h${i}` })}
 <p class="evo-sum">${esc(c.summary)}</p>
 <p class="evo-go"><a href="${esc(c.path)}#evolution">Open ${esc(c.label)}: data, dates and exclusions →</a></p>
