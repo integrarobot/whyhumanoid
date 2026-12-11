@@ -1,0 +1,38 @@
+{
+  "id": "WH-20261211-0828-wehumanoid-pfizer-demostracion",
+  "tarea": "Incorporar wehumanoid y su demostración pública de G2 en Pfizer Freiburg",
+  "origen": "Javier; traspaso editorial WH-WEHUMANOID-PFIZER-FREIBURG-2026-12-11, exclusivamente por fuentes públicas",
+  "fecha": "2026-12-11T08:28:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicada wehumanoid como integrador independiente de humanoides en Ulm, con enlace a la ficha existente de AGIBOT G2.",
+    "Documentado el AI Experience Day de Pfizer en Freiburg como demostración de un día. Modelo atribuido al proveedor; evento y participación corroborados por fuentes del anfitrión y organizador. Sin fecha exacta, tarea física, control, contrato, autonomía o producción inferidos. Sin fila nueva en Deployments, correos ni newsletter."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha de wehumanoid",
+      "url": "https://whyhumanoid.com/companies/wehumanoid/"
+    },
+    {
+      "etiqueta": "Demostración en Pfizer Freiburg",
+      "url": "https://whyhumanoid.com/integrators/#project-proj_wehumanoid_pfizer_freiburg_g2_demo"
+    },
+    {
+      "etiqueta": "PR753",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/753"
+    }
+  ],
+  "despliegue": [
+    "PR753 fusionado en 19d46b119b00ff6cc697d0698eb7f783298285a3 tras CI 48732903500 correcta. Pages 48735428782 correcto y verificación pública completada.",
+    "Importación exclusiva de Integrators: ensayo 48735851130 y aplicación 48736210435 correctos. Una alta, 66 registros intactos, cero cambios o bajas y 80 escrituras estimadas. Sin despliegue del Worker."
+  ],
+  "verificaciones": [
+    "42 valores releídos sin diferencias y 84 celdas vecinas con metadatos preservados; exportación completa sin cambios inesperados. Conservadas las 66 revisiones anteriores de proveedores.",
+    "143 pruebas locales y 43 comprobaciones locales de navegador correctas, CI completa y ocho comprobaciones en producción con móvil/escritorio y con/sin JavaScript.",
+    "Los 26 campos coinciden entre maestro, web, REST y MCP. Expediente idéntico en el atlas público y MCP; los 66 integradores anteriores de la API permanecen intactos. Cuatro originales públicos conservados con huellas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar la clasificación de demostración y los vacíos publicados. Cualquier futuro cambio de fase requiere evidencia nueva; no repetir la respuesta rutinaria ni enviar correos desde este encargo."
+}

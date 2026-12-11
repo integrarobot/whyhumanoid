@@ -1594,6 +1594,53 @@
           "subscriber_detail": "Full stored rows compared by authorized existing postapply dry workflow; no authenticated subscriber UI claimed"
         }
       }
+    },
+    {
+      "plan_id": "WP-20261211-wehumanoid-pfizer",
+      "plan": "ops/weekly-update/plans/WP-20261211-wehumanoid-pfizer.json",
+      "editions": [
+        "source:undated:wehumanoid-public-evidence"
+      ],
+      "status": "published",
+      "operations": 2,
+      "cells": 42,
+      "private_cells": 16,
+      "public_plan_sha256": "bb29b2593799e763eac0e15b977d8e925a755c781686f82cb4cb069410e84ea7",
+      "private_payload": {
+        "sha256": "de2f40ce893c058acd720139230319cb0526b7e0d260fcc3aeaf55ef70de0c53",
+        "delivery": "Private local payload retained by the authorised native writer; never in Git"
+      },
+      "write_receipt": "Codex 2026-12-11: exactly 42 new source values written and read back with no differences. 84 neighbour values and metadata preserved. Existing tables extended; demonstration remains a dropdown value. All 66 providers and 25 projects retained.",
+      "independent_readback": "Separate complete workbook exports: 42 values equal the immutable plan, no unexpected changes; live market calculations separated. Four public originals preserved. No email, newsletter, Deployments or critical-attribute verification write.",
+      "next": "No repeated write, import or contact. Future task, control, contract or operational claims require new source evidence.",
+      "publication": {
+        "pr": 753,
+        "reviewed_head": "0198b9c052e3a09b6a5554d0220c7c11071c7702",
+        "commit": "19d46b119b00ff6cc697d0698eb7f783298285a3",
+        "ci": 48732903500,
+        "pages": 48735428782,
+        "import_dry": 48735851130,
+        "import_apply": 48736210435,
+        "scope": [
+          "integrators"
+        ],
+        "changes": {
+          "added": 1,
+          "changed": 0,
+          "removed": 0,
+          "unchanged": 66
+        },
+        "estimated_rows_written": 80,
+        "snapshot": "2026-12-11T07:25:52.000Z",
+        "verification": {
+          "source_values": 42,
+          "web_api_mcp_provider_fields": 26,
+          "exact_project_in_web_and_mcp": true,
+          "previous_api_providers_preserved": 66,
+          "production_browser_checks": 8,
+          "g2_profile_reused": true
+        }
+      }
     }
   ]
 }
