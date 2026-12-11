@@ -625,6 +625,7 @@
   <url><loc>https://whyhumanoid.com/companies/duatic/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/duerr/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dupont/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/duraloy-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ecovacs-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/eden/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/efort-intelligent-robot-co/</loc></url>
@@ -751,6 +752,7 @@
   <url><loc>https://whyhumanoid.com/companies/inmoov/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/innov8-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/inspire-robots/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/instinct-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intbot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intec/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intel/</loc></url>
@@ -1355,7 +1357,9 @@
   <url><loc>https://whyhumanoid.com/other-robots/ax2wdrobot-esp32-rover/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/rivr-amazon-delivery-robots/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bcn3d-moveo/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/instinctgrind-instinct-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/berkeley-humanoid-lite-arm-bhl-v1-5/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/gambit-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bipedal-self-balancing-robot/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/calou/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cenk-ai-desk-robot/</loc></url>
@@ -2076,6 +2080,7 @@
   <url><loc>https://whyhumanoid.com/deployments/amazon-rivr-austin-delivery-field-test-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/agibot-g2-huatian-nanjing-chip-testing-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/unitree-novares-sesena-poc-2026/</loc></url>
+  <url><loc>https://whyhumanoid.com/deployments/instinct-duraloy-casting-grinding/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/</loc></url>
   <url><loc>https://whyhumanoid.com/deployments/safety/agility/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/</loc></url>

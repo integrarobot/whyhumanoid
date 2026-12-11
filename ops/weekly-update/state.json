@@ -478,6 +478,16 @@
       "result": "published_verified",
       "plan": "ops/weekly-update/plans/WP-20261210-daily-catalogue.json",
       "file": "ops/weekly-update/runs/2026-12-10-daily-catalogue.json"
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
+      "result": "written_readback_verified_publication_pending",
+      "plans": [
+        "WP-20261211-daily-catalogue",
+        "WP-20261211-duraloy-source-month"
+      ],
+      "file": "ops/weekly-update/runs/2026-12-11-daily-catalogue.json"
     }
   ],
   "handoffs": [
@@ -1787,6 +1797,50 @@
           "humanoiddojo": "protocol only; no scores",
           "evidence_event": "be_d12d6d4d4daf3938"
         }
+      }
+    },
+    {
+      "plan_id": "WP-20261211-daily-catalogue",
+      "plan": "ops/weekly-update/plans/WP-20261211-daily-catalogue.json",
+      "editions": [
+        "source:2026-12-11:daily-catalogue"
+      ],
+      "status": "written",
+      "operations": 8,
+      "cells": 190,
+      "private_cells": 173,
+      "public_plan_sha256": "e047bd4cb300568870b3dd904ce7d23ce62e994d3c2c637adc7a620b7b167c43",
+      "private_payload": {
+        "sha256": "45f5fac4b8db00d2ce46683f10dfe63e7d8c8b07a6ae4f77e72f3b30cddbf408",
+        "delivery": "Private local payload retained by authorised native writer; never in Git"
+      },
+      "write_receipt": "Native write completed once after reviewed plan PR #770 and successful CI 48805991978; 190 planned values exact on independent native and complete workbook readback, zero unexpected changes. Source modified 2026-12-11T15:06:30.021Z.",
+      "independent_readback": "All70 native tab headers retained;66 active headers exact,4 hidden archives excluded. Existing values, structures and neighbours preserved; accepted live market calculation drift separated.",
+      "next": "Publish and independently verify this existing write; never replay it.",
+      "publication": {
+        "status": "pending"
+      }
+    },
+    {
+      "plan_id": "WP-20261211-duraloy-source-month",
+      "plan": "ops/weekly-update/plans/WP-20261211-duraloy-source-month.json",
+      "editions": [
+        "source:2026-12-11:daily-catalogue"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 1,
+      "private_cells": 1,
+      "public_plan_sha256": "992c217a72aefccc602478e3c39580f5438bf49f84edbac310dd08f6954db0b5",
+      "private_payload": {
+        "sha256": "8f4263f767ede2cc0a0fa99976444ac5272fba653ea892114b02318e526af8ea",
+        "delivery": "Private local payload retained by authorised native writer; never in Git"
+      },
+      "write_receipt": "Native write completed once after reviewed plan PR #773 and successful CI 48812031622; 1 planned values exact on independent native and complete workbook readback, zero unexpected changes. Source modified 2026-12-11T15:37:25.661Z.",
+      "independent_readback": "All70 native tab headers retained;66 active headers exact,4 hidden archives excluded. Existing values, structures and neighbours preserved; accepted live market calculation drift separated.",
+      "next": "Publish and independently verify this existing write; never replay it.",
+      "publication": {
+        "status": "pending"
       }
     }
   ]

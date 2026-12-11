@@ -6635,6 +6635,22 @@
       "organization_ids": [
         "org_jrwest"
       ]
+    },
+    "org_duraloy_technologies": {
+      "slugs": [
+        "duraloy-technologies"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_duraloy_technologies"
+      ]
+    },
+    "mfr_instinct_robotics": {
+      "slugs": [
+        "instinct-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8387,6 +8403,12 @@
     ],
     "other_robot|aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation": [
       "rivr-amazon-delivery-robots"
+    ],
+    "other_robot|instinct-robotics.com/instinctgrind": [
+      "instinctgrind-instinct-robotics"
+    ],
+    "other_robot|gambitrobotics.ai": [
+      "gambit-robotics"
     ]
   },
   "reports": {
@@ -8985,6 +9007,9 @@
     ],
     "dep_unitree_novares_sesena_poc_2026": [
       "unitree-novares-sesena-poc-2026"
+    ],
+    "dep_instinct_duraloy_casting_grinding": [
+      "instinct-duraloy-casting-grinding"
     ]
   },
   "software": [

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "snapshot": "2026-12-11T13:27:46.727Z",
+ "snapshot": "2026-12-11T15:37:25.661Z",
  "totals": {
-  "records": 317,
-  "deployments": 177,
-  "organisations": 124
+  "records": 321,
+  "deployments": 178,
+  "organisations": 125
  },
  "aggregates": {
   "min_cell": 3,
@@ -12,7 +12,7 @@
    "op": 32,
    "pilot": 147,
    "ann": 56,
-   "unc": 82
+   "unc": 86
   },
   "by_sector": [
    {
@@ -21,7 +21,7 @@
    },
    {
     "key": "logistics",
-    "records": 42
+    "records": 44
    },
    {
     "key": "manufacturing",
@@ -109,7 +109,7 @@
    },
    {
     "key": "other",
-    "records": 28
+    "records": 30
    }
   ],
   "by_country": [
@@ -127,7 +127,7 @@
    },
    {
     "key": "Multiple countries (not named)",
-    "records": 14
+    "records": 16
    },
    {
     "key": "Spain",
@@ -163,7 +163,7 @@
    },
    {
     "key": "other",
-    "records": 58
+    "records": 60
    }
   ],
   "by_year": [
@@ -185,7 +185,7 @@
    },
    {
     "key": "2026",
-    "records": 214
+    "records": 218
    },
    {
     "key": "other",
@@ -3797,9 +3797,9 @@
     "op": 0,
     "pilot": 0,
     "ann": 0,
-    "unc": 2
+    "unc": 4
    },
-   "records": 2,
+   "records": 4,
    "organisation": {
     "company": "org_stretch_commercial_customer_cohort",
     "name": "Commercial Stretch customers (aggregate cohort)"
@@ -3815,6 +3815,39 @@
    "countries": [],
    "country_notes": [],
    "country_multiple": true,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "unc",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 2
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_duraloy_technologies",
+    "name": "Duraloy Technologies"
+   },
+   "maker": {
+    "company": "mfr_instinct_robotics",
+    "name": "Instinct Robotics"
+   },
+   "robot_recorded": "Instinct Robotics Instinct robotic grinding cell (model not disclosed)",
+   "robot": null,
+   "level": null,
+   "sector": "metal_casting",
+   "countries": [],
+   "country_notes": [
+    "Not disclosed"
+   ],
+   "country_multiple": false,
    "years": [
     2026,
     2026
@@ -6919,7 +6952,7 @@
    "name": "Boston Dynamics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 18
+    "maker": 20
    },
    "countries": [],
    "robots": [
@@ -6928,12 +6961,12 @@
    "organization_ids": [],
    "entity": null,
    "as_maker": {
-    "records": 18,
+    "records": 20,
     "status": {
      "op": 5,
      "pilot": 1,
      "ann": 4,
-     "unc": 8
+     "unc": 10
     },
     "sectors": [
      "automotive_manufacturing",
@@ -6978,13 +7011,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 2
+       "unc": 4
       },
       "years": [
        2026,
        2026
       ],
-      "records": 2
+      "records": 4
      },
      {
       "name": "Hyundai Motor Group",
@@ -14204,6 +14237,67 @@
     "source_publisher": "Amazon",
     "source_url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation",
     "publication_date": "2026-12-07"
+   }
+  },
+  {
+   "id": "mfr_instinct_robotics",
+   "slug": "instinct-robotics",
+   "name": "Instinct Robotics",
+   "identity": "name_as_recorded",
+   "roles": {
+    "maker": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 2
+    },
+    "sectors": [
+     "metal_casting"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Duraloy Technologies",
+      "company": "org_duraloy_technologies",
+      "robot_recorded": "Instinct Robotics Instinct robotic grinding cell (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "as_organisation": null,
+   "evidence": {
+    "organization_name": "Duraloy Technologies",
+    "robot_recorded": "Instinct Robotics Instinct robotic grinding cell (model not disclosed)",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Instinct Robotics",
+    "source_url": "https://www.instinct-robotics.com/duraloy-technologies",
+    "publication_date": "2026-12"
    }
   },
   {
@@ -22242,7 +22336,7 @@
    "name": "Commercial Stretch customers (aggregate cohort)",
    "identity": "sheet_organization_id",
    "roles": {
-    "customer_operator": 2
+    "customer_operator": 4
    },
    "countries": [
     "Multiple"
@@ -22254,12 +22348,12 @@
    "entity": null,
    "as_maker": null,
    "as_organisation": {
-    "records": 2,
+    "records": 4,
     "status": {
      "op": 0,
      "pilot": 0,
      "ann": 0,
-     "unc": 2
+     "unc": 4
     },
     "sectors": [
      "logistics"
@@ -22280,13 +22374,13 @@
        "op": 0,
        "pilot": 0,
        "ann": 0,
-       "unc": 2
+       "unc": 4
       },
       "years": [
        2026,
        2026
       ],
-      "records": 2
+      "records": 4
      }
     ]
    },
@@ -22847,6 +22941,69 @@
     "source_publisher": "West Japan Railway Company (JR-West)",
     "source_url": "https://prtimes.jp/main/html/rd/p/000002408.000095753.html",
     "publication_date": "2026-10-16"
+   }
+  },
+  {
+   "id": "org_duraloy_technologies",
+   "slug": "duraloy-technologies",
+   "name": "Duraloy Technologies",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [],
+   "robots": [],
+   "organization_ids": [
+    "org_duraloy_technologies"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 2
+    },
+    "sectors": [
+     "metal_casting"
+    ],
+    "site_countries": [],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Instinct Robotics",
+      "company": "mfr_instinct_robotics",
+      "robot_recorded": "Instinct Robotics Instinct robotic grinding cell (model not disclosed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 2
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "Duraloy Technologies",
+    "robot_recorded": "Instinct Robotics Instinct robotic grinding cell (model not disclosed)",
+    "country": null,
+    "status": "unc",
+    "verification_status": "vendor_reported",
+    "source_publisher": "Instinct Robotics",
+    "source_url": "https://www.instinct-robotics.com/duraloy-technologies",
+    "publication_date": "2026-12"
    }
   }
  ],

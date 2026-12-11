@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-10T14:53:13.860Z",
+ "snapshot": "2026-12-11T15:37:25.661Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -3277,6 +3277,24 @@
    "",
    "",
    "2026-12-10"
+  ],
+  [
+   "swe_c71bad687fca8122",
+   "software",
+   "Runtime",
+   "https://runtime.si/",
+   "[\"robot-learning\", \"motion-control\", \"simulation\", \"development\"]",
+   "company",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Announced language-to-action robotics agent that, according to Runtime, builds a simulation from robot observations, searches possible actions, executes a selected strategy on a physical robot and retains successful strategies for reuse. The December 10 announcement plans one developer API; an earlier founder-authored YC post says early access opens in January, without an explicit year. No generally available API, released weights, independently reviewed benchmark, verified cross-platform compatibility or customer deployment is established. Sources: https://x.com/runtimesi/status/2130823587569537331 ; https://www.ycombinator.com/launches/Wkk-runtime-fast-reliable-agentic-robotics ; https://runtime.si/ (reviewed 2026-12-11).\", \"reason\": \"The provider explicitly describes simulation-based exploration and execution; availability remains announced/early access and performance is not independently validated.\", \"canonical\": true, \"published_key_at_review\": \"software:104\", \"access_tags\": []}",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "2026-12-11"
   ]
  ]
 }

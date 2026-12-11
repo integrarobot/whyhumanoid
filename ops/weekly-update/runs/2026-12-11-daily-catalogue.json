@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
+  "status": "written_readback_verified_publication_pending",
+  "plans": [
+    "WP-20261211-daily-catalogue",
+    "WP-20261211-duraloy-source-month"
+  ],
+  "source_news_state": "Editorial statuses and frozen editions unchanged",
+  "native_write": {
+    "writer": "Codex native Sheets connector",
+    "operations": 9,
+    "cells": 191,
+    "modified_time": "2026-12-11T15:37:25.661Z",
+    "original_plan_readback_cells": 190,
+    "precision_readback_cells": 1,
+    "unexpected_changes": 0,
+    "native_cell_metadata_checks": 7651,
+    "hyperlinks_checked": 869,
+    "native_tables": "Existing table structures, number formats, formulas, validations, chips, parallel lists and neighbours preserved. Two numeric metric values use their existing DOUBLE table column."
+  },
+  "full_readback": {
+    "tabs": 70,
+    "active_headers": 66,
+    "hidden_archives_excluded": 4,
+    "differences": 0,
+    "accepted_live_market_changes": "Calculated Humanoids valuation and Investment quote fields only; no editorial import triggered by volatility."
+  },
+  "source_bounds": [
+    "Runtime is an announced language-action agent; API planned, no independent performance or deployment established.",
+    "Gambit is a coordinated cooking-arm pilot invitation, not an installed humanoid.",
+    "One historical Duraloy case with two evidence records: October installation report and December vendor live-grinding claim. Installed hardware model and operating start are not established. December publication has month precision only.",
+    "Stretch adds fleet cumulative hours and source-stated kilotons to the existing fleet case, without site allocation, Gen2 attribution or ton-unit conversion."
+  ],
+  "preservation": {
+    "previous_software_rows": 192,
+    "previous_other_robots_rows": 575,
+    "previous_deployment_records": 317,
+    "all_prior_factual_fields_and_canonical_ids_preserved": true,
+    "software_reviewed_profiles_unchanged": 46,
+    "directory_rank_notes": "Generated array ordinals may shift with insertions; stable SWE keys, canonical API IDs, sources and URLs are preserved."
+  },
+  "local_verification": {
+    "build_controls": 18,
+    "headless_views": 32,
+    "widths": [
+      320,
+      1440
+    ],
+    "javascript": [
+      true,
+      false
+    ],
+    "result": "passed",
+    "scope": "Public product only. Native Sheet metadata verified; no Google-rendered Sheet inspection claimed."
+  },
+  "publication": {
+    "status": "pending"
+  }
+}
