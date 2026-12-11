@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261211-1841-coherencia-recuentos-research-benchmarks",
+  "tarea": "Aclarar los recuentos de Research y Benchmarks.",
+  "origen": "Javier pidió revisar la coherencia de las cifras en pantalla.",
+  "fecha": "2026-12-11T18:41:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Research distingue 21 ediciones, 216 hallazgos y diez estimaciones originales de catorce hallazgos de envíos; Benchmarks distingue 36 recursos, 31 fechados y cinco sin fecha comprobada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Research",
+      "url": "https://whyhumanoid.com/research/"
+    },
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/777"
+    }
+  ],
+  "despliegue": [
+    "PR777 fusionado en f4d0f7e7032ca3bdbda75bd7565aa54d0e2966a1; CI48835146652 y Pages48838273213 correctos; producción comprobada."
+  ],
+  "verificaciones": [
+    "38 pruebas de publicación, coherencia, evolución y CSP correctas; guardias públicas y generación determinista correctas.",
+    "Dieciocho recorridos locales y dieciocho públicos de las páginas modificadas, a 320/390/1440 px, con y sin JavaScript.",
+    "Dos JSON públicos idénticos y tres HTML coincidentes descontando únicamente las cuatro etiquetas de Cloudflare y los comentarios email_off identificados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna pendiente para esta corrección."
+}
