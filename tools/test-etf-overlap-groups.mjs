@@ -340,7 +340,7 @@ test('pages: one page per group, linked from the comparator and the history, rea
 test('pages: the published build lists both real groups and keeps the weekly comparator as the active view', () => {
   const inv = read('investment/index.html');
   const sec = inv.slice(inv.indexOf('<section id="etf-comparator"'), inv.indexOf('<section id="funding-history"'));
-  assert.match(sec, /Portfolios at the 2 December 2026 close/);
+  assert.match(sec, /Portfolios at the 9 December 2026 close/);
   for (const k of Object.keys(PUBLISHED)) {
     const [asOf, id] = k.split('/');
     assert.ok(sec.includes(`<a href="${groupPath(asOf, id)}">`), k);
