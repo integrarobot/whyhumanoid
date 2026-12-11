@@ -216,7 +216,7 @@ ${whatChanged ? `${whatChanged}\n` : ''}<section class="dc-sec" id="cases" aria-
 // public history snapshot.
 export function renderCasePage(c, links, { historyLine = '' } = {}) {
   return `<p class="kicker">Deployment case · ${esc(c.records)} record${c.records === 1 ? '' : 's'}</p>
-<h1>${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
+<h1 class="deployment-case-title">${esc(c.organisations.map((o) => o.name).filter(Boolean).join(' and ') || 'Organisation not recorded')} <em>· ${esc(robotText(c))}</em></h1>
 <p class="lede">${statusBadge(c)} ${c.status.dated ? `as of ${esc(dayText(c.status.as_of))}` : '(source date unknown)'}. ${esc(c.review.label)}.</p>${tieNote(c) ? `<p class="caveat">${esc(tieNote(c))}</p>` : ''}
 <p class="caveat">${esc(CASE_CAVEAT)}</p>
 <section><h2>Public summary</h2>
