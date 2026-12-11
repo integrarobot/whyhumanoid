@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation Atlas mockups</title>
+<meta name="claude:search" content="Mockups of a redesigned robotics benchmark aggregator for physical AI: frontier charts of score against cost, a model-by-benchmark coverage matrix, simulation against real-robot scatter, a model profile, a robot profile comparing declared and measured specs, a comparability checker and an evidence grade ladder. Dark data-journalism style, like a leaderboard dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE work: a graphics desk for physical AI evidence, built in Why Humanoid?'s own design system
+   IDEA an instrument panel: every number carries its evidence grade like a calibration tag
+   PICTURE the score-cost frontier first, then coverage, sim-vs-real, model and robot profiles
+   COLOUR WH ink #0B0C0E, bone text, amber for the frontier, neon for real robots, quiet bone for simulation
+   TYPE Instrument Serif display, Instrument Sans text, JetBrains Mono for figures
+   LAYOUT modest title over a full-width chart; each mockup a band with the chart and a Spanish note column */
+:root{color-scheme:dark;--bg:#0B0C0E;--p1:#111316;--p2:#171A1E;--p3:#20242A;--ink:#EAE6DD;--mute:#A8A39A;--line:rgba(234,230,221,.12);--amber:#F0A23B;--neon:#B9FA69;--pink:#FF65C5;--crit:#DE8574;--warn:#D9BE5C;--ok:#8CC7A1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--amber)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+.brand{font-weight:700;letter-spacing:-.01em}
+.brand span{color:var(--amber)}
+h1{font:400 clamp(34px,5vw,58px)/1.05 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:28px 0 10px;text-wrap:balance}
+h2{font:400 clamp(26px,3vw,36px)/1.1 "Instrument Serif",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.lead{font-size:18px;color:var(--mute);max-width:70ch;margin:0 0 18px}
+.flag{display:inline-block;border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:2px 8px;font-size:13px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 18px}
+nav.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--amber);outline:none}
+.band{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.note{background:var(--p1);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:15px}
+.note b{color:var(--amber);font-weight:600}
+.note p{margin:0 0 10px}.note p:last-child{margin:0}
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:8px;padding:16px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--p1);stroke-width:4px}
+svg .ax{fill:var(--mute)}
+.mono,.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card .cap{color:var(--mute);font-size:14px}
+.card .big{font:500 clamp(30px,3.4vw,40px)/1 "JetBrains Mono",monospace;color:var(--ink)}
+.card .who{font-weight:600}
+.card .meta{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:4px;padding:1px 7px;font:500 12px "JetBrains Mono",monospace;white-space:nowrap;border:1px solid}
+.g1{color:var(--crit);border-color:var(--crit)}.g2{color:var(--warn);border-color:var(--warn)}.g3{color:var(--ok);border-color:var(--ok)}.g4{color:var(--neon);border-color:var(--neon)}.g5{color:var(--bg);background:var(--neon);border-color:var(--neon)}.g0{color:var(--mute);border-color:var(--mute)}
+.real{color:var(--neon);border-color:var(--neon)}.sim{color:var(--mute);border-color:var(--mute)}.sat{color:var(--pink);border-color:var(--pink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right}
+.heat td{text-align:center;padding:0;height:30px;min-width:32px;border:1px solid var(--bg)}
+.heat td.f{text-align:left;padding:0 10px;white-space:nowrap;font-weight:600;border:0}
+.heat th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;white-space:nowrap;font-size:12px;padding:6px 2px;text-align:left}
+.heat td span{font:12px "JetBrains Mono",monospace}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:14px}
+.track{position:relative;height:20px;background:var(--p3);border-radius:3px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.ci{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-top:0;opacity:.85}
+.ci::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--ink)}
+.row .v{text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.aliases{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.aliases code{background:var(--p3);border-radius:4px;padding:2px 6px;font-size:12.5px;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 9em minmax(0,1fr);gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--p1);margin-bottom:12px}
+.pair .light{text-align:center;font-weight:600;border-radius:6px;padding:8px 6px;font-size:14px}
+.L-g{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.L-a{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.L-r{background:color-mix(in srgb,var(--crit) 22%,transparent);color:var(--crit)}
+.pair .why{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.pair .res{font-size:14px}.pair .res b{font:500 20px "JetBrains Mono",monospace;display:block;color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+.step{border-radius:6px 6px 0 0;padding:10px;font-size:13px;background:var(--p2);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.step b{font:500 18px "JetBrains Mono",monospace}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 5em}.row .track{grid-column:1/-1;order:3}.pair{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Why Humanoid<span>?</span></span> &nbsp;/&nbsp; Benchmarks &nbsp; <span class="flag">Maqueta, no publicada</span></div></header>
+<main class="wrap">
+<h1>Physical AI, measured: what models and robots can do, how reliably, and on what evidence</h1>
+<p class="lead">Maquetas para Javier. La interfaz va en inglés, como la web; las notas en español explican qué demuestra cada vista. Salvo donde se indica, los valores son reales del Atlas (instantánea del 07/12/2026). Los grados de evidencia E0 a E5 son provisionales, asignados para la maqueta.</p>
+<nav class="toc" aria-label="Mockups">
+<a href="#state">1 State of physical AI</a><a href="#frontier">2 Score vs cost</a><a href="#coverage">3 Coverage</a><a href="#simreal">4 Sim vs real</a><a href="#model">5 Model profile</a><a href="#robot">6 Robot profile</a><a href="#compare">7 Comparability check</a><a href="#grades">8 Evidence grades</a>
+</nav>
+
+<section class="band" id="state">
+<h2>State of physical AI, December 2026</h2>
+<p class="sub">Best result per capability, each with its evidence grade, sample size and 95% interval where the source gives n.</p>
+<div class="cards" id="cards"></div>
+<div class="note" style="margin-top:16px"><p><b>Qué demuestra.</b> La portada responde «dónde está la frontera» sin un índice único: una tarjeta por capacidad, cada cifra con su grado, su n y su intervalo. Una tarjeta en rosa marca un benchmark saturado, que deja de usarse como titular.</p><p>El intervalo de Wilson lo calcula Why Humanoid? a partir de n y la tasa publicada, y se etiqueta como derivado.</p></div>
+</section>
+
+<section class="band" id="frontier">
+<div class="grid">
+<div class="panel">
+<h2>GPT-6.2 Astra sets the score-cost frontier on AA-Robotics-Sim</h2>
+<p class="sub">AA-Robotics-Sim v0.1 index (0 to 100) against mean model cost per evaluation episode, log scale. Simulated Unitree G1, 10 tasks × 10 episodes. Published by Artificial Analysis; not replicated.</p>
+<div class="fig" id="f-front"><svg role="img" aria-label="Score against cost scatter with Pareto frontier"></svg></div>
+<div class="legend"><span><i style="background:var(--amber)"></i>On the frontier</span><span><i style="background:var(--mute)"></i>Dominated</span><span><span class="chip g3">E3</span> third-party, centralised</span></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> El gráfico más característico de Artificial Analysis, aplicado dentro de un solo benchmark, donde la comparación es legítima. La línea ámbar une los modelos que nadie supera a la vez en puntuación y en coste.</p><p>Con estos datos: GPT-6.2 Sol (xhigh) da 53,7 puntos por US$0,98 por episodio; Claude Fable 5.2 da 57,5 por US$9,01. Nueve veces el coste por cuatro puntos.</p><p>Se repite para tiempo por episodio, tareas por hora y, cuando haya datos, coste del robot.</p></div>
+</div>
+</section>
+
+<section class="band" id="coverage">
+<div class="grid">
+<div class="panel">
+<h2>Most models have been tested on two or three benchmarks at most</h2>
+<p class="sub">Model families × benchmarks. Cell = results transcribed. Green outline: real robot. Last column: distinct spellings of the family's name in sources.</p>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> Los huecos son información: el comprador ve que GPT o Claude tienen muchas cifras en pruebas de agentes y ninguna en las de políticas, y al revés.</p><p>La última columna mide el problema de identidad: π0.5 aparece con 13 grafías distintas, sin contar las más de 20 variantes de equipos en BEHAVIOR.</p><p>Agrupación automática por expresiones regulares, preliminar: es justo lo que el registro canónico de modelos debe hacer bien.</p></div>
+</div>
+</section>
+
+<section class="band" id="simreal">
+<div class="grid">
+<div class="panel">
+<h2>POLARIS simulation ranks policies much like the real robot, but scores <span id="above">most</span> of them lower</h2>
+<p class="sub">Normalised task progression, simulation (x) against real robot (y). 5 policies × 6 tasks; sim n = 50, real n = 20 per point. Diagonal = perfect agreement.</p>
+<div class="fig" id="f-sim"><svg role="img" aria-label="Simulation against real scatter"></svg></div>
+<div class="legend" id="simleg"></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> La validez de un simulador como proxy se mide, no se supone. Con los 30 pares transcritos, la correlación de rangos es <span class="num" id="rho">0,73</span> y casi todos los puntos quedan por encima de la diagonal: el simulador es más duro que el robot real.</p><p>Esto se calcula para cada benchmark que publique pares (POLARIS, REALM, SimplerEnv, RoboDojo) y se muestra como «validez del proxy» en su ficha.</p></div>
+</div>
+</section>
+
+<section class="band" id="model">
+<div class="grid">
+<div class="panel">
+<h2>π0.5: 94% on YAM arms after fine-tuning, 0% on a Unitree G1</h2>
+<p class="sub">Model profile. Family π0.5 (Physical Intelligence). One model, many checkpoints and robots.</p>
+<div class="aliases" id="alias"></div>
+<div class="rows" id="pirows"></div>
+<div class="legend"><span><span class="chip real">real</span> real robot</span><span><span class="chip sim">sim</span> simulation</span><span>Whisker: 95% Wilson interval where n is published</span></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> La ficha de modelo que hoy no existe. El mismo nombre esconde checkpoints muy distintos: el modelo sin ajuste no pasa del 4,4 % de éxito en RoboColosseum; ajustado, llega al 93,6 % en brazos YAM y se queda en 0 % en el humanoide G1.</p><p>Solo se ponen en la misma vista porque cada fila dice su benchmark, su pista y su robot. No hay media.</p></div>
+</div>
+</section>
+
+<section class="band" id="robot">
+<div class="grid">
+<div class="panel">
+<h2>Unitree G1: measured runtime brackets the catalogue's ~2 h, depending on use</h2>
+<p class="sub">Robot profile. Declared (manufacturer, as recorded in the catalogue) against measured (Fraunhofer IPA, G1 EDU-4, firmware 1.04, 2026).</p>
+<div class="rows" id="g1rows"></div>
+<h3 style="font-weight:500;margin:22px 0 8px">Where this robot has been evaluated</h3>
+<div class="scroll"><table id="g1t"><thead><tr><th>Evaluation</th><th>Setting</th><th>Best reported</th><th>Grade</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> El lado «robot» del agregador: ficha declarada frente a medición independiente, cada una con sus condiciones, y todas las pruebas en las que aparece ese cuerpo.</p><p>Fuente de las mediciones: nota de prensa de Fraunhofer IPA del 27/05/2026. La velocidad medida (0,49 m/s) viene de un resumen secundario y hay que confirmarla en el kit de prensa antes de publicarla.</p><p>En uso mixto queda un 9 % por debajo de «~2 h»; de pie, un 41 % por encima. Como el valor declarado no da condiciones, la ficha debe decir que no son comparables en sentido estricto.</p></div>
+</div>
+</section>
+
+<section class="band" id="compare">
+<div class="grid">
+<div>
+<h2>Can these two numbers be compared?</h2>
+<p class="sub">The comparator answers before it draws: green, amber or red, with the reason.</p>
+<div id="pairs"></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> El comparador actual exige elegir un grupo de comparabilidad. El nuevo deja elegir cualquier par y explica por qué se puede o no comparar, con los factores que cambian. Es la versión visual de las reglas que ya aplica el Atlas.</p><p>Verde: mismo grupo. Ámbar: mismo benchmark, otra pista, versión o configuración. Rojo: distinto protocolo, entorno o métrica.</p></div>
+</div>
+</section>
+
+<section class="band" id="grades">
+<div class="grid">
+<div>
+<h2>Every result carries an evidence grade</h2>
+<p class="sub">Independent of setting: a well-run simulation can outrank a real-robot demo with five attempts.</p>
+<div class="ladder" id="ladder"></div>
+</div>
+<div class="note"><p><b>Qué demuestra.</b> El grado sustituye las ocho redacciones libres actuales del estado de evidencia por una escala cerrada, filtrable y visible en cada cifra. Se complementa con dos banderas: conflicto de interés y modelo verificable.</p><p>La escala V0 a V4 de Method sigue aplicándose a especificaciones de robots; E0 a E5 es para resultados de pruebas.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Maqueta de Why Humanoid? para revisión interna, 10/12/2026. Datos: data/benchmarks/atlas.json (commit 16bdbe47), Fraunhofer IPA (nota de prensa del 27/05/2026). Nada de esta página está publicado en whyhumanoid.com.</div></footer>
+<script>
+{
+const D={"AA": [{"m": "GPT-6.1 Sol", "cfg": "xhigh reasoning effort", "s": 33.1, "c": 0.84, "t": 22.1}, {"m": "Gemini 4 Argon", "cfg": "high thinking level", "s": 45.5, "c": 5.55, "t": 39}, {"m": "GPT-6 Astra", "cfg": "max reasoning effort", "s": 46.1, "c": 7.34, "t": 22.8}, {"m": "Claude Fable 5.1", "cfg": "adaptive thinking at max effort", "s": 29.1, "c": 6.85, "t": 29.1}, {"m": "Claude Opus 5.5", "cfg": "adaptive thinking at max effort", "s": 48.2, "c": 4.62, "t": 26.8}, {"m": "Claude Fable 5.2", "cfg": "adaptive thinking at max effort", "s": 57.5, "c": 9.01, "t": 35}, {"m": "GPT-6.2 Sol", "cfg": "xhigh reasoning effort", "s": 53.7, "c": 0.98, "t": 17.3}, {"m": "GPT-6.2 Astra", "cfg": "max reasoning effort", "s": 71, "c": 3.9, "t": 24.6}, {"m": "Gemini 4 Neon", "cfg": "xhigh thinking level", "s": 46.2, "c": 5.03, "t": 35.9}], "POL": [{"m": "paligemma_binning_droid_jointpos", "t": "Block Stacking (UW)", "s": 0.016, "r": 0.367}, {"m": "paligemma_binning_droid_jointpos", "t": "Food Bussing (UW)", "s": 0.025, "r": 0.3}, {"m": "paligemma_binning_droid_jointpos", "t": "Move Latte Cup (Princeton)", "s": 0, "r": 0.133}, {"m": "paligemma_binning_droid_jointpos", "t": "Organize Tools (Princeton)", "s": 0, "r": 0.467}, {"m": "paligemma_binning_droid_jointpos", "t": "Pan Cleaning (UW)", "s": 0.115, "r": 0.025}, {"m": "paligemma_binning_droid_jointpos", "t": "Tape Into Container (Princeton)", "s": 0, "r": 0.15}, {"m": "pi05_droid_jointpos", "t": "Block Stacking (UW)", "s": 0.544, "r": 0.833}, {"m": "pi05_droid_jointpos", "t": "Food Bussing (UW)", "s": 0.58, "r": 0.7}, {"m": "pi05_droid_jointpos", "t": "Move Latte Cup (Princeton)", "s": 0.333, "r": 0.85}, {"m": "pi05_droid_jointpos", "t": "Organize Tools (Princeton)", "s": 0.6, "r": 0.85}, {"m": "pi05_droid_jointpos", "t": "Pan Cleaning (UW)", "s": 0.55, "r": 0.7}, {"m": "pi05_droid_jointpos", "t": "Tape Into Container (Princeton)", "s": 0.8, "r": 0.75}, {"m": "pi0_droid_jointpos", "t": "Block Stacking (UW)", "s": 0.236, "r": 0.35}, {"m": "pi0_droid_jointpos", "t": "Food Bussing (UW)", "s": 0.365, "r": 0.35}, {"m": "pi0_droid_jointpos", "t": "Move Latte Cup (Princeton)", "s": 0.133, "r": 0.383}, {"m": "pi0_droid_jointpos", "t": "Organize Tools (Princeton)", "s": 0.2, "r": 0.483}, {"m": "pi0_droid_jointpos", "t": "Pan Cleaning (UW)", "s": 0.335, "r": 0.35}, {"m": "pi0_droid_jointpos", "t": "Tape Into Container (Princeton)", "s": 0.467, "r": 0.633}, {"m": "pi0_droid_jointpos_100k", "t": "Block Stacking (UW)", "s": 0.312, "r": 0.45}, {"m": "pi0_droid_jointpos_100k", "t": "Food Bussing (UW)", "s": 0.39, "r": 0.5}, {"m": "pi0_droid_jointpos_100k", "t": "Move Latte Cup (Princeton)", "s": 0.267, "r": 0.383}, {"m": "pi0_droid_jointpos_100k", "t": "Organize Tools (Princeton)", "s": 0.167, "r": 0.433}, {"m": "pi0_droid_jointpos_100k", "t": "Pan Cleaning (UW)", "s": 0.33, "r": 0.423}, {"m": "pi0_droid_jointpos_100k", "t": "Tape Into Container (Princeton)", "s": 0.467, "r": 0.433}, {"m": "pi0_fast_droid_jointpos", "t": "Block Stacking (UW)", "s": 0.26, "r": 0.6}, {"m": "pi0_fast_droid_jointpos", "t": "Food Bussing (UW)", "s": 0.53, "r": 0.875}, {"m": "pi0_fast_droid_jointpos", "t": "Move Latte Cup (Princeton)", "s": 0.333, "r": 0.667}, {"m": "pi0_fast_droid_jointpos", "t": "Organize Tools (Princeton)", "s": 0.333, "r": 0.683}, {"m": "pi0_fast_droid_jointpos", "t": "Pan Cleaning (UW)", "s": 0.325, "r": 0.312}, {"m": "pi0_fast_droid_jointpos", "t": "Tape Into Container (Princeton)", "s": 0.533, "r": 0.65}], "COV": {"fams": ["π0.5", "π0-FAST", "π0", "GR00T", "OpenVLA", "Octo", "RT-1 / RT-2", "ACT", "Diffusion Policy", "X-VLA", "SmolVLA", "Gemini", "GPT", "Claude"], "bms": [["bm-robodojo", "RoboDojo", "Simulation and real robot"], ["bm-robotwin2", "RoboTwin 2.0", "Simulation with real-robot experiments"], ["bm-robocolosseum", "RoboColosseum", "Real robot"], ["bm-roboeval", "RoboEval", "Simulation"], ["bm-molmospaces", "MolmoSpaces-Bench", "Simulation"], ["bm-paw", "Poke and Wiggle", "Real robot"], ["bm-polaris", "Polaris", "Simulation with real-world validation"], ["bm-realm", "REALM", "Simulation with real-world validation"], ["bm-spatialbench", "SpatialBench", "Visual reasoning; no physical robot"], ["bm-roboarena", "RoboArena", "Real robot"], ["bm-aa-robotics-sim", "AA-Robotics-Sim", "Simulation (Isaac Sim)"], ["bm-openeqa", "OpenEQA", "Real-world environment observations; episodic and active variants"], ["bm-simpler", "SIMPLER", "Simulation with real-world validation"], ["bm-vlabench", "VLABench", "Simulation"], ["bm-six-easy-tasks", "Six Easy Tasks (SET)", "Real robot"], ["bm-maniskill3", "ManiSkill3", "Simulation (SAPIEN)"], ["bm-robodojo-rc-tier1", "RoboDojo-RC Tier 1", "Real robot"], ["bm-behavior1k", "BEHAVIOR-1K", "Simulation (OmniGibson)"], ["bm-calvin", "CALVIN", "Simulation"]], "cov": {"Claude": {"bm-paw": 8, "bm-robocolosseum": 12, "bm-spatialbench": 4, "bm-openeqa": 1, "bm-aa-robotics-sim": 93, "bm-six-easy-tasks": 6}, "Gemini": {"bm-paw": 8, "bm-robocolosseum": 4, "bm-spatialbench": 2, "bm-openeqa": 1, "bm-aa-robotics-sim": 62}, "GPT": {"bm-paw": 4, "bm-robodojo": 20, "bm-robocolosseum": 12, "bm-spatialbench": 5, "bm-openeqa": 24, "bm-aa-robotics-sim": 152, "bm-robodojo-rc-tier1": 2, "bm-six-easy-tasks": 6}, "Diffusion Policy": {"bm-calvin": 6, "bm-roboeval": 14}, "RT-1 / RT-2": {"bm-simpler": 76}, "Octo": {"bm-simpler": 30, "bm-vlabench": 7}, "ACT": {"bm-maniskill3": 16, "bm-roboeval": 14, "bm-robodojo": 2, "bm-robotwin2": 2, "bm-behavior1k": 2}, "OpenVLA": {"bm-vlabench": 7, "bm-robodojo": 2}, "GR00T": {"bm-roboeval": 14, "bm-realm": 19, "bm-robodojo": 2, "bm-robocolosseum": 20}, "π0.5": {"bm-roboeval": 28, "bm-roboarena": 2, "bm-polaris": 12, "bm-robodojo": 4, "bm-robocolosseum": 24, "bm-molmospaces": 52, "bm-robotwin2": 2}, "π0-FAST": {"bm-roboarena": 3, "bm-polaris": 12, "bm-realm": 19, "bm-robodojo": 2, "bm-molmospaces": 16, "bm-robotwin2": 2}, "π0": {"bm-roboarena": 1, "bm-polaris": 24, "bm-realm": 19, "bm-robodojo": 4, "bm-molmospaces": 35, "bm-robotwin2": 2}, "X-VLA": {"bm-robodojo": 4, "bm-molmospaces": 17, "bm-robotwin2": 2}, "SmolVLA": {"bm-robodojo": 2}}, "aliases": {"Claude": ["Claude 3", "Claude Fable 5.1", "Claude Fable 5.2", "Claude Opus 4.5", "Claude Opus 4.6", "Claude Opus 4.7", "Claude Opus 5.5", "Claude Sonnet 4.5", "claude-fable-5-2-droid", "claude-fable-5-2-so101", "claude-fable-5-2-yam", "claude-opus-5-5-droid", "claude-opus-5-5-so101", "claude-opus-5-5-yam"], "Gemini": ["Gemini 1.0 Pro Vision", "Gemini 3.0 Pro Preview", "Gemini 3.1 Pro Preview", "Gemini 4 Argon", "Gemini 4 Carbon", "Gemini 4 Neon", "gemini-4-hydrogen-so101", "gemini-4-hydrogen-yam"], "GPT": ["GPT-4", "GPT-4V", "GPT-5.1 (High Reasoning)", "GPT-5.2", "GPT-5.4 (XHigh Reasoning)", "GPT-5.5", "GPT-5.5 (XHigh Reasoning)", "GPT-6 Astra", "GPT-6 Astra (Max, No Tools)", "GPT-6.1 Sol", "GPT-6.2 Astra", "GPT-6.2 Sol", "gpt-6-2-astra", "gpt-6-2-astra-so101", "gpt-6-2-astra-yam", "gpt-6-astra-droid", "gpt-6-astra-so101", "gpt-6-astra-yam"], "Diffusion Policy": ["Diffusion", "Diffusion Transformer Policy"], "RT-1 / RT-2": ["RT-1 (15%)", "RT-1 (Begin)", "RT-1 (Converged)", "RT-1-X", "RT-2-X"], "Octo": ["Octo", "Octo-Base", "Octo-Small"], "ACT": ["ACT", "ACT (Single Task)"], "OpenVLA": ["OpenVLA", "OpenVLA-OFT"], "GR00T": ["GR00T", "GR00T N1.5", "GR00T N1.7", "StarVLA-GR00T", "gr00t-n17-droid"], "π0.5": ["Pi-05", "Pi_0.5", "Pi_0.5 (LoRA)", "pi05-droid", "pi05-so101", "pi05-yam", "pi05_TTA", "pi05_droid", "pi05_droid_jointpos", "π0.5", "π₀.₅ DROID", "π₀.₅-MolmoBot-FT", "π₀.₅-MolmoSpaces"], "π0-FAST": ["Fast-WAM", "FastWAM", "paligemma_fast_droid", "paligemma_fast_specialist_droid", "pi0_fast_droid", "pi0_fast_droid_jointpos", "π0-FAST", "π₀-FAST DROID"], "π0": ["MolmoBot-π₀", "Pi-0", "pi0_droid", "pi0_droid_jointpos", "pi0_droid_jointpos_100k", "π0", "π₀ DROID"], "X-VLA": ["X-VLA"], "SmolVLA": ["SmolVLA (Single Task)"]}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wilson=(p,n)=>{const z=1.96,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[Math.max(0,c-h),Math.min(1,c+h)]};
+const pct=x=>x===0?'0%':(x*100).toFixed(x<0.1?1:0)+'%';
+
+/* 1 state cards */
+const cards=[
+ {cap:'Agents controlling a humanoid, simulation',v:'71.0',u:'/100',who:'GPT-6.2 Astra (max)',b:'AA-Robotics-Sim v0.1',g:3,set:'sim',meta:'10 tasks × 10 episodes; published by Artificial Analysis'},
+ {cap:'Agents controlling real arms',v:'65%',who:'Claude Fable 5.2',b:'Poke and Wiggle D10, overall',g:3,set:'real',p:.65,n:900,meta:'Leaderboard export 20 Nov 2026'},
+ {cap:'Fine-tuned policies, real arms',v:'93.6%',who:'π0.5 on YAM arms',b:'RoboColosseum fine-tune track',g:3,set:'real',meta:'n not stated per track'},
+ {cap:'Humanoid, household task on real robot',v:'12/25',who:'UnifoLM-WLA-1.0 on Unitree G1',b:'RoboColosseum, load a washing machine',g:3,set:'real',p:12/25,n:25,meta:'Other five policies: 0/25'},
+ {cap:'Multitask manipulation, simulation',v:'>98%',who:'Many recent VLAs',b:'LIBERO',g:1,set:'sim',sat:1,meta:'Saturated: top models within about 2 points (survey of 582 papers)'}
+];
+document.getElementById('cards').innerHTML=cards.map(c=>{
+ const ci=c.n?wilson(c.p,c.n):null;
+ return `<div class="card"><div class="cap">${esc(c.cap)}</div><div class="big">${esc(c.v)}${c.u?`<span style="font-size:16px;color:var(--mute)">${c.u}</span>`:''}</div><div class="who">${esc(c.who)}</div><div class="meta">${esc(c.b)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip g${c.g}">E${c.g}</span><span class="chip ${c.set}">${c.set}</span>${c.sat?'<span class="chip sat">saturated</span>':''}${c.n?`<span class="chip g0">n = ${c.n}</span>`:''}</div>${ci?`<div class="meta">95% interval ${pct(ci[0])} to ${pct(ci[1])} (derived)</div>`:''}<div class="meta">${esc(c.meta)}</div></div>`}).join('');
+
+/* 2 frontier */
+const AA=D.AA.map(d=>({...d,lab:d.m+' ('+d.cfg.replace(/ (reasoning effort|thinking level|thinking at max effort|thinking)/,'').replace('adaptive','max')+')'}));
+const front=AA.filter(a=>!AA.some(b=>b!==a&&b.s>=a.s&&b.c<=a.c&&(b.s>a.s||b.c<a.c))).sort((a,b)=>a.c-b.c);
+const fs=document.querySelector('#f-front svg');
+const drawF=()=>{const W=fs.clientWidth,H=fs.clientHeight,m={l:46,r:W<520?20:150,t:14,b:42};
+ const lx=v=>m.l+(Math.log10(v)-Math.log10(.5))/(Math.log10(15)-Math.log10(.5))*(W-m.l-m.r);
+ const ly=v=>H-m.b-(v-20)/(80-20)*(H-m.t-m.b);
+ let s='';
+ [20,40,60,80].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--line)"/><text class="ax" x="${m.l-8}" y="${ly(v)+4}" text-anchor="end">${v}</text>`});
+ [.5,1,2,5,10].forEach(v=>{s+=`<text class="ax" x="${lx(v)}" y="${H-m.b+18}" text-anchor="middle">$${v}</text>`});
+ s+=`<text class="ax" x="${(W-m.r+m.l)/2}" y="${H-6}" text-anchor="middle">Model cost per evaluation episode (USD, log)</text>`;
+ s+=`<polyline fill="none" stroke="var(--amber)" stroke-width="2" points="${front.map(d=>lx(d.c)+','+ly(d.s)).join(' ')}"/>`;
+ AA.forEach(d=>{const on=front.includes(d);s+=`<circle cx="${lx(d.c)}" cy="${ly(d.s)}" r="${on?7:5}" fill="${on?'var(--amber)':'var(--mute)'}"/>`;
+  });
+ const L=AA.map(d=>({d,y:ly(d.s)+4})).sort((a,b)=>a.y-b.y);for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<16)L[i].y=L[i-1].y+16;
+ L.forEach(({d,y})=>{const on=front.includes(d);if(W>=520||on)s+=`<text x="${lx(d.c)+10}" y="${y}" style="font-size:12.5px">${esc(W<520?d.m:d.lab)} · ${d.s}</text>`});
+ fs.innerHTML=s};
+const roF=new ResizeObserver(drawF);roF.observe(fs);
+
+/* 3 heat */
+const C=D.COV,BM=C.bms,mx=Math.max(...Object.values(C.cov).flatMap(o=>Object.values(o)));
+const isReal=e=>/real robot/i.test(e)&&!/^simulation$/i.test(e);
+document.getElementById('heat').innerHTML=`<thead><tr><th></th>${BM.map(b=>`<th class="v">${esc(b[1])}</th>`).join('')}<th class="v">Name spellings</th></tr></thead><tbody>`+C.fams.map(f=>{const o=C.cov[f]||{};return `<tr><td class="f">${esc(f)}</td>${BM.map(b=>{const n=o[b[0]]||0,a=n?0.25+0.75*Math.log(1+n)/Math.log(1+mx):0;return `<td title="${esc(f+' · '+b[1]+': '+n)}" style="background:${n?`rgba(240,162,59,${a.toFixed(2)})`:'var(--p2)'};${n&&isReal(b[2])?'box-shadow:inset 0 0 0 2px var(--neon)':''}">${n?`<span style="color:${a>.6?'#0B0C0E':'var(--ink)'}">${n}</span>`:''}</td>`}).join('')}<td style="background:none" class="num">${(C.aliases[f]||[]).length}</td></tr>`}).join('')+'</tbody>';
+
+/* 4 sim vs real */
+const P=D.POL,models=[...new Set(P.map(p=>p.m))],cols=['#F0A23B','#B9FA69','#FF65C5','#8CC7A1','#9DB7FF'];
+const rk=v=>{const o=v.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]),r=Array(v.length);let i=0;while(i<o.length){let j=i;while(j+1<o.length&&o[j+1][0]===o[i][0])j++;for(let k=i;k<=j;k++)r[o[k][1]]=(i+j)/2;i=j+1}return r};
+const corr=(x,y)=>{const n=x.length,mx_=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let a=0,b=0,c=0;for(let i=0;i<n;i++){a+=(x[i]-mx_)*(y[i]-my);b+=(x[i]-mx_)**2;c+=(y[i]-my)**2}return a/Math.sqrt(b*c)};
+const rho=corr(rk(P.map(p=>p.s)),rk(P.map(p=>p.r)));document.getElementById('above').textContent=P.filter(p=>p.r>p.s).length+' of '+P.length;document.getElementById('rho').textContent=rho.toFixed(2).replace('.',',');
+document.getElementById('simleg').innerHTML=models.map((m,i)=>`<span><i style="background:${cols[i]}"></i>${esc(m)}</span>`).join('');
+const ss=document.querySelector('#f-sim svg');
+const drawS=()=>{const W=ss.clientWidth,H=ss.clientHeight,m={l:50,r:20,t:14,b:42},S=Math.min(W-m.l-m.r,H-m.t-m.b),ox=m.l+(W-m.l-m.r-S)/2;
+ const x=v=>ox+v*S,y=v=>m.t+S-v*S;let s='';
+ [0,.25,.5,.75,1].forEach(v=>{s+=`<line x1="${x(0)}" x2="${x(1)}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><line y1="${y(0)}" y2="${y(1)}" x1="${x(v)}" x2="${x(v)}" stroke="var(--line)"/><text class="ax" x="${x(0)-8}" y="${y(v)+4}" text-anchor="end">${v*100}%</text><text class="ax" x="${x(v)}" y="${y(0)+18}" text-anchor="middle">${v*100}%</text>`});
+ s+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/><text x="${x(.62)}" y="${y(.55)}" class="ax">sim = real</text>`;
+ s+=`<text class="ax" x="${ox+S/2}" y="${H-6}" text-anchor="middle">Simulation</text><text class="ax" transform="translate(14 ${m.t+S/2}) rotate(-90)" text-anchor="middle">Real robot</text>`;
+ P.forEach(p=>{s+=`<circle cx="${x(p.s)}" cy="${y(p.r)}" r="6" fill="${cols[models.indexOf(p.m)]}" fill-opacity=".85"><title>${esc(p.m+' · '+p.t+': sim '+pct(p.s)+', real '+pct(p.r))}</title></circle>`});
+ const o=P.find(p=>p.m.startsWith('paligemma')&&p.t.startsWith('Organize'));if(o)s+=`<text x="${x(o.s)+12}" y="${y(o.r)+4}" style="font-size:12.5px">0% in sim, 47% real</text>`;
+ ss.innerHTML=s};
+const roS=new ResizeObserver(drawS);roS.observe(ss);
+
+/* 5 pi0.5 */
+document.getElementById('alias').innerHTML=(D.COV.aliases['π0.5']||[]).map(a=>`<code>${esc(a)}</code>`).join('');
+const pi=[
+ ['RoboColosseum · fine-tune · YAM arms','real',.936,null,'success'],
+ ['RoboColosseum · fine-tune · DROID Franka','real',.84,null,'success'],
+ ['RoboColosseum · fine-tune · SO-101','real',.776,null,'success'],
+ ['RoboColosseum · fine-tune · Unitree G1','real',0,null,'success'],
+ ['RoboColosseum · open, zero-shot · SO-101','real',.0444,248,'success'],
+ ['RoboColosseum · open, zero-shot · YAM','real',.0212,1604,'success'],
+ ['RoboColosseum · open, zero-shot · Franka','real',.0145,2143,'success'],
+ ['RoboDojo · real, official average','real',.128,null,'success'],
+ ['RoboTwin 2.0 · clean to randomized','sim',.46,null,'success'],
+ ['RoboEval · all tasks','sim',.405,null,'success'],
+ ['MolmoSpaces · Pick-v1 (π₀.₅ DROID)','sim',.364,1000,'oracle success']];
+document.getElementById('pirows').innerHTML=pi.map(r=>{const ci=r[3]?wilson(r[2],r[3]):null;return `<div class="row"><div>${esc(r[0])} <span class="chip ${r[1]}">${r[1]}</span></div><div class="track"><div class="bar" style="width:${(r[2]*100).toFixed(1)}%;background:${r[1]==='real'?'var(--neon)':'var(--mute)'}"></div>${ci?`<div class="ci" style="left:${(ci[0]*100).toFixed(1)}%;width:${Math.max(.6,(ci[1]-ci[0])*100).toFixed(1)}%"></div>`:''}</div><div class="v">${pct(r[2])}${r[3]?`<br><span style="font-size:11px;color:var(--mute)">n=${r[3]}</span>`:''}</div></div>`}).join('');
+
+/* 6 G1 */
+const g1=[['Runtime, mixed standing and walking','~2 h declared',2,'1 h 49 min measured',109/60,3],['Runtime, standing still','~2 h declared',2,'2 h 49 min measured',169/60,3]];
+document.getElementById('g1rows').innerHTML=g1.map(r=>{const sc=v=>(v/r[5]*100).toFixed(1)+'%';const lo=Math.min(r[2],r[4]),hi=Math.max(r[2],r[4]);return `<div class="row"><div>${esc(r[0])}</div><div class="track" style="background:none;border-bottom:1px solid var(--line)"><div class="bar" style="left:${sc(lo)};width:calc(${sc(hi)} - ${sc(lo)});height:3px;top:9px;background:var(--mute)"></div><div title="${esc(r[1])}" style="position:absolute;left:calc(${sc(r[2])} - 7px);top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)"></div><div title="${esc(r[3])}" style="position:absolute;left:calc(${sc(r[4])} - 7px);top:3px;width:14px;height:14px;border-radius:50%;background:var(--neon)"></div></div><div class="v" style="font-size:12.5px">${esc(r[3].replace(' measured',''))}</div></div>`}).join('')+`<div class="legend"><span><i style="border:2px solid var(--ink)"></i>Declared, no conditions</span><span><i style="background:var(--neon)"></i>Measured, Fraunhofer IPA</span><span>Scale 0 to 3 h. Collision force measured above 500 N; speed 0.49 m/s normal walk (to confirm).</span></div>`;
+const g1t=[['AA-Robotics-Sim v0.1','Simulated G1','Index 71.0 (GPT-6.2 Astra)',3],['RoboColosseum, G1 household tasks','Real robot','12/25 full successes, load washer (UnifoLM-WLA-1.0)',3],['Fraunhofer IPA humanoid benchmark','Real robot, lab','Runtime, collision force, cleanroom, cybersecurity',4]];
+document.querySelector('#g1t tbody').innerHTML=g1t.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="chip g${r[3]}">${r[3]===4?'V3':'E'+r[3]}</span></td></tr>`).join('');
+
+/* 7 pairs */
+const pairs=[
+ ['g','Comparable','Claude Fable 5.2','65% success','Poke and Wiggle D10 overall','GPT-6 Astra','34% success','Poke and Wiggle D10 overall','Same leaderboard export, track, metric and n = 900 each.'],
+ ['a','Same benchmark, different track','π0.5 fine-tuned','84.0% success','RoboColosseum, DROID Franka','π0.5 open','1.4% success','RoboColosseum, Franka, zero-shot','Adaptation changes: task-specific fine-tuning against none. Shows the effect of fine-tuning; not a model difference.'],
+ ['r','Not comparable','Recent VLAs','>98% success','LIBERO, simulated fixed arm','UnifoLM-WLA-1.0','12/25 full successes','RoboColosseum, real Unitree G1','Different protocol, environment, embodiment, task and metric. No conversion exists between them.']];
+document.getElementById('pairs').innerHTML=pairs.map(p=>`<div class="pair"><div class="res">${esc(p[2])}<b>${esc(p[3])}</b><span class="sub">${esc(p[4])}</span></div><div class="light L-${p[0]}">${esc(p[1])}</div><div class="res">${esc(p[5])}<b>${esc(p[6])}</b><span class="sub">${esc(p[7])}</span></div><div class="why">${esc(p[8])}</div></div>`).join('');
+
+/* 8 ladder */
+const L=[['E0','Claim without a number or protocol'],['E1','Self-reported by the model developer'],['E2','Reported by the benchmark authors with public evaluation code'],['E3','Centralised evaluation by a non-competing third party'],['E4','E3 plus per-trial logs, n ≥ 30 and an interval'],['E5','Independently replicated, including by Why Humanoid?']];
+document.getElementById('ladder').innerHTML=L.map((l,i)=>`<div class="step" style="min-height:${90+i*26}px"><span class="chip g${i}" style="align-self:flex-start">${l[0]}</span><span>${esc(l[1])}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
