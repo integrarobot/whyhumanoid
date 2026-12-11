@@ -1,0 +1,162 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261203-daily-unsupervized-copaei",
+  "created_at": "2026-12-11T17:11:43.727199Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T17:06:21.054Z"
+  },
+  "editions": [
+    {
+      "edition_id": "whyhumanoid:2026-12-03:daily-copaei",
+      "url": "https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/",
+      "title": "Why Humanoid? Daily, 3 December 2026",
+      "published": "2026-12-03",
+      "section": "Industry & Products",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "unsupervized-copaei",
+      "edition_id": "whyhumanoid:2026-12-03:daily-copaei",
+      "order": 1,
+      "title": "A closer look at Unsupervized’s CoPAEI humanoid",
+      "link": "https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/",
+      "new_information": "Register a single CoPAEI platform and reuse its maker identity for the company profile. The manufacturer assigns 180 cm specifically to prototype 0.1; the later video and Founding Cohort do not establish delivered models, customers or independent performance. The website records intended actuator-level data and labels plots as samples.",
+      "entity": {
+        "exists": false,
+        "where": "No matching manufacturer or model in the native export or live catalogue search."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "unsupervized-copaei",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 264,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "CoPAEI"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://unsupervized.com/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Unsupervized"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "CoPAEI"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://unsupervized.com/"
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "USA"
+        },
+        {
+          "column": "N",
+          "header": "Release",
+          "expected_previous": "",
+          "proposed": "Platform and Founding Cohort announced on 2026-10-02; manufacturer footage followed on 2026-12-02."
+        },
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "",
+          "proposed": "Unsupervized says actuator signals feed its simulator for robot training. The reviewed material does not identify a released simulator or a downloadable dataset."
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "CoPAEI is the platform. Unsupervized describes its first full-scale prototype, CoPAEI 0.1, as 180 cm tall, with a fully 3D-printed structure. No height is assigned to later hardware."
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Modular humanoid with replaceable head, torso, arm, hip, gripper, leg and foot modules, according to the manufacturer."
+        },
+        {
+          "column": "AA",
+          "header": "Sensors / compute",
+          "expected_previous": "",
+          "proposed": "The manufacturer describes recording actuator position, velocity, motor current, torque, temperature and vibration. Values displayed on the company site are sample data."
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Early access through the Founding Cohort, announced for up to ten institutions with two robots planned for each. Customer selection, deliveries and commercial operating history are unconfirmed."
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "Manufacturer material describes research and planned training workflows. Required supervision and independent task performance are unconfirmed."
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "Confirm which hardware version the programme supplies and request measured specifications for that version. The 180 cm dimension refers to CoPAEI 0.1; website sample data do not establish physical performance."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-11 | Manufacturer announcement dated 2026-10-02: CoPAEI 0.1, modular architecture and Founding Cohort | https://unsupervized.com/blog/introducing-copaei\n2026-12-11 | Manufacturer site: joint-level recordings for simulation and training; displayed readings are sample data | https://unsupervized.com/\n2026-12-11 | Why Humanoid? Daily coverage dated 2026-12-03: later manufacturer footage and context | https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://unsupervized.com/blog/introducing-copaei",
+          "publisher": "Unsupervized",
+          "published": "2026-10-02",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://unsupervized.com/",
+          "publisher": "Unsupervized",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-11"
+        },
+        {
+          "url": "https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/",
+          "publisher": "Why Humanoid? Daily",
+          "published": "2026-12-03",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ]
+}
