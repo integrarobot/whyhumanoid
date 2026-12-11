@@ -103,6 +103,38 @@
         "VettaFi"
       ]
     },
+    "roundup-2026-12-11-why-humanoid-daily/01": {
+      "content_sha256": "18a01f9ffc1d9a464cc008cc480a1aa521c5da666849922480e83f64af559318",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Instinct Robotics",
+        "Duraloy Technologies",
+        "Steel Founders' Society of America"
+      ],
+      "note": "No canonical catalogue identity for the named startup, foundry or society. InstinctGrind is its industrial grinding cell, not AMD Instinct. No guessed company or robot association."
+    },
+    "roundup-2026-12-11-why-humanoid-daily/02": {
+      "content_sha256": "42d1a7568b429bb600db1b3750fb193410ce59258c9d3f1c98e8d0c7c8e2710b",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Runtime"
+      ],
+      "note": "Runtime is the robotics startup at runtime.si, not the generic software runtime term. Y Combinator is the publishing platform for its founder post, not a company participating in the announced product."
+    },
+    "roundup-2026-12-11-why-humanoid-daily/03": {
+      "content_sha256": "92329fd0c57c4e352395bfea3e0727ff5f213c35f586b92d301cb0d307d0cc70",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-11",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Gambit Robotics"
+      ],
+      "note": "No canonical company identity. Cooking arms are not a named humanoid model or a customer installation."
+    },
     "roundup-2026-12-10-why-humanoid-daily/01": {
       "content_sha256": "886ff8d7428b720b10fa9ae39f284d7ffd8c4c50322bba9b095ba69cf51f3aab",
       "reviewer": "Codex",

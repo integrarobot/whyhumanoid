@@ -28,9 +28,11 @@ const publish = (p) => publicationRecord(p.e, p.manifest, p.receipt, p.frozen);
 
 test('public order follows the sent email topic order even when private input interleaves topics', () => {
   const p = packet('2026-12-04', (e) => {
+    e.stories[0].topic = 'research';
     const industry = { ...e.stories[0], topic: 'industry', title: 'Synthetic industry update', id: 'news_' + '3'.repeat(20), intake_id: 'news_' + '3'.repeat(20) };
     e.stories.unshift(industry);
   });
+  assert.deepEqual(p.e.stories.map(s => s.topic), ['industry', 'research']);
   assert.deepEqual(publish(p).edition.stories.map(s => s.topic), ['research', 'industry']);
 });
 
