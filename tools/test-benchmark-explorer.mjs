@@ -75,3 +75,11 @@ test('task highlights do not drop pairs or fetch data; coverage links reveal the
  select.value='all';select.dispatchEvent(new w.Event('change'));assert.equal(w.document.querySelectorAll('.bex-dim').length,0);
  const model=w.document.querySelector('#model-md_pi05');assert.ok(model?.open);dom.window.close();
 });
+test('new comparator loads on request, preserves scope warnings and can recover a failed fetch',async()=>{
+ const dom=new JSDOM(readFileSync(new URL('benchmarks/index.html',root),'utf8'),{url:'https://whyhumanoid.com/benchmarks/',runScripts:'outside-only'}),w=dom.window;let calls=0;
+ w.fetch=async()=>{calls++;return calls===1?{ok:false}:{ok:true,json:async()=>structuredClone(atlas)}};
+ w.eval(readFileSync(new URL('assets/benchmark-evidence-core.js',root),'utf8'));w.eval(readFileSync(new URL('assets/benchmark-evidence.js',root),'utf8'));
+ assert.equal(calls,0);const button=w.document.querySelector('[data-bev-load]');button.click();await new Promise(r=>setTimeout(r,0));assert.equal(calls,1);assert.equal(button.disabled,false);assert.equal(w.document.querySelector('[data-bev-controls]').hidden,true);
+ button.click();await new Promise(r=>setTimeout(r,0));assert.equal(calls,2);assert.equal(w.document.querySelector('[data-bev-controls]').hidden,false);assert.match(w.document.querySelector('[data-bev-output]').textContent,/Same recorded comparison group/);
+ const selector=w.document.querySelector('[data-bev-benchmark]');selector.value='bm-fraunhofer-humanoid';selector.dispatchEvent(new w.Event('change'));assert.match(w.document.querySelector('[data-bev-output]').textContent,/Different evaluation scopes/);assert.match(w.document.querySelector('[data-bev-output]').textContent,/Standing still/);dom.window.close();
+});
