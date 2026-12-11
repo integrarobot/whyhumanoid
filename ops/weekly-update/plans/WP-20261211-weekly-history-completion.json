@@ -1,0 +1,191 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261211-weekly-history-completion",
+  "created_at": "2026-12-11T13:08:11Z",
+  "created_by": "Codex, authorized weekly master reconciliation",
+  "basis": {
+    "workbook_modified_time": "2026-12-11T11:23:43.984Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-04:weekly-history-completion",
+      "url": "https://www.agibot.com/news/newsroom/agibot-signs-agreements-with-macao-and-hengqin-a-au2n43",
+      "title": "Complete the existing deployment history from reviewed primary-source evidence",
+      "published": "2026-12-04",
+      "section": "Weekly catalogue reconciliation",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item-001",
+      "edition_id": "source:2026-12-04:weekly-history-completion",
+      "order": 1,
+      "title": "Complete the history grouping for an existing reviewed case",
+      "link": "https://www.agibot.com/news/newsroom/agibot-signs-agreements-with-macao-and-hengqin-a-au2n43",
+      "new_information": "Group the source already present in the master into its required history milestone; no new deployment claim, source or measured outcome.",
+      "entity": {
+        "exists": true,
+        "where": "Existing reviewed case and source in the master; private payload carries identifiers."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "item-001",
+      "kind": "append_row",
+      "sheet": "Deployment Updates",
+      "row": 76,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "update_id",
+          "value_hmac": "2eebe421d38ba2eb1ed56176163bf03f395bab8ae0454c3514247754663e51a9"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a0e4d0902947ab22abaa2a38341930c57bad359f983bb87ed837abce6b35eb5f"
+        },
+        {
+          "column": "B",
+          "header": "deployment_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1657d7e5ede1f1bb92436201e27dbbb4b5fa7b24d001b04adb380e45066da6e8"
+        },
+        {
+          "column": "C",
+          "header": "change_types",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6177327fca52d0b67d787ee7ee5f2b52cfa6ca1317f1c473ecb63ffbbaa2caf2"
+        },
+        {
+          "column": "D",
+          "header": "record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea432ab9ce55021458c8b92e222214b9d56f57d2c2b15e8876cf25bf5d37d335"
+        },
+        {
+          "column": "E",
+          "header": "previous_record_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25b2b41d4bc9906a6287d623daa9a800f766772d6f00cf96b5145d3f6a7af6e4"
+        },
+        {
+          "column": "F",
+          "header": "source_ids",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42126312b4d8c3e24c801a3c82d082672592612e4e0b123cfd57aec9ffbeec63"
+        },
+        {
+          "column": "G",
+          "header": "source_publication_dates",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e5f6816e9b668dcae684327eb5efb3aa774f1f0a15ef4bbadc59dcc0437f2ba7"
+        },
+        {
+          "column": "H",
+          "header": "event_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "47fc8df348b487915f537eb4f8dbe2f43b372e0ba98ee66f952838b8fcc1db61"
+        },
+        {
+          "column": "I",
+          "header": "event_date_basis",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "804359c270d00a891d070367419c7ba8fa27a3e2a66044ecb86439aad157cbf9"
+        },
+        {
+          "column": "J",
+          "header": "summary",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f77d1ef8eb4ba284ba21230b40eb326700e72af8b77820c1290dc49efa243efb"
+        },
+        {
+          "column": "K",
+          "header": "limitations",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae32c0cd5a4bc7dd882d26c34d1ed799eb1a66af6d77f1a23f1b61afcaaa782a"
+        },
+        {
+          "column": "L",
+          "header": "origin",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a23d646f6984ecb1a3c19a32dae2999e080473bd05502503e1c64d99e3cce85"
+        },
+        {
+          "column": "M",
+          "header": "review_state",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aae218461233cede1b1dd80185a4d65ad7b32693cf15868c67f8180488a48679"
+        },
+        {
+          "column": "N",
+          "header": "recorded_at",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96ac08ae26878d08d83c111ec19bc4fb5a91fb930be109f40bc5ab82cdf1542a"
+        },
+        {
+          "column": "O",
+          "header": "supersedes_update_id",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8cf34f5aa10d5ebd8ede0b64093dbfb01112622fdc0cb58c79cb5161230269b4"
+        },
+        {
+          "column": "P",
+          "header": "correction_reason",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5dbecb388fca309bf5ced358382c2ec6e5faaf78045e70aee93d03a93a94da12"
+        },
+        {
+          "column": "Q",
+          "header": "prior_revisions",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f07f56403a44fccc9e0f3635f1aa407c38ab4a56d6c410cc1979ec7c15d14c7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/news/newsroom/agibot-signs-agreements-with-macao-and-hengqin-a-au2n43",
+          "publisher": "AGIBOT",
+          "published": "2026-12-04",
+          "reviewed": "2026-12-11"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Required to publish the already-written weekly evidence without bypassing the one-milestone-per-record validation. Existing reviewed history remains unchanged. No publication time is invented; this dated source is historical backfill."
+  ],
+  "private_payload": {
+    "delivery": "Private local handoff for the authorized Codex native writer; retained outside Git",
+    "cells": 17,
+    "sha256": "a36a6bd3b60c844cfe0f77907dd21c2308346e7179997a5ec86415dfa842ba52"
+  }
+}
