@@ -83,7 +83,7 @@ function pairedView(m) {
 }
 function coverageView(m,atlas,identity) {
   const benchmarks=atlas.benchmarks.filter(b=>m.models.some(x=>x.cells.has(b.id)));
-  const rows=m.models.map(model=>`<tr><th scope="row"><a href="/benchmarks/models/${esc(model.id)}/">${esc(model.name)}</a><small>${model.checkpoints.length} checkpoints</small></th>${benchmarks.map(b=>{
+  const rows=m.models.map(model=>`<tr><th scope="row"><a href="#model-${esc(model.id)}">${esc(model.name)}</a><small>${model.checkpoints.length} checkpoints · <a href="/benchmarks/models/${esc(model.id)}/">Full passport</a></small></th>${benchmarks.map(b=>{
     const rs=model.cells.get(b.id);
     if(!rs)return '<td class="bex-empty"><span aria-label="No linked observation">—</span></td>';
     const gs=[...new Set(rs.map(r=>m.grades.get(r.id)??'NG'))].sort();
