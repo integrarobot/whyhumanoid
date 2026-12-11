@@ -6123,8 +6123,12 @@
     "detected_at": "2026-12-11T07:17:02.434Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-11T08:21:15.000Z",
+   "receipt": {
+    "pages_run": "48743138124",
+    "commit": "76a39e40117fa593ad0293951b880652fdee6a19",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",
@@ -7203,8 +7207,12 @@
     "detected_at": "2026-12-11T07:17:02.434Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-11T08:21:15.000Z",
+   "receipt": {
+    "pages_run": "48743138124",
+    "commit": "76a39e40117fa593ad0293951b880652fdee6a19",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "observation_added",
@@ -7299,8 +7307,12 @@
     "detected_at": "2026-12-11T07:17:02.434Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-11T08:21:15.000Z",
+   "receipt": {
+    "pages_run": "48743138124",
+    "commit": "76a39e40117fa593ad0293951b880652fdee6a19",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",
@@ -7405,8 +7417,12 @@
     "detected_at": "2026-12-11T07:17:02.434Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-11T08:21:15.000Z",
+   "receipt": {
+    "pages_run": "48743138124",
+    "commit": "76a39e40117fa593ad0293951b880652fdee6a19",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",
@@ -14293,8 +14309,12 @@
     "detected_at": "2026-12-11T07:17:02.434Z",
     "atlas_exported_at": "2026-12-07T06:31:05.291Z"
    },
-   "first_published_at": null,
-   "receipt": null,
+   "first_published_at": "2026-12-11T08:21:15.000Z",
+   "receipt": {
+    "pages_run": "48743138124",
+    "commit": "76a39e40117fa593ad0293951b880652fdee6a19",
+    "kind": "github_pages_publication"
+   },
    "changes": [
     {
      "kind": "benchmark_added",

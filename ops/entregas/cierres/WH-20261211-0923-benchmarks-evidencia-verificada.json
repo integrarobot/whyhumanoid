@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261211-0923-benchmarks-evidencia-verificada",
+  "tarea": "Publicar la ampliación verificable de Benchmarks conservando las vistas y observaciones anteriores.",
+  "origen": "Javier autorizó continuar la propuesta de Claude, verificar las fuentes y publicar las mejoras justificadas.",
+  "fecha": "2026-12-11T09:23:33+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Cuatro recursos y 543 observaciones añadidos: 35 recursos y 3.282 observaciones en total; 2.739 observaciones y sus direcciones anteriores conservadas.",
+    "31 fichas de modelos, comparación de condiciones, incertidumbre binomial acotada y mediciones físicas del G1; lo nuevo abre Benchmarks y las vistas anteriores siguen debajo."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Mejoras publicadas",
+      "url": "https://whyhumanoid.com/benchmarks/#evidence-expansion"
+    },
+    {
+      "etiqueta": "Fichas por modelo",
+      "url": "https://whyhumanoid.com/benchmarks/models/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/754"
+    }
+  ],
+  "despliegue": [
+    "PR754 fusionado en 76a39e40117fa593ad0293951b880652fdee6a19 tras CI48740307756 correcto; Pages48743138124 correcto.",
+    "Importación de producción 48735676656: cuatro recursos y 543 observaciones añadidos, ninguna fila anterior modificada ni eliminada; relectura completa correcta."
+  ],
+  "verificaciones": [
+    "Cinco JSON públicos y 34 artículos coinciden con el candidato, incluidas las 31 fichas. Ocho recorridos públicos de navegador pasan; Atlas MCP completo idéntico.",
+    "14.242 campos nuevos coinciden con el maestro; 74.945 campos de filas públicas anteriores se conservan. 722 pruebas de API y 44 pruebas de Benchmarks locales pasan; CI completo correcto."
+  ],
+  "pendientes": [
+    "La propuesta completa sigue abierta: auditoría integral de identidades y fuentes, cuerpos y arneses canónicos, y contrato específico de modelos en HTTP/MCP. El registro permanece propuesto.",
+    "El índice compuesto no alcanza su criterio de entrada: diez modelos con tres o más benchmarks frente al mínimo de quince, antes de exigir independencia y concordancia. No se han ejecutado ensayos físicos propios."
+  ],
+  "siguiente_accion": "Continuar la auditoría de las fuentes e identidades pendientes antes de ampliar agregaciones."
+}
