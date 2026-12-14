@@ -1358,7 +1358,7 @@ ${renderIntegratorsCategory(atlas, { ...integratorLinks(model), index: CATEGORIE
   return catPage(c, model, body, `${n.providers} humanoid integrators and service providers (${n.humanoid} humanoid-specific): roles, services, platforms, stated territory, named projects and the evidence and limitations behind each claim. Free.`, {
     title: 'Integrators: who delivers humanoid integration, software, training and support · Why Humanoid?',
     head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/integrators.css?v=${assetVersion('assets/integrators.css')}">\n<link rel="stylesheet" href="/assets/integrator-decision.css?v=${assetVersion('assets/integrator-decision.css')}">\n`,
-    tail: `\n<script src="/assets/integrators.js?v=${assetVersion('assets/integrators.js')}" defer></script>\n<script type="module" src="/assets/integrator-decision.js?v=${assetVersion('assets/integrator-decision.js')}"></script>`,
+    tail: `\n<script src="/assets/integrators.js?v=${assetVersion('assets/integrators.js')}" defer></script>\n<script type="module" src="/assets/integrator-decision.js?v=${assetVersion('assets/integrator-decision.js')}"></script>\n<script type="module" src="/assets/integrator-selection-ui.js?v=${assetVersion('assets/integrator-selection-ui.js')}"></script>`,
     wide: true,
   });
 }

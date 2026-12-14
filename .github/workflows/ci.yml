@@ -74,6 +74,8 @@ jobs:
         run: node --no-warnings tools/integrator-decision.mjs --check && node --no-warnings --test tools/test-integrator-decision.mjs
       - name: Integrator evidence review covers every provider and criterion, cites exact current excerpts, is not stale and has no scores
         run: node --no-warnings tools/integrator-assessments.mjs --check && node --no-warnings --test tools/test-integrator-assessments.mjs
+      - name: Supervised integrator selection rules and formerly reserved fictional regression cases
+        run: node --no-warnings --test tools/test-integrator-selection.mjs && node tools/verify-integrator-selection-reserved.mjs
       - name: Software tab accepted in its legacy A:F and enriched A:W forms; enrichment block validated by exact identity; snapshot current
         run: node --no-warnings tools/export-software.mjs --check && node --no-warnings --test tools/test-software.mjs
       - name: Evolution charts are the build of the public snapshots and the reviewed dates, values match their sources
@@ -164,6 +166,8 @@ jobs:
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Versioned locomotion policies (source hashes, independent ONNX vectors and real browser dynamics)
         run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs && node tools/verify-locomotion.mjs
+      - name: Supervised integrator selection and native Planner continuity (fictional local browser, existing CSP)
+        run: node --no-warnings tools/verify-integrator-selection.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
         run: node tools/verify-planner-physics.mjs --extended
       - name: Work scope, deployment applicability and intervention economics (fictional local browser flow, WH-PD3)
