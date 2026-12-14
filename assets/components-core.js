@@ -57,9 +57,16 @@
     material: { label: 'Material', plural: 'Materials', metrics: [],
       note: 'A material or material family is not a robot part. Its figures depend on grade, form (fibre, tow, laminate, moulded part or sheet), processing and test method, so they are never compared across products, and a listing does not establish use in a robot.' },
     thermal_material: { label: 'Thermal-interface material', plural: 'Thermal-interface materials', metrics: [],
-      note: 'A thermal-interface material moves heat between parts; it is not a structural material. Its figures depend on thickness, pressure and test method, and a listing does not establish qualification in a robot.' }
+      note: 'A thermal-interface material moves heat between parts; it is not a structural material. Its figures depend on thickness, pressure and test method, and a listing does not establish qualification in a robot.' },
+    connector: { label: 'Electrical connector', plural: 'Electrical connectors', metrics: [] },
+    strain_sensor: { label: 'Strain sensor', plural: 'Strain sensors', metrics: [],
+      note: 'Qualitative elongation sensing does not establish calibrated force or precision strain measurement.' },
+    temperature_sensor: { label: 'Temperature sensor', plural: 'Temperature sensors', metrics: [] },
+    heater: { label: 'Heater', plural: 'Heaters', metrics: [] },
+    industrial_gateway: { label: 'Industrial gateway', plural: 'Industrial gateways', metrics: [] },
+    fluid_component: { label: 'Fluid-handling component', plural: 'Fluid-handling components', metrics: [] }
   };
-  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'power_battery', 'material', 'thermal_material'];
+  var FAMILY_ORDER = ['tactile_sensor', 'tactile_hand', 'dexterous_hand', 'gripper', 'actuator', 'motor_drive', 'reducer', 'screw', 'bearing', 'encoder', 'force_torque_sensor', 'strain_sensor', 'temperature_sensor', 'vision_sensor', 'compute_module', 'motion_controller', 'industrial_gateway', 'power_battery', 'connector', 'fluid_component', 'material', 'thermal_material', 'heater'];
   var LEGACY_FAMILY = { 'Tactile sensor': 'tactile_sensor', 'Tactile robotic hand': 'tactile_hand' };
   var familyOf = function (r) {
     if (r && r.component_class && FAMILIES[r.component_class]) return r.component_class;
