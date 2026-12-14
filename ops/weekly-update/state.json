@@ -519,7 +519,7 @@
       "operations": 1,
       "cells": 2,
       "private_cells": 0,
-      "public_plan_sha256": "3d202d22d2c50f3a65db30bd5b10f63f72af63fc060494c701a6c5ef3702715e",
+      "public_plan_sha256": "ada1965054855d2345f47330a75313bda072332e087511eb2fbcfddcb500ad2b",
       "next": "After exact-head review, CI and merge, write only the two pending attributes through the native connector and complete full workbook readback. The previously written129cells/plans remain immutable; this is a separate additive follow-up. Claims retain their manufacturer/concept scope and do not establish measured runtime or operation."
     },
     {

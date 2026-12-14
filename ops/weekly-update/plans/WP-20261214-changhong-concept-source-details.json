@@ -65,7 +65,7 @@
         },
         {
           "column": "AB",
-          "header": "Battery / runtime",
+          "header": "Battery / charging",
           "expected_previous": "",
           "proposed": "Company-reported in-house semi-solid battery for the home-oriented concept. Capacity, rated-load runtime, charging and replacement protocols are not established."
         }
