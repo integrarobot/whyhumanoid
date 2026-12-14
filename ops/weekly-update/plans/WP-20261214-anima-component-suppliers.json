@@ -1,0 +1,3411 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-anima-component-suppliers",
+  "created_at": "2026-12-14T10:06:53.305Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T10:02:04.015Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:anima-component-suppliers",
+      "url": "https://anima-humanoides.es/asociados",
+      "title": "ÁNIMA component manufacturers",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Fabricantes de componentes",
+      "item_count": 23
+    }
+  ],
+  "items": [
+    {
+      "item_id": "csp-alterity",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 1,
+      "title": "Alterity supplier profile",
+      "link": "https://anima-humanoides.es/asociados/alterity",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "csp-bikone-dynamics",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 2,
+      "title": "Bikone Dynamics supplier profile",
+      "link": "https://anima-humanoides.es/asociados/bikone-dynamics",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "csp-bitron",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 3,
+      "title": "Bitron supplier profile",
+      "link": "https://anima-humanoides.es/asociados/bitron-industrie-espana-sau",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "csp-composites-martiartu",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 4,
+      "title": "Composites Martiartu supplier profile",
+      "link": "https://anima-humanoides.es/asociados/composites-martiartu",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "csp-cooryc",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 5,
+      "title": "COORYC supplier profile",
+      "link": "https://anima-humanoides.es/asociados/cooryc",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "csp-fagor-automation",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 6,
+      "title": "Fagor Automation supplier profile",
+      "link": "https://anima-humanoides.es/asociados/fagor-automation",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "csp-harting-iberia",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 7,
+      "title": "HARTING Iberia supplier profile",
+      "link": "https://anima-humanoides.es/asociados/harting-iberia-s-a-u",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "csp-idneo",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 8,
+      "title": "Idneo supplier profile",
+      "link": "https://anima-humanoides.es/asociados/idneo-technologies-sau",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "csp-iothing",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 9,
+      "title": "IOThing supplier profile",
+      "link": "https://anima-humanoides.es/asociados/iothing",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "csp-kistler",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 10,
+      "title": "Kistler supplier profile",
+      "link": "https://anima-humanoides.es/asociados/kistler",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "csp-lemar",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 11,
+      "title": "LEMAR supplier profile",
+      "link": "https://anima-humanoides.es/asociados/lemar",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "csp-linak",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 12,
+      "title": "LINAK supplier profile",
+      "link": "https://anima-humanoides.es/asociados/linak-actuadores-slu",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "csp-maflow-spain-automotive",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 13,
+      "title": "Maflow Spain Automotive supplier profile",
+      "link": "https://anima-humanoides.es/asociados/maflow-spain-automotive-sl",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "csp-mausa-3d",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 14,
+      "title": "MAUSA 3D supplier profile",
+      "link": "https://anima-humanoides.es/asociados/mausa-3d",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "csp-novanta",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 15,
+      "title": "Novanta supplier profile",
+      "link": "https://anima-humanoides.es/asociados/novanta-inc",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "csp-pulsar-hri",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 16,
+      "title": "Pulsar HRI supplier profile",
+      "link": "https://anima-humanoides.es/asociados/pulsar-hri",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "csp-rpk-group",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 17,
+      "title": "RPK Group supplier profile",
+      "link": "https://anima-humanoides.es/asociados/rpk-group",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "csp-schaeffler",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 18,
+      "title": "Schaeffler supplier profile",
+      "link": "https://anima-humanoides.es/asociados/schaeffler-iberia-slu",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing product passports: CMP-ACT-006, CMP-RED-006"
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "csp-schunk-intec",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 19,
+      "title": "SCHUNK Intec supplier profile",
+      "link": "https://anima-humanoides.es/asociados/schunk-intec-s-l-u",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing product passports: CMP-HND-007"
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "csp-smc",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 20,
+      "title": "SMC supplier profile",
+      "link": "https://anima-humanoides.es/asociados/smc",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "csp-synapticon",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 21,
+      "title": "Synapticon supplier profile",
+      "link": "https://anima-humanoides.es/asociados/synapticon",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "csp-thinex-rotimpres",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 22,
+      "title": "Thinex Rotimpres supplier profile",
+      "link": "https://anima-humanoides.es/asociados/thinex-rotimpres",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "csp-umec",
+      "edition_id": "source:undated:anima-component-suppliers",
+      "order": 23,
+      "title": "UMEC supplier profile",
+      "link": "https://anima-humanoides.es/asociados/umec-sl",
+      "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No supplier profile in the current Components catalogue"
+      },
+      "ops": [
+        "op-023"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "csp-alterity",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 2,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "6c7d8aed5223f07447cf21056b440d37d65a4d9675ef6a7ad9db17c45903a1b3"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "4bc430b893955e263d40a0b0591a8418802f99eee3dfe1265a87ac9efc4b3a09"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9b426f8ff29627ef42707c5c3494f0e0ebac68eb0210f4939c835087d01caf01"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7c9618710908c45dbab5e42882fc45daad5103fc44042875d77ec6ccfefb35ff"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f0e111475d03715389ce9b86e5985cfd6bcbe30501149fdbc698bcfd8bfcca01"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e7c571ae554007fb8fd14d1cebe64aa29f2e54015bd9e2e41ccc58bc794a529"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2cd1fcba3d437af524b34c870a77a191b0f39ba47d2e7d55e016d404bf18df2"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7fb7a9b57dd6a60c372602cbf3c982a6f6fe1ac447ec7ff16059a9f4f06e5b3e"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26e13e35c7af096e3b335f6a42300dffc2b9a0a9907d8084e11aae8551a39bc2"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f500f0590b7aa2b90748a039addb3b8aac70b17c4015a5bb30aa60df5baefc8a"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4099cf2cf1dc299ad55552477ec16a26678524a33c58faa65eb97747ed849842"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0588ec6a458e160a80754741135372889ed2c654042e7001d2628dcbad95fee6"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6213aa7092779c95cd359dac568c65ae74c3f88a62ebd9b323f2c6935811954"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7b2d921fdbe3562eb40dd662187ea618867f0d3ab68cef608f750aaacd9218e7"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "14f910a3c03e398d6689e8a6f70779967fab931f721787b63fa96ac3bcf2fc29"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/alterity",
+          "publisher": "ÁNIMA: ALTERITY",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://alterity.energy/",
+          "publisher": "Alterity official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "csp-bikone-dynamics",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 3,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "5d67f337e2b455afd332a98b553221ea0de0889adcf6dca2a139e66016a6fe7f"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "be41f3e3651ce1bd9095f0b161c389818f6b79d3b636c5bbb07d4f2f01754164"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3404b0c86b751dcabbfec5565c4996b00d2680362990f03c921248a366b1f883"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea44b55b3cca379ec6ec225d63f449999d2e8d2bbea726625c3ba99454acf416"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36527191266625788d9be430d761fec8d380b37dbf3ec4a5f894451e3022562f"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aaa54b92a42a0f416f8f84e60e05525b3880b207e442ddaf8d34f5eeb43025e1"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fba6f8b6995b07290ce6de255b281537c38e80f794335ad5b3c90bc4f474d012"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd551b902fc41b90798ad32f0a7379a9dffcf280426ea9a0f0d1fe050b156b69"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "097b239aea0ed373fcd28ba9cba5cd705afefdb361cdd4fb506d0b5e7473494b"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00eeeea2760aba56e452a5d57d880eec3685c94af6a513f09941884d78c4498f"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "423bdf03b3b37ce0c3d5986408365cefc1e848d814d90650b68bc937cbaa693f"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3de996e524fe9f624d42992f5518e80575e590ddc14a13feda65bdb61c12fc87"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a5e02d144c28fb89f72f0de2e35febe4835b5041612d8846f080648c86a4dd1"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c1c87df3d3fa675a73254f474d1ab533e8dd69725ef75b13615ac144f9b2f05"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cbfcbc779bc0c03f624ac1fd7e9587370df3d1e100f566040f8e3ab8c6b2a220"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/bikone-dynamics",
+          "publisher": "ÁNIMA: BIKONE DYNAMICS",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.bikone.com/",
+          "publisher": "Bikone Dynamics official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "csp-bitron",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 4,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "fb24ff35520d506a8925aaa939e173731db516606b07f69cc8431c0f08536ef5"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "27c403d681cdc91a4b11b0218e016afe51b88040d7e449b63ab8f20511f47429"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aef0578adeb48ed4737ce7d89ba1e6480c3ec6272b3464ff0d4987a255972969"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39ce1ecc61579cec4f1c65f1c698621a441cc1dce31b8661ebd3a80d29b4f51b"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5e0fae8454f905c69f4e5d0ee698d146c6db06aa6448171e5c45192be461ae4"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "33c84fd690af7473f630813a94a7a939406841ae1d323fc1a58542bcce4aa1c3"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b65883e62d81ffa527b4ab58017d625b2dd34022dc84a49ad6377a96b64bfb5b"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e146ddab06d17af8953ef3b61da08b8b86e2767ab710aa39daeb42f7cecf18a"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da8f9b26c4c61b194e15d3ee20b04bac46a549e43bce0be7324b118713987279"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "421dffe679ceb5a163aaf5bdf5fbe1581e50d453fc051322c96a70c29b033f9c"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc8a926e11bacb73e330fa5581ab607dcc0654e474514bea619b59f68a8fa3b4"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed22ba64eb8bc0c7054245d0a2f1b1b9d20650abd5e5c1e439c8812ea40e8e88"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9ff92aad8b2fca0e3e6e29021aeda00e48d23b56e89ff9584a65cf4b38aa95bd"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d94a9db8eafb196bf02cbec5b12d38c77db6b519246f6c27b9d91fbdb810649"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "055ac53e97a7341c46bda44972f99719872b7bd7b825bc6f24ac9fb5674259e9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/bitron-industrie-espana-sau",
+          "publisher": "ÁNIMA: BITRON",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.bitron.com/en",
+          "publisher": "Bitron official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "csp-composites-martiartu",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 5,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "7c087bcfc38d5166ce0897c116fec69214420ba93ef7261d1fdd5051e80b67b9"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "74f8b9522e9aa838268fd750a6fdfa1ff4f1f3741022d79b1427b9cbac6cba66"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f64005bee1e5dd45cb034edfcc2072a630352ba6659d5a3f3a7c93566f91ff9e"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5977149850f941428fdfb7aef2dd2e969f35480f80535bf0efec9cafa0ba688"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1bedd008c31f1d2cbc92207d13abb57213789e587b64db141759cf6e04d5d6d"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0511d19ce060cd913e0201f4a7e944a804f2cdf09cd4cea4feb0103b3b38b4bf"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dcdb3659194ef391b4fcc4e50de4767ea66e003bb970f8bcf550aaf6e55ca4a9"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3c500f498a2e13c8ecc36077bd5de6ae2bd0bd932dc8156e5b5a62d9a3048edc"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "160a1b342aa4cbaa7b9c04933bc11b3c022a9745b29b227e032d34de3fa1d07d"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6babe1c7bcb04f472225e891fbbc2779c44ad49ab31fadd04fcab06867bb4998"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8f1c0188e652293e05bfb8ac62d8623d8d85f34141663752c14f469157422eca"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc8848a407fd13472fa550e8322850a4643e7de9991d0d4b0c8d7b515890af4c"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d5227d8650ffdc8327f5ad583361e88885b29fea162214724bbfba04b72ac1b5"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12a763a5c3590e8d5fcfda7282c5132dc452c8268125df24253870206fa679d9"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be2506749322abdc2a8411313a46b0c71a95c10f9dd1ab41a997022ef7b648a1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/composites-martiartu",
+          "publisher": "ÁNIMA: COMPOSITES MARTIARTU",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.compositesmartiartu.net/home/",
+          "publisher": "Composites Martiartu official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "csp-cooryc",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 6,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "dbff22fdc6b71e6c19e0a714514bbb199bc9b38a644a4ce081c758244845a5cc"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "beb92fec15bfc2c0dcc6c33719bd5285c11f4f0ad4773da1a6cc6be6f914967a"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fd9e32ac9442d04ab3e4969b3c51af5eee84e3b34e52b4b8277c00f37fff849"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "500f2830637110a37643d073f991596d29012a079a7d16fb3f4de12d6adf16f0"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18020b46b4700c8ca59c5d245253d43f8a432f9f7f2c7808b97eb375bbc70bbf"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b562a69f1742c4f8441fc1167e8e38322ec36fa274e4d3b73c1462833113fd1"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae29adb9c9778d4edfcb01358c2e5a17cd0949ab8db1639996dd979a32636c1e"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f5ffeb7f4f638428ad91761cf2d960349ec0a430f72547c9a8bede0c4b072f3"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98bc3e8fab44a3f48791c12721e9519062ffd26a5c75ae34eba4a1c390aee0cd"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d83c48fbffc0f80c5f333f20ea5ea20d34d09d7617cdfb176bc78a19f11b1984"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dcfc1db7d678ebf686472a9725913d0533b80395affef47ae75e37ec42a4fc48"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d64d260d2037686776dd38673961956dcd09321af3dd4c414fb971c658094190"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3550fa03c7513fe2b93c509436295b50a39b48987cc3cf729fc3ab65ead6af1d"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8cb8b178351f614bcd31252b50c35f3d4c91b6011de91eb3e3b954e7dfe687c"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3e93dfd7ecca501c7de7893bf68b8a16fec1e77d7ff6fd81fda4d4dee20101f0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/cooryc",
+          "publisher": "ÁNIMA: COORYC",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://cooryc.com/",
+          "publisher": "COORYC official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "csp-fagor-automation",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 7,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "0f478376259640a28a08469dc629bbbcb13db0cd99d770fb3e75d2f121a8aa79"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "e2f3c8a8984f712a549d4a4eac3c5cf628ac85a9cc13ed0ae30e3b64687d45d2"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8f2711a23efad424870b1e6fae376696a6a2356c6b8267cf673ce38398d32c2"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb713b5a9372b6d1a1ad2d2429ef1bdcc1cec3aceb6dc6dcad4d6f3bd6ce3131"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0ea76e7a18c53b67e7593f5c3b6d8c9fa8ef3f9d1bdc626c3aa1ecc29c8b4a57"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab12fc3f9287024a725968df97d6b9de5967157e00b7cfbfb7c9c36cddd0164e"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00932904d16a5bb136349dce536c8a056f6d7363e18bb0a059de9dda4c80f51f"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ee235ecf79749b999a29408f9d79c134d5d6c75f0cf07cd1dbd389477af875b"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bc5965980ee5834cb8c1b9aad6c6c680dfab0c6f4a2fa6c7705bc077cab49f65"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d8e0a101421701182df90c881042c528cab639de60bcb47a4381ccf135e6267"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70cb0ee4d30e5fa03477666fe9178f925882576983d8ed64d00aee705e79f266"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5698b118d8b71297ec74ef25deea552f069d2c84b2a15f30f18a2dc1520a94c8"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6242cc5b24c1f4fdfd0c4e710961991d76d144e505c27d7f7e433015e33fa224"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7201c574da7cb14acb84fa219d8f4cc6be150b78bc3d503b2744e802275a824b"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8ae448f062c318e115cdeffa6dc6ef31f569db32c3a6c5dd1b32551f3e39c6f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/fagor-automation",
+          "publisher": "ÁNIMA: FAGOR AUTOMATION",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://fagorautomation.com/en/",
+          "publisher": "Fagor Automation official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "csp-harting-iberia",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 8,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "91256160e5023fc696b14c9e0786f8cc604182a826a3664befb78eca2f88c133"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "7634b168b74107bb6e3a9b80be5af807d67880278c406b0b7b48e680f77e65da"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "005979a87765da5a0b53cae1db17c26670fd9f53be84d56a5567b540c4301be7"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7f7fec5192203fe8386cd2e2fcd00abdb7660e53ed7982f0aa961c12397907b1"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "340eebe65726b34b5d86abef10f40f600ed51f94a88551cb09ada1d07e9b81d5"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a325d4a9db4a3312f92f723dc98e86b16db1673fb92ca9fce9e80415a41c7d1"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "189bcf41df9b5c2b6f014d16adf9316a8a412fab58bffcdb630504aea3ea9ff7"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f54aa9c03c7516d32386ccb5b82ec7fbabe5a68439159cc682607aa1875bc6c"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "990bca1bdebdd73c35546540683e764aa0a56d53fdbcd322cd3e74b6606ef9b4"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bfd977362dacf933af0862402a95298343492f2d0b5f31d02b85ce174845694d"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f31e77d65f51b9ed5f7263ca9f36e72bf47c3ba0afbf783f9de88e649b5c2b4b"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d113070c349298f55e668dfa402f39d536de286b7e540a851bfcfacacd9d3dc1"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd00278e27cf895f4d8125de561fef19669b0374b8fdfc5b259ea0522198bae9"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9ade878a8e2e58ac8ee9a6aa4344a78929904c2098410a3753a064ab7ab76dd9"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "58e03046a21950134982b2550a3b543e0ec454a577874bba3f822839fc00c520"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/harting-iberia-s-a-u",
+          "publisher": "ÁNIMA: HARTING IBERIA",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.harting.com/es-ES",
+          "publisher": "HARTING Iberia official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "csp-idneo",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 9,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "f8b118ba00b4407967a4cd65baa435fa3180b1f5867d191db6ce236eaf444739"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "02c1754bd09e652c867dae4f27e39200f21ff71b66b6e1a58c573f795c1c693f"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5964b1b95df3682b6e353385c3320627e1773af05a2948f01388902f8b45032"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5043fa9574000b569e04ab5012acd0eb6723f1c218b5bb5132afd2b8c01e2737"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70d8a40d1520b8e22219ffea137502e61e94087da5b8cf75abfd18cc0f79dfbb"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42b2c43515c79282a4f1adce3e82e8317ab421d1c01b52568ea9726c429755d6"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2394de1a58282720ffe28f3ec1955b5ea6c0bf5a21e4504fc4a4e40a4bb9cc34"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ec6c133decf1bdcb2d4a3795abddc1dfaf274aa91ceb084bed5b735286489521"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "976f94982daabfbf1e7ec71d10a99d9587877f03c0e84be446aa14aec785fcd9"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c432e8384ab5ddee53172e2b63342c6142addf840a0f16cc25027645ff20ec24"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e9bc6f6aff3050a5bb788ee7855b8ce4f31691470021fe5259f06d39e2aea31"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f0c1ffb688b0bb3a8648a14d44e8fbf1ee5b4a2255f80d3acffd96591bd557a1"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9cacdfec9e203043bcb38e65d900d9e3cce43b7df9b9063c071d6f165d621583"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c4db3cb7b1a126a48ca081132ec54fc0ac619743406e664558a19e3bd8e9a6a8"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0371069b299efdeb26eefef9f8d792cbe655e34910de8f7db6df477c9cb196ab"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/idneo-technologies-sau",
+          "publisher": "ÁNIMA: IDNEO",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.idneo.com/",
+          "publisher": "Idneo official company and business lines",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "csp-iothing",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 10,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "768294a9e80147a64288c6a22c6a43cda983393a058e233866a50505beb93a99"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "4e94250415567e4441ddf14ad98b6a2e473375faf6775daf8399ddef1c815df7"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "57ecf9436e9d4028b765c2b1deb39ce9c185ed61d01bc03491b3e4c2186ff14b"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e53fb9b3754db12d73dca999461cab509520d3ef340f047b8527b624729def74"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96e0e99b3cbb2b03a0f6c959afbf1c42f813f67c070f20d59d997a470a838e44"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1fec9268187b08b7fc4528a30878e1bdb15298319315308e87afa44979b38d0"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5cb3562b202524b4bf311413515ba436c597e926116d3c0b2ea54162e4b2be63"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06dcc6e23f4d0b44545521e94f706de44b824af154954bb5254235ff21fade3c"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0559393fd34a4fb1ca69350e53e06f17001b84ebefb016d504c6c5cb534c8e76"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6f6fa7fcd8c9194f7d2d7cb32451e7d3027207a4b7386b8fa6c79cab7162510"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7df59f1b2564d4d9cad36dec40a06961be1c6f5a0ddf39651f1d73a16d8bfb97"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "374347d74481f2c177acb2f06603e35b0e7e119153aef101a1b2a906e4bcc0d1"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62c852bb458acc1ad9f4d07aa059b182ba0e7f3d0ddb3545f05da2df6ae65904"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d2deba39f1d321e703ac0a841ee5206b234caee520ef7d50572e588417d730b"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "630e0c11b61033d502485218fe233802f474ed816b500e2e60ede86cfa5b785c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/iothing",
+          "publisher": "ÁNIMA: IOTHING",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://iothing.es/",
+          "publisher": "IOThing official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "csp-kistler",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 11,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "8f353f08bf4262a45661422a61a861e4e75e4e4312941c53a50f0d32c892e03b"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "ac6103b3c7e7eddec315ebd37fc137436ac7f550a1f078b02ca64faa9b42bdcb"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d40462b6e90128fc43c082c1bcdd30e2e7256a8d1844ba78d86337adf09b5bf1"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b8f65d93c996a590bc6776e7324778654cd2f8ecf78abe67a8316cc19fa30a3"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7d9ee6dd84af4c898e8b0abb44176280677b0dd039acfbfc5756b2a102bda74e"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "13eba7adaeb9a6a2e465d1d6a9c59ea249bb9e5a2bce03662d613c6e8d083567"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6442868915fb8a883d31f2f81461484f2d3ef1ce7e70295550b59dad46f2062"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a195e5b85acea01392ad3a5bc5aa70c8d3501258670bcdd9ae64d915938e671"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a267b1baec2f900df98c1f0ee42a696172de48de46a412d49da9c8bc238972d"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "276de1c70147105c7bebb50bb80ab82d03956dcde91aea4c6951d63ab41aeaef"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "410191781c6ac47272249d0d514e3ce11a46e4bf6665f4479cd4886aa4185da6"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e37e5ff83db35b1a3e45b5480046601dea693c9b1c52e8cd094cdaeb16a82ad"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ee0b494578dcb67122ad2867aa8a02aa8d7ccbe6a84ef5f90e33721e8696999"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a2ae47bea925916d639be3da39af4154a61b2adc01c5977a6b4fa71f93c32de7"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "08ef5aeda3f4e80a87d91132b8a9ca94fe27919a123f55d41cf51e3eda74b6e0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/kistler",
+          "publisher": "ÁNIMA: KISTLER",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.kistler.com/ES/es/",
+          "publisher": "Kistler official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "csp-lemar",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 12,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "ef6e1a8ca665da037465e042023a9cca46d6dd32c3ecdaa7b819d3c3ae3a10f3"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "a582ac146407ee4da8b15326ff138a80c0bd6c431c52a757461f06f8c700d002"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1d958ff268a25d5dfbfc627768d8c0ad38b490616ce6e1bd8122f70b3beb26f"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a360bd9e1be26f2b3802127484ce134da048156bcfd1e1ad3ca1d72e5c2b4fa"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "64f003a48daeb10d302b36f6105ab8fd7b4a8fec9d089bac077936c993d48a1d"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "597c7cc0f00290b3e3fd6cf19324a923a3612c5d086ffde0a3d581486ce79d9b"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68dabf6988e13141fd9e4c85aee58b7180a72e0045ca577775d8729decd2adfa"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c058c777daeb2c56f431e665f8aef43edf46e17e838a32ca3be854803ba451bd"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c6812903124687812582c55f7e434bd173d8946c75b7e75fb5471051399efb1"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "99164a8d9e5e7ecdf71fb97e1fec0da1bbfd4475f48e5564957d3ad056ae3357"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b7e253bc1d6d6b949570ca695727f43ef785d813e9faec589e1111347ae55c68"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5df436b996fdbd100d9cbeb9b9b89f3dfa5d8cff4ee513e982d88c8402a423a2"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6a3959d15d50eeacdeffd5e74cea7209998377f4025081efb0dabfdd66c14aa1"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "837b21b29307e4a539ab5d3ab166257ec459ea9b3ccdd7a16df67562c1dea9db"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e5f934b0f425cf3beafd5a0a1e98ddce9c6e2d42e0d5650a5e45cb03140024a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/lemar",
+          "publisher": "ÁNIMA: LEMAR",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://lemarleben.com/",
+          "publisher": "LEMAR official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "csp-linak",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 13,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "d722071620f02a146b3b49adc065e0701b94c72a60c434778d6469040ab15d30"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "a3b415d2813bfbb5d1d419e21f5d7b1207b457732609d417e57a53e49697e640"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "041d7ede2b868246b35a22761494b1555124667b227d5fabec18015849323f04"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1ee20cdb148afe510d66f55e778293956b95109640bcab15fc83b074e95c101"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50e5dc5ae3f14b546b270cfcc4f2920bbc3f61cf4666b3efae4b1464fa88d218"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "52a02ae6c905352f238c54ad28d6460dc5b41fa273fd38807d6ec83e1c5e29e1"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca98504520129e93ab4a3a9d9206823e372f7d4eb5fa20dafad62165229fc6a7"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c82937943203a8c49451e652713e469aadc8cdff6631a8e69a7ee98aaf49e362"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "299f0af64095efce7e1885b228adf7058075e62296d907506a59c8bef6175a55"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dd61b8523204a114f59b9ebf5f819fcdc90a2e1c750bf6e3fafea9f02aefde9f"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0bc75550d2b5fe8565b5a0404cb289ab87d23cf6a032b5d0a77e3274fa7877e"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07ae4c87a80666cdcdd84bbf60f6925cb82e1d3f25fa33328f562fc176ec0427"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c42f2dc14dd997c5f8a126c63a27aa65a69df7a14db5796893b76482545a53db"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f591572434dda4fb8e7368f4a7c4989c53a47ccb293c26da775b05095d676caf"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a14a75e3c7d8d553ea643e6995435f1a40668672d684e0021222f7da22f18ac"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/linak-actuadores-slu",
+          "publisher": "ÁNIMA: LINAK",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.linak.es/",
+          "publisher": "LINAK official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "csp-maflow-spain-automotive",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 14,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "f0eb6ffd3b1d582ace8fa002f65a3137b90322d1605a2c2420d7e695503ebe1d"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "1b9cc529c22f89d77e6caf0d2416652d358a03fcfe43a8fe62157175330bf12e"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a8a17a768b2e14210b1fef87b96135e626a64ca5d43ea2fa0cc64318152a0091"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a7be02192898bd8f43e11ba6394497811c9ccfc26fa45ed7621c57127de4fb5"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b48e58cff323675250f2c0c87bba6e061d1a85489221946f0e833766bb6739c7"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b10f424dea83141e078eb607853a62350b9a5d5793dfded39fbdaa172e7a265"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "acf245706af93ac1d7e3fc39b2db2ac9f9874b9b643ac115d10221c54c94a458"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bcd6e8c86302e3623142e8bd5aaf66ac8cd2d18d6bb5334fd0452296433d7d41"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d33c7b88b90167c0c13b5bd0458ffccaaf1e5402a9656bff7c75e7a3b2643e74"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3ad551d7497101637563851c7536976968adda5732ce2ca43a11345c5ef17002"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3eb6b3b6404b42e478161654e73850bd42a5da40e363e269df99657056f0b08"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e063f994d318ba0480ee0f4468c257d437a9ac172737254452e9e7053f4f51f"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "24f74ba3ce9649c9cda39dfbf08da3f06acf2f32cbec82ba249b78538f274068"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bd783593146a2026d6955eefa0ec570e58886a2d453d6d6e4729b7b786a26143"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb5815838049ce8bec04684366c3835afac3efb39bb0a86db9895c728e90b685"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/maflow-spain-automotive-sl",
+          "publisher": "ÁNIMA: MAFLOW SPAIN AUTOMOTIVE",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://maflow.es/",
+          "publisher": "Maflow Spain Automotive official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "csp-mausa-3d",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 15,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "04a33efc1cb74ab12c87358a3dc9b0327afd909b772a71794dfe1687ba4490c6"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "70c127711decf4a0512457507fe4d60b59f8f1e117ccdddf3d29122c448dfa0c"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f9ade8661513bcac427d5338e016ce1c80c1a1692b1649dc845fc8b9d83c5f7"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5bafda539c9545535d48367db16ab267f0b2ddcd7b50f79b7a0722601bb2a35"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "baa4d0b6cd429740e26e237e2f2a394fb87fcf3e805cb9486a1f9e218b16db5a"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8e53b23e1af51cdf461075fefd91434bac8ffedf852cdf3422f1bfc7443d78f"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d26d31762c2b111455d89a8b0548765f4a900be5b39d33800701d71e7c6b3a56"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "842b860809b06b9165dc52fbde8ece02cee000f82a744bdf50c06f0c1574ed95"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f04e59fda5a5230a4142f078e0829bba701892399b637daf28026653dc4f3934"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bda46352713d3967284f4bbd3fcfd47502cd86afaf5f3618b55268ea1bd1907d"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "260f84e661074d37f30cfffc7431b9d31ca32c47dbfea900eabf4cdeaf8620c0"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "397e90516c4d898cfec93cc9a326df0970a28f482e9366bd4d85cc5c1bae9eba"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e8a33443b6affecf8760ed87a4bfe2aa582ad4fb856d3512f872387f5b8c3ac"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1976976ad11acfc36f9eb973a5ecb191350a4bf7a440155deef12c01d4474144"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "82f74702aa685f023e8ea943519d81dc6016ddf2fa5ea81b1ae403ad5aba0741"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/mausa-3d",
+          "publisher": "ÁNIMA: MAUSA 3D",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.mausa3d.com/",
+          "publisher": "MAUSA 3D official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "csp-novanta",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 16,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "0f909319df1cb6b4433161130df5bee054756a990dd8ac8a94b02a1243115fce"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "45a59d4681fcf9deea211a2e0bdb944956549d6680d50f528ac6d4480f2414e5"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0bbebc918af4a57470ed5f9a8660f12ef112d2b7d50ee7bbed426056e32f848b"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffe3069d8855c015126af91fedcd73071a9ffcc532d96051d499bcaa027ce2ae"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be7104ca71a75d61bd715f3139401a73f48fb0c864b89b0dbcb0c7003eb11321"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a6dd1ae8fc2585810234321c6472cd5174a2996d126709cf080ae9fe9e65646"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39bf0ee77783cba22e8af7f505221352342181c8fcd73cb184a2e6e33c069949"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a48fa735968691911b99e79f6d53e0ed178d7d1a278d8aa758c9210bcbc3a477"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bebd53a664c906acf8effcea7e2e46360c104acb3759dce1b67aa642b939e31e"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "32c87e0c429819216231c1d1594a3ba7b2fc265c5f3ed2444953823258b67fe6"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fa5b2f04dd3be606a52b2b4b179a00677f0bbdbc1080a9b2b854910d7567b5f3"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1373cd49e3717abb0f282c6dcfe3af0cfb2b3efb2c86526c065d698ee19c6f0"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "699a4291be1b15aa3f90a03ada09187c88281d054b5dcfcc8f0c359f9ad37152"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30661411c8703454246d282cb3dc37fa46a19588974ecdad2715254820ac3609"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "46f89b2ad97d4a68710d2200e79298090b826edb2e6b958d2ad5392467fa5e54"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/novanta-inc",
+          "publisher": "ÁNIMA: NOVANTA",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://novanta.com/robotics-automation/",
+          "publisher": "Novanta official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "csp-pulsar-hri",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 17,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "c7bd725dbef222a14facba4a4653608790a832a357a199cabfd3e0c962858c96"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "c4dd03db9ab5bb6da4de95d50892f2d150460754dc593707dfeb0eba15f41fe3"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "108e15d12fd86ec9002913ad270e549893065bb190730c68e71b104c609604df"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "455c8dba8599548aaab9fd3ff270a517281168b7b78fde2a248451065ee80122"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e29bc5c74849fc392500fa3c53ce4980c9a22c0a56e1cb83a0660001e932118"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5fbe22f380acbca207c99f06866943f838b72f8f71f2415d94de6da615aedc2"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "973f657a7e60dbae8875e255fb73e37640e2236190c7ccf8a611173fe8da8ec7"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f102e0fbd2e9f4b29496fd561b486d23bab57574f8aa909ba6a10d36aca25e6d"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8b982def3e7a1b14c3ffe830fa159d510966bc59de25c5b7deb58be04edd3524"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b58d9ab5d08412d8220599959462a3da57e8ae09462f6b3f0e38f978bb47478"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba59506019ec4972523d6c62b51145677a16d6fe852d85018c9296841c52a83e"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "404a9fdb53c954a8fd62648745280890c6460d8f801daa366ce9fb840621a79a"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f72dcf2e452f2ccf606e52b48a79c17a7ac180a9aae640690d23967b457f5515"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5941cc3635a15f32207699a10b5482113ac62f0697669c60371326f60fb1ec6b"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1de18fac0f581b9a6c6e7ca9b0ffd07ba04c8132aa4917dc42b7980f4005975"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/pulsar-hri",
+          "publisher": "ÁNIMA: PULSAR HRI",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://pulsarhri.com/",
+          "publisher": "Pulsar HRI official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "csp-rpk-group",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 18,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "b86a19cdc47e38b537229f80b5326d6cd93fc6add278f9936bbbaa1e832a7a33"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "de5fbf61ddad9ae3dd1bfeca83d0fd14fe07be133028fb5c3d806851b95de72a"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "baaa942fce39c8fec998a113d9f1b012841885d4012400b51b8aafc1a759f19a"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "776503e8f77d72c4a5467c58a956a70541800a9d13b7422b1945f300201aa852"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23f195c25ee70426bc73a4a866d5a6fe6df6c2b59a3f6c869017229d482967cf"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96ea074cfd29a86e6eace264372ef8edf9fc2fc14e0abc2d99809fd5648f370d"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80a1a066c3a26c375dd20bfd8e2c3f6f0401dbdfa101ed788330ec8cc45de661"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb588344ba32ef4a437f8734c7df2ed49da50c38e08137c9b9121657d4185ff0"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e74ca2c2c1ee52842e60bfd3d76ab5b3757f78953b31fe02d70f260d8aef1c9"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b428596fbb24c4cc60a7e556d0071f2f7be0be491fb086bc908f6607b35a90e1"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e184504a5872a86a741db5eed89c0810967465f4c9cf3d1e8ecca74457fef561"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fe055eab26687d14243d65611664f1417d20431f3f243978c601d080a9ccc509"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "66e6a1e98b9d7adc23e5c8dde9cd75ef257d788fc47a92f9a1327b05cdde9e5c"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7273420af5e6c7248a8983d157eb42875d392018d3a0cb88c31fd55bc1924062"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fe87025450c718213c77b73667030769f9f0aa0ff00d8f0616eb5e88a07e52cd"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/rpk-group",
+          "publisher": "ÁNIMA: RPK GROUP",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://rpk-global.com/",
+          "publisher": "RPK Group official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "csp-schaeffler",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 19,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "ab281c328013cc09cc15d913309c23f02a5a6829c5b93746fbae4ea538e9511e"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "ec1e8c7b780bcb19b651cd88eacee98ae0261516147a3b3838800fd3936c58ce"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70bb0cb5758e6461fc09078cb50a590daba0dfe89ba00efb2c428a4c5b74df92"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9558c38d63ae2246df543209c8d073cd869d274e49bca102991db1450ef52694"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0e466366a52cf79ccf7f10bc46e77b626193122156285047d74747297c7c3375"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d9e24778d5378b5981b9fa281bff173977481a6d56ccbbea7f58a650900355d4"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4337d44cd5772ce0a3b0fec960f6b535044c7a53f6b845fba14ac7fc8e385352"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "15624001da9516820ca0fa4e777413bad760039c651411c8e79ccb75d0da7c22"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e3cba5c0a47b536b730b2e6033b3271cf0c1f962d1b075e05f4797a20823820b"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91677ca24fe0a4ea649a3303f87a05925c992efa26c98f70d543804549bd6850"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c0674ab8610b1839446131911de77305f6e2955ecb9733b8ebc5fd8de6b80b5"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "57868cadc4d2159ca05693465fe77c16b090853998ec85eb5a8a635f1f971522"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf509fbe7740f148f908d2bcb3335b0df90021e91f77a07cfd990f8a75e44f45"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21382e318651637672f1f993b2e86f102183140dd5694b7da8870c8a6e46b1b7"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68772ca7d127ef4c8eb7fecc909a9cd1899e3a679fd6ba9ab5d4f71e12c7f57b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/schaeffler-iberia-slu",
+          "publisher": "ÁNIMA: SCHAEFFLER",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+          "publisher": "Schaeffler official capabilities",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "csp-schunk-intec",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 20,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "f577941eb994c32d070d31403a53a0c2540f1f477fb55d151a8bbdf67a681e1d"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "5d3833aae7971f755e61aec1c7f2ca98cb5c472112909b96ea9f393a65a660d3"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "836534ceb04ad0794140f39746b9204fd67d039fad7851c1450ac76a91376692"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8adb82b852409e3e8bbc00e2cb9736bef71ec61f837ef469ed7ce759db39d08f"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a8998ed232dd8e057d5613e3188f2dd816ffbef0519054afe5c76cfb1e07841"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e0cf49c757ee9f3f7c79224f178f553acf543d98bfecbb874ad7c2bfbd8d19a"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3a537339db5d623f90a509fd0cd4623378ffa279cc2f59b05548b08dbd44957"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffbd0a1ab86fecfedefd83f218d45c98f5d90723e412b7241a3316c6c01894aa"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b39470a6a60b7a451205ccaae5deb274920020c2b1215a313dd2dce54752a179"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7bbdd0174b8787364c32c81e38432d9ccf2086ebe2c38c6360c13d54acb21226"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c1ddb797a79b8bb726b02555f3def58707926352438e918eb81b66f7838b1a9"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f953a6d415e84ecf4240221939d37c6f90209c5cbb91e1e8e09635dee4aef36e"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a038ef67ecc73af887c5d9ca2edf5efcd21ba8f75be00d8ea42a7c59208224c6"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d68e37d52be39f4d5fd164c0261bdf5f3137eaa58ba42a5cdf4d5be6856fe2ac"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e5401e565cf5a3415cfd9dcd17c8e1b79d734c162898aadaac9c9d4feca8e62"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/schunk-intec-s-l-u",
+          "publisher": "ÁNIMA: SCHUNK INTEC",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://schunk.com/es/es",
+          "publisher": "SCHUNK Intec official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "csp-smc",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 21,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "89469af65e5b6509d89375d71b5c06574c42b2cf4dfdcb1edf29a5b8b37df809"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "bc75311be1c583989562b8e7c058c7750edd6e08357639ddc84266df3002a745"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f16470a5c6e0ffc868d42f153b3881b05335f9ff1ae299509f37ead19f1be3c"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "03434abb647350bdfa73fee389abe93adc575472c2dbecb665399974b41ce873"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "de8002134ccdfb183e51ab6776bd11c37d17c51c933fea878d7a9b42d12287bc"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f04fba097e2dea70ab345d39c5a2700bce3d625b94574bf9df6821c3e0aa455"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c50ded15d2adf5d8e8b7b6e664947bf66f4d084d2c355e181099ea3752bea5fa"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6c9bbf5fc3e51487ed3622d7e3218ef6494bfe4ef933cd8b132e99ae098ed4f"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d962c12fe4a25009a73679c3231e6ad30dc41b4375aa71d86cc748927ef044a"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "52014ec9980c0933d4e5793c66937222dbcf7cbf8e458d51642a760b87191366"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8ccc4cdeade743a93bec0522f8dbb1e6d712c281fe0bcee04b7f87e810335b4"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e53dc7a3c3be8afd7fd2aa768551dab9af2a48d8ff2cffbeec681317a3219868"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd6b8b780659ecf189d472fe27be837deb22407c154d780cef8e0fb5d296dea0"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4345102a69881cd80b94673fdb4cbfb35f0d5cf485da69ff2899251a4ecab11"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "719161b5a83dc8b9f6fd52d8c39c2332f992c919043a90eb9baa8076f565e651"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/smc",
+          "publisher": "ÁNIMA: SMC",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.smc.eu/es-es",
+          "publisher": "SMC official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "csp-synapticon",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 22,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "8358cce59a8a78d1fa7fbb2f61d15e3619a1262daee3d2c58b3295ea7b763dd8"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "bda8d6d69c83708183173e7264c7488131c930013d82b6aa56c48abd4e5363f7"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da2744d7c8fb13065358f50f92ad691c37872ac75cec475e5031e92d9e06cd15"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65803f01a1495a009a6420bba828200746cff69e937004ce5054d9822daf9c6b"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b4a91f7500e0a7b3c2ae6dc8ff21badf9ca7c9b5a27f03ca96a25da554af4a46"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a2f46ccc10488bddf471aa203ae2342bf4211f5d9deeab8c0c3c1787494808b"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7744a2386645def89083ce18c9fe39616a8373f9a0a5eb3cecd01ed2426f884d"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c68140b2ed81c86514bf98e2205e1f4bddcd4c88470059988750ae7742ad887"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cc3356e3508f0986df84fa733de4e62dee133d9a140b3ef45e193dac97287a84"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "21a13d1ea50f5c6656e2056f460854190e21e93ebed97293f606d9cd4e6c5c90"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49ae382160099a864c85feb46546fec852755913b51896001258fc315f74a758"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6b601fc1d2ba709c03420f7e8183e2afadd315a46408630e295b883bcc037f5"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f630f89550fc073d7f06e85320fb35b56075a8adf5e6d6500e5a5498f262220b"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bea521d4466510aedf5e9ab1de309a3f7da8632d98bb99915ec14c5ea20f6a33"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c7ceed5fa06fde8c4b52d8839d817ce861f798307c2b515b8a56a27d21488248"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/synapticon",
+          "publisher": "ÁNIMA: SYNAPTICON",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://www.synapticon.com/",
+          "publisher": "Synapticon official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "csp-thinex-rotimpres",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 23,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "b835cedd108cf6e74bdcc2ad626af771086c916a463ba643826fa86e89fdaccc"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "21d4e79de0d1e5d01ae8e326f87817bed84492b973a3178f6a9c889ddb1aa6b5"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "263ae391923aaeea6f6e6776135b176ebf07e8b6244b2f2cc9645ed59c43b073"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fda71c28e27fdb27e286fa02711c4be62fe4f6703e547c2c3ed73d13b3be06ca"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c7aa73c40182a7462965c6324be32a0909d7631c4f1bb87c7f2b6dd48573b2e1"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f762d237d5fdd5ba6298c709272d0ae98f3b10f525b358bacb9f7116cfcf23d9"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "40c86fcd070934e29642b094b6e729ed610950285e813072034d4bf4cd19ac49"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8efd3b31c09db44fe929f30ff380d85b0e05e175d0627d3ca41e53fff0d7dd4"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "427081e91b2b8c97004212c4e2dbfffcf229755e84639a7bf5407b19981bab8a"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d8bfe0b89aaa22fa5e07b3eb5863cf153969b92db5f93f220b5d6de43303fbc3"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dba243144d946b366f03bfd2aa37b8f35cda7308ae24253ef4161e22687d1000"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e38e1ed21e70e81eaaeefeac3cb385fc1d8366691f85c711529b3e9b7116b5a"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8dc196dbf55a03096cbf05a566a99e35a77eff82f86fda984f597b1f6733887b"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e6975c26e7003f0d79786af4268e6e70835f6dfdb8ed9e78d894a172a6a3a42"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d271a9327bed0a7f36c4dde1014bd61500a2c33b6af40cc136b3cc796bc12b5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/thinex-rotimpres",
+          "publisher": "ÁNIMA: THINEX ROTIMPRES",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://thinex.tech/",
+          "publisher": "Thinex Rotimpres official product and capability overview",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "csp-umec",
+      "kind": "append_row",
+      "sheet": "Component Suppliers",
+      "row": 24,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "ac1f4c657122857dce23bebe17ae49c8f633d641752f9dfbba78a9e5e7dadefe"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "WEBSITE",
+            "value_hmac": "7dd6ae70e5ea536fa8d05c4a07251d680acc767f2563636b79a0cd63c45d241e"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2592ea3c0cae29a6280032bcbe83869376d78265f16cbe48a5dcf1c7ba0fbe97"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51a058d5505f02135a10598076b861711e30992223cae986764e3d47bf571028"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7e7006949d0ffd8e9aeadffc830e4262df9c68f9ac3ea6e30dc271c6d3f02ffe"
+        },
+        {
+          "column": "D",
+          "header": "OFFERING_KIND",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7debca9312a77b2a23b46e7dba05c91d33343d2ff9a108b9756c6f63ffc4a8d7"
+        },
+        {
+          "column": "E",
+          "header": "AREAS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c4d1bff297cbcf2a76d28386f2b4724d15d8efb18dd469ef968f8a4c3818777f"
+        },
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18095507a25991f59d7cda40e2cd7fcb08c7991fa768a35b43ab02db86e64c14"
+        },
+        {
+          "column": "G",
+          "header": "NAMED_PRODUCTS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d35648001c94444c44e69f03d0f2a4c87dda2f2e4ba2435190659dca49a4c33"
+        },
+        {
+          "column": "H",
+          "header": "COMPONENT_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d307f332c8d338a48f0bc744f13533921210dff3763cacaa718b1e8e2617eba9"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID_SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a34e5847b95265a324b80dcbf3bcd91eea456b57fec23ee52346ffb2e35afa6e"
+        },
+        {
+          "column": "J",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "74f76cd8352c6d7f0d85115c98e4f050b10c150d3dbada9e1a425ab7907f7237"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae8305687d389f86adf2bace144b90dc827f8872dd7cef6c9bf3051b46890ef9"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c440a9de8870bdaa184381f82e6d0c47d5197a62c864af609fe96f68acff8e0"
+        },
+        {
+          "column": "M",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "425bf40f8c0db16ee8d6db361689231e84aa5cd3ad575c148d16bb20d8b7e20d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://anima-humanoides.es/asociados/umec-sl",
+          "publisher": "ÁNIMA: UMEC",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://umecindustry.com/",
+          "publisher": "UMEC official capabilities",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private writer payload retained locally outside the repository in the authorised workspace; no external sharing.",
+    "cells": 299,
+    "sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e"
+  }
+}

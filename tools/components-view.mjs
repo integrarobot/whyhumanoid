@@ -6,6 +6,7 @@ import { componentsCore } from './export-components.mjs';
 import { anatomyContent, renderAnatomy } from './anatomy-view.mjs';
 import { loadWiki } from './wiki-model.mjs';
 import { renderEvidenceSummary } from './evidence-summary-view.mjs';
+import { readSuppliers, renderSupplierSummary, snapshotProblems as supplierSnapshotProblems } from './component-suppliers.mjs';
 import { entryHref } from './actuation-view.mjs';
 import { FILE as ACTUATION_FILE } from '../server/src/actuation/contract.js';
 import { entryHref as tactileHref } from './tactile-view.mjs';
@@ -41,6 +42,8 @@ const esc = W.esc;
 
 // Organisations of the public products that are not this tool's to decide: a reviewed file, public products only.
 export function componentsModel() {
+  const suppliers = readSuppliers();
+  if (suppliers) { const errors = supplierSnapshotProblems(suppliers); if (errors.length) throw new Error(errors.join('\n')); }
   const hw = read('data/preview/hardware.json');
   const sw = read('data/preview/component-software.json');
   const index = read('data/preview/index.json').tabs;
@@ -69,7 +72,7 @@ export function componentsModel() {
   // Robot Hardware Facts (1 Dec 2026, tools/export-robot-hardware.mjs): facts that name a catalogue part point to its
   // relation, so the component page links the same reviewed edge on the robot page.
   const hardwareFacts = existsSync(new URL('data/robots/hardware-facts.json', root)) ? read('data/robots/hardware-facts.json').facts : [];
-  return { hardwareFacts, products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
+  return { suppliers, hardwareFacts, products, software, coverage, makers: cfg.makers, related: cfg.related, snapshot: meta?.snapshot ?? hw.snapshot, productSnapshots, coverageSnapshot, total: coverage.counts.products, classification, relations: relations?.relations ?? [], linkVocab: { ...(classification?.vocabulary ?? {}), ...(relations ? { evidence_status: relations.vocabulary.evidence_status, configuration_kind: relations.vocabulary.configuration_kind } : {}) } };
 }
 const labelOf = (cm, facet, id) => cm.linkVocab?.[facet]?.find((v) => v.id === id)?.label ?? String(id ?? '').replace(/_/g, ' ');
 // The documented relations of one product, or of one robot (catalogue id), as published.
@@ -180,7 +183,7 @@ function head(cm, c) {
 <p class="lede">The building blocks of embodied intelligence.</p>
 <p class="ask">What each part does, how it is specified and what constrains it. Start with a function, then open the products and the evidence behind them.</p>
 <p class="cx-access" id="cx-access" data-public="${pub}" data-total="${n.products}"><b>All ${n.products} products are free.</b> Explore full technical passports, specifications with their conditions and sources, integration requirements, limitations, prices, technical filters and side-by-side comparison. No account is needed.</p>
-<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#catalogue">Catalogue</a><a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
+<nav class="views" aria-label="Components views"><a href="#families">By function</a><a href="#anatomy">Anatomy</a><a href="#explore">Explore</a><a href="#catalogue">Catalogue</a>${cm.suppliers?.suppliers.length ? '<a href="#suppliers">Suppliers</a>' : ''}<a href="#approaches">Touch sensing approaches</a><a href="#compare">Compare</a><a href="#software">Related software</a><a href="#component-reviews-h">Component reviews</a><a href="#method">Coverage and method</a></nav>
 </header>`;
 }
 
@@ -466,6 +469,7 @@ ${renderComponentReviewSummary(cm, { groups: reviews })}
 ${explorer(cm)}
 ${afterExplorer}${approaches(cm, companyPath)}
 ${catalogue(cm, companyPath)}
+${renderSupplierSummary(cm.suppliers)}
 ${compare(cm)}
 ${softwareSection(cm)}
 ${method(cm)}

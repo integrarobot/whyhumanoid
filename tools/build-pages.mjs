@@ -51,6 +51,7 @@ import { renderDataAtlas } from './data-atlas-view.mjs';
 import { renderProviderProfile } from './data-supply-view.mjs';
 import { providerPath } from '../server/src/data-atlas/providers.js';
 import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot, powerElectronicsSnapshot } from './components-view.mjs';
+import { PAGE as SUPPLIERS_PAGE, renderSupplierDirectory } from './component-suppliers.mjs';
 import { renderActuationPage, componentNodes, componentBacklink, PAGE_PATH as ACTUATION_PAGE } from './actuation-view.mjs';
 import { actuationProblems } from '../server/src/actuation/contract.js';
 import { renderTactilePage, referenceNodes as tactileReferences, componentBacklink as tactileBacklink, PAGE_PATH as TACTILE_PAGE } from './tactile-view.mjs';
@@ -1952,7 +1953,7 @@ ${comparatorMethod()}
 
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
-  return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
+  return [...sitemapCore(model), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
   return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
@@ -2047,6 +2048,12 @@ export function buildPages(registry = readRegistry()) {
   for (const [f, html] of casePages(model)) files.set(f, html);
   for (const [f, html] of safetyPages(model)) files.set(f, html);
   files.set('components/index.html', componentsCategory(model));
+  if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({
+    title: 'Component suppliers: ÁNIMA members and their offerings · Why Humanoid?',
+    description: `${model.cm.suppliers.suppliers.length} component supplier profiles from ÁNIMA: documented product ranges, custom manufacturing and engineering, with primary sources and evidence limits.`,
+    path: SUPPLIERS_PAGE, section: 'components', wide: true, head: componentsHead(),
+    body: `${crumbs([['/', 'Why Humanoid?'], ['/components/', 'Components'], [null, 'Component suppliers']])}<article class="entity atlas-page cx">${renderSupplierDirectory(model.cm.suppliers, model.cm.products)}</article>`,
+  }));
   for (const [f, html] of componentPages(model)) files.set(f, html);
   { const asc = actuationPage(model); if (asc) files.set(`${ACTUATION_PAGE.slice(1)}index.html`, asc); }
   { const tsc = tactilePage(model); if (tsc) files.set(`${TACTILE_PAGE.slice(1)}index.html`, tsc); }
