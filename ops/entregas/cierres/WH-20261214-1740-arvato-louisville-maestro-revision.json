@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261214-1740-arvato-louisville-maestro-revision",
+  "tarea": "Incorporar Arvato Louisville en Other Robot Cases, enlazar Stretch, releer el maestro y preparar el PR de revisión",
+  "origen": "Javier, autorización expresa del 14 de diciembre de 2026 en el chat del proyecto",
+  "fecha": "2026-12-14T17:40:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Añadido OR-C-ARVATO-LOUISVILLE-STRETCH en la fila 27 de Other Robot Cases, con el modelo OR-M-BD-STRETCH y enlace nativo a su ficha existente.",
+    "Separados operación reportada en octubre de 2024, acuerdo general de diez unidades y aclaración organizacional autorizada de diciembre de 2026; sin correo, datos personales ni métricas inventadas.",
+    "Estado interno conserva la retención de publicación; plan inmutable, propuesta inglesa y recibo sin datos privados preparados para el PR de revisión."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Modelo Stretch existente",
+      "url": "https://whyhumanoid.com/other-robots/models/bd-stretch/"
+    },
+    {
+      "etiqueta": "Comunicado de Arvato del 29 de octubre de 2024",
+      "url": "https://arvato.com/about/insights/successful-implementation-of-first-boston-dynamics-robots"
+    }
+  ],
+  "despliegue": [
+    "No aplica: el usuario aplaza expresamente D1 y la publicación. El caso permanece interno; no se fusiona ni se ejecutan Pages, Worker o importaciones."
+  ],
+  "verificaciones": [
+    "Relectura nativa CellData y lectura independiente de valores: 19 celdas, 17 valores no vacíos y dos desconocidos conservados, cero diferencias.",
+    "Veinticinco casos anteriores y 154 celdas de modelo comprobadas sin cambios; tabla nativa A1:S27, vínculo y notas de procedencia/retención verificados.",
+    "Vista de Google Sheets comprobada a 100% en navegador oculto; descripción, límites y estado interno legibles; JSON de fuentes íntegro por relectura nativa.",
+    "Exportación nativa de las seis pestañas mantiene idéntico el Atlas público con 25 casos. Simulación aislada de revisión válida con 26, sin guardar archivos públicos.",
+    "Pasan 45 pruebas específicas de contrato, plan, exportación y acceso HTTP/MCP con datos de prueba; sin consultas D1 productivas.",
+    "Veintinueve traspasos existentes y todos los demás campos de estado conservados."
+  ],
+  "pendientes": [
+    "Revisión del PR; publicación y cualquier operación D1 permanecen aplazadas por el usuario."
+  ],
+  "siguiente_accion": "Revisar el PR preparado. Una futura publicación requiere autorización propia, relectura por el mismo ID y promoción acotada del estado interno antes de exportar."
+}

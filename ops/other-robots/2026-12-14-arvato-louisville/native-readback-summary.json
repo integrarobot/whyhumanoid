@@ -1,0 +1,74 @@
+{
+  "task_id": "WH-20261214-ARVATO-LOUISVILLE-ATTRIBUTION",
+  "plan_id": "WP-20261214-arvato-louisville-stretch",
+  "plan_sha256": "bfd177d34cc50fecbea678ee9d7256435e10abc7356df8e143a8ad0a13294e50",
+  "private_payload_sha256": "6710986d414188b55505cbbe153747696cef521f2e508c5276caf6bd3b0f20a4",
+  "case_id": "OR-C-ARVATO-LOUISVILLE-STRETCH",
+  "model_id": "OR-M-BD-STRETCH",
+  "master_tab": "Other Robot Cases",
+  "master_row": 27,
+  "cells_checked": 19,
+  "nonempty_values": 17,
+  "unknown_fields_left_blank": [
+    "CONTROL MODE",
+    "EXISTING DEPLOYMENT URL"
+  ],
+  "native_cell_differences": 0,
+  "independent_plain_range_differences": 0,
+  "previous_case_records_unchanged": 25,
+  "previous_case_cells_unchanged": 494,
+  "model_neighbour_cells_unchanged": 154,
+  "unexpected_changes_in_read_scope": 0,
+  "scope_note": "Content-only comparisons cover the complete pre-existing case table, the target row and the first seven model rows, including Stretch; a separate fresh six-tab export validates public snapshot parity. No claim of a whole-workbook comparison is made.",
+  "native_table": {
+    "name": "OtherRobotCasesCatalog",
+    "range": "A1:S27",
+    "column_count": 19,
+    "existing_column_types_options_and_freezes_preserved": true
+  },
+  "native_hyperlink_verified": "https://whyhumanoid.com/other-robots/models/bd-stretch/",
+  "native_provenance_and_hold_notes": 2,
+  "native_google_sheets_visual_check": true,
+  "visual_scope": [
+    "A27:D27",
+    "F27",
+    "O27",
+    "R27",
+    "S27"
+  ],
+  "source_json_visual_limit": "Complete source JSON checked in native CellData; fixed-width table column does not display the full array at once.",
+  "master_modified_time": "2026-12-14T16:34:21.702Z",
+  "native_review_status": "internal",
+  "public_snapshot_parity": {
+    "case_id": "OR-C-ARVATO-LOUISVILLE-STRETCH",
+    "native_row": 27,
+    "native_review_status": "internal",
+    "existing_public_case_count": 25,
+    "existing_public_snapshot_unchanged": true,
+    "held_case_absent_from_public_projection": true,
+    "current_public_content_sha256": "06d666f85a1f430b3d763f61b2b7df78b5304f456e08d525a9212b829167bc58",
+    "isolated_review_simulation_valid": true,
+    "isolated_review_simulation_cases": 26,
+    "isolated_review_simulation_written_to_public_files": false,
+    "old_case_records_preserved": 25,
+    "all_other_public_collections_preserved": true,
+    "missing_control_mode_preserved": true,
+    "sources_scoped_without_private_url": true,
+    "no_throughput_metric_added": true,
+    "no_d1_or_release_operation": true
+  },
+  "publication": {
+    "status": "held_by_user",
+    "master_export_gate": "internal",
+    "merge_authorized": false,
+    "pages_authorized": false,
+    "worker_authorized": false,
+    "d1_authorized": false
+  },
+  "private_material_excluded": [
+    "Workbook identifiers and URLs",
+    "Raw native exports and CellData",
+    "Private plan payload and HMAC salt",
+    "Correspondence, personal contacts and direct quotations"
+  ]
+}

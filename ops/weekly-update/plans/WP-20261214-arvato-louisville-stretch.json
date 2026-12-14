@@ -1,0 +1,216 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-arvato-louisville-stretch",
+  "created_at": "2026-12-14T16:33:09Z",
+  "created_by": "Codex",
+  "private_payload": {
+    "delivery": "Private payload retained by the authorised native writer outside Git and reviewed in this project.",
+    "cells": 19,
+    "sha256": "6710986d414188b55505cbbe153747696cef521f2e508c5276caf6bd3b0f20a4"
+  },
+  "basis": {
+    "workbook_modified_time": "2026-12-14T12:44:36.874Z",
+    "repository_commit": "4fb8911b8b"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2024-10-29:arvato-louisville-stretch",
+      "url": "https://arvato.com/about/insights/successful-implementation-of-first-boston-dynamics-robots",
+      "title": "Successful implementation of first Boston Dynamics robots",
+      "published": "2024-10-29",
+      "section": "Operator-reported loose-carton unloading at Louisville",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "arvato-louisville-stretch",
+      "edition_id": "source:2024-10-29:arvato-louisville-stretch",
+      "order": 1,
+      "title": "Arvato: Stretch unloads loose cartons at the Louisville campus",
+      "link": "https://arvato.com/about/insights/successful-implementation-of-first-boston-dynamics-robots",
+      "new_information": "One non-humanoid operator-reported case linked to the existing Stretch model; separate authorised 2026 organisational clarification; internal review state holds publication.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No matching operator/site case in fresh native Other Robot Cases or the reviewed current repository/public cases. Exact model OR-M-BD-STRETCH is already present and reused."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "arvato-louisville-stretch",
+      "kind": "append_row",
+      "sheet": "Other Robot Cases",
+      "row": 27,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "27a2e0ff5c8bd68ab464dfe261b37181623a2d561bc2dd7905319f5a238d5b5a"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CASE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25fdbf5474716244bd7d48afcbc58edff05ab7698c2faf304df8b4ff08796d04"
+        },
+        {
+          "column": "B",
+          "header": "TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5170288f852c8be541187f00f3ccd894e04f790fe1d7deaee5972d1cf0d6e6b"
+        },
+        {
+          "column": "C",
+          "header": "OPERATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "31950268663e6b960cd500a217348e2a3fcc978623e74d92986324d16d3d22e4"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a4ffb68be6cc13e3f73939243e2f55b2d070c313e58ab6f5cf8e59914852ee3"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28648a62e1276214763b1d6b2516a2e30398d2b65d634d59dabec379d0ebe17d"
+        },
+        {
+          "column": "F",
+          "header": "MODEL IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9db95b3fc6601a41eed73ace3a99c2a6261032d5d824c4f9835c5ebed6b64dc6"
+        },
+        {
+          "column": "G",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aea8c45cfb34ba8e674d66bdc2144b2b5f243bdca9dfa6c58db1959ed561bf43"
+        },
+        {
+          "column": "H",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02dcc1beb4afc92dc9aaf54b9e3d84340886d821abe39d1e83fe4d90dd322225"
+        },
+        {
+          "column": "I",
+          "header": "SECTOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "480fd85aeb81cdfb7e794dfd62ae2b3fe55b3ce1d0889316af66724b5b405c3d"
+        },
+        {
+          "column": "J",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a4be295cf8bdc0bf861fa405554366d16e769fe32c2603a8271c55168d4901f7"
+        },
+        {
+          "column": "K",
+          "header": "CONTROL MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61d99b1181b9263cdad19dd50864878200715180c2d71ef044e329f409515a23"
+        },
+        {
+          "column": "L",
+          "header": "EVIDENCE ORIGIN",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ebc3fdcaf658b67c83223f66f5d0f07e7a4c5129f55d8ef5e19e5763dca1a3a3"
+        },
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a47a104abc556f5c358e36e93cc587265290a27739a7ed4f1b92e824b97de70"
+        },
+        {
+          "column": "N",
+          "header": "EXISTING DEPLOYMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "886ed6341180ed7302c7f58779871db6024b5d08765c378d93af89cce2be8297"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3153981c9be8fee82f487db97ae2403e1c6858f4a621557cd0ae0ff73d3b87f8"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID COEXISTENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7c10edbcec23195166cc07e2ce706db4e54ca679328142adf3dec7b8709fa132"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f8dac3d94b3b78b5301178a1d33c820019f3e34ba8b3781514560f14f028ce61"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea6af77a4699d5d2793d1787481a62b085618a00679166c36ae37c7c6932b939"
+        },
+        {
+          "column": "S",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9e0a483fc04b37263f0aa0c425d61e30e8f1dff6fc9c15a222346a1087f19a44"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arvato.com/about/insights/successful-implementation-of-first-boston-dynamics-robots",
+          "publisher": "Arvato",
+          "published": "2024-10-29",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://arvato.com/success-stories/partner-boston-dynamics",
+          "publisher": "Arvato",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arvato.com/about/insights/we-cooperate-with-boston-dynamics",
+          "publisher": "Arvato",
+          "published": "2023-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
