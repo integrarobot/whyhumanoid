@@ -6667,6 +6667,15 @@
       "organization_ids": [
         "org_voyah"
       ]
+    },
+    "org_ahbb": {
+      "slugs": [
+        "ahbb"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_ahbb"
+      ]
     }
   },
   "other_robots": {
@@ -9029,6 +9038,9 @@
     ],
     "dep_voyah_xiaolan_wuhan_golden_factory_2026": [
       "voyah-xiaolan-wuhan-golden-factory-2026"
+    ],
+    "dep_cgworks_nutrimotion_upa_araguari_2026": [
+      "cgworks-nutrimotion-upa-araguari-2026"
     ]
   },
   "software": [

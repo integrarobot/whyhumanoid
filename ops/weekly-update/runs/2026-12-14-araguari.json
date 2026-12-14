@@ -1,0 +1,12 @@
+{
+  "plan_id": "WP-20261213-araguari-nutrimotion",
+  "status": "written_pending_publication",
+  "plan_pr": 787,
+  "new_cases": 1,
+  "new_evidence_records": 2,
+  "prior_records_unchanged": 324,
+  "readback_differences": 0,
+  "unexpected_changes": 0,
+  "classification": "Hospital meal-transport test; E2, testing. Unknown hardware and autonomy; no permanent adoption established.",
+  "public_case_url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/"
+}
