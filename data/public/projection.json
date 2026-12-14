@@ -1,15 +1,15 @@
 {
  "version": 1,
- "snapshot": "2026-12-11T15:37:25.661Z",
+ "snapshot": "2026-12-14T06:12:00.000Z",
  "totals": {
-  "records": 321,
-  "deployments": 178,
-  "organisations": 125
+  "records": 324,
+  "deployments": 179,
+  "organisations": 126
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
-   "op": 32,
+   "op": 35,
    "pilot": 147,
    "ann": 56,
    "unc": 86
@@ -17,7 +17,7 @@
   "by_sector": [
    {
     "key": "automotive_manufacturing",
-    "records": 60
+    "records": 63
    },
    {
     "key": "logistics",
@@ -115,7 +115,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 107
+    "records": 110
    },
    {
     "key": "United States",
@@ -185,7 +185,7 @@
    },
    {
     "key": "2026",
-    "records": 218
+    "records": 221
    },
    {
     "key": "other",
@@ -644,6 +644,39 @@
    "robot": null,
    "level": null,
    "sector": "manufacturing",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "op",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 3,
+    "pilot": 0,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 3,
+   "organisation": {
+    "company": "org_voyah",
+    "name": "VOYAH"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Xiaolan (wheeled humanoid; hardware model unconfirmed)",
+   "robot": null,
+   "level": null,
+   "sector": "automotive_manufacturing",
    "countries": [
     "China"
    ],
@@ -23004,6 +23037,73 @@
     "source_publisher": "Instinct Robotics",
     "source_url": "https://www.instinct-robotics.com/duraloy-technologies",
     "publication_date": "2026-12"
+   }
+  },
+  {
+   "id": "org_voyah",
+   "slug": "voyah",
+   "name": "VOYAH",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 3
+   },
+   "countries": [
+    "China"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_voyah"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 3,
+    "status": {
+     "op": 3,
+     "pilot": 0,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "automotive_manufacturing"
+    ],
+    "site_countries": [
+     "China"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Xiaolan (wheeled humanoid; hardware model unconfirmed)",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 3,
+       "pilot": 0,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 3
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "VOYAH",
+    "robot_recorded": "Xiaolan (wheeled humanoid; hardware model unconfirmed)",
+    "country": "China",
+    "status": "op",
+    "verification_status": "media_reported",
+    "source_publisher": "Dajiangliu River / Changjiang Daily, republished by Wuhan Economic Development Zone",
+    "source_url": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html",
+    "publication_date": "2026-12-14"
    }
   }
  ],
