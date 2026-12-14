@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14",
+  "kind": "Historical news catalogue catch-up",
+  "status": "written_verified_publication_pending",
+  "plans": [
+    "WP-20261203-daily-unsupervized-copaei",
+    "WP-20261203-historical-catalogue-catchup",
+    "WP-20261214-changhong-concept-source-details"
+  ],
+  "written_cells": 131,
+  "private_cells": 27,
+  "source_modified": "2026-12-14T09:52:27.005Z",
+  "native_tabs": 71,
+  "all_headers_exact": true,
+  "all_full_readbacks_passed": true,
+  "source_claims_not_operating_deployments": true,
+  "all_previous_verification_events_unchanged": true,
+  "editorial_sent_states_unchanged": true,
+  "publication_credited": false,
+  "publication_scopes": {
+    "test": [
+      "deployments",
+      "deployment-scope"
+    ],
+    "production": [
+      "newsletter-catalogue",
+      "deployment-scope"
+    ]
+  },
+  "independent103_native_cells_preserved": true,
+  "independent_araguari_g1_six_cells_preserved": true,
+  "dataset_provider_rows_preserved": 7
+}

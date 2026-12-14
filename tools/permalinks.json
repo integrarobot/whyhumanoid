@@ -789,6 +789,18 @@
     ],
     "260": [
       "highlanders-n-260"
+    ],
+    "261": [
+      "unsupervized-copaei-261"
+    ],
+    "262": [
+      "changhong-honghu-home-concept-262"
+    ],
+    "263": [
+      "minerva-humanoids-roger-263"
+    ],
+    "264": [
+      "workfar-syntro-264"
     ]
   },
   "companies": {
@@ -6676,6 +6688,56 @@
       "organization_ids": [
         "org_ahbb"
       ]
+    },
+    "mfr_changhong": {
+      "slugs": [
+        "changhong"
+      ],
+      "robots": [
+        262
+      ],
+      "organization_ids": []
+    },
+    "mfr_unsupervized": {
+      "slugs": [
+        "unsupervized"
+      ],
+      "robots": [
+        261
+      ],
+      "organization_ids": []
+    },
+    "mfr_minerva_humanoids": {
+      "slugs": [
+        "minerva-humanoids"
+      ],
+      "robots": [
+        263
+      ],
+      "organization_ids": []
+    },
+    "mfr_workfar": {
+      "slugs": [
+        "workfar"
+      ],
+      "robots": [
+        264
+      ],
+      "organization_ids": []
+    },
+    "orm_robo_robotics": {
+      "slugs": [
+        "robo-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_robokind": {
+      "slugs": [
+        "robokind"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8434,6 +8496,18 @@
     ],
     "other_robot|gambitrobotics.ai": [
       "gambit-robotics"
+    ],
+    "other_robot|viscousrobotics.com": [
+      "viscous-rov"
+    ],
+    "other_robot|flygood.top/zh/products/robocook": [
+      "robocook-xianchao-ark-xianglu"
+    ],
+    "other_robot|ycombinator.com/launches/xi2-meet-rhosie-the-fully-autonomous-care-robot": [
+      "rhosie-rhem-labs"
+    ],
+    "edubot|robokind.com": [
+      "milo-robokind"
     ]
   },
   "reports": {
@@ -9094,7 +9168,8 @@
     "/software/act/",
     "/software/diffusion-policy/",
     "/software/gmr/",
-    "/software/alias-robotics-ris/"
+    "/software/alias-robotics-ris/",
+    "/software/unitree-robotskills/"
   ],
   "dataset_providers": [
     "/datasets/providers/build-ai/",
@@ -10700,6 +10775,9 @@
     ],
     "OR-M-ROBOTNIK-RB-VOGUI-PLUS": [
       "robotnik-rb-vogui-plus"
+    ],
+    "OR-M-ROBO-T1": [
+      "robo-t1"
     ]
   },
   "other_robot_pages": [
@@ -10872,6 +10950,7 @@
     "/other-robots/models/unitree-r1-a7/",
     "/other-robots/models/robotis-ai-worker-ffw-sg2/",
     "/other-robots/models/dobot-atom-d/",
-    "/other-robots/models/robotnik-rb-vogui-plus/"
+    "/other-robots/models/robotnik-rb-vogui-plus/",
+    "/other-robots/models/robo-t1/"
   ]
 }

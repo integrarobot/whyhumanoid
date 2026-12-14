@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-11T09:23:23.182Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-11T09:23:23.182Z",
-  "record_count": 257,
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-14T09:52:27.005Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-14T09:52:27.005Z",
+  "record_count": 261,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-11T09:23:23.182Z",
-    "import_run": "workbook export of 2026-12-11T09:23:23.182Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-14T09:52:27.005Z",
+    "import_run": "workbook export of 2026-12-14T09:52:27.005Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -3375,6 +3375,22 @@
       {
         "id": 260,
         "sheet_row": 263
+      },
+      {
+        "id": 261,
+        "sheet_row": 264
+      },
+      {
+        "id": 262,
+        "sheet_row": 265
+      },
+      {
+        "id": 263,
+        "sheet_row": 266
+      },
+      {
+        "id": 264,
+        "sheet_row": 267
       }
     ],
     "moved": [
@@ -3393,7 +3409,7 @@
     ]
   },
   "full_database": {
-    "humanoid_records": 257,
+    "humanoid_records": 261,
     "other_datasets": 12,
     "other_datasets_public_rule": "free tabs: every row and field; Deployments and Components: every row at its public fields (server/src/access/fields.js); claim-to-evidence links and tabs outside the offer: counted, not listed",
     "access": "data subscription, US$100 per year, billed annually, no free trial: every field of complete Deployments and complete Components, with search and agent API keys over them; every other category is free"
@@ -3502,12 +3518,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "76be6983ead1eff7100b8856257354386e3042f55b489302f2abae28a2d307e1",
-      "bytes": 606089
+      "sha256": "b0f69b93a3c7e09a5613bee37b6a9a9efca4a44a7aeb739dc842a5f1934e2353",
+      "bytes": 614150
     },
     "humanoids-catalogue.csv": {
-      "sha256": "305ca230e4e8774cfed1262c8950550491f0f5023d0e452407ad8ee92b067ef0",
-      "bytes": 421402
+      "sha256": "7f454ca09edae4ffed7a652396be7d1642fdf01c0d26d39d420a30e27b9443c9",
+      "bytes": 426589
     }
   }
 }

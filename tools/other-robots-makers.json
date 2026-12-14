@@ -55,6 +55,24 @@
       "url": "https://www.mecalux.es/",
       "source_url": "https://www.mecalux.es/almacenes-automaticos/amr-robots-moviles-autonomos",
       "checked_at": "2026-12-03"
+    },
+    {
+      "provider_id": "OR-P-ROBO-ROBOTICS",
+      "company_id": "orm_robo_robotics",
+      "slug": "robo-robotics",
+      "name": "Robo Robotics",
+      "url": "https://robo.inc/",
+      "source_url": "https://robo.inc/",
+      "checked_at": "2026-12-14"
+    },
+    {
+      "provider_id": "OR-P-ROBOKIND",
+      "company_id": "orm_robokind",
+      "slug": "robokind",
+      "name": "RoboKind",
+      "url": "https://www.robokind.com/",
+      "source_url": "https://www.robokind.com/",
+      "checked_at": "2026-12-14"
     }
   ]
 }

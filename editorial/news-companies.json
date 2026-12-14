@@ -1219,22 +1219,34 @@
     "roundup-2026-12-03-why-humanoid-daily/06": {
       "content_sha256": "975e01f0f8e16f6a63ca91c801923df33c2a983a534086b0d0eabb8ac0be8278",
       "reviewer": "Codex",
-      "reviewed_on": "2026-12-03",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Changhong"
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_changhong",
+          "company_path": "/companies/changhong/",
+          "relation": "subject",
+          "robot": 262,
+          "note": "Primary SCOL account names the home-oriented Changhong Honghu concept; not Chengdu Honghu II."
+        }
       ],
-      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+      "note": "Reviewed exact previously published Daily text and its primary source against the new native manufacturer/model identity; editorial content and publication date remain unchanged."
     },
     "roundup-2026-12-03-why-humanoid-daily/07": {
       "content_sha256": "28a4dfa5ce7ff6aafdf4194ca0c76cb3c4f67d0e83894358e6c8a8658a029a92",
       "reviewer": "Codex",
-      "reviewed_on": "2026-12-03",
-      "disposition": "no_catalogue_match",
-      "unmatched_names": [
-        "Unsupervized"
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unsupervized",
+          "company_path": "/companies/unsupervized/",
+          "relation": "subject",
+          "robot": 261,
+          "note": "Historical CoPAEI platform/prototype coverage; association does not date or establish availability of the later Developer Edition."
+        }
       ],
-      "note": "Reviewed against the exact sent Daily text and its public sources; catalogue identities resolved without inferring an operating deployment."
+      "note": "Reviewed exact previously published Daily text and its primary source against the new native manufacturer/model identity; editorial content and publication date remain unchanged."
     },
     "roundup-2026-12-03-why-humanoid-daily/08": {
       "content_sha256": "a022ded636e545f852cbe30058fc4e38e229a42a64ce0a41bf007aa0f141dfda",

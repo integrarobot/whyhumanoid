@@ -1,0 +1,1209 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-association-catalogue-additions",
+  "created_at": "2026-12-14T10:08:19.668137Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T10:00:01.312Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:association-catalogue-additions",
+      "url": "https://anima-humanoides.es/asociados",
+      "title": "Source-qualified humanoid provider, developer and component additions discovered through association directories",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Reviewed public sources and explicit evidence limits",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "catalogue-additions",
+      "edition_id": "source:undated:association-catalogue-additions",
+      "order": 1,
+      "title": "Source-qualified humanoid provider, developer and component additions discovered through association directories",
+      "link": "https://anima-humanoides.es/asociados",
+      "new_information": "Source-qualified humanoid provider, developer and component additions discovered through association directories",
+      "entity": {
+        "exists": false,
+        "where": "New bounded records after identity and source review; previous catalogue entries retained."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002",
+        "op-003",
+        "op-004",
+        "op-005",
+        "op-006",
+        "op-007"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 70,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_ml_humanoids"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "ML Humanoids"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.mlhumanoids.es/en/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Spain-based distributor and systems integrator offering AGIBOT humanoids, application engineering, proofs of concept, commissioning, maintenance and technical support. No named delivered humanoid customer project is established in the reviewed pages."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_ml_humanoids"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "ML Humanoids S.L."
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Independent systems integrator; humanoid distributor; application engineering and maintenance provider"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Elgoibar, Gipuzkoa, Spain (provider contact address)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "ÁNIMA states Iberian distribution representation for AGIBOT and Techman; project-specific integration delivery territory is not established"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "AGIBOT humanoids (family named; individual models not specified). Techman cobots are a separate offering."
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "Use-case assessment; application engineering; pilots and proofs of concept as offered; integration; commissioning; preventive and corrective maintenance; training and technical support"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Industry and manufacturing; logistics and intralogistics; support operations"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid distribution and integration offering"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Offered services; no named delivered humanoid project in reviewed sources"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Own software platform; applied AI and machine vision (versions and interfaces not published)"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Preventive inspections; incident resolution and component replacement; technical assistance; optimisation, as offered"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Provider offers turnkey projects, pilots and proofs of concept"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Humanoid integration project price not published in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://www.mlhumanoids.es/en/\nhttps://anima-humanoides.es/asociados/ml-humanoids"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Undated provider pages and association profile; reviewed 2026-12-14"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Provider offering and association profile reviewed; service capability and project outcomes not independently validated"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters."
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid offering or development work in primary provider sources; association membership used for discovery only"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mlhumanoids.es/en/",
+          "publisher": "ML Humanoids",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+          "publisher": "ÁNIMA",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Integrators",
+      "row": 71,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "value": "int_e3r_automation"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "E3R Automation Systems"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://e3rautomation.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Spanish intralogistics systems integrator offering hardware/software orchestration and explicitly working on humanoid robotics and Physical AI. Its reviewed materials describe a transition from experimentation toward industrial use; they do not establish a named delivered humanoid installation."
+        },
+        {
+          "column": "D",
+          "header": "PROVIDER ID",
+          "expected_previous": "",
+          "proposed": "int_e3r_automation"
+        },
+        {
+          "column": "E",
+          "header": "CANONICAL NAME",
+          "expected_previous": "",
+          "proposed": "E3R Automation Systems S.L."
+        },
+        {
+          "column": "F",
+          "header": "ROLES",
+          "expected_previous": "",
+          "proposed": "Independent systems integrator; intralogistics engineering; software orchestration provider"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "",
+          "proposed": "Vitoria-Gasteiz, Araba, Spain (provider contact address)"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "J",
+          "header": "SERVICES",
+          "expected_previous": "",
+          "proposed": "End-to-end intralogistics engineering; integration of storage, AMR/AGV and robots; WMS/WES software; humanoid application development and experimentation"
+        },
+        {
+          "column": "K",
+          "header": "SECTORS",
+          "expected_previous": "",
+          "proposed": "Manufacturing; logistics; distribution and retail; e-commerce; food and beverage; automotive; pharmaceutical; 3PL"
+        },
+        {
+          "column": "L",
+          "header": "HUMANOID CLAIM STATUS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid and Physical AI application work"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "",
+          "proposed": "Provider-described offering and experimentation; delivered humanoid project not established"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "",
+          "proposed": "Own intralogistics management, execution and orchestration software; WMS/WES"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "Not established in reviewed sources"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Turnkey integration offering; humanoid project delivery terms not published"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "proposed": "Humanoid integration project price not published in reviewed sources"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "",
+          "proposed": "https://e3rautomation.com/\nhttps://anima-humanoides.es/asociados/e3r-automation-systems"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "",
+          "proposed": "Undated provider pages and association profile; reviewed 2026-12-14"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "W",
+          "header": "VERIFICATION",
+          "expected_previous": "",
+          "proposed": "Provider offering and association profile reviewed; service capability and project outcomes not independently validated"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider."
+        },
+        {
+          "column": "Y",
+          "header": "CATALOG STATUS",
+          "expected_previous": "",
+          "proposed": "Humanoid-specific provider"
+        },
+        {
+          "column": "Z",
+          "header": "SELECTION BASIS",
+          "expected_previous": "",
+          "proposed": "Explicit humanoid offering or development work in primary provider sources; association membership used for discovery only"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://e3rautomation.com/",
+          "publisher": "E3R Automation Systems",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+          "publisher": "ÁNIMA",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 268,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Primus P1"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Primus Robotics (Spain)"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "Primus P1"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/"
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "L",
+          "header": "Investors",
+          "expected_previous": "",
+          "proposed": "Fagor Arrasate 50%; Funditec Intelligence 50% (announced joint-venture ownership, not a financing round)"
+        },
+        {
+          "column": "N",
+          "header": "Release",
+          "expected_previous": "",
+          "proposed": "2026-03-25 development announcement; first functional prototype targeted for late 2027"
+        },
+        {
+          "column": "U",
+          "header": "Software",
+          "expected_previous": "",
+          "proposed": "Primus OS (announced proprietary edge-AI software; no public implementation or independent evaluation established)"
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "Primus P1 development programme; identity and announcement scope reviewed 2026-12-14"
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Announced industrial humanoid; detailed mobility architecture not established in the reviewed announcement"
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Development programme; functional prototype planned for late 2027. Price, order availability and commercial deliveries not established."
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "Autonomous-system goals announced; operating autonomy and supervision requirements not demonstrated in reviewed sources."
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "Distinguish the Spanish joint venture from US Primus Robotics. Prototype dates and production capacity are targets. No operating units, rated specifications or customer deployments established."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-14 | Fagor Arrasate announcement dated 2026-03-25; Primus Robotics S.L. is a 50/50 joint venture with Funditec Intelligence. Primus P1 and Primus OS are announced. A first functional prototype is targeted for late 2027; initial 200 units/year and later 3,000-plus capacity are plans, not reported production. Technical and performance attributes remain unknown. | https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/\nÁNIMA membership/profile only: https://anima-humanoides.es/asociados/primus-robotics"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/",
+          "publisher": "Fagor Arrasate",
+          "published": "2026-03-25",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://anima-humanoides.es/asociados/primus-robotics",
+          "publisher": "ÁNIMA",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Components",
+      "row": 125,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "AF",
+          "header": "Component ID",
+          "value": "CMP-ACT-008"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "No.",
+          "expected_previous": "",
+          "proposed": "125"
+        },
+        {
+          "column": "B",
+          "header": "Sensor",
+          "expected_previous": "",
+          "proposed": "PULSE115-60G"
+        },
+        {
+          "column": "C",
+          "header": "Group",
+          "expected_previous": "",
+          "proposed": "Commercial"
+        },
+        {
+          "column": "D",
+          "header": "Manufacturer / laboratory",
+          "expected_previous": "",
+          "proposed": "Pulsar HRI"
+        },
+        {
+          "column": "E",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Spain"
+        },
+        {
+          "column": "G",
+          "header": "Current status",
+          "expected_previous": "",
+          "proposed": "Manufacturer lists the model and an information-request route; inventory, lead time and delivered customer units not established."
+        },
+        {
+          "column": "U",
+          "header": "List price (currency, date, source)",
+          "expected_previous": "",
+          "proposed": "Not published in reviewed sources"
+        },
+        {
+          "column": "W",
+          "header": "Where to buy",
+          "expected_previous": "",
+          "proposed": "https://pulsarhri.com/actuators/"
+        },
+        {
+          "column": "AD",
+          "header": "Main source URL",
+          "expected_previous": "",
+          "proposed": "https://pulsarhri.com/actuators/"
+        },
+        {
+          "column": "AE",
+          "header": "Notes / uncertainties",
+          "expected_previous": "",
+          "proposed": "Nominal, 25%-duty peak and 2-second maximum torque are distinct regimes. Do not compare the 90 N m transient value as continuous torque. Price, thermal test protocol and a named humanoid integration are not established."
+        },
+        {
+          "column": "AF",
+          "header": "Component ID",
+          "expected_previous": "",
+          "proposed": "CMP-ACT-008"
+        },
+        {
+          "column": "AG",
+          "header": "Component family",
+          "expected_previous": "",
+          "proposed": "Integrated rotary actuator"
+        },
+        {
+          "column": "AH",
+          "header": "Review status",
+          "expected_previous": "",
+          "proposed": "Primary manufacturer webpage reviewed; manufacturer claims, not independently tested"
+        },
+        {
+          "column": "AJ",
+          "header": "Sources and evidence",
+          "expected_previous": "",
+          "proposed": "Pulsar HRI product page\nhttps://pulsarhri.com/actuators/\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
+        },
+        {
+          "column": "AK",
+          "header": "Comparison summary",
+          "expected_previous": "",
+          "proposed": "Function: Quasi-direct-drive rotary actuation for mobile robotics.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Nominal, 25%-duty peak and 2-second maximum torque are distinct regimes. Do not compare the 90 N m transient value as continuous torque. Price, thermal test protocol and a named humanoid integration are not established."
+        },
+        {
+          "column": "AL",
+          "header": "COMPONENT_CLASS",
+          "expected_previous": "",
+          "proposed": "actuator"
+        },
+        {
+          "column": "AM",
+          "header": "FUNCTION",
+          "expected_previous": "",
+          "proposed": "Quasi-direct-drive rotary actuation for mobile robotics."
+        },
+        {
+          "column": "AN",
+          "header": "APPLICATIONS",
+          "expected_previous": "",
+          "proposed": "Legged locomotion; wearable robotics; mobile manipulation (manufacturer application scope, not named delivered integrations)."
+        },
+        {
+          "column": "AO",
+          "header": "TECHNICAL_SPECIFICATIONS",
+          "expected_previous": "",
+          "proposed": "nominal_torque | 18.5 | N m | Manufacturer nominal torque at 2 A and 48 VDC; not an independently established continuous thermal rating | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14 | PULSE115-60G | nominal\npeak_torque | 62.5 | N m | 25% duty cycle at 14 A and 48 VDC | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14 | PULSE115-60G | peak\nmomentary_torque | 90 | N m | Maximum achievable torque for 2 seconds at 22 A and 48 VDC | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14 | PULSE115-60G | momentary\ngear_ratio | 5:1 |  | Listed gear ratio | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14\nouter_diameter | 115 | mm | Listed outer diameter | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14\nhollow_shaft_diameter | 10 | mm | Listed hollow shaft | https://pulsarhri.com/actuators/ | Our Actuators > PULSE115-60G | 2026-12-14"
+        },
+        {
+          "column": "AP",
+          "header": "INTEGRATION_REQUIREMENTS",
+          "expected_previous": "",
+          "proposed": "Source specifies operating points at 48 VDC. Mechanical, thermal, power and control integration must be established for the chosen robot; interface protocol not established in the reviewed page."
+        },
+        {
+          "column": "AQ",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Nominal, 25%-duty peak and 2-second maximum torque are distinct regimes. Do not compare the 90 N m transient value as continuous torque. Price, thermal test protocol and a named humanoid integration are not established."
+        },
+        {
+          "column": "AR",
+          "header": "EVIDENCE_SCOPE",
+          "expected_previous": "",
+          "proposed": "manufacturer_webpage"
+        },
+        {
+          "column": "AS",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pulsarhri.com/actuators/",
+          "publisher": "Pulsar HRI",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Components",
+      "row": 126,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "AF",
+          "header": "Component ID",
+          "value": "CMP-ACT-009"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "No.",
+          "expected_previous": "",
+          "proposed": "126"
+        },
+        {
+          "column": "B",
+          "header": "Sensor",
+          "expected_previous": "",
+          "proposed": "ACTILINK-JDX (customisable actuator platform)"
+        },
+        {
+          "column": "C",
+          "header": "Group",
+          "expected_previous": "",
+          "proposed": "Commercial"
+        },
+        {
+          "column": "D",
+          "header": "Manufacturer / laboratory",
+          "expected_previous": "",
+          "proposed": "Synapticon"
+        },
+        {
+          "column": "E",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Germany"
+        },
+        {
+          "column": "G",
+          "header": "Current status",
+          "expected_previous": "",
+          "proposed": "Manufacturer invites project-specific NDA briefings; standard specifications, stock and commercial deliveries not established."
+        },
+        {
+          "column": "R",
+          "header": "Interface / connectivity",
+          "expected_previous": "",
+          "proposed": "EtherCAT"
+        },
+        {
+          "column": "U",
+          "header": "List price (currency, date, source)",
+          "expected_previous": "",
+          "proposed": "Not published in reviewed sources"
+        },
+        {
+          "column": "W",
+          "header": "Where to buy",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/actilink-jdx"
+        },
+        {
+          "column": "AD",
+          "header": "Main source URL",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/actilink-jdx"
+        },
+        {
+          "column": "AE",
+          "header": "Notes / uncertainties",
+          "expected_previous": "",
+          "proposed": "Customisable platform, not one fixed-rated product. Detailed torque, speed, mass, price and delivery data are not public here. Designed for certifiable functional safety does not establish certification of every configuration or a complete humanoid."
+        },
+        {
+          "column": "AF",
+          "header": "Component ID",
+          "expected_previous": "",
+          "proposed": "CMP-ACT-009"
+        },
+        {
+          "column": "AG",
+          "header": "Component family",
+          "expected_previous": "",
+          "proposed": "Integrated rotary actuator platform"
+        },
+        {
+          "column": "AH",
+          "header": "Review status",
+          "expected_previous": "",
+          "proposed": "Primary manufacturer webpage reviewed; manufacturer claims, not independently tested"
+        },
+        {
+          "column": "AJ",
+          "header": "Sources and evidence",
+          "expected_previous": "",
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/actilink-jdx\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
+        },
+        {
+          "column": "AK",
+          "header": "Comparison summary",
+          "expected_previous": "",
+          "proposed": "Function: Integrated motor, planetary transmission, servo drive, encoders and functional-safety design for humanoid and quadruped joints.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Customisable platform, not one fixed-rated product. Detailed torque, speed, mass, price and delivery data are not public here. Designed for certifiable functional safety does not establish certification of every configuration or a complete humanoid."
+        },
+        {
+          "column": "AL",
+          "header": "COMPONENT_CLASS",
+          "expected_previous": "",
+          "proposed": "actuator"
+        },
+        {
+          "column": "AM",
+          "header": "FUNCTION",
+          "expected_previous": "",
+          "proposed": "Integrated motor, planetary transmission, servo drive, encoders and functional-safety design for humanoid and quadruped joints."
+        },
+        {
+          "column": "AN",
+          "header": "APPLICATIONS",
+          "expected_previous": "",
+          "proposed": "Humanoid and quadruped robot joints; project-specific mechanical and electrical configurations."
+        },
+        {
+          "column": "AO",
+          "header": "TECHNICAL_SPECIFICATIONS",
+          "expected_previous": "",
+          "proposed": "communication_interface | EtherCAT |  | Integrated servo-drive communication as described for the platform | https://www.synapticon.com/actilink-jdx | Servo Drive im Aktuator | 2026-12-14"
+        },
+        {
+          "column": "AP",
+          "header": "INTEGRATION_REQUIREMENTS",
+          "expected_previous": "",
+          "proposed": "Project-specific configuration; detailed technical data supplied under NDA. Match mechanical interfaces, motor winding, control, power and safety requirements to the actual variant."
+        },
+        {
+          "column": "AQ",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Customisable platform, not one fixed-rated product. Detailed torque, speed, mass, price and delivery data are not public here. Designed for certifiable functional safety does not establish certification of every configuration or a complete humanoid."
+        },
+        {
+          "column": "AR",
+          "header": "EVIDENCE_SCOPE",
+          "expected_previous": "",
+          "proposed": "manufacturer_webpage"
+        },
+        {
+          "column": "AS",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.synapticon.com/actilink-jdx",
+          "publisher": "Synapticon",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Components",
+      "row": 127,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "AF",
+          "header": "Component ID",
+          "value": "CMP-ACT-010"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "No.",
+          "expected_previous": "",
+          "proposed": "127"
+        },
+        {
+          "column": "B",
+          "header": "Sensor",
+          "expected_previous": "",
+          "proposed": "ACTILINK-JD (actuator family)"
+        },
+        {
+          "column": "C",
+          "header": "Group",
+          "expected_previous": "",
+          "proposed": "Commercial"
+        },
+        {
+          "column": "D",
+          "header": "Manufacturer / laboratory",
+          "expected_previous": "",
+          "proposed": "Synapticon"
+        },
+        {
+          "column": "E",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Germany"
+        },
+        {
+          "column": "G",
+          "header": "Current status",
+          "expected_previous": "",
+          "proposed": "Manufacturer offers datasheets and project quotation; availability and lead time require confirmation."
+        },
+        {
+          "column": "R",
+          "header": "Interface / connectivity",
+          "expected_previous": "",
+          "proposed": "EtherCAT / DS402"
+        },
+        {
+          "column": "U",
+          "header": "List price (currency, date, source)",
+          "expected_previous": "",
+          "proposed": "Not published in reviewed sources"
+        },
+        {
+          "column": "W",
+          "header": "Where to buy",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/produkte/actilink-jd"
+        },
+        {
+          "column": "AD",
+          "header": "Main source URL",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/produkte/actilink-jd"
+        },
+        {
+          "column": "AE",
+          "header": "Notes / uncertainties",
+          "expected_previous": "",
+          "proposed": "Family and six variants are kept separate. Page headline values, maximum acceleration torque, peak torque density and safety options must not be assigned to every variant or interpreted as continuous performance. No independent humanoid deployment or current price established."
+        },
+        {
+          "column": "AF",
+          "header": "Component ID",
+          "expected_previous": "",
+          "proposed": "CMP-ACT-010"
+        },
+        {
+          "column": "AG",
+          "header": "Component family",
+          "expected_previous": "",
+          "proposed": "Integrated rotary actuator platform"
+        },
+        {
+          "column": "AH",
+          "header": "Review status",
+          "expected_previous": "",
+          "proposed": "Primary manufacturer webpage reviewed; manufacturer claims, not independently tested"
+        },
+        {
+          "column": "AJ",
+          "header": "Sources and evidence",
+          "expected_previous": "",
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/produkte/actilink-jd\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
+        },
+        {
+          "column": "AK",
+          "header": "Comparison summary",
+          "expected_previous": "",
+          "proposed": "Function: Quasi-direct-drive actuator family combining a low-ratio planetary transmission, motor and integrated SOMANET Circulo drive.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Family and six variants are kept separate. Page headline values, maximum acceleration torque, peak torque density and safety options must not be assigned to every variant or interpreted as continuous performance. No independent humanoid deployment or current price established."
+        },
+        {
+          "column": "AL",
+          "header": "COMPONENT_CLASS",
+          "expected_previous": "",
+          "proposed": "actuator"
+        },
+        {
+          "column": "AM",
+          "header": "FUNCTION",
+          "expected_previous": "",
+          "proposed": "Quasi-direct-drive actuator family combining a low-ratio planetary transmission, motor and integrated SOMANET Circulo drive."
+        },
+        {
+          "column": "AN",
+          "header": "APPLICATIONS",
+          "expected_previous": "",
+          "proposed": "Humanoid arm, leg and torso joints; quadrupeds; exoskeletons (manufacturer application scope)."
+        },
+        {
+          "column": "AO",
+          "header": "TECHNICAL_SPECIFICATIONS",
+          "expected_previous": "",
+          "proposed": "communication_interface | EtherCAT / DS402 |  | Family communication stated by the manufacturer | https://www.synapticon.com/produkte/actilink-jd | EtherCAT / Standardisierte DS402-Kommunikation | 2026-12-14"
+        },
+        {
+          "column": "AP",
+          "header": "INTEGRATION_REQUIREMENTS",
+          "expected_previous": "",
+          "proposed": "Select exact JD 8/9/10/12 or DUO variant and its datasheet before specifying torque, ratio, mass, encoder or safety functions."
+        },
+        {
+          "column": "AQ",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Family and six variants are kept separate. Page headline values, maximum acceleration torque, peak torque density and safety options must not be assigned to every variant or interpreted as continuous performance. No independent humanoid deployment or current price established."
+        },
+        {
+          "column": "AR",
+          "header": "EVIDENCE_SCOPE",
+          "expected_previous": "",
+          "proposed": "manufacturer_webpage"
+        },
+        {
+          "column": "AS",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.synapticon.com/produkte/actilink-jd",
+          "publisher": "Synapticon",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "catalogue-additions",
+      "kind": "append_row",
+      "sheet": "Components",
+      "row": 128,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "AF",
+          "header": "Component ID",
+          "value": "CMP-DRV-005"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "No.",
+          "expected_previous": "",
+          "proposed": "128"
+        },
+        {
+          "column": "B",
+          "header": "Sensor",
+          "expected_previous": "",
+          "proposed": "SOMANET Circulo (servo-drive family)"
+        },
+        {
+          "column": "C",
+          "header": "Group",
+          "expected_previous": "",
+          "proposed": "Commercial"
+        },
+        {
+          "column": "D",
+          "header": "Manufacturer / laboratory",
+          "expected_previous": "",
+          "proposed": "Synapticon"
+        },
+        {
+          "column": "E",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "Germany"
+        },
+        {
+          "column": "G",
+          "header": "Current status",
+          "expected_previous": "",
+          "proposed": "Manufacturer-described servo-drive offering; price, stock and project lead times not published in reviewed sources."
+        },
+        {
+          "column": "R",
+          "header": "Interface / connectivity",
+          "expected_previous": "",
+          "proposed": "EtherCAT / CiA 402"
+        },
+        {
+          "column": "U",
+          "header": "List price (currency, date, source)",
+          "expected_previous": "",
+          "proposed": "Not published in reviewed sources"
+        },
+        {
+          "column": "W",
+          "header": "Where to buy",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/produkte/somanet-circulo"
+        },
+        {
+          "column": "AD",
+          "header": "Main source URL",
+          "expected_previous": "",
+          "proposed": "https://www.synapticon.com/produkte/somanet-circulo"
+        },
+        {
+          "column": "AE",
+          "header": "Notes / uncertainties",
+          "expected_previous": "",
+          "proposed": "Family-level record. Encoders, brake and safety functionality depend on options. Stated maxima are not assumed for every configuration; no certification of a complete robot or independently tested humanoid result is implied."
+        },
+        {
+          "column": "AF",
+          "header": "Component ID",
+          "expected_previous": "",
+          "proposed": "CMP-DRV-005"
+        },
+        {
+          "column": "AG",
+          "header": "Component family",
+          "expected_previous": "",
+          "proposed": "Servo positioning controller"
+        },
+        {
+          "column": "AH",
+          "header": "Review status",
+          "expected_previous": "",
+          "proposed": "Primary manufacturer webpage reviewed; manufacturer claims, not independently tested"
+        },
+        {
+          "column": "AJ",
+          "header": "Sources and evidence",
+          "expected_previous": "",
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/produkte/somanet-circulo\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
+        },
+        {
+          "column": "AK",
+          "header": "Comparison summary",
+          "expected_previous": "",
+          "proposed": "Function: Circular integrated servo-drive family for PMSM and BLDC robot-joint motors.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Family-level record. Encoders, brake and safety functionality depend on options. Stated maxima are not assumed for every configuration; no certification of a complete robot or independently tested humanoid result is implied."
+        },
+        {
+          "column": "AL",
+          "header": "COMPONENT_CLASS",
+          "expected_previous": "",
+          "proposed": "motor_drive"
+        },
+        {
+          "column": "AM",
+          "header": "FUNCTION",
+          "expected_previous": "",
+          "proposed": "Circular integrated servo-drive family for PMSM and BLDC robot-joint motors."
+        },
+        {
+          "column": "AN",
+          "header": "APPLICATIONS",
+          "expected_previous": "",
+          "proposed": "Robot and cobot actuators; motor control with optional encoder, brake and safety configurations."
+        },
+        {
+          "column": "AO",
+          "header": "TECHNICAL_SPECIFICATIONS",
+          "expected_previous": "",
+          "proposed": "communication_interface | EtherCAT / CiA 402 |  | Manufacturer family description; exact option set requires configuration selection | https://www.synapticon.com/produkte/somanet-circulo | Servoantrieb / EtherCAT | 2026-12-14"
+        },
+        {
+          "column": "AP",
+          "header": "INTEGRATION_REQUIREMENTS",
+          "expected_previous": "",
+          "proposed": "Requires compatible motor, feedback, supply, mechanical and thermal design. Select encoder, brake and safety options explicitly; commissioning tools are offered by the manufacturer."
+        },
+        {
+          "column": "AQ",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Family-level record. Encoders, brake and safety functionality depend on options. Stated maxima are not assumed for every configuration; no certification of a complete robot or independently tested humanoid result is implied."
+        },
+        {
+          "column": "AR",
+          "header": "EVIDENCE_SCOPE",
+          "expected_previous": "",
+          "proposed": "manufacturer_webpage"
+        },
+        {
+          "column": "AS",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.synapticon.com/produkte/somanet-circulo",
+          "publisher": "Synapticon",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}

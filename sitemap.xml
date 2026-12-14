@@ -62,6 +62,7 @@
   <url><loc>https://whyhumanoid.com/software/alias-robotics-ris/</loc></url>
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/thingworx-ptc/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/unitree-robotskills/</loc></url>
   <url><loc>https://whyhumanoid.com/software/v-jepa-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/yk-platform/</loc></url>
   <url><loc>https://whyhumanoid.com/software/openpi/</loc></url>
@@ -481,6 +482,10 @@
   <url><loc>https://whyhumanoid.com/humanoids/noble-machines-moby-258/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/chengdu-humanoid-robot-innovation-center-honghu-ii-259/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/highlanders-n-260/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/unsupervized-copaei-261/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/changhong-honghu-home-concept-262/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/minerva-humanoids-roger-263/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/workfar-syntro-264/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/1x/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/1xdynamics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/3d-systems/</loc></url>
@@ -593,6 +598,7 @@
   <url><loc>https://whyhumanoid.com/companies/celestica/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ceva/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/champion/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/changhong/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chengdu-humanoid-robot-innovation-center/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chery-dealers/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chla/</loc></url>
@@ -868,6 +874,7 @@
   <url><loc>https://whyhumanoid.com/companies/midea/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mind/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mindon/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/minerva-humanoids/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mine/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/minieye-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mirle-automation/</loc></url>
@@ -1012,6 +1019,8 @@
   <url><loc>https://whyhumanoid.com/companies/rivr/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/rls/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/robo-inc/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/robo-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/robokind/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/robonex/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/roboparty/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/robosavvy/</loc></url>
@@ -1148,6 +1157,7 @@
   <url><loc>https://whyhumanoid.com/companies/university-of-bristol/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/university-of-michigan/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unix/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/unsupervized/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unusual-machines/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/valmet/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vanar/</loc></url>
@@ -1173,6 +1183,7 @@
   <url><loc>https://whyhumanoid.com/companies/wiredworkers/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/wirobotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/workday/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/workfar/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/x-square/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/x-square-robot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/x-humanoid/</loc></url>
@@ -1384,8 +1395,11 @@
   <url><loc>https://whyhumanoid.com/other-robots/berkeley-humanoid-lite-arm-bhl-v1-5/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/gambit-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bipedal-self-balancing-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/viscous-rov/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/calou/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/robocook-xianchao-ark-xianglu/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cenk-ai-desk-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/rhosie-rhem-labs/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cosi-measure/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cubli-armonia-reaction-wheel-cube/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/dengfoc-inverted-pendulum/</loc></url>
@@ -1775,6 +1789,7 @@
   <url><loc>https://whyhumanoid.com/other-robots/stm32-quadcopter/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/stm32-smart-desktop-pet/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/tracked-quadruped-hybrid-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/milo-robokind/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/pham-robotics-design-study-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/bofa-physical-ai-part-2-2026/</loc></url>
   <url><loc>https://whyhumanoid.com/reports/morgan-stanley-humanoid-100-2025/</loc></url>
@@ -2274,6 +2289,7 @@
   <url><loc>https://whyhumanoid.com/other-robots/models/robotis-ai-worker-ffw-sg2/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/dobot-atom-d/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/models/robotnik-rb-vogui-plus/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/models/robo-t1/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/warehouse/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/factory/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/workflows/hospitality/</loc></url>

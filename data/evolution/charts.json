@@ -18,13 +18,13 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "256 catalogue robot entries: 236 dated + 20 date unknown. Each entry counts once.",
+   "subtitle": "260 catalogue robot entries: 236 dated + 24 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-11"
+    "end": "2026-12-14"
    },
    "columns": [
     {
@@ -368,7 +368,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-11",
+     "t": "2026-12-14",
      "value": 86,
      "partial": true,
      "items": [
@@ -463,15 +463,17 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "models": 20,
+    "models": 24,
     "items": [
      "Anigon FA-L Series",
      "Avatar Robotics Avatar humanoid (model name not disclosed)",
      "Axibo Not disclosed",
+     "Changhong Honghu (home concept)",
      "Highlanders N",
      "Linkerbot Linker Humanoid",
      "Mind Industrial platform (model unconfirmed)",
      "MindOn Not disclosed",
+     "Minerva Humanoids Roger",
      "Noble Machines Moby",
      "Noble Machines Not disclosed",
      "Nucleus Humanoid service (model unconfirmed)",
@@ -484,13 +486,15 @@
      "Rhoda Not disclosed",
      "The Bot Company Not disclosed",
      "Ubtech Cruzr 1S",
-     "Walden General-purpose platform (name unconfirmed)"
+     "Unsupervized CoPAEI",
+     "Walden General-purpose platform (name unconfirmed)",
+     "WorkFar Syntro"
     ]
    },
    "final": {
     "dated": 236,
-    "undated": 20,
-    "total": 256,
+    "undated": 24,
+    "total": 260,
     "by_year": {
      "2004": 1,
      "2005": 0,
@@ -517,10 +521,10 @@
      "2026": 86
     }
    },
-   "summary": "236 dated introductions from 2004 to 2026; 2026 has the most (86). 236 dated + 20 date unknown = 256 catalogue entries. 2026 counts to 2026-12-11.",
+   "summary": "236 dated introductions from 2004 to 2026; 2026 has the most (86). 236 dated + 24 date unknown = 260 catalogue entries. 2026 counts to 2026-12-14.",
    "coverage": {
     "included": 236,
-    "total": 256,
+    "total": 260,
     "unit": "catalogue entries",
     "excluded": [
      {
@@ -529,20 +533,28 @@
      },
      {
       "reason": "Release field empty",
-      "count": 1
+      "count": 3
      },
      {
       "reason": "Noble Machines Moby: a plan or target, not a release",
+      "count": 1
+     },
+     {
+      "reason": "Unsupervized CoPAEI: The field combines the historical platform/prototype 0.1 announcement with undated Developer Edition pre-orders. The Developer Edition introduction date is unconfirmed; its later availability is not dated from the prototype announcement.",
+      "count": 1
+     },
+     {
+      "reason": "Changhong Honghu (home concept): This is the source report date, not an established first public introduction date of the concept. Delivery dates and commercial operation remain unconfirmed.",
       "count": 1
      }
     ],
     "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 83 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "236 of 256 entries have a documented introduction date (92%). 20 remain undated and are shown separately, outside the timeline.",
+   "status_note": "236 of 260 entries have a documented introduction date (91%). 24 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-11",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-14",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -620,12 +632,12 @@
      ],
      [
       "Date unknown",
-      "20",
-      "Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; The Bot Company Not disclosed; Ubtech Cruzr 1S; Walden General-purpose platform (name unconfirmed)"
+      "24",
+      "Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
      ],
      [
       "Total",
-      "256",
+      "260",
       "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]

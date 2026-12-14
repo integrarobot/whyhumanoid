@@ -4959,6 +4959,42 @@
       "page": "https://www.ruidiculous.com/",
       "result": "Queued 10 December 2026 after the sourced catalogue addition. No model-specific full-body image has been reviewed for publication in this batch; no image or cutout is assigned.",
       "sources": []
+    },
+    "261": {
+      "recorded": {
+        "Lab": "Unsupervized",
+        "Robot": "CoPAEI"
+      },
+      "status": "queued",
+      "result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image.",
+      "sources": []
+    },
+    "262": {
+      "recorded": {
+        "Lab": "Changhong",
+        "Robot": "Honghu (home concept)"
+      },
+      "status": "queued",
+      "result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image.",
+      "sources": []
+    },
+    "263": {
+      "recorded": {
+        "Lab": "Minerva Humanoids",
+        "Robot": "Roger"
+      },
+      "status": "queued",
+      "result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image.",
+      "sources": []
+    },
+    "264": {
+      "recorded": {
+        "Lab": "WorkFar",
+        "Robot": "Syntro"
+      },
+      "status": "queued",
+      "result": "New catalogue record added 2026-12-14. Image sourcing and identity review remain pending; this content update adds no image.",
+      "sources": []
     }
   },
   "scopes": [

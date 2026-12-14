@@ -4,8 +4,8 @@ import { buildAtlas, snapshotProblems, MODALITIES, LEARNING_USES, useLabel } fro
 
 export const DATASETS_PATH = '/data/datasets/atlas.json';
 export const DATASETS_API_PATH = '/v1/atlases/datasets';
-export const DATASETS_ATLAS = Object.freeze({ id:'datasets', title:'Robot Learning Data Atlas', access:'public', path:DATASETS_API_PATH, collections:['resources','quantities','data_supply.providers'] });
-export const MAX_DATASETS_BYTES = 1024 * 1024;
+export const DATASETS_ATLAS = Object.freeze({ id:'datasets', title:'Robot learning resources and source-reviewed data suppliers', access:'public', path:DATASETS_API_PATH, collections:['resources','quantities','data_supply.providers'] });
+export const MAX_DATASETS_BYTES = 2 * 1024 * 1024;
 const skeleton = buildAtlas({ catalogue:[], metrics:[] });
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const keys = (value, allowed) => object(value) && Object.keys(value).every(key=>allowed.includes(key));
