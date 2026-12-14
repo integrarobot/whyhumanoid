@@ -1,7 +1,7 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261214-association-catalogue-additions",
-  "created_at": "2026-12-14T10:02:46.927455Z",
+  "created_at": "2026-12-14T10:08:19.668137Z",
   "created_by": "Codex",
   "basis": {
     "workbook_modified_time": "2026-12-14T10:00:01.312Z"
@@ -628,13 +628,13 @@
           "column": "AJ",
           "header": "Sources and evidence",
           "expected_previous": "",
-          "proposed": "Manufacturer source reviewed 2026-12-14: https://pulsarhri.com/actuators/"
+          "proposed": "Pulsar HRI product page\nhttps://pulsarhri.com/actuators/\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
         },
         {
           "column": "AK",
           "header": "Comparison summary",
           "expected_previous": "",
-          "proposed": "Quasi-direct-drive rotary actuation for mobile robotics. Nominal, 25%-duty peak and 2-second maximum torque are distinct regimes. Do not compare the 90 N m transient value as continuous torque. Price, thermal test protocol and a named humanoid integration are not established."
+          "proposed": "Function: Quasi-direct-drive rotary actuation for mobile robotics.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Nominal, 25%-duty peak and 2-second maximum torque are distinct regimes. Do not compare the 90 N m transient value as continuous torque. Price, thermal test protocol and a named humanoid integration are not established."
         },
         {
           "column": "AL",
@@ -798,13 +798,13 @@
           "column": "AJ",
           "header": "Sources and evidence",
           "expected_previous": "",
-          "proposed": "Manufacturer source reviewed 2026-12-14: https://www.synapticon.com/actilink-jdx"
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/actilink-jdx\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
         },
         {
           "column": "AK",
           "header": "Comparison summary",
           "expected_previous": "",
-          "proposed": "Integrated motor, planetary transmission, servo drive, encoders and functional-safety design for humanoid and quadruped joints. Customisable platform, not one fixed-rated product. Detailed torque, speed, mass, price and delivery data are not public here. Designed for certifiable functional safety does not establish certification of every configuration or a complete humanoid."
+          "proposed": "Function: Integrated motor, planetary transmission, servo drive, encoders and functional-safety design for humanoid and quadruped joints.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Customisable platform, not one fixed-rated product. Detailed torque, speed, mass, price and delivery data are not public here. Designed for certifiable functional safety does not establish certification of every configuration or a complete humanoid."
         },
         {
           "column": "AL",
@@ -968,13 +968,13 @@
           "column": "AJ",
           "header": "Sources and evidence",
           "expected_previous": "",
-          "proposed": "Manufacturer source reviewed 2026-12-14: https://www.synapticon.com/produkte/actilink-jd"
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/produkte/actilink-jd\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
         },
         {
           "column": "AK",
           "header": "Comparison summary",
           "expected_previous": "",
-          "proposed": "Quasi-direct-drive actuator family combining a low-ratio planetary transmission, motor and integrated SOMANET Circulo drive. Family and six variants are kept separate. Page headline values, maximum acceleration torque, peak torque density and safety options must not be assigned to every variant or interpreted as continuous performance. No independent humanoid deployment or current price established."
+          "proposed": "Function: Quasi-direct-drive actuator family combining a low-ratio planetary transmission, motor and integrated SOMANET Circulo drive.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Family and six variants are kept separate. Page headline values, maximum acceleration torque, peak torque density and safety options must not be assigned to every variant or interpreted as continuous performance. No independent humanoid deployment or current price established."
         },
         {
           "column": "AL",
@@ -1138,13 +1138,13 @@
           "column": "AJ",
           "header": "Sources and evidence",
           "expected_previous": "",
-          "proposed": "Manufacturer source reviewed 2026-12-14: https://www.synapticon.com/produkte/somanet-circulo"
+          "proposed": "Synapticon product page\nhttps://www.synapticon.com/produkte/somanet-circulo\nAccessed: 2026-12-14\nReview status: Manufacturer webpage; product claims not independently tested"
         },
         {
           "column": "AK",
           "header": "Comparison summary",
           "expected_previous": "",
-          "proposed": "Circular integrated servo-drive family for PMSM and BLDC robot-joint motors. Family-level record. Encoders, brake and safety functionality depend on options. Stated maxima are not assumed for every configuration; no certification of a complete robot or independently tested humanoid result is implied."
+          "proposed": "Function: Circular integrated servo-drive family for PMSM and BLDC robot-joint motors.\nEvidence: Manufacturer webpage reviewed 2026-12-14\nLimits: Family-level record. Encoders, brake and safety functionality depend on options. Stated maxima are not assumed for every configuration; no certification of a complete robot or independently tested humanoid result is implied."
         },
         {
           "column": "AL",
