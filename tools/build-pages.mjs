@@ -1726,11 +1726,12 @@ ${offerHtml({ heading: 'Two ways to put research to work', id: 'offer', showTria
 // ---------- agents (25 Nov 2026): the same subscription through the API, MCP and the command-line tool ----------
 const code = (s) => `<pre class="code"><code>${esc(s)}</code></pre>`;
 function agentsPage() {
+  const supplierGuide = read('data/datasets/atlas.json').data_supply?.providers.length ? `<section id="data-supply"><h2>Data providers and conditions</h2><p>The public Datasets atlas includes <code>data_supply.providers</code>: source-reviewed provider services, capture methods, signals, access conditions, linked resource IDs and explicit unknowns. Read it with <code>get_atlas {"name":"datasets"}</code> or <code>GET /v1/atlases/datasets</code>. Provider offers are claims, not tested performance or current availability. <a href="/datasets/#data-supply">Explore the provider profiles</a>.</p></section>` : '';
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, 'Agents']])}
 <article class="entity">
 <p class="kicker">For your software agents</p>
 <h1>Use the catalogue from your agents</h1>
-<section id="data-supply"><h2>Data providers and conditions</h2><p>The public Datasets atlas includes <code>data_supply.providers</code>: source-reviewed provider services, capture methods, signals, access conditions, linked resource IDs and explicit unknowns. Read it with <code>get_atlas {"name":"datasets"}</code> or <code>GET /v1/atlases/datasets</code>. Provider offers are claims, not tested performance or current availability. <a href="/datasets/#data-supply">Explore the provider profiles</a>.</p></section>
+${supplierGuide}
 <p class="lede">Your agents can read Why Humanoid? the way you do: the free catalogue without any key, and complete Deployments with your subscription. Same account, same access, no extra charge.</p>
 <p><a href="/agents.md">Markdown setup guide</a> · <a href="/llms.txt">Catalogue index for agents</a> · <a href="/.well-known/mcp.json">MCP manifest</a></p>
 <p><a href="/agents/demo/">Watch a recorded ChatGPT session using the read-only connection →</a></p>
@@ -1950,12 +1951,13 @@ ${comparatorMethod()}
   return page({ title: 'Verification Standard v1.0, method and sources · Why Humanoid?', description: 'Why Humanoid? Verification Standard v1.0: evidence tiers V0–V4, industrial readiness HRL, comparable specifications, source history, corrections and editorial independence.', path: '/method/', body, type: 'article', head: verificationHead(), tail: verificationTail() });
 }
 
+const dataProviderPaths = () => (read('data/datasets/atlas.json').data_supply?.providers ?? []).map(providerPath);
 export function sitemapUrls(model) {
   // The editorial sections join the sitemap only once editorial/config.json publishes them.
   return [...sitemapCore(model), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2119,6 +2121,7 @@ export function buildPages(registry = readRegistry()) {
   for (const r of model.otherRobots) { (next.other_robots[r.key] ??= []).includes(r.slug) || next.other_robots[r.key].push(r.slug); }
   // Software profiles and comparisons (30 Nov 2026): every address ever published stays answering.
   next.software = [...new Set([...(registry.software ?? []), ...softwarePaths()])];
+  if (registry.dataset_providers || dataProviderPaths().length) next.dataset_providers = [...new Set([...(registry.dataset_providers ?? []), ...dataProviderPaths()])];
   // Wiki addresses (30 Nov 2026): append-only too; a withdrawn article keeps answering with a retired page.
   next.wiki = [...new Set([...(registry.wiki ?? []), ...wikiUrls(wiki)])];
   // Benchmark profiles (30 Nov 2026): append-only; a withdrawn profile keeps answering with a retired page.
@@ -2230,6 +2233,7 @@ export function buildPages(registry = readRegistry()) {
   { const lost = (next.investment ?? []).filter((p) => p.startsWith('/investment/etf-overlap/four-funds/') && !etfArchivePaths().includes(p)); if (lost.length && !isFixtureDir()) throw new Error(`ETF four-fund cuts no longer listed: ${lost.join(', ')}`); }
   // Nor is a registered exact-date group (tools/etf-overlap-groups.mjs).
   { const lost = (next.investment ?? []).filter((p) => p.startsWith('/investment/etf-overlap/groups/') && !etfArchivePaths().includes(p)); if (lost.length && !isFixtureDir()) throw new Error(`ETF exact-date groups no longer listed: ${lost.join(', ')}`); }
+  for (const path of next.dataset_providers ?? []) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'data provider'));
   for (const path of next.offers) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'commercial offer'));
   for (const path of next.answers) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'answer'));
   for (const path of next.other_robot_pages) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'other robot'));
