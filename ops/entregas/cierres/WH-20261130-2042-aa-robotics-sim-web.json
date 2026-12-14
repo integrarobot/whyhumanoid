@@ -1,0 +1,42 @@
+{
+  "id": "WH-20261130-2042-aa-robotics-sim-web",
+  "tarea": "AA-Robotics-Sim v0.1 en el Robotics Evaluation Atlas de la web pública: el benchmark y sus 307 resultados publicados como constan en su fuente, con el gráfico de evolución de Benchmarks etiquetado como selección.",
+  "origen": "Javier («Corrige la prueba de interfaz, abre la revisión y avisa a Codex para verificar el cambio. Esta autorización se limita a la web pública», 30/11/2026); revisiones de Codex en la PR 283.",
+  "fecha": "2026-11-30T20:42:16+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "data/benchmarks/atlas.json regenerado con export-benchmarks desde la lectura del maestro de las 18:17:53 UTC: 26 benchmarks, 2.657 resultados y 420 grupos de comparabilidad. AA-Robotics-Sim aporta 1 benchmark y 307 resultados en 31 grupos; las 2.350 filas anteriores son idénticas.",
+    "Gráfico de evolución de Benchmarks (tools/evolution-model.mjs):\n- se presenta como una selección de dos grupos de Physics-IQ, 8 de 2.657 resultados;\n- los resultados excluidos se separan en «Dated results outside the displayed groups» (1.207 en 158 grupos) y «Results without a result date from their source» (1.442 en 289 grupos);\n- el resto del gráfico no cambia.",
+    "Pruebas: server/test/benchmarks.test.js fija 26/2.657 y 420 grupos, y añade las unidades nativas nuevas; tools/test-benchmarks-ui.mjs comprueba las configuraciones del índice de AA en el comparador; tools/test-evolution.mjs comprueba la cobertura y que el texto no diga «only» ni «one benchmark».",
+    "Correcciones de redacción de las revisiones de Codex 6118711915 y 6118803887, aplicadas en 2922d92 y 3bb55eb."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "PR 283",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/283"
+    },
+    {
+      "etiqueta": "Pages de 53829e6",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46494414387"
+    }
+  ],
+  "despliegue": [
+    "Codex aprobó la cabeza 3bb55ebc155b4c916e6b1f3fa2befb73446f3d22 (revisión 6118909440). La PR 283 se fusionó solo en esa cabeza, tras CI 46493803301 correcto: merge 53829e6a4e3f516be7ef71da4e1d36cb61cc1f23.",
+    "Pages 46494414387 y CI de main 46494417164 correctos.",
+    "Solo web pública: sin Worker, sin importación a D1 y sin cambios en el maestro ni de acceso."
+  ],
+  "verificaciones": [
+    "Antes de publicar: CI local completa en verde, con pruebas del servidor, de interfaz y de evolución.",
+    "Producción (whyhumanoid.com, sin caché):\n- /data/benchmarks/atlas.json y /data/evolution/charts.json son idénticos byte a byte a main 53829e6 (SHA-256 8ff3c391… y ea857d69…);\n- el atlas servido tiene 26 benchmarks, 2.657 resultados, 420 grupos y el benchmark de AA;\n- /benchmarks/ muestra AA-Robotics-Sim, «Partial: 8 of 2657 results, from the two selected Physics-IQ groups.» y las dos líneas de exclusión con 158 y 289 grupos;\n- la portada muestra «26 resources» en Benchmarks."
+  ],
+  "pendientes": [
+    "La API y el MCP siguen sirviendo 25 benchmarks y 2.350 resultados: AA-Robotics-Sim no está en D1 porque la autorización se limitó a la web. Para incorporarlo hace falta una autorización aparte y la importación acotada con benchmark_ids=bm-aa-robotics-sim, con simulación primero."
+  ],
+  "siguiente_accion": "Codex registra su aviso y Javier confirma la recepción. Si Javier lo autoriza, se prepara la importación acotada de AA-Robotics-Sim a D1."
+}
