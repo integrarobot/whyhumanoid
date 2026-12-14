@@ -1,0 +1,52 @@
+{
+  "id": "WH-20261214-1349-g1-planificador-publicado",
+  "tarea": "Actualizar y verificar la web con el planificador de célula del Unitree G1 y sus límites articulares oficiales.",
+  "origen": "Javier: actualiza la web, continuación de la sustitución del humanoide genérico.",
+  "fecha": "2026-12-14T13:49:59+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Publicado el Unitree G1 modo 15 con Dex1-1, a escala original y con límites de posición y velocidad del URDF para 33 articulaciones móviles; animación común para Blender y visor.",
+    "Actualizados Blender editable, GLB, vídeo de 46 segundos, paquete fuente con originales y licencia, interfaz con ángulos y rangos y exportación/importación con identidad del modelo.",
+    "Versionados scripts, módulos, geometría, estilos, imágenes y descargas para evitar mezclar recursos del humanoide anterior en caché."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planificador publicado",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-workcell/"
+    },
+    {
+      "etiqueta": "Entrada desde Simulators",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/828"
+    },
+    {
+      "etiqueta": "CI correcto de la versión final",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49285383143"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49289166329"
+    }
+  ],
+  "despliegue": [
+    "PR828 fusionado tras CI correcto en el head c8e9d39c2dd0979f74ceb7d795f01b9592e55d6a. Commit de fusión 2131c9c0dc2715e7d20950c8953fe4d58cb3df11.",
+    "Pages 49289166329 completado con éxito. Catorce recursos públicos contrastados por hash o contrato visible y enlace desde Simulators verificado.",
+    "Visor comprobado en producción el 14/12/2026 a las 13:48 Europe/Madrid: cero errores de ejecución y de solicitudes en los recorridos verificados. El navegador integrado volvió a estar disponible y se completó el flujo sin usar Chrome en primer plano."
+  ],
+  "verificaciones": [
+    "Diez pruebas del planificador, 79 configuraciones FK independientes y límites entre muestras a 60 Hz correctos.",
+    "Blender: 1.105 posturas, 33 restricciones, sin violaciones. GLB: los 42 marcos coinciden con la cinemática en 17 instantes; altura original y suelas a Z=0 conservadas.",
+    "Producción: reproducción, fases, vistas, fallo por alcance, exportación e importación, descargas, 320/390 px, fallo de carga y JavaScript desactivado correctos. Recursos antiguos sin versión bloqueados en la prueba de caché, con el G1 funcionando.",
+    "CSP existente conservada, auditoría de dependencias y CI general correctos; vídeo de 46 segundos, CRC del paquete y hashes de los originales OEM comprobados."
+  ],
+  "pendientes": [
+    "La planificación no valida colisiones, contacto, agarre, equilibrio, pares, aceleraciones ni calidad del proceso. TCP y agarres son hipótesis identificadas; no se acredita viabilidad industrial."
+  ],
+  "siguiente_accion": "La versión publicada se puede usar desde Simulators. Cualquier validación de hardware o proceso requiere un encargo de ingeniería con su alcance específico.",
+  "corrige": "WH-20261214-1246-g1-planificador-publicacion-pendiente"
+}
