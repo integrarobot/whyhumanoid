@@ -3,14 +3,14 @@
  "version": "1.0.0",
  "framework_version": "1.0.0",
  "note": "The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue's existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by Why Humanoid?. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.",
- "cutoff": "2026-12-11",
- "reviewed_at": "2026-12-11",
+ "cutoff": "2026-12-14",
+ "reviewed_at": "2026-12-14",
  "source_review_dates": "Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.",
  "corpus": {
   "catalogue": {
    "tab": "Integrators",
-   "providers": 68,
-   "snapshot": "2026-12-11T17:06:43.795Z"
+   "providers": 70,
+   "snapshot": "2026-12-14T10:37:06.990479+00:00"
   },
   "linked_evidence": {
    "tabs": [
@@ -343,54 +343,54 @@
   "Whether any requirement is met"
  ],
  "counts": {
-  "providers": 68,
-  "records": 544,
+  "providers": 70,
+  "records": 560,
   "by_criterion": {
    "paid_repetition": {
     "limited": 31,
-    "stated_only": 29,
+    "stated_only": 31,
     "unknown": 8
    },
    "fleet_performance": {
     "limited": 27,
     "stated_only": 5,
-    "unknown": 36
+    "unknown": 38
    },
    "operations_integration": {
     "limited": 18,
-    "stated_only": 47,
+    "stated_only": 49,
     "unknown": 3
    },
    "repeatable_delivery": {
     "limited": 9,
     "stated_only": 22,
-    "unknown": 37
+    "unknown": 39
    },
    "economics_contract": {
     "limited": 3,
     "stated_only": 49,
-    "unknown": 16
+    "unknown": 18
    },
    "data_learning": {
     "limited": 5,
     "stated_only": 18,
-    "unknown": 45
+    "unknown": 47
    },
    "team_domain": {
     "limited": 39,
-    "stated_only": 27,
+    "stated_only": 29,
     "unknown": 2
    },
    "continuity_exit": {
     "limited": 5,
-    "stated_only": 60,
-    "unknown": 3
+    "stated_only": 61,
+    "unknown": 4
    }
   },
   "by_coverage": {
    "limited": 137,
-   "stated_only": 257,
-   "unknown": 150
+   "stated_only": 264,
+   "unknown": 159
   }
  },
  "providers": [
@@ -13740,6 +13740,443 @@
    ]
   },
   {
+   "id": "int_e3r_automation",
+   "name": "E3R Automation Systems S.L.",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-14",
+   "source_sha256": "70d117693c72b3d20ad58cf11c017dd115445d18a3ebb782c8041d4812dfda75",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "E3R Automation Systems describes its supplier and integration role. Named delivered humanoid customers, paid work, operating months and repeated deployments are not established in the reviewed record.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "E3R Automation Systems's role is described by the provider, without proof of a completed humanoid delivery.",
+       "remaining": "Its actual responsibilities on a delivered project, and the remaining commercial and reference evidence, are unknown.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "The E3R Automation Systems record describes an offering or provider background; it does not establish the remaining project-specific evidence."
+      }
+     ],
+     "next_question": "Which paid humanoid customer project, reference and operating period can E3R Automation Systems document?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "roles",
+       "excerpt": "Independent systems integrator; intralogistics engineering; software orchestration provider",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "No comparable humanoid fleet, operating hours, intervention rate, measured availability or accepted output is established for E3R Automation Systems in the reviewed record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "No comparable humanoid fleet, operating hours, intervention rate, measured availability or accepted output is established for E3R Automation Systems in the reviewed record."
+      }
+     ],
+     "next_question": "Which site cohort, configuration, workload and measured intervention and output data can E3R Automation Systems document?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "limitations",
+       "excerpt": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "stated_only",
+     "summary": "E3R Automation Systems describes its own intralogistics management, execution and orchestration software, including WMS/WES. A delivered humanoid interface, operating support workflow and measured integration result are not established.",
+     "addressed": [
+      {
+       "sub": "system_interfaces",
+       "label": "PLC, line control, MES/WMS and quality interfaces",
+       "basis": "stated",
+       "note": "The provider describes an intralogistics software and orchestration stack.",
+       "remaining": "Specific humanoid, PLC, MES/WMS interfaces and customer acceptance tests remain unknown.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "spares_maintenance",
+        "training_exceptions",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "Spares, travel and maintenance",
+        "Training and exception handling",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "The E3R Automation Systems record describes an offering or provider background; it does not establish the remaining project-specific evidence."
+      }
+     ],
+     "next_question": "Which humanoid and factory interfaces has E3R commissioned, and what tests and support commitments would apply to this project?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "software_stack",
+       "excerpt": "Own intralogistics management, execution and orchestration software; WMS/WES",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "The reviewed E3R Automation Systems record establishes no comparable humanoid customer deliveries, commissioning effort, reused interfaces or second-site cost.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The reviewed E3R Automation Systems record establishes no comparable humanoid customer deliveries, commissioning effort, reused interfaces or second-site cost."
+      }
+     ],
+     "next_question": "Which comparable humanoid projects document commissioning effort, reused interfaces and the cost of a second installation?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "limitations",
+       "excerpt": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "E3R Automation Systems has no scoped humanoid project quotation, full operating-cost breakdown, acceptance terms or matched payback in the reviewed record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "E3R Automation Systems has no scoped humanoid project quotation, full operating-cost breakdown, acceptance terms or matched payback in the reviewed record."
+      }
+     ],
+     "next_question": "Can E3R Automation Systems provide a dated project quote covering integration, human assistance, maintenance, acceptance and exit costs?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "limitations",
+       "excerpt": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "The reviewed E3R Automation Systems record does not allocate data ownership, training rights, remote access, retention, portability or measured learning on a stated robot version.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "The reviewed E3R Automation Systems record does not allocate data ownership, training rights, remote access, retention, portability or measured learning on a stated robot version."
+      }
+     ],
+     "next_question": "What data rights, remote-access controls, retention and export terms, and versioned regression tests would E3R Automation Systems offer?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "limitations",
+       "excerpt": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "E3R Automation Systems describes engineering and integration services. This establishes a stated business activity; accountable humanoid project staff, comparable physical deliveries and customer references are not established.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "E3R Automation Systems describes engineering and integration as part of its provider role.",
+       "remaining": "Process-specific competence on a comparable delivered humanoid project is unconfirmed.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "The provider description does not establish accountable staffing, delivered humanoid experience, customer references or responses to failures."
+      }
+     ],
+     "next_question": "Who is accountable for delivery and support at E3R Automation Systems, and which comparable physical projects can be referenced?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "roles",
+       "excerpt": "Independent systems integrator; intralogistics engineering; software orchestration provider",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "unknown",
+     "summary": "The reviewed E3R Automation Systems record does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments for a humanoid project.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "version_support",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Hardware and version support and spares",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "The reviewed E3R Automation Systems record does not establish support capacity, version lifecycle, spare-parts obligations or handover and exit commitments for a humanoid project."
+      }
+     ],
+     "next_question": "What support, dependency, spare-parts and handover commitments would survive a supplier or software change?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_e3r_automation",
+       "field": "limitations",
+       "excerpt": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://e3rautomation.com/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/e3r-automation-systems",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "int_extend_robotics",
    "name": "Extend Robotics",
    "status": "humanoid",
@@ -26929,6 +27366,481 @@
         {
          "url": "https://minetechnology.io/es/casos/txistu",
          "locator": "Provider service/platform page cited in the existing source review; exact service scope in catalogue"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "int_ml_humanoids",
+   "name": "ML Humanoids S.L.",
+   "status": "humanoid",
+   "group": "offering",
+   "group_label": "Commercial offering",
+   "catalogue_status": "Humanoid-specific provider",
+   "catalogue_reviewed_at": "2026-12-14",
+   "source_sha256": "26d7449aa746da22d32c788e1deeb407f38283bd6f432b5dbece9c49ced4aca1",
+   "criteria": [
+    {
+     "criterion": "paid_repetition",
+     "coverage": "stated_only",
+     "summary": "ML Humanoids describes its supplier and integration role. Named delivered humanoid customers, paid work, operating months and repeated deployments are not established in the reviewed record.",
+     "addressed": [
+      {
+       "sub": "provider_role",
+       "label": "This provider's role in the work",
+       "basis": "stated",
+       "note": "ML Humanoids's role is described by the provider, without proof of a completed humanoid delivery.",
+       "remaining": "Its actual responsibilities on a delivered project, and the remaining commercial and reference evidence, are unknown.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "customers_sites_units",
+        "paid_status",
+        "operating_period",
+        "expansion_renewal",
+        "customer_reference"
+       ],
+       "labels": [
+        "Distinct customers, sites and units",
+        "Paid work versus free trials",
+        "Operating months",
+        "Executed expansion and renewal",
+        "Relevant authorised customer reference"
+       ],
+       "reason": "The ML Humanoids record describes an offering or provider background; it does not establish the remaining project-specific evidence."
+      }
+     ],
+     "next_question": "Which paid humanoid customer project, reference and operating period can ML Humanoids document?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "roles",
+       "excerpt": "Independent systems integrator; humanoid distributor; application engineering and maintenance provider",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "fleet_performance",
+     "coverage": "unknown",
+     "summary": "No comparable humanoid fleet, operating hours, intervention rate, measured availability or accepted output is established for ML Humanoids in the reviewed record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "cohort_exposure",
+        "configuration_workload",
+        "availability_interventions",
+        "failures_mtbf",
+        "output_quality",
+        "worst_site"
+       ],
+       "labels": [
+        "Cohort, exclusions, robot-hours and dates",
+        "Configuration and workload",
+        "Availability denominator, intervention rate and recovery time",
+        "Failure definition and MTBF",
+        "Accepted output per shift and quality against the same manual baseline",
+        "Worst-site results"
+       ],
+       "reason": "No comparable humanoid fleet, operating hours, intervention rate, measured availability or accepted output is established for ML Humanoids in the reviewed record."
+      }
+     ],
+     "next_question": "Which site cohort, configuration, workload and measured intervention and output data can ML Humanoids document?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "limitations",
+       "excerpt": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "operations_integration",
+     "coverage": "stated_only",
+     "summary": "ML Humanoids offers integration, commissioning, maintenance, training and technical support. The record does not establish response commitments, system interfaces or service performance on a delivered humanoid project.",
+     "addressed": [
+      {
+       "sub": "training_exceptions",
+       "label": "Training and exception handling",
+       "basis": "stated",
+       "note": "Training and technical support are offered as services.",
+       "remaining": "Training scope, exception handling and the customer labour required are not established.",
+       "evidence": [
+        0
+       ]
+      },
+      {
+       "sub": "spares_maintenance",
+       "label": "Spares, travel and maintenance",
+       "basis": "stated",
+       "note": "Preventive and corrective maintenance and component replacement are offered.",
+       "remaining": "Stock, maintenance intervals, parts lead times, travel terms and measured delivery remain unknown.",
+       "evidence": [
+        1
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "response_restoration",
+        "system_interfaces",
+        "real_input_tests",
+        "remaining_labour"
+       ],
+       "labels": [
+        "Response and restoration times and on-call coverage",
+        "PLC, line control, MES/WMS and quality interfaces",
+        "Environmental tests with real customer inputs",
+        "Teleoperation and the customer's remaining labour"
+       ],
+       "reason": "The offering does not establish these operating commitments or tests on a customer humanoid project."
+      }
+     ],
+     "next_question": "What response times, parts arrangements, interfaces, training and human supervision would ML Humanoids commit to for a scoped project?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "services",
+       "excerpt": "Use-case assessment; application engineering; pilots and proofs of concept as offered; integration; commissioning; preventive and corrective maintenance; training and technical support",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "offer",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      },
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "support",
+       "excerpt": "Preventive inspections; incident resolution and component replacement; technical assistance; optimisation, as offered",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "offer",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "repeatable_delivery",
+     "coverage": "unknown",
+     "summary": "The reviewed ML Humanoids record establishes no comparable humanoid customer deliveries, commissioning effort, reused interfaces or second-site cost.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "comparable_sites",
+        "commissioning_effort",
+        "reuse_adaptation",
+        "second_site_cost",
+        "bottleneck"
+       ],
+       "labels": [
+        "Comparable sites",
+        "Commissioning time and engineering hours",
+        "Reused interfaces and site adaptations",
+        "Second-site cost",
+        "The specific bottleneck that must improve"
+       ],
+       "reason": "The reviewed ML Humanoids record establishes no comparable humanoid customer deliveries, commissioning effort, reused interfaces or second-site cost."
+      }
+     ],
+     "next_question": "Which comparable humanoid projects document commissioning effort, reused interfaces and the cost of a second installation?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "limitations",
+       "excerpt": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "economics_contract",
+     "coverage": "unknown",
+     "summary": "ML Humanoids has no scoped humanoid project quotation, full operating-cost breakdown, acceptance terms or matched payback in the reviewed record.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "scoped_quote",
+        "full_cost",
+        "recurring_charges",
+        "acceptance_warranty",
+        "payback"
+       ],
+       "labels": [
+        "Dated scoped quote, currency, validity and contracting mode",
+        "Installation, integration, energy, human assistance, maintenance, travel, downtime and rejects",
+        "Subscriptions, usage charges, minimums and overages",
+        "Acceptance, warranty and responsibility for failures",
+        "Payback for the same demand and accepted output"
+       ],
+       "reason": "ML Humanoids has no scoped humanoid project quotation, full operating-cost breakdown, acceptance terms or matched payback in the reviewed record."
+      }
+     ],
+     "next_question": "Can ML Humanoids provide a dated project quote covering integration, human assistance, maintenance, acceptance and exit costs?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "limitations",
+       "excerpt": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "data_learning",
+     "coverage": "unknown",
+     "summary": "The reviewed ML Humanoids record does not allocate data ownership, training rights, remote access, retention, portability or measured learning on a stated robot version.",
+     "addressed": [],
+     "unresolved": [
+      {
+       "subs": [
+        "data_rights",
+        "security_remote",
+        "retention_portability",
+        "measured_learning"
+       ],
+       "labels": [
+        "Data collected, ownership, access and training or reuse permission",
+        "Security and remote access",
+        "Retention, deletion, export and configuration or log portability",
+        "Measured learning on a stated version, with regression tests"
+       ],
+       "reason": "The reviewed ML Humanoids record does not allocate data ownership, training rights, remote access, retention, portability or measured learning on a stated robot version."
+      }
+     ],
+     "next_question": "What data rights, remote-access controls, retention and export terms, and versioned regression tests would ML Humanoids offer?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "limitations",
+       "excerpt": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters.",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "catalogue",
+       "claim": "boundary",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "team_domain",
+     "coverage": "stated_only",
+     "summary": "ML Humanoids describes engineering and integration services. This establishes a stated business activity; accountable humanoid project staff, comparable physical deliveries and customer references are not established.",
+     "addressed": [
+      {
+       "sub": "process_expertise",
+       "label": "Process and quality expertise",
+       "basis": "stated",
+       "note": "ML Humanoids describes engineering and integration as part of its provider role.",
+       "remaining": "Process-specific competence on a comparable delivered humanoid project is unconfirmed.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "accountable_roles",
+        "deployment_experience",
+        "references",
+        "staffing_continuity",
+        "failure_responses"
+       ],
+       "labels": [
+        "Accountable delivery and support roles",
+        "Physical deployment experience",
+        "References",
+        "Staffing continuity",
+        "Documented responses to failures and technology changes"
+       ],
+       "reason": "The provider description does not establish accountable staffing, delivered humanoid experience, customer references or responses to failures."
+      }
+     ],
+     "next_question": "Who is accountable for delivery and support at ML Humanoids, and which comparable physical projects can be referenced?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "roles",
+       "excerpt": "Independent systems integrator; humanoid distributor; application engineering and maintenance provider",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "criterion": "continuity_exit",
+     "coverage": "stated_only",
+     "summary": "ML Humanoids offers technical assistance and component replacement. The record gives no model-specific lifecycle, guaranteed service capacity, spare-parts period or handover and exit terms.",
+     "addressed": [
+      {
+       "sub": "version_support",
+       "label": "Hardware and version support and spares",
+       "basis": "stated",
+       "note": "Component replacement and technical assistance are offered.",
+       "remaining": "Covered models, versions, parts duration and enforceable support commitments remain unknown.",
+       "evidence": [
+        0
+       ]
+      }
+     ],
+     "unresolved": [
+      {
+       "subs": [
+        "service_capacity",
+        "dependencies",
+        "handover_exit",
+        "future_services"
+       ],
+       "labels": [
+        "Service capacity",
+        "OEM and software dependencies",
+        "Transfer, handover and exit terms",
+        "Optional future services with pricing and portability"
+       ],
+       "reason": "The ML Humanoids record describes an offering or provider background; it does not establish the remaining project-specific evidence."
+      }
+     ],
+     "next_question": "Which models, spare-parts periods, software versions and handover obligations would ML Humanoids support contractually?",
+     "evidence": [
+      {
+       "source_kind": "catalogue",
+       "record_id": "int_ml_humanoids",
+       "field": "support",
+       "excerpt": "Preventive inspections; incident resolution and component replacement; technical assistance; optimisation, as offered",
+       "excerpt_type": "Catalogue field excerpt (curated summary, not a verbatim quote from the original source)",
+       "attribution": "assessed_provider",
+       "claim": "description",
+       "record_checked_at": "2026-12-14",
+       "record_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+       "sources": [
+        {
+         "url": "https://www.mlhumanoids.es/en/",
+         "locator": null
+        },
+        {
+         "url": "https://anima-humanoides.es/asociados/ml-humanoids",
+         "locator": null
         }
        ]
       }

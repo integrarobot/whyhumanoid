@@ -1,12 +1,12 @@
 {
  "title": "Integrators",
  "note": "Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.",
- "snapshot": "2026-12-11T17:06:43.795Z",
+ "snapshot": "2026-12-14T10:37:06.990479+00:00",
  "source": {
   "tab": "Integrators",
   "table": "IntegratorsCatalog",
   "columns": 26,
-  "rows": 68
+  "rows": 70
  },
  "statuses": [
   {
@@ -14,7 +14,7 @@
    "label": "Humanoid-specific provider",
    "short": "Humanoid-specific",
    "note": "Explicit humanoid work or offering in reviewed sources. Not a validation of production results.",
-   "count": 63,
+   "count": 65,
    "ids": [
     "int_syntech",
     "int_intec",
@@ -78,7 +78,9 @@
     "int_ctag",
     "int_nort3d",
     "int_wehumanoid",
-    "int_robosavvy"
+    "int_robosavvy",
+    "int_ml_humanoids",
+    "int_e3r_automation"
    ]
   },
   {
@@ -139,7 +141,7 @@
    "status": "humanoid",
    "label": "Commercial offering",
    "explanation": "A described humanoid product or service offering, sometimes with a demonstrator or a proposed protocol. No named completed humanoid project.",
-   "count": 22
+   "count": 24
   },
   {
    "id": "simulation",
@@ -164,8 +166,8 @@
   }
  ],
  "counts": {
-  "providers": 68,
-  "humanoid": 63,
+  "providers": 70,
+  "humanoid": 65,
   "projects": 8,
   "linked_projects": 26,
   "capabilities": 93,
@@ -327,22 +329,22 @@
    {
     "id": "distribution",
     "label": "Distribution and supply",
-    "count": 22
+    "count": 23
    },
    {
     "id": "integration",
     "label": "System integration",
-    "count": 50
+    "count": 52
    },
    {
     "id": "software",
     "label": "Software and AI",
-    "count": 35
+    "count": 36
    },
    {
     "id": "engineering",
     "label": "Engineering and R&D",
-    "count": 19
+    "count": 21
    },
    {
     "id": "training",
@@ -352,7 +354,7 @@
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 22
+    "count": 23
    },
    {
     "id": "operations",
@@ -364,7 +366,7 @@
    {
     "id": "assessment",
     "label": "Assessment and selection",
-    "count": 24
+    "count": 25
    },
    {
     "id": "design",
@@ -374,12 +376,12 @@
    {
     "id": "integration",
     "label": "Integration and commissioning",
-    "count": 45
+    "count": 47
    },
    {
     "id": "software",
     "label": "Software and AI development",
-    "count": 34
+    "count": 35
    },
    {
     "id": "teleoperation",
@@ -389,7 +391,7 @@
    {
     "id": "pilots",
     "label": "Pilots and proofs of concept",
-    "count": 27
+    "count": 28
    },
    {
     "id": "safety",
@@ -399,12 +401,12 @@
    {
     "id": "training",
     "label": "Training of people",
-    "count": 18
+    "count": 19
    },
    {
     "id": "support",
     "label": "Maintenance and support",
-    "count": 29
+    "count": 30
    },
    {
     "id": "operations",
@@ -466,7 +468,7 @@
    {
     "id": "agibot",
     "label": "AgiBot",
-    "count": 9
+    "count": 10
    },
    {
     "id": "fourier",
@@ -521,19 +523,19 @@
    {
     "id": "none",
     "label": "No humanoid platform named",
-    "count": 18
+    "count": 19
    }
   ],
   "sectors": [
    {
     "id": "manufacturing",
     "label": "Manufacturing and industry",
-    "count": 38
+    "count": 40
    },
    {
     "id": "logistics",
     "label": "Warehousing and logistics",
-    "count": 30
+    "count": 32
    },
    {
     "id": "research",
@@ -543,7 +545,7 @@
    {
     "id": "retail",
     "label": "Retail, hospitality and reception",
-    "count": 16
+    "count": 17
    },
    {
     "id": "healthcare",
@@ -725,7 +727,7 @@
    {
     "id": "not-established",
     "label": "Not established",
-    "count": 13
+    "count": 15
    }
   ]
  },
@@ -733,61 +735,61 @@
   {
    "field": "evidenced_location",
    "label": "Evidenced location",
-   "established": 61,
+   "established": 63,
    "unknown": 7
   },
   {
    "field": "service_coverage",
    "label": "Service coverage",
-   "established": 57,
-   "unknown": 11
+   "established": 58,
+   "unknown": 12
   },
   {
    "field": "humanoid_platforms",
    "label": "Humanoid platforms",
-   "established": 64,
-   "unknown": 4
+   "established": 65,
+   "unknown": 5
   },
   {
    "field": "humanoid_project",
    "label": "Humanoid project",
    "established": 43,
-   "unknown": 25
+   "unknown": 27
   },
   {
    "field": "software_stack",
    "label": "Software stack",
-   "established": 47,
+   "established": 49,
    "unknown": 21
   },
   {
    "field": "teleoperation_and_data",
    "label": "Teleoperation and data",
    "established": 26,
-   "unknown": 42
+   "unknown": 44
   },
   {
    "field": "support",
    "label": "Support",
-   "established": 44,
-   "unknown": 24
+   "established": 45,
+   "unknown": 25
   },
   {
    "field": "delivery_model",
    "label": "Delivery model",
-   "established": 66,
+   "established": 68,
    "unknown": 2
   },
   {
    "field": "pricing",
    "label": "Pricing",
    "established": 8,
-   "unknown": 60
+   "unknown": 62
   },
   {
    "field": "source_dates",
    "label": "Source dates",
-   "established": 54,
+   "established": 56,
    "unknown": 14
   }
  ],
@@ -11673,6 +11675,184 @@
     "makers": [
      "Unitree"
     ]
+   }
+  },
+  {
+   "id": "int_ml_humanoids",
+   "sheet_row": 69,
+   "name": "ML Humanoids",
+   "display_name": "ML Humanoids S.L.",
+   "url": "https://www.mlhumanoids.es/en/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Offered services; no named delivered humanoid project in reviewed sources",
+   "tags": {
+    "roles": [
+     "distribution",
+     "integration",
+     "engineering",
+     "support"
+    ],
+    "services": [
+     "assessment",
+     "integration",
+     "pilots",
+     "training",
+     "support"
+    ],
+    "platforms": [
+     "agibot"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "ML Humanoids",
+    "url": "https://www.mlhumanoids.es/en/",
+    "description": "Spain-based distributor and systems integrator offering AGIBOT humanoids, application engineering, proofs of concept, commissioning, maintenance and technical support. No named delivered humanoid customer project is established in the reviewed pages.",
+    "provider_id": "int_ml_humanoids",
+    "canonical_name": "ML Humanoids S.L.",
+    "roles": "Independent systems integrator; humanoid distributor; application engineering and maintenance provider",
+    "evidenced_location": "Elgoibar, Gipuzkoa, Spain (provider contact address)",
+    "service_coverage": "ÁNIMA states Iberian distribution representation for AGIBOT and Techman; project-specific integration delivery territory is not established",
+    "humanoid_platforms": "AGIBOT humanoids (family named; individual models not specified). Techman cobots are a separate offering.",
+    "services": "Use-case assessment; application engineering; pilots and proofs of concept as offered; integration; commissioning; preventive and corrective maintenance; training and technical support",
+    "sectors": "Industry and manufacturing; logistics and intralogistics; support operations",
+    "humanoid_claim_status": "Explicit humanoid distribution and integration offering",
+    "evidence_stage": "Offered services; no named delivered humanoid project in reviewed sources",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Own software platform; applied AI and machine vision (versions and interfaces not published)",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Preventive inspections; incident resolution and component replacement; technical assistance; optimisation, as offered",
+    "delivery_model": "Provider offers turnkey projects, pilots and proofs of concept",
+    "pricing": "Humanoid integration project price not published in reviewed sources",
+    "source_urls": "https://www.mlhumanoids.es/en/\nhttps://anima-humanoides.es/asociados/ml-humanoids",
+    "source_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+    "reviewed_at": "2026-12-14",
+    "verification": "Provider offering and association profile reviewed; service capability and project outcomes not independently validated",
+    "limitations": "Sales representation and an integration offering do not establish a completed pilot, model-specific support, response times, price or independently measured operating results. Service territory is not inferred from headquarters.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit humanoid offering or development work in primary provider sources; association membership used for discovery only"
+   },
+   "unknown": [
+    "humanoid_project",
+    "teleoperation_and_data",
+    "pricing"
+   ],
+   "sources": [
+    "https://www.mlhumanoids.es/en/",
+    "https://anima-humanoides.es/asociados/ml-humanoids"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": [
+     "AgiBot"
+    ]
+   }
+  },
+  {
+   "id": "int_e3r_automation",
+   "sheet_row": 70,
+   "name": "E3R Automation Systems",
+   "display_name": "E3R Automation Systems S.L.",
+   "url": "https://e3rautomation.com/",
+   "status": "humanoid",
+   "group": "offering",
+   "basis": "Provider-described offering and experimentation; delivered humanoid project not established",
+   "tags": {
+    "roles": [
+     "integration",
+     "software",
+     "engineering"
+    ],
+    "services": [
+     "integration",
+     "software"
+    ],
+    "platforms": [
+     "none"
+    ],
+    "sectors": [
+     "manufacturing",
+     "logistics",
+     "retail"
+    ],
+    "territories": [
+     "not-established"
+    ],
+    "tasks": [],
+    "tasks_planned": [],
+    "tasks_offered": [],
+    "delivery": [],
+    "delivery_documented": [],
+    "capability_territories": [],
+    "capability_platforms": [],
+    "regions": [],
+    "price_kinds": []
+   },
+   "fields": {
+    "name": "E3R Automation Systems",
+    "url": "https://e3rautomation.com/",
+    "description": "Spanish intralogistics systems integrator offering hardware/software orchestration and explicitly working on humanoid robotics and Physical AI. Its reviewed materials describe a transition from experimentation toward industrial use; they do not establish a named delivered humanoid installation.",
+    "provider_id": "int_e3r_automation",
+    "canonical_name": "E3R Automation Systems S.L.",
+    "roles": "Independent systems integrator; intralogistics engineering; software orchestration provider",
+    "evidenced_location": "Vitoria-Gasteiz, Araba, Spain (provider contact address)",
+    "service_coverage": "Not established in reviewed sources",
+    "humanoid_platforms": "Not established in reviewed sources",
+    "services": "End-to-end intralogistics engineering; integration of storage, AMR/AGV and robots; WMS/WES software; humanoid application development and experimentation",
+    "sectors": "Manufacturing; logistics; distribution and retail; e-commerce; food and beverage; automotive; pharmaceutical; 3PL",
+    "humanoid_claim_status": "Explicit humanoid and Physical AI application work",
+    "evidence_stage": "Provider-described offering and experimentation; delivered humanoid project not established",
+    "humanoid_project": "Not established in reviewed sources",
+    "software_stack": "Own intralogistics management, execution and orchestration software; WMS/WES",
+    "teleoperation_and_data": "Not established in reviewed sources",
+    "support": "Not established in reviewed sources",
+    "delivery_model": "Turnkey integration offering; humanoid project delivery terms not published",
+    "pricing": "Humanoid integration project price not published in reviewed sources",
+    "source_urls": "https://e3rautomation.com/\nhttps://anima-humanoides.es/asociados/e3r-automation-systems",
+    "source_dates": "Undated provider pages and association profile; reviewed 2026-12-14",
+    "reviewed_at": "2026-12-14",
+    "verification": "Provider offering and association profile reviewed; service capability and project outcomes not independently validated",
+    "limitations": "Existing intralogistics expertise does not demonstrate a completed humanoid deployment, a supported humanoid model, service territory or performance result. Industrial humanoid work remains at the evidence stage stated by the provider.",
+    "catalog_status": "Humanoid-specific provider",
+    "selection_basis": "Explicit humanoid offering or development work in primary provider sources; association membership used for discovery only"
+   },
+   "unknown": [
+    "service_coverage",
+    "humanoid_platforms",
+    "humanoid_project",
+    "teleoperation_and_data",
+    "support",
+    "pricing"
+   ],
+   "sources": [
+    "https://e3rautomation.com/",
+    "https://anima-humanoides.es/asociados/e3r-automation-systems"
+   ],
+   "projects": [],
+   "capabilities": [],
+   "links": {
+    "robots": [],
+    "software": null,
+    "makers": []
    }
   }
  ],

@@ -1,0 +1,27 @@
+{
+  "plan_id": "WP-20261214-association-source-register-a",
+  "writer": "Codex",
+  "main_commit": "3e4a50f3bd19ae0cc6a2b04da9b33331d258abde",
+  "public_plan_sha256": "187ca6ad9c39ff093b22b0d7500181a19cfc97d3402512c2486b75425d951fc3",
+  "private_payload_sha256": "c8eb1bb83f60173aa7193d3aac115bb86759bd07cf130980b5725c25edc0fafc",
+  "cells_written": 12776,
+  "cells_already_written_before_this_execution": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "native_tables": {
+    "Associations": "A1:O42",
+    "Association Listings": "A1:Y1428",
+    "Integrators": "A1:Z71",
+    "Humanoids": "A1:AF268",
+    "Components": "A1:AS128"
+  },
+  "independent_readback": {
+    "cells_checked": 12776,
+    "neighbour_cells_checked": 6814,
+    "unexpected_changes": 0,
+    "concurrent_reconciliation": "Exact header-only Component Suppliers preparation reconciled against its independent native receipt"
+  },
+  "observed_at": "2026-12-14T10:38:14.188679+00:00",
+  "credentials_sharing_identities_changed": false,
+  "scope_note": "Internal source registers only; membership or directory presence is not capability evidence."
+}

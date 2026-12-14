@@ -1147,7 +1147,7 @@
    "path": "/components/",
    "type": "lanes",
    "title": "When each tactile sensing product first appeared",
-   "subtitle": "17 of 20 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 104 products of other families are not placed.",
+   "subtitle": "17 of 20 touch-sensing products by the date of their first paper, preprint or launch, grouped by sensing principle. The 108 products of other families are not placed.",
    "meaning": "First dated public appearance of the product or version as recorded: its paper, preprint or commercial launch. Not a sales or performance figure.",
    "unit": "products",
    "precision": "year",
@@ -1403,7 +1403,7 @@
    "summary": "17 products dated from 2009 to 2026: 11 optical or vision-based, 4 magnetic, 2 multimodal or not stated. No performance figures are compared: units and test conditions differ.",
    "coverage": {
     "included": 17,
-    "total": 124,
+    "total": 128,
     "unit": "products",
     "excluded": [
      {
@@ -1420,13 +1420,13 @@
      },
      {
       "reason": "Products of other component families (actuators, reducers, hands, sensors, compute, power and others): not placed in time; this chart covers touch sensing only",
-      "count": 104
+      "count": 108
      }
     ],
     "note": "Hollow mark: a complete robotic hand, not a standalone sensor."
    },
    "status": "partial",
-   "status_note": "17 of 124 products placed in time; 3 touch-sensing products cannot be dated from the recorded text and 104 products of other families are outside this chart.",
+   "status_note": "17 of 128 products placed in time; 3 touch-sensing products cannot be dated from the recorded text and 108 products of other families are outside this chart.",
    "sources": [
     {
      "label": "Components public product rows, snapshot 2026-11-26",
@@ -1552,13 +1552,13 @@
    "path": "/integrators/",
    "type": "lanes",
    "title": "Dated integration evidence, by what it shows",
-   "subtitle": "16 dated projects, partnerships and test results from 14 of 68 providers, by the strength of the evidence. A shared project counts once.",
+   "subtitle": "16 dated projects, partnerships and test results from 14 of 70 providers, by the strength of the evidence. A shared project counts once.",
    "meaning": "Date of the public source documenting each named project, partnership or technical milestone (source publication, not founding year or start of work). One event per dated project or announcement; follow-up articles on the same project are not counted again.",
    "unit": "events",
    "precision": "day",
    "domain": {
     "start": "2024-01-01",
-    "end": "2026-12-11"
+    "end": "2026-12-14"
    },
    "rows": [
     {
@@ -1800,12 +1800,12 @@
    "summary": "16 dated events from 2024 to 2026-11-18: 5 corroborated by a customer, partner or university; 5 partnership or programme announced; 4 reported by the provider only; 2 simulation only. An announcement is not delivered work.",
    "coverage": {
     "included": 14,
-    "total": 68,
+    "total": 70,
     "unit": "providers",
     "excluded": [
      {
       "reason": "Providers whose reviewed pages state no dates",
-      "count": 54
+      "count": 56
      },
      {
       "reason": "Named project without a dated source: TXISTU visitor-guidance humanoid (NASERTIC, Polo IRIS Navarra)",
@@ -1927,10 +1927,10 @@
     "note": "Hollow mark: simulation only (CA3, a listed exception, never counted as a humanoid integrator)."
    },
    "status": "partial",
-   "status_note": "14 of 68 providers have dated evidence; 54 have none on their reviewed pages.",
+   "status_note": "14 of 70 providers have dated evidence; 56 have none on their reviewed pages.",
    "sources": [
     {
-     "label": "Integrators atlas, snapshot 2026-12-11",
+     "label": "Integrators atlas, snapshot 2026-12-14",
      "url": "/data/integrators/atlas.json"
     }
    ],
