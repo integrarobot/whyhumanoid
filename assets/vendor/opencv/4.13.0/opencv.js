@@ -1,3 +1,7 @@
+/* OpenCV.js 4.13.0, Apache-2.0. Modified by Integrarobot, 2026-12-14:
+ * four Embind code-generation wrappers use closures; the unchanged WASM is a separate file.
+ * Source, reproduction, hashes and notices: manifest.json, LICENSE.txt and NOTICE.txt alongside this file.
+ */
 (function (root, factory) {
   if (typeof define === 'function' && define.amd) {
     // AMD. Register as an anonymous module.

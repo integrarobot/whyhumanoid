@@ -58,6 +58,7 @@ if (process.argv.includes('--from')) {
     patched = patched.slice(0, first) + closure + patched.slice(last);
   }
   patched = patched.replace(/[ \t]+$/gm, '').trimEnd() + '\n';
+  patched = '/* OpenCV.js 4.13.0, Apache-2.0. Modified by Integrarobot, 2026-12-14:\n * four Embind code-generation wrappers use closures; the unchanged WASM is a separate file.\n * Source, reproduction, hashes and notices: manifest.json, LICENSE.txt and NOTICE.txt alongside this file.\n */\n' + patched;
   assert.ok(!patched.includes('new Function('));
   assert.ok(!patched.includes('new_(Function,'));
   writeFileSync(new URL('opencv.js', dir), patched);
