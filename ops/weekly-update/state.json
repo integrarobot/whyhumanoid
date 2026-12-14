@@ -2797,7 +2797,8 @@
           "source": "Actual native connector export after the write; parsed separately with the established workbook reader",
           "xlsx_bytes": 2946655,
           "xlsx_sha256": "7b6009054b7f33048741bd24f3c0c668614fb2bb794a6bd0e2fd55c16557de5c"
-        }
+        },
+        "row_format_supplement": "ops/components/anima-deeper-row-format-receipt-2026-12-14.json"
       },
       "independent_readback": {
         "status": "verified",

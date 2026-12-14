@@ -55,7 +55,7 @@ test('views: facets with labels, paid detail held back; the limits a source leav
   assert.match(comp, /Evidence date<\/dt><dd><span class="na">Not documented<\/span>/);
   assert.match(comp, /One research robot\./);
   assert.match(comp, /Research team modification/);
-  assert.match(componentRobotsSection(cm, 'CMP-TST-003'), /No documented use in the catalogue\./);
+  assert.match(componentRobotsSection(cm, 'CMP-TST-003'), /No linked robot record in this section\./);
   const robot = robotComponentsSection(cm, 7);
   assert.match(robot, /Documented components/);
   assert.match(robot, /href="\/components\/cmp-tst-001\/">Example camera<\/a>/);

@@ -91,7 +91,7 @@ const relationLine = (cm, r, side) => {
 export function componentRobotsSection(cm, id) {
   if (!cm.relations) return '';
   const list = relationsOfComponent(cm, id);
-  return `<section class="pp-sec" id="sec-robots"><h2>Documented use in robots</h2>${list.length ? `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'component')).join('')}</ul><p class="crr-note">Each relation covers what its sources show, on the robot and configuration named, and nothing more.</p>` : '<p class="na">No documented use in the catalogue.</p>'}</section>`;
+  return `<section class="pp-sec" id="sec-robots"><h2>Documented use in robots</h2>${list.length ? `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'component')).join('')}</ul><p class="crr-note">Each relation covers what its sources show, on the robot and configuration named, and nothing more.</p>` : '<p class="na">No linked robot record in this section.</p>'}</section>`;
 }
 export function robotComponentsSection(cm, robotId) {
   const list = relationsOfRobot(cm, robotId);
