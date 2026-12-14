@@ -17,7 +17,8 @@ const failures = [];
 const fail = (m) => failures.push(m);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Every review figure on the homepage and Components opens only the public products with that review state.
+// Home carries no Components review block. The category retains every sourced
+// review figure and links only to public products with that review state.
 {
   const read = (file) => readFileSync(new URL(file, root), 'utf8');
   const coverage = JSON.parse(read('data/components/coverage.json'));
@@ -30,14 +31,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
     const homeCard = home.window.document.querySelector('.component-reviews');
     const categoryCard = components.window.document.querySelector('.component-reviews');
-    for (const card of [homeCard, categoryCard]) {
-      if (card?.querySelector('time')?.dateTime !== snapshot) fail('Component review card cutoff differs from the public coverage snapshot');
-    }
+    if (homeCard) fail('Component review content must stay on the Components category, not home');
+    if (categoryCard?.querySelector('time')?.dateTime !== snapshot) fail('Component review card cutoff differs from the public coverage snapshot');
     for (const key of ['checked', 'partial', 'pending']) {
       const expected = new Map(products.filter((r) => W.reviewState(r) === key || (key === 'pending' && W.reviewState(r) === 'unknown'))
         .map((r) => [W.pathOf(r.component_id), r]));
       const id = `component-review-${key}`;
-      const sizes = [homeCard?.querySelector(`a[href="/components/#${id}"] strong`), categoryCard?.querySelector(`a[href="#${id}"] strong`)]
+      const sizes = [categoryCard?.querySelector(`a[href="#${id}"] strong`)]
         .map((el) => Number(el?.textContent.replaceAll(',', '')));
       const section = components.window.document.getElementById(id);
       if (section?.querySelector('time')?.dateTime !== snapshot) fail(`${id}: list cutoff differs from the public coverage snapshot`);
