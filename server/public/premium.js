@@ -3728,10 +3728,11 @@
       const payload={schema:'whyhumanoid.operation-evidence/1',exported_at:new Date().toISOString(),case_id:caseId,case_revision:PL.view.case.revision,records:s.records,physical_simulation_handoff:{status:'requires_engineering',needed:['Calibrated scene geometry and scale','Exact robot and end-effector model','Object mass, friction and grasp requirements','Collision and motion constraints','Control policy and acceptance protocol'],note:'Video or a capacity calculation alone is not a digital twin or a validated robot policy.'}};
       const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='operation-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     };
-    pvCvLoad().then(cv=>{
+    if(initial.local_recognition?.technology==='OpenCV.js' && initial.local_recognition.version==='4.13.0')pvCvLoad().then(cv=>{
       if(!alive())return;
       s.cv=cv.mount({host:$v('pv-cv'),getFrames:()=>s.frames,getSource:()=>s.media,alive,save:data=>write('observation',data)});
     }).catch(()=>{if(alive())$v('pv-cv').innerHTML='<p>OpenCV visual matching could not load. Reload to try again; manual observations and OpenAI analysis remain available.</p>';});
+    else $v('pv-cv').innerHTML='<p>OpenCV visual matching is currently unavailable. Manual observations and OpenAI analysis remain available.</p>';
     drawRecords();say('Ready. Choose a source; the original stays on this device.');
   }
 

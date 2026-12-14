@@ -71,5 +71,9 @@ export async function verifyOpenCV(page, { root, dir, check, go }) {
   check(await page.locator('#pv-cv-results article').count()===0 && await page.locator('#pv-cv-form button').isEnabled(),'Changing selected evidence cancels the worker and discards late results');
   await page.unroute('**/assets/vendor/opencv/4.13.0/opencv.js');
   page.off('request',track);
+  await page.route('**/v1/planner/cases/*/vision',async route=>{const response=await route.fetch(),data=await response.json();delete data.local_recognition;await route.fulfill({response,json:data});});
+  await page.reload();await page.locator('#pv-cv').filter({hasText:'currently unavailable'}).waitFor();
+  check(await page.locator('#pv-cv-form').count()===0,'An older service cannot expose OpenCV save controls before it supports their provenance');
+  await page.unroute('**/v1/planner/cases/*/vision');
   assert.ok(computed.positive.results.length===3);
 }

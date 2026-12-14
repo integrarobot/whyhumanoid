@@ -10,6 +10,8 @@ The interface names **OpenCV.js 4.13.0**, explains local processing and displays
 
 The existing OpenAI flow still requires its explicit sharing consent. OpenCV matching does not call it, upload images or consume a model quota. Existing AI/manual records retain their original attribution. New matching results are proposed observations and require an explicit save and review; no automatic plan changes occur.
 
+The private evidence endpoint advertises `local_recognition` only when the server supports OpenCV provenance. The client enables the matching controls only for its supported technology/version. An older backend therefore keeps them unavailable during a staggered frontend/backend rollout, rather than exposing saves that it cannot accept.
+
 ## Runtime and source
 
 - UI: `assets/planner-opencv.js`, loaded in the evidence section.
