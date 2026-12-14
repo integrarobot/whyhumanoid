@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261201-0830-benchmark-profile-corregido",
+  "tarea": "Corregir el PR293 y publicar la ficha piloto de AA-Robotics-Sim",
+  "origen": "Javier: venga arreglalo",
+  "fecha": "2026-12-01T08:30:44+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Corregidos los resultados derivados, el entorno, unidades y muestras y la ausencia de grupos de resultados.",
+    "Restaurada la columna de roturas en móvil. Correcciones subidas al PR293."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR293",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/293"
+    },
+    {
+      "etiqueta": "CI correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/46597348293"
+    }
+  ],
+  "despliegue": [
+    "No aplica: fusión rechazada por revisión automática; candidato ef623963adc10d5eeee2d4612025dbe409d03f9a preparado."
+  ],
+  "verificaciones": [
+    "8 pruebas de perfil y 49 controles en Chrome correctos.",
+    "CI completo correcto. Atlas idéntico, 307 observaciones AA conservadas."
+  ],
+  "pendientes": [
+    "Autorización directa en este chat para fusionar en main y publicar.",
+    "Verificar producción y guardar el cierre en main tras la fusión."
+  ],
+  "siguiente_accion": "Javier autoriza la fusión; Codex publica y comprueba la ficha."
+}
