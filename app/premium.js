@@ -3791,7 +3791,7 @@
     else if (tab === 'export') body = plExportHtml();
     else if (tab === 'compare') body = await plCompareTabHtml();
     else if (tab === 'acceptance') body = await patTabHtml();
-    else body = plOverviewHtml();
+    else body = plOverviewHtml() + fieldPanel();
     // A tab body that needed its own read (the diagnostic) is drawn only if this case is still the one on screen.
     if (viewToken !== tok || PL.id !== id || PL.view !== v) return;
     const typing = plCapture();
@@ -3812,6 +3812,7 @@
       if((await plLoad(id,g)).applied){delete $('db-panel').dataset.where;await plRenderTab();}
     });
     plWireTab(tab);
+    wireFieldPanel();
     if(tab === 'context' && PL.model.agent_intake_enabled && PL.view.planner.active) plMediaMount(id);
     if (tab === 'evidence' && open) pvMount(id);
     if (tab === 'physics' && open && PL.model.physical_simulation_enabled) phMount(id);
@@ -3974,13 +3975,118 @@
     return `<h3>Actions</h3>${plAddForm('action', 'New action', '<label><span class="lbl">Due (optional)</span><input name="due" type="date"></label>')}<div class="pl-viewbar" role="group" aria-label="View">${views}</div>${filters}<p class="lbl" role="status">${actions.length} of ${plItems('action').length} actions shown</p>${content}` +
       `<h3>Milestones</h3>${plAddForm('milestone', 'New milestone', '<label><span class="lbl">Date (optional)</span><input name="due" type="date"></label>')}${ms.length ? `<ul class="pl-list">${ms.map((i) => `<li>${plEditBtn(i)} ${plBadge(i)}<span class="lbl">${esc(plStatus('milestone', i.status))}${i.due_on ? ' · ' + esc(plFmtDate(i.due_on)) : ''}</span></li>`).join('')}</ul>` : '<p class="db-empty">No milestones yet.</p>'}`;
   }
+  // Field notes have no case input, storage or autosave. Only enumerated values leave the browser.
+  const fieldChoices = {
+    reporter: ['Who operated the robot?', 'Individual owner', 'Customer team', 'Service operator'],
+    platform: ['Robot family', 'Unitree G1', 'Unitree H1', 'Unitree R1', 'Other biped', 'Wheeled manipulator', 'Other or withheld'],
+    task: ['Repeated task', 'Pick and place', 'Transport', 'Inspection', 'Assembly', 'Cleaning', 'Other repeated task'],
+    setting: ['Setting', 'Home', 'Workplace', 'Lab or classroom', 'Other or withheld'],
+    stage: ['Stage', 'Trial', 'Routine use', 'Stopped or abandoned'],
+    control: ['Normal control mode', 'Autonomous', 'Supervised autonomy', 'Teleoperation', 'Mixed or unknown'],
+    basis: ['How were results counted?', 'Robot logs', 'Manual tally', 'Estimate'],
+    issue: ['Main difficulty', 'Grasp', 'Navigation', 'Perception', 'Power or heat', 'Network', 'Other', 'None observed', 'Unknown'],
+  };
+  function fieldPanel() {
+    const choices = Object.entries(fieldChoices).map(([key, [title, ...options]]) =>
+      `<label class="q-f">${title}<select required name="${key}"><option value="">Choose…</option>${options.map(x => `<option>${x}</option>`).join('')}</select></label>`).join('');
+    return `<details class="panel" id="pl-field"><summary><strong>Share a field report · optional</strong></summary>
+      <p>Have you operated a real robot? Include failed or abandoned runs. Choose one continuous session, one configuration and one task. Report each session only once. Skip simulations and vendor demos.</p>
+      <p>Decide what counts as completion before counting. Include retries as new attempts. Count an attempt as assisted if someone had to intervene, including a reset or takeover. Routine remote control is recorded separately.</p>
+      <form class="pl-form" autocomplete="off">
+      <fieldset style="min-width:0;border:0;padding:0;margin:0"><div class="pl-grid2">${choices}
+      ${['Attempts', 'Completed without intervention', 'Completed after intervention', 'All attempts requiring intervention'].map((title,i) =>
+        `<label class="q-f">${title}<input type="number" name="count${i}" required min="${i ? 0 : 1}" max="1000000" step="1"></label>`).join('')}</div>
+      <p>Exact counts stay in this tab. The report excludes your name, email, case, files, location and dates. Rare combinations may still be recognizable. Choose a broader category or skip sharing if unsure.</p>
+      <button type="button" class="btn ghost" data-review>Review report</button></fieldset>
+      <div hidden data-preview><h4>What Why Humanoid? will receive</h4><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+      <p>Our contact service delivers this to the editorial inbox with our support address as the reply address. The service processes network information for abuse prevention. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+      <p>We review submissions as self-reported evidence. Only grouped findings may appear in Deployments and Benchmarks. We cannot trace a report back to your account for later edits.</p>
+      <label><input type="checkbox" data-consent> I observed this session, have permission to share it and agree to editorial review and aggregate use.</label>
+      <button type="button" class="btn" data-send disabled>Send reviewed report</button></div>
+      <p role="status"></p></form></details>`;
+  }
+  function fieldReport(form) {
+    const values = new FormData(form);
+    const report = { protocol: 'WH field v1', evidence: 'Self-reported · aggregate use only' };
+    for (const [key, [, ...allowed]] of Object.entries(fieldChoices)) {
+      if (!allowed.includes(values.get(key))) throw Error('Choose a listed option for each field.');
+      report[key] = values.get(key);
+    }
+    const counts = [0,1,2,3].map(i => values.get('count' + i));
+    if (counts.some(x => !/^\d{1,7}$/.test(x) || Number(x) > 1000000)) throw Error('Enter whole counts for all four fields.');
+    const [n, clean, helped, assisted] = counts.map(Number);
+    if (!n || helped > assisted || clean + assisted > n) throw Error('Check the counts. Assisted attempts must include assisted completions. Unassisted completions plus all assisted attempts cannot exceed total attempts.');
+    const band = x => x === n ? '100%' : x === 0 ? '0%' : x * 4 < n ? 'under 25%' : x * 2 < n ? '25 to under 50%' : x * 4 < 3*n ? '50 to under 75%' : '75 to under 100%';
+    report.attempts = n < 10 ? '1–9' : n < 50 ? '10–49' : n < 100 ? '50–99' : n < 500 ? '100–499' : '500+';
+    report.completed = band(clean + helped);
+    report.completedWithoutIntervention = band(clean);
+    report.intervention = band(assisted);
+    return JSON.stringify(report, null, 2);
+  }
+  function wireFieldPanel() {
+    const form = document.querySelector('#pl-field form');
+    if (!form) return;
+    const get = selector => form.querySelector(selector);
+    const preview = get('[data-preview]'), consent = get('[data-consent]'), send = get('[data-send]'), status = get('[role=status]');
+    let reviewed = '', pending = false;
+    form.onsubmit = e => e.preventDefault();
+    function resetReview() {
+      reviewed = ''; preview.hidden = true; consent.checked = false; send.disabled = true; status.textContent = '';
+    }
+    for (const event of ['input','change']) get('fieldset').addEventListener(event, resetReview);
+    get('[data-review]').onclick = () => {
+      resetReview();
+      if (!form.reportValidity()) return;
+      try {
+        reviewed = fieldReport(form);
+        get('pre').textContent = reviewed;
+        preview.hidden = false;
+      } catch (e) { status.textContent = e.message; }
+    };
+    consent.onchange = () => { send.disabled = !consent.checked || !reviewed || pending; };
+    send.onclick = async () => {
+      if (pending || !reviewed || !consent.checked) return;
+      try { if (fieldReport(form) !== reviewed) return resetReview(); } catch { return resetReview(); }
+      pending = true;
+      send.disabled = consent.disabled = get('fieldset').disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(API + '/v1/contact', {
+          method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: 'Planner field report', email: SUPPORT, subject: 'WH field v1 · aggregate use consented', message: reviewed }),
+        });
+        if (!response.ok || (await response.json()).ok !== true) throw Error();
+        form.replaceChildren(status);
+        status.textContent = 'Accepted for editorial review. No individual result has been published.';
+      } catch {
+        pending = false;
+        consent.disabled = get('fieldset').disabled = false;
+        resetReview();
+        status.textContent = 'Delivery unconfirmed. Your entries are still here. Review before retrying.';
+      }
+    };
+  }
+
+  const fieldGuides = {
+    handling: ['Object handling', 'Repeat the same pick with a new object, grip and camera angle. Which attempts fail, and how often does a person step in?', 'robochallenge-table30', 'RoboChallenge Table30', 'droid', 'DROID', 'maniskill', 'ManiSkill', 'Check the gripper and camera setup against recorded demonstrations. Vary friction and object pose in simulation, then replay failures on site.'],
+    mobility: ['Walking with a load', 'Can the robot complete the route with its actual payload, turns and stops without a takeover?', 'humanoidbench', 'HumanoidBench', 'unifolm-wbt-dataset-unitree', 'UniFoLM WBT', 'mujoco', 'MuJoCo', 'Check whether training motions cover your robot and load. Vary payload and floor contact in simulation. Measure route completion on the actual floor.'],
+    sequence: ['Multi-step tasks', 'After an interruption, can the robot finish the entire sequence without a reset? Record both step and end-to-end success.', 'calvin', 'CALVIN', 'calvin', 'CALVIN', 'pybullet', 'PyBullet', 'Check command sequences and starting states in the data. Change object layout in simulation and repeat with unseen layouts on site.'],
+  };
+  function pilotGuides() {
+    return `<section class="panel"><h3>From research to a site test</h3><p>Choose the closest task. Use benchmark protocols to design a test. Dataset coverage and simulation results cannot predict your site success rate.</p>${Object.entries(fieldGuides).map(([key,[title,question,b,bn,d,dn,s,sn,guide]]) => {
+      const saved = plPilotQuestion(key);
+      return `<details><summary><strong>${title}</strong></summary><p>${guide}</p><p><a target="_blank" rel="noopener" href="/benchmarks/results/${b}/">Benchmark · ${bn}</a> · <a target="_blank" rel="noopener" href="/datasets/#ds-${d}">Dataset · ${dn}</a> · <a target="_blank" rel="noopener" href="/simulators/${s}/">Simulator · ${sn}</a></p><p>${question}</p>${saved ? `<button type="button" class="btn ghost" data-edit="${esc(saved.id)}">Open saved question</button>` : PL.view.case.archived ? '' : `<button type="button" class="btn ghost" data-pilot-question="${key}">Save test question to project</button>`}</details>`;
+    }).join('')}</section>`;
+  }
   const PILOT_DATA_QUESTIONS = {
     access: ['Access and export', 'Which robot logs, failed attempts and human corrections can our team access during the pilot? In what format can we export them, and what can we take with us if we change providers?'],
     reuse: ['Training and reuse', 'Who can use raw records and derived data for training, evaluation or other customers? What approvals, retention limits and deletion terms apply, and what rights do we keep over task-specific improvements?'],
     improvement: ['Measuring improvement', 'Which model version will use the pilot data, and how will we compare it with a baseline on the same task? For a repeatable task, agree the acceptance rule, sample size and interventions per 100 accepted cycles under comparable conditions.'],
   };
-  const plPilotQuestionSource = (key) => 'Pilot data: ' + PILOT_DATA_QUESTIONS[key][0];
-  const plPilotQuestion = (key) => plItems('question').find((item) => item.data.asked_by === plPilotQuestionSource(key) || item.data.question === PILOT_DATA_QUESTIONS[key][1]);
+  const pilotPrompt = key => PILOT_DATA_QUESTIONS[key] || fieldGuides[key];
+  const plPilotQuestionSource = (key) => 'Pilot data: ' + pilotPrompt(key)[0];
+  const plPilotQuestion = (key) => plItems('question').find((item) => item.data.asked_by === plPilotQuestionSource(key) || item.data.question === pilotPrompt(key)[1]);
   function plPilotDataHtml() {
     const questions = Object.entries(PILOT_DATA_QUESTIONS).map(([key, [title, prompt]]) => {
       const saved = plPilotQuestion(key);
@@ -3994,7 +4100,7 @@
   function plPilotHtml() {
     const p = plItems('pilot')[0];
     const pilot = p ? `<form id="pl-pilot" class="pl-form panel" novalidate><p class="lbl">${esc(PL_ORIGIN[p.origin])}</p>${plFormHtml('pilot', p)}</form>` : '<p>No pilot yet.</p><button type="button" class="btn" id="pl-pilot-new">Define a pilot</button>';
-    return `<h3>Pilot</h3>${pilot}${plPilotDataHtml()}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
+    return `<h3>Pilot</h3>${pilot}${pilotGuides()}${fieldPanel()}${plPilotDataHtml()}<h3>Decisions</h3>${plAddForm('decision', 'New decision')}${plRecordList('decision', (i) => esc(i.data.decided_on ? plFmtDate(i.data.decided_on) : 'no date'))}`;
   }
   function plHistoryHtml() {
     const v = PL.view, open = v.planner.active;
@@ -4170,7 +4276,7 @@
         const key = button.dataset.pilotQuestion;
         const saved = plPilotQuestion(key);
         const result = saved ? null : await plSend(caseId, '/items', {
-          kind: 'question', data: { question: PILOT_DATA_QUESTIONS[key][1], asked_by: plPilotQuestionSource(key) },
+          kind: 'question', data: { question: pilotPrompt(key)[1], asked_by: plPilotQuestionSource(key) },
         }, { key: `pilot-question:${key}` });
         for (const other of buttons) other.disabled = false;
         const item = saved ?? result?.data.item;
