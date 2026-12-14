@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261214-1917-document-deployment-email-patrocinio",
+  "tarea": "Registrar la gestión de Document a deployment sólo por correo y preparar la propuesta de contenido patrocinado",
+  "origen": "Javier plantea patrocinio de contenido y exige no tener reuniones: todo se gestiona por correo",
+  "fecha": "2026-12-14T19:17:18+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Instrucción operativa: cualificación, preguntas, alcance, presupuesto, aceptación, evidencia, revisión y entrega íntegramente por correo; sin llamadas o reuniones.",
+    "Kit privado adaptado y tres respuestas locales preparadas en los idiomas de los contactos; no se envían mensajes adicionales ni se reescriben los correos emitidos.",
+    "Propuesta privada de caso patrocinado: publicación identificada y pactada, evidencia y permisos, separada de catálogo, ranking y conclusiones editoriales.",
+    "Se conserva la oferta pública vigente; patrocinio, distribución, precio y plazo no se presentan como condiciones ya contratadas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta pública existente",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: instrucciones operativas y documentación privada; no se modifica la oferta pública, el catálogo ni los sistemas de pedidos o pagos."
+  ],
+  "verificaciones": [
+    "Tres hilos comerciales y consulta de entrada releídos: sin nuevas respuestas observadas ni reuniones concertadas. Los originales conservan la invitación histórica a quince minutos.",
+    "Oferta pública leída mediante HTTP 200: acceso por Contact y ninguna invitación de reunión o calendario detectada.",
+    "Tres respuestas guardadas sólo como borradores locales, con gestión por correo y sin tarifa o fecha comprometida. Ejemplo LOXXESS preservado como caso público no patrocinado."
+  ],
+  "pendientes": [
+    "Interés, evidencia, permisos, comprador y disposición a pagar por confirmar.",
+    "Publicación patrocinada concreta, canales, precio y plazo pendientes de alcance escrito; no hay patrocinio contratado ni publicación patrocinada nueva."
+  ],
+  "siguiente_accion": "Al recibir una respuesta humana, releer el hilo y continuar por correo con preguntas concretas; acordar por escrito el alcance y presupuesto antes de aceptar un encargo."
+}

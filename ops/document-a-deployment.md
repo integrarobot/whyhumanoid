@@ -1,6 +1,6 @@
 # Document a deployment
 
-Javier authorised the public release on 14 December 2026 after reviewing the private preview. This is a scoped, manual research and documentation pilot for manufacturers and integrators with a demonstrable installation. No new order, payment or intake system is introduced.
+Javier authorised the public release on 14 December 2026 after reviewing the private preview. This is a scoped, manual research and documentation service for manufacturers and integrators with a demonstrable installation. No new order, payment or intake system is introduced.
 
 ## Public surfaces
 
@@ -29,3 +29,15 @@ Edit `tools/document-a-deployment-view.mjs` and `assets/document-a-deployment.cs
 Run the existing public-data guard, page build check, CSP tests/check, relevant deployment and service regressions, and `tools/verify-site.mjs`. Verify the live entry, both pages, preparation and JSON download, small and large widths, keyboard/CTA navigation and absence of submissions. The production record must follow real CI, Pages and public verification.
 
 This release makes no master, D1, Worker, API/MCP, newsletter, diagnostic, selector or programme change. Standard site navigation and analytics are inherited; no additional tracking is introduced.
+
+## Email-only operation (Javier, 14 December 2026)
+
+All service management takes place by email: qualification, questions, scope, quote, written acceptance, evidence requests, factual review and delivery. Do not propose calls, video calls, meetings, calendar links or fifteen-minute conversations. Obtain any operator clarification in writing. Existing sent messages retain their historical text; apply this instruction to every new message and response.
+
+Qualify demand through substantive written exchanges. An outbound email, automatic acknowledgement or request for information is not a paid commission. Read the current thread before replying; this update adds no automatic follow-up to silent contacts.
+
+## Sponsored-content proposal (14 December 2026)
+
+Javier raised content sponsorship as a possible positioning. A sponsored case would include a specifically agreed publication with visible sponsor disclosure, sourced claims, limitations and the required material permissions. Publication, distribution, use rights, fee and timing must be agreed in writing before commissioning. The sponsor may review facts and approve their materials; payment does not determine catalogue entries, ranks, recommendations or independent editorial conclusions.
+
+This proposal does not silently replace the published documentation offer or its current publication boundary. No sponsored case has been commissioned or published through this update, no price or channel package is approved, and no new newsletter or social distribution is included. The LOXXESS public-source example remains unsponsored and is not a service customer.

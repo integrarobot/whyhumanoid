@@ -1,3 +1,7 @@
+# Document a deployment: email-only service (Javier, 14 December 2026)
+
+Manage this service entirely by email, including scope, quotation, acceptance, evidence, factual review and delivery. Do not propose calls, video meetings or calendar appointments. Preserve already-sent messages as history; use written questions in new replies. Content sponsorship is a proposed format, with disclosure and specifically agreed publication; it does not change the existing public offer, catalogue independence or pricing by itself. See `ops/document-a-deployment.md`.
+
 # News-driven catalogue maintenance (Javier, 10 December 2026)
 
 Grok’s daily robotics radar, Why Humanoid? Daily intake and Javier’s submissions through Dot are standing inputs to maintaining catalogue profiles and evidence across the existing categories, alongside the Spanish weekly newsletter. Assess what each sourced fact changes in the master and in web/API/MCP, even if the entity already exists or the story is already published in News. Retain model/version, source/event dates, evidence scope and separate editorial/catalogue receipts. Apply justified changes through the existing native workbook plan, readback and reviewed publication process without requiring a new per-story request. Never infer operation from preorders, a development agreement or production capacity, or carry old specifications into a new hardware generation. Preserve IDs, URLs, historical evidence, access and commercial contracts. See `ops/weekly-update/plan-contract.md`, daily news inputs.
