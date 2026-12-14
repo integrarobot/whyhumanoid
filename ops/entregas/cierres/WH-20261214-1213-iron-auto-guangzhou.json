@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261214-1213-iron-auto-guangzhou",
+  "tarea": "Añadir y publicar el caso de IRON en Auto Guangzhou como prueba temporal E2",
+  "origen": "Javier, autorización expresa en este chat",
+  "fecha": "2026-12-14T12:13:36+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicado un caso con dos evidencias E2/testing, atribuidas a XPENG como fabricante y operador propio.",
+    "Conservadas las limitaciones de autonomía, intervenciones, disponibilidad y resultados económicos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso de IRON",
+      "url": "https://whyhumanoid.com/deployments/xpeng-iron-auto-guangzhou-2026/"
+    },
+    {
+      "etiqueta": "Publicación PR812",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/812"
+    }
+  ],
+  "despliegue": [
+    "PR812 fusionado tras CI49267821728 correcta; Pages49271434150 e importación49272283839 correctas."
+  ],
+  "verificaciones": [
+    "Web, API, MCP y búsqueda comprobados; cuatro vistas de navegador correctas.",
+    "328 registros, 47 campos y 13.362 valores no vacíos; comparación posterior 49272503462 con cero diferencias."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para este caso."
+}
