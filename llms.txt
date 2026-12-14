@@ -86,6 +86,7 @@ Source-linked answers derived from the public snapshots, with filters, denominat
 - [Robot kinematics](https://whyhumanoid.com/wiki/robot-kinematics/): Robot kinematics describes the geometry of motion.
 - [Rotary actuator](https://whyhumanoid.com/wiki/rotary-actuator/): A rotary actuator produces torque and angular motion about an axis.
 - [Sim-to-real transfer](https://whyhumanoid.com/wiki/sim-to-real-transfer/): Sim-to-real transfer is the use on physical hardware of a model or control policy developed in simulation.
+- [Simulation-based robot evaluation](https://whyhumanoid.com/wiki/simulation-based-robot-evaluation/): Simulation-based robot evaluation uses repeatable virtual trials to measure a robot policy or system under specified conditions.
 - [Simultaneous localization and mapping](https://whyhumanoid.com/wiki/slam/): Simultaneous localization and mapping (SLAM) is the joint estimation of a moving robot’s or sensor’s state and a representation of its surroundings.
 - [Strain-wave gearing](https://whyhumanoid.com/wiki/strain-wave-gearing/): Strain-wave gearing is a transmission principle in which controlled elastic deformation moves the engagement between a flexible toothed member and a rigid toothed ring.
 - [Support polygon](https://whyhumanoid.com/wiki/support-polygon/): The support polygon is the convex hull of a robot's active contact points or contact patches in a common support plane.

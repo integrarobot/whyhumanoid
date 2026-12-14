@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-10T14:53:13.860Z",
-  "built_at": "2026-12-10T14:56:38.131Z"
+  "exported_at": "2026-12-14T09:52:27.005Z",
+  "built_at": "2026-12-14T09:56:49.493Z"
  },
  "vocabulary": {
   "lanes": [
@@ -5111,5 +5111,631 @@
    "part": false,
    "set_apart": null
   }
- ]
+ ],
+ "data_supply": {
+  "contract": "whyhumanoid/data-supply@1",
+  "note": "Source-reviewed provider offers. Capabilities are provider claims, not independently tested performance, availability or a quotation. Signals cover different services and configurations; confirm the selected scope. Empty fields remain unknown. Provider profiles are counted separately from data resources.",
+  "counts": {
+   "providers": 7,
+   "linked_resources": 4
+  },
+  "vocabulary": {
+   "roles": {
+    "data_provider": "Data provider",
+    "collection": "Collection",
+    "annotation": "Annotation",
+    "quality_assurance": "Quality assurance",
+    "data_publisher": "Dataset publisher"
+   },
+   "service_modes": {
+    "data_services": "Data services",
+    "existing_data": "Existing data",
+    "custom_collection": "Custom collection",
+    "annotation": "Annotation",
+    "processing": "Processing"
+   },
+   "capture_methods": {
+    "egocentric_video": "Egocentric video",
+    "stereo_video": "Stereo video",
+    "handheld_gripper": "Handheld gripper / UMI",
+    "robot_teleoperation": "Robot teleoperation",
+    "multisensor_capture": "Multiple sensors"
+   },
+   "signals": {
+    "human_video": "Human video",
+    "rgb": "RGB video",
+    "depth": "Depth",
+    "hand_pose": "Hand pose",
+    "camera_pose": "Camera pose",
+    "imu": "IMU",
+    "force": "Force",
+    "audio": "Audio",
+    "language": "Language / labels",
+    "joint_state": "Robot joint states",
+    "action": "Robot actions",
+    "trajectory": "End-effector trajectory"
+   }
+  },
+  "providers": [
+   {
+    "provider_id": "dsp-build-ai",
+    "name": "Build AI",
+    "website_url": "https://www.build.ai/",
+    "summary": "First-person workplace data, a public industrial corpus and commissioned data requirements.",
+    "roles": [
+     "collection",
+     "annotation",
+     "data_publisher"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection"
+    ],
+    "capture_methods": [
+     "egocentric_video"
+    ],
+    "signals": [
+     "human_video",
+     "rgb"
+    ],
+    "tasks": [
+     "agriculture",
+     "electronics",
+     "textiles",
+     "metalwork",
+     "food processing",
+     "warehousing"
+    ],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [
+     "H.265/MP4",
+     "WebDataset"
+    ],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": "Egocentric-10K is marked Apache 2.0; access also requires accepting the repository conditions. Commercial orders need their own terms.",
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": null,
+    "sample_access": "Egocentric-10K card is public; files require the repository access process.",
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "company",
+      "title": "Build AI: data for Physical AI",
+      "url": "https://www.build.ai/",
+      "publisher": "Build AI",
+      "published_at": null,
+      "locator": "Trades; where collection comes from; data shop; custom requirements",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "tasks",
+       "access_terms"
+      ]
+     },
+     {
+      "id": "corpus",
+      "title": "Build AI Egocentric-10K dataset card",
+      "url": "https://huggingface.co/datasets/builddotai/Egocentric-10K",
+      "publisher": "Build AI",
+      "published_at": null,
+      "locator": "Licence; gated access notice; Dataset Statistics; Dataset Structure",
+      "fields": [
+       "capture_methods",
+       "signals",
+       "delivery_formats",
+       "license_terms",
+       "sample_access",
+       "related_dataset_ids"
+      ]
+     }
+    ],
+    "related_dataset_ids": [
+     "ds-egocentrik-10k"
+    ],
+    "limitations": "Egocentric-10K is monocular human video, not robot actions. Its licence does not establish terms for every commercial product. Planned collection locations and scale milestones are not completed coverage. Shop prices were not verified.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-dexset",
+    "name": "Dexset",
+    "website_url": "https://dexset.ai/",
+    "summary": "Task-specific robotics data collection, annotation and delivery, with an existing-data library.",
+    "roles": [
+     "collection",
+     "annotation",
+     "quality_assurance"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection",
+     "annotation"
+    ],
+    "capture_methods": [
+     "egocentric_video",
+     "stereo_video",
+     "robot_teleoperation",
+     "multisensor_capture"
+    ],
+    "signals": [
+     "human_video",
+     "rgb",
+     "depth",
+     "audio",
+     "imu",
+     "joint_state",
+     "action",
+     "hand_pose",
+     "language"
+    ],
+    "tasks": [
+     "assembly",
+     "manipulation",
+     "navigation",
+     "tool use",
+     "failure cases"
+    ],
+    "collection_geography": "Mentions India, Latin America, Europe and Africa as collection regions; specific countries and current availability need confirmation.",
+    "service_coverage": null,
+    "delivery_formats": [
+     "LeRobot",
+     "RLDS",
+     "ROS Bag",
+     "MCAP",
+     "JSON",
+     "custom schema"
+    ],
+    "access_terms": "Request a demonstration or agree an existing-data licence or custom collection.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": "Describes batch review, synchronised streams and a staged validation pipeline.",
+    "sample_access": null,
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "services",
+      "title": "Dexset: real-world robotics training data",
+      "url": "https://dexset.ai/",
+      "publisher": "Dexset",
+      "published_at": null,
+      "locator": "Off the shelf; built to order; collection, annotation, teleoperation and delivery; regions",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "tasks",
+       "collection_geography",
+       "delivery_formats",
+       "access_terms",
+       "quality_assurance"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "Capture signals and formats depend on the programme. Published scale, sensor-accuracy and commercial-availability claims were not independently tested. Specific country coverage, licensing and accepted-hour pricing require confirmation.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-egoscale",
+    "name": "EgoScale",
+    "website_url": "https://www.egoscale.com/",
+    "summary": "Egocentric demonstrations, capture hardware and data processing for robot learning.",
+    "roles": [
+     "collection",
+     "annotation",
+     "data_publisher"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection",
+     "processing"
+    ],
+    "capture_methods": [
+     "egocentric_video",
+     "stereo_video"
+    ],
+    "signals": [
+     "human_video",
+     "imu",
+     "hand_pose",
+     "camera_pose",
+     "language"
+    ],
+    "tasks": [
+     "food preparation",
+     "dishwashing",
+     "surface cleaning",
+     "hardware repair"
+    ],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [
+     "MP4",
+     "JSON",
+     "CSV"
+    ],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": "Offers segmentation, pose reconstruction and QA; selected-data acceptance thresholds need confirmation.",
+    "sample_access": "Public sample browser and sample-pack option; files were not evaluated.",
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "company",
+      "title": "EgoScale: real-world egocentric data",
+      "url": "https://www.egoscale.com/",
+      "publisher": "EgoScale",
+      "published_at": null,
+      "locator": "Overview; categories; request access; independent research-project notice",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "tasks",
+       "access_terms",
+       "related_dataset_ids"
+      ]
+     },
+     {
+      "id": "capture",
+      "title": "Capture C1: capture and processing",
+      "url": "https://www.egoscale.com/capture-c1",
+      "publisher": "EgoScale",
+      "published_at": null,
+      "locator": "Processing on your terms; workflow; specifications; existing data and custom programmes",
+      "fields": [
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "quality_assurance"
+      ]
+     },
+     {
+      "id": "samples",
+      "title": "Egocentric dataset samples",
+      "url": "https://www.egoscale.com/datasets",
+      "publisher": "EgoScale",
+      "published_at": null,
+      "locator": "Timeline annotations; sample structure; evaluation samples",
+      "fields": [
+       "sample_access",
+       "delivery_formats"
+      ]
+     }
+    ],
+    "related_dataset_ids": [
+     "ds-egoscale"
+    ],
+    "limitations": "Capture C1 is advertised as early access. Confirm the selected dataset, signals and terms. The company distinguishes itself from NVIDIA’s EgoScale research project.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-human-archive",
+    "name": "Human Archive",
+    "website_url": "https://www.humanarchive.ai/",
+    "summary": "Physical-AI infrastructure advertising human video and sensor data.",
+    "roles": [
+     "data_provider"
+    ],
+    "service_modes": [
+     "data_services"
+    ],
+    "capture_methods": [],
+    "signals": [],
+    "tasks": [],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": null,
+    "sample_access": null,
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "overview",
+      "title": "Human Archive",
+      "url": "https://www.humanarchive.ai/",
+      "publisher": "Human Archive",
+      "published_at": null,
+      "locator": "Products: Human Video/Sensor Data",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "related_dataset_ids"
+      ]
+     },
+     {
+      "id": "contact",
+      "title": "Contact Human Archive",
+      "url": "https://www.humanarchive.ai/contact.html",
+      "publisher": "Human Archive",
+      "published_at": null,
+      "locator": "Product enquiry route",
+      "fields": [
+       "access_terms"
+      ]
+     }
+    ],
+    "related_dataset_ids": [
+     "ds-human-archive"
+    ],
+    "limitations": "The reviewed pages are a brief service overview and contact route. Capture configuration, signals, tasks, geographic coverage and contractual conditions are not established.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-humyn-labs",
+    "name": "Humyn Labs",
+    "website_url": "https://humynlabs.ai/",
+    "summary": "Human-work data collection and processing across visual, motion, audio and contact signals.",
+    "roles": [
+     "collection",
+     "annotation",
+     "quality_assurance",
+     "data_publisher"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection",
+     "processing"
+    ],
+    "capture_methods": [
+     "egocentric_video",
+     "stereo_video",
+     "multisensor_capture"
+    ],
+    "signals": [
+     "human_video",
+     "depth",
+     "hand_pose",
+     "imu",
+     "force",
+     "audio",
+     "language"
+    ],
+    "tasks": [
+     "electronics assembly",
+     "manufacturing",
+     "logistics",
+     "retail",
+     "hospitality",
+     "agriculture"
+    ],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [
+     "MCAP",
+     "RLDS",
+     "LeRobot v3",
+     "ROS Bag",
+     "JSON"
+    ],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": "Describes capture checks, privacy processing, synchronisation and human review.",
+    "sample_access": null,
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "platform",
+      "title": "Humyn Labs: research and data engine",
+      "url": "https://humynlabs.ai/",
+      "publisher": "Humyn Labs",
+      "published_at": null,
+      "locator": "Signal primitives; platform pipeline; output formats; environments; custom collections",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "tasks",
+       "delivery_formats",
+       "access_terms",
+       "quality_assurance",
+       "related_dataset_ids"
+      ]
+     }
+    ],
+    "related_dataset_ids": [
+     "ds-humyn-labs"
+    ],
+    "limitations": "Signals describe the advertised platform; they are not established for every episode. An egocentric benchmark and field quality report are marked as forthcoming. Task-specific performance and availability remain open.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-mecka",
+    "name": "Mecka",
+    "website_url": "https://www.mecka.ai/",
+    "summary": "Human-demonstration data, commissioned collection and model evaluation services.",
+    "roles": [
+     "collection",
+     "quality_assurance",
+     "data_publisher"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection",
+     "processing"
+    ],
+    "capture_methods": [
+     "egocentric_video",
+     "multisensor_capture"
+    ],
+    "signals": [
+     "human_video",
+     "hand_pose"
+    ],
+    "tasks": [],
+    "collection_geography": "Describes global collection in homes and commercial environments; country-level coverage is not established.",
+    "service_coverage": null,
+    "delivery_formats": [],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": null,
+    "quality_assurance": "Describes sensor alignment, reconstruction and quality infrastructure; acceptance thresholds need confirmation.",
+    "sample_access": null,
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "services",
+      "title": "Mecka: data and deployment layer",
+      "url": "https://www.mecka.ai/",
+      "publisher": "Mecka",
+      "published_at": null,
+      "locator": "Platform; FAQ: dataset access, task-specific collection, evaluations and programmes",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "access_terms"
+      ]
+     },
+     {
+      "id": "capture",
+      "title": "Mecka: capture infrastructure",
+      "url": "https://www.mecka.ai/news/series-b",
+      "publisher": "Mecka",
+      "published_at": "2026-10-07",
+      "locator": "What we built: instruments, capture and research",
+      "fields": [
+       "capture_methods",
+       "signals",
+       "collection_geography",
+       "quality_assurance"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "The provider also offers integration and operation. That offer does not prove a named deployment, transferable customer-data rights or a measured improvement from field data. Per-task signal coverage and commercial conditions need confirmation.",
+    "status": "published"
+   },
+   {
+    "provider_id": "dsp-toloka",
+    "name": "Toloka",
+    "website_url": "https://toloka.ai/physical-ai",
+    "summary": "Human demonstrations and robot data through egocentric capture, handheld grippers and teleoperation.",
+    "roles": [
+     "collection",
+     "annotation",
+     "quality_assurance"
+    ],
+    "service_modes": [
+     "existing_data",
+     "custom_collection",
+     "annotation"
+    ],
+    "capture_methods": [
+     "egocentric_video",
+     "handheld_gripper",
+     "robot_teleoperation"
+    ],
+    "signals": [
+     "human_video",
+     "rgb",
+     "depth",
+     "joint_state",
+     "action",
+     "trajectory"
+    ],
+    "tasks": [
+     "food preparation",
+     "assembly",
+     "repair",
+     "domestic chores"
+    ],
+    "collection_geography": null,
+    "service_coverage": null,
+    "delivery_formats": [
+     "MCAP",
+     "LeRobot",
+     "MP4",
+     "custom schema"
+    ],
+    "access_terms": "Contact the provider to establish scope and access.",
+    "license_terms": null,
+    "exclusivity_terms": null,
+    "privacy_terms": "Partner confidentiality and recording requirements are set in the agreement; this review does not certify permissions.",
+    "quality_assurance": "Describes timing, alignment and recording checks, expert review and acceptance criteria agreed before capture.",
+    "sample_access": "Publishes sample descriptions and a HomER dataset link; other sample access is requested.",
+    "pricing": null,
+    "evidence_status": "provider_claim",
+    "reviewed_at": "2026-12-14",
+    "sources": [
+     {
+      "id": "services",
+      "title": "Real-world training data for Physical AI",
+      "url": "https://toloka.ai/physical-ai",
+      "publisher": "Toloka",
+      "published_at": null,
+      "locator": "UMI; egocentric video; robot teleoperation; custom programmes",
+      "fields": [
+       "name",
+       "website_url",
+       "summary",
+       "roles",
+       "service_modes",
+       "capture_methods",
+       "signals",
+       "delivery_formats",
+       "access_terms",
+       "quality_assurance",
+       "sample_access"
+      ]
+     },
+     {
+      "id": "partners",
+      "title": "Become a Physical AI data partner",
+      "url": "https://toloka.ai/physical-ai-become-a-data-partner",
+      "publisher": "Toloka",
+      "published_at": null,
+      "locator": "Partner workflow; task categories; confidentiality; worker recording; compensation FAQ",
+      "fields": [
+       "privacy_terms",
+       "tasks"
+      ]
+     }
+    ],
+    "related_dataset_ids": [],
+    "limitations": "Signals depend on the capture service. The commercial licence, exclusivity, accepted-hour definition and applicable price require an agreement. Published service claims have not been independently tested.",
+    "status": "published"
+   }
+  ]
+ }
 }

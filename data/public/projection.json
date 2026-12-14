@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-14T09:03:12.956Z",
+ "snapshot": "2026-12-14T09:52:27.005Z",
  "totals": {
   "records": 326,
   "deployments": 180,
@@ -835,12 +835,12 @@
     "name": "AHBB (Associação Hospitalar Beneficente do Brasil)"
    },
    "maker": {
-    "company": null,
-    "name": "Not disclosed"
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
    },
-   "robot_recorded": "Unspecified humanoid",
-   "robot": null,
-   "level": null,
+   "robot_recorded": "Unitree G1",
+   "robot": 138,
+   "level": "model",
    "sector": "healthcare",
    "countries": [
     "Brazil"
@@ -10560,7 +10560,7 @@
    "name": "Unitree Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 18,
+    "maker": 20,
     "customer_operator": 1
    },
    "countries": [
@@ -10581,16 +10581,17 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 18,
+    "records": 20,
     "status": {
      "op": 0,
-     "pilot": 17,
+     "pilot": 19,
      "ann": 1,
      "unc": 0
     },
     "sectors": [
      "automotive_manufacturing",
      "electricity_transmission",
+     "healthcare",
      "logistics",
      "logistics_technology",
      "multiple",
@@ -10600,6 +10601,7 @@
      "robotics_research"
     ],
     "site_countries": [
+     "Brazil",
      "China",
      "Germany",
      "Spain",
@@ -10628,6 +10630,24 @@
        2026
       ],
       "records": 9
+     },
+     {
+      "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+      "company": "org_ahbb",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "NC State University",
@@ -12777,6 +12797,38 @@
    "countries": [],
    "robots": [
     262
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_minerva_humanoids",
+   "slug": "minerva-humanoids",
+   "name": "Minerva Humanoids",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    263
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_workfar",
+   "slug": "workfar",
+   "name": "WorkFar",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    264
    ],
    "organization_ids": [],
    "entity": null,
@@ -23220,11 +23272,11 @@
     ],
     "counterparts": [
      {
-      "name": "Not disclosed",
-      "company": null,
-      "robot_recorded": "Unspecified humanoid",
-      "robot": null,
-      "level": null,
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -23241,7 +23293,7 @@
    },
    "evidence": {
     "organization_name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
-    "robot_recorded": "Unspecified humanoid",
+    "robot_recorded": "Unitree G1",
     "country": "Brazil",
     "status": "pilot",
     "verification_status": "customer_confirmed",
@@ -24917,20 +24969,22 @@
    }
   },
   "138": {
-   "records": 5,
+   "records": 7,
    "status": {
     "op": 0,
-    "pilot": 5,
+    "pilot": 7,
     "ann": 0,
     "unc": 0
    },
    "sectors": [
+    "healthcare",
     "logistics",
     "logistics_technology",
     "poultry_farming",
     "robot_manufacturing"
    ],
    "site_countries": [
+    "Brazil",
     "China",
     "Germany",
     "United States"
@@ -24940,6 +24994,24 @@
     2026
    ],
    "counterparts": [
+    {
+     "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+     "company": "org_ahbb",
+     "robot_recorded": "Unitree G1",
+     "robot": 138,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
     {
      "name": "NC State University",
      "company": "org_nc_state_university",

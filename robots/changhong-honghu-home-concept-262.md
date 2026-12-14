@@ -14,6 +14,8 @@ Confirm hardware generation, supplied configuration, support and measured task r
 - **Weight (kg)**: 56
 - **Unveiled**: Reported 2026-12-02; first announcement and delivery dates unconfirmed.
 - **Platform and mobility**: Humanoid concept oriented to household tasks; final commercial configuration unconfirmed.
+- **Sensors and compute**: Changhong describes on-device embodied-AI inference without an internet connection. Installed compute configuration, measured latency and independent task results are unconfirmed.
+- **Battery and charging**: Company-reported in-house semi-solid battery for the home-oriented concept. Capacity, rated-load runtime, charging and replacement protocols are not established.
 - **Autonomy and supervision**: No independently validated household autonomy, intervention rate or operational reliability established.
 
 ## Market

@@ -38,14 +38,15 @@ const check = (ok, label) => { results.push([ok, label]); if (!ok) console.log(`
 const browser = await chromium.launch(server || !process.env.HTTPS_PROXY ? {} : { proxy: { server: process.env.HTTPS_PROXY } });
 const LONG = '/wiki/planetary-roller-screw/';
 const COURSE = '/wiki/vision-language-action-model/';
-const TOTAL = 31;
+const EVALUATION = '/wiki/simulation-based-robot-evaluation/';
+const TOTAL = 33;
 
 for (const width of [320, 390, 768, 1366]) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 800 ? 900 : 844 }, deviceScaleFactor: shots ? 2 : 1 });
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push(String(e)));
-  for (const path of ['/wiki/', LONG, COURSE, '/wiki/category/actuation/', '/wiki/category/robot-learning/']) {
+  for (const path of ['/wiki/', LONG, COURSE, EVALUATION, '/wiki/category/actuation/', '/wiki/category/robot-learning/']) {
     const r = await p.goto(base + path, { waitUntil: 'networkidle' });
     check(r.status() === 200, `${width}px ${path}: HTTP 200`);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -97,6 +98,8 @@ for (const width of [320, 390, 768, 1366]) {
   check(JSON.stringify(await visible()) === '["Strain-wave gearing"]', 'search by alias');
   await p.fill('#wiki-q', 'IMU');
   check((await visible()).includes('Inertial measurement unit'), 'search a course concept by alias');
+  await p.fill('#wiki-q', 'Sim-based robot benchmarking');
+  check(JSON.stringify(await visible()) === '["Simulation-based robot evaluation"]', 'search the evaluation article by alias');
   await p.fill('#wiki-q', 'qqqq');
   check((await visible()).length === 0 && await p.isVisible('[data-wiki-empty]'), 'empty state shown');
   await p.fill('#wiki-q', '');
@@ -166,6 +169,9 @@ for (const width of [320, 390, 768, 1366]) {
   check(await p.$eval('.wiki-toc details', (d) => d.open), 'no JS: contents open');
   check(await p.$$eval('.wiki-references li', (x) => x.length) > 0, 'no JS: references present');
   check(await p.$eval('.wiki-print', (b) => b.hidden), 'no JS: no dead Print control');
+  await p.goto(`${base}${EVALUATION}`, { waitUntil: 'load' });
+  check(await p.$$eval('.wiki-section:not(.wiki-see-also):not(.wiki-references) > p', (x) => x.length) === 8, 'no JS: all eight evaluation paragraphs present');
+  check(await p.$$eval('.wiki-references li', (x) => x.length) === 11, 'no JS: eight new and three existing sources reach the evaluation reader');
   await p.goto(`${base}/wiki/`, { waitUntil: 'load' });
   check(await p.$$eval('[data-wiki-list] li', (x) => x.filter((li) => li.offsetParent !== null).length) === TOTAL, `no JS: all ${TOTAL} articles listed`);
   await ctx.close();

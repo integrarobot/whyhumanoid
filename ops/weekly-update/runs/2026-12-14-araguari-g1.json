@@ -1,0 +1,12 @@
+{
+  "plan_id": "WP-20261213-araguari-unitree-g1-identity",
+  "status": "written_pending_publication",
+  "native_cells_changed": 6,
+  "new_cases": 0,
+  "new_evidence_records": 0,
+  "records_updated": 2,
+  "native_other_records_preserved": 324,
+  "hardware_identity_basis": "Direct editorial visual review of the embedded g1 video; Unitree G1, exact variant and revision not established.",
+  "classification_preserved": "E2, testing; autonomy and permanent adoption unestablished.",
+  "retained_existing_source_correction": "The fresh deployment export retains the source-only Motion1/deSter correction already reviewed in WP-20261203-historical-catalogue-catchup, plan PR788. Its native writer and readback are separate; this task performs no additional write for it."
+}

@@ -3,7 +3,7 @@
 // and its native black design. Free to read, without an account or JavaScript.
 //
 // Source: knowledge/wiki/articles.json, outside the published site (_config.yml), byte-identical to the reviewed packet
-// ops/wiki/2026-11-30-course/articles.en.json (course expansion, 30 Nov 2026: 28 articles). The first collection's packet,
+// ops/wiki/2026-12-14-simulation-evaluation/articles.en.json (R2 addition: 33 articles). The first collection's packet,
 // ops/wiki/2026-11-30/articles.en.json (10 actuation articles), stays as history; its articles and sources are unchanged
 // in the combined corpus. This module loads and validates it; tools/wiki-view.mjs renders it.
 // Validation is separate from rendering and fails on anything a reader could not follow: invalid or duplicate slugs and
@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs';
 
 export const WIKI_SOURCE = 'knowledge/wiki/articles.json';
-export const WIKI_PACKET = 'ops/wiki/2026-12-10-export-controls/articles.en.json';
+export const WIKI_PACKET = 'ops/wiki/2026-12-14-simulation-evaluation/articles.en.json';
 // The first reviewed collection (10 actuation articles, 17 sources), kept as history.
 export const WIKI_FIRST_PACKET = 'ops/wiki/2026-11-30/articles.en.json';
 export const WIKI_CATEGORIES_PACKET = 'ops/wiki/2026-11-30-course/categories.en.json';

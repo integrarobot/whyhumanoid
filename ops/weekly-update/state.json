@@ -510,6 +510,28 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261214-changhong-concept-source-details",
+      "plan": "ops/weekly-update/plans/WP-20261214-changhong-concept-source-details.json",
+      "editions": [
+        "source:2026-12-02:changhong-concept-details"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "ada1965054855d2345f47330a75313bda072332e087511eb2fbcfddcb500ad2b",
+      "next": "Publish and independently verify the two source-qualified concept fields. Do not write or rebase this plan again.",
+      "written_at": "2026-12-14T09:52:27.005Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "cells_checked": 2,
+        "neighbour_cells_checked": 126,
+        "unexpected_changes": 0,
+        "receipt": "Private Dec14 historical-catchup/changhong-supplement-native-readback.json; complete71-tab export readback confirmed2onlynonvolatilechanges."
+      }
+    },
+    {
       "plan_id": "WP-20261125-integrarobot-why-humanoid",
       "plan": "ops/weekly-update/plans/WP-20261125-integrarobot-why-humanoid.json",
       "editions": [
@@ -2098,6 +2120,33 @@
         "volatile_market_fields_only": {
           "Investment": 93
         }
+      }
+    },
+    {
+      "plan_id": "WP-20261213-araguari-unitree-g1-identity",
+      "plan": "ops/weekly-update/plans/WP-20261213-araguari-unitree-g1-identity.json",
+      "editions": [
+        "source:2026-12-13:araguari-g1-video-identity"
+      ],
+      "status": "written",
+      "operations": 2,
+      "cells": 6,
+      "private_cells": 6,
+      "private_payload": {
+        "delivery": "Private local payload retained with native writer receipt",
+        "cells": 6,
+        "sha256": "6d821bb4e89ef4ae27064352998d04068e7dee4f92cc8ba70d5c4a7f5ca03a9c"
+      },
+      "write_receipt": "Plan PR793 merged after successful CI. Native writer updated six planned cells in two existing evidence records; no new record. Fresh native and complete workbook readback: zero differences or unexpected changes; formats, validation and table extent preserved. Hardware identity is editorial visual identification from the linked g1 video; variant/revision and autonomy remain unestablished.",
+      "independent_readback": {
+        "cells_checked": 6,
+        "neighbour_cells_checked": 88,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "prior_other_records_preserved": 324
+      },
+      "publication": {
+        "status": "awaiting_reviewed_publication"
       }
     }
   ]

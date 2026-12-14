@@ -795,6 +795,12 @@
     ],
     "262": [
       "changhong-honghu-home-concept-262"
+    ],
+    "263": [
+      "minerva-humanoids-roger-263"
+    ],
+    "264": [
+      "workfar-syntro-264"
     ]
   },
   "companies": {
@@ -6700,6 +6706,38 @@
         261
       ],
       "organization_ids": []
+    },
+    "mfr_minerva_humanoids": {
+      "slugs": [
+        "minerva-humanoids"
+      ],
+      "robots": [
+        263
+      ],
+      "organization_ids": []
+    },
+    "mfr_workfar": {
+      "slugs": [
+        "workfar"
+      ],
+      "robots": [
+        264
+      ],
+      "organization_ids": []
+    },
+    "orm_robo_robotics": {
+      "slugs": [
+        "robo-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "orm_robokind": {
+      "slugs": [
+        "robokind"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8467,6 +8505,9 @@
     ],
     "other_robot|ycombinator.com/launches/xi2-meet-rhosie-the-fully-autonomous-care-robot": [
       "rhosie-rhem-labs"
+    ],
+    "edubot|robokind.com": [
+      "milo-robokind"
     ]
   },
   "reports": {
@@ -9169,7 +9210,8 @@
     "/wiki/walking-balance/",
     "/wiki/robot-kinematics/",
     "/wiki/whole-body-control/",
-    "/wiki/china-legged-robot-export-controls/"
+    "/wiki/china-legged-robot-export-controls/",
+    "/wiki/simulation-based-robot-evaluation/"
   ],
   "benchmarks": [
     "/benchmarks/aa-robotics-sim/",
@@ -10724,6 +10766,9 @@
     ],
     "OR-M-ROBOTNIK-RB-VOGUI-PLUS": [
       "robotnik-rb-vogui-plus"
+    ],
+    "OR-M-ROBO-T1": [
+      "robo-t1"
     ]
   },
   "other_robot_pages": [
@@ -10896,6 +10941,7 @@
     "/other-robots/models/unitree-r1-a7/",
     "/other-robots/models/robotis-ai-worker-ffw-sg2/",
     "/other-robots/models/dobot-atom-d/",
-    "/other-robots/models/robotnik-rb-vogui-plus/"
+    "/other-robots/models/robotnik-rb-vogui-plus/",
+    "/other-robots/models/robo-t1/"
   ]
 }
