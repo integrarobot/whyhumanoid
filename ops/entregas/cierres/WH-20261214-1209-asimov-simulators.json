@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261214-1209-asimov-simulators",
+  "tarea": "Ampliar Simulators con Asimov 1 y un procedimiento para otros robots",
+  "origen": "Javier, encargo del 14 de diciembre de 2026",
+  "fecha": "2026-12-14T12:09:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicado el laboratorio Asimov 1 con dos políticas, controles físicos y exportación.",
+    "Guía de fuentes, versiones y licencias; registro y contrato para añadir robots."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio público",
+      "url": "https://whyhumanoid.com/simulators/labs/asimov-1/"
+    },
+    {
+      "etiqueta": "PR813",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/813"
+    },
+    {
+      "etiqueta": "CI comprobada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49268659318"
+    },
+    {
+      "etiqueta": "Pages comprobado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49271434150"
+    }
+  ],
+  "despliegue": [
+    "PR813 fusionado en 32581ef3584875c9f7848476b66d08e1bbf369c7 tras CI correcta. Pages correcto y ejecución pública verificada."
+  ],
+  "verificaciones": [
+    "28 comprobaciones de navegador en producción y 39 recursos con hashes correctos.",
+    "Nueve pruebas de política, registro e integración física; 18 al incluir la célula existente.",
+    "26 vectores ONNX independientes; diferencia máxima por acción 8,583e-6. Resultados simulados, sin validación de hardware."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar el contrato de modelos, controladores y pruebas a la siguiente incorporación."
+}
