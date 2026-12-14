@@ -10,6 +10,7 @@
 //   node --no-warnings tools/export-datasets.mjs --from <export.json> --exported-at <ISO time of the workbook export>
 //   node tools/export-datasets.mjs --check        validates the committed snapshot without the source
 
+import { providersFromWorkbook, buildDataSupply, PROVIDER_TAB } from '../server/src/data-atlas/providers.js';
 import { pathToFileURL } from 'node:url';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { DATASETS_BY_ID, tabValues } from '../server/src/datasets.js';
@@ -33,6 +34,7 @@ export function atlasFromExport(values, { exportedAt, builtAt }) {
   ];
   if (problems.length) throw new Error(`atlas validation failed:\n- ${problems.join('\n- ')}`);
   const atlas = buildAtlas({ catalogue, metrics, benchmarks, exportedAt, builtAt });
+  if (values[PROVIDER_TAB]) atlas.data_supply = buildDataSupply(providersFromWorkbook(values, atlas.resources.map(r => r.id)), atlas.resources.map(r => r.id));
   const snap = snapshotProblems(atlas);
   if (snap.length) throw new Error(`snapshot outside the allowlist:\n- ${snap.join('\n- ')}`);
   return atlas;

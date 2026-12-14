@@ -10,6 +10,7 @@
 // - parts are stacked only when they add up exactly to the stated total; otherwise they are listed as reported;
 // - aggregates, provider claims and training mixtures are set apart and out of the default view; nothing is summed.
 
+import { renderDataSupply } from './data-supply-view.mjs';
 import { readProfileSpecs, benchmarkProfilePath } from './benchmark-profile-view.mjs';
 const profileLinks = new Map(readProfileSpecs().map((p) => [p.benchmark_id, benchmarkProfilePath(p.slug)]));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -114,7 +115,7 @@ function head(atlas, c) {
 <div><dt>Awaiting extraction</dt><dd>${n.resources_awaiting_quantities}</dd></div>
 </dl>
 <p class="prov">Data as of ${esc(fmtDate(atlas.snapshot.exported_at))}. Quantities are transcribed from public sources as stated, not independently counted. Collections overlap, so nothing is summed across resources.</p>
-<nav class="views" aria-label="Atlas views"><a href="#origins">Origins and uses</a><a href="#scale">Scale</a><a href="#passports">Data passports</a><a href="#matrix">Modality matrix</a><a href="#resources">All ${n.resources} resources</a><a href="#method">Method</a></nav>
+<nav class="views" aria-label="Atlas views"><a href="#origins">Origins and uses</a><a href="#scale">Scale</a><a href="#passports">Data passports</a><a href="#matrix">Modality matrix</a><a href="#resources">All ${n.resources} resources</a><a href="#method">Method</a>${atlas.data_supply?.providers.length ? '<a href="#data-supply">Data providers</a>' : ''}</nav>
 </header>`;
 }
 
@@ -360,6 +361,7 @@ export function renderDataAtlas(atlas, c) {
   const json = JSON.stringify({ resources: atlas.resources.map((r) => ({ id: r.id, name: r.name, lane: r.lane, mods: r.modalities, mstate: r.modality_state, body: r.body_families, uses: r.learning_uses, evaluation: r.evaluation, cls: r.resource_class })), vocabulary: { lanes: atlas.vocabulary.lanes.map(({ key, label }) => ({ key, label })), modalities: atlas.vocabulary.modalities, body_families: atlas.vocabulary.body_families, learning_uses: atlas.vocabulary.learning_uses } }).replace(/</g, '\\u003c');
   return `<div class="atlas data-atlas" id="atlas">
 ${head(atlas, c)}
+${renderDataSupply(atlas)}
 <p class="ds-loading" id="ds-loading">Interactive filters load with the page. Every resource, quantity and passport below is readable without them.</p>
 ${filters(atlas)}
 ${origins(atlas)}

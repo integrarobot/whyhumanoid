@@ -16,6 +16,7 @@
 //   resources: PARENT_DATASET_IDS is incomplete, so an empty value does not mean there is no overlap.
 // - A benchmark link means an associated evaluation resource, not a training claim.
 
+import { dataSupplyProblems } from './providers.js';
 import { PUBLIC_DATE_FIELDS, publicDateProblems } from '../public-dates.js';
 
 export const LANES = Object.freeze([
@@ -329,6 +330,7 @@ export function snapshotProblems(atlas) {
     if (q.value !== null && typeof q.value !== 'number') problems.push(`quantity ${q.id}: value must be a number or null`);
   }
   for (const r of atlas.resources ?? []) for (const p of [...(r.parents ?? []), ...(r.children ?? [])]) if (!ids.has(p)) problems.push(`resource ${r.id}: lineage points to unknown ${p}`);
+  if (atlas.data_supply !== undefined) problems.push(...dataSupplyProblems(atlas.data_supply, [...ids]));
   const c = atlas.counts ?? {};
   if (c.resources !== ids.size) problems.push('counts.resources does not match the resources');
   if (c.quantities !== (atlas.quantities ?? []).length) problems.push('counts.quantities does not match the quantities');

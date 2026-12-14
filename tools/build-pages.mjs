@@ -48,6 +48,8 @@ import { renderAtlas, renderResultsIndex, renderResultsPage, resultPages, result
 import { benchmarkProfilePath, readProfileSpecs, renderBenchmarkProfile } from './benchmark-profile-view.mjs';
 import { renderBenchmarkGaps } from './benchmark-gaps-view.mjs';
 import { renderDataAtlas } from './data-atlas-view.mjs';
+import { renderProviderProfile } from './data-supply-view.mjs';
+import { providerPath } from '../server/src/data-atlas/providers.js';
 import { componentsModel, renderComponentsCategory, renderProductPage, robotComponentsList, actuationSnapshot, tactileSnapshot, batterySnapshot, forceTorqueSnapshot, powerElectronicsSnapshot } from './components-view.mjs';
 import { renderActuationPage, componentNodes, componentBacklink, PAGE_PATH as ACTUATION_PAGE } from './actuation-view.mjs';
 import { actuationProblems } from '../server/src/actuation/contract.js';
@@ -1386,8 +1388,8 @@ function datasetsCategory() {
 ${renderDataAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c) })}`;
   return catPage(c, null, body, `Robot Learning Data Atlas: where ${n.resources} robot learning data resources come from, what they contain and how they can be used, with ${n.quantities} reported quantities from ${n.resources_with_quantities} of them. Free.`, {
     title: 'Robot Learning Data Atlas: where robot learning data comes from and how it can be used · Why Humanoid?',
-    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/datasets.css?v=${assetVersion('assets/datasets.css')}">\n`,
-    tail: `\n<script src="/assets/datasets.js?v=${assetVersion('assets/datasets.js')}" defer></script>`,
+    head: `<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/datasets.css?v=${assetVersion('assets/datasets.css')}">\n<link rel="stylesheet" href="/assets/data-supply.css?v=${assetVersion('assets/data-supply.css')}">\n`,
+    tail: `\n<script src="/assets/datasets.js?v=${assetVersion('assets/datasets.js')}" defer></script>\n<script src="/assets/data-supply.js?v=${assetVersion('assets/data-supply.js')}" defer></script>`,
     wide: true,
   });
 }
@@ -1728,6 +1730,7 @@ function agentsPage() {
 <article class="entity">
 <p class="kicker">For your software agents</p>
 <h1>Use the catalogue from your agents</h1>
+<section id="data-supply"><h2>Data providers and conditions</h2><p>The public Datasets atlas includes <code>data_supply.providers</code>: source-reviewed provider services, capture methods, signals, access conditions, linked resource IDs and explicit unknowns. Read it with <code>get_atlas {"name":"datasets"}</code> or <code>GET /v1/atlases/datasets</code>. Provider offers are claims, not tested performance or current availability. <a href="/datasets/#data-supply">Explore the provider profiles</a>.</p></section>
 <p class="lede">Your agents can read Why Humanoid? the way you do: the free catalogue without any key, and complete Deployments with your subscription. Same account, same access, no extra charge.</p>
 <p><a href="/agents.md">Markdown setup guide</a> · <a href="/llms.txt">Catalogue index for agents</a> · <a href="/.well-known/mcp.json">MCP manifest</a></p>
 <p><a href="/agents/demo/">Watch a recorded ChatGPT session using the read-only connection →</a></p>
@@ -2058,6 +2061,12 @@ export function buildPages(registry = readRegistry()) {
   else files.set('software/index.html', directoryCategory('software', 'software', model, { lists: [['software', 'Software and robot foundation models'], ['world_model', 'World models']] }));
   simulatorPages(files);
   files.set('datasets/index.html', datasetsCategory());
+  { const atlas = read('data/datasets/atlas.json');
+    for (const provider of atlas.data_supply?.providers ?? []) {
+      const path = providerPath(provider);
+      files.set(path.slice(1) + 'index.html', page({title: `${provider.name}: robot-learning data services and conditions · Why Humanoid?`,description: provider.summary,path,section:'datasets',head:`<link rel="stylesheet" href="/assets/data-supply.css?v=${assetVersion('assets/data-supply.css')}">`,body:crumbs([['/','Why Humanoid?'],['/datasets/','Datasets'],['/datasets/#data-supply','Data providers'],[null,provider.name]])+'<article class="entity supply-profile">'+renderProviderProfile(atlas,provider)+'</article>'}));
+    }
+  }
   files.set('benchmarks/index.html', benchmarksCategory(model));
   for (const [f, html] of benchmarkProfilePages()) files.set(f, html);
   for (const [f, html] of benchmarkResultsPages()) files.set(f, html);

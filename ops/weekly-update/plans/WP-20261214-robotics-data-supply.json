@@ -1,0 +1,1342 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-robotics-data-supply",
+  "created_at": "2026-12-14T08:34:10.839Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T08:35:54.819Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:dsp-egoscale",
+      "url": "https://www.egoscale.com/",
+      "title": "EgoScale: real-world egocentric data",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-human-archive",
+      "url": "https://www.humanarchive.ai/",
+      "title": "Human Archive",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-humyn-labs",
+      "url": "https://humynlabs.ai/",
+      "title": "Humyn Labs: research and data engine",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-toloka",
+      "url": "https://toloka.ai/physical-ai",
+      "title": "Real-world training data for Physical AI",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-build-ai",
+      "url": "https://www.build.ai/",
+      "title": "Build AI: data for Physical AI",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-mecka",
+      "url": "https://www.mecka.ai/",
+      "title": "Mecka: data and deployment layer",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dsp-dexset",
+      "url": "https://dexset.ai/",
+      "title": "Dexset: real-world robotics training data",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14",
+      "section": "Provider services and access",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "dsp-egoscale",
+      "edition_id": "source:undated:dsp-egoscale",
+      "order": 1,
+      "title": "EgoScale data-provider profile",
+      "link": "https://www.egoscale.com/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "dsp-human-archive",
+      "edition_id": "source:undated:dsp-human-archive",
+      "order": 1,
+      "title": "Human Archive data-provider profile",
+      "link": "https://www.humanarchive.ai/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "dsp-humyn-labs",
+      "edition_id": "source:undated:dsp-humyn-labs",
+      "order": 1,
+      "title": "Humyn Labs data-provider profile",
+      "link": "https://humynlabs.ai/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "dsp-toloka",
+      "edition_id": "source:undated:dsp-toloka",
+      "order": 1,
+      "title": "Toloka data-provider profile",
+      "link": "https://toloka.ai/physical-ai",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "dsp-build-ai",
+      "edition_id": "source:undated:dsp-build-ai",
+      "order": 1,
+      "title": "Build AI data-provider profile",
+      "link": "https://www.build.ai/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "dsp-mecka",
+      "edition_id": "source:undated:dsp-mecka",
+      "order": 1,
+      "title": "Mecka data-provider profile",
+      "link": "https://www.mecka.ai/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "dsp-dexset",
+      "edition_id": "source:undated:dsp-dexset",
+      "order": 1,
+      "title": "Dexset data-provider profile",
+      "link": "https://dexset.ai/",
+      "new_information": "A source-reviewed provider profile with explicit commercial unknowns and resource references.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "Existing Datasets resource or deployment-data pilot when referenced; otherwise a new provider identity."
+      },
+      "ops": [
+        "op-007"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "dsp-egoscale",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 2,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "ef8205a95fe9d41539b584f2ab752a058acf3545eb7dd1dd7a8e4d3b1a986f4d"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9079635901f648d96dd0c31a708f96373de0c80dec62179a81d111cf9a4556b4"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1fd6be3179e7d651f551ae7d07eb1a97fce34524e97ce8a0808c3b0f71ac8e9"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8509e943a2a88af25fa64fbde0415b55a779e153ac7745f29d6f04ad509c49d9"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1750fd7d4548b5f74b9ef9dd602dd850e4f53844a00f9b24046c8e928d8e229"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8f4df9d4e4d455caabbc0933babb48a1c12b20c389cd8ae32bd1c4fb8834c054"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b0384527350599680af2123aac16533fce2a9bf6936e77f03c837d5c9e122f7"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "835e5982c02264d733bc744da22ce642e56a06ca865d2dbfa37fcbd20d2cec89"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ee3fd983ab8f8d6fed47f9e467d1e7b7157d9237e85f050df03faaea9166b36c"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "344ca9febb699c2adc23ed0913ef72349017fa7e41c82f3a757cbacee2cbcbd1"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d475ca52531d2699785ae95bce87c8f39ea31a5ab0169e1ec105be2b2a97a3c7"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e291632923b851452e394e8b0a957b07a1f57c32c1c48b605c3b94d383fe3319"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "62b5ddac3218376d248333549d735256954b557ad617e1527ed0b6961dba6ea2"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d89e7ea7e748b6eda0d212b648c857d5ea0f22205e02e5ce7133396b2be3f5cf"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca505de4f4827b097a5a9a0f77c7a0642dd162858f42941fff19eeab9bef2ea0"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7df86c10ccbf1a8b2f4a7fb61f64786149bebeefc374f8ea61fe6eb52ad03d94"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c7f8eac6f4d8310bf0125be6c577441c1963f8de0f270cb8943367c4951303e"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e12eac9cb3790d754b4092584efd2ac35cd95496299e42315201da0d0e937033"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2f154d59d593474c82961ce799a228a222136d8463d0ee870471c6928b6025a4"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98ed655fdbde31f785e1706aa07e33fd2c847889dfb228c4821ebe73b54241c0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.egoscale.com/",
+          "publisher": "EgoScale",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.egoscale.com/capture-c1",
+          "publisher": "EgoScale",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.egoscale.com/datasets",
+          "publisher": "EgoScale",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "dsp-human-archive",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 3,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "9bbf19e998f5f8a6539f7c89ed5b36a6cd8fecb7fa31ba829b03dc811d229b90"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd66220c8aed230ee789554ecd081e8c59d144f5d306a4749cfef99416461d70"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6d78bb8c39a6dbe3d21972afd3f0b95016ca351c44f1041082a83242566e0abe"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "55d263b53e967544d262972f626e8953bbb789ae5eaff8f744c8e90d66ce4993"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "424986eff731e6dad9610d91c08b8ecec8bfc5840512fbe0ea63cf7064a1e4a3"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ac0ae622aed0c9fba553957f1d2ea2555f9a9a838f636aa132f53b5abf6831b2"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "20bc874cfb43bb19d5a68356bc466c788de8940a70b6f61e7d012d97125b56e8"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "28a9b8bd67d21bd560e46792c3d0905f2107b9ade3cde59f9029db8d0d37f066"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "90813c8b851224523caf4c1149e099463774b4485c802baef0c9624dd00d8617"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3a0c488b120464279d8e61313cbb7e3bb86d3778521cb9bf6782066c969bc786"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "93ee3bb369547c1dbff11498772e0bb221c17aa1bc86db6651f036a84e95358b"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "77b8116fadd7abd1ce56334caa782c3e90fe980b5b316a4b2726d0dd92e20825"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1bd931b763e8bcde856b693b880a16b5c2340e42a578c127827b21b8edba8e92"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f90582d206ecb2578d84d1bd50e09ab25ca58542662b084f4a0bc3675abc111"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7b0b711aaf1ca4ba28158d9ad2b08440e728731e6f71ad65f513396af334b57b"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "340a6b07e44fb89e1c1e980240e64ca7ab5b0e815b779b5d72a025dbc72db75b"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c9c0770685aa86983675d1bdec4ac80ef73ffde36262bccaa65434c6042eb4d"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ee2f7affbc98c4dd8233887c747efaaeb91c976644e1563dcc768c0c228e1e3a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humanarchive.ai/",
+          "publisher": "Human Archive",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.humanarchive.ai/contact.html",
+          "publisher": "Human Archive",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "dsp-humyn-labs",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 4,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "e5250fb5f8ea541e6ca1f881e6edd8030cd7346f757dff8a829d8c17dbeff7c5"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9126539604c23079f8264a6f6d01d97e80dd956c500a960cf837d3e570fb1655"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "63ffb6950ccc4dc66e003195fc6f89312e51257762862ead8553b5751ff901a7"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6ebe5170fc7d4b9af5a1ccecd8a93e72784f4b2c7bf4726b5958e3dfa151d49"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8039007936e86eb33b673af681d64165f897c8d39f7cffcc95637eb6c322c5ab"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7272ed143b4f922594ef9d6feaf441f0fc16b6842b12dc7c27b0c2e159330664"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6da6b594281a309575d6a7c709fe7ad26ca97d76bd32a682d7109b8d2e7c3ab3"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2649f17a12f556c3e0ee454df57f099f90f812d23227e0bf13622a5facf62039"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95ffe088829443c41bb406bc0dcc85552606f0cbb3d05d180fb78c236bbf0b69"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b1946eb0417dd958079ac0cdb4615022d28fc929f981d8260f4ddf1891633e16"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c21f76fc6ba237b7149c5f880e18205b4175b1d66c16deb6f474c76130b3dffb"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4ee50f320c8f69657d02923840458463c64a3324fb4f0bcabd0578356b77efe4"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c95eda8df6c59bdb3b4ee5f66ed04bb2d78d55b77967714091c06f57df2d702c"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1f9fe4372726fd4a402a16b4936d3c788ff631502a886503bdc84cbadea0310"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61864e7e493ef6d9c7c3571948870470b775bea7ec364212b3cc2fca29b092fa"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9c3b297f73aeff03adcaaf0d59e7eac5f57f0fecebbfa54f85a98d6fd2638ae9"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50f5d40fa836e9667f3b17519cc73f39d9f928cdecaaace9126b941303df4965"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e67fc7b328c6fdaaf579c83a21beb90fc2ea11be3186c4c3b44b2fc9639148a8"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ae078d139322f4ba7b5b36894482ea42610e091cb198d65212888657ceee3078"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://humynlabs.ai/",
+          "publisher": "Humyn Labs",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "dsp-toloka",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 5,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "a5cdbfc89c8052249a0ba884dc76236a4310879e780cdd5cb2e20053970f60ce"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f06fe742e68a72fa0ef46cf78b4c18f4cac91a889331b2277c1001f47f0cad0"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1b7efbcfc30f4c42646b978de4b20e694cf00a1089680ad98dedb60bf7eb258"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ff38b4119950978d39d5a69c4e367b9d5b2ba9e204ab2dd51348bf8bbc5649c7"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "753d8cf6b469bce7631f1415074fcaf822b4a0ef314dc624357bff35aad56158"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f82a5956a7b58518df77ddae79744ba515653b172959a7fd34571c17b2d2dc17"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "562b3785dc03f4694e480442795f4c7e8010545b1073094f16fde1fefcaefdff"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48a6c828fa328e3373ada530ee6dac8b5728897fcf0453437c35f2c177e960b4"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a3592bf5b036d774e07409faa54053d006e6c0b2e8feb4af6446dc98f1c40ffa"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f06456af283f5889a7657239a0142a15a90260153c5dbb584d7d6949ed3b6c5"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "29cac842db64e093e0e47d8b69546bead0005488701fd219ea4601e711232d78"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5663a1f6fbe0b181a3a35b5c8cec0a9d2cfaa9b178b47ee18af3d4dc7f85a45"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "85004e650f49a75220ed10de69d9adf39da36eb46be4e8fb5a9ae29fa047e376"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "29de930616a4bc4789012c72d20e0a176161e2a4319ec6860c1ace005c439e7d"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bec5d43b79503c06b0ffbc11101b45d320bd62321c71a200df615299a1516083"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "26f83b9c22535e1a6f46bc46dac645f3fb8172498a8626e8a28ca02e3aaefe8d"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1a9d73b187a016dfb1c0f10672733136ab1f3b1f2bdf8a5af4be33ac2803b3b"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b965e8ed4db0ac10dfdc8ca8627202c13fe85dd998f865931985e20d64af2e2e"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e0995ba30e256cb4fbb794b788426007b77ccc3ae86c8813ba016f67e0038f99"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a17343735bc1eb35df84c09fce766f056abe3cf8ee82c9d8f65f1c9dc48d972a"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9227967cd22ca61ae72ad4984efde3e1b05646e91641584ae8bd7b92d6924aad"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://toloka.ai/physical-ai",
+          "publisher": "Toloka",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://toloka.ai/physical-ai-become-a-data-partner",
+          "publisher": "Toloka",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "dsp-build-ai",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 6,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "291d5d453c39766e49004ec80d8045f23c3f1603a46ccf1791b9484bede561d8"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "95ed8b3fdf04632a2248aac74d6d04a0384ebd7e1f1de005b84e42a78df49f17"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0636e5b9573631a6511e61f0bca6b411ceaa4588f9704b36aed754ffad7336bf"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "071bd062ee9da11a839a082950a40d2b64574e75bb14cb15c03d93adba5a3e63"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d51827b50d0843a95aa11d93c0e65d2a6100fa1cc5b90b5b2c234d9515b6b97c"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "569cfad67be15cadbfaf70dd56bb7867a11b9724456dca97a52309eae6185582"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "03da6c106e215d4da5a1761d5bcc906f1977d208043f3131a2bb086b32259ae1"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5c23cd5c593e92842f32f7a81e3790d4abdc7530f0730ab252d3d647a3d5b07"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9711c998a8dbcdd1b6f3e6584eb3285d15f3e1250e02ca7274712fd09c4b1abf"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c26be22b10f17dafc4bd1094666eb7793c402dc1f5c3ab2f4cffd4e80813d41c"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e06aeb6a2771e6582345be497a9ff2b3df932af35e4cb8cfcffb9e421b6167d3"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8729dd1e3f2db43810c2c88ce2e48a8c236aa546cab310fa2dfd27925e64040d"
+        },
+        {
+          "column": "N",
+          "header": "LICENSE_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48d3056eef7276772faf8996e6467ea5060975812a1bc47d6a31dcb3bc379e64"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e4a5e777e4a264a7defa20a2fc5bc366226a48512a0ea2d23ef6a15f835a872"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7466b7c742b05055b49d02ae9fc4be0af3299f365021780f4349bea1e159c357"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1316100e67a416dd49578889670b457dae19c1e9e54e4eae9037600f25c0cbca"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "41c6c4b0115fea22718770c1e9cdbc85ff1aa6d045a233034bfabd4942f5e3a2"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c5fbaac904ca4ff971ea3f9dcdae0d20a91d16c464cd18d316d84aa495aa4187"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2ca84cbc40246a47d48a604f7f2d065a87c5ae61aa67b3f2ecf91e0b03204f7e"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "157b51b770acc5334e91b6d1bbeac390e06a54e2d164553b4bab962351b79cc9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.build.ai/",
+          "publisher": "Build AI",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/builddotai/Egocentric-10K",
+          "publisher": "Build AI",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "dsp-mecka",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 7,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "71f1594a15be04153a98e721d4d36896a1cc5b0d7d000db59c167a9e42294580"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7a6cbcd98f0a43d0122932e861c6cc04aa051b287c49afeb731deac6f260011b"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf799ac9ef0533389355ebb9d5a379a72945c13b7f3091e4bfc03924ef9b9b4b"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ee07387606c8ed92cf3e1c61ca73273da579b16411b16683be62798600859b0"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5164364e54afa76d191a11b30b66940d6fd3399bb0720318a5717530f978da0e"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "36652908e634f5ae1c773d793d59b3e3bf8b39010319efc208fe66f40f133f06"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b104f19a4078b48b57572a903cbf9568b40c59b5d2fccd8cc64891ce6ce60879"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8683dcf64e332f62851c41a4f3f9948a85d8259cf2e0a6f123e94179d8de9d23"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f932219419a8eaa4cbd5fe192088c413ff269afb1e4a79ebb541ba6da0cc076f"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8bc29815f4419c65f69b62d3a11d47c7153952a725ec222cdc0c949e9a63cca7"
+        },
+        {
+          "column": "J",
+          "header": "COLLECTION_GEOGRAPHY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68a28aa1bdd1d9ad506119e9e46daa37e249839db820b715280947d10f92ad0d"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b8ad43f34f199a4638cf5ab78c1d8a7a1deeaad5f2c53f07fcf78c9ebd049e73"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1c710782627ab7e8e4488ac597b80d90d326334aca718671b5d9caa0390e0ac9"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "782ecb2265cc3bf3a41fa3679c950d58bb0a69cc2ccba898ea55cfd36779fb9f"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7fe76053cf43a7477131a38f6f6f2a7460a75c90806104c8ff9a33b8b6db29b0"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b2c55f41546934611c1d26aa0ffc49e628a39a3fe45cd0d75a303bc8cdad0dd"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "769c4f775efa806ab956c857c0ca6c8c931b31f949343ab934bcc2aa959de1e6"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d276d11a8ce2a0e9f69c44880d93708bc408ddeb0ca0b884607e48ebe61d690b"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "531045adcea7bc0b7bcd75c6b033ea9c0783fff3298a98a221fe626125fdc34a"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1574e277df6026d2e5da13d60a3d116a15a5ecd648e20d044ba047e3037e3f59"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mecka.ai/",
+          "publisher": "Mecka",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.mecka.ai/news/series-b",
+          "publisher": "Mecka",
+          "published": "2026-10-07",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "dsp-dexset",
+      "kind": "append_row",
+      "sheet": "Dataset Providers",
+      "row": 8,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "b2b215b4a694dcb0e7849f3f084ea8bcd1372c2197201e23925d40b0a3321ce3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e61d0a80818145f2e77d95370fa30cf3da6ab1e73830eb295f1d612da1f16f2"
+        },
+        {
+          "column": "B",
+          "header": "NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b05bc02efbd2fc3235a348eeaeaa0b8479534e8dfbf9daec6594a9f18bbaf2a"
+        },
+        {
+          "column": "C",
+          "header": "WEBSITE_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "49f795feb525cac8883ce328229b43f2b9f5b8dfe931f0856b0398261e7c54d4"
+        },
+        {
+          "column": "D",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "805da7426612f343aaa838f5c66c2f3ccf3b52edfd663047ee651cba6e9c27e0"
+        },
+        {
+          "column": "E",
+          "header": "ROLES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b37f15bd3227176428a1cdd967bc9ceed95c57e3bb910f0e8f700c1afd2b2783"
+        },
+        {
+          "column": "F",
+          "header": "SERVICE_MODES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96dc2e9f216eab3a2844a330f41a2bab5b570d89bba0a3a6810b4fd238b96365"
+        },
+        {
+          "column": "G",
+          "header": "CAPTURE_METHODS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "545f0683dc042c3834137ccc1b0d83cc54375be4ac96a3d81e063911a342c9ca"
+        },
+        {
+          "column": "H",
+          "header": "SIGNALS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c10d7199957f87cea7bd20af4f0a9c5bed4e036dda9c20f113102cd06932c612"
+        },
+        {
+          "column": "I",
+          "header": "TASKS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7b395529e75433537957db4f1c5f4edbdaacc2943c9a94e0b27c7d6213657753"
+        },
+        {
+          "column": "J",
+          "header": "COLLECTION_GEOGRAPHY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8267807a506cbdef1fcedeb17e1d52fff44ab57c2fe25e52041438aa845a4be7"
+        },
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89c6edf1bf903d92759d923e704a770d2e2c9c2caaa9310abae43dd3d642da66"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5149b532834c229540c2d48640118be50aa13171ba5142fadc6d56eec1501e88"
+        },
+        {
+          "column": "Q",
+          "header": "QUALITY_ASSURANCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5bfb4ab0cd7142e7a008a94801b51a8a1a0761e9dfbd2c9750770b9cad1cc0b3"
+        },
+        {
+          "column": "T",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50012cebc05aab48349ac1db413870353c90d8fac49f2b1e4ba71cd22cf052f9"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "19caab1e697ac6788c50cac7cd942da4f7d131956669f8da3e760174bb8239c8"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5475c1c112496168347a9eee1eb19b8db0ab132af5acc0839e33f1213864fb75"
+        },
+        {
+          "column": "W",
+          "header": "RELATED_DATASET_IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "48abf4dbb4e3c3eb52d0def36c2a2265fa6515362bd4c34a926060a4643a6660"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "727ab15840001e0bc4783dfd3a6de72eb52410b7fe77c42a36cda1fddca0e2f1"
+        },
+        {
+          "column": "Y",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b45ea256f896df97de1fcd8e2812e2e0a72197139cc45f173d3b3a54b4e54b2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://dexset.ai/",
+          "publisher": "Dexset",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private local payload held by the native workbook writer, outside Git.",
+    "cells": 131,
+    "sha256": "115c54a29cbf6adc161e5469c3b7fe8dd8badc8e09e784382f536e6c1e180fa2"
+  }
+}
