@@ -1,0 +1,30 @@
+{
+  "plan_id": "WP-20261214-anima-deeper-components",
+  "public_plan_sha256": "c5bab09376b7362d4a1a5269bdb996515724e4fa72589fbac5910ca3883dcf98",
+  "private_payload_sha256": "c3b31a0f821ee9a5b2c5f20029fff0138c7f5949fbfccc4c23f491ce3f76a430",
+  "cells_checked": 2592,
+  "differences": 0,
+  "neighbour_cells_checked": 90,
+  "unexpected_changes": 0,
+  "live_market_changes": {},
+  "requests": 70,
+  "field_mask": "userEnteredValue",
+  "scoped_table_values_compared": 11337,
+  "complete_scoped_table_value_match": true,
+  "new_cell_visual_formats_verified": 2565,
+  "new_row_specific_hyperlinks_verified": 114,
+  "format_comparison": "Visual formatting preserved; row-specific link targets intentionally replaced by the corresponding new URL and verified. No copied source-product URI remains.",
+  "moved_neighbour_metadata_rows_verified": 33,
+  "native_visual_check": "Content, native formatting, table bounds and row-specific links verified. Native-browser visual rendering not performed; export rendering is separate.",
+  "observed_after_write": "2026-12-14T17:20:46.732828+00:00",
+  "reported_file_modified_time": "2026-12-14T16:53:17.188Z",
+  "credentials_sharing_identities_changed": false,
+  "independent_fresh_xlsx_readback": {
+    "status": "verified",
+    "scoped_values_compared": 11337,
+    "differences": 0,
+    "source": "Actual native connector export after the write; parsed separately with the established workbook reader",
+    "xlsx_bytes": 2946655,
+    "xlsx_sha256": "7b6009054b7f33048741bd24f3c0c668614fb2bb794a6bd0e2fd55c16557de5c"
+  }
+}
