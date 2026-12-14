@@ -1339,8 +1339,10 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
   for (const name of simulatorLabs) {
     const { title, description, head, body } = simulatorLabPage(name);
     const path = `/simulators/labs/${name}/`;
+    const labHead = head.replace(/(href|src)="(\/simulators\/assets\/locomotion-lab\.(?:css|js))"/g,
+      (_, attr, url) => `${attr}="${url}?v=${assetVersion(url.slice(1))}"`);
     files.set(`simulators/labs/${name}/index.html`, page({
-      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + head + '\n',
+      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + '\n',
       body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
     }));
   }
