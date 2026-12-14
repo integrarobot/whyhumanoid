@@ -1,0 +1,30 @@
+{
+  "id": "WH-20261214-1156-anima-componentes",
+  "tarea": "Incorporar a Components los 23 fabricantes de componentes de ÁNIMA",
+  "origen": "Javier",
+  "fecha": "2026-12-14T11:56:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "23 perfiles con oferta, fuentes y límites, separados de los 124 productos existentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Directorio de proveedores",
+      "url": "https://whyhumanoid.com/components/suppliers/"
+    },
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/810"
+    }
+  ],
+  "despliegue": [
+    "PR810 fusionado; CI49266797992 y Pages49269681391 correctos. Publicación comprobada."
+  ],
+  "verificaciones": [
+    "299 celdas escritas y doble relectura sin diferencias; 641 comprobaciones de navegador correctas a cuatro anchuras, con y sin JavaScript. Catorce archivos públicos comprobados; diez fuentes anteriores de Components conservadas."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna de este encargo."
+}
