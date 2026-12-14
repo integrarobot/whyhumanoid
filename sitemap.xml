@@ -574,6 +574,7 @@
   <url><loc>https://whyhumanoid.com/companies/bentley-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/beyond-imagination/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bigbear-ai-holdings/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/bikone/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bitron/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bleckmann/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bleu-robotics/</loc></url>
@@ -622,6 +623,7 @@
   <url><loc>https://whyhumanoid.com/companies/coherent/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/columbia-university/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/stretch-commercial-customer-cohort/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/composites-martiartu/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/constellation-software/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/contactile/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/cosmicbrain/</loc></url>
@@ -777,6 +779,7 @@
   <url><loc>https://whyhumanoid.com/companies/hyundai-motor-group/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/id-logistics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/idec/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/idneo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/igus/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ihmc-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/illumina/</loc></url>
@@ -864,6 +867,7 @@
   <url><loc>https://whyhumanoid.com/companies/martur-fompak/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/marvell-technology/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/matrix-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/mausa-3d/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/max-planck-institute-for-intelligent-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/maxlinear/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/maxon/</loc></url>
@@ -1983,6 +1987,63 @@
   <url><loc>https://whyhumanoid.com/components/cmp-gwy-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-fld-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-brg-003/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-004/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-005/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-007/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-013/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-014/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-015/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-016/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-019/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-020/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-021/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-022/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-023/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-024/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-025/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-026/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-027/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-028/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-029/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-030/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-031/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-032/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-033/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-034/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-035/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-036/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-037/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-038/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-039/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-040/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-041/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-042/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-043/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-044/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-045/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-046/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-047/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-048/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-049/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-050/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-051/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-052/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-019/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-vis-020/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-pwr-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-mat-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-mat-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-stp-001/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>

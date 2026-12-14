@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-14T17:26:33.173379+00:00",
+  "range": "Components!A157:AS213",
+  "format_requests": 1,
+  "row_height_pixels": 168,
+  "matches_existing_reference_row": 156,
+  "scoped_values_rechecked": 11337,
+  "value_differences": 0,
+  "outside_row_dimensions_touched": false,
+  "xlsx_bytes": 2952802,
+  "xlsx_sha256": "fa1921ed74817bf3b269a5193ee4e546fca021cfe74d757f8c0662311d896782",
+  "renderer_limitation": "Artifact import displays an empty shared-string Year cell as its shared-string index; native CellData and typed XLSX both show blank. No year was assigned or repaired from this preview.",
+  "export_layout_visual_review": {
+    "status": "checked",
+    "ranges": [
+      "Components!A156:D159",
+      "Components!A206:E213"
+    ],
+    "new_component_labels_readable": true,
+    "native_browser_render": false,
+    "native_style_authority": "Google Sheets CellData/table metadata; the local XLSX renderer uses a different table palette.",
+    "blank_years_verified_with_native_and_typed_xlsx": true
+  }
+}

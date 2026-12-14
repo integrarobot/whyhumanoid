@@ -6822,6 +6822,34 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_bikone.com": {
+      "slugs": [
+        "bikone"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_martiartu.net": {
+      "slugs": [
+        "composites-martiartu"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_idneo.com": {
+      "slugs": [
+        "idneo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_mausa3d.com": {
+      "slugs": [
+        "mausa-3d"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

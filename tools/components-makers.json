@@ -1,1177 +1,1576 @@
 {
- "note": "Reviewed organisations of the public Components products (23 Nov 2026): the public names and roles that each product's 'Manufacturer / laboratory' field states, with the organisation's own website where the record gives one. Only products published in data/preview may appear here (tools/build-pages.mjs refuses others), so no subscriber-only product is named in Git. A role is the one the record states; nothing is inferred from integrations or users. Since 26 Nov 2026 the file also covers the products of the other component families, with the names and roles their records state (for example a current catalogue and the original maker of a legacy part).",
- "makers": {
-  "CMP-TAC-001": [
-   {
-    "name": "Meta AI (FAIR)",
-    "role": "Design",
-    "url": null
-   },
-   {
-    "name": "GelSight Inc.",
-    "role": "Manufacturing and sales",
-    "url": "https://www.gelsight.com/"
-   }
-  ],
-  "CMP-TAC-002": [
-   {
-    "name": "GelSight Inc.",
-    "role": "Manufacturer",
-    "url": "https://www.gelsight.com/"
-   }
-  ],
-  "CMP-TAC-003": [
-   {
-    "name": "Meta AI (FAIR)",
-    "role": "Design",
-    "url": null
-   },
-   {
-    "name": "GelSight Inc.",
-    "role": "Announced commercialisation partner",
-    "url": "https://www.gelsight.com/"
-   }
-  ],
-  "CMP-TAC-004": [
-   {
-    "name": "XELA Robotics",
-    "role": "Manufacturer",
-    "url": "https://xelarobotics.com/"
-   }
-  ],
-  "CMP-TAC-005": [
-   {
-    "name": "PaXini Tech",
-    "role": "Manufacturer",
-    "url": "https://paxini.com/"
-   }
-  ],
-  "CMP-TAC-006": [
-   {
-    "name": "Contactile",
-    "role": "Manufacturer",
-    "url": "https://contactile.com/"
-   }
-  ],
-  "CMP-TAC-007": [
-   {
-    "name": "Pressure Profile Systems",
-    "role": "Manufacturer",
-    "url": "https://pressureprofile.com/"
-   }
-  ],
-  "CMP-TAC-009": [
-   {
-    "name": "FingerVision Inc.",
-    "role": "Manufacturer",
-    "url": "https://www.fingervision.jp/"
-   }
-  ],
-  "CMP-TAC-010": [
-   {
-    "name": "SynTouch",
-    "role": "Manufacturer (dissolved in December 2024, as recorded)",
-    "url": "https://www.syntouchllc.com/"
-   }
-  ],
-  "CMP-TAC-011": [
-   {
-    "name": "Meta AI (FAIR)",
-    "role": "Research",
-    "url": null
-   },
-   {
-    "name": "Carnegie Mellon University",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-012": [
-   {
-    "name": "New York University",
-    "role": "Research",
-    "url": null
-   },
-   {
-    "name": "Carnegie Mellon University",
-    "role": "Research collaboration",
-    "url": null
-   },
-   {
-    "name": "Columbia University",
-    "role": "Research collaboration",
-    "url": null
-   },
-   {
-    "name": "Meta AI (FAIR)",
-    "role": "Research collaboration",
-    "url": null
-   }
-  ],
-  "CMP-TAC-013": [
-   {
-    "name": "Bristol Robotics Laboratory",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-014": [
-   {
-    "name": "University of Michigan",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-015": [
-   {
-    "name": "Shanghai Qi Zhi Institute",
-    "role": "Research",
-    "url": null
-   },
-   {
-    "name": "Tsinghua University",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-016": [
-   {
-    "name": "UC Berkeley",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-017": [
-   {
-    "name": "Max Planck Institute for Intelligent Systems",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-018": [
-   {
-    "name": "New York University",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-019": [
-   {
-    "name": "University of Bristol",
-    "role": "Research",
-    "url": null
-   }
-  ],
-  "CMP-TAC-020": [
-   {
-    "name": "Peking University",
-    "role": "Research",
-    "url": null
-   },
-   {
-    "name": "Beijing Institute for General Artificial Intelligence (BIGAI)",
-    "role": "Research",
-    "url": null
-   },
-   {
-    "name": "Queen Mary University of London",
-    "role": "Research collaboration",
-    "url": null
-   }
-  ],
-  "CMP-TAC-008": [
-   {
-    "name": "Meta AI (FAIR)",
-    "role": "Developer",
-    "url": null
-   }
-  ],
-  "CMP-ACT-001": [
-   {
-    "name": "CubeMars",
-    "role": "Manufacturer",
-    "url": "https://www.cubemars.com/"
-   }
-  ],
-  "CMP-ACT-002": [
-   {
-    "name": "CubeMars",
-    "role": "Manufacturer",
-    "url": "https://www.cubemars.com/"
-   }
-  ],
-  "CMP-ACT-003": [
-   {
-    "name": "CubeMars",
-    "role": "Manufacturer",
-    "url": "https://www.cubemars.com/"
-   }
-  ],
-  "CMP-RED-001": [
-   {
-    "name": "Harmonic Drive LLC",
-    "role": "Manufacturer (product catalogue)",
-    "url": "https://www.harmonicdrive.net/"
-   }
-  ],
-  "CMP-RED-002": [
-   {
-    "name": "Harmonic Drive LLC",
-    "role": "Manufacturer (product catalogue)",
-    "url": "https://www.harmonicdrive.net/"
-   }
-  ],
-  "CMP-RED-003": [
-   {
-    "name": "Nabtesco",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-RED-004": [
-   {
-    "name": "Nabtesco",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-CTL-001": [
-   {
-    "name": "maxon",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-HND-001": [
-   {
-    "name": "Shadow Robot Company",
-    "role": "Manufacturer",
-    "url": "https://shadowrobot.com/"
-   }
-  ],
-  "CMP-HND-002": [
-   {
-    "name": "Shadow Robot Company",
-    "role": "Manufacturer",
-    "url": "https://shadowrobot.com/"
-   }
-  ],
-  "CMP-HND-003": [
-   {
-    "name": "ETH Zurich Soft Robotics Lab",
-    "role": "Research design (ORCA project)",
-    "url": "https://srl.ethz.ch/"
-   }
-  ],
-  "CMP-HND-004": [
-   {
-    "name": "PSYONIC",
-    "role": "Manufacturer",
-    "url": "https://www.psyonic.io/"
-   }
-  ],
-  "CMP-HND-005": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-HND-006": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-GRP-001": [
-   {
-    "name": "Robotiq",
-    "role": "Manufacturer",
-    "url": "https://robotiq.com/"
-   }
-  ],
-  "CMP-GRP-002": [
-   {
-    "name": "OnRobot",
-    "role": "Manufacturer",
-    "url": "https://onrobot.com/"
-   }
-  ],
-  "CMP-FTS-001": [
-   {
-    "name": "ATI Industrial Automation",
-    "role": "Manufacturer",
-    "url": "https://www.ati-ia.com/"
-   }
-  ],
-  "CMP-FTS-002": [
-   {
-    "name": "ATI Industrial Automation",
-    "role": "Manufacturer",
-    "url": "https://www.ati-ia.com/"
-   }
-  ],
-  "CMP-FTS-003": [
-   {
-    "name": "Robotiq",
-    "role": "Manufacturer",
-    "url": "https://robotiq.com/"
-   }
-  ],
-  "CMP-VIS-001": [
-   {
-    "name": "RealSense",
-    "role": "Manufacturer",
-    "url": "https://www.realsenseai.com/"
-   },
-   {
-    "name": "Intel",
-    "role": "Original D400 design",
-    "url": null
-   }
-  ],
-  "CMP-VIS-002": [
-   {
-    "name": "RealSense",
-    "role": "Manufacturer",
-    "url": "https://www.realsenseai.com/"
-   },
-   {
-    "name": "Intel",
-    "role": "Original D400 design",
-    "url": null
-   }
-  ],
-  "CMP-VIS-003": [
-   {
-    "name": "RealSense",
-    "role": "Manufacturer",
-    "url": "https://www.realsenseai.com/"
-   }
-  ],
-  "CMP-VIS-004": [
-   {
-    "name": "Luxonis",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-VIS-005": [
-   {
-    "name": "Hesai Group",
-    "role": "Manufacturer (recorded as Hesai)",
-    "url": "https://www.hesaitech.com/"
-   }
-  ],
-  "CMP-VIS-006": [
-   {
-    "name": "RoboSense",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-CMU-001": [
-   {
-    "name": "NVIDIA",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-CMU-002": [
-   {
-    "name": "NVIDIA",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-CMU-003": [
-   {
-    "name": "NVIDIA",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-ENC-001": [
-   {
-    "name": "RLS",
-    "role": "Manufacturer",
-    "url": "https://www.rls.si/"
-   }
-  ],
-  "CMP-ENC-002": [
-   {
-    "name": "Infineon",
-    "role": "Current catalogue",
-    "url": "https://www.infineon.com/"
-   },
-   {
-    "name": "ams",
-    "role": "Original part (legacy ams AS5048A)",
-    "url": null
-   }
-  ],
-  "CMP-PWR-001": [
-   {
-    "name": "Molicel",
-    "role": "Manufacturer",
-    "url": "https://www.molicel.com/"
-   }
-  ],
-  "CMP-PWR-002": [
-   {
-    "name": "Texas Instruments",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-SCR-001": [
-   {
-    "name": "Rollvis SA",
-    "role": "Manufacturer",
-    "url": "https://rollvis.com/"
-   }
-  ],
-  "CMP-DRV-001": [
-   {
-    "name": "CubeMars",
-    "role": "Manufacturer",
-    "url": "https://www.cubemars.com/"
-   }
-  ],
-  "CMP-DRV-002": [
-   {
-    "name": "CubeMars",
-    "role": "Manufacturer",
-    "url": "https://www.cubemars.com/"
-   }
-  ],
-  "CMP-DRV-003": [
-   {
-    "name": "Kollmorgen",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-GRP-003": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-GRP-004": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-GRP-005": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-GRP-006": [
-   {
-    "name": "Tesollo",
-    "role": "Manufacturer",
-    "url": "https://www.tesollo.com/"
-   }
-  ],
-  "CMP-BRG-001": [
-   {
-    "name": "THK",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-BRG-002": [
-   {
-    "name": "THK",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-PWR-003": [
-   {
-    "name": "Molicel",
-    "role": "Manufacturer",
-    "url": "https://www.molicel.com/"
-   }
-  ],
-  "CMP-VIS-007": [
-   {
-    "name": "Orbbec",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-VIS-008": [
-   {
-    "name": "Orbbec",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-VIS-009": [
-   {
-    "name": "Stereolabs",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-CMU-004": [
-   {
-    "name": "NVIDIA",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-ACT-004": [
-   {
-    "name": "Pollen Robotics",
-    "role": "Manufacturer",
-    "url": "https://www.pollen-robotics.com/"
-   }
-  ],
-  "CMP-ACT-005": [
-   {
-    "name": "Pollen Robotics",
-    "role": "Manufacturer",
-    "url": "https://www.pollen-robotics.com/"
-   }
-  ],
-  "CMP-PWR-004": [
-   {
-    "name": "Grepow",
-    "role": "Manufacturer",
-    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
-   }
-  ],
-  "CMP-PWR-005": [
-   {
-    "name": "Grepow",
-    "role": "Manufacturer",
-    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
-   }
-  ],
-  "CMP-PWR-006": [
-   {
-    "name": "Grepow",
-    "role": "Manufacturer",
-    "url": "https://www.grepow.com/robotics/humanoid-robot.html"
-   }
-  ],
-  "CMP-PWR-007": [
-   {
-    "name": "RRC power solutions",
-    "role": "Manufacturer",
-    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054"
-   }
-  ],
-  "CMP-PWR-008": [
-   {
-    "name": "RRC power solutions",
-    "role": "Manufacturer",
-    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054-2"
-   }
-  ],
-  "CMP-PWR-009": [
-   {
-    "name": "RRC power solutions",
-    "role": "Manufacturer",
-    "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/POWERBLOQ%20400"
-   }
-  ],
-  "CMP-PWR-010": [
-   {
-    "name": "Saft",
-    "role": "Manufacturer",
-    "url": "https://saft4u.saft.com/en/download_file/e7fbd69b-da0c-41ae-930f-4e5d6a001c04/English"
-   }
-  ],
-  "CMP-PWR-011": [
-   {
-    "name": "Amprius Technologies",
-    "role": "Manufacturer",
-    "url": "https://amprius.com/products/sa03/"
-   }
-  ],
-  "CMP-PWR-012": [
-   {
-    "name": "Samsung SDI",
-    "role": "Developer",
-    "url": "https://news.samsungsdi.com/global/articleView?seq=453"
-   }
-  ],
-  "CMP-CMU-005": [
-   {
-    "name": "Qualcomm",
-    "role": "Manufacturer",
-    "url": "https://www.qualcomm.com/"
-   }
-  ],
-  "CMP-CMU-006": [
-   {
-    "name": "AMD",
-    "role": "Manufacturer",
-    "url": "https://www.amd.com/"
-   }
-  ],
-  "CMP-CMU-007": [
-   {
-    "name": "Intel",
-    "role": "Manufacturer",
-    "url": "https://www.intel.com/"
-   }
-  ],
-  "CMP-CMU-008": [
-   {
-    "name": "Ambarella",
-    "role": "Manufacturer",
-    "url": "https://www.ambarella.com/"
-   }
-  ],
-  "CMP-CMU-009": [
-   {
-    "name": "Hailo",
-    "role": "Manufacturer",
-    "url": "https://hailo.ai/"
-   }
-  ],
-  "CMP-CMU-010": [
-   {
-    "name": "NXP",
-    "role": "Manufacturer",
-    "url": "https://www.nxp.com/"
-   }
-  ],
-  "CMP-CTL-002": [
-   {
-    "name": "STMicroelectronics",
-    "role": "Manufacturer",
-    "url": "https://www.st.com/"
-   }
-  ],
-  "CMP-CMU-011": [
-   {
-    "name": "MediaTek",
-    "role": "Manufacturer",
-    "url": "https://www.mediatek.com/"
-   }
-  ],
-  "CMP-VIS-010": [
-   {
-    "name": "Sony Semiconductor Solutions",
-    "role": "Manufacturer",
-    "url": "https://www.sony-semicon.com/"
-   }
-  ],
-  "CMP-VIS-011": [
-   {
-    "name": "Samsung Semiconductor",
-    "role": "Manufacturer",
-    "url": "https://semiconductor.samsung.com/"
-   }
-  ],
-  "CMP-VIS-012": [
-   {
-    "name": "OMNIVISION",
-    "role": "Manufacturer",
-    "url": "https://www.ovt.com/"
-   }
-  ],
-  "CMP-VIS-013": [
-   {
-    "name": "Teledyne FLIR",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-VIS-014": [
-   {
-    "name": "Ouster",
-    "role": "Manufacturer",
-    "url": "https://ouster.com/"
-   }
-  ],
-  "CMP-VIS-015": [
-   {
-    "name": "SICK",
-    "role": "Manufacturer",
-    "url": "https://www.sick.com/"
-   }
-  ],
-  "CMP-TAC-021": [
-   {
-    "name": "Touchlab",
-    "role": "Manufacturer",
-    "url": "https://www.touchlab.io/"
-   }
-  ],
-  "CMP-ACT-006": [
-   {
-    "name": "Schaeffler",
-    "role": "Manufacturer (platform announced at CES 2026)",
-    "url": "https://www.schaeffler.com/"
-   }
-  ],
-  "CMP-DRV-004": [
-   {
-    "name": "Moog",
-    "role": "Manufacturer",
-    "url": "https://www.moog.com/"
-   }
-  ],
-  "CMP-RED-005": [
-   {
-    "name": "Nidec",
-    "role": "Manufacturer",
-    "url": "https://www.nidec.com/"
-   }
-  ],
-  "CMP-HND-007": [
-   {
-    "name": "SCHUNK",
-    "role": "Manufacturer",
-    "url": "https://schunk.com/"
-   }
-  ],
-  "CMP-HND-008": [
-   {
-    "name": "Inspire Robots",
-    "role": "Manufacturer",
-    "url": "https://en.inspire-robots.com/"
-   }
-  ],
-  "CMP-GRP-007": [
-   {
-    "name": "Festo",
-    "role": "Manufacturer",
-    "url": "https://www.festo.com/"
-   }
-  ],
-  "CMP-PWR-013": [
-   {
-    "name": "LG Energy Solution",
-    "role": "Manufacturer",
-    "url": "https://www.lgensol.com/"
-   }
-  ],
-  "CMP-PWR-014": [
-   {
-    "name": "Panasonic Energy",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-PWR-015": [
-   {
-    "name": "Murata",
-    "role": "Manufacturer",
-    "url": "https://www.murata.com/"
-   }
-  ],
-  "CMP-PWR-016": [
-   {
-    "name": "Analog Devices",
-    "role": "Manufacturer",
-    "url": "https://www.analog.com/"
-   }
-  ],
-  "CMP-CTL-003": [
-   {
-    "name": "TDK-Micronas",
-    "role": "Manufacturer",
-    "url": null
-   }
-  ],
-  "CMP-PWR-017": [
-   {
-    "name": "CATL",
-    "role": "Cell supplier (cell reference undisclosed)",
-    "url": "https://www.catl.com/"
-   }
-  ],
-  "CMP-VIS-016": [
-   {
-    "name": "MicroVision",
-    "role": "Current owner (acquired the Iris lidar business from Luminar; Form 10-Q)",
-    "url": "https://www.microvision.com/"
-   },
-   {
-    "name": "Luminar",
-    "role": "Original developer of Iris",
-    "url": null
-   }
-  ],
-  "CMP-MAT-001": [
-   {
-    "name": "Toray",
-    "role": "Manufacturer",
-    "url": "https://www.toray.com/"
-   }
-  ],
-  "CMP-MAT-002": [
-   {
-    "name": "Hexcel",
-    "role": "Manufacturer",
-    "url": "https://www.hexcel.com/"
-   }
-  ],
-  "CMP-MAT-003": [
-   {
-    "name": "Mitsubishi Chemical",
-    "role": "Manufacturer",
-    "url": "https://www.m-chemical.co.jp/en/"
-   }
-  ],
-  "CMP-THM-001": [
-   {
-    "name": "3M",
-    "role": "Manufacturer",
-    "url": "https://www.3m.com/"
-   }
-  ],
-  "CMP-MAT-004": [
-   {
-    "name": "DuPont",
-    "role": "Manufacturer",
-    "url": "https://www.dupont.com/"
-   }
-  ],
-  "CMP-MAT-005": [
-   {
-    "name": "BASF",
-    "role": "Manufacturer (product family)",
-    "url": "https://www.basf.com/"
-   }
-  ],
-  "CMP-MAT-006": [
-   {
-    "name": "Covestro",
-    "role": "Manufacturer (product family)",
-    "url": "https://www.covestro.com/"
-   }
-  ],
-  "CMP-MAT-007": [
-   {
-    "name": "ATI",
-    "role": "Manufacturer",
-    "url": "https://www.atimaterials.com/"
-   }
-  ],
-  "CMP-MAT-008": [
-   {
-    "name": "ArcelorMittal",
-    "role": "Manufacturer",
-    "url": "https://corporate.arcelormittal.com/"
-   }
-  ],
-  "CMP-MAT-009": [
-   {
-    "name": "Evonik",
-    "role": "Manufacturer",
-    "url": "https://www.evonik.com/"
-   }
-  ],
-  "CMP-CMU-012": [
-   {
-    "name": "NVIDIA",
-    "role": "Designer and product provider",
-    "url": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet"
-   }
-  ],
-  "CMP-CMU-013": [
-   {
-    "name": "AMD",
-    "role": "Designer and product provider",
-    "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
-   }
-  ],
-  "CMP-CMU-014": [
-   {
-    "name": "Qualcomm",
-    "role": "Designer and product provider",
-    "url": "https://docs.qualcomm.com/doc/87-83840-1/87-83840-1_REV_A_Qualcomm_IQ9_Series_Product_Brief.pdf"
-   }
-  ],
-  "CMP-CMU-015": [
-   {
-    "name": "Qualcomm",
-    "role": "Designer and product provider",
-    "url": "https://docs.qualcomm.com/doc/87-A2811-1/87-A2811-1_REV_B_Qualcomm_Dragonwing_IQ10_Series_Platform_Product_Brief.pdf"
-   }
-  ],
-  "CMP-CMU-016": [
-   {
-    "name": "NVIDIA",
-    "role": "Designer and product provider",
-    "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
-   }
-  ],
-  "CMP-CMU-017": [
-   {
-    "name": "NVIDIA",
-    "role": "Designer and product provider",
-    "url": "https://www.nvidia.com/en-us/data-center/dgx-b300/"
-   }
-  ],
-  "CMP-CMU-018": [
-   {
-    "name": "NVIDIA",
-    "role": "Designer and product provider",
-    "url": "https://www.nvidia.com/en-us/edge-computing/products/igx/"
-   }
-  ],
-  "CMP-RED-006": [
-   {
-    "name": "Schaeffler",
-    "role": "Manufacturer of the announced formed strain-wave gearbox family",
-    "url": "https://www.schaeffler.com/"
-   }
-  ],
-  "CMP-ACT-007": [
-   {
-    "name": "maxon",
-    "role": "Manufacturer",
-    "url": "https://global.maxongroup.com/high-efficiency-joints"
-   }
-  ],
-  "CMP-ACT-008": [
-   {
-    "name": "Pulsar HRI",
-    "role": "Manufacturer",
-    "url": "https://pulsarhri.com/"
-   }
-  ],
-  "CMP-ACT-009": [
-   {
-    "name": "Synapticon",
-    "role": "Manufacturer",
-    "url": "https://www.synapticon.com/"
-   }
-  ],
-  "CMP-ACT-010": [
-   {
-    "name": "Synapticon",
-    "role": "Manufacturer",
-    "url": "https://www.synapticon.com/"
-   }
-  ],
-  "CMP-DRV-005": [
-   {
-    "name": "Synapticon",
-    "role": "Manufacturer",
-    "url": "https://www.synapticon.com/"
-   }
-  ],
-  "CMP-ACT-011": [
-   {
-    "name": "Pulsar HRI",
-    "role": "Manufacturer",
-    "url": "https://pulsarhri.com/"
-   }
-  ],
-  "CMP-ACT-012": [
-   {
-    "name": "Pulsar HRI",
-    "role": "Manufacturer",
-    "url": "https://pulsarhri.com/"
-   }
-  ],
-  "CMP-ACT-013": [
-   {
-    "name": "Pulsar HRI",
-    "role": "Manufacturer",
-    "url": "https://pulsarhri.com/"
-   }
-  ],
-  "CMP-ACT-014": [
-   {
-    "name": "Pulsar HRI",
-    "role": "Manufacturer",
-    "url": "https://pulsarhri.com/"
-   }
-  ],
-  "CMP-ACT-015": [
-   {
-    "name": "LINAK",
-    "role": "Manufacturer",
-    "url": "https://www.linak.es/"
-   }
-  ],
-  "CMP-ACT-016": [
-   {
-    "name": "LINAK",
-    "role": "Manufacturer",
-    "url": "https://www.linak.es/"
-   }
-  ],
-  "CMP-ACT-017": [
-   {
-    "name": "Bitron",
-    "role": "Manufacturer",
-    "url": "https://www.bitron.com/"
-   }
-  ],
-  "CMP-ACT-018": [
-   {
-    "name": "Bitron",
-    "role": "Manufacturer",
-    "url": "https://www.bitron.com/"
-   }
-  ],
-  "CMP-FTS-004": [
-   {
-    "name": "Kistler",
-    "role": "Manufacturer",
-    "url": "https://www.kistler.com/ES/es/"
-   }
-  ],
-  "CMP-FTS-005": [
-   {
-    "name": "Kistler",
-    "role": "Manufacturer",
-    "url": "https://www.kistler.com/ES/es/"
-   }
-  ],
-  "CMP-FTS-006": [
-   {
-    "name": "Kistler",
-    "role": "Manufacturer",
-    "url": "https://www.kistler.com/ES/es/"
-   }
-  ],
-  "CMP-ENC-003": [
-   {
-    "name": "Fagor Automation",
-    "role": "Manufacturer",
-    "url": "https://www.fagorautomation.com"
-   }
-  ],
-  "CMP-ENC-004": [
-   {
-    "name": "Fagor Automation",
-    "role": "Manufacturer",
-    "url": "https://www.fagorautomation.com"
-   }
-  ],
-  "CMP-DRV-006": [
-   {
-    "name": "Novanta",
-    "role": "Manufacturer; Ingenia Motion brand",
-    "url": "https://novanta.com/robotics-automation/"
-   }
-  ],
-  "CMP-DRV-007": [
-   {
-    "name": "Novanta",
-    "role": "Manufacturer; Ingenia Motion brand",
-    "url": "https://novanta.com/robotics-automation/"
-   }
-  ],
-  "CMP-CON-001": [
-   {
-    "name": "HARTING",
-    "role": "Manufacturer",
-    "url": "https://www.harting.com/es-ES"
-   }
-  ],
-  "CMP-CON-002": [
-   {
-    "name": "HARTING",
-    "role": "Manufacturer",
-    "url": "https://www.harting.com/es-ES"
-   }
-  ],
-  "CMP-GRP-008": [
-   {
-    "name": "SCHUNK",
-    "role": "Manufacturer",
-    "url": "https://schunk.com/es/es"
-   }
-  ],
-  "CMP-GRP-009": [
-   {
-    "name": "SCHUNK",
-    "role": "Manufacturer",
-    "url": "https://schunk.com/es/es"
-   }
-  ],
-  "CMP-GRP-010": [
-   {
-    "name": "SMC",
-    "role": "Manufacturer",
-    "url": "https://www.smc.eu/es-es"
-   }
-  ],
-  "CMP-GRP-011": [
-   {
-    "name": "SMC",
-    "role": "Manufacturer",
-    "url": "https://www.smc.eu/es-es"
-   }
-  ],
-  "CMP-STR-001": [
-   {
-    "name": "Thinex Rotimpres",
-    "role": "Manufacturer",
-    "url": "https://thinex.tech/"
-   }
-  ],
-  "CMP-TMP-001": [
-   {
-    "name": "Thinex Rotimpres",
-    "role": "Manufacturer",
-    "url": "https://thinex.tech/"
-   }
-  ],
-  "CMP-TAC-022": [
-   {
-    "name": "Thinex Rotimpres",
-    "role": "Manufacturer",
-    "url": "https://thinex.tech/"
-   }
-  ],
-  "CMP-HTR-001": [
-   {
-    "name": "Thinex Rotimpres",
-    "role": "Manufacturer",
-    "url": "https://thinex.tech/"
-   }
-  ],
-  "CMP-GWY-001": [
-   {
-    "name": "IOThing",
-    "role": "Manufacturer",
-    "url": "https://www.iothing.es/"
-   }
-  ],
-  "CMP-FLD-001": [
-   {
-    "name": "Maflow",
-    "role": "Manufacturer",
-    "url": "https://maflow.es/"
-   }
-  ],
-  "CMP-BRG-003": [
-   {
-    "name": "Schaeffler",
-    "role": "Manufacturer",
-    "url": "https://www.schaeffler.com/"
-   }
+  "note": "Reviewed organisations of the public Components products (23 Nov 2026): the public names and roles that each product's 'Manufacturer / laboratory' field states, with the organisation's own website where the record gives one. Only products published in data/preview may appear here (tools/build-pages.mjs refuses others), so no subscriber-only product is named in Git. A role is the one the record states; nothing is inferred from integrations or users. Since 26 Nov 2026 the file also covers the products of the other component families, with the names and roles their records state (for example a current catalogue and the original maker of a legacy part).",
+  "makers": {
+    "CMP-TAC-001": [
+      {
+        "name": "Meta AI (FAIR)",
+        "role": "Design",
+        "url": null
+      },
+      {
+        "name": "GelSight Inc.",
+        "role": "Manufacturing and sales",
+        "url": "https://www.gelsight.com/"
+      }
+    ],
+    "CMP-TAC-002": [
+      {
+        "name": "GelSight Inc.",
+        "role": "Manufacturer",
+        "url": "https://www.gelsight.com/"
+      }
+    ],
+    "CMP-TAC-003": [
+      {
+        "name": "Meta AI (FAIR)",
+        "role": "Design",
+        "url": null
+      },
+      {
+        "name": "GelSight Inc.",
+        "role": "Announced commercialisation partner",
+        "url": "https://www.gelsight.com/"
+      }
+    ],
+    "CMP-TAC-004": [
+      {
+        "name": "XELA Robotics",
+        "role": "Manufacturer",
+        "url": "https://xelarobotics.com/"
+      }
+    ],
+    "CMP-TAC-005": [
+      {
+        "name": "PaXini Tech",
+        "role": "Manufacturer",
+        "url": "https://paxini.com/"
+      }
+    ],
+    "CMP-TAC-006": [
+      {
+        "name": "Contactile",
+        "role": "Manufacturer",
+        "url": "https://contactile.com/"
+      }
+    ],
+    "CMP-TAC-007": [
+      {
+        "name": "Pressure Profile Systems",
+        "role": "Manufacturer",
+        "url": "https://pressureprofile.com/"
+      }
+    ],
+    "CMP-TAC-009": [
+      {
+        "name": "FingerVision Inc.",
+        "role": "Manufacturer",
+        "url": "https://www.fingervision.jp/"
+      }
+    ],
+    "CMP-TAC-010": [
+      {
+        "name": "SynTouch",
+        "role": "Manufacturer (dissolved in December 2024, as recorded)",
+        "url": "https://www.syntouchllc.com/"
+      }
+    ],
+    "CMP-TAC-011": [
+      {
+        "name": "Meta AI (FAIR)",
+        "role": "Research",
+        "url": null
+      },
+      {
+        "name": "Carnegie Mellon University",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-012": [
+      {
+        "name": "New York University",
+        "role": "Research",
+        "url": null
+      },
+      {
+        "name": "Carnegie Mellon University",
+        "role": "Research collaboration",
+        "url": null
+      },
+      {
+        "name": "Columbia University",
+        "role": "Research collaboration",
+        "url": null
+      },
+      {
+        "name": "Meta AI (FAIR)",
+        "role": "Research collaboration",
+        "url": null
+      }
+    ],
+    "CMP-TAC-013": [
+      {
+        "name": "Bristol Robotics Laboratory",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-014": [
+      {
+        "name": "University of Michigan",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-015": [
+      {
+        "name": "Shanghai Qi Zhi Institute",
+        "role": "Research",
+        "url": null
+      },
+      {
+        "name": "Tsinghua University",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-016": [
+      {
+        "name": "UC Berkeley",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-017": [
+      {
+        "name": "Max Planck Institute for Intelligent Systems",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-018": [
+      {
+        "name": "New York University",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-019": [
+      {
+        "name": "University of Bristol",
+        "role": "Research",
+        "url": null
+      }
+    ],
+    "CMP-TAC-020": [
+      {
+        "name": "Peking University",
+        "role": "Research",
+        "url": null
+      },
+      {
+        "name": "Beijing Institute for General Artificial Intelligence (BIGAI)",
+        "role": "Research",
+        "url": null
+      },
+      {
+        "name": "Queen Mary University of London",
+        "role": "Research collaboration",
+        "url": null
+      }
+    ],
+    "CMP-TAC-008": [
+      {
+        "name": "Meta AI (FAIR)",
+        "role": "Developer",
+        "url": null
+      }
+    ],
+    "CMP-ACT-001": [
+      {
+        "name": "CubeMars",
+        "role": "Manufacturer",
+        "url": "https://www.cubemars.com/"
+      }
+    ],
+    "CMP-ACT-002": [
+      {
+        "name": "CubeMars",
+        "role": "Manufacturer",
+        "url": "https://www.cubemars.com/"
+      }
+    ],
+    "CMP-ACT-003": [
+      {
+        "name": "CubeMars",
+        "role": "Manufacturer",
+        "url": "https://www.cubemars.com/"
+      }
+    ],
+    "CMP-RED-001": [
+      {
+        "name": "Harmonic Drive LLC",
+        "role": "Manufacturer (product catalogue)",
+        "url": "https://www.harmonicdrive.net/"
+      }
+    ],
+    "CMP-RED-002": [
+      {
+        "name": "Harmonic Drive LLC",
+        "role": "Manufacturer (product catalogue)",
+        "url": "https://www.harmonicdrive.net/"
+      }
+    ],
+    "CMP-RED-003": [
+      {
+        "name": "Nabtesco",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-RED-004": [
+      {
+        "name": "Nabtesco",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-CTL-001": [
+      {
+        "name": "maxon",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-HND-001": [
+      {
+        "name": "Shadow Robot Company",
+        "role": "Manufacturer",
+        "url": "https://shadowrobot.com/"
+      }
+    ],
+    "CMP-HND-002": [
+      {
+        "name": "Shadow Robot Company",
+        "role": "Manufacturer",
+        "url": "https://shadowrobot.com/"
+      }
+    ],
+    "CMP-HND-003": [
+      {
+        "name": "ETH Zurich Soft Robotics Lab",
+        "role": "Research design (ORCA project)",
+        "url": "https://srl.ethz.ch/"
+      }
+    ],
+    "CMP-HND-004": [
+      {
+        "name": "PSYONIC",
+        "role": "Manufacturer",
+        "url": "https://www.psyonic.io/"
+      }
+    ],
+    "CMP-HND-005": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-HND-006": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-GRP-001": [
+      {
+        "name": "Robotiq",
+        "role": "Manufacturer",
+        "url": "https://robotiq.com/"
+      }
+    ],
+    "CMP-GRP-002": [
+      {
+        "name": "OnRobot",
+        "role": "Manufacturer",
+        "url": "https://onrobot.com/"
+      }
+    ],
+    "CMP-FTS-001": [
+      {
+        "name": "ATI Industrial Automation",
+        "role": "Manufacturer",
+        "url": "https://www.ati-ia.com/"
+      }
+    ],
+    "CMP-FTS-002": [
+      {
+        "name": "ATI Industrial Automation",
+        "role": "Manufacturer",
+        "url": "https://www.ati-ia.com/"
+      }
+    ],
+    "CMP-FTS-003": [
+      {
+        "name": "Robotiq",
+        "role": "Manufacturer",
+        "url": "https://robotiq.com/"
+      }
+    ],
+    "CMP-VIS-001": [
+      {
+        "name": "RealSense",
+        "role": "Manufacturer",
+        "url": "https://www.realsenseai.com/"
+      },
+      {
+        "name": "Intel",
+        "role": "Original D400 design",
+        "url": null
+      }
+    ],
+    "CMP-VIS-002": [
+      {
+        "name": "RealSense",
+        "role": "Manufacturer",
+        "url": "https://www.realsenseai.com/"
+      },
+      {
+        "name": "Intel",
+        "role": "Original D400 design",
+        "url": null
+      }
+    ],
+    "CMP-VIS-003": [
+      {
+        "name": "RealSense",
+        "role": "Manufacturer",
+        "url": "https://www.realsenseai.com/"
+      }
+    ],
+    "CMP-VIS-004": [
+      {
+        "name": "Luxonis",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-VIS-005": [
+      {
+        "name": "Hesai Group",
+        "role": "Manufacturer (recorded as Hesai)",
+        "url": "https://www.hesaitech.com/"
+      }
+    ],
+    "CMP-VIS-006": [
+      {
+        "name": "RoboSense",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-CMU-001": [
+      {
+        "name": "NVIDIA",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-CMU-002": [
+      {
+        "name": "NVIDIA",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-CMU-003": [
+      {
+        "name": "NVIDIA",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-ENC-001": [
+      {
+        "name": "RLS",
+        "role": "Manufacturer",
+        "url": "https://www.rls.si/"
+      }
+    ],
+    "CMP-ENC-002": [
+      {
+        "name": "Infineon",
+        "role": "Current catalogue",
+        "url": "https://www.infineon.com/"
+      },
+      {
+        "name": "ams",
+        "role": "Original part (legacy ams AS5048A)",
+        "url": null
+      }
+    ],
+    "CMP-PWR-001": [
+      {
+        "name": "Molicel",
+        "role": "Manufacturer",
+        "url": "https://www.molicel.com/"
+      }
+    ],
+    "CMP-PWR-002": [
+      {
+        "name": "Texas Instruments",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-SCR-001": [
+      {
+        "name": "Rollvis SA",
+        "role": "Manufacturer",
+        "url": "https://rollvis.com/"
+      }
+    ],
+    "CMP-DRV-001": [
+      {
+        "name": "CubeMars",
+        "role": "Manufacturer",
+        "url": "https://www.cubemars.com/"
+      }
+    ],
+    "CMP-DRV-002": [
+      {
+        "name": "CubeMars",
+        "role": "Manufacturer",
+        "url": "https://www.cubemars.com/"
+      }
+    ],
+    "CMP-DRV-003": [
+      {
+        "name": "Kollmorgen",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-GRP-003": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-GRP-004": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-GRP-005": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-GRP-006": [
+      {
+        "name": "Tesollo",
+        "role": "Manufacturer",
+        "url": "https://www.tesollo.com/"
+      }
+    ],
+    "CMP-BRG-001": [
+      {
+        "name": "THK",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-BRG-002": [
+      {
+        "name": "THK",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-PWR-003": [
+      {
+        "name": "Molicel",
+        "role": "Manufacturer",
+        "url": "https://www.molicel.com/"
+      }
+    ],
+    "CMP-VIS-007": [
+      {
+        "name": "Orbbec",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-VIS-008": [
+      {
+        "name": "Orbbec",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-VIS-009": [
+      {
+        "name": "Stereolabs",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-CMU-004": [
+      {
+        "name": "NVIDIA",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-ACT-004": [
+      {
+        "name": "Pollen Robotics",
+        "role": "Manufacturer",
+        "url": "https://www.pollen-robotics.com/"
+      }
+    ],
+    "CMP-ACT-005": [
+      {
+        "name": "Pollen Robotics",
+        "role": "Manufacturer",
+        "url": "https://www.pollen-robotics.com/"
+      }
+    ],
+    "CMP-PWR-004": [
+      {
+        "name": "Grepow",
+        "role": "Manufacturer",
+        "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+      }
+    ],
+    "CMP-PWR-005": [
+      {
+        "name": "Grepow",
+        "role": "Manufacturer",
+        "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+      }
+    ],
+    "CMP-PWR-006": [
+      {
+        "name": "Grepow",
+        "role": "Manufacturer",
+        "url": "https://www.grepow.com/robotics/humanoid-robot.html"
+      }
+    ],
+    "CMP-PWR-007": [
+      {
+        "name": "RRC power solutions",
+        "role": "Manufacturer",
+        "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054"
+      }
+    ],
+    "CMP-PWR-008": [
+      {
+        "name": "RRC power solutions",
+        "role": "Manufacturer",
+        "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/RRC2054-2"
+      }
+    ],
+    "CMP-PWR-009": [
+      {
+        "name": "RRC power solutions",
+        "role": "Manufacturer",
+        "url": "https://www.rrc-ps.com/en/battery-packs/standard-battery-packs/products/POWERBLOQ%20400"
+      }
+    ],
+    "CMP-PWR-010": [
+      {
+        "name": "Saft",
+        "role": "Manufacturer",
+        "url": "https://saft4u.saft.com/en/download_file/e7fbd69b-da0c-41ae-930f-4e5d6a001c04/English"
+      }
+    ],
+    "CMP-PWR-011": [
+      {
+        "name": "Amprius Technologies",
+        "role": "Manufacturer",
+        "url": "https://amprius.com/products/sa03/"
+      }
+    ],
+    "CMP-PWR-012": [
+      {
+        "name": "Samsung SDI",
+        "role": "Developer",
+        "url": "https://news.samsungsdi.com/global/articleView?seq=453"
+      }
+    ],
+    "CMP-CMU-005": [
+      {
+        "name": "Qualcomm",
+        "role": "Manufacturer",
+        "url": "https://www.qualcomm.com/"
+      }
+    ],
+    "CMP-CMU-006": [
+      {
+        "name": "AMD",
+        "role": "Manufacturer",
+        "url": "https://www.amd.com/"
+      }
+    ],
+    "CMP-CMU-007": [
+      {
+        "name": "Intel",
+        "role": "Manufacturer",
+        "url": "https://www.intel.com/"
+      }
+    ],
+    "CMP-CMU-008": [
+      {
+        "name": "Ambarella",
+        "role": "Manufacturer",
+        "url": "https://www.ambarella.com/"
+      }
+    ],
+    "CMP-CMU-009": [
+      {
+        "name": "Hailo",
+        "role": "Manufacturer",
+        "url": "https://hailo.ai/"
+      }
+    ],
+    "CMP-CMU-010": [
+      {
+        "name": "NXP",
+        "role": "Manufacturer",
+        "url": "https://www.nxp.com/"
+      }
+    ],
+    "CMP-CTL-002": [
+      {
+        "name": "STMicroelectronics",
+        "role": "Manufacturer",
+        "url": "https://www.st.com/"
+      }
+    ],
+    "CMP-CMU-011": [
+      {
+        "name": "MediaTek",
+        "role": "Manufacturer",
+        "url": "https://www.mediatek.com/"
+      }
+    ],
+    "CMP-VIS-010": [
+      {
+        "name": "Sony Semiconductor Solutions",
+        "role": "Manufacturer",
+        "url": "https://www.sony-semicon.com/"
+      }
+    ],
+    "CMP-VIS-011": [
+      {
+        "name": "Samsung Semiconductor",
+        "role": "Manufacturer",
+        "url": "https://semiconductor.samsung.com/"
+      }
+    ],
+    "CMP-VIS-012": [
+      {
+        "name": "OMNIVISION",
+        "role": "Manufacturer",
+        "url": "https://www.ovt.com/"
+      }
+    ],
+    "CMP-VIS-013": [
+      {
+        "name": "Teledyne FLIR",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-VIS-014": [
+      {
+        "name": "Ouster",
+        "role": "Manufacturer",
+        "url": "https://ouster.com/"
+      }
+    ],
+    "CMP-VIS-015": [
+      {
+        "name": "SICK",
+        "role": "Manufacturer",
+        "url": "https://www.sick.com/"
+      }
+    ],
+    "CMP-TAC-021": [
+      {
+        "name": "Touchlab",
+        "role": "Manufacturer",
+        "url": "https://www.touchlab.io/"
+      }
+    ],
+    "CMP-ACT-006": [
+      {
+        "name": "Schaeffler",
+        "role": "Manufacturer (platform announced at CES 2026)",
+        "url": "https://www.schaeffler.com/"
+      }
+    ],
+    "CMP-DRV-004": [
+      {
+        "name": "Moog",
+        "role": "Manufacturer",
+        "url": "https://www.moog.com/"
+      }
+    ],
+    "CMP-RED-005": [
+      {
+        "name": "Nidec",
+        "role": "Manufacturer",
+        "url": "https://www.nidec.com/"
+      }
+    ],
+    "CMP-HND-007": [
+      {
+        "name": "SCHUNK",
+        "role": "Manufacturer",
+        "url": "https://schunk.com/"
+      }
+    ],
+    "CMP-HND-008": [
+      {
+        "name": "Inspire Robots",
+        "role": "Manufacturer",
+        "url": "https://en.inspire-robots.com/"
+      }
+    ],
+    "CMP-GRP-007": [
+      {
+        "name": "Festo",
+        "role": "Manufacturer",
+        "url": "https://www.festo.com/"
+      }
+    ],
+    "CMP-PWR-013": [
+      {
+        "name": "LG Energy Solution",
+        "role": "Manufacturer",
+        "url": "https://www.lgensol.com/"
+      }
+    ],
+    "CMP-PWR-014": [
+      {
+        "name": "Panasonic Energy",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-PWR-015": [
+      {
+        "name": "Murata",
+        "role": "Manufacturer",
+        "url": "https://www.murata.com/"
+      }
+    ],
+    "CMP-PWR-016": [
+      {
+        "name": "Analog Devices",
+        "role": "Manufacturer",
+        "url": "https://www.analog.com/"
+      }
+    ],
+    "CMP-CTL-003": [
+      {
+        "name": "TDK-Micronas",
+        "role": "Manufacturer",
+        "url": null
+      }
+    ],
+    "CMP-PWR-017": [
+      {
+        "name": "CATL",
+        "role": "Cell supplier (cell reference undisclosed)",
+        "url": "https://www.catl.com/"
+      }
+    ],
+    "CMP-VIS-016": [
+      {
+        "name": "MicroVision",
+        "role": "Current owner (acquired the Iris lidar business from Luminar; Form 10-Q)",
+        "url": "https://www.microvision.com/"
+      },
+      {
+        "name": "Luminar",
+        "role": "Original developer of Iris",
+        "url": null
+      }
+    ],
+    "CMP-MAT-001": [
+      {
+        "name": "Toray",
+        "role": "Manufacturer",
+        "url": "https://www.toray.com/"
+      }
+    ],
+    "CMP-MAT-002": [
+      {
+        "name": "Hexcel",
+        "role": "Manufacturer",
+        "url": "https://www.hexcel.com/"
+      }
+    ],
+    "CMP-MAT-003": [
+      {
+        "name": "Mitsubishi Chemical",
+        "role": "Manufacturer",
+        "url": "https://www.m-chemical.co.jp/en/"
+      }
+    ],
+    "CMP-THM-001": [
+      {
+        "name": "3M",
+        "role": "Manufacturer",
+        "url": "https://www.3m.com/"
+      }
+    ],
+    "CMP-MAT-004": [
+      {
+        "name": "DuPont",
+        "role": "Manufacturer",
+        "url": "https://www.dupont.com/"
+      }
+    ],
+    "CMP-MAT-005": [
+      {
+        "name": "BASF",
+        "role": "Manufacturer (product family)",
+        "url": "https://www.basf.com/"
+      }
+    ],
+    "CMP-MAT-006": [
+      {
+        "name": "Covestro",
+        "role": "Manufacturer (product family)",
+        "url": "https://www.covestro.com/"
+      }
+    ],
+    "CMP-MAT-007": [
+      {
+        "name": "ATI",
+        "role": "Manufacturer",
+        "url": "https://www.atimaterials.com/"
+      }
+    ],
+    "CMP-MAT-008": [
+      {
+        "name": "ArcelorMittal",
+        "role": "Manufacturer",
+        "url": "https://corporate.arcelormittal.com/"
+      }
+    ],
+    "CMP-MAT-009": [
+      {
+        "name": "Evonik",
+        "role": "Manufacturer",
+        "url": "https://www.evonik.com/"
+      }
+    ],
+    "CMP-CMU-012": [
+      {
+        "name": "NVIDIA",
+        "role": "Designer and product provider",
+        "url": "https://resources.nvidia.com/en-us-gpu-resources/blackwell-ultra-datasheet"
+      }
+    ],
+    "CMP-CMU-013": [
+      {
+        "name": "AMD",
+        "role": "Designer and product provider",
+        "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html"
+      }
+    ],
+    "CMP-CMU-014": [
+      {
+        "name": "Qualcomm",
+        "role": "Designer and product provider",
+        "url": "https://docs.qualcomm.com/doc/87-83840-1/87-83840-1_REV_A_Qualcomm_IQ9_Series_Product_Brief.pdf"
+      }
+    ],
+    "CMP-CMU-015": [
+      {
+        "name": "Qualcomm",
+        "role": "Designer and product provider",
+        "url": "https://docs.qualcomm.com/doc/87-A2811-1/87-A2811-1_REV_B_Qualcomm_Dragonwing_IQ10_Series_Platform_Product_Brief.pdf"
+      }
+    ],
+    "CMP-CMU-016": [
+      {
+        "name": "NVIDIA",
+        "role": "Designer and product provider",
+        "url": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+      }
+    ],
+    "CMP-CMU-017": [
+      {
+        "name": "NVIDIA",
+        "role": "Designer and product provider",
+        "url": "https://www.nvidia.com/en-us/data-center/dgx-b300/"
+      }
+    ],
+    "CMP-CMU-018": [
+      {
+        "name": "NVIDIA",
+        "role": "Designer and product provider",
+        "url": "https://www.nvidia.com/en-us/edge-computing/products/igx/"
+      }
+    ],
+    "CMP-RED-006": [
+      {
+        "name": "Schaeffler",
+        "role": "Manufacturer of the announced formed strain-wave gearbox family",
+        "url": "https://www.schaeffler.com/"
+      }
+    ],
+    "CMP-ACT-007": [
+      {
+        "name": "maxon",
+        "role": "Manufacturer",
+        "url": "https://global.maxongroup.com/high-efficiency-joints"
+      }
+    ],
+    "CMP-ACT-008": [
+      {
+        "name": "Pulsar HRI",
+        "role": "Manufacturer",
+        "url": "https://pulsarhri.com/"
+      }
+    ],
+    "CMP-ACT-009": [
+      {
+        "name": "Synapticon",
+        "role": "Manufacturer",
+        "url": "https://www.synapticon.com/"
+      }
+    ],
+    "CMP-ACT-010": [
+      {
+        "name": "Synapticon",
+        "role": "Manufacturer",
+        "url": "https://www.synapticon.com/"
+      }
+    ],
+    "CMP-DRV-005": [
+      {
+        "name": "Synapticon",
+        "role": "Manufacturer",
+        "url": "https://www.synapticon.com/"
+      }
+    ],
+    "CMP-ACT-011": [
+      {
+        "name": "Pulsar HRI",
+        "role": "Manufacturer",
+        "url": "https://pulsarhri.com/"
+      }
+    ],
+    "CMP-ACT-012": [
+      {
+        "name": "Pulsar HRI",
+        "role": "Manufacturer",
+        "url": "https://pulsarhri.com/"
+      }
+    ],
+    "CMP-ACT-013": [
+      {
+        "name": "Pulsar HRI",
+        "role": "Manufacturer",
+        "url": "https://pulsarhri.com/"
+      }
+    ],
+    "CMP-ACT-014": [
+      {
+        "name": "Pulsar HRI",
+        "role": "Manufacturer",
+        "url": "https://pulsarhri.com/"
+      }
+    ],
+    "CMP-ACT-015": [
+      {
+        "name": "LINAK",
+        "role": "Manufacturer",
+        "url": "https://www.linak.es/"
+      }
+    ],
+    "CMP-ACT-016": [
+      {
+        "name": "LINAK",
+        "role": "Manufacturer",
+        "url": "https://www.linak.es/"
+      }
+    ],
+    "CMP-ACT-017": [
+      {
+        "name": "Bitron",
+        "role": "Manufacturer",
+        "url": "https://www.bitron.com/"
+      }
+    ],
+    "CMP-ACT-018": [
+      {
+        "name": "Bitron",
+        "role": "Manufacturer",
+        "url": "https://www.bitron.com/"
+      }
+    ],
+    "CMP-FTS-004": [
+      {
+        "name": "Kistler",
+        "role": "Manufacturer",
+        "url": "https://www.kistler.com/ES/es/"
+      }
+    ],
+    "CMP-FTS-005": [
+      {
+        "name": "Kistler",
+        "role": "Manufacturer",
+        "url": "https://www.kistler.com/ES/es/"
+      }
+    ],
+    "CMP-FTS-006": [
+      {
+        "name": "Kistler",
+        "role": "Manufacturer",
+        "url": "https://www.kistler.com/ES/es/"
+      }
+    ],
+    "CMP-ENC-003": [
+      {
+        "name": "Fagor Automation",
+        "role": "Manufacturer",
+        "url": "https://www.fagorautomation.com"
+      }
+    ],
+    "CMP-ENC-004": [
+      {
+        "name": "Fagor Automation",
+        "role": "Manufacturer",
+        "url": "https://www.fagorautomation.com"
+      }
+    ],
+    "CMP-DRV-006": [
+      {
+        "name": "Novanta",
+        "role": "Manufacturer; Ingenia Motion brand",
+        "url": "https://novanta.com/robotics-automation/"
+      }
+    ],
+    "CMP-DRV-007": [
+      {
+        "name": "Novanta",
+        "role": "Manufacturer; Ingenia Motion brand",
+        "url": "https://novanta.com/robotics-automation/"
+      }
+    ],
+    "CMP-CON-001": [
+      {
+        "name": "HARTING",
+        "role": "Manufacturer",
+        "url": "https://www.harting.com/es-ES"
+      }
+    ],
+    "CMP-CON-002": [
+      {
+        "name": "HARTING",
+        "role": "Manufacturer",
+        "url": "https://www.harting.com/es-ES"
+      }
+    ],
+    "CMP-GRP-008": [
+      {
+        "name": "SCHUNK",
+        "role": "Manufacturer",
+        "url": "https://schunk.com/es/es"
+      }
+    ],
+    "CMP-GRP-009": [
+      {
+        "name": "SCHUNK",
+        "role": "Manufacturer",
+        "url": "https://schunk.com/es/es"
+      }
+    ],
+    "CMP-GRP-010": [
+      {
+        "name": "SMC",
+        "role": "Manufacturer",
+        "url": "https://www.smc.eu/es-es"
+      }
+    ],
+    "CMP-GRP-011": [
+      {
+        "name": "SMC",
+        "role": "Manufacturer",
+        "url": "https://www.smc.eu/es-es"
+      }
+    ],
+    "CMP-STR-001": [
+      {
+        "name": "Thinex Rotimpres",
+        "role": "Manufacturer",
+        "url": "https://thinex.tech/"
+      }
+    ],
+    "CMP-TMP-001": [
+      {
+        "name": "Thinex Rotimpres",
+        "role": "Manufacturer",
+        "url": "https://thinex.tech/"
+      }
+    ],
+    "CMP-TAC-022": [
+      {
+        "name": "Thinex Rotimpres",
+        "role": "Manufacturer",
+        "url": "https://thinex.tech/"
+      }
+    ],
+    "CMP-HTR-001": [
+      {
+        "name": "Thinex Rotimpres",
+        "role": "Manufacturer",
+        "url": "https://thinex.tech/"
+      }
+    ],
+    "CMP-GWY-001": [
+      {
+        "name": "IOThing",
+        "role": "Manufacturer",
+        "url": "https://www.iothing.es/"
+      }
+    ],
+    "CMP-FLD-001": [
+      {
+        "name": "Maflow",
+        "role": "Manufacturer",
+        "url": "https://maflow.es/"
+      }
+    ],
+    "CMP-BRG-003": [
+      {
+        "name": "Schaeffler",
+        "role": "Manufacturer",
+        "url": "https://www.schaeffler.com/"
+      }
+    ],
+    "CMP-BRG-004": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-005": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-006": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-007": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-008": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-009": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-010": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-011": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-012": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-013": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-014": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-015": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-016": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-017": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-018": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-019": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-020": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-021": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-022": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-023": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-024": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-025": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-026": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-027": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-028": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-029": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-030": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-031": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-032": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-033": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-034": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-035": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-036": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-037": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-038": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-039": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-040": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-041": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-042": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-043": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-044": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-045": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-046": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-047": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-048": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-049": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-050": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-051": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-BRG-052": [
+      {
+        "name": "Bikone",
+        "role": "Manufacturer",
+        "url": "https://www.bikone.com/"
+      }
+    ],
+    "CMP-VIS-017": [
+      {
+        "name": "Idneo",
+        "role": "Manufacturer",
+        "url": "https://www.idneo.com/"
+      }
+    ],
+    "CMP-VIS-018": [
+      {
+        "name": "Idneo",
+        "role": "Manufacturer",
+        "url": "https://www.idneo.com/"
+      }
+    ],
+    "CMP-VIS-019": [
+      {
+        "name": "Idneo",
+        "role": "Manufacturer",
+        "url": "https://www.idneo.com/"
+      }
+    ],
+    "CMP-VIS-020": [
+      {
+        "name": "Idneo",
+        "role": "Manufacturer",
+        "url": "https://www.idneo.com/"
+      }
+    ],
+    "CMP-PWR-018": [
+      {
+        "name": "Idneo",
+        "role": "Manufacturer",
+        "url": "https://www.idneo.com/"
+      }
+    ],
+    "CMP-MAT-010": [
+      {
+        "name": "Composites Martiartu",
+        "role": "Manufacturer",
+        "url": "https://martiartu.net/"
+      }
+    ],
+    "CMP-MAT-011": [
+      {
+        "name": "Composites Martiartu",
+        "role": "Manufacturer",
+        "url": "https://martiartu.net/"
+      }
+    ],
+    "CMP-STP-001": [
+      {
+        "name": "MAUSA 3D",
+        "role": "Manufacturer",
+        "url": "https://www.mausa3d.com/"
+      }
+    ]
+  },
+  "related": [
+    {
+      "from": "CMP-TAC-008",
+      "to": "CMP-TAC-001",
+      "label": "Simulates",
+      "basis": "TACTO's record names DIGIT among the sensors it simulates; DIGIT's record lists TACTO among its software."
+    }
   ]
- },
- "related": [
-  {
-   "from": "CMP-TAC-008",
-   "to": "CMP-TAC-001",
-   "label": "Simulates",
-   "basis": "TACTO's record names DIGIT among the sensors it simulates; DIGIT's record lists TACTO among its software."
-  }
- ]
 }
