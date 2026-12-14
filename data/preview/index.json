@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 128,
-   "source_rows_total": 128,
-   "preview_entries": 128,
-   "preview_source_rows": 127,
+   "entries_total": 156,
+   "source_rows_total": 156,
+   "preview_entries": 156,
+   "preview_source_rows": 155,
    "fields": [
     "name",
     "group",
@@ -697,9 +697,52 @@
       "CMP-DRV-005"
      ],
      "snapshot": "2026-12-14T10:37:06.990479+00:00"
+    },
+    {
+     "ids": [
+      "CMP-ACT-011",
+      "CMP-ACT-012",
+      "CMP-ACT-013",
+      "CMP-ACT-014",
+      "CMP-ACT-015",
+      "CMP-ACT-016",
+      "CMP-ACT-017",
+      "CMP-ACT-018",
+      "CMP-FTS-004",
+      "CMP-FTS-005",
+      "CMP-FTS-006",
+      "CMP-ENC-003",
+      "CMP-ENC-004",
+      "CMP-DRV-006",
+      "CMP-DRV-007",
+      "CMP-CON-001",
+      "CMP-CON-002",
+      "CMP-GRP-008",
+      "CMP-GRP-009",
+      "CMP-GRP-010",
+      "CMP-GRP-011",
+      "CMP-STR-001",
+      "CMP-TMP-001",
+      "CMP-TAC-022",
+      "CMP-HTR-001",
+      "CMP-GWY-001",
+      "CMP-FLD-001",
+      "CMP-BRG-003"
+     ],
+     "snapshot": "2026-12-14T12:44:36.874Z"
     }
    ],
-   "public": "all"
+   "public": "all",
+   "revisions": [
+    {
+     "ids": [
+      "CMP-ACT-008",
+      "CMP-ACT-010",
+      "CMP-DRV-005"
+     ],
+     "snapshot": "2026-12-14T12:44:36.874Z"
+    }
+   ]
   },
   {
    "id": "component-software",

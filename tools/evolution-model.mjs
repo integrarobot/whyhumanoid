@@ -231,7 +231,11 @@ function components(hw, review) {
     if (!r.rows.some((x) => x.key === p.row)) fail(`Components ${p.id}: unknown row ${p.row}`);
     return lanePoint(p.id, row.name, p.row, p.date, { note: p.event, href: `/components/${p.id.toLowerCase()}/`, hollow: row.family !== 'Tactile sensor' });
   });
-  for (const x of r.excluded) { const row = byId.get(x.id); if (!row || !String(row[r.field]).includes(x.excerpt)) fail(`Components ${x.id}: exclusion excerpt not found`); }
+  for (const x of r.excluded) {
+    const row = byId.get(x.id), cell = String(row?.[r.field] ?? '');
+    // A literal empty-date decision must stop matching when a date is subsequently recorded.
+    if (!row || (x.excerpt === '' ? cell.trim() !== '' : !cell.includes(x.excerpt))) fail(`Components ${x.id}: exclusion excerpt not found`);
+  }
   const reviewed = new Set([...r.products, ...r.excluded].map((x) => x.id));
   const missing = touchRows.filter((x) => !reviewed.has(x.component_id)).map((x) => x.component_id);
   if (missing.length) fail(`Components: products without a reviewed date decision: ${missing.join(', ')}`);
