@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261214-1246-g1-planificador-publicacion-pendiente",
+  "tarea": "Sustituir el humanoide genérico del planificador por el Unitree G1 del catálogo, con dimensiones y límites articulares oficiales.",
+  "origen": "Javier, petición directa en el chat del proyecto.",
+  "fecha": "2026-12-14T12:46:07+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Implementación completa en rama codex/workcell-unitree-g1: modelo oficial modo 15 con Dex1-1, geometría sin reescalar, cinemática de siete articulaciones por brazo y límites de posición y velocidad para 33 articulaciones móviles.",
+    "Actualizados Blender editable, GLB articulado, vídeo de 46 segundos, visor con ángulos y rangos, exportación e importación con identidad del modelo y paquete fuente con URDF, mallas y licencia originales."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Cambios preparados para revisión",
+      "url": "https://github.com/integrarobot/whyhumanoid/compare/main...codex/workcell-unitree-g1?expand=1"
+    },
+    {
+      "etiqueta": "Commit de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/f18dbb5067eb3370e23d09a3db80a688bf899efd"
+    },
+    {
+      "etiqueta": "Modelo oficial fijado",
+      "url": "https://github.com/unitreerobotics/unitree_ros/blob/42af0795621533717003885bdcbe1c88266a1ce4/robots/g1_description/g1_29dof_mode_15_with_dex1_1.urdf"
+    }
+  ],
+  "despliegue": [
+    "No publicado. El conector de GitHub rechaza crear el PR con 422 must be a collaborator; el navegador integrado falla con transport closed before response incluso tras reiniciar la sesión de control y consultar el inventario. No hay PR ni CI remoto iniciado. Se solicitó autorización antes de usar Chrome en primer plano, conforme a AGENTS.md. Este cierre queda en la rama, pendiente de integrarse en main."
+  ],
+  "verificaciones": [
+    "Diez pruebas correctas: límites originales contra URDF, 79 configuraciones FK independientes, interpolación y velocidades a 60 Hz, secuencia completa y fallo por alcance sin trasladar piezas al destino.",
+    "Blender: 1.105 posturas, 33 restricciones, sin violaciones; diferencia máxima con el núcleo inferior a 0,001 mm. GLB: 42 marcos contrastados en 17 instantes, altura y suelas a escala original.",
+    "Visor local con CSP real, reproducción, importación y exportación, descargas, 320/390 px y fallbacks correctos, sin errores. Guardias pública y CSP, generación de páginas y verificación general del sitio correctas. Vídeo completo y hashes del paquete fuente verificados."
+  ],
+  "pendientes": [
+    "Crear el PR con permisos válidos, esperar CI, fusionar, esperar Pages y verificar en producción.",
+    "Guardar este registro en main mediante el flujo de revisión; el registro local y la rama no acreditan publicación.",
+    "El visor CAD auxiliar no pudo construirse por falta de espacio; revisión geométrica efectuada en Blender y visor web. Colisiones, agarre, equilibrio, pares, aceleraciones y calidad de proceso siguen fuera del alcance validado."
+  ],
+  "siguiente_accion": "Codex retomará la publicación cuando Javier autorice el uso de Chrome o se restablezca el navegador integrado con permisos. Mantener el foco hasta entonces; no dar la web pública por actualizada."
+}
