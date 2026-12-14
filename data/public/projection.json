@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-14T09:16:57.948Z",
+ "snapshot": "2026-12-14T09:52:27.005Z",
  "totals": {
   "records": 326,
   "deployments": 180,
@@ -12765,6 +12765,70 @@
    "countries": [],
    "robots": [
     260
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_unsupervized",
+   "slug": "unsupervized",
+   "name": "Unsupervized",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    261
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_changhong",
+   "slug": "changhong",
+   "name": "Changhong",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    262
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_minerva_humanoids",
+   "slug": "minerva-humanoids",
+   "name": "Minerva Humanoids",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    263
+   ],
+   "organization_ids": [],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": null,
+   "evidence": null
+  },
+  {
+   "id": "mfr_workfar",
+   "slug": "workfar",
+   "name": "WorkFar",
+   "identity": "catalogue_lab",
+   "roles": {},
+   "countries": [],
+   "robots": [
+    264
    ],
    "organization_ids": [],
    "entity": null,

@@ -1,6 +1,6 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-503c579461a3` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-c64829471fdc` · Editorial review 2026-12-07 by Claude
 
 35 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 20 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 20 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
@@ -81,7 +81,7 @@
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-11 (catalogue export (snapshot) date)
+- Humanoids catalogue: 2026-12-14 (catalogue export (snapshot) date)
 - Deployments public records: 2026-12-14 (public preview export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
