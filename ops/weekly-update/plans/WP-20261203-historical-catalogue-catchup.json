@@ -283,14 +283,22 @@
       "order": 1,
       "title": "Motion1/deSter direct evidence source",
       "link": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
-      "new_information": "Replace the generic company feed with the exact source post, its confirmed publication date and this review date. Source describes arrival to begin training, not routine autonomous production, exact arrival date or a measured factory result.",
+      "new_information": "Replace the generic company feed with the exact source post, its confirmed publication date and this review date. Source describes arrival to begin training, not routine autonomous production, exact arrival date or a measured factory result. Preserve the eight dependent subscriber work-scope rows, correcting only source URL, confirmed source publication date in conditions and the actual review date. Responsibility and operational evidence remain unchanged.",
       "entity": {
         "exists": true,
         "where": "Existing evidence and case retained; source provenance only."
       },
       "outcome": "planned",
       "ops": [
-        "op-017"
+        "op-017",
+        "op-018",
+        "op-019",
+        "op-020",
+        "op-021",
+        "op-022",
+        "op-023",
+        "op-024",
+        "op-025"
       ]
     }
   ],
@@ -1355,7 +1363,7 @@
         "key": {
           "column": "A",
           "header": "record_id",
-          "value_hmac": "04aa3f905ef8e1a46f05375f11989d68dd9fa1629caef8d977510ac625be25b1"
+          "value_hmac": "ca56013382c90cdd1957da206331206979c724e1f05023459ab6f10356f0e5de"
         }
       },
       "cells": [
@@ -1363,22 +1371,390 @@
           "column": "AN",
           "header": "source_url",
           "private": true,
-          "proposed_hmac": "841421dddf63cee612e24de610b01729ea60f25d9def1f8eb51a5eb9f74dd20d",
-          "expected_previous_hmac": "f034efeebe81302e1774a896b41a829ec16121d2f810e710a407b362eff9e26e"
+          "proposed_hmac": "899af988eaf8b2aac926aa300fe61598dc73caf43af44912fde0831e4f76620f",
+          "expected_previous_hmac": "7330fb56ee385243eba697dabda5604bc30e6c8dccb62fd1d9fac6aad0120838"
         },
         {
           "column": "AR",
           "header": "publication_date",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a4df57bb27d4ac81dbdb5b863e6fbc0399f834481f44955a0f0c8625b23668e4"
+          "proposed_hmac": "e0b0ce80eeb8ff4343dd52778d41869921f06b3e47487429da162cda43417bc9"
         },
         {
           "column": "AS",
           "header": "accessed_at",
           "private": true,
-          "proposed_hmac": "491c8e09c125266442957b2943e9e57b29225f2c17744139a8b7ca7a04c62a4c",
-          "expected_previous_hmac": "c7a099b5ad774a778d4d19c2d51429a089c084e8bd393d69df718165c85ac0aa"
+          "proposed_hmac": "fb184ff37729d0fca2f9c9c2aabf8b501e0e2ae324381b31735e49d684238ca0",
+          "expected_previous_hmac": "f97bf81412ce45ba2d2ec346fc2bc067216457e71fccfc7865707619135abdd4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1102,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "09117867cbf52eb9b34d9c7fd74ae86efe0cbb499dfb857832de26e1449828c2"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "76ba36c3ad998728bace23080dd2f83ed61a91a7789a65660ac15c96121a3cea",
+          "expected_previous_hmac": "a775131a9c85ed77e2068632d1f490971f695b817eb6f9649fe4b94b25b6457d"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "8b87d9224c7f4370742cee628d868323bce2738ff0b670d248da84cf0dbd429b",
+          "expected_previous_hmac": "db749232e8d19ff49d0ef74536486a6f9b5844677564b7237c77e55cf89c4a4d"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "904cf5b7aa68282e0f76af069dbdee204c4f0b31841498dbe16e8c10eb710b82",
+          "expected_previous_hmac": "975f186c4e123b2e9687f09bb38ff4ba1bc80af50131c4f227f3d883d9259361"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1103,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "dbe79cf592aad55ca25048daa6f050b834dd2e1a18ab4774917f5e7a7cef8bf9"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "ba9c133244f13f438c1f7e910162e0c80335139e6385d6f40212de9a50c9f9f4",
+          "expected_previous_hmac": "fad2369605a56721c66425b9d29f76c1b329818289b26e87d98a79bf75567224"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "647f4cebafbf35c5823aeb7c66c176607c4fd87534c1feb81f0ad936702cc2ca",
+          "expected_previous_hmac": "338c1d90a0b6e76c39f205dfe9ae179398c4589dd1202c538b10b673f575baaf"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "8f4ab7421f7ff22e4240f44ac419474ec6dcc7fabe3a0e99b8510b2c3691eb19",
+          "expected_previous_hmac": "f773687dd5e394145acda74a3d522edcd3496f1f9e2e1058a6f515b332b86473"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1104,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "47c3a09425b09396e75fe93ca107434047db0700fc820082c9eb03c6aa3b031a"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "0e941458575c337131de18065b71c76d5974aec849fe5a988a268c7bb096434f",
+          "expected_previous_hmac": "c5bd7e36292d94f16cf655564de64f9e5cf8906ec602f665557e16f3c5ea3de3"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "35676b2c84de726fba05c8e518331098c5b4419f4273332cd9d944dafde1dce0",
+          "expected_previous_hmac": "85ad1c28e6247963c8ab9e314b88d746d1dce731f6ba2087bdf78e16ffb189c9"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "6473e7f6ef3db176b4ac43041cb1fa59cc8391b8ac2767cefd9f493e51c1a8f1",
+          "expected_previous_hmac": "68d9b10455b7ad734794a29c72db208434947e0d5dec6307b2b72e82f0c334d9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1105,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "9979f655bfd89d0f26fa0e75a01b900e97c7ff8b595d958be5c4f76b7930c5cc"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "81b5288dc9f1b67d349fa7994162aa2e3d8d7b518e5f877c8c63940dfa3a1804",
+          "expected_previous_hmac": "6fee387d631559e886cc6a8a4ea07378843c75f612e10a9293d9f46fe2894ab1"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "aee09e4d72013ad780478bacef182e3e61fa1b84fe8eb0dfdef37a81845b8a66",
+          "expected_previous_hmac": "6266af0137eb94a81a5062a152f1332b23a7dc9a07945c318dcac4a42446ace3"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "8025ff0aed79b9a4e58f1a4612a95f56068adbae3f7879a91c30f7140cb12803",
+          "expected_previous_hmac": "65a1bb459474e9fc512544ffa3081cef6bb777e633bc2465a5fd88e68a54fb2f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1106,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "4bc88d9cf390422846399c03ace8e3149d20acc0dbf6581af8281f662c6f5e4b"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "5d5998bd43a33a722bab7946515975f020709eb275bdebf65ebcbeb0156f0bdb",
+          "expected_previous_hmac": "48b20a5274ca9fca41dec7a9187aa4446e43f93db4c43a396c7f22cafbe51888"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "41db52bc7d0d80cbb0af69b66c44d1a340863f3c753ee7a0701ef6a34f4afb83",
+          "expected_previous_hmac": "e71ebe00922b38dc8e7d12ed63e8b9d1b8917909ffb2b727ecb5763798ee1009"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "da0b18843f355f0e07b3541bcc0057dc7c7026cf25ff5159a1fa6df778ac103a",
+          "expected_previous_hmac": "88c401380913daea971820ebf415607796f4bb121ec7443259d8f32b31ca6938"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1107,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "ea1936202cd27fdb44e769c04b71b0a90e7bf74b2a9cd59ca33bfc28bdad1286"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "73c3b1b9b428a51e7b802813da40691c3246f948c03cebd83792e39db68fcc3c",
+          "expected_previous_hmac": "e74c93bf8bdc08edbf8fd081cf801387633958375d4d014be72d5e9847e983ac"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "79539e8f11518dbab6698ff58d81fa2336a86650b8ebc28ebd950e4dd7f17486",
+          "expected_previous_hmac": "fd2ccd68810dc6207acb9b96bfb44cecf30e6752056fcb748c83d20301c63ba7"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "da53a474422fa81f5c7d0d2909f921fea1e9f95d6480e490b4922961d51ecb2f",
+          "expected_previous_hmac": "6bf38c49d615760841d18d5adabfcbab75e301c65e4e1549440471737c5db9aa"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1108,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "9d7034d3be3a6c323670c3890debeb577f599e9aae93a105bea48dbb58615fd5"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "77dc4957891140358b566d0e6e813ce2fa0b72eb7909dbd41b48b29ca5998765",
+          "expected_previous_hmac": "a3a579c49a51fe87694eb04cbdefe4e40ee877f732f2164b6e76b0955498ad41"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "9bddc97f30adf51e1e3ccb10c1b70f1bb3d3f350f186c7e3c5cd72c3c42a8a75",
+          "expected_previous_hmac": "191a39658db921a4fd43cfbc33499821256b306c6f94ed5bc74e74973b92d4d1"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "833669d5ee8214317e0002b5293cd77d66fdfa93f7d81eb6d02fa04c0831a114",
+          "expected_previous_hmac": "6bc41d04812548a465e28463c080f56307a2196801baab080dea06634929cd53"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployment Scope",
+      "row": 1109,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "scope_id",
+          "value_hmac": "1653242c4e2d27e4a76be0ae158323a87bf5137c6a03d15afea7931e1960fe01"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "conditions",
+          "private": true,
+          "proposed_hmac": "d3e05ef9b0b857fb1dd73ac8705a7bcd1ff621444c2b088dfcfa0155eb94c882",
+          "expected_previous_hmac": "0309218f1b09420a0e97d308c8480e7359e26370054577e89767c80de15117c6"
+        },
+        {
+          "column": "H",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "326ba5a7d2937990cdd9e9670ee515733d24f6dbc4078e9f86ee7eb9ea3cb6da",
+          "expected_previous_hmac": "6e095f278e6671e3bc50a16e65adc636e4d95f8fe1890dc07ff8b3e29fa58e5a"
+        },
+        {
+          "column": "M",
+          "header": "reviewed_on",
+          "private": true,
+          "proposed_hmac": "93fa591146d8a07e667c533e8fd5c13b75a4200021c77b87786d361e2fe76d3a",
+          "expected_previous_hmac": "50d55b93db6388cb2a8de24fba56646826a27b3cc03d9ca8d02a4f6d6f05ec46"
         }
       ],
       "sources": [
@@ -1393,7 +1769,7 @@
   ],
   "private_payload": {
     "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure.",
-    "cells": 3,
-    "sha256": "a72e346ccc5c1b15acae884cd395be2000226cfe5d14b17369e2b4ec0a965457"
+    "cells": 27,
+    "sha256": "1ab6c85d7ac5579157b248c85ba0c08827aec5c9f5f12371e71767b8f5802e3e"
   }
 }
