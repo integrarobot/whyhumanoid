@@ -16,7 +16,9 @@ let passed = 0;
 const failed = [];
 const check = (ok, label) => { if (ok) passed += 1; else failed.push(label); };
 
-const atlas = await (await fetch(`${BASE}/data/software/atlas.json?v=${Date.now()}`)).json();
+const browser = await chromium.launch();
+// The atlas is read through the browser, which uses the environment's proxy like the pages do.
+const atlas = await (async () => { const ctx = await browser.newContext(); const p = await ctx.newPage(); const r = await p.goto(`${BASE}/data/software/atlas.json?v=${Date.now()}`); const j = await r.json(); await ctx.close(); return j; })();
 const canon = atlas.entries.filter((e) => e.canonical);
 const tasksOf = (e) => new Set([...e.task_ids, ...e.profile_task_ids]);
 const key = (name) => name.replace(/\s+/g, '_');
@@ -30,7 +32,6 @@ const expect = (f) => new Set(atlas.entries.filter((e) => (!f.task || (f.task ==
   && (!(f.robot && f.evidence) || e.robots.some((r) => key(r.robot) === f.robot && r.classes.includes(f.evidence)))).map((e) => e.identity)).size;
 const v = `v=${Date.now()}`;
 
-const browser = await chromium.launch();
 // 1. No JavaScript: the whole content is in the HTML; the filter form stays hidden.
 {
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
