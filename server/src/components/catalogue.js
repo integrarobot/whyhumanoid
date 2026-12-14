@@ -81,6 +81,9 @@ export const COMPONENT_CLASSES = Object.freeze({
   heater: { prefix: 'HTR', label: 'Heater', metrics: [] },
   industrial_gateway: { prefix: 'GWY', label: 'Industrial gateway', metrics: [] },
   fluid_component: { prefix: 'FLD', label: 'Fluid-handling component', metrics: [] },
+  // Finished covers, enclosures and other identified mechanical parts, distinct from their raw material.
+  // Custom geometry and documented manufacturing do not establish strength or robot qualification.
+  structural_part: { prefix: 'STP', label: 'Structural or enclosure part', metrics: [] },
 });
 // Optional eighth and ninth fields of a specification line (30 Nov 2026): the variant the figure belongs to (an exact
 // ratio, size or configuration, or "base model" as the maker lists it) and the regime it is stated for. Figures with

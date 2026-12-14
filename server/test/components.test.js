@@ -66,7 +66,7 @@ const actuator = (over = {}) => ({
 });
 
 test('industrial parts have separate classes and cannot impersonate force sensors, materials or controllers', () => {
-  for (const [component_class, prefix] of Object.entries({ connector: 'CON', strain_sensor: 'STR', temperature_sensor: 'TMP', heater: 'HTR', industrial_gateway: 'GWY', fluid_component: 'FLD' })) {
+  for (const [component_class, prefix] of Object.entries({ connector: 'CON', strain_sensor: 'STR', temperature_sensor: 'TMP', heater: 'HTR', industrial_gateway: 'GWY', fluid_component: 'FLD', structural_part: 'STP' })) {
     const r = actuator({ component_id: `CMP-${prefix}-001`, component_class, technical_specifications: 'dimensions | 10 | mm | Example configuration | https://maker.example.com/datasheet.pdf | p. 1 | 2026-11-26' });
     assert.deepEqual(componentProblems([r]), []);
     assert.equal(W.familyOf(r), component_class);

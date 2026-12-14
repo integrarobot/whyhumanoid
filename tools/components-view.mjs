@@ -221,8 +221,8 @@ export const SUPPLY_BLOCKS = Object.freeze([
   { key: 'energy', label: 'Energy & power', purpose: 'Store energy. Distribute it. Monitor the pack.',
     families: { power_battery: 'Cells, packs & power electronics', connector: 'Electrical connectors' },
     icon: '<rect x="4" y="8" width="23" height="16" rx="3"/><path d="M28 13h2v6h-2M12 12l-3 5h5l-2 4m7-8v7"/>' },
-  { key: 'materials', label: 'Materials & thermal systems', purpose: 'Materials, thermal interfaces, heaters and fluid-handling parts.',
-    families: { material: 'Materials', thermal_material: 'Thermal-interface materials', heater: 'Heaters', fluid_component: 'Fluid-handling parts' },
+  { key: 'materials', label: 'Materials, structures & thermal systems', purpose: 'Materials, enclosure parts, thermal interfaces, heaters and fluid-handling parts.',
+    families: { structural_part: 'Structural & enclosure parts', material: 'Materials', thermal_material: 'Thermal-interface materials', heater: 'Heaters', fluid_component: 'Fluid-handling parts' },
     icon: '<path d="m16 3 12 7-12 7L4 10l12-7Zm-12 14 12 7 12-7M4 23l12 7 12-7"/>' },
 ]);
 {
