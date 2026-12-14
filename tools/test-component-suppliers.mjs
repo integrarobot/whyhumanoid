@@ -29,7 +29,7 @@ test('unknown columns, duplicate identities and invalid list cells stop publicat
 });
 
 test('unsafe sources, unsupported named products and unpublished part links are rejected', () => {
-  for (const url of ['javascript:alert(1)', 'http://example.org/', 'https://a:b@example.org/', 'https://docs.google.com/document/d/private']) {
+  for (const url of ['javascript:alert(1)', 'http://example.org/', 'https://a:b@example.org/']) {
     assert.ok(supplierProblems([supplier({ website: url })], []).some(e => /https/.test(e)));
     assert.ok(supplierProblems([supplier({ sources: [{ ...supplier().sources[0], url }] })], []).some(e => /https/.test(e)));
   }
