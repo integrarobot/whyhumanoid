@@ -1,0 +1,261 @@
+{
+  "contract": "whyhumanoid/association-catalogue-publication@1",
+  "plan_ids": [
+    "WP-20261214-association-source-register-a",
+    "WP-20261214-association-source-register-b",
+    "WP-20261214-association-catalogue-additions"
+  ],
+  "source_registry": {
+    "bodies": 41,
+    "organisation_source_relationships": 1427,
+    "lists_with_names": 23,
+    "anima_profiles": 131,
+    "global_exhaustiveness_claimed": false
+  },
+  "master_catalogue_rows_written": 7,
+  "public_catalogue_rows": 6,
+  "public_ids": [
+    "int_ml_humanoids",
+    "int_e3r_automation",
+    "CMP-ACT-008",
+    "CMP-ACT-009",
+    "CMP-ACT-010",
+    "CMP-DRV-005"
+  ],
+  "master_only": [
+    {
+      "name": "Primus P1",
+      "reason": "Available Humanoids addition scopes would also publish other records whose D1 import remains explicitly deferred. Preserve that boundary."
+    }
+  ],
+  "pr": 811,
+  "commit": "8de32a63bd868c7a3936bd22a6b0354290a10145",
+  "ci": {
+    "run": 49273185467,
+    "head": "eb63bfc371e0aec5d7d0a3a53ed518c3afb33a30",
+    "conclusion": "success"
+  },
+  "pages": {
+    "run": 49276658304,
+    "commit": "d9cbb378e735b3ae0e51edebf5b8d4c9b04f8655",
+    "conclusion": "success",
+    "includes_publication_merge": true
+  },
+  "imports": [
+    {
+      "run": 49277036604,
+      "scope": [
+        "integrators"
+      ],
+      "added": 2,
+      "changed": 0,
+      "removed": 0,
+      "unchanged": 68,
+      "snapshot": "2026-12-14T11:35:55.000Z"
+    },
+    {
+      "run": 49277541992,
+      "scope": [
+        "hardware",
+        "component-classification",
+        "component-robot-relations"
+      ],
+      "component_ids": [
+        "CMP-ACT-008",
+        "CMP-ACT-009",
+        "CMP-ACT-010",
+        "CMP-DRV-005"
+      ],
+      "added": 4,
+      "changed": 0,
+      "removed": 0,
+      "unchanged": 124,
+      "snapshot": "2026-12-14T11:38:53.000Z"
+    }
+  ],
+  "native_readback": {
+    "planned_cells": 24155,
+    "differences": 0,
+    "unexplained_changes": 0
+  },
+  "production_readback": {
+    "status": "production_verified",
+    "observed_at": "2026-12-14T11:42:08.391721+00:00",
+    "tables": [
+      {
+        "table": "integrators",
+        "total_rows": 70,
+        "previous_rows_unchanged": 68,
+        "new_ids": [
+          "int_ml_humanoids",
+          "int_e3r_automation"
+        ],
+        "api_snapshot": "2026-12-14T11:35:55.000Z",
+        "new_values_match_reviewed_export": true,
+        "public_snapshot_matches": true
+      },
+      {
+        "table": "hardware",
+        "total_rows": 128,
+        "previous_rows_unchanged": 124,
+        "new_ids": [
+          "CMP-ACT-008",
+          "CMP-ACT-009",
+          "CMP-ACT-010",
+          "CMP-DRV-005"
+        ],
+        "api_snapshot": "2026-12-14T11:38:53.000Z",
+        "new_values_match_reviewed_export": true,
+        "public_snapshot_matches": true
+      }
+    ],
+    "pages": [
+      {
+        "path": "/companies/ml-humanoids/",
+        "http_status": 200,
+        "sha256": "6a44b838b409c5962a8467f05bd5c9b4b9d63e882c0124dd035a73471ac9b524",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/companies/e3r-automation-systems/",
+        "http_status": 200,
+        "sha256": "2646fccf0a259ee4e255467f05432cf110f2a0c858e5239d7a6d2fb06d59faf8",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/companies/pulsar-hri/",
+        "http_status": 200,
+        "sha256": "65b6f10fc17f20246aa09018d6f1d4444d767b16727853bbad65f2a163cc7d87",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/companies/synapticon/",
+        "http_status": 200,
+        "sha256": "0524b6064cb3bdb303f42feb75fe86d341c2ed7ebf8b2af38a69d6d1d28bcfb0",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/components/cmp-act-008/",
+        "http_status": 200,
+        "sha256": "c574b4a28ee955693d0589e68e6d0ee1f69da0d1e9b42cddc08510717949b737",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/components/cmp-act-009/",
+        "http_status": 200,
+        "sha256": "cc7045f356cc0c67d85ad6fce4799d26bcdac95c7759ca27746d7e1d41ab7e77",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/components/cmp-act-010/",
+        "http_status": 200,
+        "sha256": "7476b607f139c76513112e30496d6d59fb80dd803023b98fb1920630017de369",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      },
+      {
+        "path": "/components/cmp-drv-005/",
+        "http_status": 200,
+        "sha256": "86d35dc3e054c487e4e58d2b3ec5b337724d7ab7aed2b5d7a0df09513b9391bc",
+        "matches_reviewed_build": true,
+        "exact_cloudflare_search_meta_tags_removed": 4
+      }
+    ],
+    "searches": [
+      {
+        "query": "ML Humanoids",
+        "table": "integrators",
+        "names_found": [
+          "ML Humanoids"
+        ]
+      },
+      {
+        "query": "E3R",
+        "table": "integrators",
+        "names_found": [
+          "E3R Automation Systems"
+        ]
+      },
+      {
+        "query": "PULSE115-60G",
+        "table": "hardware",
+        "names_found": [
+          "PULSE115-60G"
+        ]
+      },
+      {
+        "query": "Synapticon",
+        "table": "hardware",
+        "names_found": [
+          "ACTILINK-JDX",
+          "ACTILINK-JD",
+          "SOMANET Circulo"
+        ]
+      }
+    ],
+    "component_review_parser_matches": true,
+    "component_supplier_snapshot_preserved": true,
+    "humanoids_imported": false
+  },
+  "mcp_readback": {
+    "records": [
+      {
+        "id": "int_ml_humanoids",
+        "table": "integrators",
+        "snapshot": "2026-12-14T11:35:55.000Z",
+        "total": 1,
+        "fields": "public"
+      },
+      {
+        "id": "int_e3r_automation",
+        "table": "integrators",
+        "snapshot": "2026-12-14T11:35:55.000Z",
+        "total": 1,
+        "fields": "public"
+      },
+      {
+        "id": "CMP-ACT-008",
+        "table": "hardware",
+        "snapshot": "2026-12-14T11:38:53.000Z",
+        "total": 1,
+        "fields": "public"
+      },
+      {
+        "id": "CMP-ACT-009",
+        "table": "hardware",
+        "snapshot": "2026-12-14T11:38:53.000Z",
+        "total": 1,
+        "fields": "public"
+      },
+      {
+        "id": "CMP-ACT-010",
+        "table": "hardware",
+        "snapshot": "2026-12-14T11:38:53.000Z",
+        "total": 1,
+        "fields": "public"
+      },
+      {
+        "id": "CMP-DRV-005",
+        "table": "hardware",
+        "snapshot": "2026-12-14T11:38:53.000Z",
+        "total": 1,
+        "fields": "public"
+      }
+    ],
+    "differences": 0
+  },
+  "checks": {
+    "api_tests": 735,
+    "targeted_tests": 62,
+    "live_integrator_browser_checks": 245,
+    "new_profile_responsive_checks": 12
+  },
+  "humanoids_imported": false,
+  "access_billing_sharing_credentials_changed": false
+}

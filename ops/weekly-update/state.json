@@ -2454,7 +2454,9 @@
         "concurrent_reconciliation": "Exact header-only Component Suppliers preparation reconciled against its independent native receipt"
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2510,7 +2512,9 @@
         }
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2566,8 +2570,40 @@
         }
       },
       "publication": {
-        "status": "six public records prepared; Primus P1 public import deferred"
-      }
+        "status": "partially_published_6_of_7_master_rows",
+        "public_ids": [
+          "int_ml_humanoids",
+          "int_e3r_automation",
+          "CMP-ACT-008",
+          "CMP-ACT-009",
+          "CMP-ACT-010",
+          "CMP-DRV-005"
+        ],
+        "master_only": [
+          "Primus P1"
+        ],
+        "pr": 811,
+        "commit": "8de32a63bd868c7a3936bd22a6b0354290a10145",
+        "ci_run": 49273185467,
+        "pages_run": 49276658304,
+        "import_runs": [
+          49277036604,
+          49277541992
+        ],
+        "production_snapshot": {
+          "integrators": "2026-12-14T11:35:55.000Z",
+          "hardware": "2026-12-14T11:38:53.000Z"
+        },
+        "verification": "Public pages, datasets, search and MCP match the reviewed master export; all previous records preserved.",
+        "receipt": "ops/weekly-update/receipts/WP-20261214-association-catalogue-additions-publication.json"
+      },
+      "open_defects": [
+        {
+          "record": "Primus P1",
+          "status": "master_written_public_import_deferred",
+          "reason": "Available Humanoids addition scopes would also publish other records whose D1 import remains explicitly deferred. Preserve that boundary."
+        }
+      ]
     }
   ]
 }
