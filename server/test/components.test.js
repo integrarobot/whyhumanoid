@@ -11,6 +11,8 @@ import { PUBLIC_FIELDS, isOpenComponent } from '../src/access/fields.js';
 import { normalizeTab } from '../src/import/normalize.js';
 import { runImport } from '../src/import/run.js';
 import { createTestDb, fixtureWorkbook, setup, signIn, sendWebhook, subscriptionEvent, T0 } from './helpers.js';
+import {readDatabase} from '../../tools/export-database.mjs';
+import {componentSource,upsertComponentSnapshot} from '../../tools/upsert-components.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -72,6 +74,45 @@ test('industrial parts have separate classes and cannot impersonate force sensor
     assert.match(componentProblems([{ ...r, force_range: '10 N' }]).join(' '), /force_range/, 'touch-only fields cannot be borrowed by another sensor');
     assert.match(componentProblems([{ ...r, component_id: 'CMP-MAT-999' }]).join(' '), /prefix does not match/);
   }
+});
+
+test('a component-only source uses the backend projection and ignores unrelated invalid private history', async () => {
+  const values={Components:layout([row({no:'private pointer',source_workbook:'private workbook'})]),'Deployment Updates':[['invalid private sentinel']]};
+  const source=await componentSource(values,'2026-12-14T12:00:00Z');
+  assert.equal(source.tabs.hardware.rows.length,1);
+  assert.equal(source.tabs.hardware.rows[0].component_id,'CMP-TAC-001');
+  assert.ok(!('no' in source.tabs.hardware.rows[0])&&!('source_workbook' in source.tabs.hardware.rows[0]));
+  assert.deepEqual(Object.keys(source.tabs),['hardware']);
+});
+
+test('reviewed component upserts preserve omitted legacy products, order, other tables and software; reruns are inert', () => {
+  const database=readDatabase(),coverage=read('data/components/coverage.json');
+  const old=database.tabs.hardware.rows.find(r=>r.component_id==='CMP-ACT-001');
+  const legacy=database.tabs.hardware.rows.find(r=>r.component_id==='CMP-TAC-005');
+  assert.ok(old&&legacy);
+  const revised={...old,_row:999,name:'Synthetic revised actuator',sources:old.sources+'\n\nExtra reference\nhttps://maker.example.com/revised.pdf\nAccessed: 2026-12-14\nReview status: Primary source checked'};
+  const added={...old,_row:1000,component_id:'CMP-ACT-998',name:'Synthetic additional actuator'};
+  const fresh={tabs:{hardware:{...database.tabs.hardware,rows:[revised,added]},deployments:{rows:[{private_sentinel:'must not be copied'}]}}};
+  const ids=[old.component_id,added.component_id],options={exportedAt:'2026-12-14T12:00:00Z'};
+  const out=upsertComponentSnapshot(database,coverage,fresh,ids,options);
+  assert.deepEqual(out.added,[added.component_id]);assert.deepEqual(out.updated,[old.component_id]);
+  assert.deepEqual(out.database.tabs.hardware.rows.map(r=>r.component_id),[...database.tabs.hardware.rows.map(r=>r.component_id),added.component_id]);
+  for(const r of database.tabs.hardware.rows.filter(r=>r.component_id!==old.component_id))assert.deepEqual(out.database.tabs.hardware.rows.find(x=>x.component_id===r.component_id),r);
+  assert.deepEqual(out.database.tabs.hardware.rows.find(r=>r.component_id===legacy.component_id),legacy,'a product absent from the source stays published');
+  assert.equal(out.database.tabs.hardware.rows.find(r=>r.component_id===old.component_id)._row,old._row,'published rank retained');
+  assert.strictEqual(out.database.tabs.deployments,database.tabs.deployments);assert.strictEqual(out.database.tabs['component-software'],database.tabs['component-software']);
+  assert.equal(out.coverage.counts.products,coverage.counts.products+1);
+  assert.equal(out.coverage.counts.references,coverage.counts.references+1+parseSources(added.sources).length);
+  const again=upsertComponentSnapshot(out.database,out.coverage,fresh,ids,options);
+  assert.deepEqual(again.added,[]);assert.deepEqual(again.updated,[]);assert.deepEqual(again.database,out.database);assert.deepEqual(again.coverage,out.coverage);
+});
+
+test('component upserts reject duplicate review IDs, missing source products and withheld fields', () => {
+  const database=readDatabase(),coverage=read('data/components/coverage.json'),r=database.tabs.hardware.rows.find(r=>r.component_id==='CMP-ACT-001');
+  const fresh={tabs:{hardware:{rows:[r]}}},options={exportedAt:'2026-12-14T12:00:00Z'};
+  assert.throws(()=>upsertComponentSnapshot(database,coverage,fresh,[r.component_id,r.component_id],options),/distinct/);
+  assert.throws(()=>upsertComponentSnapshot(database,coverage,fresh,['CMP-ACT-998'],options),/expected one source product/);
+  assert.throws(()=>upsertComponentSnapshot(database,coverage,{tabs:{hardware:{rows:[{...r,source_workbook:'withheld'}]}}},[r.component_id],options),/withheld/);
 });
 
 test('family extension: class vocabulary, ID prefix, specification lines, sources, scopes, dates and touch-only columns', () => {

@@ -968,6 +968,202 @@
     "role": "Manufacturer",
     "url": "https://www.synapticon.com/"
    }
+  ],
+  "CMP-ACT-011": [
+   {
+    "name": "Pulsar HRI",
+    "role": "Manufacturer",
+    "url": "https://pulsarhri.com/"
+   }
+  ],
+  "CMP-ACT-012": [
+   {
+    "name": "Pulsar HRI",
+    "role": "Manufacturer",
+    "url": "https://pulsarhri.com/"
+   }
+  ],
+  "CMP-ACT-013": [
+   {
+    "name": "Pulsar HRI",
+    "role": "Manufacturer",
+    "url": "https://pulsarhri.com/"
+   }
+  ],
+  "CMP-ACT-014": [
+   {
+    "name": "Pulsar HRI",
+    "role": "Manufacturer",
+    "url": "https://pulsarhri.com/"
+   }
+  ],
+  "CMP-ACT-015": [
+   {
+    "name": "LINAK",
+    "role": "Manufacturer",
+    "url": "https://www.linak.es/"
+   }
+  ],
+  "CMP-ACT-016": [
+   {
+    "name": "LINAK",
+    "role": "Manufacturer",
+    "url": "https://www.linak.es/"
+   }
+  ],
+  "CMP-ACT-017": [
+   {
+    "name": "Bitron",
+    "role": "Manufacturer",
+    "url": "https://www.bitron.com/"
+   }
+  ],
+  "CMP-ACT-018": [
+   {
+    "name": "Bitron",
+    "role": "Manufacturer",
+    "url": "https://www.bitron.com/"
+   }
+  ],
+  "CMP-FTS-004": [
+   {
+    "name": "Kistler",
+    "role": "Manufacturer",
+    "url": "https://www.kistler.com/ES/es/"
+   }
+  ],
+  "CMP-FTS-005": [
+   {
+    "name": "Kistler",
+    "role": "Manufacturer",
+    "url": "https://www.kistler.com/ES/es/"
+   }
+  ],
+  "CMP-FTS-006": [
+   {
+    "name": "Kistler",
+    "role": "Manufacturer",
+    "url": "https://www.kistler.com/ES/es/"
+   }
+  ],
+  "CMP-ENC-003": [
+   {
+    "name": "Fagor Automation",
+    "role": "Manufacturer",
+    "url": "https://www.fagorautomation.com"
+   }
+  ],
+  "CMP-ENC-004": [
+   {
+    "name": "Fagor Automation",
+    "role": "Manufacturer",
+    "url": "https://www.fagorautomation.com"
+   }
+  ],
+  "CMP-DRV-006": [
+   {
+    "name": "Novanta",
+    "role": "Manufacturer; Ingenia Motion brand",
+    "url": "https://novanta.com/robotics-automation/"
+   }
+  ],
+  "CMP-DRV-007": [
+   {
+    "name": "Novanta",
+    "role": "Manufacturer; Ingenia Motion brand",
+    "url": "https://novanta.com/robotics-automation/"
+   }
+  ],
+  "CMP-CON-001": [
+   {
+    "name": "HARTING",
+    "role": "Manufacturer",
+    "url": "https://www.harting.com/es-ES"
+   }
+  ],
+  "CMP-CON-002": [
+   {
+    "name": "HARTING",
+    "role": "Manufacturer",
+    "url": "https://www.harting.com/es-ES"
+   }
+  ],
+  "CMP-GRP-008": [
+   {
+    "name": "SCHUNK",
+    "role": "Manufacturer",
+    "url": "https://schunk.com/es/es"
+   }
+  ],
+  "CMP-GRP-009": [
+   {
+    "name": "SCHUNK",
+    "role": "Manufacturer",
+    "url": "https://schunk.com/es/es"
+   }
+  ],
+  "CMP-GRP-010": [
+   {
+    "name": "SMC",
+    "role": "Manufacturer",
+    "url": "https://www.smc.eu/es-es"
+   }
+  ],
+  "CMP-GRP-011": [
+   {
+    "name": "SMC",
+    "role": "Manufacturer",
+    "url": "https://www.smc.eu/es-es"
+   }
+  ],
+  "CMP-STR-001": [
+   {
+    "name": "Thinex Rotimpres",
+    "role": "Manufacturer",
+    "url": "https://thinex.tech/"
+   }
+  ],
+  "CMP-TMP-001": [
+   {
+    "name": "Thinex Rotimpres",
+    "role": "Manufacturer",
+    "url": "https://thinex.tech/"
+   }
+  ],
+  "CMP-TAC-022": [
+   {
+    "name": "Thinex Rotimpres",
+    "role": "Manufacturer",
+    "url": "https://thinex.tech/"
+   }
+  ],
+  "CMP-HTR-001": [
+   {
+    "name": "Thinex Rotimpres",
+    "role": "Manufacturer",
+    "url": "https://thinex.tech/"
+   }
+  ],
+  "CMP-GWY-001": [
+   {
+    "name": "IOThing",
+    "role": "Manufacturer",
+    "url": "https://www.iothing.es/"
+   }
+  ],
+  "CMP-FLD-001": [
+   {
+    "name": "Maflow",
+    "role": "Manufacturer",
+    "url": "https://maflow.es/"
+   }
+  ],
+  "CMP-BRG-003": [
+   {
+    "name": "Schaeffler",
+    "role": "Manufacturer",
+    "url": "https://www.schaeffler.com/"
+   }
   ]
  },
  "related": [

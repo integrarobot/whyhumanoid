@@ -2656,7 +2656,7 @@
       "editions": [
         "source:undated:anima-component-products"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "public_plan_sha256": "99615f189bd0bc73af755ae3b33071c06b0d6cdb8e9d85db495bb900caabb7ec",
       "scope": "28 product additions, three passport enrichments and supplier product links/research gaps; per-ID publication/import only",
       "preparation": {
@@ -2665,6 +2665,68 @@
         "slots": 28,
         "table_range": "A1:AS156",
         "trailing_block_metadata_differences": 0
+      },
+      "write_receipt": {
+        "plan_id": "WP-20261214-anima-component-products",
+        "public_plan_sha256": "99615f189bd0bc73af755ae3b33071c06b0d6cdb8e9d85db495bb900caabb7ec",
+        "private_payload_sha256": "4a87e49092cfe2ecf5da65c804866d525a7bd36698b98eaf0c97da719ce76ffd",
+        "cells_checked": 1325,
+        "differences": 0,
+        "neighbour_cells_checked": 369,
+        "unexpected_changes": 0,
+        "live_market_changes": {},
+        "pending_before": 1325,
+        "written": 1325,
+        "requests": 75,
+        "already_written": 0,
+        "conflicts": 0,
+        "observed_at": "2026-12-14T12:44:36.874Z",
+        "source": "Native Google Sheets connector; field mask userEnteredValue only",
+        "native_tables": {
+          "Components": "A1:AS156",
+          "Component Suppliers": "A1:M24"
+        },
+        "credentials_sharing_identities_changed": false
+      },
+      "independent_readback": {
+        "status": "scoped_native_source_validated",
+        "method": "Fresh service-account read of the native workbook through the established production import workflow, dry run only. Binary export timed out; the publisher uses the actual writer readback, not a simulation. Full public value parity will be checked against the applied API result.",
+        "run": 49291195178,
+        "source_commit": "2131c9c0dc2715e7d20950c8953fe4d58cb3df11",
+        "snapshot": "2026-12-14T12:56:20.000Z",
+        "changes": {
+          "hardware": {
+            "added": 28,
+            "changed": 3,
+            "removed": 0,
+            "unchanged": 125
+          },
+          "component-classification": {
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 5
+          },
+          "component-robot-relations": {
+            "added": 0,
+            "changed": 0,
+            "removed": 0,
+            "unchanged": 3
+          }
+        },
+        "estimated_rows_written": 507,
+        "remote_catalogue_writes": 0
+      },
+      "publication": {
+        "status": "prepared",
+        "public_products": 156,
+        "new_products": 28,
+        "enriched_products": 3,
+        "previous_unselected_products_preserved": 125,
+        "related_software_preserved": true,
+        "supplier_profiles": 23,
+        "suppliers_with_product_coverage": 14,
+        "explicit_research_gaps": 9
       }
     }
   ]

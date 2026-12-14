@@ -59,8 +59,8 @@ export function componentsModel() {
   for (const id of publicIds) if (![...coverage.ids.products, ...coverage.ids.software].includes(id)) throw new Error(`coverage.json does not list public row ${id}`);
   const meta = index.find((t) => t.id === 'hardware');
   // An ID-scoped addition keeps the earlier rows and their snapshot. Its new products have their own dated export.
-  const productSnapshots = Object.fromEntries((meta?.additions ?? []).flatMap((a) => a.ids.map((id) => [id, a.snapshot])));
-  const coverageSnapshot = [coverage.snapshot.exported_at, ...(coverage.snapshot.additions ?? []).map((a) => a.exported_at)]
+  const productSnapshots = Object.fromEntries([...(meta?.additions ?? []), ...(meta?.revisions ?? [])].flatMap((a) => a.ids.map((id) => [id, a.snapshot])));
+  const coverageSnapshot = [coverage.snapshot.exported_at, ...(coverage.snapshot.additions ?? []).map((a) => a.exported_at), ...(coverage.snapshot.revisions ?? []).map((a) => a.exported_at)]
     .filter((date) => Number.isFinite(Date.parse(date))).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1);
   // Mechanical classification and documented robot relations (30 Nov 2026, tools/export-component-links.mjs), once
   // published: the public facets join each classified product; a product without a row stays unclassified.
