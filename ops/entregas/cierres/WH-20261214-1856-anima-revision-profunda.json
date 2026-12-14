@@ -1,0 +1,49 @@
+{
+  "id": "WH-20261214-1856-anima-revision-profunda",
+  "tarea": "Investigar las nueve empresas pendientes de ÁNIMA e incorporar los componentes verificables con especificaciones y fuentes.",
+  "origen": "Javier, encargo directo en este chat.",
+  "fecha": "2026-12-14T18:56:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "57 nuevas fichas publicadas en la web: 49 rodamientos Bikone, cuatro cámaras y BMS IDECO de Idneo, dos planchas SMC Martiartu y carcasas MAUSA para TIAGo Pro.",
+    "Nueve perfiles de proveedor actualizados; cinco empresas conservan lagunas técnicas explícitas.",
+    "2.592 celdas escritas y releídas; 11.337 valores contrastados también mediante exportación nativa independiente.",
+    "156 productos públicos anteriores conservados; 213 productos físicos en la web, 23 proveedores y 92 enlaces a productos. El maestro contiene 212 productos físicos; se conserva un producto heredado que solo estaba publicado.",
+    "Clase propia para carcasas, formato nativo ajustado al tramo existente y ausencia de enlace a robot distinguida de la ausencia de aplicación documentada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Catálogo Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Proveedores",
+      "url": "https://whyhumanoid.com/components/suppliers/"
+    },
+    {
+      "etiqueta": "Plan y clasificación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/842"
+    },
+    {
+      "etiqueta": "Publicación de las fichas",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/843"
+    }
+  ],
+  "despliegue": [
+    "PR843; CI 49348828765 correcta en 9abf72bc9016027eb4d6f15c650ba1cd5a25454e; merge 7af52a046be9d8e9d18d45b063df095cc585e255; Pages 49352734191 correcta. Archivos y fichas comprobados en producción. Ningún nuevo despliegue Worker ni importación D1."
+  ],
+  "verificaciones": [
+    "68 comprobaciones de archivos públicos sin diferencias y 2313 comprobaciones de navegador correctas, en cuatro anchuras y con/sin JavaScript.",
+    "54 pruebas específicas de componentes, fuentes/enlaces, proveedores, evolución y CSP correctas; guardia pública y CSP de las 3.988 páginas correctas.",
+    "57 fichas y 2.451 campos públicos coinciden con la proyección de la exportación nativa independiente; años desconocidos vacíos.",
+    "Preexistencia y persistencia del bloqueo de lecturas D1 comprobadas por HTTP, MCP y analítica de cuenta."
+  ],
+  "pendientes": [
+    "API/MCP: importar y comprobar los 57 IDs cuando se recupere el margen de lecturas D1; no se ha programado una importación automática.",
+    "Activar y verificar la clase de carcasas del Worker en TEST y producción antes de la recuperación del backend, conservando configuración, bases y contratos.",
+    "Alterity, COORYC, LEMAR, RPK y UMEC: no se encontró una referencia con identidad y especificaciones suficientes para otro pasaporte."
+  ],
+  "siguiente_accion": "Codex: tras recuperarse D1, releer maestro y estado público, comprobar márgenes de lectura/escritura, verificar el Worker compatible y ejecutar dry-run/aplicación de los dos lotes disjuntos de 49 y 8 IDs; contrastar todos los campos en API/MCP antes de marcar publicado el handoff."
+}
