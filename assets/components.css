@@ -343,3 +343,20 @@ table.specs small{display:block;font-size:12.5px;color:var(--bone-3)}
 .asc-backlink{margin:22px 0 0;padding:12px 14px;border:1px solid var(--line-2);border-left:3px solid var(--amber-hi);font-size:13.5px;color:var(--bone-2)}
 .asc-backlink p{margin:0}
 .asc-backlink b{color:var(--bone)}
+/* Supplier profiles supplement the product catalogue and need no client script. */
+.cs-supplier-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem 1.5rem;list-style:none;padding:0}
+.cs-supplier-index li{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.cs-supplier-index span{font-size:.8rem;color:var(--muted,#aaa)}
+.cs-supplier-index a,.cs-supplier-card a,.cs-jump a{overflow-wrap:anywhere}
+.cs-jump{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:2rem 0}
+.cs-jump a{font-size:.85rem}
+.cs-supplier-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cs-supplier-card{min-width:0;border:1px solid var(--line,#444);padding:clamp(1rem,3vw,2rem);scroll-margin-top:2rem}
+.cs-supplier-card h2{margin:.5rem 0;font-size:clamp(1.6rem,3vw,2.1rem)}
+.cs-supplier-card .cs-areas{color:var(--muted,#aaa);font-size:.85rem}
+.cs-supplier-card dt{font-weight:600;margin-top:1rem}
+.cs-supplier-card dd{margin:.4rem 0 0}
+.cs-supplier-card details{border-top:1px solid var(--line,#444);padding-top:1rem;margin-top:1rem}
+.cs-supplier-card details li{margin:.7rem 0;overflow-wrap:anywhere}
+.cs-supplier-card summary{cursor:pointer}
+@media(max-width:700px){.cs-supplier-cards{grid-template-columns:1fr}}

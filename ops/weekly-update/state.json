@@ -2196,6 +2196,26 @@
         "cells": 94,
         "sha256": "5d18f23d38e351222e778afa96952b36b5fad8932109650b627e9ae2c47c4cac"
       }
+    },
+    {
+      "plan_id": "WP-20261214-anima-component-suppliers",
+      "plan": "ops/weekly-update/plans/WP-20261214-anima-component-suppliers.json",
+      "editions": [
+        "source:undated:anima-component-suppliers"
+      ],
+      "status": "awaiting_write",
+      "private_payload": {
+        "sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e",
+        "channel": "Private local writer payload outside Git"
+      },
+      "preparation": {
+        "sheet": "Component Suppliers",
+        "table": "ComponentSuppliers",
+        "headers": 13,
+        "data_rows": 0,
+        "existing_catalogue_unchanged": true
+      },
+      "next": "After the reviewed plan is on main, verify native preconditions, write and reread 299 cells; export the static supplier snapshot and publish it. No hardware import or product additions."
     }
   ]
 }
