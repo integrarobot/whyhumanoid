@@ -67,6 +67,7 @@ import { historyJsonPath, renderRobotHistory, robotHistoryJson, robotHistoryMark
 import { renderReportPage, renderReportsAtlas } from './reports-view.mjs';
 import { caseDescription, caseTitles, casePath, casesHtml, renderCasePage, renderDeploymentsCategory } from './deployments-view.mjs';
 import { renderDeploymentDataPilot } from './deployment-data-pilot-view.mjs';
+import { DOCUMENT_DEPLOYMENT_PATHS, documentDeploymentFiles, renderDocumentDeploymentEntry } from './document-a-deployment-view.mjs';
 import { caseHistoryLine, publicHistory, renderWhatChanged } from './deployment-updates-view.mjs';
 import { BEFORE_PAYMENT, REPORT_LIMITS, REPORTS_LIVE_OPEN, SUPPORT_EMAIL, offerHtml, offerLine } from './offer-view.mjs';
 import { USAGE_LIMITS } from '../server/src/usage.js';
@@ -1088,6 +1089,7 @@ function deploymentsCategory(model) {
     whatChanged: renderWhatChanged(historySnapshot(), model.depPreview, model.cases),
     programmes: renderProgrammes(readProgrammes(), model.depPreview, model.cases),
     dataPilot: renderDeploymentDataPilot(model.cases),
+    documentation: renderDocumentDeploymentEntry(),
     offersPath: offersFor(model) ? OFFERS_PATH : null,
   });
   return catPage(c, model, `${body}\n${serviceHtml(c.service)}`, `All ${model.cases.length} robot deployment cases, free: who is testing or using humanoid robots and adjacent platforms, as each source names them; which robot, sector, country, task, status as recorded and sources. The detail of each case with the data subscription, US$100 per year.`, {
@@ -1960,7 +1962,7 @@ export function sitemapUrls(model) {
   return [...sitemapCore(model), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : []), ...editorialUrls(readEditorialStore(root)), ...wikiUrls(loadWiki())];
 }
 function sitemapCore(model) {
-  return ['/', ...CATEGORIES.map((c) => c.path), ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
+  return ['/', ...CATEGORIES.map((c) => c.path), ...DOCUMENT_DEPLOYMENT_PATHS, ...dataProviderPaths(), ...softwarePaths(), ...benchmarkProfilePaths(), ...benchmarkResultsPaths(), ...modelEvidencePaths(), CONFIGURATIONS_PAGE, ...simulatorsAtlas().simulators.map((e) => simulatorPath(e.slug)), ...simulatorLabs.map((name) => `/simulators/labs/${name}/`), ASSESSMENTS_PATH, ANSWERS_PATH, ...answers(model).answers.map((a) => a.path), '/companies/', '/planner/', ...plannerAgentPaths, '/reports/', '/subscribe/', '/agents/', '/evidence/', '/deployment-planner/', '/agents/demo/', '/about/', '/contact/', '/terms/', '/privacy/', '/reports/deployment-records/', '/reports/verification/', '/method/', ...model.robots.map((r) => r.path), ...model.companies.map((c) => c.path), ...model.otherRobots.map((r) => r.path), ...REPORTS.map(reportPath), ...[...model.cm.products, ...model.cm.software].map((r) => `/components/${r.component_id.toLowerCase()}/`), ...(actuationSnapshot() ? [ACTUATION_PAGE] : []), ...(tactileSnapshot() ? [TACTILE_PAGE] : []), ...(batterySnapshot() ? [BATTERY_PAGE] : []), ...(forceTorqueSnapshot() ? [FORCE_TORQUE_PAGE] : []), ...(powerElectronicsSnapshot() ? [POWER_ELECTRONICS_PAGE] : []), ...model.cases.map(casePath), ...safetyPaths(safetySnapshot()), ...orAtlasPaths(model), ...offersPaths(offersFor(model)), ...etfArchivePaths()];
 }
 const orAtlasPaths = (model) => { const m = orModel(model); return m ? otherRobotsPaths(m) : []; };
 // <lastmod> only for pages whose content date the repository records and the page states (ops/seo/sitemap-lastmod.md);
@@ -2050,6 +2052,10 @@ export function buildPages(registry = readRegistry()) {
   files.set('humanoids/index.html', humanoidsCategory(model));
   files.set('deployments/index.html', deploymentsCategory(model));
   for (const [f, html] of casePages(model)) files.set(f, html);
+  for (const [f, contents] of documentDeploymentFiles({ page, crumbs, assetVersion })) {
+    if (files.has(f)) throw new Error(`Documentation service route conflicts with ${f}`);
+    files.set(f, contents);
+  }
   for (const [f, html] of safetyPages(model)) files.set(f, html);
   files.set('components/index.html', componentsCategory(model));
   if (model.cm.suppliers?.suppliers.length) files.set('components/suppliers/index.html', page({

@@ -1,0 +1,106 @@
+.doc-service{--muted:#B7B4AF;--subtle:#A49F97;overflow-wrap:anywhere}
+.doc-service .crumbs{color:var(--subtle);margin-bottom:36px}
+.doc-service .crumbs a{color:var(--muted)}
+.doc-service .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start;margin:0 0 42px}
+.doc-service .hero h1{line-height:1.04;max-width:17ch;margin-top:12px;margin-bottom:20px}
+.doc-service .hero .lede{max-width:46ch;line-height:1.45}
+.doc-service .intro{color:var(--muted);max-width:57ch;margin-top:20px}
+.doc-service .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 12px;align-items:center}
+.doc-service .button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:11px 17px;border:1px solid var(--amber);background:var(--amber);color:var(--ink-0);font-weight:600;font-size:14px;text-decoration:none}
+.doc-service .button:hover{background:var(--amber-hi);color:var(--ink-0)}
+.doc-service .button.secondary{color:var(--bone);background:transparent;border-color:var(--line-2)}
+.doc-service .button.secondary:hover{border-color:var(--amber)}
+.doc-service .small{font-size:13px;color:var(--muted);line-height:1.6}
+.doc-service .file{background:var(--ink-1);border:1px solid var(--line-2);padding:28px;margin-top:16px}
+.doc-service .label{font:11px/1.5 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin:0 0 13px}
+.doc-service .file h2,.doc-service .panel-title{font:400 31px/1.12 var(--f-serif);text-transform:none;letter-spacing:0;border:0;padding:0;color:var(--bone);margin:0 0 16px}
+.doc-service .file .row{padding:10px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:90px 1fr;gap:14px;font-size:13px}
+.doc-service .file .row span:first-child{color:var(--muted);font:10px/1.7 var(--f-mono);text-transform:uppercase}
+.doc-service .file .row span:last-child{color:var(--bone)}
+.doc-service .file-footer{border-top:1px solid var(--line-2);margin-top:16px;padding-top:16px;font-size:13px}
+.doc-service .scope-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:22px 0;margin:0 0 48px}
+.doc-service .scope-strip b{font:400 35px/1 var(--f-serif);color:var(--amber);margin-right:9px}
+.doc-service .scope-strip span{font-size:14px;color:var(--muted)}
+.doc-service .section-label{color:var(--muted);border-top:0;padding:0;font:11px/1.5 var(--f-mono);letter-spacing:.08em;margin-bottom:17px}
+.doc-service .section-head{font:400 36px/1.1 var(--f-serif);letter-spacing:0;text-transform:none;color:var(--bone);border:0;padding:0;margin:0 0 22px}
+.doc-service .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.doc-service .card{background:var(--ink-1);border:1px solid var(--line-2);padding:25px}
+.doc-service .card h3,.doc-service .step h3{font:400 26px/1.2 var(--f-serif);text-transform:none;letter-spacing:0;margin:0 0 10px;color:var(--bone)}
+.doc-service .card p,.doc-service .step p{margin:0;color:var(--muted);font-size:15px}
+.doc-service .card .label{margin-bottom:15px}
+.doc-service .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.doc-service .step{padding-top:16px;border-top:1px solid var(--line-2)}
+.doc-service .step .label{margin:0 0 12px}
+.doc-service .boundary{margin:44px 0;border-left:2px solid var(--amber);background:var(--amber-3);padding:23px 26px}
+.doc-service .boundary h2{border:0;padding:0;margin:0 0 9px;font:400 26px/1.15 var(--f-serif);color:var(--bone);text-transform:none;letter-spacing:0}
+.doc-service .boundary p{font-size:14px;margin:0;color:var(--muted);max-width:90ch}
+.doc-service .prepare{background:var(--ink-1);border:1px solid var(--line-2);padding:30px}
+.doc-service .prepare h2{border:0;padding:0;color:var(--bone);font:400 34px/1.1 var(--f-serif);text-transform:none;letter-spacing:0;margin-bottom:14px}
+.doc-service .prepare p{max-width:77ch}
+.doc-service .prepare ol{display:grid;gap:10px;padding-left:23px;color:var(--muted);font-size:15px}
+.doc-service .prepare li{padding-left:4px}
+.doc-service .prepare strong{color:var(--bone);font-weight:600}
+.doc-service .case-head{max-width:940px;margin-bottom:30px}
+.doc-service .case-head h1{line-height:1.05}
+.doc-service .case-head .lede{color:var(--muted);max-width:76ch}
+.doc-service .case-meta{font:11px/1.6 var(--f-mono);color:var(--muted);margin:14px 0}
+.doc-service .case-notice{border:1px solid var(--amber);padding:12px 16px;color:var(--bone);font-size:13px;max-width:940px}
+.doc-service .case-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:30px}
+.doc-service .case-panel{border-top:1px solid var(--line-2);padding-top:20px}
+.doc-service .case-panel h2{padding:0;border:0;color:var(--bone);font:400 29px/1.15 var(--f-serif);text-transform:none;letter-spacing:0;margin-bottom:17px}
+.doc-service .case-panel p{font-size:15px;color:var(--muted)}
+.doc-service .fact-list{display:grid;grid-template-columns:125px minmax(0,1fr);margin:0;font-size:14px}
+.doc-service .fact-list dt,.doc-service .fact-list dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.doc-service .fact-list dt{color:var(--muted);padding-right:14px}
+.doc-service .fact-list dd{color:var(--bone)}
+.doc-service .basis{font-size:12px;color:var(--subtle)}
+.doc-service .metric-list{margin:0;font-size:14px}
+.doc-service .metric-list dt{padding-top:12px;color:var(--bone);border-top:1px solid var(--line)}
+.doc-service .metric-list dd{margin:3px 0 12px;color:var(--muted);font-size:13px}
+.doc-service .metric-list .nr{color:var(--amber);font:11px var(--f-mono);display:inline-block;margin-bottom:5px}
+.doc-service .case-wide{max-width:940px}
+.doc-service .case-wide p{font-size:14px;color:var(--muted)}
+.doc-service .sample-links{display:flex;gap:20px;flex-wrap:wrap;margin:22px 0}
+.doc-service .source-list{font-size:13px;color:var(--muted);padding-left:20px}
+.doc-service .source-list li{margin-bottom:10px}
+.doc-service .nowrap{white-space:nowrap}
+@media(max-width:850px){.doc-service .hero{grid-template-columns:1fr;gap:20px}
+.doc-service .hero h1{max-width:21ch}
+.doc-service .file{margin-top:0}
+.doc-service .steps{grid-template-columns:1fr;gap:20px}
+.doc-service .case-grid{grid-template-columns:1fr}
+.doc-service .case-head{margin-bottom:22px}}
+@media(max-width:540px){.doc-service .hero{margin-bottom:26px}
+.doc-service .scope-strip{gap:10px;margin-bottom:34px;padding:18px 0}
+.doc-service .scope-strip b{display:block;font-size:31px;margin:0 0 6px}
+.doc-service .scope-strip span{font-size:12px}
+.doc-service .two{grid-template-columns:1fr}
+.doc-service .card,.doc-service .file{padding:22px}
+.doc-service .prepare{padding:23px 20px}
+.doc-service .boundary{padding:22px 20px}
+.doc-service .actions{align-items:stretch;flex-direction:column}
+.doc-service .button{width:100%;text-align:center}
+.doc-service .fact-list{grid-template-columns:102px minmax(0,1fr);font-size:13px}
+.doc-service .section-head{font-size:32px}
+.doc-service .crumbs{margin-bottom:28px}}
+@media print{.doc-service .crumbs,.doc-service .sample-links{display:none}
+.doc-service .case-head h1{margin-bottom:8px}
+.doc-service .case-head{margin:0 0 12px}
+.doc-service .case-notice{font-size:10px;padding:8px 10px;max-width:none}
+.doc-service .case-grid{grid-template-columns:1.25fr 1fr;gap:25px;margin-top:15px}
+.doc-service .case-meta,.doc-service .case-panel p,.doc-service .case-wide p,.doc-service .source-list,.doc-service .fact-list dt,.doc-service .metric-list dd,.doc-service .basis{font-size:10px}
+.doc-service .fact-list{font-size:11px;grid-template-columns:88px 1fr}
+.doc-service .case-panel h2{font-size:21px}
+.doc-service .fact-list dt,.doc-service .fact-list dd{padding:6px 0}
+.doc-service .case-panel{padding-top:12px}
+.doc-service .metric-list dt{padding-top:7px}
+.doc-service .metric-list dd{margin:3px 0 7px}
+.doc-service .metric-list .nr{font-size:9px}
+.doc-service .case-wide{max-width:none;margin-top:17px;margin-bottom:17px}
+.doc-service .case-wide h2{font-size:20px}
+.doc-service .source-list{padding-left:16px}
+.doc-service .case-head .label{font-size:9px}
+.doc-service section,.doc-service dl,.doc-service .case-panel,.doc-service .case-grid,.doc-service .case-notice{break-inside:avoid}
+.doc-service .source-list li{margin-bottom:6px}
+@page{size:A4;margin:16mm}}
+@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{position:static}.top .site-primary{padding:0 0 10px}.top .cats,.cat-toggle,.subscriber-bar,.foot{display:none}main{padding:16px 0 0}.doc-service{font-size:11px;line-height:1.4}}

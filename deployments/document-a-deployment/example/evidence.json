@@ -1,0 +1,120 @@
+{
+  "documentType": "public_source_deployment_example",
+  "schemaVersion": 1,
+  "preparedOn": "2026-12-14",
+  "commissionedCase": false,
+  "operatorIsServiceCustomer": false,
+  "existingCaseUrl": "https://whyhumanoid.com/deployments/ubtech-cruzr-s2-loxxess-bor-2026/",
+  "operator": "LOXXESS",
+  "site": {
+    "city": "Bor",
+    "country": "Czechia",
+    "exactFacility": null
+  },
+  "phase": {
+    "value": "pilot",
+    "asReportedOn": "2026-12-08",
+    "exactStart": null,
+    "duration": null,
+    "subsequentStatus": null
+  },
+  "configuration": [
+    {
+      "maker": "UBTECH",
+      "model": "Cruzr S2",
+      "role": "Stack filled small load carriers on pallets."
+    },
+    {
+      "maker": "PUDU",
+      "model": "MP2000",
+      "role": "Supply empty pallets and transport loaded pallets."
+    }
+  ],
+  "configurationGaps": {
+    "softwareVersions": null,
+    "interfaces": null,
+    "fleetSize": null,
+    "integrator": null
+  },
+  "humanWork": {
+    "supervision": null,
+    "teleoperation": null,
+    "recovery": null,
+    "interventionFrequency": null
+  },
+  "endToEndAutonomy": {
+    "state": "not_reported",
+    "value": null
+  },
+  "measurements": [
+    {
+      "name": "throughput",
+      "state": "not_reported",
+      "value": null,
+      "unit": null,
+      "numerator": null,
+      "denominator": null,
+      "period": null
+    },
+    {
+      "name": "task_success",
+      "state": "not_reported",
+      "value": null,
+      "unit": null,
+      "numerator": null,
+      "denominator": null,
+      "period": null
+    },
+    {
+      "name": "intervention_rate",
+      "state": "not_reported",
+      "value": null,
+      "unit": null,
+      "numerator": null,
+      "denominator": null,
+      "period": null
+    },
+    {
+      "name": "availability",
+      "state": "not_reported",
+      "value": null,
+      "unit": null,
+      "numerator": null,
+      "denominator": null,
+      "period": null
+    },
+    {
+      "name": "cost_per_accepted_unit",
+      "state": "not_reported",
+      "value": null,
+      "unit": null,
+      "numerator": null,
+      "denominator": null,
+      "period": null
+    }
+  ],
+  "source": {
+    "publisher": "LOXXESS",
+    "role": "customer/operator",
+    "type": "operator announcement",
+    "publishedOn": "2026-12-08",
+    "checkedOn": "2026-12-14",
+    "url": "https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/",
+    "locator": "Opening workflow; What Humanoid Robots Do at LOXXESS; What AMR Does at LOXXESS"
+  },
+  "review": {
+    "basis": "public source check",
+    "operatorInterview": false,
+    "siteVisit": false,
+    "independentPerformanceTest": false
+  },
+  "permissions": {
+    "commissionedCaseRelease": "not_requested",
+    "operatorFactualReview": "not_conducted",
+    "thirdPartyMediaPermission": "not_established",
+    "thirdPartyMediaReproduced": false,
+    "thirdPartyLogosReproduced": false
+  },
+  "missingValueConvention": "null means not reported in the reviewed source; never zero. No measurement is inferred from a product specification.",
+  "scope": "Original public-source example, not a catalogue export, new deployment entry, certification or promise of publication."
+}
