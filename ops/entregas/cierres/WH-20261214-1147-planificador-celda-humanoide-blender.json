@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261214-1147-planificador-celda-humanoide-blender",
+  "tarea": "Recrear en Blender el encapsulado de cinco conectores con un humanoide e integrarlo en Simulators.",
+  "origen": "Javier",
+  "fecha": "2026-12-14T11:47:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Planificador geométrico público con humanoide genérico de dos brazos, disposición ajustable y cinco fases.",
+    "Escena Blender editable, vídeo de 46 segundos y paquete fuente con marca original y tipografías empaquetadas.",
+    "Exportación e importación local de ajustes y movimiento; alcance simplificado y comprobación de rectángulos, con límites físicos explícitos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planificador",
+      "url": "https://whyhumanoid.com/simulators/labs/humanoid-workcell/"
+    },
+    {
+      "etiqueta": "Blender editable",
+      "url": "https://whyhumanoid.com/simulators/assets/workcell/humanoid-workcell.blend"
+    },
+    {
+      "etiqueta": "Vídeo",
+      "url": "https://whyhumanoid.com/simulators/assets/workcell/humanoid-workcell.mp4"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/807"
+    }
+  ],
+  "despliegue": [
+    "PR807 fusionado en cbaf4939a839ac9f84357303ee35917f71112d97. CI de la versión final correcto: https://github.com/integrarobot/whyhumanoid/actions/runs/49264296707.",
+    "Pages correcto: https://github.com/integrarobot/whyhumanoid/actions/runs/49267750739. Página y enlace desde Simulators verificados públicamente."
+  ],
+  "verificaciones": [
+    "Nueve pruebas: geometría, secuencia, fallos de alcance, importación y texturas compatibles con la CSP existente.",
+    "Visor público: reproducción, fases, vistas, exportación e importación, descargas, 320 y 390 px, fallo de carga y JavaScript desactivado; sin errores en el recorrido normal.",
+    "Blender reabierto y renderizado; paquete fuente reconstruido correctamente, recursos portables y licencias incluidas.",
+    "Once archivos públicos comprobados; recursos estáticos idénticos a la entrega. Vídeo H.264 de 46 s, 960 × 776 y 24 fps."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Sin acciones pendientes en el alcance entregado."
+}
