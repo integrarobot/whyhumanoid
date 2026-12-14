@@ -1,134 +1,48 @@
-/* Original Why Humanoid? layout study. Metres, Z up. No dynamics or contact solver. */
-export const VERSION = '1.0.0';
-export const DURATION = 46;
-export const PHASES = [
-  {name:'Load five connectors', start:0, end:15, detail:'The right gripper transfers five connectors from the input tray into the locating nest.'},
-  {name:'Take the dispenser', start:15, end:18, detail:'The left gripper takes the syringe from its tool holder. The right arm stays clear.'},
-  {name:'Pot the connectors', start:18, end:28, detail:'The left arm follows five prescribed dispensing targets. The amber fill is an illustration; material flow and wetting are not calculated.'},
-  {name:'Return the dispenser', start:28, end:31, detail:'The left gripper parks the syringe before handling the finished connectors.'},
-  {name:'Unload the nest', start:31, end:46, detail:'The left gripper transfers the five connectors into the output tray. No curing time is modelled.'},
+/* Why Humanoid? G1 layout planner. OEM FK, bounded numerical IK, no dynamics/contact. */
+import {MODEL,ARM_NAMES,MOVABLE,JOINTS,solveArm,armState,forward,tcp,quaternion,mm,transpose,mv,DOWN,add,sub,mul,norm,clamp} from './g1-kinematics.mjs';
+export {MODEL,solveArm,add,sub,mul,norm};
+export const VERSION='2.0.0',DURATION=46,SAMPLE_HZ=24;
+export const PHASES=[
+ {name:'Load five connectors',start:0,end:15,detail:'The G1 right Dex1-1 gripper follows five input-to-nest transfers. Failed paths leave the connector at its source.'},
+ {name:'Take the dispenser',start:15,end:18,detail:'The left Dex1-1 gripper takes the syringe from its tool holder. The TCP is a declared tooling assumption.'},
+ {name:'Pot the connectors',start:18,end:28,detail:'The left arm follows five dispensing targets with the gripper axis downward. Fill is illustrative; material flow and wetting are not calculated.'},
+ {name:'Return the dispenser',start:28,end:31,detail:'The left gripper parks the syringe before handling the finished connectors.'},
+ {name:'Unload the nest',start:31,end:46,detail:'The left gripper transfers the five connectors into the output tray. No curing time is modelled.'}
 ];
-export const DEFAULTS = Object.freeze({tableHeight:0.84, robotY:-0.02, inputX:-0.39, inputY:0.40, nestX:0, nestY:0.46, outputX:0.39, outputY:0.40, rackX:0.53, rackY:0.49, gripWidth:0.056});
-export const LIMITS = Object.freeze({tableHeight:[0.72,1.04], robotY:[-0.42,0.06], inputX:[-0.62,-0.23], inputY:[0.28,0.88], nestX:[-0.16,0.16], nestY:[0.28,0.88], outputX:[0.23,0.62], outputY:[0.28,0.88], rackX:[0.30,0.63], rackY:[0.30,0.85], gripWidth:[0.046,0.09]});
-export const add=(a,b)=>a.map((v,i)=>v+b[i]);
-export const sub=(a,b)=>a.map((v,i)=>v-b[i]);
-export const mul=(a,s)=>a.map(v=>v*s);
-export const norm=a=>Math.hypot(...a);
-const unit=a=>mul(a,1/(norm(a)||1));
-const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const mix=(a,b,t)=>add(a,mul(sub(b,a),t));
-const smooth=t=>t*t*(3-2*t);
-export function parameters(value={}) {
-  if (!value || typeof value!=='object' || Array.isArray(value)) throw new Error('Settings must be an object.');
-  const out={...DEFAULTS};
-  for (const [k,v] of Object.entries(value)) {
-    if (!LIMITS[k] || typeof v!=='number' || !Number.isFinite(v) || v<LIMITS[k][0] || v>LIMITS[k][1]) throw new Error(`Invalid setting: ${k}`);
-    out[k]=v;
-  }
-  return out;
-}
-export function layout(p=DEFAULTS) {
-  const z=p.tableHeight;
-  return {
-    input:Array.from({length:5},(_,i)=>[p.inputX+(i%2-.5)*.069,p.inputY+(Math.floor(i/2)-1)*.063,z+.052]),
-    nest:Array.from({length:5},(_,i)=>[p.nestX+(i-2)*.063,p.nestY,z+.074]),
-    output:Array.from({length:5},(_,i)=>[p.outputX+(i%2-.5)*.069,p.outputY+(Math.floor(i/2)-1)*.063,z+.052]),
-    rack:[p.rackX,p.rackY,z+.082],
-    shoulderR:[-.235,p.robotY,1.36], shoulderL:[.235,p.robotY,1.36],
-    homeR:[-.30,p.robotY+.18,1.10], homeL:[.30,p.robotY+.18,1.10],
-  };
-}
-export function solveArm(shoulder, target, side) {
-  const upper=.35, lower=.34, delta=sub(target,shoulder), requested=norm(delta);
-  const axis=requested>1e-10?unit(delta):[0,0,-1];
-  const d=clamp(requested,Math.abs(upper-lower)+1e-5,upper+lower-1e-5);
-  const pole=[side, -.4, -.05];
-  let bend=sub(pole,mul(axis,dot(pole,axis)));
-  if(norm(bend)<1e-8) bend=sub([0,0,1],mul(axis,axis[2]));
-  bend=unit(bend);
-  const a=(upper*upper-lower*lower+d*d)/(2*d), h=Math.sqrt(Math.max(0,upper*upper-a*a));
-  const elbow=add(add(shoulder,mul(axis,a)),mul(bend,h));
-  const wrist=add(shoulder,mul(axis,d));
-  return {shoulder, elbow, wrist, target, error:norm(sub(wrist,target)), reach:requested, upper, lower};
-}
-function path(u,points) {
-  if(u<=points[0][0]) return points[0][1];
-  for(let i=1;i<points.length;i++) if(u<=points[i][0]) {
-    const [a,A]=points[i-1],[b,B]=points[i]; return mix(A,B,smooth((u-a)/(b-a)));
-  }
-  return points.at(-1)[1];
-}
-const wrist=point=>add(point,[0,0,.12]);
-const hover=point=>add(wrist(point),[0,0,.12]);
-function transfer(u,from,to,home) {
-  return path(u,[[0,home],[.14,hover(from)],[.25,wrist(from)],[.32,wrist(from)],[.44,hover(from)],[.63,hover(to)],[.75,wrist(to)],[.82,wrist(to)],[.91,hover(to)],[1,home]]);
-}
-export function pose(time, settings=DEFAULTS) {
-  const p=settings,l=layout(p),t=clamp(time,0,DURATION);
-  let r=l.homeR, a=l.homeL, closedR=false,closedL=false;
-  const toolGrip=add(l.rack,[0,0,.19]), toolHover=add(toolGrip,[0,0,.12]);
-  let held=null, toolHeld=false, needle=l.rack;
-  const toolAvailable=solveArm(l.shoulderL,toolGrip,1).error<.002;
-  const connectors=l.input.map(point=>({point:[...point],filled:0,held:false}));
-  const canTransfer=(side,from,to)=>[wrist(from),hover(from),wrist(to),hover(to)].every(v=>solveArm(side<0?l.shoulderR:l.shoulderL,v,side).error<.002);
-  for(let i=0;i<5;i++) {
-    const load=(t-i*3)/3,unload=(t-31-i*3)/3;
-    if(load>=.80 && canTransfer(-1,l.input[i],l.nest[i])) connectors[i].point=l.nest[i];
-    if(unload>=.80 && canTransfer(-1,l.input[i],l.nest[i]) && canTransfer(1,l.nest[i],l.output[i])) connectors[i].point=l.output[i];
-    if(toolAvailable && canTransfer(-1,l.input[i],l.nest[i]) && solveArm(l.shoulderL,add(l.nest[i],[0,-.009,.210]),1).error<.002) connectors[i].filled=clamp((t-(18+i*2+.54))/.82,0,1);
-  }
-  if(t<15) {
-    const i=Math.min(4,Math.floor(t/3)),u=t/3-i;
-    r=transfer(u,l.input[i],l.nest[i],l.homeR); closedR=u>=.30&&u<.80;
-    if(closedR && canTransfer(-1,l.input[i],l.nest[i])) held={i,side:'R'};
-  } else if(t<18) {
-    const u=(t-15)/3;
-    a=path(u,[[0,l.homeL],[.32,toolHover],[.55,toolGrip],[.7,toolGrip],[1,add(l.nest[0],[0,-.009,.330])]]);
-    toolHeld=u>=.65;closedL=toolHeld;
-  } else if(t<28) {
-    const i=Math.min(4,Math.floor((t-18)/2)),u=(t-18)/2-i;
-    const tip=add(l.nest[i],[0,-.009,.020]);
-    const next=add(l.nest[Math.min(4,i+1)],[0,-.009,.330]);
-    a=path(u,[[0,add(tip,[0,0,.31])],[.27,add(tip,[0,0,.19])],[.68,add(tip,[0,0,.19])],[.85,add(tip,[0,0,.31])],[1,next]]);
-    toolHeld=true;closedL=true;
-  } else if(t<31) {
-    const u=(t-28)/3;
-    a=path(u,[[0,add(l.nest[4],[0,-.009,.330])],[.28,toolHover],[.55,toolGrip],[.7,toolGrip],[1,l.homeL]]);
-    toolHeld=u<.65;closedL=toolHeld;
-  } else if(t<46) {
-    const i=Math.min(4,Math.floor((t-31)/3)),u=(t-31)/3-i;
-    a=transfer(u,l.nest[i],l.output[i],l.homeL);closedL=u>=.30&&u<.80;
-    if(closedL && canTransfer(-1,l.input[i],l.nest[i]) && canTransfer(1,l.nest[i],l.output[i])) held={i,side:'L'};
-  }
-  const R=solveArm(l.shoulderR,r,-1),L=solveArm(l.shoulderL,a,1);
-  if(held) {connectors[held.i].point=add((held.side==='R'?R:L).wrist,[0,0,-.12]);connectors[held.i].held=true;}
-  toolHeld=toolHeld&&toolAvailable;
-  if(!toolAvailable && t>=15 && t<31)closedL=false;
-  if(toolHeld) needle=add(L.wrist,[0,0,-.19]);
-  const phase=Math.min(4,PHASES.findIndex(v=>t<v.end)===-1?4:PHASES.findIndex(v=>t<v.end));
-  return {t,phase,R,L,connectors,needle,toolHeld,closedR,closedL,settings:p};
-}
-export function assess(settings=DEFAULTS) {
-  const p=parameters(settings), l=layout(p); let maxError=0,maxReach=0,unreachable=0;
-  const targets=[];
-  const take=(side,target,label)=>{
-    const a=solveArm(side<0?l.shoulderR:l.shoulderL,target,side);
-    targets.push({label,arm:side<0?'right':'left',target,error:a.error});
-  };
-  l.input.forEach((v,i)=>take(-1,wrist(v),`Input ${i+1}`));
-  l.nest.forEach((v,i)=>{take(-1,wrist(v),`Load nest ${i+1}`);take(1,add(v,[0,-.009,.210]),`Dispense ${i+1}`);take(1,wrist(v),`Unload nest ${i+1}`);});
-  l.output.forEach((v,i)=>take(1,wrist(v),`Output ${i+1}`)); take(1,add(l.rack,[0,0,.19]),'Dispenser holder');
-  for(let i=0;i<=DURATION*12;i++) {
-    const f=pose(i/12,p);
-    for(const a of [f.R,f.L]) {maxError=Math.max(maxError,a.error); maxReach=Math.max(maxReach,a.reach);if(a.error>.002) unreachable++;}
-  }
-  const items=[['Input',p.inputX,p.inputY,.15,.23],['Nest',p.nestX,p.nestY,.36,.15],['Output',p.outputX,p.outputY,.15,.23],['Tool holder',p.rackX,p.rackY,.12,.12]];
-  const issues=[];
-  for(const [name,x,y,w,d] of items) if(x-w/2<-.75||x+w/2>.75||y-d/2<.15||y+d/2>.87) issues.push(`${name} extends beyond the tabletop.`);
-  for(let i=0;i<items.length;i++) for(let j=i+1;j<items.length;j++) {const [A,x,y,w,d]=items[i],[B,X,Y,W,D]=items[j];if(Math.abs(x-X)<(w+W)/2&&Math.abs(y-Y)<(d+D)/2) issues.push(`${A} overlaps ${B} in plan view.`);}
-  return {sampleRateHz:12,maxError,maxReach,unreachableSamples:unreachable,targets,layoutIssues:issues,withinSampledReach:maxError<=.002,scope:'Two-link arm distance test and axis-aligned fixture footprints only. No joint limits, whole-body collision, grasp, contact, balance, perception, curing or process-quality validation.'};
-}
-export function exportPlan(p=DEFAULTS) {
-  return {schema:'whyhumanoid.workcell-plan',version:VERSION,createdAt:new Date().toISOString(),units:'metres',upAxis:'Z',robot:'Original generic humanoid. No manufacturer or real-robot compatibility claimed.',timeBasis:'46 seconds of illustrative choreography, not a measured or estimated industrial cycle time.',settings:parameters(p),phases:PHASES,assessment:assess(p),samples:Array.from({length:DURATION*12+1},(_,i)=>pose(i/12,p))};
-}
+export const DEFAULTS=Object.freeze({tableHeight:.70,robotY:.06,inputX:.31,inputY:.27,nestX:0,nestY:.23,outputX:-.31,outputY:.27,rackX:-.13,rackY:.40,gripWidth:.056});
+export const LIMITS=Object.freeze({tableHeight:[.60,.95],robotY:[-.42,.06],inputX:[.23,.62],inputY:[.265,.88],nestX:[-.16,.16],nestY:[.225,.88],outputX:[-.62,-.23],outputY:[.265,.88],rackX:[-.63,.15],rackY:[.30,.85],gripWidth:[.050,.09]});
+export const POSITION_TOLERANCE=.002,ANGLE_TOLERANCE=Math.PI/180;
+export function parameters(value={}){if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Settings must be an object.');const p={...DEFAULTS};for(const [k,v]of Object.entries(value)){if(!Object.hasOwn(LIMITS,k)||typeof v!=='number'||!Number.isFinite(v)||v<LIMITS[k][0]||v>LIMITS[k][1])throw new Error(`Invalid setting: ${k}`);p[k]=v;}return p;}
+export function layout(p=DEFAULTS){const z=p.tableHeight;return {input:Array.from({length:5},(_,i)=>[p.inputX+(i%2-.5)*.069,p.inputY+(Math.floor(i/2)-1)*.063,z+.052]),nest:Array.from({length:5},(_,i)=>[p.nestX+(i-2)*.063,p.nestY,z+.074]),output:Array.from({length:5},(_,i)=>[p.outputX+(i%2-.5)*.069,p.outputY+(Math.floor(i/2)-1)*.063,z+.052]),rack:[p.rackX,p.rackY,z+.082],homeR:[.23,p.robotY+.19,.84],homeL:[-.23,p.robotY+.19,.84]};}
+const mix=(a,b,t)=>add(a,mul(sub(b,a),t)),smooth=t=>t*t*(3-2*t);
+function path(u,points){if(u<=points[0][0])return points[0][1];for(let i=1;i<points.length;i++)if(u<=points[i][0]){const[a,A]=points[i-1],[b,B]=points[i];return mix(A,B,smooth((u-a)/(b-a)));}return points.at(-1)[1];}
+const grip=point=>add(point,[0,0,.01]),hover=point=>add(grip(point),[0,0,.055]);
+function transfer(u,from,to,home){return path(u,[[0,home],[.14,hover(from)],[.25,grip(from)],[.32,grip(from)],[.44,hover(from)],[.63,hover(to)],[.75,grip(to)],[.82,grip(to)],[.91,hover(to)],[1,home]]);}
+function requested(time,p){const l=layout(p),t=clamp(time,0,DURATION);let R=l.homeR,L=l.homeL,closedR=false,closedL=false,held=null,toolHeld=false;const toolGrip=add(l.rack,[0,0,.13]),toolHover=add(toolGrip,[0,0,.045]),potTop=v=>add(v,[0,-.009,.195]);
+ if(t<15){const i=Math.min(4,Math.floor(t/3)),u=t/3-i;R=transfer(u,l.input[i],l.nest[i],l.homeR);closedR=u>=.30&&u<.80;if(closedR)held={i,side:'R'};}
+ else if(t<18){const u=(t-15)/3;L=path(u,[[0,l.homeL],[.32,toolHover],[.55,toolGrip],[.7,toolGrip],[1,potTop(l.nest[0])]]);toolHeld=u>=.65;closedL=toolHeld;}
+ else if(t<28){const i=Math.min(4,Math.floor((t-18)/2)),u=(t-18)/2-i,tip=add(l.nest[i],[0,-.009,.02]);L=path(u,[[0,potTop(l.nest[i])],[.27,add(tip,[0,0,.13])],[.68,add(tip,[0,0,.13])],[.85,potTop(l.nest[i])],[1,potTop(l.nest[Math.min(4,i+1)])]]);toolHeld=true;closedL=true;}
+ else if(t<31){const u=(t-28)/3;L=path(u,[[0,potTop(l.nest[4])],[.28,toolHover],[.55,toolGrip],[.7,toolGrip],[1,l.homeL]]);toolHeld=u<.65;closedL=toolHeld;}
+ else if(t<46){const i=Math.min(4,Math.floor((t-31)/3)),u=(t-31)/3-i;L=transfer(u,l.nest[i],l.output[i],l.homeL);closedL=u>=.30&&u<.80;if(closedL)held={i,side:'L'};}
+ const phase=PHASES.findIndex(v=>t<v.end);return {t,R,L,closedR,closedL,held,toolHeld,phase:phase<0?4:phase};}
+const success=a=>a.error<=POSITION_TOLERANCE&&a.orientationError<=ANGLE_TOLERANCE;
+const cache=new Map();
+function compiled(settings){const p=parameters(settings),key=JSON.stringify(p);if(cache.has(key))return cache.get(key);const frames=[],ops={load:Array(5).fill(true),unload:Array(5).fill(true),dispense:Array(5).fill(true),take:true,park:true};let previous=null,maxError=0,maxOrientationError=0,unreachableSamples=0,maxVelocityRatio=0;
+ for(let k=0;k<=DURATION*SAMPLE_HZ;k++){const d=requested(k/SAMPLE_HZ,p),f={...d,joints:Object.fromEntries(MOVABLE.map(j=>[j.name,0]))};for(const s of ['R','L']){const names=ARM_NAMES[s],prev=previous?.[s].q;let a=solveArm(s,d[s],p.robotY,prev,previous?30:160);if(prev){const q=a.q.map((v,i)=>clamp(v,prev[i]-JOINTS[names[i]].limit.velocity/SAMPLE_HZ,prev[i]+JOINTS[names[i]].limit.velocity/SAMPLE_HZ));a=armState(s,q,d[s],p.robotY);for(let i=0;i<q.length;i++)maxVelocityRatio=Math.max(maxVelocityRatio,Math.abs(q[i]-prev[i])*SAMPLE_HZ/JOINTS[names[i]].limit.velocity);}f[s]=a;names.forEach((n,i)=>f.joints[n]=a.q[i]);maxError=Math.max(maxError,a.error);maxOrientationError=Math.max(maxOrientationError,a.orientationError);if(!success(a))unreachableSamples++;}
+ // OEM prismatic fingers: q=0 has a 45.877 mm inner gap. Smooth jaw travel also
+ // obeys each source velocity limit; closure is illustrative, without contact.
+ for(const s of ['R','L']){const gap=d['closed'+s]?(d.toolHeld&&s==='L'?.033:.045):p.gripWidth;for(const n of MOVABLE.filter(j=>j.type==='prismatic'&&j.name.startsWith(s==='R'?'right':'left')).map(j=>j.name)){const lim=JOINTS[n].limit,goal=clamp((gap-MODEL.jawGapAtZero)/2,lim.lower,lim.upper),old=previous?.joints[n]??goal;f.joints[n]=clamp(goal,Math.max(lim.lower,old-lim.velocity/SAMPLE_HZ),Math.min(lim.upper,old+lim.velocity/SAMPLE_HZ));maxVelocityRatio=Math.max(maxVelocityRatio,Math.abs(f.joints[n]-old)*SAMPLE_HZ/lim.velocity);}}
+ const okR=success(f.R),okL=success(f.L);if(d.t<15)ops.load[Math.min(4,Math.floor(d.t/3))]&&=okR;else if(d.t<18)ops.take&&=okL;else if(d.t<28)ops.dispense[Math.min(4,Math.floor((d.t-18)/2))]&&=okL;else if(d.t<31)ops.park&&=okL;else if(d.t<46)ops.unload[Math.min(4,Math.floor((d.t-31)/3))]&&=okL;
+ frames.push(f);previous=f;
+ }
+ const value={settings:p,frames,ops,maxError,maxOrientationError,unreachableSamples,maxVelocityRatio};cache.set(key,value);if(cache.size>3)cache.delete(cache.keys().next().value);return value;}
+export function pose(time,settings=DEFAULTS){const c=compiled(settings),p=c.settings,l=layout(p),d=requested(time,p),index=clamp(d.t*SAMPLE_HZ,0,c.frames.length-1),i=Math.floor(index),j=Math.min(i+1,c.frames.length-1),u=index-i,A=c.frames[i],B=c.frames[j],joints=Object.fromEntries(MOVABLE.map(x=>[x.name,A.joints[x.name]+(B.joints[x.name]-A.joints[x.name])*u]));
+ const R=armState('R',ARM_NAMES.R.map(n=>joints[n]),d.R,p.robotY),L=armState('L',ARM_NAMES.L.map(n=>joints[n]),d.L,p.robotY);const connectors=l.input.map((point,i)=>{const loaded=c.ops.load[i]&&d.t>=i*3+2.4,unloaded=loaded&&c.ops.unload[i]&&d.t>=31+i*3+2.4;return {point:[...(unloaded?l.output[i]:loaded?l.nest[i]:point)],filled:loaded&&c.ops.take&&c.ops.dispense[i]?clamp((d.t-(18+i*2+.54))/.82,0,1):0,held:false,quaternion:[0,0,0,1]};});
+ if(d.held){const {i,side}=d.held,allowed=side==='R'?c.ops.load[i]:c.ops.load[i]&&c.ops.unload[i];if(allowed){const a=side==='R'?R:L;connectors[i].point=add(a.tcp,mv(a.rotation,[.01,0,0]));connectors[i].quaternion=quaternion(mm(a.rotation,transpose(DOWN)));connectors[i].held=true;}}
+ const toolHeld=d.toolHeld&&c.ops.take;const needle=toolHeld?add(L.tcp,mv(L.rotation,[.13,0,0])):l.rack;return {...d,R,L,joints,connectors,needle,toolQuaternion:toolHeld?quaternion(mm(L.rotation,transpose(DOWN))):[0,0,0,1],toolHeld,settings:p};}
+export function assess(settings=DEFAULTS){const c=compiled(settings),p=c.settings,items=[['Input',p.inputX,p.inputY,.15,.23],['Nest',p.nestX,p.nestY,.36,.15],['Output',p.outputX,p.outputY,.15,.23],['Tool holder',p.rackX,p.rackY,.12,.12]],issues=[];
+ for(const [name,x,y,w,d]of items)if(x-w/2<-.75||x+w/2>.75||y-d/2<.15-1e-8||y+d/2>.87)issues.push(`${name} extends beyond the tabletop.`);
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const[A,x,y,w,d]=items[i],[B,X,Y,W,D]=items[j];if(Math.abs(x-X)<(w+W)/2&&Math.abs(y-Y)<(d+D)/2)issues.push(`${A} overlaps ${B} in plan view.`);}
+ const rows=MOVABLE.map(j=>{const values=c.frames.map(f=>f.joints[j.name]);return {name:j.name,type:j.type,lower:j.limit.lower,upper:j.limit.upper,minimum:Math.min(...values),maximum:Math.max(...values),velocityLimit:j.limit.velocity,minimumMargin:Math.min(...values.map(v=>Math.min(v-j.limit.lower,j.limit.upper-v)))};});
+ return {sampleRateHz:SAMPLE_HZ,maxError:c.maxError,maxOrientationError:c.maxOrientationError,unreachableSamples:c.unreachableSamples,withinSampledReach:c.unreachableSamples===0,jointLimitsRespected:rows.every(r=>r.minimum>=r.lower-1e-10&&r.maximum<=r.upper+1e-10),velocityLimitsRespected:c.maxVelocityRatio<=1+1e-10,maxVelocityRatio:c.maxVelocityRatio,joints:rows,operations:c.ops,layoutIssues:issues,positionToleranceM:POSITION_TOLERANCE,axisToleranceRad:ANGLE_TOLERANCE,scope:'OEM URDF transforms, mesh scale, all 33 movable-joint position limits and sampled velocity limits. Seven-joint arm IK tracks TCP position and a downward tool axis; rotation about that axis is free. Legs and waist stay at source zero with fixed feet. No collision, grasp, contact, balance, torque, acceleration, perception, curing or process-quality validation. A failed IK search is not proof that no solution exists.'};}
+export function exportPlan(p=DEFAULTS){return {schema:'whyhumanoid.workcell-plan',version:VERSION,createdAt:new Date().toISOString(),units:'metres',angles:'radians',upAxis:'Z',robot:{id:MODEL.id,name:MODEL.name,variant:MODEL.variant,sourceUrl:MODEL.sourceUrl,commit:MODEL.commit,urdfSha256:MODEL.urdfSha256,catalogueId:MODEL.catalogueId,rootHeight:MODEL.rootHeight,tcp:MODEL.tcp},timeBasis:'46 seconds of illustrative choreography, not a measured or estimated industrial cycle time.',settings:parameters(p),phases:PHASES,assessment:assess(p),samples:Array.from({length:DURATION*SAMPLE_HZ+1},(_,i)=>pose(i/SAMPLE_HZ,p))};}

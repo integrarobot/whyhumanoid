@@ -36,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Humanoid workcell geometry (reach, continuity, transfers, failure cases and import validation)
+      - name: Unitree G1 workcell (OEM kinematics, joint limits, speed bounds, transfers and import validation)
         run: node --test tools/test-workcell.mjs
       - name: Public data guard (preview only, no workbook links, no premium rows)
         run: node tools/check-public.mjs
