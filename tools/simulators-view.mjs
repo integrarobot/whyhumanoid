@@ -102,7 +102,7 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   const oldExperiments = hero.slice(hero.indexOf('<section id="humanoid"')).replace(/<section id="engines"[\s\S]*?<\/section>/, '')
     .replace('<section id="method"', '</details>\n<section id="method"');
   const content = `<div class="page simulators-lab">
-<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free labs</span></p><h1>Try robotics simulation</h1><p>Run our Asimov walking lab, then explore all ${atlas.simulators.length} simulators.</p></div></header>
+<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Run our Asimov walking lab, then explore all ${atlas.simulators.length} simulators.</p></div></header>
 <nav class="simulator-jumps" aria-label="Simulation sections"><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All ${atlas.simulators.length} simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a><a href="#workcell-planning">Workcell planner</a></nav>
 <section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">Why Humanoid? lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 ${featured}
