@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261214-1304-asimov-visible",
+  "tarea": "Corregir el visor vacío de Asimov al abrir el laboratorio",
+  "origen": "Javier: no se ve; captura del estado anterior a la carga manual",
+  "fecha": "2026-12-14T13:04:38+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Modelo y política cargados automáticamente al entrar; vista del robot en pausa antes de iniciar la física.",
+    "Progreso visible sobre el visor, error con reintento y ajustes bloqueados durante la carga.",
+    "Recursos de interfaz versionados por contenido para actualizar las cachés de visitantes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio público",
+      "url": "https://whyhumanoid.com/simulators/labs/asimov-1/"
+    },
+    {
+      "etiqueta": "PR de la corrección",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/821"
+    },
+    {
+      "etiqueta": "CI correcta de la revisión final",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49277857468"
+    },
+    {
+      "etiqueta": "Despliegue Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49281405460"
+    }
+  ],
+  "despliegue": [
+    "PR821 fusionado en d734ae9d70b10a4470a97d1a020a7dc8b65abc1b después de CI completa correcta sobre e9deb2ef1bb7d6033835e901ae953bd523afe736.",
+    "Pages49281405460 correcto para ese commit.",
+    "Lectura pública anónima: 32 comprobaciones de navegador correctas, incluido el robot visible sin pulsar Load, ambas políticas, pausa, exportación y recuperación de errores."
+  ],
+  "verificaciones": [
+    "16 pruebas numéricas, de dinámica y CSP correctas; guardias de publicación y CSP sin problemas.",
+    "32 controles locales y 32 públicos correctos, con cuatro anchuras y lectura sin JavaScript.",
+    "Código y estilos públicos coinciden byte a byte; los dos HTML coinciden al retirar exclusivamente los cuatro metadatos exactos de búsqueda añadidos por Cloudflare.",
+    "Inspección visual de la captura pública confirma el robot mostrado tras la carga automática."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente de esta corrección; Javier puede recargar el laboratorio y usar Walk y Run policy.",
+  "corrige": "WH-20261214-1209-asimov-simulators"
+}
