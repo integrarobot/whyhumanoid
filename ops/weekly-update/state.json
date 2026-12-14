@@ -2809,7 +2809,7 @@
         "xlsx_sha256": "7b6009054b7f33048741bd24f3c0c668614fb2bb794a6bd0e2fd55c16557de5c"
       },
       "publication": {
-        "status": "awaiting_web_publication_backend_blocked",
+        "status": "web_published_backend_blocked",
         "support_pr": 842,
         "support_ci": 49341470540,
         "support_merge": "310b9cf75df6c440bef45b29ed1899928b82991c",
@@ -2874,7 +2874,7 @@
         ],
         "backend": {
           "status": "blocked_before_dispatch",
-          "reason": "D1 account free-tier daily row-read quota exhausted before this update; API HTTP 500 and explicit MCP D1 quota error.",
+          "reason": "D1 account free-tier daily row-read quota exhausted before this update; confirmed again after web publication.",
           "observed_utc": "2026-12-14T16:59:25.228Z",
           "rows_read": 5173397,
           "rows_written": 24953,
@@ -2946,7 +2946,31 @@
               "CMP-MAT-011",
               "CMP-STP-001"
             ]
-          ]
+          ],
+          "provider_documentation": "https://developers.cloudflare.com/d1/platform/pricing/",
+          "api_mcp_publication_verified": false
+        },
+        "pr": 843,
+        "accepted_head": "9abf72bc9016027eb4d6f15c650ba1cd5a25454e",
+        "commit": "7af52a046be9d8e9d18d45b063df095cc585e255",
+        "ci_run": 49348828765,
+        "ci_conclusion": "success",
+        "pages_run": 49352734191,
+        "pages_conclusion": "success",
+        "receipt": "ops/weekly-update/receipts/WP-20261214-anima-deeper-components-web-publication.json",
+        "web_counts": {
+          "new_product_passports": 57,
+          "companies_reviewed": 9,
+          "companies_with_new_passports": 4,
+          "remaining_research_gaps": 5,
+          "structured_specification_lines": 448,
+          "public_physical_products": 213,
+          "native_physical_products": 212,
+          "preserved_public_only_legacy_product": "CMP-TAC-005",
+          "related_software": 1,
+          "supplier_profiles": 23,
+          "suppliers_with_product_coverage": 18,
+          "supplier_product_links": 92
         }
       },
       "open_defects": [
