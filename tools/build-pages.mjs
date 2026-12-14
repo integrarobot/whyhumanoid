@@ -1304,7 +1304,7 @@ export const softwarePaths = () => (softwareAtlasExists() ? (() => {
 // Robot model explorer (1 Dec 2026): the reviewed list of third-party models, read once (tools/robot-model-explorer.json).
 let explorerCache = null;
 const explorerData = () => (explorerCache ??= readExplorer());
-const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite'];
+const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite', 'humanoid-workcell'];
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
