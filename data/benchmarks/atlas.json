@@ -2,8 +2,8 @@
  "title": "Robotics Evaluation Atlas",
  "note": "Benchmarks catalogue and selected source-reported results from the Why Humanoid? master workbook. Results are transcribed from public sources and not independently replicated; selected results are not complete leaderboards; values use each source's native scale. Comparability groups are editorial aids, not proof of equal compute, data or statistical significance.",
  "snapshot": {
-  "exported_at": "2026-12-14T05:44:03.000Z",
-  "built_at": "2026-12-14T05:44:04.035Z"
+  "exported_at": "2026-12-14T05:56:21.000Z",
+  "built_at": "2026-12-14T05:56:21.582Z"
  },
  "vocabulary": {
   "capability_groups": [
@@ -175,8 +175,8 @@
    "related_datasets": [
     {
      "id": "ds-libero",
-     "name": null,
-     "url": null
+     "name": "LIBERO demonstrations",
+     "url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
     }
    ],
    "observations": 156,
@@ -228,8 +228,8 @@
    "related_datasets": [
     {
      "id": "ds-calvin",
-     "name": null,
-     "url": null
+     "name": "CALVIN play dataset",
+     "url": "https://github.com/mees/calvin"
     }
    ],
    "observations": 289,
@@ -281,8 +281,8 @@
    "related_datasets": [
     {
      "id": "ds-roboeval",
-     "name": null,
-     "url": null
+     "name": "RoboEval demonstrations",
+     "url": "https://robo-eval.github.io/"
     }
    ],
    "observations": 98,
@@ -466,8 +466,8 @@
    "related_datasets": [
     {
      "id": "ds-physics-iq",
-     "name": null,
-     "url": null
+     "name": "Physics IQ evaluation dataset",
+     "url": "https://physics-iq.github.io/"
     }
    ],
    "observations": 10,
@@ -611,8 +611,8 @@
    "related_datasets": [
     {
      "id": "ds-robocolosseum",
-     "name": null,
-     "url": null
+     "name": "RoboColosseum rollout data",
+     "url": "https://huggingface.co/RoboColosseum"
     }
    ],
    "observations": 168,
@@ -664,8 +664,8 @@
    "related_datasets": [
     {
      "id": "ds-molmospaces",
-     "name": null,
-     "url": null
+     "name": "MolmoSpaces environments and assets",
+     "url": "https://molmospaces.allen.ai/"
     }
    ],
    "observations": 566,
@@ -1598,8 +1598,8 @@
    "related_datasets": [
     {
      "id": "ds-robobuilder",
-     "name": null,
-     "url": null
+     "name": "RoboBuilder",
+     "url": "https://huggingface.co/datasets/DeCoDELab/RoboBuilder"
     }
    ],
    "observations": 3,
