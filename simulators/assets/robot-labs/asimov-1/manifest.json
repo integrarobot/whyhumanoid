@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "id": "asimov-1",
+  "robotRevision": "35ae7b3581ce36762bfddb00b8fc5e7c957ee7fa",
+  "source": "https://github.com/asimovinc/asimov-1/tree/35ae7b3581ce36762bfddb00b8fc5e7c957ee7fa",
+  "model": "model/sim-model/xmls/asimov_1.xml",
+  "rootBody": "pelvis_link",
+  "configurationNote": "23 controlled body joints; neck fixed in the source fixture. The current hardware documentation describes 25 powered joints.",
+  "files": [
+    {
+      "path": "HARDWARE-LICENSE.txt",
+      "bytes": 13419,
+      "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+    },
+    {
+      "path": "POLICY-LICENSE.txt",
+      "bytes": 1564,
+      "sha256": "8862e981b2b0fdead92b8a9f0adefa8e1d0b9fd190da9567df880c9b5a3c9f3d"
+    },
+    {
+      "path": "legs-only.agent.yaml",
+      "bytes": 2468,
+      "sha256": "ab28072831e22d7093fb52df3c93261094f0ce732b044cf246bab03372729368"
+    },
+    {
+      "path": "legs-only.env.yaml",
+      "bytes": 60495,
+      "sha256": "6f7f2da0abcc203b9f07c35393ecb993781d0b0424199ab67c5cc0451a4879cd"
+    },
+    {
+      "path": "legs-only.f32",
+      "bytes": 757296,
+      "sha256": "0668a4d2dc491fa639cdab61adf709c9b1237b9ad59176e3ab1d5fdbeffa110d"
+    },
+    {
+      "path": "legs-only.json",
+      "bytes": 7720,
+      "sha256": "135ccb759a6657c4ba53c6723da1e223eefacb6d696d723e18014c4903c2604c"
+    },
+    {
+      "path": "model/sim-model/README.md",
+      "bytes": 942,
+      "sha256": "cfa7f9919e950801e52d75fe4836dd20952a95ff34b48ecff4adc8224572379c"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/ANKLE_B_NEW.STL",
+      "bytes": 4629584,
+      "sha256": "5379b4e0a89e67dfe862f50ef22e3b091588d9c21542ef199b5a65ef6614262b"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/IMU_ORIGIN.STL",
+      "bytes": 3030084,
+      "sha256": "4103db420f4b511026f9967711366852243e80904909ff491300117e796194de"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_ANKLE_A.STL",
+      "bytes": 221184,
+      "sha256": "00dd23a465b135d15ef991b46bb314bf801c0b03c7aada1db8d1f9e17d9568a2"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_ELBOW.STL",
+      "bytes": 621484,
+      "sha256": "fc697105abe95a3a3b23356527f7180113055d6168f40e66472c834eab485375"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_HIP_PITCH.STL",
+      "bytes": 1110384,
+      "sha256": "b63a1752cbae0cc09b140052df32c8ea45e14c0ebaea5d53ad317c8c90246d9a"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_HIP_ROLL.STL",
+      "bytes": 332684,
+      "sha256": "7bd909211765b2a133354677bc6ee09a38f290d8afab0e325b419ff9db79a12c"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_HIP_YAW.STL",
+      "bytes": 1833784,
+      "sha256": "ef18971b3c0aae2e06ad66a1e4c3a98440163d337e3ffa3750a1c3969e40a422"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_KNEE.STL",
+      "bytes": 3627284,
+      "sha256": "c1429554f677ad70f0d1c26969079ad19add24c08c2c0ce29ed2c31c1a1c41f1"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_SHOULDER_PITCH.STL",
+      "bytes": 714084,
+      "sha256": "5e7c93c3f5f7e60f7cc139da16237507915db84fa3a6d67bc6b07158b77e7e23"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_SHOULDER_ROLL.STL",
+      "bytes": 2651384,
+      "sha256": "539c9175e7b60d0df3ffd6d9620825244ae684967a63aec05d3da7aac7879237"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_SHOULDER_YAW.STL",
+      "bytes": 685184,
+      "sha256": "82df3e536649a1d4bb218c157de154de4a94736ae195dc974e4ab97b8e86caa5"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/LEFT_WRIST_YAW.STL",
+      "bytes": 160484,
+      "sha256": "966dd01e04b12fb5f5d46720d8fd82a094f3f8a8404f643c9b9c5b0c01018c38"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/NECK_PITCH.STL",
+      "bytes": 837984,
+      "sha256": "6467104a3890738a7dd4f946c1533d0f136d75ad6566e9627f57f64cda874798"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/NECK_YAW.STL",
+      "bytes": 346484,
+      "sha256": "47b311a7138ebae9326216e5b79d85cf2750f0283a133188eaf5b9a14670a7c7"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_ANKLE_A.STL",
+      "bytes": 221284,
+      "sha256": "351c68c81211de8ff1bb0dbeea7e933335ec3a1a9035446f48829c4029a42d5f"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_ELBOW.STL",
+      "bytes": 622584,
+      "sha256": "aa3df244f5dbe2404911005d288f658814709f0ff64b8c03d0a5af3079f5e6c6"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_HIP_PITCH.STL",
+      "bytes": 1105884,
+      "sha256": "3d7b4b69b2e5f13baaf2c822a3965c9e1db16a444b375f66813be57c6d1800a4"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_HIP_ROLL.STL",
+      "bytes": 344284,
+      "sha256": "c4b84b8450d8e2830217f69b22999d10795c15fd72a7f99382fd1abcccda65b1"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_HIP_YAW.STL",
+      "bytes": 1833684,
+      "sha256": "664a399f5b9a15cd11567cf08cf20e6fb386ff48f3ac741cd1f25848e237276e"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_KNEE.STL",
+      "bytes": 3623984,
+      "sha256": "64d35ef5e9cb1d1a57e2232d670cb798d2aa7a6985bdafdaed7b3dd125aba7fe"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_SHOULDER_PITCH.STL",
+      "bytes": 715784,
+      "sha256": "325c6cf9b79c09f53ec05cf5fd7c89e2d430d85f4fa2fe2ae5827879437d9531"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_SHOULDER_ROLL.STL",
+      "bytes": 2654584,
+      "sha256": "7ea6c316d2292a5e929f91963fde0a72e378343758575c7652a40cbf8d3b51b3"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_SHOULDER_YAW.STL",
+      "bytes": 2499884,
+      "sha256": "3bf54ab880e06c09f841d640374e9a91a99d3146cd2c5df98a79487c0c357f25"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/RIGHT_WRIST_YAW.STL",
+      "bytes": 160384,
+      "sha256": "f71c5a4e4b762bd141477ac6b46af9598300630ce923f67f6c02bf98d4a67586"
+    },
+    {
+      "path": "model/sim-model/assets/meshes/WAIST_YAW.STL",
+      "bytes": 8739984,
+      "sha256": "24d5000c0a90bc5b053c6734ce517d8d23e9957d3ee59994e1b65d3a1db52a7d"
+    },
+    {
+      "path": "model/sim-model/urdf/asimov_1.urdf",
+      "bytes": 27611,
+      "sha256": "b080188264eeac00cd4fe69d5d0735371b7079664615503ca5e7ee63a28afd99"
+    },
+    {
+      "path": "model/sim-model/xmls/asimov_1.xml",
+      "bytes": 29090,
+      "sha256": "66b8776a9bcc0efc83f17cce5cc5ba1f1504ded99b54bb8cb06b0b2305cba41f"
+    },
+    {
+      "path": "whole-body.agent.yaml",
+      "bytes": 2823,
+      "sha256": "5b1562c3e5fe5dafee7cd050b0058b21767d0e1beee46b4bd7d11a19f6aefcfb"
+    },
+    {
+      "path": "whole-body.env.yaml",
+      "bytes": 60279,
+      "sha256": "a995ab48ec17708a17e9069a7317366d2298199009a4ec7fc481775bbce873a5"
+    },
+    {
+      "path": "whole-body.f32",
+      "bytes": 830556,
+      "sha256": "f9a92dfe759c6853f4bbd09d8283b4d53801f6fcb81078bc90af257621c928db"
+    },
+    {
+      "path": "whole-body.json",
+      "bytes": 8982,
+      "sha256": "3f641171a7eb87dcb698e01f7a12ab71d0f180e4fe85e6990ac52d4af42e638d"
+    }
+  ],
+  "policies": [
+    "whole-body",
+    "legs-only"
+  ],
+  "licences": {
+    "model": "CERN-OHL-S-2.0",
+    "policy": "BSD-3-Clause"
+  },
+  "checkedAt": "2026-12-14"
+}

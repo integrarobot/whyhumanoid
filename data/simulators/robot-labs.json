@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-14",
+  "experiments": [
+    {
+      "id": "asimov-1",
+      "name": "Asimov 1 locomotion",
+      "maker": "Menlo Research",
+      "path": "/simulators/labs/asimov-1/",
+      "kind": "fresh-browser-physics",
+      "engine": "MuJoCo",
+      "description": "Run two published locomotion policies on the versioned Asimov body model. Change velocity commands, apply a measured push and export the physical response.",
+      "configuration": "23 controlled body joints and a fixed neck; a research fixture, distinct from the current 25-powered-joint hardware description.",
+      "manifest": "/simulators/assets/robot-labs/asimov-1/manifest.json",
+      "source": "https://github.com/asimovinc/asimov-1/tree/35ae7b3581ce36762bfddb00b8fc5e7c957ee7fa",
+      "modelLicence": "CERN-OHL-S-2.0",
+      "policyLicence": "BSD-3-Clause"
+    }
+  ]
+}

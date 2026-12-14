@@ -162,6 +162,8 @@ jobs:
         run: node --no-warnings --test tools/test-service-entrances.mjs && node tools/verify-service-entrances.mjs
       - name: Private supplier requests, quotation scope and requirement tests (fictional local browser flow)
         run: node --no-warnings tools/verify-planner-procurement.mjs
+      - name: Versioned locomotion policies (source hashes, independent ONNX vectors and real browser dynamics)
+        run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs && node tools/verify-locomotion.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
         run: node tools/verify-planner-physics.mjs --extended
       - name: Work scope, deployment applicability and intervention economics (fictional local browser flow, WH-PD3)
