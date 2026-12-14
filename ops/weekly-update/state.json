@@ -2612,7 +2612,7 @@
         "source:undated:anima-component-products"
       ],
       "status": "awaiting_write",
-      "public_plan_sha256": "0850bf7a6ab58c37ce9bd2ca9b12318ba5e8dec231e2977e48d018820326b3b5",
+      "public_plan_sha256": "99615f189bd0bc73af755ae3b33071c06b0d6cdb8e9d85db495bb900caabb7ec",
       "scope": "28 product additions, three passport enrichments and supplier product links/research gaps; per-ID publication/import only",
       "preparation": {
         "status": "verified",
