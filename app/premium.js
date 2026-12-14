@@ -3983,6 +3983,8 @@
     setting: ['Setting', 'Home', 'Workplace', 'Lab or classroom', 'Other or withheld'],
     stage: ['Stage', 'Trial', 'Routine use', 'Stopped or abandoned'],
     control: ['Normal control mode', 'Autonomous', 'Supervised autonomy', 'Teleoperation', 'Mixed or unknown'],
+    duration: ['Session length', 'Under 30 minutes', '30 minutes to under 2 hours', '2 to under 8 hours', '8 hours or longer', 'Unknown'],
+    coverage: ['Which attempts did you count?', 'Every attempt in the session', 'Selected attempts only', 'Unknown'],
     basis: ['How were results counted?', 'Robot logs', 'Manual tally', 'Estimate'],
     issue: ['Main difficulty', 'Grasp', 'Navigation', 'Perception', 'Power or heat', 'Network', 'Other', 'None observed', 'Unknown'],
   };
@@ -3991,7 +3993,7 @@
       `<label class="q-f">${title}<select required name="${key}"><option value="">Choose…</option>${options.map(x => `<option>${x}</option>`).join('')}</select></label>`).join('');
     return `<details class="panel" id="pl-field"><summary><strong>Share a field report · optional</strong></summary>
       <p>Have you operated a real robot? Include failed or abandoned runs. Choose one continuous session, one configuration and one task. Report each session only once. Skip simulations and vendor demos.</p>
-      <p>Decide what counts as completion before counting. Include retries as new attempts. Count an attempt as assisted if someone had to intervene, including a reset or takeover. Routine remote control is recorded separately.</p>
+      <p>Decide what counts as completion before counting. Include retries as new attempts. If you only recorded part of the session, choose selected attempts. Count an attempt as assisted if someone had to intervene, including a reset or takeover. Routine remote control is recorded separately.</p>
       <form class="pl-form" autocomplete="off">
       <fieldset style="min-width:0;border:0;padding:0;margin:0"><div class="pl-grid2">${choices}
       ${['Attempts', 'Completed without intervention', 'Completed after intervention', 'All attempts requiring intervention'].map((title,i) =>

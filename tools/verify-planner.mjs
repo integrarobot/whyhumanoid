@@ -125,6 +125,7 @@ try {
     check(await field.locator('[data-preview]').isHidden() && !await field.locator('[data-consent]').isChecked(), 'field: edit revokes consent');
     await field.locator('[data-review]').click();
     const reviewed = await field.locator('pre').textContent();
+    check(JSON.parse(reviewed).coverage === 'Every attempt in the session' && JSON.parse(reviewed).duration === 'Under 30 minutes', 'field: sample coverage and duration band are visible before consent');
     await field.locator('[data-consent]').check();
     await field.locator('[data-send]').click();
     await field.getByText('Accepted for editorial review.', { exact: false }).waitFor();
