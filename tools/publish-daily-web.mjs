@@ -27,6 +27,7 @@ export function publicationRecord(edition, manifest, receipt, frozen) {
   const e = { format: edition.format, version: edition.version, date: edition.date, edition_id: edition.edition_id,
     subject: edition.subject, preheader: edition.preheader, review: edition.review,
     ...(edition.intro ? { intro: edition.intro } : {}), ...(edition.glance ? { glance: edition.glance } : {}),
+    ...(edition.product_update ? { product_update: { title: edition.product_update.title, summary: edition.product_update.summary, url: edition.product_update.url, link_label: edition.product_update.link_label } } : {}),
     lead: project(edition.lead, 0), stories: TOPICS.flatMap(([topic]) => edition.stories.filter((s) => s.topic === topic)).map((s, i) => project(s, i + 1)) };
   const record = { version: 1, source_digest: manifest.digest, edition: e };
   assert.deepEqual(dailyWebProblems(record), []);

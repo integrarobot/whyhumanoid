@@ -26,7 +26,7 @@ export const TOPIC_IDS = TOPICS.map(([id]) => id);
 export const topicTitle = (id) => TOPICS.find(([k]) => k === id)?.[1];
 
 const TOP_KEYS = ['format', 'version', 'edition_id', 'date', 'subject', 'preheader', 'review', 'lead', 'stories'];
-const TOP_OPTIONAL = ['intro', 'glance'];
+const TOP_OPTIONAL = ['intro', 'glance', 'product_update'];
 const REVIEW_KEYS = ['status', 'reviewer', 'reviewed_at'];
 const LEAD_KEYS = ['id', 'title', 'summary', 'sources'];
 const STORY_KEYS = ['id', 'topic', 'title', 'summary', 'sources'];
@@ -197,6 +197,22 @@ export function editionProblems(e, { now, allowFuture = false, sampleUrls = [] }
   if ('glance' in e) {
     if (!Array.isArray(e.glance) || !e.glance.length || e.glance.length > LIMITS.glance) out.push(`glance: when present, a list of 1 to ${LIMITS.glance} lines`);
     else e.glance.forEach((g, i) => out.push(...textProblems(`glance[${i}]`, g, LIMITS.glanceLine)));
+  }
+  // Our own shipped product update is separate from the six news topics and their intake identities.
+  if ('product_update' in e) {
+    const u = e.product_update;
+    if (!isObj(u)) out.push('product_update: must be an object');
+    else {
+      out.push(...keysProblem('product_update', u, ['title', 'summary', 'url', 'link_label']));
+      out.push(...textProblems('product_update.title', u.title, LIMITS.title));
+      out.push(...textProblems('product_update.summary', u.summary, 1000));
+      out.push(...textProblems('product_update.link_label', u.link_label, 80));
+      out.push(...urlProblems('product_update.url', u.url));
+      try {
+        const url = new URL(u.url);
+        if (url.origin !== 'https://whyhumanoid.com' || url.search || url.hash || /^(?:\/(?:app|api|v1|mcp|operator|internal))(?:\/|$)/.test(url.pathname)) out.push('product_update.url: must be a public whyhumanoid page without query or fragment');
+      } catch {} // urlProblems reports malformed URLs.
+    }
   }
   if (SAMPLE_WORDS.test([e.subject, e.preheader, e.intro, ...(Array.isArray(e.glance) ? e.glance : [])].filter((x) => typeof x === 'string').join(' '))) out.push('subject: reads as a pilot, sample or placeholder');
 
