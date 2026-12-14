@@ -12,7 +12,7 @@ export const PRODUCTION_APP_URL = 'https://whyhumanoid.com/app/';
 const EXCLUDED = /^(server|tools|ops|node_modules|\.[^/]*)(\/|$)|^[^/]+\.md$|^(_config\.yml|CNAME)$/i;
 const TYPES = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
-  json: 'application/json; charset=utf-8', csv: 'text/csv; charset=utf-8', xml: 'application/xml; charset=utf-8',
+  json: 'application/json; charset=utf-8', csv: 'text/csv; charset=utf-8', xml: 'application/xml; charset=utf-8', wasm: 'application/wasm',
   txt: 'text/plain; charset=utf-8', png: 'image/png', svg: 'image/svg+xml', ico: 'image/x-icon',
 };
 export const BANNER = '<div role="note" style="position:sticky;top:0;z-index:99;background:#F0A23B;color:#0B0C0E;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">Staging for review · not the live site · payments in Stripe test mode only</div>';

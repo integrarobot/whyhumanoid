@@ -232,7 +232,7 @@ export function reportChapters(scope, content) {
     ['Coverage of the approved scope', scope.operation_evidence?.note],
     ...media.slice(0, 10).map(r => [r.data.title, join(r.data.source_context, r.data.sampling)]),
     ...observations.slice(0, 20).flatMap(({ data: d }) => [
-      [d.title, join(d.basis === 'ai_interpretation' ? 'AI interpretation' : 'Manual observation', human(d.status), `${d.start_s} to ${d.end_s} s`, d.statement)],
+      [d.title, join(d.basis === 'computer_vision' ? `OpenCV visual pattern matching · ${d.model}` : d.basis === 'ai_interpretation' ? 'AI interpretation · OpenAI' : 'Manual observation', human(d.status), `${d.start_s} to ${d.end_s} s`, d.statement)],
       ['Limitations', d.limitations], ['Review', d.review_note || 'Not reviewed'],
     ]),
     ...(media.length > 10 || observations.length > 20 ? [['Additional records', 'This appendix lists the first ten sources and twenty observations. The private approved scope preserves the remaining records.']] : []),

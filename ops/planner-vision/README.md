@@ -1,5 +1,7 @@
 # Operation evidence in the Deployment Planner
 
+OpenCV visual reference recognition, requested 14 December 2026: [behavior, provenance, runtime and verification](opencv.md). This adds local pattern matching alongside the separately attributed OpenAI interpretation; no schema migration is required.
+
 Updated: 2026-12-03. Implementation candidate; off by default. This document is not a deployment receipt.
 
 ## User journey

@@ -1,4 +1,5 @@
 import { HttpError } from '../../http.js';
+import { validateRecognition } from './recognition.js';
 
 const fail = field => { throw Object.assign(new HttpError(422, 'invalid_evidence'), { body: { field } }); };
 const text = (v, field, max = 2000, required = true) => {
@@ -23,10 +24,13 @@ export function validateMedia(d) {
 export function validateObservation(d, media) {
   if (!d || typeof d !== 'object' || !media) fail('media_ref');
   const kind = choice(d.type, 'type', ['visible_action', 'constraint', 'exception', 'cycle']);
-  const basis = choice(d.basis, 'basis', ['manual_observation', 'ai_interpretation']);
+  const basis = choice(d.basis, 'basis', ['manual_observation', 'ai_interpretation', 'computer_vision']);
   const status = choice(d.status, 'status', ['proposed', 'reviewed', 'rejected']);
   const start = number(d.start_s, 'start_s', 0, media.duration_s), end = number(d.end_s, 'end_s', start, media.duration_s);
   if (kind === 'cycle' && (basis !== 'manual_observation' || end <= start || d.complete_accepted_cycle !== true || !media.mime.startsWith('video/'))) fail('complete_accepted_cycle');
+  const recognition = basis === 'computer_vision' ? validateRecognition(d.recognition, media) : null;
+  if (recognition && (kind !== 'visible_action' || end !== start || start !== recognition.frame.time_s || d.complete_accepted_cycle === true || d.model !== `OpenCV.js ${recognition.version}`)) fail('recognition');
+  if (!recognition && d.recognition !== undefined) fail('recognition');
   return {
     media_ref: text(d.media_ref, 'media_ref', 100), task_ref: media.task_ref,
     title: text(d.title, 'title', 200), statement: text(d.statement, 'statement'), type: kind, basis, status,
@@ -35,6 +39,7 @@ export function validateObservation(d, media) {
     complete_accepted_cycle: kind === 'cycle',
     // AI suggestions cannot be relabelled as measured cycles. The original source and model remain visible on review.
     model: text(d.model, 'model', 100, false),
+    ...(recognition ? { recognition } : {}),
   };
 }
 
