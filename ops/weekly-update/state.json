@@ -2203,7 +2203,7 @@
       "editions": [
         "source:undated:anima-component-suppliers"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "private_payload": {
         "sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e",
         "channel": "Private local writer payload outside Git"
@@ -2215,7 +2215,30 @@
         "data_rows": 0,
         "existing_catalogue_unchanged": true
       },
-      "next": "After the reviewed plan is on main, verify native preconditions, write and reread 299 cells; export the static supplier snapshot and publish it. No hardware import or product additions."
+      "next": "Publish the static supplier projection from this readback; verify 23 profiles, sources and preserved hardware data. No production import.",
+      "write_receipt": {
+        "sheet": "Component Suppliers",
+        "range": "A2:M24",
+        "operations": 23,
+        "cells_written": 299,
+        "cells_already_written": 0,
+        "conflicts": 0,
+        "readback_differences": 0,
+        "blank_neighbour_values_checked": 26,
+        "header_values_checked": 13,
+        "table_name": "ComponentSuppliers",
+        "table_range": "A1:M24",
+        "main_commit": "f8b4c517ebf473fd448a214b03e531a36252d884",
+        "public_plan_sha256": "0d5a8bc8a2890d91ba5df97de8d1cb4784e419e3839151986bdd1aa9df310030",
+        "private_payload_sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e"
+      },
+      "independent_readback": {
+        "method": "Fresh native XLSX export converted with the repository reader",
+        "profiles": 23,
+        "columns": 13,
+        "cells_checked": 299,
+        "differences": 0
+      }
     }
   ]
 }

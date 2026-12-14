@@ -2128,6 +2128,7 @@ export function buildPages(registry = readRegistry()) {
   for (const r of model.otherRobots) { (next.other_robots[r.key] ??= []).includes(r.slug) || next.other_robots[r.key].push(r.slug); }
   // Software profiles and comparisons (30 Nov 2026): every address ever published stays answering.
   next.software = [...new Set([...(registry.software ?? []), ...softwarePaths()])];
+  if (registry.component_suppliers || model.cm.suppliers?.suppliers.length) next.component_suppliers = [...new Set([...(registry.component_suppliers ?? []), ...(model.cm.suppliers?.suppliers.length ? [SUPPLIERS_PAGE] : [])])];
   if (registry.dataset_providers || dataProviderPaths().length) next.dataset_providers = [...new Set([...(registry.dataset_providers ?? []), ...dataProviderPaths()])];
   // Wiki addresses (30 Nov 2026): append-only too; a withdrawn article keeps answering with a retired page.
   next.wiki = [...new Set([...(registry.wiki ?? []), ...wikiUrls(wiki)])];
@@ -2231,6 +2232,7 @@ export function buildPages(registry = readRegistry()) {
     }
   }
   for (const path of next.software) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'software profile'));
+  for (const path of next.component_suppliers ?? []) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'component supplier directory'));
   for (const path of next.wiki) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'wiki article'));
   for (const path of next.benchmarks) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, path.startsWith('/benchmarks/results/') ? redirectPage('/benchmarks/results/', 'the benchmark results') : gonePage(path, 'benchmark profile'));
   for (const path of next.safety) if (!files.has(`${path.slice(1)}index.html`)) add(`${path.slice(1)}index.html`, gonePage(path, 'safety page'));

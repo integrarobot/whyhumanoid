@@ -1,0 +1,741 @@
+{
+ "contract": "whyhumanoid/component-suppliers@1",
+ "exported_at": "2026-12-14T10:32:41.022Z",
+ "suppliers": [
+  {
+   "supplier_id": "csp_alterity",
+   "name": "Alterity",
+   "website": "https://alterity.energy/",
+   "offering_kind": "engineering_and_manufacturing",
+   "areas": [
+    "energy"
+   ],
+   "offering": "Designs and manufactures lithium battery packs for industrial applications, including mobile robots, AGVs and AMRs; its offering includes pack engineering, BMS electronics, firmware, testing and lifecycle support.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "The association profile names mobile robotics; its manufacturer site offers an industrial autonomous-robot battery case study.",
+   "limitations": "The reviewed pages do not identify a humanoid-specific battery model, robot installation or standard pack specification.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/alterity",
+     "title": "ÁNIMA: ALTERITY",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://alterity.energy/",
+     "title": "Alterity official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_bikone_dynamics",
+   "name": "Bikone Dynamics",
+   "website": "https://www.bikone.com/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "sensing"
+   ],
+   "offering": "Develops bearings and smart-bearing technology. ÁNIMA also describes torque sensors for electric-mobility applications; the public manufacturer site includes industrial smart bearings and OEM services.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; its reviewed public product catalogue is predominantly for cycling and mobility.",
+   "limitations": "No exact humanoid-joint bearing or torque-sensor model, specification or named installation was established.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/bikone-dynamics",
+     "title": "ÁNIMA: BIKONE DYNAMICS",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.bikone.com/",
+     "title": "Bikone Dynamics official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_bitron",
+   "name": "Bitron",
+   "website": "https://www.bitron.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "electronics",
+    "motion",
+    "thermal"
+   ],
+   "offering": "Designs and manufactures mechatronic components and electronic systems. Its automotive offering includes valves, switches and electronics, as described in the association profile.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA lists the Spanish operation as a component manufacturer; the reviewed corporate page describes industrial mechatronics.",
+   "limitations": "Automotive manufacturing capability does not establish a humanoid-ready component, robot supply contract or qualified integration.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/bitron-industrie-espana-sau",
+     "title": "ÁNIMA: BITRON",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.bitron.com/en",
+     "title": "Bitron official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_composites_martiartu",
+   "name": "Composites Martiartu",
+   "website": "https://www.compositesmartiartu.net/home/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "structures"
+   ],
+   "offering": "Manufactures thermoset composite parts to drawing using compression moulding, including carbon-fibre SMC, phenolic SMC and sheet moulding compound; also offers finishing, machining and prototyping.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the documented offering is custom composite-part production.",
+   "limitations": "These are manufactured parts to a customer specification, not qualified raw-material grades or a catalogue of humanoid structures.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/composites-martiartu",
+     "title": "ÁNIMA: COMPOSITES MARTIARTU",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.compositesmartiartu.net/home/",
+     "title": "Composites Martiartu official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_cooryc",
+   "name": "COORYC",
+   "website": "https://www.cooryc.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "manipulation",
+    "structures"
+   ],
+   "offering": "Designs and manufactures customised robotic grippers, suction tools and end effectors, with technical 3D printing and mechanical design. Its website presents a modular adaptive robotic gripper.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA describes adaptive end effectors for collaborative robotics; the manufacturer presents a gripper offering.",
+   "limitations": "No exact gripper version, tested performance or named humanoid installation is established by the reviewed pages.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/cooryc",
+     "title": "ÁNIMA: COORYC",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://cooryc.com/",
+     "title": "COORYC official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_fagor_automation",
+   "name": "Fagor Automation",
+   "website": "https://www.fagorautomation.com",
+   "offering_kind": "product_range",
+   "areas": [
+    "sensing",
+    "electronics"
+   ],
+   "offering": "Develops and manufactures machine-control and feedback systems, including encoders, CNC systems and digital readouts. Its manufacturer website presents Smart Encoder Systems.",
+   "named_products": [
+    "Smart Encoder Systems"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed ranges address machine tools and other industrial applications.",
+   "limitations": "A range listing does not select an encoder variant, interface, environmental rating or qualified humanoid integration.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/fagor-automation",
+     "title": "ÁNIMA: FAGOR AUTOMATION",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://fagorautomation.com/en/",
+     "title": "Fagor Automation official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_harting_iberia",
+   "name": "HARTING Iberia",
+   "website": "https://www.harting.com/es-ES",
+   "offering_kind": "product_range",
+   "areas": [
+    "connectivity",
+    "electronics"
+   ],
+   "offering": "Supplies industrial data, signal and power connectivity. The reviewed Spanish manufacturer page presents connector families, cable assemblies and Han MPC PCB connectors in a mobile-robot application announcement.",
+   "named_products": [
+    "Han MPC PCB"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA describes connectivity for the humanoid ecosystem; the reviewed product announcement concerns mobile robots.",
+   "limitations": "Mobile-robot relevance is not evidence of installation in a named humanoid. Confirm the exact connector and electrical and mechanical requirements.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/harting-iberia-s-a-u",
+     "title": "ÁNIMA: HARTING IBERIA",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.harting.com/es-ES",
+     "title": "HARTING Iberia official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_idneo",
+   "name": "Idneo",
+   "website": "https://www.idneo.com/",
+   "offering_kind": "engineering_and_manufacturing",
+   "areas": [
+    "electronics",
+    "structures"
+   ],
+   "offering": "Provides product innovation, design, engineering, validation, industrialisation and manufacturing for complex products through mobility, medical and industrial business units, as described by its ÁNIMA profile.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA classifies Idneo as a component manufacturer; this review establishes its stated engineering and manufacturing offer.",
+   "limitations": "No discrete humanoid component, model, datasheet or robot supply relationship was established.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/idneo-technologies-sau",
+     "title": "ÁNIMA: IDNEO",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.idneo.com/",
+     "title": "Idneo official company and business lines",
+     "locator": "What we do; Industrial Solutions; Contract Manufacturing",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_iothing",
+   "name": "IOThing",
+   "website": "https://www.iothing.es/",
+   "offering_kind": "engineering_and_manufacturing",
+   "areas": [
+    "electronics",
+    "sensing",
+    "connectivity"
+   ],
+   "offering": "Develops electronics, embedded systems and connected products. Its website lists customised sensors, a PLC NO CODE gateway and a smart pressure gauge alongside development and integration services.",
+   "named_products": [
+    "PLC NO CODE gateway"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "The association profile describes mobile-robotics experience and intended technical and commercial partnerships for humanoids.",
+   "limitations": "The stated humanoid partnership activity is an intention, not a confirmed distribution agreement, robot installation or compatible component specification.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/iothing",
+     "title": "ÁNIMA: IOTHING",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://iothing.es/",
+     "title": "IOThing official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_kistler",
+   "name": "Kistler",
+   "website": "https://www.kistler.com/ES/es/",
+   "offering_kind": "product_range",
+   "areas": [
+    "sensing"
+   ],
+   "offering": "Develops sensors and measurement systems for force, torque, pressure, acceleration and motion, with acquisition, analysis and production-monitoring systems for development, testing and industrial processes.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA describes potential uses in humanoid development, validation and production; these include external test and measurement equipment.",
+   "limitations": "Test equipment and potential applications do not establish an onboard sensor, exact product configuration or installation in a humanoid.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/kistler",
+     "title": "ÁNIMA: KISTLER",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.kistler.com/ES/es/",
+     "title": "Kistler official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_lemar",
+   "name": "LEMAR",
+   "website": "https://lemarleben.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "motion",
+    "structures"
+   ],
+   "offering": "Offers industrial machining, gear cutting and manufactured parts and assemblies, with engineering, assembly and industrialisation support across the product lifecycle.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed offer is custom metalworking and industrial manufacturing.",
+   "limitations": "No standard reducer, robot-joint SKU or qualified humanoid part is identified. Parts require a customer drawing, specification and validation.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/lemar",
+     "title": "ÁNIMA: LEMAR",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://lemarleben.com/",
+     "title": "LEMAR official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_linak",
+   "name": "LINAK",
+   "website": "https://www.linak.es/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "electronics"
+   ],
+   "offering": "Develops and manufactures electric linear actuators, lifting columns, control boxes and related controls for industrial, healthcare and other applications. TECHLINE is its industrial application range.",
+   "named_products": [
+    "TECHLINE"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed catalogue covers multiple industrial and non-robotic sectors.",
+   "limitations": "Do not treat all linear actuators as humanoid joint actuators. Load, stroke, speed, duty cycle, interfaces and system suitability require the exact variant.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/linak-actuadores-slu",
+     "title": "ÁNIMA: LINAK",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.linak.es/",
+     "title": "LINAK official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_maflow_spain_automotive",
+   "name": "Maflow Spain Automotive",
+   "website": "https://maflow.es/",
+   "offering_kind": "product_range",
+   "areas": [
+    "thermal"
+   ],
+   "offering": "Manufactures fluid-conveyance components including air-conditioning pipes, rubber hoses and fittings for automotive, commercial-vehicle and mobile-refrigeration applications; also offers tube forming and aluminium welding.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed offering is automotive and industrial fluid-conveyance hardware.",
+   "limitations": "No humanoid cooling circuit, compatible fluid, pressure specification or robot supply contract is established.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/maflow-spain-automotive-sl",
+     "title": "ÁNIMA: MAFLOW SPAIN AUTOMOTIVE",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://maflow.es/",
+     "title": "Maflow Spain Automotive official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_mausa_3d",
+   "name": "MAUSA 3D",
+   "website": "https://www.mausa3d.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "structures"
+   ],
+   "offering": "Manufactures technical parts through additive production in plastics and metals, machining and mould making; offers design, prototyping, finishing and production to customer requirements.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "The association profile names robotics among the sectors served by this custom-manufacturing offer.",
+   "limitations": "A manufacturing service is not a standard component SKU. Material, process, tolerances, inspection and robot qualification require a defined part.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/mausa-3d",
+     "title": "ÁNIMA: MAUSA 3D",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.mausa3d.com/",
+     "title": "MAUSA 3D official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_novanta",
+   "name": "Novanta",
+   "website": "https://novanta.com/robotics-automation/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "sensing",
+    "electronics"
+   ],
+   "offering": "Provides motion and robotic technologies including servo drives, motors, encoders and force/torque sensing. Its manufacturer site names Everest Safe and Denali Safe servo-drive ranges.",
+   "named_products": [
+    "Everest Safe",
+    "Denali Safe"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA identifies the Spanish robotics operation and humanoid applications; the manufacturer site presents a broader robotics and automation portfolio.",
+   "limitations": "A corporate portfolio does not establish the supplier or integration of any particular robot part. Safety claims must be checked for the exact drive and system.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/novanta-inc",
+     "title": "ÁNIMA: NOVANTA",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://novanta.com/robotics-automation/",
+     "title": "Novanta official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_pulsar_hri",
+   "name": "Pulsar HRI",
+   "website": "https://pulsarhri.com/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "electronics",
+    "sensing"
+   ],
+   "offering": "Develops torque motors and quasi-direct-drive actuators for dynamic robotic applications, with electromechanical design, integrated electronics, sensing, control and custom development services.",
+   "named_products": [
+    "P-series torque motors"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "Both its manufacturer site and ÁNIMA profile target mobile and humanoid robotics. The profile also identifies research demonstrators.",
+   "limitations": "Product and development claims are manufacturer statements. No independent actuator test, confirmed order availability or named humanoid customer is established here.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/pulsar-hri",
+     "title": "ÁNIMA: PULSAR HRI",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://pulsarhri.com/",
+     "title": "Pulsar HRI official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_rpk_group",
+   "name": "RPK Group",
+   "website": "https://rpk-global.com/",
+   "offering_kind": "custom_manufacturing",
+   "areas": [
+    "structures",
+    "connectivity"
+   ],
+   "offering": "Designs and manufactures precision springs, formed-wire and stamped or bent metal parts, canted coil springs, busbars and electrical contact components, with co-engineering and testing services.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "ÁNIMA describes robotics, including humanoids, among the company’s application areas.",
+   "limitations": "The application scope does not identify a particular humanoid part or customer. Geometry, material, spring behaviour and supply terms require the configured part.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/rpk-group",
+     "title": "ÁNIMA: RPK GROUP",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://rpk-global.com/",
+     "title": "RPK Group official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_schaeffler",
+   "name": "Schaeffler",
+   "website": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion"
+   ],
+   "offering": "Develops motion components for humanoid robotics. Existing catalogue records cover its planetary-gear actuator platform and its announced formed strain-wave gearbox family.",
+   "named_products": [],
+   "component_ids": [
+    "CMP-ACT-006",
+    "CMP-RED-006"
+   ],
+   "humanoid_scope": "Its manufacturer humanoid page and existing sourced product records explicitly address humanoid motion technology.",
+   "limitations": "Preserve each product’s published evidence limits and availability. An announced family or manufacturing plan does not establish delivered production or installation.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/schaeffler-iberia-slu",
+     "title": "ÁNIMA: SCHAEFFLER",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.schaeffler.com/en/technology-innovation/technology/humanoid-robots/",
+     "title": "Schaeffler official capabilities",
+     "locator": "System and Component supplier; integrated motion portfolio",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_schunk_intec",
+   "name": "SCHUNK Intec",
+   "website": "https://schunk.com/es/es",
+   "offering_kind": "product_range",
+   "areas": [
+    "manipulation",
+    "sensing"
+   ],
+   "offering": "Provides gripping technology, robot accessories and automation components. The SCHUNK SVH five-finger servo-electric hand is already represented by a sourced technical passport in this catalogue.",
+   "named_products": [],
+   "component_ids": [
+    "CMP-HND-007"
+   ],
+   "humanoid_scope": "ÁNIMA describes gripping and manipulation technologies as enabling capabilities for humanoid robots.",
+   "limitations": "General application relevance does not establish installation in a named humanoid. Use the existing product passport for the specific hand’s evidence and limitations.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/schunk-intec-s-l-u",
+     "title": "ÁNIMA: SCHUNK INTEC",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://schunk.com/es/es",
+     "title": "SCHUNK Intec official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_smc",
+   "name": "SMC",
+   "website": "https://www.smc.eu/es-es",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "manipulation",
+    "thermal",
+    "sensing"
+   ],
+   "offering": "Provides pneumatic and electric actuators, grippers, vacuum equipment, valves, fluid-control products, sensors and industrial temperature-control systems.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed catalogue serves broad industrial automation applications.",
+   "limitations": "A broad automation portfolio is not a qualified humanoid bill of materials. Pneumatic products require external air infrastructure and application-specific selection.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/smc",
+     "title": "ÁNIMA: SMC",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.smc.eu/es-es",
+     "title": "SMC official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_synapticon",
+   "name": "Synapticon",
+   "website": "https://synapticon.com/",
+   "offering_kind": "product_range",
+   "areas": [
+    "motion",
+    "electronics"
+   ],
+   "offering": "Develops integrated motion-control hardware and software, including SOMANET servo drives and ACTILINK robotic actuators. ACTILINK-JDX is presented for humanoid robots.",
+   "named_products": [
+    "SOMANET",
+    "ACTILINK-JDX"
+   ],
+   "component_ids": [],
+   "humanoid_scope": "The manufacturer explicitly targets humanoids with ACTILINK-JDX; ÁNIMA also describes its actuator and safety-platform offerings.",
+   "limitations": "A product offering does not establish current stock, independent performance, safety of a complete robot or a supply contract with a named customer.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/synapticon",
+     "title": "ÁNIMA: SYNAPTICON",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://www.synapticon.com/",
+     "title": "Synapticon official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_thinex_rotimpres",
+   "name": "Thinex Rotimpres",
+   "website": "https://thinex.tech/",
+   "offering_kind": "engineering_and_manufacturing",
+   "areas": [
+    "sensing",
+    "electronics",
+    "connectivity"
+   ],
+   "offering": "Develops and prints flexible electronic components including touch and other sensors, conductive circuits, NFC/RFID antennas and thin heating elements, with development and manufacturing services.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "The association profile names robotics among its application sectors; the manufacturer describes printed sensing and interactive surfaces.",
+   "limitations": "Printed sensing capability does not establish a calibrated robotic skin, taxel specification, force measurement or integration in a named humanoid.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/thinex-rotimpres",
+     "title": "ÁNIMA: THINEX ROTIMPRES",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://thinex.tech/",
+     "title": "Thinex Rotimpres official product and capability overview",
+     "locator": "Product ranges and company capabilities",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  },
+  {
+   "supplier_id": "csp_umec",
+   "name": "UMEC",
+   "website": "https://umecindustry.com/",
+   "offering_kind": "engineering_and_manufacturing",
+   "areas": [
+    "structures",
+    "motion"
+   ],
+   "offering": "Provides engineering, industrialisation, precision machining, tooling and the manufacture and assembly of high-precision parts and assemblies, as described in its ÁNIMA profile.",
+   "named_products": [],
+   "component_ids": [],
+   "humanoid_scope": "The association profile names robotics and automation and describes an intention to expand its advanced-robotics presence.",
+   "limitations": "No discrete humanoid component, SKU, datasheet or confirmed robot customer is established. Custom manufacture requires the drawing and application requirements.",
+   "sources": [
+    {
+     "url": "https://anima-humanoides.es/asociados/umec-sl",
+     "title": "ÁNIMA: UMEC",
+     "locator": "Component manufacturer profile and company description",
+     "kind": "association_profile"
+    },
+    {
+     "url": "https://umecindustry.com/",
+     "title": "UMEC official capabilities",
+     "locator": "Machining; Tooling; Robotics",
+     "kind": "manufacturer_webpage"
+    }
+   ],
+   "reviewed_at": "2026-12-14",
+   "status": "published"
+  }
+ ]
+}
