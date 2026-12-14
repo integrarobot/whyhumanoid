@@ -2531,6 +2531,23 @@
       "publication": {
         "status": "six public records prepared; Primus P1 public import deferred"
       }
+    },
+    {
+      "plan_id": "WP-20261214-anima-component-products",
+      "plan": "ops/weekly-update/plans/WP-20261214-anima-component-products.json",
+      "editions": [
+        "source:undated:anima-component-products"
+      ],
+      "status": "awaiting_write",
+      "public_plan_sha256": "0850bf7a6ab58c37ce9bd2ca9b12318ba5e8dec231e2977e48d018820326b3b5",
+      "scope": "28 product additions, three passport enrichments and supplier product links/research gaps; per-ID publication/import only",
+      "preparation": {
+        "status": "verified",
+        "list": "Components A:AS",
+        "slots": 28,
+        "table_range": "A1:AS156",
+        "trailing_block_metadata_differences": 0
+      }
     }
   ]
 }

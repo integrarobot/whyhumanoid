@@ -63,6 +63,17 @@ const actuator = (over = {}) => ({
   ...over,
 });
 
+test('industrial parts have separate classes and cannot impersonate force sensors, materials or controllers', () => {
+  for (const [component_class, prefix] of Object.entries({ connector: 'CON', strain_sensor: 'STR', temperature_sensor: 'TMP', heater: 'HTR', industrial_gateway: 'GWY', fluid_component: 'FLD' })) {
+    const r = actuator({ component_id: `CMP-${prefix}-001`, component_class, technical_specifications: 'dimensions | 10 | mm | Example configuration | https://maker.example.com/datasheet.pdf | p. 1 | 2026-11-26' });
+    assert.deepEqual(componentProblems([r]), []);
+    assert.equal(W.familyOf(r), component_class);
+    assert.deepEqual(W.FAMILIES[component_class].metrics, [], 'custom designs have no implicit performance comparison');
+    assert.match(componentProblems([{ ...r, force_range: '10 N' }]).join(' '), /force_range/, 'touch-only fields cannot be borrowed by another sensor');
+    assert.match(componentProblems([{ ...r, component_id: 'CMP-MAT-999' }]).join(' '), /prefix does not match/);
+  }
+});
+
 test('family extension: class vocabulary, ID prefix, specification lines, sources, scopes, dates and touch-only columns', () => {
   assert.deepEqual(componentProblems([actuator()]), []);
   const { specs } = parseSpecs(actuator().technical_specifications);
