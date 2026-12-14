@@ -318,6 +318,16 @@ test('Investment: the appended thesis columns are accepted and never stored; the
   assert.throws(() => normalizeTab(stocks, drift), /header drift/);
 });
 
+test('an explicit primary-manufacturer webpage review is a source review, never independent testing', () => {
+  const status = 'Primary manufacturer webpage reviewed; manufacturer claims, not independently tested';
+  const row = { review_status: status };
+  assert.equal(W.reviewState(row), 'checked');
+  assert.match(W.reviewBadge(row), /ev-checked/);
+  assert.ok(W.reviewBadge(row).includes(status), 'the scope and independent-testing limit remain visible');
+  assert.equal(W.reviewState({ review_status: 'Primary manufacturer webpage not reviewed' }), 'unknown');
+  assert.equal(W.reviewState({ review_status: 'Manufacturer says its product was reviewed' }), 'unknown');
+});
+
 test('public pages: a public summary at every product address, the full passport offered, makers link back', () => {
   const c = read('data/components/coverage.json');
   const pub = new Set(read('data/preview/hardware.json').rows.map((r) => r.component_id).concat(read('data/preview/component-software.json').rows.map((r) => r.component_id)));

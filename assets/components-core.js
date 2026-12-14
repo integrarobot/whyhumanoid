@@ -359,8 +359,9 @@
   // Review state as recorded: imported and still pending, checked for a stated scope only (the rest pending), or checked.
   var reviewState = function (r) {
     var s = String(r.review_status || '');
-    if (/checked/i.test(s) && /pending/i.test(s)) return 'partial';
-    if (/checked/i.test(s)) return 'checked';
+    var sourcesChecked = /checked/i.test(s) || /^Primary manufacturer webpage reviewed(?:;|$)/i.test(s);
+    if (sourcesChecked && /pending/i.test(s)) return 'partial';
+    if (sourcesChecked) return 'checked';
     if (/pending/i.test(s)) return 'pending';
     return 'unknown';
   };
