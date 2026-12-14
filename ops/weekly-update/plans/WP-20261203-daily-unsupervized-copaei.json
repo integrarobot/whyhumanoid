@@ -1,10 +1,10 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
   "plan_id": "WP-20261203-daily-unsupervized-copaei",
-  "created_at": "2026-12-11T17:11:43.727199Z",
+  "created_at": "2026-12-14T07:30:54.264477Z",
   "created_by": "Codex",
   "basis": {
-    "workbook_modified_time": "2026-12-11T17:06:21.054Z"
+    "workbook_modified_time": "2026-12-14T07:46:57.879Z"
   },
   "editions": [
     {
@@ -23,7 +23,7 @@
       "order": 1,
       "title": "A closer look at Unsupervized’s CoPAEI humanoid",
       "link": "https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/",
-      "new_information": "Register a single CoPAEI platform and reuse its maker identity for the company profile. The manufacturer assigns 180 cm specifically to prototype 0.1; the later video and Founding Cohort do not establish delivered models, customers or independent performance. The website records intended actuator-level data and labels plots as samples.",
+      "new_information": "Register the CoPAEI platform from its dated historical announcement and current manufacturer documentation. The current undated home page advertises a Developer Edition for pre-order, stating 180 cm, grippers, stereo vision and 20+ actuator signals. Keep prototype 0.1 distinct, manufacturer demo claims separate from planned customer/cloud workflows, and deliveries/availability unconfirmed. Current-page observations do not rewrite the December 3 newsletter.",
       "entity": {
         "exists": false,
         "where": "No matching manufacturer or model in the native export or live catalogue search."
@@ -76,28 +76,28 @@
           "proposed": "https://unsupervized.com/"
         },
         {
-          "column": "G",
-          "header": "Country",
-          "expected_previous": "",
-          "proposed": "USA"
-        },
-        {
           "column": "N",
           "header": "Release",
           "expected_previous": "",
-          "proposed": "Platform and Founding Cohort announced on 2026-10-02; manufacturer footage followed on 2026-12-02."
+          "proposed": "Platform and Founding Cohort announced on 2026-10-02. Developer Edition pre-orders advertised on the undated home page reviewed 2026-12-14; first announcement and delivery dates unconfirmed."
+        },
+        {
+          "column": "O",
+          "header": "Height (cm)",
+          "expected_previous": "",
+          "proposed": "180"
         },
         {
           "column": "U",
           "header": "Software",
           "expected_previous": "",
-          "proposed": "Unsupervized says actuator signals feed its simulator for robot training. The reviewed material does not identify a released simulator or a downloadable dataset."
+          "proposed": "Manufacturer describes a simulator learned from actuator recordings and claims a small sim-to-real pick-and-place example. No released simulator or downloadable dataset is established; the broader customer/cloud training workflow is advertised as the intended direction."
         },
         {
           "column": "X",
           "header": "Model checked",
           "expected_previous": "",
-          "proposed": "CoPAEI is the platform. Unsupervized describes its first full-scale prototype, CoPAEI 0.1, as 180 cm tall, with a fully 3D-printed structure. No height is assigned to later hardware."
+          "proposed": "CoPAEI platform. The dated announcement describes 180 cm prototype 0.1. The current home page separately advertises a 180 cm Developer Edition with grippers and stereo vision; dimensions are manufacturer-stated, not independently measured."
         },
         {
           "column": "Y",
@@ -109,31 +109,31 @@
           "column": "AA",
           "header": "Sensors / compute",
           "expected_previous": "",
-          "proposed": "The manufacturer describes recording actuator position, velocity, motor current, torque, temperature and vibration. Values displayed on the company site are sample data."
+          "proposed": "Developer Edition: stereo vision and 20+ actuator signals advertised. Named examples are position, velocity, motor current, torque, temperature and vibration. Illustrated readings are explicitly sample data."
         },
         {
           "column": "AC",
           "header": "Price / availability",
           "expected_previous": "",
-          "proposed": "Early access through the Founding Cohort, announced for up to ten institutions with two robots planned for each. Customer selection, deliveries and commercial operating history are unconfirmed."
+          "proposed": "Developer Edition pre-orders advertised; price, supplied configuration and delivery schedule unconfirmed. The October 2026 Founding Cohort offered up to ten institutions two robots each; selection, deliveries and operation remain unconfirmed."
         },
         {
           "column": "AD",
           "header": "Autonomy / supervision",
           "expected_previous": "",
-          "proposed": "Manufacturer material describes research and planned training workflows. Required supervision and independent task performance are unconfirmed."
+          "proposed": "Small sim-to-real pick-and-place is a manufacturer claim. Broader skill-learning/customer workflows, required supervision and independent task reliability are unconfirmed."
         },
         {
           "column": "AE",
           "header": "Buyer checks",
           "expected_previous": "",
-          "proposed": "Confirm which hardware version the programme supplies and request measured specifications for that version. The 180 cm dimension refers to CoPAEI 0.1; website sample data do not establish physical performance."
+          "proposed": "Confirm supplied hardware, measured specifications, software access and cloud-service availability. Keep prototype 0.1 and Developer Edition distinct; sample readings and illustrated future workflows are not deployment evidence."
         },
         {
           "column": "AF",
           "header": "Sources / checked",
           "expected_previous": "",
-          "proposed": "2026-12-11 | Manufacturer announcement dated 2026-10-02: CoPAEI 0.1, modular architecture and Founding Cohort | https://unsupervized.com/blog/introducing-copaei\n2026-12-11 | Manufacturer site: joint-level recordings for simulation and training; displayed readings are sample data | https://unsupervized.com/\n2026-12-11 | Why Humanoid? Daily coverage dated 2026-12-03: later manufacturer footage and context | https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/"
+          "proposed": "2026-12-14 | Manufacturer: prototype 0.1 and historical Founding Cohort, 2026-10-02 | https://unsupervized.com/blog/introducing-copaei\n2026-12-14 | Undated current manufacturer page: Developer Edition, sample readings, research claim and planned training workflow | https://unsupervized.com/\n2026-12-14 | Historical Daily coverage, 2026-12-03; current catalogue observations remain separate | https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/"
         }
       ],
       "sources": [
@@ -141,20 +141,20 @@
           "url": "https://unsupervized.com/blog/introducing-copaei",
           "publisher": "Unsupervized",
           "published": "2026-10-02",
-          "reviewed": "2026-12-11"
+          "reviewed": "2026-12-14"
         },
         {
           "url": "https://unsupervized.com/",
           "publisher": "Unsupervized",
           "published": null,
           "publication_date_status": "not_stated",
-          "reviewed": "2026-12-11"
+          "reviewed": "2026-12-14"
         },
         {
           "url": "https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/",
           "publisher": "Why Humanoid? Daily",
           "published": "2026-12-03",
-          "reviewed": "2026-12-11"
+          "reviewed": "2026-12-14"
         }
       ]
     }

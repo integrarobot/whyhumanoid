@@ -1,0 +1,1399 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261203-historical-catalogue-catchup",
+  "created_at": "2026-12-14T07:48:34.079115Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T07:46:57.879Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:swapbot-wild",
+      "url": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/",
+      "title": "SwapBot-Wild",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:undated:insync",
+      "url": "https://insync-robotics.github.io/",
+      "title": "InSync",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:2026-09-30:workspace-models",
+      "url": "https://arxiv.org/abs/2609.20820v3",
+      "title": "Workspace Models",
+      "published": "2026-09-30",
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:sole-stable-footholds",
+      "url": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step",
+      "title": "SOLE",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:undated:unitree-robotskills",
+      "url": "https://github.com/unitreerobotics/unitree_robotskills",
+      "title": "Unitree RobotSkills",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:undated:viscous-rov",
+      "url": "https://viscousrobotics.com/",
+      "title": "Viscous ROV",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:undated:robocook-xianchao-ark",
+      "url": "https://flygood.top/zh/products/robocook/",
+      "title": "RoboCook / Xianchao Ark (XiangLu)",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:undated:rhosie-rhem-labs",
+      "url": "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot",
+      "title": "Rhosie (Rhem Labs)",
+      "published": null,
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-14"
+    },
+    {
+      "edition_id": "source:2026-12-02:changhong-honghu-home",
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+      "title": "Changhong home-oriented Honghu",
+      "published": "2026-12-02",
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-01:nvidia-gr00t-2-contexts",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+      "title": "NVIDIA Isaac GR00T 2 partner contexts",
+      "published": "2026-12-01",
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-30:motion1-dester",
+      "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+      "title": "Motion1: AGIBOT G2 at deSter",
+      "published": "2026-11-30",
+      "section": "Verified catalogue intake (independent of email distribution)",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "swapbot-wild",
+      "edition_id": "source:undated:swapbot-wild",
+      "order": 1,
+      "title": "SwapBot-Wild",
+      "link": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/",
+      "new_information": "Research on human-held sensorised tools transferred to robot arms using Tactile-as-Action. The current project describes four tasks; 20.4 hours and 7,000 demonstrations concern human collection, not robot operating time. Research examples are not customer deployments.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "insync",
+      "edition_id": "source:undated:insync",
+      "order": 1,
+      "title": "InSync",
+      "link": "https://insync-robotics.github.io/",
+      "new_information": "Research method that trains a high-level planner with a world-state verifier while keeping the low-level policy fixed. The verifier is used during training. Physical demonstrations and the RoboLab120 Vague benchmark are separate evidence; no general zero-training or production reliability claim.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-003",
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "workspace-models",
+      "edition_id": "source:2026-09-30:workspace-models",
+      "order": 1,
+      "title": "Workspace Models",
+      "link": "https://arxiv.org/abs/2609.20820v3",
+      "new_information": "Research paper on workspace memory: training uses vision-language guidance to distil salient information into memory tokens; the reactive policy does not run that VLM loop during inference. September 2026 paper, covered by MIT in December; no customer deployment inferred.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-005",
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "sole-stable-footholds",
+      "edition_id": "source:undated:sole-stable-footholds",
+      "order": 1,
+      "title": "SOLE",
+      "link": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step",
+      "new_information": "General Robotics/NUS research on stable humanoid footholds, using simulation labels and perception with memory. Limited physical G1 demonstrations are separate from training comparisons; neither demonstrates general safety certification nor customer operations.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-007",
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "unitree-robotskills",
+      "edition_id": "source:undated:unitree-robotskills",
+      "order": 1,
+      "title": "Unitree RobotSkills",
+      "link": "https://github.com/unitreerobotics/unitree_robotskills",
+      "new_information": "Official agent skill library for Unitree robots. README reviewed 14 December lists 18 skills/15 task types; six R1-D household skills await end-to-end hardware validation. Edited demonstrations are not measured reliability.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-009",
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "viscous-rov",
+      "edition_id": "source:undated:viscous-rov",
+      "order": 1,
+      "title": "Viscous ROV",
+      "link": "https://viscousrobotics.com/",
+      "new_information": "In-development two-arm underwater work vehicle, surface-piloted through leader arms. Recorded work is intended for future learning. Draft specifications, renders and concept applications do not establish commercial deployments or validated autonomous performance.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "robocook-xianchao-ark",
+      "edition_id": "source:undated:robocook-xianchao-ark",
+      "order": 1,
+      "title": "RoboCook / Xianchao Ark (XiangLu)",
+      "link": "https://flygood.top/zh/products/robocook/",
+      "new_information": "Integrated mobile kitchen concept from XiangLu (also catalogued as OakDeer), combining prepared-ingredient storage, cooking, serving and cleaning. WRC presentation in August 2026, not a new December launch. Meishanshi hotel installations do not establish deployments of this product.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "rhosie-rhem-labs",
+      "edition_id": "source:undated:rhosie-rhem-labs",
+      "order": 1,
+      "title": "Rhosie (Rhem Labs)",
+      "link": "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot",
+      "new_information": "Care-robot beta proposal seeking applicants. Co-design and deliveries are proposed for 2027; founder offers are not evidence of shipped products, household operation or clinical performance. Autonomy remains a provider claim; a humanoid body form is not established by this source.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "changhong-honghu-home",
+      "edition_id": "source:2026-12-02:changhong-honghu-home",
+      "order": 1,
+      "title": "Changhong home-oriented Honghu",
+      "link": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+      "new_information": "Register the home-oriented concept separately from Chengdu Honghu II industrial platform. Report quotes Changhong; dimensions are company claims, no delivery or measured operation established.",
+      "entity": {
+        "exists": false,
+        "where": "Absent from the complete native master and current published identities."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "nvidia-gr00t-2-contexts",
+      "edition_id": "source:2026-12-01:nvidia-gr00t-2-contexts",
+      "order": 1,
+      "title": "NVIDIA Isaac GR00T 2 partner contexts",
+      "link": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+      "new_information": "Joint future-video/action robot model. NVIDIA names Nexuni laundry testing, Foxconn server-manufacturing work and Siemens industrial evaluation. These are source-qualified exploration contexts, not three verified operating deployments. Project code/weights availability requires a separate release check.",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue identity; update only the source-qualified new facts."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-015",
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "motion1-dester-direct-source",
+      "edition_id": "source:2026-11-30:motion1-dester",
+      "order": 1,
+      "title": "Motion1/deSter direct evidence source",
+      "link": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+      "new_information": "Replace the generic company feed with the exact source post, its confirmed publication date and this review date. Source describes arrival to begin training, not routine autonomous production, exact arrival date or a measured factory result.",
+      "entity": {
+        "exists": true,
+        "where": "Existing evidence and case retained; source provenance only."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-017"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "swapbot-wild",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 106,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "SwapBot-Wild"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "SwapBot-Wild"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Research on human-held sensorised tools transferred to robot arms using Tactile-as-Action. The current project describes four tasks; 20.4 hours and 7,000 demonstrations concern human collection, not robot operating time. Research examples are not customer deployments."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/",
+          "publisher": "SwapBot-Wild",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "swapbot-wild",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 199,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_5e013fa053443f1c"
+        },
+        "unique": [
+          {
+            "column": "K",
+            "header": "CATALOGUE_URL",
+            "value": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_5e013fa053443f1c"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "SwapBot-Wild"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\", \"data-collection\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Research on human-held sensorised tools transferred to robot arms using Tactile-as-Action. The current project describes four tasks; 20.4 hours and 7,000 demonstrations concern human collection, not robot operating time. Research examples are not customer deployments.\", \"reason\": \"Research method or paper; no released production system, benchmark result or deployment inferred.\", \"canonical\": true, \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://personalrobotics.cs.washington.edu/SwapBot-Wild/",
+          "publisher": "SwapBot-Wild",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "insync",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 107,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "InSync"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://insync-robotics.github.io/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "InSync"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://insync-robotics.github.io/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Research method that trains a high-level planner with a world-state verifier while keeping the low-level policy fixed. The verifier is used during training. Physical demonstrations and the RoboLab120 Vague benchmark are separate evidence; no general zero-training or production reliability claim."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://insync-robotics.github.io/",
+          "publisher": "InSync",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "insync",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 200,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_1602c5c245eb765c"
+        },
+        "unique": [
+          {
+            "column": "K",
+            "header": "CATALOGUE_URL",
+            "value": "https://insync-robotics.github.io/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_1602c5c245eb765c"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "InSync"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://insync-robotics.github.io/"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Research method that trains a high-level planner with a world-state verifier while keeping the low-level policy fixed. The verifier is used during training. Physical demonstrations and the RoboLab120 Vague benchmark are separate evidence; no general zero-training or production reliability claim.\", \"reason\": \"Research method or paper; no released production system, benchmark result or deployment inferred.\", \"canonical\": true, \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://insync-robotics.github.io/",
+          "publisher": "InSync",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "workspace-models",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 108,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Workspace Models"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://arxiv.org/abs/2609.20820v3"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Workspace Models"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2609.20820v3"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Research paper on workspace memory: training uses vision-language guidance to distil salient information into memory tokens; the reactive policy does not run that VLM loop during inference. September 2026 paper, covered by MIT in December; no customer deployment inferred."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2609.20820v3",
+          "publisher": "Workspace Models",
+          "published": "2026-09-30",
+          "reviewed": "2026-12-14"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "workspace-models",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 201,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_04f457f48a2b2115"
+        },
+        "unique": [
+          {
+            "column": "K",
+            "header": "CATALOGUE_URL",
+            "value": "https://arxiv.org/abs/2609.20820v3"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_04f457f48a2b2115"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Workspace Models"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2609.20820v3"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-paper"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Research paper on workspace memory: training uses vision-language guidance to distil salient information into memory tokens; the reactive policy does not run that VLM loop during inference. September 2026 paper, covered by MIT in December; no customer deployment inferred.\", \"reason\": \"Research method or paper; no released production system, benchmark result or deployment inferred.\", \"canonical\": true, \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2609.20820v3",
+          "publisher": "Workspace Models",
+          "published": "2026-09-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "sole-stable-footholds",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 109,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "SOLE"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "SOLE"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "General Robotics/NUS research on stable humanoid footholds, using simulation labels and perception with memory. Limited physical G1 demonstrations are separate from training comparisons; neither demonstrates general safety certification nor customer operations."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step",
+          "publisher": "SOLE",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": null
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "sole-stable-footholds",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 202,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_3bbac92116107a38"
+        },
+        "unique": [
+          {
+            "column": "K",
+            "header": "CATALOGUE_URL",
+            "value": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_3bbac92116107a38"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "SOLE"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"motion-control\", \"robot-learning\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "research-project"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"General Robotics/NUS research on stable humanoid footholds, using simulation labels and perception with memory. Limited physical G1 demonstrations are separate from training comparisons; neither demonstrates general safety certification nor customer operations.\", \"reason\": \"Research method or paper; no released production system, benchmark result or deployment inferred.\", \"canonical\": true, \"access_tags\": []}"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.generalrobotics.company/post/sole-searching-teaching-a-humanoid-where-its-safe-to-step",
+          "publisher": "SOLE",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "unitree-robotskills",
+      "kind": "fill_list_slot",
+      "sheet": "Software",
+      "row": 154,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "Unitree RobotSkills"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://github.com/unitreerobotics/unitree_robotskills"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "SOFTWARE",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/unitreerobotics/unitree_robotskills"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Official agent skill library for Unitree robots. README reviewed 14 December lists 18 skills/15 task types; six R1-D household skills await end-to-end hardware validation. Edited demonstrations are not measured reliability."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills",
+          "publisher": "Unitree RobotSkills",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ],
+      "group_expected": "Software for Unitree"
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "unitree-robotskills",
+      "kind": "append_row",
+      "sheet": "Software",
+      "row": 203,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_726d307bacf7ad23"
+        },
+        "unique": [
+          {
+            "column": "K",
+            "header": "CATALOGUE_URL",
+            "value": "https://github.com/unitreerobotics/unitree_robotskills"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "expected_previous": "",
+          "proposed": "swe_726d307bacf7ad23"
+        },
+        {
+          "column": "I",
+          "header": "CATALOGUE_LIST",
+          "expected_previous": "",
+          "proposed": "software"
+        },
+        {
+          "column": "J",
+          "header": "CATALOGUE_NAME",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "K",
+          "header": "CATALOGUE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/unitreerobotics/unitree_robotskills"
+        },
+        {
+          "column": "L",
+          "header": "TASK_IDS",
+          "expected_previous": "",
+          "proposed": "[\"development\", \"motion-control\"]"
+        },
+        {
+          "column": "M",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "framework"
+        },
+        {
+          "column": "N",
+          "header": "CLASSIFICATION_BASIS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"kind\": \"catalogue-description\", \"excerpt\": \"Official agent skill library for Unitree robots.\", \"reason\": \"Skill code and agent integration framework.\", \"canonical\": true, \"access_tags\": [\"source-code\"], \"profile_resource_type\": \"Robot skill framework\", \"profile_filter_type\": \"framework\", \"profile_task_ids\": [\"development\", \"motion-control\"], \"profile_classification_source_ids\": [\"readme\"], \"profile_scope_relationship\": \"versioned-profile-of-catalogue-resource\"}"
+        },
+        {
+          "column": "O",
+          "header": "PROFILE_ID",
+          "expected_previous": "",
+          "proposed": "unitree-robotskills"
+        },
+        {
+          "column": "P",
+          "header": "PROFILE_NAME",
+          "expected_previous": "",
+          "proposed": "Unitree RobotSkills"
+        },
+        {
+          "column": "Q",
+          "header": "PROVIDER",
+          "expected_previous": "",
+          "proposed": "Unitree Robotics"
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "README at 8385ad7a61231e981c3d51e15f08530927affc29 (2026-12-12); reviewed 2026-12-14."
+        },
+        {
+          "column": "S",
+          "header": "SUMMARY",
+          "expected_previous": "",
+          "proposed": "Agent skills and code tools for supported Unitree robots."
+        },
+        {
+          "column": "T",
+          "header": "FACTS_JSON",
+          "expected_previous": "",
+          "proposed": "{\"purpose\": [{\"text\": \"Connect agent reasoning to robot skill tools.\", \"kind\": \"documented\", \"source_ids\": [\"readme\"]}], \"best_for\": [{\"text\": \"Hands-on skill development and controlled research.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"readme\"]}], \"requirements\": [{\"text\": \"Supported hardware, agent harness and skill-specific dependencies; review each skill.\", \"kind\": \"documented\", \"source_ids\": [\"readme\"]}], \"availability\": [{\"text\": \"Public repository; the historical 11 December version had 10 skills/8 task types.\", \"kind\": \"documented\", \"source_ids\": [\"readme\"]}], \"license\": [{\"text\": \"Apache-2.0 for repository code; bundled third parties retain their own licences.\", \"kind\": \"documented\", \"source_ids\": [\"readme\"]}], \"evidence\": [{\"text\": \"Provider demonstrations; G1-D, R1-D and R1-7a are documented embodiments.\", \"kind\": \"research-demo\", \"source_ids\": [\"readme\"]}], \"limitations\": [{\"text\": \"Videos are accelerated and reasoning/network waits trimmed. Six R1-D household skills lack end-to-end hardware validation; no production reliability established.\", \"kind\": \"documented\", \"source_ids\": [\"readme\"]}]}"
+        },
+        {
+          "column": "U",
+          "header": "ROBOT_RELATIONS_JSON",
+          "expected_previous": "",
+          "proposed": "[]"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES_JSON",
+          "expected_previous": "",
+          "proposed": "[{\"id\": \"readme\", \"url\": \"https://github.com/unitreerobotics/unitree_robotskills/tree/8385ad7a61231e981c3d51e15f08530927affc29\", \"title\": \"Unitree RobotSkills README and licence\", \"accessed\": \"2026-12-14\", \"locator\": \"Highlights, skills validation note, demonstration editing note and licence\"}]"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/unitreerobotics/unitree_robotskills",
+          "publisher": "Unitree RobotSkills",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "viscous-rov",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 99,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Viscous ROV"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://viscousrobotics.com/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Viscous ROV"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://viscousrobotics.com/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "In-development two-arm underwater work vehicle, surface-piloted through leader arms. Recorded work is intended for future learning. Draft specifications, renders and concept applications do not establish commercial deployments or validated autonomous performance."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://viscousrobotics.com/",
+          "publisher": "Viscous ROV",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "robocook-xianchao-ark",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 100,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboCook / Xianchao Ark (XiangLu)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://flygood.top/zh/products/robocook/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "RoboCook / Xianchao Ark (XiangLu)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://flygood.top/zh/products/robocook/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Integrated mobile kitchen concept from XiangLu (also catalogued as OakDeer), combining prepared-ingredient storage, cooking, serving and cleaning. WRC presentation in August 2026, not a new December launch. Meishanshi hotel installations do not establish deployments of this product."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://flygood.top/zh/products/robocook/",
+          "publisher": "RoboCook / Xianchao Ark (XiangLu)",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "rhosie-rhem-labs",
+      "kind": "fill_list_slot",
+      "sheet": "Other Robots",
+      "row": 101,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Rhosie (Rhem Labs)"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "Rhosie (Rhem Labs)"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Care-robot beta proposal seeking applicants. Co-design and deliveries are proposed for 2027; founder offers are not evidence of shipped products, household operation or clinical performance. Autonomy remains a provider claim; a humanoid body form is not established by this source."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ycombinator.com/launches/Xi2-meet-rhosie-the-fully-autonomous-care-robot",
+          "publisher": "Rhosie (Rhem Labs)",
+          "published": null,
+          "reviewed": "2026-12-14",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "changhong-honghu-home",
+      "kind": "append_row",
+      "sheet": "Humanoids",
+      "row": 265,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Honghu (home concept)"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Lab",
+          "expected_previous": "",
+          "proposed": "Changhong"
+        },
+        {
+          "column": "B",
+          "header": "Robot",
+          "expected_previous": "",
+          "proposed": "Honghu (home concept)"
+        },
+        {
+          "column": "C",
+          "header": "Web",
+          "expected_previous": "",
+          "proposed": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html"
+        },
+        {
+          "column": "G",
+          "header": "Country",
+          "expected_previous": "",
+          "proposed": "China"
+        },
+        {
+          "column": "N",
+          "header": "Release",
+          "expected_previous": "",
+          "proposed": "Reported 2026-12-02; first announcement and delivery dates unconfirmed."
+        },
+        {
+          "column": "O",
+          "header": "Height (cm)",
+          "expected_previous": "",
+          "proposed": "174"
+        },
+        {
+          "column": "P",
+          "header": "Weight (kg)",
+          "expected_previous": "",
+          "proposed": "56"
+        },
+        {
+          "column": "X",
+          "header": "Model checked",
+          "expected_previous": "",
+          "proposed": "Home-oriented Honghu concept described by Changhong Group in the cited report; not Chengdu Honghu II. Dimensions are company-reported, not independently measured."
+        },
+        {
+          "column": "Y",
+          "header": "Platform / mobility",
+          "expected_previous": "",
+          "proposed": "Humanoid concept oriented to household tasks; final commercial configuration unconfirmed."
+        },
+        {
+          "column": "AC",
+          "header": "Price / availability",
+          "expected_previous": "",
+          "proposed": "Concept reported; price, order availability and deliveries unconfirmed."
+        },
+        {
+          "column": "AD",
+          "header": "Autonomy / supervision",
+          "expected_previous": "",
+          "proposed": "No independently validated household autonomy, intervention rate or operational reliability established."
+        },
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "",
+          "proposed": "Confirm hardware generation, supplied configuration, support and measured task results before assessing procurement."
+        },
+        {
+          "column": "AF",
+          "header": "Sources / checked",
+          "expected_previous": "",
+          "proposed": "2026-12-14 | SCOL report quoting Changhong Group, 2026-12-02 | https://sichuan.scol.com.cn/ggxw/202612/83367326.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+          "publisher": "Changhong home-oriented Honghu",
+          "published": "2026-12-02",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "nvidia-gr00t-2-contexts",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 175,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SOFTWARE",
+          "value": "NVIDIA Isaac GR00T 2"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
+          "proposed": "Joint future-video/action robot model. NVIDIA names Nexuni laundry testing, Foxconn server-manufacturing work and Siemens industrial evaluation. These are source-qualified exploration contexts, not three verified operating deployments. Project code/weights availability requires a separate release check."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "publisher": "NVIDIA Isaac GR00T 2 partner contexts",
+          "published": "2026-12-01",
+          "reviewed": "2026-12-14"
+        }
+      ],
+      "group_expected": "Robotics research and industrial software"
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "nvidia-gr00t-2-contexts",
+      "kind": "update_cells",
+      "sheet": "Software",
+      "row": 180,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "H",
+          "header": "ENRICHMENT_ID",
+          "value": "swe_cf202bae409e853e"
+        }
+      },
+      "cells": [
+        {
+          "column": "T",
+          "header": "FACTS_JSON",
+          "expected_previous": "{\"purpose\": [{\"text\": \"Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The November 2026 project page states code available in December. A released code or weights download was not verified on 7 December.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}]}",
+          "proposed": "{\"purpose\": [{\"text\": \"Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The November 2026 project page states code available in December. A released code or weights download was not verified on 7 December.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}, {\"text\": \"NVIDIA describes Nexuni laundry testing, Foxconn server-manufacturing work and Siemens industrial evaluation; none establishes a verified operating site.\", \"kind\": \"provider-claim\", \"source_ids\": [\"nvidia-news\"]}], \"limitations\": [{\"text\": \"The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}]}"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES_JSON",
+          "expected_previous": "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac GR00T 2 official resource\", \"url\": \"https://research.nvidia.com/labs/gear/gr00t-2/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
+          "proposed": "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac GR00T 2 official resource\", \"url\": \"https://research.nvidia.com/labs/gear/gr00t-2/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"nvidia-news\", \"title\": \"NVIDIA open models: partner contexts\", \"url\": \"https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries\", \"accessed\": \"2026-12-14\", \"locator\": \"GR00T 2 partner exploration paragraphs\"}]"
+        },
+        {
+          "column": "W",
+          "header": "REVIEWED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-14"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "publisher": "NVIDIA Isaac GR00T 2 partner contexts",
+          "published": "2026-12-01",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "motion1-dester-direct-source",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 234,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "f92ed4a487787cc53bd98517d23cb6e5ba63e99c77e4e5ca0cd52c63a1efaf17"
+        }
+      },
+      "cells": [
+        {
+          "column": "AN",
+          "header": "source_url",
+          "private": true,
+          "proposed_hmac": "826db220dc346ff2acb7d3dfee9adbf1b820e7fc20a5f8502bb06ef881fadb70",
+          "expected_previous_hmac": "afca1e295c7fad4244a7be350c210373bd74bbbc762936c1b96c005fd6fae917"
+        },
+        {
+          "column": "AR",
+          "header": "publication_date",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a52ed29b057d5768c2ae41077ef21ce6897e4ee380a24afb806d81f2cdf60a23"
+        },
+        {
+          "column": "AS",
+          "header": "accessed_at",
+          "private": true,
+          "proposed_hmac": "210ea8eac46796b51d48d428ef9e927c686956c69c3cb03b06d5d99acff12b82",
+          "expected_previous_hmac": "4aaa9df02ad591b85de43e579e8d7bef410d2ca72717f2574ca2015503167b95"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+          "publisher": "Motion1",
+          "published": "2026-11-30",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure.",
+    "cells": 3,
+    "sha256": "2b748ac3d1f6187891186a0c23562ca359ce9411f1949e7d9e22ea6a4c930ff5"
+  }
+}
