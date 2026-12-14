@@ -1,0 +1,152 @@
+{
+  "version": "0.1.0",
+  "published_at": "2026-12-14",
+  "scope": "Owner-authorised manual supervised frontend inside existing Planner",
+  "pr": "https://github.com/integrarobot/whyhumanoid/pull/817",
+  "merge_sha": "f14287aad181edb7783b842b2f6b05b31616a90c",
+  "ci": {
+    "id": 49277734955,
+    "status": "success",
+    "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49277734955"
+  },
+  "pages": {
+    "status": "built",
+    "commit": "d734ae9d70b10a4470a97d1a020a7dc8b65abc1b",
+    "created_at": "2026-12-14T12:01:12Z",
+    "updated_at": "2026-12-14T12:02:40Z",
+    "duration": 88665,
+    "error": {
+      "message": null
+    }
+  },
+  "pages_contains_release": true,
+  "entry": "https://whyhumanoid.com/app/#planner",
+  "location": "Open an accessible case → Options → Integrator selection",
+  "files": [
+    {
+      "path": "app/index.html",
+      "status": 200,
+      "bytes": 85264,
+      "expected_sha256": "fa647093eeac250964aa46cce48e024ba1c20696277372bc297806d5c991ba17",
+      "actual_sha256": "ef104bcd2b6c0e7b8357b0ef6ee0e5a4c148502785d0c94f3818fb34c1196b3b",
+      "match": false,
+      "normalized_match": true,
+      "delivery_transforms": [
+        "exact Cloudflare agent-search metadata block",
+        "Cloudflare email protection decoded; exact original support link checked by final equality",
+        "exact Cloudflare email decoder tag"
+      ]
+    },
+    {
+      "path": "app/premium.js",
+      "status": 200,
+      "bytes": 524047,
+      "expected_sha256": "6c4e16ca210ff377900d0623ca7e1fcfde32a9794829f43c8046057d92aafb42",
+      "actual_sha256": "6c4e16ca210ff377900d0623ca7e1fcfde32a9794829f43c8046057d92aafb42",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    },
+    {
+      "path": "assets/integrator-selection-core.js",
+      "status": 200,
+      "bytes": 18352,
+      "expected_sha256": "7e54ba18b960882bbe7344f6724a9effc9e137d5f1ed3b1ea2d39bbded1f0ad8",
+      "actual_sha256": "7e54ba18b960882bbe7344f6724a9effc9e137d5f1ed3b1ea2d39bbded1f0ad8",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    },
+    {
+      "path": "assets/integrator-selection-ui.js",
+      "status": 200,
+      "bytes": 15443,
+      "expected_sha256": "0658e621f52db7949a1646ce05ee25e1c1a2c1d2568e0980c8ac427ffdaa7f40",
+      "actual_sha256": "0658e621f52db7949a1646ce05ee25e1c1a2c1d2568e0980c8ac427ffdaa7f40",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    },
+    {
+      "path": "assets/integrator-selection.css",
+      "status": 200,
+      "bytes": 2382,
+      "expected_sha256": "01e5abb6c031e17258bb571ea5a0e6078cb963b43997da5e63e938795c5a34be",
+      "actual_sha256": "01e5abb6c031e17258bb571ea5a0e6078cb963b43997da5e63e938795c5a34be",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    },
+    {
+      "path": "integrators/index.html",
+      "status": 200,
+      "bytes": 835548,
+      "expected_sha256": "61376f5e7faa5e2c7e848d5061a5cbf528fa5fcdb50d686fc717f8b0069b0b4c",
+      "actual_sha256": "111c8960c42e8e4642d61c2a4b23acba059e4363ca7d2b1598796c18becada38",
+      "match": false,
+      "normalized_match": true,
+      "delivery_transforms": [
+        "exact Cloudflare agent-search metadata block"
+      ]
+    },
+    {
+      "path": "data/integrators/atlas.json",
+      "status": 200,
+      "bytes": 492996,
+      "expected_sha256": "1f23ca1f864f33f985f056fa37e33eeab49f055653810104884f679b63522f96",
+      "actual_sha256": "1f23ca1f864f33f985f056fa37e33eeab49f055653810104884f679b63522f96",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    },
+    {
+      "path": "data/integrators/evidence.json",
+      "status": 200,
+      "bytes": 148006,
+      "expected_sha256": "ff9ad438413a3f66cfd6008b9ab9b35c2c298d975b1a269552841668f5114a3d",
+      "actual_sha256": "ff9ad438413a3f66cfd6008b9ab9b35c2c298d975b1a269552841668f5114a3d",
+      "match": true,
+      "normalized_match": true,
+      "delivery_transforms": []
+    }
+  ],
+  "browser": {
+    "checks": [
+      "live published catalogue prepares the fictional Spanish palletising brief with zero to three candidates or abstention",
+      "live actual catalogue has no overflow at 1440px",
+      "live actual catalogue has no overflow at 390px",
+      "live actual catalogue has no overflow at 320px",
+      "corrupt downloaded state is rejected without a native write",
+      "unsupported saved state cannot supply catalogue evidence",
+      "new selector is alongside the existing decision method",
+      "source-matched candidate rendered",
+      "offer attribution visible",
+      "public page has no overflow at 1440px",
+      "public page has no overflow at 390px",
+      "public page has no overflow at 320px",
+      "browser transfer does not write before confirmation",
+      "confirmation saves the review and evidence as native candidate options",
+      "repeat confirmation reconciles the saved signature",
+      "interrupted acknowledgement occurs after the local transaction committed",
+      "lost acknowledgement is reconciled after reload without another draft",
+      "saved proposals reopen in another browser context",
+      "changed source snapshot requires a fresh review",
+      "Planner selector has no overflow at 1440px",
+      "Planner selector has no overflow at 390px",
+      "Planner selector has no overflow at 320px",
+      "inaccessible case exposes no selector or private draft",
+      "a new case uses the existing create-case flow",
+      "no browser JavaScript errors"
+    ],
+    "errors": [],
+    "scope": "Real published frontend and CSP; all API requests intercepted into the local canonical fictional API. No real account or production case writes.",
+    "production_case_writes": 0,
+    "actual_account_used": false
+  },
+  "real_account_persistence_verified": false,
+  "real_business_pilot_accepted": false,
+  "worker_deployment": false,
+  "migration": false,
+  "catalogue_import": false,
+  "permissions_changed": false
+}
