@@ -107,6 +107,7 @@ expect(text('#h-n') === String(manifest.record_count - classified.length), `hero
 expect(/complete catalogue is free/i.test(text('#preview-note')), 'notice does not say the catalogue is free');
 const buyLink = document.querySelector('#preview-note a');
 const pageData = JSON.parse(document.getElementById('data').textContent);
+expect(text('#h-dates').includes('exported ' + new Date(pageData.snapshot).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })), 'humanoid export date must come from the humanoid snapshot, not an unrelated directory');
 expect(
   Boolean(buyLink) && buyLink.getAttribute('href') === pageData.access.url && pageData.access.url === pageData.access.app_url && /^https:\/\//.test(pageData.access.url),
   'notice does not link to the full database in the premium app',
