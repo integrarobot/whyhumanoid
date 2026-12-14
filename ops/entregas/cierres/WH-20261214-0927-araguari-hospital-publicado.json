@@ -1,0 +1,35 @@
+{
+  "id": "WH-20261214-0927-araguari-hospital-publicado",
+  "tarea": "Verificar e incorporar la prueba hospitalaria NutriMotion de Araguari y comprobar su publicación",
+  "origen": "Petición expresa de Javier en este chat",
+  "fecha": "2026-12-14T09:27:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas dos evidencias de un único caso hospitalario E2, testing.",
+    "Conservados los 324 registros anteriores y todas las demás pestañas."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso publicado",
+      "url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/"
+    },
+    {
+      "etiqueta": "Publicación PR789",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/789"
+    }
+  ],
+  "despliegue": [
+    "CI 49240403613 y Pages 49243384577 correctos; commit 47ce923392fa6d82eb376c9253842b9fb6c1f9c6.",
+    "Importación acotada 49243851287 correcta, precedida de comparación 49243672856 y seguida de comparación 49243962178 sin diferencias."
+  ],
+  "verificaciones": [
+    "Maestro: 80 valores nuevos exactos y cero cambios inesperados. Almacenamiento: 326 registros con sus 47 columnas iguales al maestro.",
+    "Web y API: todos los campos públicos exactos. MCP: las dos nuevas evidencias. Ficha pública probada en cuatro vistas y captura móvil inspeccionada."
+  ],
+  "pendientes": [
+    "Fabricante, modelo y autonomía de la demostración no establecidos por las fuentes; no se acredita adopción permanente."
+  ],
+  "siguiente_accion": "Ninguna acción pendiente para esta incorporación."
+}
