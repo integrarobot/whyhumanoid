@@ -6738,6 +6738,34 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "int_e3rautomation.com": {
+      "slugs": [
+        "e3r-automation-systems"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "int_mlhumanoids.es": {
+      "slugs": [
+        "ml-humanoids"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_pulsarhri.com": {
+      "slugs": [
+        "pulsar-hri"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_synapticon.com": {
+      "slugs": [
+        "synapticon"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

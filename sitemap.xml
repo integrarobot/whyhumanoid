@@ -655,6 +655,7 @@
   <url><loc>https://whyhumanoid.com/companies/duerr/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/dupont/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/duraloy-technologies/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/e3r-automation-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ecovacs-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/eden/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/efort-intelligent-robot-co/</loc></url>
@@ -885,6 +886,7 @@
   <url><loc>https://whyhumanoid.com/companies/mitsubishi-chemical/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mitsubishi-electric/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mitsubishi-estate/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/ml-humanoids/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mobileye-global-inc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/model/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/molicel/</loc></url>
@@ -990,6 +992,7 @@
   <url><loc>https://whyhumanoid.com/companies/psyonic/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ptc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/pudu/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/pulsar-hri/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/pusan-national-university-yangsan-hospital/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/qinglong/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/qualcomm/</loc></url>
@@ -1105,6 +1108,7 @@
   <url><loc>https://whyhumanoid.com/companies/svaya-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/switch/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/symbotic/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/synapticon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/syntech/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/syntouch/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/tangible/</loc></url>
@@ -1937,6 +1941,10 @@
   <url><loc>https://whyhumanoid.com/components/cmp-mat-009/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-007/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-red-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-005/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>

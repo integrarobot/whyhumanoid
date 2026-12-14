@@ -86,13 +86,13 @@
   },
   {
    "id": "integrators",
-   "snapshot": "2026-12-11T17:06:43.795Z",
+   "snapshot": "2026-12-14T10:37:06.990479+00:00",
    "title": "Integrators",
    "description": "Humanoid integrators and service providers: roles, services, platforms, territory, named projects and the evidence behind each claim.",
-   "entries_total": 68,
-   "source_rows_total": 68,
-   "preview_entries": 68,
-   "preview_source_rows": 68,
+   "entries_total": 70,
+   "source_rows_total": 70,
+   "preview_entries": 70,
+   "preview_source_rows": 70,
    "fields": [
     "name",
     "url",
@@ -519,10 +519,10 @@
    "snapshot": "2026-11-26T09:16:57Z",
    "title": "Components",
    "description": "Robot components as products: sensing principle, specifications, interfaces, availability, price and sources.",
-   "entries_total": 124,
-   "source_rows_total": 124,
-   "preview_entries": 124,
-   "preview_source_rows": 123,
+   "entries_total": 128,
+   "source_rows_total": 128,
+   "preview_entries": 128,
+   "preview_source_rows": 127,
    "fields": [
     "name",
     "group",
@@ -688,6 +688,15 @@
       "CMP-RED-006"
      ],
      "snapshot": "2026-12-10T08:38:31.015Z"
+    },
+    {
+     "ids": [
+      "CMP-ACT-008",
+      "CMP-ACT-009",
+      "CMP-ACT-010",
+      "CMP-DRV-005"
+     ],
+     "snapshot": "2026-12-14T10:37:06.990479+00:00"
     }
    ],
    "public": "all"

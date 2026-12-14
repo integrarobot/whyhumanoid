@@ -1,0 +1,34 @@
+{
+  "plan_id": "WP-20261214-association-catalogue-additions",
+  "writer": "Codex",
+  "main_commit": "3e4a50f3bd19ae0cc6a2b04da9b33331d258abde",
+  "public_plan_sha256": "9fe0d870065e49db8da6a4be1959e72d88167d50946c281be38b702dd11a1f0d",
+  "private_payload_sha256": null,
+  "cells_written": 160,
+  "cells_already_written_before_this_execution": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "native_tables": {
+    "Associations": "A1:O42",
+    "Association Listings": "A1:Y1428",
+    "Integrators": "A1:Z71",
+    "Humanoids": "A1:AF268",
+    "Components": "A1:AS128"
+  },
+  "independent_readback": {
+    "cells_checked": 160,
+    "neighbour_cells_checked": 104,
+    "unexpected_changes": 0,
+    "concurrent_reconciliation": {
+      "plan_id": "WP-20261214-xpeng-iron-auto-guangzhou",
+      "plan_sha256": "cdee7c36aacf84092451912b5b6cb92ae803a2015f9ae90754fda282ece82630",
+      "external_cells": 81,
+      "external_readback": "stage-c-external-plan-readback.log",
+      "basis": "stage-b-with-concurrent-iron.private.json",
+      "method": "Both independent plans validated, simulated and read back with reciprocal exact baselines. Zero unexplained changes."
+    }
+  },
+  "observed_at": "2026-12-14T10:38:14.188679+00:00",
+  "credentials_sharing_identities_changed": false,
+  "scope_note": "Seven master records. Only the two Integrators and four named Components are included in this public release. Primus P1 remains master-only because the available humanoid add scopes would include a separate explicitly deferred batch."
+}

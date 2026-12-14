@@ -940,6 +940,34 @@
     "role": "Manufacturer",
     "url": "https://global.maxongroup.com/high-efficiency-joints"
    }
+  ],
+  "CMP-ACT-008": [
+   {
+    "name": "Pulsar HRI",
+    "role": "Manufacturer",
+    "url": "https://pulsarhri.com/"
+   }
+  ],
+  "CMP-ACT-009": [
+   {
+    "name": "Synapticon",
+    "role": "Manufacturer",
+    "url": "https://www.synapticon.com/"
+   }
+  ],
+  "CMP-ACT-010": [
+   {
+    "name": "Synapticon",
+    "role": "Manufacturer",
+    "url": "https://www.synapticon.com/"
+   }
+  ],
+  "CMP-DRV-005": [
+   {
+    "name": "Synapticon",
+    "role": "Manufacturer",
+    "url": "https://www.synapticon.com/"
+   }
   ]
  },
  "related": [

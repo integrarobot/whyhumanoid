@@ -322,6 +322,14 @@
     "int_robosavvy": {
       "group": "offering",
       "basis": "Commercial hardware offering; no customer deployment established in the reviewed public sources."
+    },
+    "int_ml_humanoids": {
+      "group": "offering",
+      "basis": "Offered services; no named delivered humanoid project in reviewed sources"
+    },
+    "int_e3r_automation": {
+      "group": "offering",
+      "basis": "Provider-described offering and experimentation; delivered humanoid project not established"
     }
   },
   "project_types": {

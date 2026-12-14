@@ -121,15 +121,24 @@
      "CMP-RED-006"
     ],
     "exported_at": "2026-12-10T08:38:31.015Z"
+   },
+   {
+    "ids": [
+     "CMP-ACT-008",
+     "CMP-ACT-009",
+     "CMP-ACT-010",
+     "CMP-DRV-005"
+    ],
+    "exported_at": "2026-12-14T10:37:06.990Z"
    }
   ]
  },
  "counts": {
-  "products": 124,
+  "products": 128,
   "software": 1,
-  "references": 239,
+  "references": 243,
   "by_class": {
-   "commercial": 108,
+   "commercial": 112,
    "early_access": 1,
    "discontinued": 1,
    "research": 14
@@ -142,16 +151,16 @@
    "optical_photodiode": 1,
    "capacitive": 1,
    "fluid": 1,
-   "not_applicable": 104,
+   "not_applicable": 108,
    "unclassified": 1
   },
   "by_family": {
    "Tactile sensor": 18,
    "Tactile robotic hand": 1,
-   "Integrated rotary actuator": 4,
+   "Integrated rotary actuator": 5,
    "Strain-wave reducer component set": 2,
    "Cycloidal precision reducer": 2,
-   "Servo positioning controller": 1,
+   "Servo positioning controller": 2,
    "Tendon-driven dexterous hand": 2,
    "Open research dexterous hand": 1,
    "Sensorised robotic hand": 1,
@@ -206,7 +215,7 @@
    "Industrial USB camera": 1,
    "3D lidar": 2,
    "Tactile fingertip sensor": 1,
-   "Integrated rotary actuator platform": 1,
+   "Integrated rotary actuator platform": 3,
    "Brushless servo motor": 1,
    "Precision reducer": 1,
    "Dexterous hand": 2,
@@ -230,7 +239,7 @@
   "by_component_class": {
    "tactile_sensor": 19,
    "tactile_hand": 1,
-   "actuator": 7,
+   "actuator": 10,
    "reducer": 6,
    "motion_controller": 3,
    "dexterous_hand": 8,
@@ -241,7 +250,7 @@
    "encoder": 2,
    "power_battery": 17,
    "screw": 1,
-   "motor_drive": 4,
+   "motor_drive": 5,
    "bearing": 2,
    "material": 9,
    "thermal_material": 1
@@ -249,7 +258,7 @@
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 105
+   "checked": 109
   },
   "notes_rows": 24
  },
@@ -378,7 +387,11 @@
    "CMP-MAT-008",
    "CMP-MAT-009",
    "CMP-ACT-007",
-   "CMP-RED-006"
+   "CMP-RED-006",
+   "CMP-ACT-008",
+   "CMP-ACT-009",
+   "CMP-ACT-010",
+   "CMP-DRV-005"
   ],
   "software": [
    "CMP-TAC-008"

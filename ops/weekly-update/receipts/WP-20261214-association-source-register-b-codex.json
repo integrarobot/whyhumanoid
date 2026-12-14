@@ -1,0 +1,34 @@
+{
+  "plan_id": "WP-20261214-association-source-register-b",
+  "writer": "Codex",
+  "main_commit": "3e4a50f3bd19ae0cc6a2b04da9b33331d258abde",
+  "public_plan_sha256": "32789144585f4774e6ce9a7d849d302fb7a4aab7097f39ead2ba82f738cf0800",
+  "private_payload_sha256": "8ba0d74f5c1da6fe24e09c514a9fda05981921b723362b094fabdfda4bbb7915",
+  "cells_written": 11219,
+  "cells_already_written_before_this_execution": 0,
+  "conflicts": 0,
+  "readback_differences": 0,
+  "native_tables": {
+    "Associations": "A1:O42",
+    "Association Listings": "A1:Y1428",
+    "Integrators": "A1:Z71",
+    "Humanoids": "A1:AF268",
+    "Components": "A1:AS128"
+  },
+  "independent_readback": {
+    "cells_checked": 11219,
+    "neighbour_cells_checked": 5481,
+    "unexpected_changes": 0,
+    "concurrent_reconciliation": {
+      "plan_id": "WP-20261214-anima-component-suppliers",
+      "plan_sha256": "0d5a8bc8a2890d91ba5df97de8d1cb4784e419e3839151986bdd1aa9df310030",
+      "external_cells": 299,
+      "external_readback": "stage-b-external-plan-readback.log",
+      "basis": "stage-a-with-concurrent-suppliers.private.json",
+      "method": "Both independent plans validated, simulated and read back with reciprocal exact baselines. Zero unexplained changes; only live Investment formula movement allowed."
+    }
+  },
+  "observed_at": "2026-12-14T10:38:14.188679+00:00",
+  "credentials_sharing_identities_changed": false,
+  "scope_note": "Internal source registers only; membership or directory presence is not capability evidence."
+}
