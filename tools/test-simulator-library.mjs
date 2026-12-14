@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { JSDOM } from 'jsdom';
+import { simulatorsAtlas, simulatorLanding, simulatorProfile, experimentPaths } from './simulators-view.mjs';
+import { simulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
+const atlas = simulatorsAtlas();
+
+test('the first interactive lab is the real Asimov lab and the complete library follows it', () => {
+  const { window } = new JSDOM(simulatorLanding(atlas));
+  const d = window.document, labs = d.querySelectorAll('[data-locomotion-lab]');
+  assert.equal(labs.length, 1);
+  assert.ok(d.querySelector('#robot-labs').contains(labs[0]));
+  const library = d.querySelector('#engines'), physical = d.querySelector('[data-physical-lab]');
+  assert.ok(labs[0].compareDocumentPosition(library) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(library.compareDocumentPosition(physical) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.equal(physical.closest('details').open, false);
+  assert.equal(d.querySelectorAll('#task-lab').length, 1);
+  assert.ok(d.querySelector('[data-loco-run]') && d.querySelector('[data-loco-viewport]'));
+  window.close();
+});
+
+test('every simulator has an honest launch mode, explicit prerequisites and a profile action', () => {
+  const { window } = new JSDOM(renderSimulatorLibrary(atlas, experimentPaths));
+  for (const record of atlas.simulators) {
+    const a = simulatorAccess(record, experimentPaths[record.slug]);
+    const card = window.document.querySelector(`[data-simulator="${record.slug}"]`);
+    const launch = card.querySelector('[data-simulator-launch]');
+    assert.ok(launch?.textContent.trim());
+    assert.equal(card.dataset.access, a.mode);
+    assert.equal(new URL(a.setupUrl).protocol, 'https:');
+    assert.ok(card.textContent.includes(a.note));
+    assert.equal(card.querySelectorAll('.simulator-requirements li').length, record.requirements.length);
+    const profile = new JSDOM(simulatorProfile(record, atlas.reviewedAt));
+    assert.ok(profile.window.document.querySelector('[data-simulator-launch]'));
+    assert.ok(profile.window.document.getElementById('licence-and-access'));
+    if (a.mode === 'external') {
+      assert.equal(launch.getAttribute('href'), a.setupUrl);
+      assert.equal(launch.target, '_blank');
+    } else assert.equal(launch.getAttribute('href'), a.runtime[0]);
+    profile.window.close();
+  }
+  assert.equal(window.document.querySelectorAll('[data-simulator]').length, atlas.simulators.length);
+  assert.throws(() => simulatorAccess({ ...atlas.simulators[0], slug: 'unreviewed-engine' }), /Missing reviewed/);
+  window.close();
+});
+
+test('filters and search combine, announce counts, handle no matches and restore all engines', () => {
+  const { window } = new JSDOM(renderSimulatorLibrary(atlas, experimentPaths), { runScripts: 'outside-only', url: 'https://whyhumanoid.com/simulators/' });
+  window.eval(readFileSync(new URL('../simulators/assets/simulator-library.js', import.meta.url), 'utf8'));
+  const d = window.document, shown = () => [...d.querySelectorAll('[data-simulator]')].filter((c) => !c.hidden);
+  const search = d.querySelector('[data-library-search]');
+  assert.equal(d.querySelector('[data-library-tools]').hidden, false);
+  d.querySelector('[data-library-filter="browser"]').click();
+  assert.ok(shown().length > 0 && shown().every((c) => c.dataset.access === 'browser'));
+  search.value = 'mujoco'; search.dispatchEvent(new window.Event('input'));
+  assert.ok(shown().length > 0 && shown().every((c) => c.dataset.access === 'browser' && /mujoco/i.test(c.textContent)));
+  search.value = 'no-engine-has-this-name'; search.dispatchEvent(new window.Event('input'));
+  assert.equal(shown().length, 0);
+  assert.equal(d.querySelector('[data-library-empty]').hidden, false);
+  assert.match(d.querySelector('[data-library-count]').textContent, /^0 of /);
+  d.querySelector('[data-library-reset]').click();
+  assert.equal(shown().length, atlas.simulators.length);
+  assert.equal(d.activeElement, search);
+  for (const mode of ['recorded', 'external']) {
+    d.querySelector(`[data-library-filter="${mode}"]`).click();
+    assert.ok(shown().length > 0 && shown().every((c) => c.dataset.access === mode));
+  }
+  window.close();
+});

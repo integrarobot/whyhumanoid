@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { renderRobotLabs } from './robot-labs-view.mjs';
+import { robotLabs } from './robot-labs-view.mjs';
+import { simulatorAccess, renderSimulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
 import { renderTaskEngineButtons, renderTaskEngineDescription } from './task-engine-view.mjs';
 
 const root = new URL("../", import.meta.url);
@@ -68,14 +69,13 @@ export function simulatorProfile(record, reviewedAt) {
   const sources = new Map(record.sources.map((source, index) => [source.id, index + 1]));
   const fact = ({ text, sourceIds }) => `${escape(text)} ${sourceIds.map((id) =>
     `<a href="#source-${sources.get(id)}" aria-label="Source ${sources.get(id)}">[${sources.get(id)}]</a>`).join(" ")}`;
-  const runtime = experimentPaths[record.slug];
   return `<article class="entity simulator-profile">
 <p class="kicker">${escape(record.type)}</p><h1>${escape(record.name)}</h1>
 <p class="meta">${escape(record.providers.join(" · "))} · Sources reviewed ${escape(record.reviewedAt ?? reviewedAt)}</p>
 <p class="lede">${fact(record.functioning)}</p>
-${runtime ? `<p class="cta"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a> · ${escape(runtime[2])}</p>` : ""}
+${renderSimulatorAccess(record, experimentPaths[record.slug], { expanded: true })}
 ${record.slug === "robotic-world-model" ? learnedRun() : ""}
-${sections.map(([heading, field]) => `<section><h2>${heading}</h2><ul>${record[field].map((value) =>
+${sections.map(([heading, field]) => `<section id="${heading.toLowerCase().replaceAll(' ', '-')}"><h2>${heading}</h2><ul>${record[field].map((value) =>
     `<li>${fact(value)}</li>`).join("")}</ul></section>`).join("\n")}
 <section><h2>Official sources</h2><ol>${record.sources.map(({ title, url, locator }, index) =>
     `<li id="source-${index + 1}"><a href="${escape(url)}">${escape(title)}</a> · ${escape(locator)}</li>`).join("")}</ol></section>
@@ -87,27 +87,36 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   const prototype = read("tools/simulators/landing.html");
   const hero = /<main class="page">([\s\S]*?)<\/main>/.exec(prototype)?.[1];
   if (!hero) throw new Error("Simulators landing source has no main element.");
-  const cards = atlas.simulators.map((record) => {
-    const runtime = experimentPaths[record.slug];
-    return `<article class="engine"><p class="mode">${escape(runtime?.[2] ?? record.type)}</p>
-<h3><a href="${simulatorPath(record.slug)}">${escape(record.name)}</a></h3>
-<p>${escape(record.functioning.text)}</p>
-${runtime ? `<p class="sources"><a href="${escape(runtime[0])}">${escape(runtime[1])}</a></p>` : ""}</article>`;
-  }).join("\n");
+  // Fail the build if a new catalogue engine has no reviewed way to try or set it up.
+  for (const record of atlas.simulators) simulatorAccess(record, experimentPaths[record.slug]);
   const taskLab = read('tools/simulators/task-lab.html').replace('id="task-lab"', 'id="guided-task-lab"')
     .replace(/<div data-task-engine-buttons[^>]*><\/div>/, `<div data-task-engine-buttons class="task-engine-buttons" role="group" aria-label="Simulator">${renderTaskEngineButtons(atlas)}</div>`)
     .replace('<p data-task-error', `<div class="task-native" data-task-native hidden><label for="task-native-preset">Recorded PyBullet test</label><select id="task-native-preset" data-task-native-preset><optgroup label="Pull a wheeled suitcase"><option value="transport-default">Standard load · 2 kg / 90 N</option><option value="transport-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup><optgroup label="Pick up from the floor"><option value="pickup-default">Standard load · 2 kg / 90 N</option><option value="pickup-heavy-weak">Heavy load · 12 kg / 30 N</option></optgroup></select><p>Replay an actual native CPU run. Loading a preset replaces the scene settings with those used in that recording. Edited settings require a new native run.</p><button type="button" data-task-native-load class="primary">Load and replay PyBullet test</button><p data-task-native-status role="status">Four recorded tests are available.</p></div><p data-task-error`);
-  const library = /<section id="engines"[\s\S]*?<\/section>/.exec(hero)?.[0]
-    .replace('<div id="engine-grid" class="engine-grid"></div>', `<div id="engine-grid" class="engine-grid">${cards}</div>`);
-  if (!library || !taskLab.includes('data-task-engine="mujoco"')) throw new Error('Task laboratory or engine library is missing.');
+  const library = renderSimulatorLibrary(atlas, experimentPaths);
+  if (!taskLab.includes('data-task-engine="mujoco"')) throw new Error('Task laboratory is missing.');
   const physical = /<main>([\s\S]*?)<\/main>/.exec(read('tools/simulators/physical.html'))?.[1]?.replace('id="physical-lab"', 'id="task-lab"');
   if (!physical?.includes('data-physical-lab')) throw new Error('The articulated physical laboratory is missing.');
-  return `<div class="page simulators-lab">${hero
-    .replace(/<section id="engines"[\s\S]*?<\/section>/, '')
-    .replace('<section id="humanoid"', `${renderRobotLabs()}\n<section class="method" id="workcell-planning"><p class="kicker">Geometric layout planning · Blender scene</p><h2>A humanoid at the workbench</h2><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></section>\n${physical}\n${library}\n<details class="secondary-labs"><summary>Earlier guided demo: illustrated robot motion and recorded object physics</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics. Use the physical laboratory above for articulated robot physics.</p>\n${taskLab}\n${renderTaskEngineDescription(atlas)}\n</details>\n<details class="secondary-labs"><summary>More experiments: perturbations, friction and recorded engine output</summary>\n<section id="humanoid"`)
-    .replace('<section id="method"', '</details>\n<section id="method"')
-    .replaceAll('./assets/', '/simulators/assets/')
-    .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim()}
+  const featured = /<section class="locomotion-lab"[\s\S]*?<\/section>/.exec(read('tools/simulators/asimov-1.html'))?.[0];
+  if (!featured) throw new Error('The featured Asimov laboratory is missing.');
+  const extraRobots = robotLabs().experiments.filter((lab) => lab.id !== 'asimov-1').map((lab) => `<p><a href="${escape(lab.path)}">${escape(lab.name)}</a> · ${escape(lab.description)}</p>`).join('');
+  const oldExperiments = hero.slice(hero.indexOf('<section id="humanoid"')).replace(/<section id="engines"[\s\S]*?<\/section>/, '')
+    .replace('<section id="method"', '</details>\n<section id="method"');
+  const content = `<div class="page simulators-lab">
+<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free labs</span></p><h1>Try robotics simulation</h1><p>Run our Asimov walking lab, then explore all ${atlas.simulators.length} simulators.</p></div></header>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All ${atlas.simulators.length} simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a><a href="#workcell-planning">Workcell planner</a></nav>
+<section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">Why Humanoid? lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
+${featured}
+<p class="featured-footnote">The model loads automatically (about 45 MB); physics waits for Run policy. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${extraRobots}</section>
+${library}
+<section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More Why Humanoid? labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>
+<details class="secondary-labs" data-physical-details><summary>MuJoCo &amp; Bullet · physical robot laboratory</summary>${physical}</details>
+<details class="secondary-labs" id="workcell-planning"><summary>Humanoid workcell planner · geometric layout</summary><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
+<details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p>${taskLab}${renderTaskEngineDescription(atlas)}</details>
+<details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary>
+${oldExperiments}</section>
+`.replaceAll('./assets/', '/simulators/assets/')
+    .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim();
+  return `${content}
 <section class="method" id="physical-calibration"><h2>Calibrate simulation against physical tests</h2><p><a href="/benchmarks/robobuilder/">RoboBuilder: the same robot in simulation and on a real course</a> shows why a simulated pass needs physical checking, and how failure videos can guide simulator corrections and robot redesigns. Read the protocol, separate test conditions and paired-data limits.</p><p>This is a documented co-design evaluation, separate from the engines and interactive labs above.</p></section>
 <section class="method"><h2>More simulation resources</h2><p><a href="/simulators/compare/isaac-sim-vs-genesis/">Isaac Sim vs Genesis World</a> · ${(atlas.resources ?? []).map(({ url, name }) => `<a href="${escape(url)}">${escape(name)}</a>`).join(" · ")}</p></section>
 ${explorer}
