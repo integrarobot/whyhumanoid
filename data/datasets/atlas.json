@@ -4,7 +4,7 @@
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
   "exported_at": "2026-12-14T09:52:27.005Z",
-  "built_at": "2026-12-14T09:56:49.493Z"
+  "built_at": "2026-12-14T10:00:40.300Z"
  },
  "vocabulary": {
   "lanes": [

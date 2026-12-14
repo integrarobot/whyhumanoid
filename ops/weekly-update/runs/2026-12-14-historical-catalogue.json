@@ -4,11 +4,12 @@
   "status": "written_verified_publication_pending",
   "plans": [
     "WP-20261203-daily-unsupervized-copaei",
-    "WP-20261203-historical-catalogue-catchup"
+    "WP-20261203-historical-catalogue-catchup",
+    "WP-20261214-changhong-concept-source-details"
   ],
-  "written_cells": 129,
+  "written_cells": 131,
   "private_cells": 27,
-  "source_modified": "2026-12-14T09:03:12.956Z",
+  "source_modified": "2026-12-14T09:52:27.005Z",
   "native_tabs": 71,
   "all_headers_exact": true,
   "all_full_readbacks_passed": true,
@@ -25,5 +26,8 @@
       "newsletter-catalogue",
       "deployment-scope"
     ]
-  }
+  },
+  "independent103_native_cells_preserved": true,
+  "independent_araguari_g1_six_cells_preserved": true,
+  "dataset_provider_rows_preserved": 7
 }

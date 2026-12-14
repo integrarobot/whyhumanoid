@@ -36,6 +36,16 @@ Read the [decision matrix](${site}/integrators/#decision-framework), [versioned 
 The [integrator evidence review](${site}/integrators/evidence-review/) applies the eight criteria to every catalogue provider; fetch the same content as [static JSON](${site}/data/integrators/decision-assessments.json). Each provider x criterion record gives coverage (limited, stated_only or unknown), a summary, addressed sub-criteria with basis reported or stated, unresolved sub-criteria with reasons, a buyer question and cited evidence. Each evidence item is an exact excerpt of a catalogue, capability or project record (curated text, not a verbatim quote of the original page), with attribution relative to the assessed provider, claim kind (offer, plan_or_target and agreement are never achieved results), the date its sources were last checked for the catalogue and the source links. Coverage describes the sources, not supplier quality; there are no scores, ranks or winners and no criterion is marked met. It is not a project assessment: gates, task, site and suitability stay unknown, and unknown means not shown in the reviewed sources, not a failure. It is a static file, not an API endpoint or MCP tool.
 `;
 
+function dataSupplyGuide(site, api) {
+  return `## Robotics Data Supply
+
+Read the [data provider profiles](${site}/datasets/#data-supply) as structured records in \`data_supply.providers\` from \`GET ${api}/v1/atlases/datasets\`, or MCP \`get_atlas\` with \`{"name":"datasets"}\`. The existing call returns the complete public atlas; filter the provider array locally. CLI: \`atlas datasets\`.
+
+Profiles keep provider IDs, services, capture methods, signals, tasks, access conditions, sources with field-level support, review dates and exact linked resource IDs. Provider capabilities are claims, not tested performance, guaranteed availability or quotations. Signals may belong to different configurations. Null means unknown; collection geography is distinct from service coverage. \`data_supply.counts.providers\` counts organisations separately from \`counts.resources\`; do not add them as independent corpora or infer named buyers from technical fit.
+
+`;
+}
+
 function llms(site, api, mcp, answers = []) {
   const summaries = {
     humanoids: 'Public robot specifications, manufacturers, market information and links to sources where recorded.',
@@ -44,7 +54,7 @@ function llms(site, api, mcp, answers = []) {
     integrators: 'Providers, supported platforms, territories and evidence of integration capabilities.',
     software: 'Robot foundation models, vision-language-action models, world models and tools.',
     simulators: 'Robot and physics simulators, source-linked profiles, experiments and execution requirements.',
-    datasets: 'Robot learning datasets, what they contain and their terms of use where known.',
+    datasets: 'Robot learning resources and source-reviewed data suppliers, their services, signals and conditions where known.',
     benchmarks: 'Robotics evaluations, reported results and the evidence behind them.',
     investment: 'Listed companies with robotics exposure and recorded humanoid-maker funding.',
     'other-robots': 'Service, industrial and educational robots beyond humanoids.',
@@ -84,6 +94,7 @@ ${entries(CATEGORIES.map((category) => ({ ...category, summary: summaries[catego
 
 ${evaluationsGuide(site, api)}
 ${decisionGuide(site)}
+${dataSupplyGuide(site, api)}
 ## Additional public collections
 
 ${entries(additional)}
@@ -156,6 +167,7 @@ ${fence}sh
 curl -fsS '${api}/v1/datasets/deployment-updates/preview?basis=source&from=2025'
 ${fence}
 
+${dataSupplyGuide(site, api)}
 ## Structured Other Robots
 
 Read the complete public snapshot at \`${api}/v1/atlases/other-robots\`, or call MCP \`get_atlas\` with \`{"name":"other-robots"}\`. It contains models, cases, providers, links, families and scenarios, plus \`version\`, \`exported_at\`, \`counts\` and \`content_sha256\`. Web, API and MCP read the same reviewed public snapshot. The legacy \`get_rows\` table and \`/v1/datasets/other-robots\` remain the mixed archive; they are not a list of the structured models.
