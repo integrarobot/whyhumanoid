@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NVIDIA RoboLab / RoboLab-120 benchmark results: source-reported observations · Why Humanoid?</title>
+<meta name="description" content="70 source-reported NVIDIA RoboLab / RoboLab-120 benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations…">
+<link rel="canonical" href="https://whyhumanoid.com/benchmarks/results/nvidia-robolab-120/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/benchmarks/results/nvidia-robolab-120/">
+<meta property="og:title" content="NVIDIA RoboLab / RoboLab-120 benchmark results: source-reported observations · Why Humanoid?">
+<meta property="og:description" content="70 source-reported NVIDIA RoboLab / RoboLab-120 benchmark observations, with values on the source&#39;s scale, conditions, comparability groups and citations…">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/assets/atlas.css?v=d42cdb780d">
+<link rel="stylesheet" href="/assets/benchmark-results.css?v=454579acd4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Benchmarks","item":"https://whyhumanoid.com/benchmarks/"},{"@type":"ListItem","position":3,"name":"Results","item":"https://whyhumanoid.com/benchmarks/results/"},{"@type":"ListItem","position":4,"name":"NVIDIA RoboLab / RoboLab-120"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/" aria-current="page">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main class="wide">
+<!--email_off--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/benchmarks/">Benchmarks</a> <span aria-hidden="true">/</span> <a href="/benchmarks/results/">Results</a> <span aria-hidden="true">/</span> <span aria-current="page">NVIDIA RoboLab / RoboLab-120</span></nav>
+<article class="entity atlas-page results-page">
+<p class="kicker">Robotics Evaluation Atlas · Results<span class="badge">Free</span></p>
+<h1>NVIDIA RoboLab / RoboLab-120 <em>source-reported results</em></h1>
+<p class="lede">70 observations of NVIDIA RoboLab / RoboLab-120 as reported by their sources. Each value stays on its source's own scale, with its conditions, comparability group and citation.</p>
+<p class="prov">Data as of <time datetime="2026-12-14">14 Dec 2026</time>.</p>
+<p class="note">Grouped by comparability group in the order of the source, not ranked. Values from different groups are never compared, and none is replicated by Why Humanoid?. A missing value reads “Not reported”, never zero. About this resource: <a href="/benchmarks/#bm-nvidia-robolab-120">NVIDIA RoboLab / RoboLab-120 in the Atlas</a> · <a href="/benchmarks/results/">all resources</a>.</p>
+
+<nav class="grp-toc" aria-label="Comparability groups on this page"><p class="fl">14 comparability groups on this page</p><ul><li><a href="#grp-robolab-paper-v1-80-80-task-overall-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-80-task-overall-mean-task-progress-score">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Mean task progress score</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-simple-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-moderate-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-complex-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-affordance-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-reorientation-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-stacking-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-conjunction-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-counting-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-spatial-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-color-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-semantics-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li><li><a href="#grp-robolab-paper-v1-80-size-success-rate">RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</a> <span class="cn">5</span></li></ul></nav>
+<div class="scroll obs-wrap"><table class="obs results" id="obs"><caption class="sr">NVIDIA RoboLab / RoboLab-120: source-reported observations 1 to 70 of 70</caption>
+<thead><tr><th scope="col">Model and configuration</th><th scope="col">Benchmark and version</th><th scope="col">Track and scope</th><th scope="col">Metric and unit</th><th scope="col">Value</th><th scope="col">n</th><th scope="col">Uncertainty as published</th><th scope="col">Conditions and training data</th><th scope="col">Source and date</th><th scope="col">Checked and evidence</th><th scope="col">Result ID and comparability group</th></tr></thead>
+<tbody id="grp-robolab-paper-v1-80-80-task-overall-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-80-task-overall-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-80-task-overall-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-5-80-task-overall-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">31.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; Succ% (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-5-80-task-overall-success-rate">res-robolab-paper-v1-pi0-5-80-task-overall-success-rate</a><small class="grp">robolab-paper-v1-80-80-task-overall-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">18.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; Succ% (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate">res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate</a><small class="grp">robolab-paper-v1-80-80-task-overall-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; Succ% (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate">res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate</a><small class="grp">robolab-paper-v1-80-80-task-overall-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-80-task-overall-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; Succ% (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-80-task-overall-success-rate" data-res="res-robolab-paper-v1-pi0-80-task-overall-success-rate">res-robolab-paper-v1-pi0-80-task-overall-success-rate</a><small class="grp">robolab-paper-v1-80-80-task-overall-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-80-task-overall-success-rate" data-res="res-robolab-paper-v1-paligemma-80-task-overall-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; Succ% (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-80-task-overall-success-rate" data-res="res-robolab-paper-v1-paligemma-80-task-overall-success-rate">res-robolab-paper-v1-paligemma-80-task-overall-success-rate</a><small class="grp">robolab-paper-v1-80-80-task-overall-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-80-task-overall-mean-task-progress-score"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Mean task progress score</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-80-task-overall-mean-task-progress-score · <a href="/benchmarks/?grp=robolab-paper-v1-80-80-task-overall-mean-task-progress-score#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-mean-task-progress-score">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Mean task progress score<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.11 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; Score (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score">res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score</a><small class="grp">robolab-paper-v1-80-80-task-overall-mean-task-progress-score</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-mean-task-progress-score">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Mean task progress score<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.05 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; Score (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score">res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score</a><small class="grp">robolab-paper-v1-80-80-task-overall-mean-task-progress-score</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-mean-task-progress-score">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Mean task progress score<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.06 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; Score (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score">res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score</a><small class="grp">robolab-paper-v1-80-80-task-overall-mean-task-progress-score</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-mean-task-progress-score">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Mean task progress score<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.04 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; Score (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score">res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score</a><small class="grp">robolab-paper-v1-80-80-task-overall-mean-task-progress-score</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-80-task-overall-mean-task-progress-score">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: 80-task overall</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Mean task progress score<small class="unit">fraction</small></td>
+<td class="num"><span class="ov">0.01 fraction</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; Score (\uparrow)</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score" data-res="res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score">res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score</a><small class="grp">robolab-paper-v1-80-80-task-overall-mean-task-progress-score</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-simple-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-simple-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-simple-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-simple-success-rate" data-res="res-robolab-paper-v1-pi0-5-simple-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-simple-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: simple</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">40.6%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; simple</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-simple-success-rate" data-res="res-robolab-paper-v1-pi0-5-simple-success-rate">res-robolab-paper-v1-pi0-5-simple-success-rate</a><small class="grp">robolab-paper-v1-80-simple-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-simple-success-rate" data-res="res-robolab-paper-v1-pi0-fast-simple-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-simple-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: simple</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">26%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; simple</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-simple-success-rate" data-res="res-robolab-paper-v1-pi0-fast-simple-success-rate">res-robolab-paper-v1-pi0-fast-simple-success-rate</a><small class="grp">robolab-paper-v1-80-simple-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-simple-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-simple-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-simple-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: simple</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">12.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; simple</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-simple-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-simple-success-rate">res-robolab-paper-v1-gr00t-n1-6-simple-success-rate</a><small class="grp">robolab-paper-v1-80-simple-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-simple-success-rate" data-res="res-robolab-paper-v1-pi0-simple-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-simple-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: simple</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">11.7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; simple</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-simple-success-rate" data-res="res-robolab-paper-v1-pi0-simple-success-rate">res-robolab-paper-v1-pi0-simple-success-rate</a><small class="grp">robolab-paper-v1-80-simple-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-simple-success-rate" data-res="res-robolab-paper-v1-paligemma-simple-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-simple-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: simple</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; simple</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-simple-success-rate" data-res="res-robolab-paper-v1-paligemma-simple-success-rate">res-robolab-paper-v1-paligemma-simple-success-rate</a><small class="grp">robolab-paper-v1-80-simple-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-moderate-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-moderate-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-moderate-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-5-moderate-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-moderate-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: moderate</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">28.2%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; moderate</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-5-moderate-success-rate">res-robolab-paper-v1-pi0-5-moderate-success-rate</a><small class="grp">robolab-paper-v1-80-moderate-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-fast-moderate-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-moderate-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: moderate</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">17.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; moderate</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-fast-moderate-success-rate">res-robolab-paper-v1-pi0-fast-moderate-success-rate</a><small class="grp">robolab-paper-v1-80-moderate-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-moderate-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: moderate</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">7.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; moderate</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate">res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate</a><small class="grp">robolab-paper-v1-80-moderate-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-moderate-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-moderate-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: moderate</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">2.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; moderate</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-moderate-success-rate" data-res="res-robolab-paper-v1-pi0-moderate-success-rate">res-robolab-paper-v1-pi0-moderate-success-rate</a><small class="grp">robolab-paper-v1-80-moderate-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-moderate-success-rate" data-res="res-robolab-paper-v1-paligemma-moderate-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-moderate-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: moderate</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; moderate</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-moderate-success-rate" data-res="res-robolab-paper-v1-paligemma-moderate-success-rate">res-robolab-paper-v1-paligemma-moderate-success-rate</a><small class="grp">robolab-paper-v1-80-moderate-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-complex-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-complex-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-complex-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-complex-success-rate" data-res="res-robolab-paper-v1-pi0-5-complex-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-complex-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: complex</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">19.4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; complex</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-complex-success-rate" data-res="res-robolab-paper-v1-pi0-5-complex-success-rate">res-robolab-paper-v1-pi0-5-complex-success-rate</a><small class="grp">robolab-paper-v1-80-complex-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-complex-success-rate" data-res="res-robolab-paper-v1-pi0-fast-complex-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-complex-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: complex</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; complex</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-complex-success-rate" data-res="res-robolab-paper-v1-pi0-fast-complex-success-rate">res-robolab-paper-v1-pi0-fast-complex-success-rate</a><small class="grp">robolab-paper-v1-80-complex-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-complex-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-complex-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-complex-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: complex</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; complex</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-complex-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-complex-success-rate">res-robolab-paper-v1-gr00t-n1-6-complex-success-rate</a><small class="grp">robolab-paper-v1-80-complex-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-complex-success-rate" data-res="res-robolab-paper-v1-pi0-complex-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-complex-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: complex</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; complex</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-complex-success-rate" data-res="res-robolab-paper-v1-pi0-complex-success-rate">res-robolab-paper-v1-pi0-complex-success-rate</a><small class="grp">robolab-paper-v1-80-complex-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-complex-success-rate" data-res="res-robolab-paper-v1-paligemma-complex-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-complex-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: complex</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; complex</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-complex-success-rate" data-res="res-robolab-paper-v1-paligemma-complex-success-rate">res-robolab-paper-v1-paligemma-complex-success-rate</a><small class="grp">robolab-paper-v1-80-complex-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-affordance-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-affordance-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-affordance-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-5-affordance-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-affordance-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: affordance</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">20%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; affordance</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-5-affordance-success-rate">res-robolab-paper-v1-pi0-5-affordance-success-rate</a><small class="grp">robolab-paper-v1-80-affordance-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-fast-affordance-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-affordance-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: affordance</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; affordance</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-fast-affordance-success-rate">res-robolab-paper-v1-pi0-fast-affordance-success-rate</a><small class="grp">robolab-paper-v1-80-affordance-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-affordance-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: affordance</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; affordance</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate">res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate</a><small class="grp">robolab-paper-v1-80-affordance-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-affordance-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-affordance-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: affordance</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; affordance</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-affordance-success-rate" data-res="res-robolab-paper-v1-pi0-affordance-success-rate">res-robolab-paper-v1-pi0-affordance-success-rate</a><small class="grp">robolab-paper-v1-80-affordance-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-affordance-success-rate" data-res="res-robolab-paper-v1-paligemma-affordance-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-affordance-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: affordance</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; affordance</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-affordance-success-rate" data-res="res-robolab-paper-v1-paligemma-affordance-success-rate">res-robolab-paper-v1-paligemma-affordance-success-rate</a><small class="grp">robolab-paper-v1-80-affordance-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-reorientation-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-reorientation-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-reorientation-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-5-reorientation-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-reorientation-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: reorientation</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">53.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; reorientation</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-5-reorientation-success-rate">res-robolab-paper-v1-pi0-5-reorientation-success-rate</a><small class="grp">robolab-paper-v1-80-reorientation-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-fast-reorientation-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-reorientation-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: reorientation</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">20%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; reorientation</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-fast-reorientation-success-rate">res-robolab-paper-v1-pi0-fast-reorientation-success-rate</a><small class="grp">robolab-paper-v1-80-reorientation-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-reorientation-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: reorientation</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; reorientation</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate">res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate</a><small class="grp">robolab-paper-v1-80-reorientation-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-reorientation-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-reorientation-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: reorientation</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; reorientation</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-reorientation-success-rate" data-res="res-robolab-paper-v1-pi0-reorientation-success-rate">res-robolab-paper-v1-pi0-reorientation-success-rate</a><small class="grp">robolab-paper-v1-80-reorientation-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-reorientation-success-rate" data-res="res-robolab-paper-v1-paligemma-reorientation-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-reorientation-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: reorientation</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; reorientation</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-reorientation-success-rate" data-res="res-robolab-paper-v1-paligemma-reorientation-success-rate">res-robolab-paper-v1-paligemma-reorientation-success-rate</a><small class="grp">robolab-paper-v1-80-reorientation-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-stacking-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-stacking-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-stacking-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-5-stacking-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-stacking-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: stacking</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">16%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; stacking</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-5-stacking-success-rate">res-robolab-paper-v1-pi0-5-stacking-success-rate</a><small class="grp">robolab-paper-v1-80-stacking-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-fast-stacking-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-stacking-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: stacking</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; stacking</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-fast-stacking-success-rate">res-robolab-paper-v1-pi0-fast-stacking-success-rate</a><small class="grp">robolab-paper-v1-80-stacking-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-stacking-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: stacking</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; stacking</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate">res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate</a><small class="grp">robolab-paper-v1-80-stacking-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-stacking-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-stacking-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: stacking</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; stacking</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-stacking-success-rate" data-res="res-robolab-paper-v1-pi0-stacking-success-rate">res-robolab-paper-v1-pi0-stacking-success-rate</a><small class="grp">robolab-paper-v1-80-stacking-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-stacking-success-rate" data-res="res-robolab-paper-v1-paligemma-stacking-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-stacking-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: stacking</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; stacking</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-stacking-success-rate" data-res="res-robolab-paper-v1-paligemma-stacking-success-rate">res-robolab-paper-v1-paligemma-stacking-success-rate</a><small class="grp">robolab-paper-v1-80-stacking-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-conjunction-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-conjunction-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-conjunction-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-5-conjunction-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-conjunction-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: conjunction</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">76%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; conjunction</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-5-conjunction-success-rate">res-robolab-paper-v1-pi0-5-conjunction-success-rate</a><small class="grp">robolab-paper-v1-80-conjunction-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-fast-conjunction-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-conjunction-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: conjunction</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">42%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; conjunction</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-fast-conjunction-success-rate">res-robolab-paper-v1-pi0-fast-conjunction-success-rate</a><small class="grp">robolab-paper-v1-80-conjunction-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-conjunction-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: conjunction</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">4%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; conjunction</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate">res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate</a><small class="grp">robolab-paper-v1-80-conjunction-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-conjunction-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-conjunction-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: conjunction</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">26%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; conjunction</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-conjunction-success-rate" data-res="res-robolab-paper-v1-pi0-conjunction-success-rate">res-robolab-paper-v1-pi0-conjunction-success-rate</a><small class="grp">robolab-paper-v1-80-conjunction-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-conjunction-success-rate" data-res="res-robolab-paper-v1-paligemma-conjunction-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-conjunction-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: conjunction</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; conjunction</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-conjunction-success-rate" data-res="res-robolab-paper-v1-paligemma-conjunction-success-rate">res-robolab-paper-v1-paligemma-conjunction-success-rate</a><small class="grp">robolab-paper-v1-80-conjunction-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-counting-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-counting-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-counting-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-counting-success-rate" data-res="res-robolab-paper-v1-pi0-5-counting-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-counting-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: counting</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">72%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; counting</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-counting-success-rate" data-res="res-robolab-paper-v1-pi0-5-counting-success-rate">res-robolab-paper-v1-pi0-5-counting-success-rate</a><small class="grp">robolab-paper-v1-80-counting-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-counting-success-rate" data-res="res-robolab-paper-v1-pi0-fast-counting-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-counting-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: counting</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">56%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; counting</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-counting-success-rate" data-res="res-robolab-paper-v1-pi0-fast-counting-success-rate">res-robolab-paper-v1-pi0-fast-counting-success-rate</a><small class="grp">robolab-paper-v1-80-counting-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-counting-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-counting-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-counting-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: counting</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">38%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; counting</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-counting-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-counting-success-rate">res-robolab-paper-v1-gr00t-n1-6-counting-success-rate</a><small class="grp">robolab-paper-v1-80-counting-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-counting-success-rate" data-res="res-robolab-paper-v1-pi0-counting-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-counting-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: counting</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">10%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; counting</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-counting-success-rate" data-res="res-robolab-paper-v1-pi0-counting-success-rate">res-robolab-paper-v1-pi0-counting-success-rate</a><small class="grp">robolab-paper-v1-80-counting-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-counting-success-rate" data-res="res-robolab-paper-v1-paligemma-counting-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-counting-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: counting</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">22%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; counting</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-counting-success-rate" data-res="res-robolab-paper-v1-paligemma-counting-success-rate">res-robolab-paper-v1-paligemma-counting-success-rate</a><small class="grp">robolab-paper-v1-80-counting-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-spatial-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-spatial-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-spatial-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-5-spatial-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-spatial-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: spatial</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">23.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; spatial</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-5-spatial-success-rate">res-robolab-paper-v1-pi0-5-spatial-success-rate</a><small class="grp">robolab-paper-v1-80-spatial-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-fast-spatial-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-spatial-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: spatial</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">20%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; spatial</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-fast-spatial-success-rate">res-robolab-paper-v1-pi0-fast-spatial-success-rate</a><small class="grp">robolab-paper-v1-80-spatial-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-spatial-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: spatial</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; spatial</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate">res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate</a><small class="grp">robolab-paper-v1-80-spatial-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-spatial-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-spatial-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: spatial</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; spatial</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-spatial-success-rate" data-res="res-robolab-paper-v1-pi0-spatial-success-rate">res-robolab-paper-v1-pi0-spatial-success-rate</a><small class="grp">robolab-paper-v1-80-spatial-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-spatial-success-rate" data-res="res-robolab-paper-v1-paligemma-spatial-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-spatial-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: spatial</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; spatial</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-spatial-success-rate" data-res="res-robolab-paper-v1-paligemma-spatial-success-rate">res-robolab-paper-v1-paligemma-spatial-success-rate</a><small class="grp">robolab-paper-v1-80-spatial-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-color-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-color-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-color-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-color-success-rate" data-res="res-robolab-paper-v1-pi0-5-color-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-color-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: color</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">30%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; color</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-color-success-rate" data-res="res-robolab-paper-v1-pi0-5-color-success-rate">res-robolab-paper-v1-pi0-5-color-success-rate</a><small class="grp">robolab-paper-v1-80-color-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-color-success-rate" data-res="res-robolab-paper-v1-pi0-fast-color-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-color-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: color</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">8.3%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; color</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-color-success-rate" data-res="res-robolab-paper-v1-pi0-fast-color-success-rate">res-robolab-paper-v1-pi0-fast-color-success-rate</a><small class="grp">robolab-paper-v1-80-color-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-color-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-color-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-color-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: color</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.6%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; color</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-color-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-color-success-rate">res-robolab-paper-v1-gr00t-n1-6-color-success-rate</a><small class="grp">robolab-paper-v1-80-color-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-color-success-rate" data-res="res-robolab-paper-v1-pi0-color-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-color-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: color</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.7%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; color</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-color-success-rate" data-res="res-robolab-paper-v1-pi0-color-success-rate">res-robolab-paper-v1-pi0-color-success-rate</a><small class="grp">robolab-paper-v1-80-color-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-color-success-rate" data-res="res-robolab-paper-v1-paligemma-color-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-color-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: color</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; color</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-color-success-rate" data-res="res-robolab-paper-v1-paligemma-color-success-rate">res-robolab-paper-v1-paligemma-color-success-rate</a><small class="grp">robolab-paper-v1-80-color-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-semantics-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-semantics-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-semantics-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-5-semantics-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-semantics-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: semantics</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">21.5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; semantics</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-5-semantics-success-rate">res-robolab-paper-v1-pi0-5-semantics-success-rate</a><small class="grp">robolab-paper-v1-80-semantics-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-fast-semantics-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-semantics-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: semantics</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">12.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; semantics</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-fast-semantics-success-rate">res-robolab-paper-v1-pi0-fast-semantics-success-rate</a><small class="grp">robolab-paper-v1-80-semantics-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-semantics-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: semantics</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5.9%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; semantics</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate">res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate</a><small class="grp">robolab-paper-v1-80-semantics-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-semantics-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-semantics-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: semantics</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">1.8%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; semantics</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-semantics-success-rate" data-res="res-robolab-paper-v1-pi0-semantics-success-rate">res-robolab-paper-v1-pi0-semantics-success-rate</a><small class="grp">robolab-paper-v1-80-semantics-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-semantics-success-rate" data-res="res-robolab-paper-v1-paligemma-semantics-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-semantics-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: semantics</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">2.1%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; semantics</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-semantics-success-rate" data-res="res-robolab-paper-v1-paligemma-semantics-success-rate">res-robolab-paper-v1-paligemma-semantics-success-rate</a><small class="grp">robolab-paper-v1-80-semantics-success-rate</small></td>
+</tr></tbody>
+<tbody id="grp-robolab-paper-v1-80-size-success-rate"><tr class="grp-h"><th colspan="11" scope="rowgroup"><span class="gl">NVIDIA RoboLab / RoboLab-120 · RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results · Paper v1, 80-task simulation · Success rate</span> · higher is better · 5 observations<small>Comparability group robolab-paper-v1-80-size-success-rate · <a href="/benchmarks/?grp=robolab-paper-v1-80-size-success-rate#compare">Compare in the Atlas</a></small></th></tr>
+<tr id="res-robolab-paper-v1-pi0-5-size-success-rate" data-res="res-robolab-paper-v1-pi0-5-size-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-size-success-rate">
+<th scope="row">π0.5<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: size</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">35%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0.5; size</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-5-size-success-rate" data-res="res-robolab-paper-v1-pi0-5-size-success-rate">res-robolab-paper-v1-pi0-5-size-success-rate</a><small class="grp">robolab-paper-v1-80-size-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-fast-size-success-rate" data-res="res-robolab-paper-v1-pi0-fast-size-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-size-success-rate">
+<th scope="row">π0-FAST<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: size</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">35%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0-FAST; size</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-fast-size-success-rate" data-res="res-robolab-paper-v1-pi0-fast-size-success-rate">res-robolab-paper-v1-pi0-fast-size-success-rate</a><small class="grp">robolab-paper-v1-80-size-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-gr00t-n1-6-size-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-size-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-size-success-rate">
+<th scope="row">GR00T N1.6<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: size</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; GR00T N1.6; size</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-gr00t-n1-6-size-success-rate" data-res="res-robolab-paper-v1-gr00t-n1-6-size-success-rate">res-robolab-paper-v1-gr00t-n1-6-size-success-rate</a><small class="grp">robolab-paper-v1-80-size-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-pi0-size-success-rate" data-res="res-robolab-paper-v1-pi0-size-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-size-success-rate">
+<th scope="row">π0<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: size</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">0%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; π0; size</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-pi0-size-success-rate" data-res="res-robolab-paper-v1-pi0-size-success-rate">res-robolab-paper-v1-pi0-size-success-rate</a><small class="grp">robolab-paper-v1-80-size-success-rate</small></td>
+</tr>
+<tr id="res-robolab-paper-v1-paligemma-size-success-rate" data-res="res-robolab-paper-v1-paligemma-size-success-rate" data-bm="bm-nvidia-robolab-120" data-grp="robolab-paper-v1-80-size-success-rate">
+<th scope="row">PaliGemma<small>Off-the-shelf DROID-fine-tuned checkpoint named in paper; source-specific version</small></th>
+<td>NVIDIA RoboLab / RoboLab-120<small>RoboLab arXiv v1; older 80-task evaluation, not RoboLab-120 results</small></td>
+<td>Paper v1, 80-task simulation<small>Task scope: size</small><small>Environment: Simulation</small><small>Embodiment: Simulated DROID Franka Panda, Robotiq 2F-85, ZED external and wrist cameras</small></td>
+<td>Success rate<small class="unit">%</small></td>
+<td class="num"><span class="ov">5%</span><small>higher is better</small></td>
+<td class="num"><span class="na">Not reported</span></td>
+<td>Not reported</td>
+<td class="cond"><span class="na">Not recorded</span><small>Training data: <span class="na">Not recorded</span></small></td>
+<td class="src"><a href="https://arxiv.org/html/2604.09860v1#S3.T1" rel="noopener noreferrer">arxiv.org</a><small>Table I; PaliGemma; size</small><small>Date: not recorded</small></td>
+<td>14 Dec 2026<small>Source report checked and transcribed; not independently replicated by Why Humanoid?.</small><small>Limitations: The paper explicitly says its scores use an older 80-task version, not all 120 tasks. Difficulty/competency groups overlap and published counts do not fully reconcile. Repetition counts are not inferred. No current leaderboard claim.</small></td>
+<td><a class="res-link" href="#res-robolab-paper-v1-paligemma-size-success-rate" data-res="res-robolab-paper-v1-paligemma-size-success-rate">res-robolab-paper-v1-paligemma-size-success-rate</a><small class="grp">robolab-paper-v1-80-size-success-rate</small></td>
+</tr></tbody></table></div>
+
+</article><!--/email_off-->
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

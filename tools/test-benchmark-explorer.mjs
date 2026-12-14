@@ -48,8 +48,12 @@ test('coverage counts only explicitly mapped checkpoints and keeps all grades in
 test('charts and every source link work without JavaScript; all previous sections remain below',()=>{
  const html=readFileSync(new URL('benchmarks/index.html',root),'utf8');const dom=new JSDOM(html,{url:'https://whyhumanoid.com/benchmarks/'});const d=dom.window.document;
  const explorer=d.querySelector('#physical-ai-explorer');assert.ok(explorer);
- assert.equal(d.querySelector('main h2').textContent,'From model scores to tested systems');
- for(const id of ['evidence-grades','evolution','evolution-results','industrial-gaps','results','landscape','compare','observations','resources','atlas-method'])assert.ok(html.indexOf(`id="${id}"`)>html.indexOf('id="physical-ai-explorer"'));
+ assert.equal(d.querySelector('main h2').textContent,'Choose what to test for your robotics project');
+ assert.equal(d.querySelectorAll('h1').length,1);
+ const order=['benchmark-index','benchmark-analysis','robot-performance','physical-ai-explorer','evidence-expansion','evidence-grades','benchmark-details','observations','resources'].map(id=>html.indexOf(`id="${id}"`));assert.ok(order.every((pos,i)=>pos>=0&&(i===0||pos>order[i-1])));
+ assert.equal(d.querySelectorAll('.cov .tile').length,atlas.benchmarks.length);assert.equal(d.querySelector('.atlas-counts dd').textContent,String(atlas.counts.resources_with_results));
+ assert.equal(d.querySelectorAll('.robot-success rect').length,16);
+ for(const id of ['evidence-grades','industrial-gaps','results','landscape','compare','observations','resources','atlas-method'])assert.ok(html.indexOf(`id="${id}"`)>html.indexOf('id="physical-ai-explorer"'));
  assert.equal(explorer.querySelectorAll('#performance-cost svg[aria-labelledby^="bex-cost"] circle').length,10);
  assert.equal(explorer.querySelectorAll('#simulation-real svg circle').length,30);
  const documents=new Map();

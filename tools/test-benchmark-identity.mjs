@@ -90,7 +90,8 @@ test('the /benchmarks/ section sits above the existing views and keeps them', as
   const at = (s) => html.indexOf(s);
   assert.ok(at('id="evidence-grades"') > 0);
   for (const id of ['class="atlas-counts"', 'id="cov-h"', 'id="evolution"', 'id="evolution-results"', 'id="industrial-gaps"', 'id="results"', 'id="landscape"', 'id="compare"', 'id="observations"', 'id="resources"', 'id="atlas-method"']) {
-    assert.ok(at(id) > at('id="evidence-grades"'), `${id} stays below the new section`);
+    const earlier = ['class="atlas-counts"','id="cov-h"','id="evolution"','id="evolution-results"'].includes(id);
+    assert.ok(earlier ? at(id) < at('id="evidence-grades"') : at(id) > at('id="evidence-grades"'), `${id} is in its intended reading level`);
   }
   const { renderIdentitySection } = await import('./benchmark-identity-view.mjs');
   const section = renderIdentitySection(read(OUT), read(ATLAS));

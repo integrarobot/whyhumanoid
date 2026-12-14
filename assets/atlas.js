@@ -210,7 +210,7 @@
   }
   root.addEventListener('click', function (e) {
     var a = e.target.closest('a.bm-sel, a.tile');
-    if (a) { e.preventDefault(); var id = a.getAttribute('data-bm'); selectBench(id); if (a.classList.contains('tile')) reveal(document.getElementById('row-' + id)); return; }
+    if (a) { e.preventDefault(); var id = a.getAttribute('data-bm'); if (a.classList.contains('tile')) { selectBench(id, true); var target = card(id); if (target) { target.open = true; history.replaceState(null, '', location.pathname + location.search + '#' + id); reveal(target); } } else selectBench(id); return; }
     var g = e.target.closest('[data-goto-res]');
     if (g) { e.preventDefault(); var bid = g.getAttribute('data-goto-res'); setParam('bm', bid); setObs(bid); var p = $('#observations'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   });
