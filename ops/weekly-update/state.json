@@ -2203,7 +2203,7 @@
       "editions": [
         "source:undated:anima-component-suppliers"
       ],
-      "status": "written",
+      "status": "published",
       "private_payload": {
         "sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e",
         "channel": "Private local writer payload outside Git"
@@ -2215,7 +2215,7 @@
         "data_rows": 0,
         "existing_catalogue_unchanged": true
       },
-      "next": "Publish the static supplier projection from this readback; verify 23 profiles, sources and preserved hardware data. No production import.",
+      "next": "Completed and independently verified. Do not repeat the native write or import; future source changes use a new bounded plan.",
       "write_receipt": {
         "sheet": "Component Suppliers",
         "range": "A2:M24",
@@ -2238,6 +2238,31 @@
         "columns": 13,
         "cells_checked": 299,
         "differences": 0
+      },
+      "publication": {
+        "status": "published_verified",
+        "pr": 810,
+        "commit": "f7f9ee68aa6b008b1041dccf752984e312bafdfe",
+        "ci_run": 49266797992,
+        "pages_run": 49269681391,
+        "verified_at": "2026-12-14T10:55:26.046455+00:00",
+        "routes": [
+          "https://whyhumanoid.com/components/#suppliers",
+          "https://whyhumanoid.com/components/suppliers/"
+        ],
+        "suppliers": 23,
+        "source_references": 46,
+        "existing_products_preserved": 124,
+        "existing_data_files_unchanged": 10,
+        "public_files_checked": 14,
+        "browser_checks": 641,
+        "browser_failures": 0,
+        "native_cells_checked": 299,
+        "native_differences": 0,
+        "independent_xlsx_differences": 0,
+        "import_required": false,
+        "scope": "Static web supplier profiles; physical catalogue and API/MCP unchanged.",
+        "pages_source_commit": "f7f9ee68aa6b008b1041dccf752984e312bafdfe"
       }
     }
   ]

@@ -1,0 +1,25 @@
+{
+  "status": "published_verified",
+  "pr": 810,
+  "commit": "f7f9ee68aa6b008b1041dccf752984e312bafdfe",
+  "ci_run": 49266797992,
+  "pages_run": 49269681391,
+  "verified_at": "2026-12-14T10:55:26.046455+00:00",
+  "routes": [
+    "https://whyhumanoid.com/components/#suppliers",
+    "https://whyhumanoid.com/components/suppliers/"
+  ],
+  "suppliers": 23,
+  "source_references": 46,
+  "existing_products_preserved": 124,
+  "existing_data_files_unchanged": 10,
+  "public_files_checked": 14,
+  "browser_checks": 641,
+  "browser_failures": 0,
+  "native_cells_checked": 299,
+  "native_differences": 0,
+  "independent_xlsx_differences": 0,
+  "import_required": false,
+  "scope": "Static web supplier profiles; physical catalogue and API/MCP unchanged.",
+  "pages_source_commit": "f7f9ee68aa6b008b1041dccf752984e312bafdfe"
+}
