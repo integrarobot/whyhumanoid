@@ -12397,7 +12397,7 @@
           "header": "CATALOGUE_DISPOSITION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5f61dc153cffa8885b4f95ac3444a14e1ffe64d87885bb7c55dec89ef1f35e03"
+          "proposed_hmac": "b9d6456fbce02fc1d2f7691d534d0fbdec283f06dc4868f39898f3325061cf48"
         },
         {
           "column": "X",
@@ -20869,7 +20869,7 @@
           "header": "CATALOGUE_DISPOSITION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cb84227971b155d4f1bf9ff67964068e6493e0e060f0aa7d362391cc77874e1c"
+          "proposed_hmac": "191ec91afa816d5499376e8e16b3ef3bef71b064648c02c37e9bd0a9c2e8337a"
         },
         {
           "column": "X",
@@ -22814,7 +22814,7 @@
           "header": "CATALOGUE_DISPOSITION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ed7d76c3c18d60cb4fdce749571c44ffc8c62069bf112e18faa1b8a0fda10ae8"
+          "proposed_hmac": "0f67a8e51ec510d7dd1093cf22d3abb7a2efc5f9472beac67c54eed9aa6af61f"
         },
         {
           "column": "X",
@@ -23167,7 +23167,7 @@
           "header": "CATALOGUE_DISPOSITION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0c6cf2cb6cc52db23076bb9ba998b740b1e92d487ab86f2a4633f4865cc007b4"
+          "proposed_hmac": "061132cfbb99aa261a3bd2ae8f64ec60e3d4efd36cb69d9dcf7b59c0bebbf4bc"
         },
         {
           "column": "X",
@@ -26323,7 +26323,7 @@
           "header": "CATALOGUE_DISPOSITION",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "215bdaf40e6a12d42770a8a5f094f71eb47af308eb5a28514c7d501d27364b19"
+          "proposed_hmac": "3faf883159cf6d7c79a65be3a0315fac920a27b0d90d98c6ff5541ba42c70571"
         },
         {
           "column": "X",
@@ -111072,6 +111072,6 @@
   "private_payload": {
     "delivery": "Private payload retained outside Git for the authorised native workbook writer.",
     "cells": 12776,
-    "sha256": "18341e5cec78258114072d108633fabad71755429e73ac4c8bba345a8bf44e15"
+    "sha256": "c8eb1bb83f60173aa7193d3aac115bb86759bd07cf130980b5725c25edc0fafc"
   }
 }
