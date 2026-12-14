@@ -54,7 +54,8 @@ test('the atlas addition is additive: every earlier benchmark and result is unch
   assert.equal(robobuilder.results.length, 3);
   const expansion = read('ops/benchmarks/expansion-2026-12-11/native-readback.json');
   assert.equal(expansion.results.length,543);
-  const ids = new Set([...before.results, ...agentic.results, ...robobuilder.results, ...expansion.results].map((r) => r[0]));
+  const redesign=read('ops/benchmarks/redesign-2026-12-14/readback-summary.json');assert.equal(redesign.results,878);assert.equal(redesign.records.length,878);
+  const ids = new Set([...before.results, ...agentic.results, ...robobuilder.results, ...expansion.results].map((r) => r[0]).concat(redesign.records.map(r=>r.id)));
   const others = atlas.results.filter((r) => !ids.has(r.id));
   assert.equal(others.length, 2717);
   assert.throws(() => addFromReceipt(atlas, agentic, { receiptName: 'x', builtAt: '2026-12-08T00:00:00Z' }), /already published/);
@@ -187,7 +188,9 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   assert.deepEqual(radar[0].observations, []);
   assert.deepEqual(radar[0].measured_changes, []);
   assert.equal(Boolean(radar[0].first_published_at), Boolean(radar[0].receipt));
-  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length);
+  const redesign=upd.filter(m=>m.batch.id==='benchmarks-three-levels-2026-12-14');
+  assert.equal(redesign.length,6);assert.ok(redesign.every(m=>m.origin==='product_update'));
+  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length + redesign.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');

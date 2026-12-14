@@ -1,0 +1,3521 @@
+{
+ "verified_at": "2026-12-14T05:44:22.796844+00:00",
+ "benchmarks": 3,
+ "results": 878,
+ "previous_results_identical": 3282,
+ "readback": "Native Google Sheets content matched every planned cell; blank/null native cells normalized as empty. No old result modified or removed.",
+ "records": [
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-whole-body-humanoid-success",
+   "sha256": "601679691f49ae76e017eab7fbd56a8c65fe88e6b904e0be40adaa2bd1a14f8c"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-whole-body-humanoid-latency",
+   "sha256": "3576326d7f6e8e3cff28884cdd473acfb18a7923291a5eca0a6041bbc177711a"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-whole-body-humanoid-cost",
+   "sha256": "ba6f8ffdcf456e1149400614bebfc7e15735ab3ab0cbda29e8b58dae131c9ad6"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-whole-body-humanoid-success",
+   "sha256": "ea20c5a8d2792341306e0a8ae2cde5aedb30d9fe80ce042fe6ebea504bca9f8f"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-whole-body-humanoid-latency",
+   "sha256": "4261ac2e1dc694c7abc586b8da1f254d26e1b3b68c6011b25bb4ba4dbfb33e1d"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-whole-body-humanoid-cost",
+   "sha256": "3944876754a17b4ea445df132194782440df6bcb8b9b6e9bbdf1ad81125ba4b8"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-whole-body-humanoid-success",
+   "sha256": "ab31a7258a16b60b83219ba9a6901b3783957a5db2716c28d4591f2d322a0317"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-whole-body-humanoid-latency",
+   "sha256": "281015c2fa15de9fbb27e148e3a911f38da0badef98892648e83a2a983437c89"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-whole-body-humanoid-cost",
+   "sha256": "bdf38cb6b6e255127643de80607f49cc8cb432421204099c1eddc53d7119123c"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-whole-body-humanoid-success",
+   "sha256": "f0ed8d91b621527ef82330b367f27006829cde09d9975e5e4e448a2bd13f6589"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-whole-body-humanoid-latency",
+   "sha256": "4b4a15b6425c58521fafaab226245c9123b1cf1a0ac7f357c61166ba72ad5a31"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-whole-body-humanoid-cost",
+   "sha256": "5ce276b7fee8f6f006aacc8d8b1da48a5a476bdd1a3de6e70bf50ef4a4c4c314"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-dexterous-hands-success",
+   "sha256": "ab14d09dad65137657f9ae0113749552bbf6da351542ec1090172121d7f1773c"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-dexterous-hands-latency",
+   "sha256": "2fa34e29f7349263741752314586d07593f05982421eb92cfa705dd2f2074701"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-dexterous-hands-cost",
+   "sha256": "a198e4f90145353ac461f13f8a767f0f8aae239f24e676b2fb39be15ae4c669f"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-dexterous-hands-success",
+   "sha256": "df77155bab5bb7c5778ca40694d377bfc298103e7f815c6530d5d9c94350bc6c"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-dexterous-hands-latency",
+   "sha256": "68a18d180a005eebd7171e4dde32cecaace7d9288d65d217d434284995958c73"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-dexterous-hands-cost",
+   "sha256": "6eb58310f9e56aa965f2f12810a19141e8b957c75b632fd2e37b401175a8d350"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-dexterous-hands-success",
+   "sha256": "d6a17a318fb16fbfa48c9c4b84f4cdbd0881dfe56278160a5bb2cd730ca2e000"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-dexterous-hands-latency",
+   "sha256": "fa979ea3ebfb2f72f755f3be1857dbff3b35402cd27b2d71f892afe2b56610ae"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-dexterous-hands-cost",
+   "sha256": "ef8fd79958cea3b1df367bd94210a279163ea195df2f40be7202475bea2dc427"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-dexterous-hands-success",
+   "sha256": "e8a99761fb489c20d529a36bb834eee492927bd933e68edd4a946d2324824e19"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-dexterous-hands-latency",
+   "sha256": "b1b4bd8858622243424003b15e6618913fe316206966801b48222aa321e7da2d"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-dexterous-hands-cost",
+   "sha256": "974fc24a892073473cae6b6a11b0b72a6d4e1fbea2746027ac586a2445810c8f"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-mobile-bimanual-success",
+   "sha256": "21c2d0e386d9982a1e88ed6cc2b6c9b071ea58ba2dbfe9d49dcd32e88b2299e6"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-mobile-bimanual-latency",
+   "sha256": "2fab93a7726b259960bd9ca00023ce2ba1268a7fec7c0ca0b9b7f19665041d86"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-mobile-bimanual-cost",
+   "sha256": "c68dffbcf2bf60239fd65ef4ea5dd7cb4b3929b4ce33b0bee8b715fabf29d2de"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-mobile-bimanual-success",
+   "sha256": "e57e9868aef30b4b0a73e2901bbfaa163dc391e237fe54f77d01b7ee46b35718"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-mobile-bimanual-latency",
+   "sha256": "885478820e931362006846d463da934d479b815373cf57d083f60e63c6dfece2"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-mobile-bimanual-cost",
+   "sha256": "5739709cb8c810f97293bb4d18f62684fd2c7905ec8e61110047a91237d54076"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-mobile-bimanual-success",
+   "sha256": "18f03e7c4e0b0c5119568fa175c01709d124c73ff06da4eee78c49607c5435fc"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-mobile-bimanual-latency",
+   "sha256": "4ce89f5f2aed67a29d99a4c866b7b29bdf99805ea3c1ea9a2ee5a62b06363656"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-mobile-bimanual-cost",
+   "sha256": "36a1dca5e2793fa5dfb7ae02caeed482c31702825a4bfa623a0f3fdb7f860089"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-mobile-bimanual-success",
+   "sha256": "73c5b7d8b59bd77ffe4ff6e12be5959aba4f88a1d182174009e98612c51ba8e2"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-mobile-bimanual-latency",
+   "sha256": "45f4243068de573ec519141079ef9015edaeca1298c0c6e6ccfbd215c607ff08"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-mobile-bimanual-cost",
+   "sha256": "995fdc82ad0c912d2ee2c6f1330fc2a7613a7b019babb783d4d176a7d54d7969"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-fixed-base-bimanual-success",
+   "sha256": "6b6cf96d8192e217a69ec48e1f29a2859226bfd619632108483793944a7bd094"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-fixed-base-bimanual-latency",
+   "sha256": "963f48e160594cba4844ec641611df96c6416df3dd60bf7e76c8e4838be1efba"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-fixed-base-bimanual-cost",
+   "sha256": "fb83908b54e389b27e4f48c45ea9e4190acfc8899ec73d1b8b0457b4855be5f0"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-fixed-base-bimanual-success",
+   "sha256": "f100c1dc2173fd7d6367f4a03d3b0b5c6f67eb6fc02bc0e7500f95568e9040a8"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-fixed-base-bimanual-latency",
+   "sha256": "6ad876d0a2296eddf151f78ed9f28fb5195e8b5acc79b13e5668b3dbd184fbdb"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-fixed-base-bimanual-cost",
+   "sha256": "1771eb5faad6ecf635e8cf1adc5f13d16bbd5e90154188196dd405d2867a7f95"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-fixed-base-bimanual-success",
+   "sha256": "2133defba7344a63f072aa0609ca6fb876b38829456e8b791db8e8ce8b26d691"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-fixed-base-bimanual-latency",
+   "sha256": "9dc11cb7884545ca4eda049cb3df98fae12441377e090b9d5aa93f7e5e5c26b5"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-fixed-base-bimanual-cost",
+   "sha256": "519888d5efe3b7e3512c39f213b91a0c19dcf9eee399a5e044e6d371045a0ff8"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-fixed-base-bimanual-success",
+   "sha256": "76b5d4299f6f834ad7b44eb37890bdce24a28396946a3d4dd756615cd5997dd8"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-fixed-base-bimanual-latency",
+   "sha256": "cd36efd84c8d0b2e7bf317af610172689ada3fd264dede0dccd696cca31082df"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-fixed-base-bimanual-cost",
+   "sha256": "1cb143e5456e9026acf3394fc8b2882729612e065e85ed6b89182e3615cf9ae9"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-overall-success",
+   "sha256": "22e2b423fbe7c8e265d0ab800a7ce59db2c70177f257461b41efb81f11fc6c60"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-overall-latency",
+   "sha256": "f16f5c2f3cf1fd58c9327dcb3cdbcfe40e51705df3b1c16f0e5f214418363528"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-overall-cost",
+   "sha256": "13cbf28f8c1b43c79ff6c041b78fe1d492b32f76c24aec144df9472d22fbae19"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-overall-success",
+   "sha256": "dd21e74fc1ac7c8f91f23497f6da8bda3eeaed8ca2477d9d330e51dac1adedb6"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-overall-latency",
+   "sha256": "f8d852282e31cc86959f2733b9277976e9886ab422c48b522bd61c3ec9699c82"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-overall-cost",
+   "sha256": "b9e33ce77ba9e085b5e2b974df99910037dab989f198bce414e82414c21a2e5c"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-overall-success",
+   "sha256": "76ada649afb8c6e25e6637bf11321f8b78596dab7a5cfbcd6565506464f37e1c"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-overall-latency",
+   "sha256": "bb2df19e6a09dd7efc57e938c7005a68a9344327782f143d8642ae733d4b93e2"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-overall-cost",
+   "sha256": "600778150620384f27d8f14272a096e408adcdedaef14f0b11e8eac8ac24bb6a"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-overall-success",
+   "sha256": "7aed084abbb1a7f64857762e762a6efce662c4ac72f722a74bbde911743d900d"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-overall-latency",
+   "sha256": "fed02378c66a221b4f062d7935630faa03b0168e48f61aae676ad2fa56caef63"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-overall-cost",
+   "sha256": "05bdf19bd914572d24037f14abfc30d1eb3b7842bef86f06636cefb7aa7c60ad"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-whole-body-humanoid-progress",
+   "sha256": "c42900dbdf591390f70dbff45b998a27118aae603e49563b90056bfb559f9868"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-whole-body-humanoid-progress",
+   "sha256": "bc006adafc2ffb4e7775fd2e4243794e85908960dbbe608f6e2c5af66a560921"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-whole-body-humanoid-progress",
+   "sha256": "d7a117142f0254a72344ecac5cd4aefc2dfe1c5a177b58c4679ce1cb083c8c12"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-whole-body-humanoid-progress",
+   "sha256": "18ca1e751ca1e46109ddf345ed1c445ffb8bba16ea9b6914bff6827c419d4b2d"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-dexterous-hands-progress",
+   "sha256": "2fb2684902e569e72560bc1caa3fd8c8933bebed6e538b07054cdb7e46984311"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-dexterous-hands-progress",
+   "sha256": "d7d9d8ad54490deeb46d38e67327d726df764f218a3e5b0744f9996315735cf4"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-dexterous-hands-progress",
+   "sha256": "04901924d5b50a6cdcea11690a95381eefb5b4229a53686b1c69151c3929ec17"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-dexterous-hands-progress",
+   "sha256": "9dd39f1da68cbe4bb1fb7d07a70e9a244eb2f131a2779925260491518e81569a"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-mobile-bimanual-progress",
+   "sha256": "d41b445fb4b0034365df47a4681c998b6c613bcd3c06ffff66569809149bd8d6"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-mobile-bimanual-progress",
+   "sha256": "4be3d47bdb2691d44a8635eb457ff1f5ebb10952c5e33e24298dbb2fa8d20b63"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-mobile-bimanual-progress",
+   "sha256": "90c04d404b80ac44952bc43d54a7dc72fd95eec84b733bea63250c6b3d9b2fb8"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-mobile-bimanual-progress",
+   "sha256": "3dc63b5a57d4ad1fc735b698a63addda371af5dd9a5ffb77bc7df56ab80b9a9c"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-3-astra-fixed-base-bimanual-progress",
+   "sha256": "9d5bb45c5224f829e34d016db9063a2d87ba44c3a7fad6f5fec224225ca42060"
+  },
+  {
+   "id": "res-currentdojo-202612-gpt-6-2-astra-fixed-base-bimanual-progress",
+   "sha256": "5967f62b210c843f1bd3be457ecea44a433158974e188fffd5bfba2be97e21b5"
+  },
+  {
+   "id": "res-currentdojo-202612-gemini-4-neon-fixed-base-bimanual-progress",
+   "sha256": "80e65aab195e3eadb4fb4e99f7134374c9af7a299e06b592763e24d0112cb0b7"
+  },
+  {
+   "id": "res-currentdojo-202612-claude-fable-5-2-fixed-base-bimanual-progress",
+   "sha256": "b061ef48fd27f77de2b531197e2c0dad2fc08be7579dbf6b9b15a39c2bd3ff1d"
+  },
+  {
+   "id": "res-aa-real-v01-20261212-gpt-6-3-astra-index",
+   "sha256": "64c67f71b3b97c1b275741de1c0ac3096120370668b798ae7760f8d73cf38d02"
+  },
+  {
+   "id": "res-aa-real-v01-20261212-gpt-6-2-astra-index",
+   "sha256": "a2b8b6d0a4dee9135ced6d54db16c246ba7d81d04f71a7ccc06dab4dd9d0c5cd"
+  },
+  {
+   "id": "res-aa-real-v01-20261212-gpt-6-3-astra-time",
+   "sha256": "9739573d119116925f6ced77a90f3cfba0657b0a2ee4fa87b3256b73b75cefaf"
+  },
+  {
+   "id": "res-efe-overall-481-gpt-6-2-astra",
+   "sha256": "a12af0f838732ff048c1613759f00ba9d13db54fd91ff705d79222ec17138c48"
+  },
+  {
+   "id": "res-efe-overall-481-claude-fable-5-2",
+   "sha256": "73a0192cf9c8fa1f6a5dbbfc46c1224b203b45f10efcb20c6b45d8c53d870f3c"
+  },
+  {
+   "id": "res-efe-overall-481-gpt-6-astra",
+   "sha256": "32ee6632719cc1f0066fa627036d1579d1bc79fcab4382630af3e8620200541a"
+  },
+  {
+   "id": "res-efe-overall-481-gpt-6-1-sol",
+   "sha256": "4b59a170ad7539b11c1a4ffb204c3a7c36441f72b12b49fea7901b1aa0bca46c"
+  },
+  {
+   "id": "res-efe-overall-481-claude-opus-5-5",
+   "sha256": "ecc9f2181e3f7ddae18a267ddd099557452c324142f03c03d7ff275fb447484a"
+  },
+  {
+   "id": "res-efe-overall-481-gemini-4-argon",
+   "sha256": "530d15d29e328912aeb91fb24cfff1a8996df8fd4e9740852838cb4961fd1310"
+  },
+  {
+   "id": "res-efe-overall-481-kimi-3-1-pro",
+   "sha256": "cfef60da952315de6d7bf606b66999fefbae980dfa57de988e6212e97828b36c"
+  },
+  {
+   "id": "res-efe-overall-481-qwen4-max",
+   "sha256": "33e913176c8f0405d276307fd90fed53c2ade614ce3ebe934dbfc54aae6f33a7"
+  },
+  {
+   "id": "res-efe-overall-481-gemini-3-8-flash",
+   "sha256": "2c47574b5f2cec3c354304364334b2f8372962d672749686335653afbb7ffa14"
+  },
+  {
+   "id": "res-efe-overall-481-deepseek-v4-1-flash",
+   "sha256": "61b11cc4a4251a4cefe5d093839d6f38f38abe88b73cefaf548519a9b2b2b77f"
+  },
+  {
+   "id": "res-efe-overall-481-glm-5-3-flash",
+   "sha256": "b598e0c8f6e06c10ed626069b596b94c11100dd36830ee63e2f20b824cac3f5e"
+  },
+  {
+   "id": "res-efe-runtime-20261212-gpt-6-3-astra-selected-seven",
+   "sha256": "0fe8fd9cd3ce385ff1b78c734bbd493e32dc6b1b4353b811142c283c9e54ea5a"
+  },
+  {
+   "id": "res-efe98-202612-gpt-6-3-astra-pass",
+   "sha256": "297be113895911dd164254fa1781495828fceb035d1b20786d3657aad8f8dbec"
+  },
+  {
+   "id": "res-efe98-202612-gpt-6-2-astra-pass",
+   "sha256": "d8f8b7191c18e910d0397c1b6b6310b60eec8af50e385206394a86efbe7bb04c"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-80-task-overall-success-rate",
+   "sha256": "5a55aba187451abbd234f56e95a6efae3ad0762c152233b1364a54200e33b68d"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-80-task-overall-mean-task-progress-score",
+   "sha256": "c6b83aaeccbe62d29ecb4c898be2468ed20617a62e75158f766157bf5410e415"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-simple-success-rate",
+   "sha256": "b317064fb998682ceec0a65e1b8612bb2d7234ca765e65757f9ab2303182ef2b"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-moderate-success-rate",
+   "sha256": "aea2266fb3c9bd5fe2970adb5a278a363c3b19a3ff58b593d9924459c870ffe5"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-complex-success-rate",
+   "sha256": "3d52c3782bf4980acc27a22c5205aa6fdfd7677703e1cb979c308b5c5c52b714"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-affordance-success-rate",
+   "sha256": "6a696bb90f1cb2814ea910046f4d154950d51c7f88cee3719c938c680af97270"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-reorientation-success-rate",
+   "sha256": "fe32b15ac1a230061644b0b7dbeb6a4423160c885b6dc17e0d3638caedfa7b5f"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-stacking-success-rate",
+   "sha256": "4fefb532d9d1fea77ff09299ba306861457a2f9180e47ab186457b98ece16f7f"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-conjunction-success-rate",
+   "sha256": "6b39a9a6b52e7ffeeccf116669f07badae71fac89ad15577f4ae097cdfa0b10f"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-counting-success-rate",
+   "sha256": "1687c73c4252f3efe737cc16436bfc0a3a010fdb0a27e95ae5e4288041911ead"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-spatial-success-rate",
+   "sha256": "98fd86d5d18dfa0f9a244e99ae108d442e2c2f4e14d15732ef07a937f8b433c8"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-color-success-rate",
+   "sha256": "734b9268b73c4572a8380852e0dca53b77192c0237387acf22a196d0c4ca17f5"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-semantics-success-rate",
+   "sha256": "ec5ecca31526a6274cef5cac305c8fabc261a89ebf5ced1cb035b55049ea9403"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-5-size-success-rate",
+   "sha256": "1facc0b930bdbeafdbb6284ac88dcfe74aff949c63cde73eec9072487617967e"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-80-task-overall-success-rate",
+   "sha256": "837aa3c7121af11acedc988ebbc233832dbbc36559f1908a52d9b04f6179b29f"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-80-task-overall-mean-task-progress-score",
+   "sha256": "37b8a498478ae6c718eb04f977b366ae3ad65ab268541e5d14c5688f07ad69dd"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-simple-success-rate",
+   "sha256": "e40cc106aa70e1cacdb23ff9a6c6c13a536044206d739b12562453774d4e6016"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-moderate-success-rate",
+   "sha256": "8d249e88d5c1a35c15a5678be59d7afb301ec9292de62060d8a190d7faf1ec0a"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-complex-success-rate",
+   "sha256": "42e0fe38d5dea68ceea92930e93183e0f6671eac342d1ab86e3c210ff389cb4c"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-affordance-success-rate",
+   "sha256": "0c3a9fc8e8e9affb9100e130354c38b5301f0709b7af2f228506d25f05a8de88"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-reorientation-success-rate",
+   "sha256": "032539da12713655e13511af3af63ea953c0c5b744e90fbb6f26ee37787ef26e"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-stacking-success-rate",
+   "sha256": "2b12b18352ce638447ecabc592f040b7ff5696b7eaea63f7502736899ba5808a"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-conjunction-success-rate",
+   "sha256": "b72ae2eab99c32d7b01f1f0cbf7161ebdcc9c455db1fffff94843e56e3ed8b5f"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-counting-success-rate",
+   "sha256": "e3e8b48de66d2668b160ab01ecf889235e7fa61867f38f8164ab1bf504209026"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-spatial-success-rate",
+   "sha256": "36461daefe96e27983df696caf6cc73ce0b2817b45d7d2a15cfbe4b709a1c433"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-color-success-rate",
+   "sha256": "a88801494c809c35b66dafff8462e77e2a73163c4fc46b025051f20d30637325"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-semantics-success-rate",
+   "sha256": "8e4b93427b1c4122165564994f3e3c4b9f40da507182eab57d68be0bd0f77d22"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-fast-size-success-rate",
+   "sha256": "24344119e014c4aed53fd319c57e42f99a6653b8e776ed9a0a7d6f8503d79f65"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-80-task-overall-success-rate",
+   "sha256": "bac110adfe276d15c927d091a99a361130a3b52c11a21e44b91140113aa89a95"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-80-task-overall-mean-task-progress-score",
+   "sha256": "364853be460c0ad42c2006f1c5051934695f3b5abce02d5ae00f94e36468fc09"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-simple-success-rate",
+   "sha256": "48a157c8e5664105d2287034f7d7f78fc480663f2e08447fc1626a97c23cd396"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-moderate-success-rate",
+   "sha256": "be587c585cc9c09cee94851309d942bb9a0ac7dae4c5fee46b5e1cb93189dff1"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-complex-success-rate",
+   "sha256": "1138318473ca0238981ac02c38c1a8a36a461282444b13bb5a9986a9eba066af"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-affordance-success-rate",
+   "sha256": "eba36180cdaa9879fb29374772a12eceb2d39a1eb3f5d405dba927fecd74722b"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-reorientation-success-rate",
+   "sha256": "9e44228c662f6fb7bd0a49d01e040a4a74c44822780aae63533014f42645327c"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-stacking-success-rate",
+   "sha256": "dfefd07f896382537ed369aa65f5b2497663d3f37038efc88931f1aee955a0e1"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-conjunction-success-rate",
+   "sha256": "64f662c333b30071eb83ed9fa5a58d5034c45f170e5e1e7410120a42506217ea"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-counting-success-rate",
+   "sha256": "5e867e485de95fff4703983de94c7d7e066e2bff092b469493b1029fe7e49194"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-spatial-success-rate",
+   "sha256": "b8604a70e50e8875fa0d67e947788a245a211b6017850af4a2500525204cb60c"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-color-success-rate",
+   "sha256": "8968a612b219b9e6749f006000158d402b025111c67ba127ad7a416aa46bcfac"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-semantics-success-rate",
+   "sha256": "771ead8c16200f3204f4b68dd0bac651b106b6eb814bf36b6282b737c7c77da4"
+  },
+  {
+   "id": "res-robolab-paper-v1-gr00t-n1-6-size-success-rate",
+   "sha256": "c82c4de3757d8efcd6393e61e4d74bca22433b994ac3e10e2f31baea41491a81"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-80-task-overall-success-rate",
+   "sha256": "1b703eb2b73d6c9a4fc10496b5db185062170f504b1ff164ef82f2d9a8bffc18"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-80-task-overall-mean-task-progress-score",
+   "sha256": "379359f0fe68f0b6ec9a974b59039f037f62a873fc0318226e5c943c02bf35cb"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-simple-success-rate",
+   "sha256": "a3517b85bff015ecd343a0ce69d9f020c44e08d69b1873d4a7c0fd4fb3f30827"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-moderate-success-rate",
+   "sha256": "7312e3b316de3b682877e1486f79c021697fdc0ff7542f67b36e9630f7af3ca7"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-complex-success-rate",
+   "sha256": "71983a91c6a4ff3f572001cb10ef7e525aef6456fd60b7d73df01c5ff5fdfbfb"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-affordance-success-rate",
+   "sha256": "90b5654ffcd2b2153b4da42c63289a33de4626772d688cefdf0fca0ccbc2c455"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-reorientation-success-rate",
+   "sha256": "6fd26a4203fea465f36554db332794ad0447d7dda22032fecfe5e85646e7dc2d"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-stacking-success-rate",
+   "sha256": "dc9843519d842bd7aea173ae617cbe3ff6c290c29f0c6aa4196586b56a26d141"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-conjunction-success-rate",
+   "sha256": "64e8164e344b3edc9cf6c933cf6a164c61bed1ed9dbe79e2b8d8a69d70477a91"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-counting-success-rate",
+   "sha256": "09c8ae4d4bdf267e057b2c972c00c9fa3f18999cec96c54cb103ac0b1029464a"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-spatial-success-rate",
+   "sha256": "6c53c728e8b85633ba470e61e34d36d08cc3227239cd8fd59f47ff3ac7a51d93"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-color-success-rate",
+   "sha256": "85b91573418b9566dbad02d4685685a7c156b349cfe81e02b89bd4e9b2a7962c"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-semantics-success-rate",
+   "sha256": "47659009c00d1e5647d30fb209a6a9785de26b9997297927a7514906e6d4f4ac"
+  },
+  {
+   "id": "res-robolab-paper-v1-pi0-size-success-rate",
+   "sha256": "8d46d5d051663f310ed6050690bb338b257713dd2ea9ea5c9470b944d107d98b"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-80-task-overall-success-rate",
+   "sha256": "c8c8d28d24947ce53984ff22f22fb8fee5fb6f9df991979572e6b22ce99e741b"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-80-task-overall-mean-task-progress-score",
+   "sha256": "321ca30f6a14943a0270e0ab44a07bcf76c4b99bd0c22b89cde8d63cb28bf1e4"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-simple-success-rate",
+   "sha256": "b38f762b558356454c7389d33fdd3b591bb9c59719d7fcc96c8919b8488fb1ae"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-moderate-success-rate",
+   "sha256": "77534584d86ce9b6c16848bd4bff66c484074ef5db764abc24d120e454c06e91"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-complex-success-rate",
+   "sha256": "ab562fa316d747a19426c6b3fdbe1f1eaf6ce013046f66b92dae29cf000b3060"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-affordance-success-rate",
+   "sha256": "430cd475cccb26279544268adc1b9beaea3404d7aaf82c9c1418bbe2b4d5eb6a"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-reorientation-success-rate",
+   "sha256": "9e58c3f4932e48f8a6f45995438d6b1f8e88bf12dc30166563f17692af85d059"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-stacking-success-rate",
+   "sha256": "3d1fed4edcc8572c275945a66492adbe2c95734073320d76c8e00b5e2706be73"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-conjunction-success-rate",
+   "sha256": "689c6bccda3b4b33f894d1658c2e968f1d7736fb24df9edbd4d326f3ec0aec8c"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-counting-success-rate",
+   "sha256": "89b31f13c7374412fe6881a02a219b7a39da6294fa118b6e54161497d0871962"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-spatial-success-rate",
+   "sha256": "12135fac3539dcbdf18e8cfae8afa0a62f7315be7da9937cbf01417bfdbffb39"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-color-success-rate",
+   "sha256": "572df4c7b7bd283efb8ccf2ff9c5d5d3461273abc7b21cec820a72ed00098db0"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-semantics-success-rate",
+   "sha256": "30379ed35ddb9a9208820fe5b597001c0a11eac98e979838054fd9c22f05b1b8"
+  },
+  {
+   "id": "res-robolab-paper-v1-paligemma-size-success-rate",
+   "sha256": "0027411570d512f985588f32abecada2b2006c4b7f9c7ffa6e296cbbf65f15a6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "cd74fa36a9e0882d846947d9cc9fc8bb9980f280d962629e83b05fc631dd6563"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "b865f3fc9e7811cbc2011a21c40b7acec956fb7b90d722ede44574c166ec4de8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-office-10-task-aggregate-success-rate",
+   "sha256": "8d2ef149ee9f55ca95848e34b889e80cf13de455a97151a14ad0a8687bb73784"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "b0ccb07e9a0e91a909bbe272b18a31928eaa9c6c3fce52d45c1de10a39b55cf4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-retail-10-task-aggregate-success-rate",
+   "sha256": "147ad8533ba48736d559a5f15a7efd622ae32b1c6891339198d15314636d22b7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "806a55ea4484377054610171f1f848be15826affde6cd364aa514bb718cff614"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-industry-10-task-aggregate-success-rate",
+   "sha256": "a9acf50c04df3ff72402271c002e077d1837ee97c7725745ac134d5b9848e253"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "ba3940ecbc1c0295f53c186c23d22b22883f40859517fd384350c43987733f01"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-40-task-aggregate-success-rate",
+   "sha256": "0fc690ba405f27880634c9a6a8507140766db539e247ebecc26e2d5768ea4507"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-40-task-aggregate-mean-progress-score",
+   "sha256": "7d20c72c36c98262cb320d06ac5307902b56b53b66cd05d3accdc690a85914ff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "f7200ab92e8cb64603ba94fb771b9219594b3c6484f7dc8056a0760cb892b064"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "c84d5e0ee39faf7aa41d57f68211bf9c7c4df82073bbd955e1e9cddb60fcae47"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-office-10-task-aggregate-success-rate",
+   "sha256": "e5562e88999adf98fc75cefb347b71e75905e909af89dc1b16bfb25f0f50d6c9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "f2e2c78bf65b01d26030a68958731f0cc0680773fa60a8890f96715b08d72950"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-retail-10-task-aggregate-success-rate",
+   "sha256": "4f9d409984eb29f6d15187346dcab9305fab684487ce223d7f160c57e3738e64"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "132480bf28453abe490fb5fc69262346d3ec473be1093a40171597cd52d336a7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-industry-10-task-aggregate-success-rate",
+   "sha256": "63a90a08bca8d66b408711b88fa9a3453c4055f055c6f52c454406d040f1b807"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "d6ac1342242a4fe8b9f33c52c80b66a5b60b28c88139c8acd447ac53260b29c5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-40-task-aggregate-success-rate",
+   "sha256": "bcf29628362453ae1ab45f07126f158a258a7159bcf05f1dceb2046505a0f713"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-40-task-aggregate-mean-progress-score",
+   "sha256": "3f1db72c41cfcbdccc4d370e6b9328e473fb8058a91730f197427db4ec3c74b6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "84606023267694442c49b104320ddc35f24c0872e0d4f40a6dd2f55b5af05c73"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "08094276130f855c65cde4d5c8cfd276611082ec9abecfde820e0b361773b220"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-office-10-task-aggregate-success-rate",
+   "sha256": "acc589a2004ed941ff6ee37f9ac8c97abb860e1ea7a960bcfedf98231ebf0b36"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "aad54a295c5f2bb205dd416ec3e7ba736227add112da4d0e1edd0c12240bbfce"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-retail-10-task-aggregate-success-rate",
+   "sha256": "07833299ce261b949137b47ce60e5a83def317cfd6d5f29d9461b95c4356af2f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "97c820edd490795055fbb30863fd2e983a55309cea9eb57d36bac831deb5abe6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-industry-10-task-aggregate-success-rate",
+   "sha256": "9960d16b3696e8e00d372b79ffd786c793fd02cbe6689713de22387c029c1a25"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "648527f72eb7f57110feff75bc3ac27ce669a616252e2dde18ee5b11af77c595"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-40-task-aggregate-success-rate",
+   "sha256": "47b1e16642a326defd7a325eda92a9a1b02a39477e5a4464083ef14e5799c679"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-40-task-aggregate-mean-progress-score",
+   "sha256": "f7b1d700e8f96ccbda1b49db9774cb1afd93929feccb3dc6c345ca3870fe0673"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "1e6a01ed2f67d587c564919af5c394d70d8b668381983572e4014df7a35966eb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "9a6a2a6961a76b7469aaf57168b6342b75249f0f9f23dafb1f3a39f778ddf6d6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-office-10-task-aggregate-success-rate",
+   "sha256": "c08ad10f676e04908fb9e3cbec073bfdd802a16c098955faf18aacd4da576c8e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "6b03743785a997fd57ceef63c02d578792b3186402059211cddf020ab74d95c1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-retail-10-task-aggregate-success-rate",
+   "sha256": "d487c2acf544b516d6b2c6225c8d6272623f0ca3af76422ae9328cccf8a27b60"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "2fc58869c04ae4931679be2798c0a58ebc9e0390f97098c301c924133b79c821"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-industry-10-task-aggregate-success-rate",
+   "sha256": "dcc9a3d520b3e83201be7ebe06579faac138df56952d534afd3abc893682f8fa"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "21f34a8fc8c6d40675e389661c5d6cf0ca8f3c5ad257d78cbea4fab85560459c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-40-task-aggregate-success-rate",
+   "sha256": "5b2b7b192ca781b28585c763fe1dcb59fc88f17b8dcb6565e129b0d5f8ad5371"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-40-task-aggregate-mean-progress-score",
+   "sha256": "ee024bf0cb59a77e1386d228dc2e8cca218f9920f773ce54a623742632ad94ba"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "0caa0431cb3ffa0ff639c645de0bc23e21b2db464b11b26d5e650a40a4790ce8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "16f156caaf01c2297925436bbf00195c818adeea85ecdc84f7abcb296eb003a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-office-10-task-aggregate-success-rate",
+   "sha256": "abd8826996156feea887a7c44d275435857871b3e69a88630fe1d27fcc38ebaf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "ae3a3ccba919c61ad1d961e4a887639bb37d014ffb433fb230fda89a6612d911"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-retail-10-task-aggregate-success-rate",
+   "sha256": "18d38f82e0df6972a0654e691fb986a94c3134fa5ce69a4d09bc600dff194bc5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "53f9ebeefa1451805c1a34e13bc850853a72bb0475d0ee7b6f2031d6b872062b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-industry-10-task-aggregate-success-rate",
+   "sha256": "535e19e46c6010ac224b36725c94aba395b6a94cd718376383896ee2c00323d6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "c7e33dfc2d5bab885d364015787397e5427547d6bcd9d5850486a5a6be20a983"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-40-task-aggregate-success-rate",
+   "sha256": "9be65b8267bbb68eda828949e653fb321d22c6c99745cf46771ebae042d3f883"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-40-task-aggregate-mean-progress-score",
+   "sha256": "7a8eb9e0dbccfdaf1493cda689ea1e9f91567aab3da4936d6e09d376752e5fd6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "517330888bde49b68d80e035f8fde9432dd7f46cb4806835d3de576a656255e4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "618d6560c10514556f56e398ee2fa9093be70aa043fdbda3c5145a027b3dbfd2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-office-10-task-aggregate-success-rate",
+   "sha256": "6a41ec0a4e268423aaa585569c267c58eccb4c0d58f435731d485747f95bb85e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "29e35fc5b2a7fa51cd286f0be103bdf5ec26f88f388ed37c985c6f15f4bd1bec"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-retail-10-task-aggregate-success-rate",
+   "sha256": "7dc1067ea79b031d73ea52e80a585629824d523676db190146663932f39c7d15"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "ffcacfd03e5fae282940d9c7832bd324969c84c51985ef771ab5dd3191a6c0be"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-industry-10-task-aggregate-success-rate",
+   "sha256": "09fafd768c0d28973364f3d659ad9ba576a576c68a2a0019771d3defe62f6074"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "2bef95d283efbdf0e1b70b27928ccea4619cba3971b555362b6fb33702939c09"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-40-task-aggregate-success-rate",
+   "sha256": "3894aa58fd6ad04344e986a8c572befcdb4890f0325651c3ca57a38b8f272b98"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-40-task-aggregate-mean-progress-score",
+   "sha256": "8198ef2a7cbac754f38a07b5d064819d58e1d1936735224736822766cd9651fc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-apartment-10-task-aggregate-success-rate",
+   "sha256": "5eb33c2999b03610640eaa753b0e811fdbb8e6986b8f73abf4643dae06e34ac6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-apartment-10-task-aggregate-mean-progress-score",
+   "sha256": "b44bff67c0c1599cc53a6ef0c921f95c9cfe7ebd12481437ec496848177ec74a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-office-10-task-aggregate-success-rate",
+   "sha256": "57851c67a149a0f8e4ffafbe86f41bfecaf63ecb48114ba53d35c0775c382650"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-office-10-task-aggregate-mean-progress-score",
+   "sha256": "0a5c48023e8244bf485bce89b278542580988f0eb7a2e342b0686dfad40f5f82"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-retail-10-task-aggregate-success-rate",
+   "sha256": "4d5e95abc69c601e0ec8feb466e3304a747ab3465dd8254c814d5dfd4c167489"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-retail-10-task-aggregate-mean-progress-score",
+   "sha256": "fae78040c4aacea11bb894c3529b0492488007eb7eb8c7e978f16448b4a7c430"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-industry-10-task-aggregate-success-rate",
+   "sha256": "439045e7073f0dc0b66dbf067aea4598da0073f3683eb83c1d9a68b4dcea7edc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-industry-10-task-aggregate-mean-progress-score",
+   "sha256": "a4abe5234b586731f91ca194b813009db502c92177c6fb92bacf8fcfaa437c91"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-40-task-aggregate-success-rate",
+   "sha256": "a7b74a796a20464a8dab33a111a54220bba722cb5f7e2004cdfe4322ffbc94ab"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-40-task-aggregate-mean-progress-score",
+   "sha256": "d1dfecac232cc80bbe6ca3e2318d8bc9b76abf010bd6356d8607b138c13f711e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h01-success-rate",
+   "sha256": "483a4f66cac34777c99dc7a2497d2319c5e8dbe35695bc33f6f2aed37dcbc4af"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h01-mean-progress-score",
+   "sha256": "62132b677d0462b364559cb13eaf853a826e1d1199928ac3e41e51cb3dfa2af8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h01-success-rate",
+   "sha256": "318ee1841c652602c1b6455d0466c23b8f6b6898148493db2c409107727ed17d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h01-mean-progress-score",
+   "sha256": "17c578bea4e685d2fb2a82f1a8317235548b0940bbf0c3b5aeecc6f8400bdbe2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h01-success-rate",
+   "sha256": "32476d01ddb5bbcab567e610bac60285173ae19d586c046bd9193df0228d8f69"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h01-mean-progress-score",
+   "sha256": "ccbf6af44ef31cf1432d7896c40176dca1140e10e09c7f1694fe6ec65fe04bb8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h01-success-rate",
+   "sha256": "08ba6fb9466a9d5a71e8dcdb00b1571cf2b3707afe437e79550ce9dd79736995"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h01-mean-progress-score",
+   "sha256": "8b7275bc7ef21c0b3ce52edc9b2447f29083c440c2576cdd7fec4cd052d592d7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h01-success-rate",
+   "sha256": "b132c70af9b29ed8dfb8a0d3754949430f6ad04bc68ee51779c9d750482a2503"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h01-mean-progress-score",
+   "sha256": "4658c8f494433ce491ea144ec5630b9ae24e6222f91c3a45b1f50217a6ce1c15"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h01-success-rate",
+   "sha256": "13006bbdb1d4b7f4d915c83f5c9935cd3c10ce7fffa8289ac3083aa404a2c271"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h01-mean-progress-score",
+   "sha256": "44fb59dd3aea6609aae13a59a03d6e05adb1e9ff0484e7ed9e9d832153a9e7e4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h01-success-rate",
+   "sha256": "cc2156d494fb9f88d8f21f7504ad7fa5c91a8bc6cd76fe3503a90f969e12c7ac"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h01-mean-progress-score",
+   "sha256": "d8f9f69e393cd3b8f2e3ad8c692c3f459050ec55b9832699b4c9946cbd12cb1f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h02-success-rate",
+   "sha256": "dad4f61383e7e257dd922f4da57014d8c579f91e63e27d1eb72a23451d51d6ae"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h02-mean-progress-score",
+   "sha256": "7f691740c844c59d40bbca0a9d87ba5a661bbf2c1052304d81ffdf7ece4d0a12"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h02-success-rate",
+   "sha256": "e67c86f9b227ef32830409bd36049db411613977856d96cd8eac6dec96c8fee3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h02-mean-progress-score",
+   "sha256": "431417f03f80b6180d2bf094b4d6ca19d3ecce32a8d80e6a9ef14679ad1e76ff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h02-success-rate",
+   "sha256": "22827e3f8ea83cc5dccbc2b5d67d2a97515209de347773e7caab0620dd877010"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h02-mean-progress-score",
+   "sha256": "ed14ceb5d88aed98799cddaf03633a56bdb03f5888d4a2ce2a7ca9d78c988376"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h02-success-rate",
+   "sha256": "f806d65ccb55b2a9b2dca89dd798de8d10931ede9835f94477f37b181bc7064d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h02-mean-progress-score",
+   "sha256": "2a5c219594e10384e8ca296c7918111d5363977ab82dd318652d2330b1fbe870"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h02-success-rate",
+   "sha256": "241054b38c48a2d9662bee9b05045f1835b64f5289ddec728818a7b39ad39670"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h02-mean-progress-score",
+   "sha256": "9bd811614bb5c179f40f1c54c530689aff11e66de2c2bfd77d697ed3c66f694e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h02-success-rate",
+   "sha256": "d447a860f712d8b765fd263f8942963dbbc38749ca0f0bdcd81c0b692d27498e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h02-mean-progress-score",
+   "sha256": "7f9b052555a1dc532e96a951774892ceec6a85545a6b1a69ee0f3d4a7dcffaef"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h02-success-rate",
+   "sha256": "acd92390383493a0a1f57f85824f91b2fb655b80cc9dec032fa1e6b2bba232d5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h02-mean-progress-score",
+   "sha256": "937ebaef04bce946c974b0a970c0789210376710333dbfd32b31e12fb5ed70e2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h03-success-rate",
+   "sha256": "da84fede9f46e8fb5cc81403046d310e41c8f711c5ffd6874ca9d8b066433bb4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h03-mean-progress-score",
+   "sha256": "c91e650bbbb5d946406647acba24f17d22ef43da8491e4151d6e62d2a8b50f9f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h03-success-rate",
+   "sha256": "4c5f192772d60e378d741facafa21f0b6182e971582c890c62e9f11390ce95b0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h03-mean-progress-score",
+   "sha256": "bbda9ca653ab66d7d4439a7b04961bbaf8accfedaf0644b275eb6a159072e724"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h03-success-rate",
+   "sha256": "b6a9ea3c7dfdc471803a5da6e0dbcbee846e2a5a0c6589acb625955fce2d140a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h03-mean-progress-score",
+   "sha256": "bf7d652b9f73aa514226f4d8600b6ad597ea08b7c03ee4abd24f556529e9e25f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h03-success-rate",
+   "sha256": "5cb2231140caa2504a7885fcebd29f85b3bd4f9f708369f4fb8472dee5a0df35"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h03-mean-progress-score",
+   "sha256": "50d0c5eb46a3ded731585ba1707aef97a0654d71fecbf4d390f5e5ecee618fd9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h03-success-rate",
+   "sha256": "b049edf085c78c82fe00bf4ab52d1fc96ed30704151595b485138a36b4a00a9b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h03-mean-progress-score",
+   "sha256": "f6dd40a10535a304935f5ce1fb7d46ad3f1e893230b4f94d585157c542f3b671"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h03-success-rate",
+   "sha256": "8834b220b0ca7b645811ec8a8d1535e0922f70fdad9000168afe91cf158a88a2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h03-mean-progress-score",
+   "sha256": "a6b3feb6ee19419555208cd9819f3e1aa7553b04c27064402f5acaaa763b46ad"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h03-success-rate",
+   "sha256": "daba0f6f8044571e9e57943e1a6247486e1392ded79f169a4220e21ef9b94c00"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h03-mean-progress-score",
+   "sha256": "d8a3fd728710cfb0af7cf4572585f15d1ce551bfa8e1d506812a2a8373c36b02"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h04-success-rate",
+   "sha256": "0352739805fc8f32f9233c386c967f88448c016ecba3efaa605f3a3b6c04b2fe"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h04-mean-progress-score",
+   "sha256": "1a7967903799fe7e8515c51138d153fa64ee5c4a82bc5610392ff35235cb8eaa"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h04-success-rate",
+   "sha256": "82cb3794a146b38c2f338ddd26ea3a17254d2b8616d7d041206be1213185af29"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h04-mean-progress-score",
+   "sha256": "b2da943c78bcd835622dc698111185f776dfcf3a9fe371b01f23fc0b615c71c1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h04-success-rate",
+   "sha256": "242f2cd0688d67c8c530b1d7d9fbe3bcf8ce9d0b569a20e6bf316c32c9993300"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h04-mean-progress-score",
+   "sha256": "4e6efb14c820fab820d89a7df0086e67c4812bab4cfb08d1109ec8bb0b6ce966"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h04-success-rate",
+   "sha256": "8fdf00870cdc03d69d01da4e209afabd1f7c9b620ca9034958ca7949f6c44c16"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h04-mean-progress-score",
+   "sha256": "05cc6cdfe076773df106fab7686646988a2d056b39add9a37edaef9cf52f808d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h04-success-rate",
+   "sha256": "7f09485a7079a14f73aa14c2e83a056bc9eff9eca30fe3f1471fafb16f7c639d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h04-mean-progress-score",
+   "sha256": "144eda48044eafd7658e0fa5fa473188d8835c1789d1206a4995ae4d0b39fd2b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h04-success-rate",
+   "sha256": "c9066b9a651c3e6909b6852ec70d881b704d5b09d37e48fe7c10b4e96d9ba8f1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h04-mean-progress-score",
+   "sha256": "7f2ee5c87d3c2fef588d33e1e3def6301b3512683cde3b05dbf876f38ef4a882"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h04-success-rate",
+   "sha256": "066008386e5cd960430d2288b71e4530532560dbe8c40cfceab4b971dbb45eff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h04-mean-progress-score",
+   "sha256": "fd07a56e89a8c2c279a7e1857d4a05888641936dc1a9a70d95087101f25c3a82"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h05-success-rate",
+   "sha256": "232061dcca6658560357cc297a3be518da87730722d651bb59a7f4db7087baee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h05-mean-progress-score",
+   "sha256": "94d20caae7419004a74edb3a02f9cb7feb96e64250ce54eff739185ef7be8fab"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h05-success-rate",
+   "sha256": "994246b9897fc6532a82e61701482f2d7183ce886455c6206e0c7d28062e3b19"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h05-mean-progress-score",
+   "sha256": "7b056e88845f618211a1e6a3f3ae906e84af9c530fb9936856efcdb344e8e4f9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h05-success-rate",
+   "sha256": "bf078e4c4ad4b85cf00cc1304fbba26dd04b8337d870f8aa21a99ca6e0edecdc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h05-mean-progress-score",
+   "sha256": "b113929b0c771dd8f273162bcccf456662ad1fdfdd6e82dcb95240229db9f3ee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h05-success-rate",
+   "sha256": "b3cab6260aa8f8b190b76b2b41f8e642c39cee100cc98abfc224d699f9d97fc3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h05-mean-progress-score",
+   "sha256": "c9cdce676df1bbcb22555ac9f7aef1a05657d21c24634c3378cc714af4550bb9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h05-success-rate",
+   "sha256": "cf7bf4e588c455c7c0dd7ccd57327389120f25786cc4c70f9c639d3e2af108a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h05-mean-progress-score",
+   "sha256": "8990adb7d76a6e6e796b049017907ec244a4fd26285805163a71ac8ec0f684f9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h05-success-rate",
+   "sha256": "74425366d777374a59b90a838094115e6349ae3527c719f6a258024ead547e85"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h05-mean-progress-score",
+   "sha256": "a3882aa3791687a7622b71915857013e270c965d3a15e99505161f83e895b8be"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h05-success-rate",
+   "sha256": "408931da3c4024cde54f4958ca88226316ac81d55fae8e55494e8f8a1f347f58"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h05-mean-progress-score",
+   "sha256": "e20898d573ffc0c1dc800a523898990ba8c6670698ec3345594acbfe7fbb911b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h06-success-rate",
+   "sha256": "489301a92e32ec7d30e4c15fa549572719cb3b0948b04a81537830fe2f9d3669"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h06-mean-progress-score",
+   "sha256": "54585853d76916426d8a0a5c6e718b57e377266f1c0a7ab350e330476ec5a59c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h06-success-rate",
+   "sha256": "bb8776c323cb7d61b154a3d83e1d8ac08970f8718c0cb8c4487e46fe1248cb0d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h06-mean-progress-score",
+   "sha256": "ee29d83d3d3a5982ed7a4e99159352901f3036133885920b34110be84096ddad"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h06-success-rate",
+   "sha256": "33acc03b88eff3ff278ced8208780e52ad5aa335086298a440163f47a6e9b61d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h06-mean-progress-score",
+   "sha256": "df1225215f6fa671fe978a45537256ae2ecd016634a34eaac939367b2d662f59"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h06-success-rate",
+   "sha256": "fe9a5073f924fe8250ce3ad21da14b5a4ef997cc211f7353901e4275949748cc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h06-mean-progress-score",
+   "sha256": "604f63339bf3dadbdcf5c41076506fd7238b41a25a8caa8dae193e3f524532e0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h06-success-rate",
+   "sha256": "0016a1103bfb47a9c108445f921bc0aa91e83bec090df8d8e894b3a6c6cbb9c7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h06-mean-progress-score",
+   "sha256": "7769ac23a0d4ea42fd11adfd7966b7fa06a95c6a077fd5b1ab31d693f5faf08c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h06-success-rate",
+   "sha256": "49f997a1b2a2e813393af734bf23a8bb168a92823e3dc8c7aa49a956c1b775da"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h06-mean-progress-score",
+   "sha256": "0d1d94eb699c2be5a8d19090ccf09c9a2b8d7d7076f1ca6d4d720c9ca8598bc4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h06-success-rate",
+   "sha256": "8a1de12e8769ab66689e9771290c88fe0d51a3535b077adf7c83ce10e0273b47"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h06-mean-progress-score",
+   "sha256": "77e0cecc0c69f5a4d153ab7930e31e4b6db25fd35ac7f725c5b25d28419e6a37"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h07-success-rate",
+   "sha256": "4fd4b92cbb0c60698bbc5b76837e97c55be5867dbe920065cdc0e36106aca24a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h07-mean-progress-score",
+   "sha256": "c3e68e4b31e5ddd4c0f4d0ddd2b99aa906a0083506cb2d26bf3e7e2ddeed7169"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h07-success-rate",
+   "sha256": "dd81ad42e5f1293d3ec3ac00ee47349205a8afe8fc65222bdadde7e9123eaa51"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h07-mean-progress-score",
+   "sha256": "27b3fa4cad9c3ae95aa71aa427aac5cd308ce52228c09026959fa253c2545c7e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h07-success-rate",
+   "sha256": "f584bad4f6a1bafba8af16bd03d80dbd46dbb56e7bad0133c1b69856702a5a37"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h07-mean-progress-score",
+   "sha256": "3649847b9d03c478e5e782938c868973867c937b1f1ed145080ba1650b31bf00"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h07-success-rate",
+   "sha256": "bd4ed5bc815384b412bb42f2fe3cb45adac68a9456b2c56f41d9a86ce0d19d5b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h07-mean-progress-score",
+   "sha256": "9ef7e96c761044e7f540cfbc290b80a17a695045e2a6872f549165d33c4b0cd5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h07-success-rate",
+   "sha256": "8fb707e2b03471b515f41dee165571325ee4375a120a97fd1dc788b204094a37"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h07-mean-progress-score",
+   "sha256": "a7927c50a7fab20d42cb913a5827b017fe80b33435fd4a3a008c7befcaa486ea"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h07-success-rate",
+   "sha256": "5d6512d7e20a85d984bae1315450b812911aef37c1fc2e2caa602b527510aeaf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h07-mean-progress-score",
+   "sha256": "92016beea62496dab8c16a2479ae362ac4e2e9ffacef616206483d9abab8f896"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h07-success-rate",
+   "sha256": "2c0b523fd23a83d7b4165bc0af0516f9f2081584a105cb6cb5e16ef1c254cc61"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h07-mean-progress-score",
+   "sha256": "7bf7d09d2ec9c9cbab3023e5c48689a3834ca6a64978aaadb9b46a710c4ada19"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h08-success-rate",
+   "sha256": "92b04ffb819101d73b3d02f6b93d43bbbb291edb7eec3d08942883a401af8264"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h08-mean-progress-score",
+   "sha256": "17904539a3eb2db7c4a8e492e6e6e0083bfa49d5a99615d60ae0b0a08aa66782"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h08-success-rate",
+   "sha256": "abd8a62a3117a0902ef40949d7ca5724f82f6bcf2493e74aae5f66fab3de080f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h08-mean-progress-score",
+   "sha256": "3fea96d413de62080feaa9b4343d7860311280dcb9b9cc32644f3918e9235e17"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h08-success-rate",
+   "sha256": "62f6039f1d9fcd2576d0cf8a8f48b77de5274aa5dfc5a1f3364889c672129623"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h08-mean-progress-score",
+   "sha256": "82ce65f1907c8024655a753104306cdb741e3d9bb8cfac9a2a0689f6581864b8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h08-success-rate",
+   "sha256": "33932d674ce6bd11e56ede162030278a71b4292f27e73629c9d7ac233c4bb6eb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h08-mean-progress-score",
+   "sha256": "c9959ef81da35dd97bf386a5e1c131b246d77d3127b8b2ad9301d08ecaddd17a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h08-success-rate",
+   "sha256": "de856b77b9598898407a07da65d451e41e372acf76327ff5ebf863c68ba1d14d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h08-mean-progress-score",
+   "sha256": "6f12e21767fbdba70c2e176b602d6f8c85ecccffbff991ef6d7a44b224eca4f2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h08-success-rate",
+   "sha256": "041a124ca7bcba1b421c8dbd2cc58d7c7ed6c63556a4583ffad13d07115598d7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h08-mean-progress-score",
+   "sha256": "62f047d01f3cf594dabe111c666865fc56a7aa52f6ff4b3b31d714b8fed66076"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h08-success-rate",
+   "sha256": "0279968b6b5c96108880c8fbbd02cdd78e5e06389e0bd969761d03d77581db43"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h08-mean-progress-score",
+   "sha256": "efda84d3419ec1fd626fcc810197b96b5e69d22f4f163d5b683f36543bf83347"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h09-success-rate",
+   "sha256": "37bcbdaf0a1a3da846c0b9954e70a0349e36939abd013ef090b9c42de6facb86"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h09-mean-progress-score",
+   "sha256": "b47f2564abf8f0aa10b7a421a5f5b0fcdc1005617f272374e0013cc4768df583"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h09-success-rate",
+   "sha256": "1be59339d28975530d2b4d5678e5803774a6b5b516ea83d2e965a42e947e1ac5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h09-mean-progress-score",
+   "sha256": "c5e7edc1f408303aa7c2dc47d7a3fc9fdfa9d244d95a145da7d233eb8e9f1af7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h09-success-rate",
+   "sha256": "a8165697d3701d27f7f7cb67bc5611bdc86636834322101211fbedb2aa8756a4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h09-mean-progress-score",
+   "sha256": "eb06631121a790ede1aeca6a1f35bf5c88f63115828939002304c6e0281cd011"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h09-success-rate",
+   "sha256": "89d62637f19b806e2612c5a8e63a0db16a1268ef3b336de3e0f97292f68a3ed6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h09-mean-progress-score",
+   "sha256": "c37a435ea574b27396af3f1deee083c0a449ecf6878bab9733a4189a4dbf4a02"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h09-success-rate",
+   "sha256": "867b99e9f73b80f69be66c719931a862530b849ffe0d512d6cb2902bc88f4691"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h09-mean-progress-score",
+   "sha256": "93699af4c6946ad648f68f146e71e21d0a6b2df9b9d296cc0a863d53c42b068a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h09-success-rate",
+   "sha256": "db02617251ab271790bbb440781c2e4dd298c49351a6b955e87224d6bcd9f325"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h09-mean-progress-score",
+   "sha256": "064ed2d701e6ae92fe1169945eb2aa3c1a163a581f66b925beef83a8e08d05e5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h09-success-rate",
+   "sha256": "dc20cd18f2f8131a2c7d36f0f6b739137f1cf38992f1bd8e224d9f555a3021af"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h09-mean-progress-score",
+   "sha256": "8c32f9b77c54ff919a627cbdead8fbe2ba9ee2b18c3f5886dec0df52d5ebec75"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h10-success-rate",
+   "sha256": "6cc810563dd4e88c978cb87b13b307353a5b06101645aa64994793c765e9ad45"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-h10-mean-progress-score",
+   "sha256": "b4be956e6e1f9b061babdb47cc942dbacbfe3b2fa6ec69b17108ba68c502c064"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h10-success-rate",
+   "sha256": "2c5645a2b89600746b9b205a27b6f792d918b13e0e42d26f07daf745b2429073"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-h10-mean-progress-score",
+   "sha256": "c73db7318c1d62671136d7d7c76a201e8ec7da2992f438025243c8a88dc67b8c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h10-success-rate",
+   "sha256": "e3111151eeb508476f61fcd1989bcb7aa55f63638d8238b6038d49d123bd76d6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-h10-mean-progress-score",
+   "sha256": "04b94029660db280f4675240afedb2c81c0dd0e490c5f757ed930676fa06a14a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h10-success-rate",
+   "sha256": "d915f9cd93f150af55b0658b481a875a9574b2018be4cbee6cdad6072f2fa505"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-h10-mean-progress-score",
+   "sha256": "83d440f8e4c6434d1c06e7e5563386b8348f4894799970282e0059d2a386638a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h10-success-rate",
+   "sha256": "63e912819a95d63d6f7de3042c2ad550e691747f5947d28f116e0ea455a26030"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-h10-mean-progress-score",
+   "sha256": "a4151b998e02eb57a1a7cc210b35f013c84c444fb1b52191012a7812e92c24e5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h10-success-rate",
+   "sha256": "376cea1114322e851c8c31a7febb308ab32a128dab9306d3006b63ab42e8d54f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-h10-mean-progress-score",
+   "sha256": "2fc9f7d822cb9f42bf8422d2e4e31cca9fa6f06c449e2e4d53a381f08c2b2eab"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h10-success-rate",
+   "sha256": "079621135866822204929b6439d6d0baeabd17ec8eaefa4d424532082a13b72c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-h10-mean-progress-score",
+   "sha256": "7827db202ccbad68bede3f154ed921ac233b403eb91a2f094ac563cad20062b4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o01-success-rate",
+   "sha256": "cc6c0da1e982be3ef9eaf70d9a7f1cb4b51d4200d4216c800c82343a41a8d61b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o01-mean-progress-score",
+   "sha256": "d51f901bc0767fdaa43ed5bcc5a977d5b879ea7a346c7eb104100a3bc1b49342"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o01-success-rate",
+   "sha256": "8ae6c6750e573125efc233bcac260463526e7ef23bfb19a0f0aa7e04756218da"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o01-mean-progress-score",
+   "sha256": "345717dc3f905058533100eec2d3a52c63da588a72cb9d178ec20c33ad364adc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o01-success-rate",
+   "sha256": "d91a9018a0440c1634edb707f34e99570ff383ab712b430ba298f7d257c7c7e5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o01-mean-progress-score",
+   "sha256": "095163f1224faf107caa553f3b5ef9c8b5f3f8ca3c9a4974d5a332d0ed0575c0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o01-success-rate",
+   "sha256": "d157c7df9ff622c2afadee5a3025a5547614b528deac37aec1cdc0fa6253ed4e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o01-mean-progress-score",
+   "sha256": "b71f2d5a212edf0284a80e01aafddca9a7b3f66bc240c6a3761247b3afe975c5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o01-success-rate",
+   "sha256": "7147b0cde5625e32fb7e9de43c92717da5581f393672baf4a5567148e38bde04"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o01-mean-progress-score",
+   "sha256": "b06cfb6da6460f332040a0145bf8647c87b911a39d70a1078115e3419395cbb8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o01-success-rate",
+   "sha256": "f0d0af4bb3365a46872c996040747ef131861cad1f0b508d619b9bbd091ede41"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o01-mean-progress-score",
+   "sha256": "496fc1b77099ede88d588d76ba454c8aea230082f6fc7a27635deeec28fb5559"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o01-success-rate",
+   "sha256": "eb453395c789e4bd2f0f202390eaac3b95bceefdf9e945c99ca1baf581d8548d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o01-mean-progress-score",
+   "sha256": "e33b0b6fbc285b1e974dfb5d4eac60005c5f61c852ce6f7b410c566910dc205c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o02-success-rate",
+   "sha256": "ec93176dbec648e62faaf7ec43549213f695923b2e285cb68d41c2f1b8210e64"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o02-mean-progress-score",
+   "sha256": "f0fb9dea2a50169cc2b812d21bf51ef280f6915bb713fe49e78f3a8d2ad66d28"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o02-success-rate",
+   "sha256": "b941a40b4455fc075737187b0abbfc78674284ad08545e7b96db02fdbf1ccc47"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o02-mean-progress-score",
+   "sha256": "5b15dd49124d38a1d7c61cfe1013ab7b4051ffd85b4334623418809cd70a3f63"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o02-success-rate",
+   "sha256": "4c5aeb6e37fdace98d255f9873d6caf03ee4eb2aa1405c23ded62cc2882c432c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o02-mean-progress-score",
+   "sha256": "93c2aef9e8efebff772a7da47570310568596b19e0c21e739ae75b83ce60fa68"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o02-success-rate",
+   "sha256": "fc7d7aebd22f7020334dc31d8bffa83bd653577c1085bd79df6d499eead60b11"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o02-mean-progress-score",
+   "sha256": "dbcb64a12aab1dcfb883bee7afeae098d94fc5b437c66410d7a44a8dd9cb045e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o02-success-rate",
+   "sha256": "d55870813d83505fe8c5cf7980868d479fd471eea89fac202a87ac217eec519f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o02-mean-progress-score",
+   "sha256": "7e6faf5412ec838fd376cb08749f2c816fb294d7903ef027de417db18e32c45c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o02-success-rate",
+   "sha256": "68c9e368f0845380c90772e550f964ffd3d301621505a720dcb6532c946b2cae"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o02-mean-progress-score",
+   "sha256": "96f2c892a9ff4b42c954799a96deadec2676cb19bc801e771449ba956881d4a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o02-success-rate",
+   "sha256": "af8d789cea42fb5a2a7a75d8e1ae7cab2b09155afb2e386a54bacb6a1f05a83e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o02-mean-progress-score",
+   "sha256": "3be5b0b3b7b20af09f873bc305fc098eb6af66fb66be988fcecaf39dcd51f46c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o03-success-rate",
+   "sha256": "7d135fbd58598b04c957dba7e25ee3468e9cb568d1ed6b827a845479f9e2205e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o03-mean-progress-score",
+   "sha256": "2580543acf858ff324b2a1ff3a4baa1a443a12678c38048523e43ca9c91c2ac1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o03-success-rate",
+   "sha256": "b9b17af5cd7fb3ec6a3728da991ad39d2659b9e54ef98ba969d866239801e0c8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o03-mean-progress-score",
+   "sha256": "67ce81e27a95fda839d65329dd85aef1d186722c3c7d9e99dc556ec93aae775d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o03-success-rate",
+   "sha256": "e571ae5aa12f7d92c7d43f3b19741452ac2eeea4b0960f5c4496624a82eb6276"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o03-mean-progress-score",
+   "sha256": "167665d1b2329c834f02fb9e1c757d7307487472801916f1ab8da0a4935b6cb8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o03-success-rate",
+   "sha256": "69cab66d7c66a99de4c8ca940d897186824214a80863a593b411a4fb2a0382f6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o03-mean-progress-score",
+   "sha256": "34dad2c6de3f9b2d28401b65ae4be2b05d43aa69871e5b65d893fd810c589db8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o03-success-rate",
+   "sha256": "6f3a4f4b575a4b24b86348565fc7ded14c4a9dde0428fe80bd6c00cc79af2be4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o03-mean-progress-score",
+   "sha256": "2aef93bc23f80e2c9131532a1d54f92419a65792c5155d45e3142264bac932c0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o03-success-rate",
+   "sha256": "a8d1674bcd9fab4f3d9f0b5aa496a1d748d07f784be315f888edc6ccdc857dee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o03-mean-progress-score",
+   "sha256": "207faaca4ba5f3d986f764ec4468d30e76c65bba345627a33b41e25dece07f24"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o03-success-rate",
+   "sha256": "fe5d17e72457e7faa8a75e3f835abc4163c095a7f34c5e79355fd789481cfcd1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o03-mean-progress-score",
+   "sha256": "a34b9d4e6c4af9c3c722095307e9b25d11526935d2d102b8bb20bd739e1de0ef"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o04-success-rate",
+   "sha256": "56195cb1f30d9d86c93dcddea62eb707d6f80d2192747e7257bcf45045d37683"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o04-mean-progress-score",
+   "sha256": "3bfa2cc8fba47d488624921a1c5465b2c7b40a213e2ed21933ee0c4d25c7720b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o04-success-rate",
+   "sha256": "76fea7ac7691ac6bc1f1cb27d91d9554fd88a55634733407c039f81baa463ffe"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o04-mean-progress-score",
+   "sha256": "382a2d631e81c95020e3746045028a7b2c5764e21fc55ede3182c3d1b802ef0c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o04-success-rate",
+   "sha256": "9c23651aeb259cb6e70cca248fc34c5bb71ce2fe69a471e9d4799b43ee0eb161"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o04-mean-progress-score",
+   "sha256": "9295da820b9f82bd7c1b5e9a3dc89ae962a13f7cc58bde9f99973f39ed0dd6f6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o04-success-rate",
+   "sha256": "cad9652831d01f539c93e888437c66370afc7e16685b7a1b29c1ee0c3a20e8ac"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o04-mean-progress-score",
+   "sha256": "c2b5995d560312f56add9c8e7110993802423e7901f10e06e43458fc1a65cf01"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o04-success-rate",
+   "sha256": "9858b44a0ea3735292ab9805c0bd9bbafde9dd384fba76175b6e1223d4c80890"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o04-mean-progress-score",
+   "sha256": "dbd8ec3418a38b6160b6416a48fefcda0c39a72b14add21a35a6df284d01c851"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o04-success-rate",
+   "sha256": "0421138e60a38dd871c7c73c3f027a0d6530086177d6d31974a779d07569393f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o04-mean-progress-score",
+   "sha256": "6c43782ba8ac6401aa1e3339f37aeb4e341d5a39d462d59908da814893313761"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o04-success-rate",
+   "sha256": "b9d61cacf18253728afbe000c9de9abdfbeeb131e0ec7b4add41bf865fe4d980"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o04-mean-progress-score",
+   "sha256": "6556cce5163163b891af4bccb056b99765fa70c5f1b51a422ad1754ae92faa9e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o05-success-rate",
+   "sha256": "e6fe903d138c9dd22fb6ad31f5382d87a7ccb90feb387bde8fbaf6719de8ca6f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o05-mean-progress-score",
+   "sha256": "7fd80b0f01127630cced2d3a2baf2b0d4901ae42726616eb215c63b6b6252dd3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o05-success-rate",
+   "sha256": "3407428463004341231366b207b69352f36884acf69b45165a76e4785389277a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o05-mean-progress-score",
+   "sha256": "9bf005fa383e3b712859019e57a906b85f767dd5710d09f904482edd4434d697"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o05-success-rate",
+   "sha256": "33e17dbb0a684cad614f3554975864a1c2916855b5cb9db83215f02e8787d651"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o05-mean-progress-score",
+   "sha256": "f35d41141ac63331c0a2902439b5faa8b0da4f99418fb2476bee9aa35e189f23"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o05-success-rate",
+   "sha256": "564b8a75300f2728857505182364326ceab5a5790d4b31f58a92acc6d1d39dda"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o05-mean-progress-score",
+   "sha256": "aea83df21e6cbd3e05be972d89ee445d9d6afe51d1e7767c55d96cdff9bce038"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o05-success-rate",
+   "sha256": "b96532d034ecf9c7614c5f2756960eb6caa09831ee2d967d051606628bdd53c4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o05-mean-progress-score",
+   "sha256": "47a0481cf7463917bde4edb111515603f0b3a4925b86d6dce68f02086e349f3a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o05-success-rate",
+   "sha256": "871988bcd6d45b6d2b339a8ac944225226b1e69b9badb9a52115ba274f9d543f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o05-mean-progress-score",
+   "sha256": "3add3491a9296028b50978f562ffb9afcabecb14a94fb0b31eaeecfd7c90f963"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o05-success-rate",
+   "sha256": "8ce7fcc10f3bdfa6e3f8d874a33109a1546193a9afea10b5e2a8cb7e61db7b6f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o05-mean-progress-score",
+   "sha256": "8c4fafc35e88383cc1b227210cb8059478b458626d3d7ac0f7101b33ec36dedf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o06-success-rate",
+   "sha256": "ef034d7dc9e2f1a913fe8d0643dcacabd31fb3597e34e1857102c37069e11d13"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o06-mean-progress-score",
+   "sha256": "62382aa9480480c83749ebab3d4fedd1defe36e2b8e7422facfa56da867d7414"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o06-success-rate",
+   "sha256": "2bf25291ba149843d3baa291a4f49d8e1590cd9bc635a13eee41e06c3cba6b12"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o06-mean-progress-score",
+   "sha256": "7af277f2482240917f27a8ca852a7abaa1864af42b101210540c15865545c8c0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o06-success-rate",
+   "sha256": "3776c57b9b8836acdaa94002ff3f764498d5f7df31afefc5993fdfdaca61aa34"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o06-mean-progress-score",
+   "sha256": "8dffc2e3d8aa112064f7d4ad043b815fec8725dca9dcb402bae5abe3e5fac56e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o06-success-rate",
+   "sha256": "eacc63bbe7632857a387f95ede3a19264b8ff9a4353acab8701ad44195ab0d74"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o06-mean-progress-score",
+   "sha256": "47edf025b4930aa38cc7d8638fe6b15f732dba2e5077577cf51dc0ecddd25a95"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o06-success-rate",
+   "sha256": "80b7d3dddf5cfee9a281a47f345990af4c265005acb2f6536a521443cc5e8153"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o06-mean-progress-score",
+   "sha256": "483e7ccd2d2427bf32321b4b643b611b553cfb09b7b7502656f07e0c2799e7a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o06-success-rate",
+   "sha256": "67b1443c3d70bf1d0c2ac6fe5a5cf20356dae1024717ccd24cc5b9d628fea603"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o06-mean-progress-score",
+   "sha256": "139264a393b8587884ff77371c8734bdd6caff123a7a355ec376498c6bce1114"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o06-success-rate",
+   "sha256": "580d49cf208e0a7b72f1b7697dc61f85b6a7e1596730f5e956d49838b646798d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o06-mean-progress-score",
+   "sha256": "44b189a2259bd7266ff3c8c0cc822ba727feaa2c4557da35e480e5dfd9878163"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o07-success-rate",
+   "sha256": "a7a8b91cc81f6fd5b6ffcaf3c10c8da277d955dc1fdfd41af776511a0205c12f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o07-mean-progress-score",
+   "sha256": "ff75862f82d76f005488e154987b52c247f6a8641b2e037d5c8eab37c03e8768"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o07-success-rate",
+   "sha256": "bb305a8b773fc868e138530a76ae1e00d8ca1fead4f136856399882a46c00817"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o07-mean-progress-score",
+   "sha256": "4c8bb9aab24b87790a775c5b99336726f9c7d468ce0b5da8f0af98dcec3e5e53"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o07-success-rate",
+   "sha256": "6f8ebc60d44f89c1bccb4a7428878fcf7845d313d022aa3c4d80b5b5b521081a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o07-mean-progress-score",
+   "sha256": "47c0c29eb1d33cfc1f09aeea11a66f539314b5b03bc0a35181efa5e95395dfe9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o07-success-rate",
+   "sha256": "f25d62f1c7dc9ac62f7e0ae700b9069f593a33be1953276bf22d2c33e6142737"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o07-mean-progress-score",
+   "sha256": "f309620837465f392f26c0cd64f6fbb423cd3087a3193ab573454ace01d22478"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o07-success-rate",
+   "sha256": "c53655a8af3abee1f83b008e937ee7bf0c8c8967dc9ae7472071f5e2047ff6e9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o07-mean-progress-score",
+   "sha256": "0a41f0bb076d3b00e4fc739a83e3242faa3b2f66658f67d9c23ba31ecd4fce3c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o07-success-rate",
+   "sha256": "d8024d94581277041fab8cef5ce621853d9f7c51dcc54a0018c9594ab37685cb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o07-mean-progress-score",
+   "sha256": "db1f4f8ec5ea3e5c38a094b72eb2f80a5b1d0f62978fd2d8b1e4343074543f00"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o07-success-rate",
+   "sha256": "a3a211f0f5c87e47c845cfbb814bd3254f4fc3146b170b963b18939194c9c622"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o07-mean-progress-score",
+   "sha256": "07cd5025e87253d1ed762b38d0ba6aaeb929f59ddf0804a10a29bb8d9548588f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o08-success-rate",
+   "sha256": "10653a05d53daf244b314612d3d57a8a1cbd905a79a63094af85a2cf97d5e182"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o08-mean-progress-score",
+   "sha256": "b647d581d16cc623c2870f50e597a7cc9ca97ccb59a035638a79ba4075cc0818"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o08-success-rate",
+   "sha256": "eedae0dd54f88ed4ee614301ce8f73ea551e558fd50cabee1fcf01e73b13ace8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o08-mean-progress-score",
+   "sha256": "7673812f25f89c5c444f8589e69f6132141889d8118dc16962400aaa66c05f14"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o08-success-rate",
+   "sha256": "c2f7c356522f9d36adc81e4a26251a7e3a50a948be30744541f6bbdbefc2bc2f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o08-mean-progress-score",
+   "sha256": "489ed9716e336f66aeb4cdf78fead25786b3771596c90021a4657423bd916300"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o08-success-rate",
+   "sha256": "2c0dbee3d1cb7b7e4bf9f56f694bfe8aab75f801dc3f2c430de1a2d9521d7c5b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o08-mean-progress-score",
+   "sha256": "b21dd7240522f79c61947f38a226e995771c8bf36355dce4d1a92d4d72249551"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o08-success-rate",
+   "sha256": "cdb2e0cffda7032786501e6f9b6f2751bb5e5c33c53ad198e3bd2ed754e5d4af"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o08-mean-progress-score",
+   "sha256": "567161a21751f911d44451e520cb4906f919e856416f6e9b2f459ab6bbad6e46"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o08-success-rate",
+   "sha256": "80db20aa42f55748aeb7a230e843076a81c452d4ded5ca195c9f877c9f1d0f8b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o08-mean-progress-score",
+   "sha256": "c04cd88d939e2a2cdc5efcf7dfb122022990701dbe049371afa2f957225e242a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o08-success-rate",
+   "sha256": "7fbc959eefd539f8fb6b9190b85bc8d640c44b60863f52839c9f4781f42842ea"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o08-mean-progress-score",
+   "sha256": "884ebc1cb26934e2a8aebe4734d6bdef1e0b6c74d473ac1530ffa365fc5fd67a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o09-success-rate",
+   "sha256": "6d7e42354ecc8d190ce9b958b05762e84a379114e1deae2f5b928b5860d31073"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o09-mean-progress-score",
+   "sha256": "8f65b1dfbf4b37f9fc7e85e2f66199358d8fcec1079b58ea51ccf175ac2cc91f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o09-success-rate",
+   "sha256": "2ced010150ee39a76141166755243c467a83ef8daf2b8a94841c13f71b616380"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o09-mean-progress-score",
+   "sha256": "6a8801ed8a75a38b482105d6347e5f569959e739e1f96d599a9220d52e744b77"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o09-success-rate",
+   "sha256": "b699e7320c5ca2f637bfb56a7eaa9a22b236efa62944f952929dbcacc8cbc2d6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o09-mean-progress-score",
+   "sha256": "44715fb3ae6721ceb918901b1b5da47229ca567322d94c198c2338ee63853dd1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o09-success-rate",
+   "sha256": "127222fe46518d081d18e472caecf4b75ddb6ad30899e91fac5a581bf45e09f4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o09-mean-progress-score",
+   "sha256": "753f4a64576c17a061d2dc64731896f0a2200dcc99fa529e7b1d87214b07cafb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o09-success-rate",
+   "sha256": "286104578a244d7a4b228bf0a7edfbf81c2394dc619850a11d1786318fb396a9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o09-mean-progress-score",
+   "sha256": "9b4911a5bb948c32251e49303a27dafbe98b63b2e05e54d356ba5af2c5750260"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o09-success-rate",
+   "sha256": "30b0150d0593b718709d7bedb81001639e8230593671fe7c7181ba28c4194daa"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o09-mean-progress-score",
+   "sha256": "4d65eb225197a8b79f494c05d9a01e5c3935e27c447be5ee9a16a010cd692f80"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o09-success-rate",
+   "sha256": "a34f7d7307032f096ad12564a72fac61dffbaebbd7bfff2ddb691e843a1492c2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o09-mean-progress-score",
+   "sha256": "187ec087d1151cc9dbd08c45e6d3902ba8f18bf6473570c6fd979608a16bc73d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o10-success-rate",
+   "sha256": "eca6837edafe0fa9af61aa59700b87331d463df4b50b48013d20b49f9ac1706a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-o10-mean-progress-score",
+   "sha256": "e654b6985f5df02a2a52b5131cc2729b6054fd827650452031ede8ef979a11f3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o10-success-rate",
+   "sha256": "826ac74dabceca18c0d4bae36dfb7638b4e7a8b7b8ed16f82baeef82fe7a6f91"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-o10-mean-progress-score",
+   "sha256": "5d31b6b8144441e32890cca1efbcae87749556f96ae4fd00c16087987990d5ce"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o10-success-rate",
+   "sha256": "098c0bd34a2a88aba18b0e03b8785f188b11ec47a13ca8f83b8bec8cb1a82a7f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-o10-mean-progress-score",
+   "sha256": "33b168a88c10d2b19e49359c1a44df1dde41703decaaeec525f7524fc1a36178"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o10-success-rate",
+   "sha256": "17a9565422a32e55e390878ff181c9e83f1b89be87cfdfd7198099ea4895088f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-o10-mean-progress-score",
+   "sha256": "fcedb7bde4f7679dd5c72bef8054d2a34c6c6b19afebb38c293d0a7ea235e5ea"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o10-success-rate",
+   "sha256": "f8c09965ab0d106988a38af1fed7c23f9c6062b4f87c2277efbdc6d08f944e8c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-o10-mean-progress-score",
+   "sha256": "3334fe3e2127f20dbc1f1d9a262cd8529bb66d3f5787ef529f7eec4722d3d25b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o10-success-rate",
+   "sha256": "e82f9df752b3c5077780627f4de131586bbfc6a8725699dfa235a1f65003860f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-o10-mean-progress-score",
+   "sha256": "d2c355c7ce2dd3bdb4b3d3e81fb96b52f210121aa944717ae41f2360812ce81f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o10-success-rate",
+   "sha256": "308247a5ded472c6bba4977956768ef7263a1d52462504332d552da0c413430c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-o10-mean-progress-score",
+   "sha256": "5b403529a1107f8e6bef9fa675e576fe4dca026d9ff7f02066e770eaef906948"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r01-success-rate",
+   "sha256": "964e06035903caeb4034e76ecbc2d7cc92466488b14e4a2e35062004367f98ff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r01-mean-progress-score",
+   "sha256": "29f9eeff64956c9b93254a86857d6e23e206a7ef067f8845392b634b544e6de8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r01-success-rate",
+   "sha256": "048f3a2dee7a27ec0f9e84a57ed3b2d267da85e364ae6dd15e655346e9d07cc1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r01-mean-progress-score",
+   "sha256": "4291b7b680d1514c6753cfd408e0fcde6c9eea1daa382d08a455a42d136e3119"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r01-success-rate",
+   "sha256": "4a8b41ec31d6715e0c8e5116fb3084363d06d6307fb8218ffc69e896cadf60f0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r01-mean-progress-score",
+   "sha256": "ba0ba4813895a87c30c5ce818c2e909b888157a66edf7f965dc95d758431919a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r01-success-rate",
+   "sha256": "95ca0acc0b3e3d8db9db89444dde0b012ae414dc991c6cad944d4bcb86ea5f81"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r01-mean-progress-score",
+   "sha256": "9665bd5e009233d4a200bf9f48727d96167502b51e306fb725f9ba6bce70d032"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r01-success-rate",
+   "sha256": "26384b7176097abb54fd5c0953ad5a8d29c5ba8c985ae9b12fb766ec6c99ff64"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r01-mean-progress-score",
+   "sha256": "fa571627b291483bab3b32a9acc969943ed7c5461f6ad14f6fb73b1e18c81282"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r01-success-rate",
+   "sha256": "bb058fc81e63b2159cb4a048dcbcc154800fd06817d9e3f1f4315cec74b1bed1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r01-mean-progress-score",
+   "sha256": "b5d5a1ba37df81c6ed21ddfc41de0b412234dc23eeef5064b4dfcf99a5392610"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r01-success-rate",
+   "sha256": "71a1bda9214ee9c72aa9ba11a596f4e1e7a11377c853b6d204695f3b99a0abb4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r01-mean-progress-score",
+   "sha256": "d2cb008f8d5daeea918faf214bb44fdc0abbb175be8708e25eb3c79c1424abda"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r02-success-rate",
+   "sha256": "a8eb76bccda7eb742b12a6e13016f40dbceba1820145495c2ed7594ead6506ad"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r02-mean-progress-score",
+   "sha256": "44f10c033ab1716533686c4bcfd7c23c7879fa2b8311e5c9c65937d95bbc522c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r02-success-rate",
+   "sha256": "1f4ca3005fef7482a5875a38eae2eb050bada97f00e14e111bd27f82cd26a183"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r02-mean-progress-score",
+   "sha256": "641a4a7803c23b50cc6c3c15f3955d2997686aad4d2f593278917e337136483a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r02-success-rate",
+   "sha256": "866ec996860af8ce9d93991c72014a12c19db5d7d32bf61e8c02ac1dde67533c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r02-mean-progress-score",
+   "sha256": "8df8c624ec012d72520168ee543b768163a7314ef1f966cd1de8314abdc1b3ed"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r02-success-rate",
+   "sha256": "3c629b7b6a1cdaa71a0500e6457d650af99bb6e4b97e499291aaebbffb4d7c10"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r02-mean-progress-score",
+   "sha256": "459d526b393621f26b3fa77ffcea036894ef627fd6282f957c89d96372680379"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r02-success-rate",
+   "sha256": "60f9eefe292c1cd681e4027c1ee22748592efbb2f0f0d25160588c4331237ce8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r02-mean-progress-score",
+   "sha256": "0cd1028cbf45c4a5d3fbbc0f5e02fc26af3a360e16ff3ebac91822044ef6963a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r02-success-rate",
+   "sha256": "e3d84a7106221b5408f5556221fa2ee40fa9ed50c91cc47bc3787258fc36892f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r02-mean-progress-score",
+   "sha256": "8c49b9392533b03c72ad9898526fba965e13ce3077f57cca952eb3a3d8ca1aaf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r02-success-rate",
+   "sha256": "f3f323307051b9d3488da725c1ea3cf245c54add3d113a33ca827ce72a753cb1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r02-mean-progress-score",
+   "sha256": "20702850216b1ce63ed1364c7aed87d2b623428bb0b6bcddcc432b3f5e4eab53"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r03-success-rate",
+   "sha256": "f3cc3a78447e4a56343645cd24c31b7e2ad0ab208202be7c81582758231d070a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r03-mean-progress-score",
+   "sha256": "2f2a65f9f82081f7f78c8cf78c58acb4026e93bc4d2857e211b0c090b66fd17a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r03-success-rate",
+   "sha256": "0b024a2309545b9bd4340785199dc8201d003725288542070b822e5852e2bfdc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r03-mean-progress-score",
+   "sha256": "014a9c82d87190015d3bd6541a1a94192456aa244bbb660684f67e2744c5c930"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r03-success-rate",
+   "sha256": "43d9c38d4194166324f9336f197e9b291de76346702f295163c2b99c5a48da39"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r03-mean-progress-score",
+   "sha256": "472f294395721e6622c750c7c478a00f6852d759c0edc8f6110d0b25bee98ae6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r03-success-rate",
+   "sha256": "6347d8dca59de21e925439221a3d8b817f48bd05e5a7f0021710fc653d7dda02"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r03-mean-progress-score",
+   "sha256": "f9a7519e0992296c43cbaecb80beb9099799d4ad7cdddc3897a8902b042e105e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r03-success-rate",
+   "sha256": "c81680271a6ecc477941a1b2aa73fac61b36d06d68e8bcf425eef4250333d0f8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r03-mean-progress-score",
+   "sha256": "e5606834865e6ea7539db284ed1daccb8604d89c7140e1aa2b1aff24e4972349"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r03-success-rate",
+   "sha256": "5474336853fc7be87e51edb4e82c6d6933e052d12d10d8e780fd77dbca91f563"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r03-mean-progress-score",
+   "sha256": "f374e80202982035ef4550266bdad59efb6bf13fb4d45c2b2d6e94c209da9170"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r03-success-rate",
+   "sha256": "cb69d62012993091bf7a31aee514dddda22ebf0b3e37a94cab7a2d8d93317b28"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r03-mean-progress-score",
+   "sha256": "c1294066b947acd98a217f6a5fa4f5e7df90bd5cc9bf679f9893385599419785"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r04-success-rate",
+   "sha256": "9c282848ba31056cb578adcb33014400ca4a2cdf2788321341db5711527ecb19"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r04-mean-progress-score",
+   "sha256": "2a005ce39f77a63d3d10aa9080add49f78d7d464dada892259d0ded5ffc97610"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r04-success-rate",
+   "sha256": "de8e91e2f45e13ed543e4e6f5971017affccb58834391d31201ba32bfde2bea7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r04-mean-progress-score",
+   "sha256": "2c29793ad93c3c0a6bbd02df7c037af48c117403397fedc5adc80ca0f7765322"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r04-success-rate",
+   "sha256": "e170bae063701bd46ae32e2d405b6023c5f871f5e7e3971df6db23eb22544751"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r04-mean-progress-score",
+   "sha256": "29cdcd6c2008ee5954ccadf9bcacbfc382d2b8f757a49fcb8785bb9ef57ec44c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r04-success-rate",
+   "sha256": "a9ad41dc9489bb8d33f9cb98723bc0920d87f324fa5ab8542bb439d379f0aa38"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r04-mean-progress-score",
+   "sha256": "12017460d8da3102c598916b0dd8bdb818c9c6716f8898d59a6cdb3575c37231"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r04-success-rate",
+   "sha256": "df45451e7da9fb4f144de057c1abe301805c629332b33065032134238a117f64"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r04-mean-progress-score",
+   "sha256": "201235d862d2e3cab0ae9cfd71b3af9a4d0482673f14ecc6498db22f036fa5c5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r04-success-rate",
+   "sha256": "f86d730288768fa03d1de87c27b4c7e51251b45705e0397469038f7d3ec6a536"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r04-mean-progress-score",
+   "sha256": "975109f4874b0db561481741e302ad64dfac6ea5659393cc4e022d0f02204ca7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r04-success-rate",
+   "sha256": "c2e98d50d40e5e936de00adf199d7e6d1d1b4f69dd0d99a404e2d4c99502fdf4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r04-mean-progress-score",
+   "sha256": "245e0da25816825dc006a916ebd3ceab397d4d6888e74308d0ea7a45f1efefc5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r05-success-rate",
+   "sha256": "e9c43df63fe618c3724b1ec21286026b6c043dfb6b5ee17243db9c10ea383764"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r05-mean-progress-score",
+   "sha256": "e383ec29d712c2550494f8d31f5805d8ee635923c15e7edcf506c9e481b57ebf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r05-success-rate",
+   "sha256": "f24a64118a6811dfcefc7a91f1f4a0cfc13cc27563156c558a599fda8457a3b7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r05-mean-progress-score",
+   "sha256": "f5ba3a3d0102aaee7365d579a77c68a1d7963f7d545191f42d9aabd9f4433c2c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r05-success-rate",
+   "sha256": "223228aad1ca80bef3461fabb91574763e33e776241e9a3ce4ea8497e49e450e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r05-mean-progress-score",
+   "sha256": "4e2fbc609d3659f4578b9f111fb02153c64cf29af69954557d66c407dbc38cd9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r05-success-rate",
+   "sha256": "be2a2150535246b1dc3bf1d8c2e11ad84d1c6206f24d00cb162300a802455efe"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r05-mean-progress-score",
+   "sha256": "22c6753a468788c6f251ea625314932ccab11e13f20fc1ecd33fd447f2d9ff03"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r05-success-rate",
+   "sha256": "0f44a42cbed6c8e7f5adff9ef4675067bffecfb8427168c870fe7ffc2a4de00b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r05-mean-progress-score",
+   "sha256": "bc4f8709035924378de1e942683f603220ce63e7c48f94a2b49ac0db7dd9d7b6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r05-success-rate",
+   "sha256": "80e611b668e2589cacaed707ce459f97332be34cf7cddf63d6f79aeb961445bf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r05-mean-progress-score",
+   "sha256": "859d938687a3e3565cf1dd1fdf72f14b089b9e256fa1eb422036e33807648d45"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r05-success-rate",
+   "sha256": "2d5e194928c4a07a434edaf05e2361a50b613f9bd347dbd3b8f23327c1bb2f50"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r05-mean-progress-score",
+   "sha256": "265e8580dc718d79a1d5b8fed576198147368a797507cb37068ebf273c78fe69"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r06-success-rate",
+   "sha256": "a92dff08ca169859e7b5722c3ccd44015a04c8fb60fb474b12d2f4cabddd308d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r06-mean-progress-score",
+   "sha256": "5f28adc39cb3d8745d68a6340bcd2b992e43e47289d86883a5d8a3b93a3ca2fd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r06-success-rate",
+   "sha256": "9340e9366e6345274ef5946852bf84e7d1ac0054b765834c04856c9d9543b090"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r06-mean-progress-score",
+   "sha256": "92286ddeed41d27bb5999d2b216761635d55ba4434156c0305d4159ba4517f78"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r06-success-rate",
+   "sha256": "805ea3a2ca8cee5371d6bf4325c2fffbdea2cd727ce44d4a09ee0f2cd008e82d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r06-mean-progress-score",
+   "sha256": "860a53beabf2cc0846962f2d6360b6f0ba5804714b0fbd67b4fbea0812d07e42"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r06-success-rate",
+   "sha256": "ea7d8af15382ea385e2af3e19e43851257781dc804815c435e927c3456f7265d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r06-mean-progress-score",
+   "sha256": "5d9037ca7c65946f4692e3035e9e6bdb38c5e26d796a7fe2a038864370519bd8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r06-success-rate",
+   "sha256": "4869565c44e481ffea5692b7734f163a3a98c0a02bbc51442b48f7931d511303"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r06-mean-progress-score",
+   "sha256": "07bbe53506872f3f7a3d6bb66d40d1506e96b73de9b9747f623d853b8e6f0c68"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r06-success-rate",
+   "sha256": "d11ded7e44d37a37270e23949d64c0588354892da1eb13c60607a4002b58ded5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r06-mean-progress-score",
+   "sha256": "71ab358687f773c0095097e138f4e5ab1917c2705683b2281410a6351fa162c7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r06-success-rate",
+   "sha256": "33deb132e7eff20e034bb27efe7f641aa89339a0150d23518fda16b12a78012c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r06-mean-progress-score",
+   "sha256": "ff8a896be76a1eb909e2c18c6b3a0b9e9a802159e05cb09626e4506f2f3acde0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r07-success-rate",
+   "sha256": "276c49978af8b277fa21aae6d105fad0c1dd0d865232d86e0406af5654d98760"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r07-mean-progress-score",
+   "sha256": "1c9efd378eb95f9f63b0989562b55b9a5b164bd2cbcc1c57265231d56b87f8ff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r07-success-rate",
+   "sha256": "a464b553dce921a87f436afca0035ad0902a7c42458436cff4129148a3123438"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r07-mean-progress-score",
+   "sha256": "00a0546ba44d17e458be28805efb87d071ea8cdd0835ee0202b103290550ede4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r07-success-rate",
+   "sha256": "d9fe5db6350655df221e13dae73f4c3b09a6f9c537a0c577f700f7ee79c7366d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r07-mean-progress-score",
+   "sha256": "6d0fe8b5636021190a8723ce4ee8ee6f96444bd0c777eb90b217e9c18de678bf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r07-success-rate",
+   "sha256": "6a8e2b1024480816ca6d4c55783020807f60810f2db06631c9a4f7b02365cc37"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r07-mean-progress-score",
+   "sha256": "f946e0edb0d007420c1dc8609c0f267dbcd1ba90fc030e2b6f55583415417d03"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r07-success-rate",
+   "sha256": "09f955c3a35d98c7a21cdbae0fb51e5bb4706c570570e8063e847c94cc1383ca"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r07-mean-progress-score",
+   "sha256": "a3c7bd8f18ebe0441a0899af9d2f55f2cbcdc612eaaf8833989007c38eb9fd77"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r07-success-rate",
+   "sha256": "d47f90254b2d10ef368f0e2045879923032b8e1550e4a8acb5a944a2cd7585a2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r07-mean-progress-score",
+   "sha256": "9d049fd2c32e7414e552521bd8db078114d0ac1c28e7e0541078cdcb911f7c26"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r07-success-rate",
+   "sha256": "5072576c771d70e2bce2620e26b4bfa743d13dc57f49cc7bf119609cd9c67b07"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r07-mean-progress-score",
+   "sha256": "5f39fe3c728e377123cdf16f89bed39982da3fd86b509247808951b1cb9b004c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r08-success-rate",
+   "sha256": "04daf315d458b86c67f358b4c3d66556c19d83ae14ff87f3b81177f3f172d039"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r08-mean-progress-score",
+   "sha256": "ca84759c6225d5739b3d0c571a6044d5b19ce39d83246d1626f40641fbd111e7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r08-success-rate",
+   "sha256": "036e35ae6a94f16d24cb292062bc130b2b4a556238f23d1f2c46ab7127c17f13"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r08-mean-progress-score",
+   "sha256": "a2b5c0e9674a5d957ec9d9a12d64f205ad08ccea816a907d27c664b6d89d055f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r08-success-rate",
+   "sha256": "38e01d176115231180c959e34bddcdc86d0743f8bc54a951b9441492ddac2e4e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r08-mean-progress-score",
+   "sha256": "79bfadf765b887ec3cd83a00de933f4a813f96079353aac016769363816a8987"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r08-success-rate",
+   "sha256": "82b47d61a298d635bc4c92e9803bca573c0717fde5673246463048a020b458ef"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r08-mean-progress-score",
+   "sha256": "3187a2b968dfecd4c47fd74975c2d83ef7d31593a2b09f898c499e365590dab6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r08-success-rate",
+   "sha256": "4686fcbf47fbf031f96652ba8a2aaef66ee047c6fe43dfeb07c089e1bd403a7d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r08-mean-progress-score",
+   "sha256": "52213e79be2087be551add1b16175a0fff4246858a922195162f24ff9ac0d394"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r08-success-rate",
+   "sha256": "d79541f7a049fdadea97d77efa0cf85529b308233cf3df58fa4fbdc7f9499d45"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r08-mean-progress-score",
+   "sha256": "addecea5638ef4250bf466f9c58da96a0fb268ba6a7060968069374cb6c7e745"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r08-success-rate",
+   "sha256": "7e60c0d188aad34c6e208f5cfb7968bcfc7be2e12cfb5cae2e8ba8a585bc3c6e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r08-mean-progress-score",
+   "sha256": "01182465a77fd0c8d260859a97f0ac38bd286f6afbbbe3d0c15aa9149230ce34"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r09-success-rate",
+   "sha256": "d8b9bbd5d5a9bf50376364f0619507674fefd127f637cff1ce3942661fa90216"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r09-mean-progress-score",
+   "sha256": "9e7e60d8e1c0410c724c4d8544db1ee440d3235d95ad5f5b3282de000e7e76f9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r09-success-rate",
+   "sha256": "e8996bf753ec10caa206fba035b0621e9a3f399c4af7c2d3981daaad2b3fdd92"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r09-mean-progress-score",
+   "sha256": "93646383cc9d7a4b4dd44f67d01c60b00753efc3698945ef1d56912fa9364751"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r09-success-rate",
+   "sha256": "83c71dc09b24723b8e7fe17415ae8d0ef85676062be8fae5c6f76eab9d9971f9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r09-mean-progress-score",
+   "sha256": "3cdfd18152cc68c7e014a25c40d8604dddd8296bffdba703f559e9ebd8cd259c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r09-success-rate",
+   "sha256": "9abfa9c5d77861d9a928193cbaae99c62e4beba3454bdbc438143d7a401b03a5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r09-mean-progress-score",
+   "sha256": "0fdb8c69fc4b06636cca5aae1b332271d80295f0150666de40bcb19700d1bbc1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r09-success-rate",
+   "sha256": "ac082cb8310dc7a8c20ba81f4373d346e6413e383f6daa3a1cd8272aa297912b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r09-mean-progress-score",
+   "sha256": "75e1c5905a312af44a49257fa3b1d07f07ac17d7ae4d1b74bacad7d9a6e87186"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r09-success-rate",
+   "sha256": "6dc6e3527f78a0e146d886fb20d00b7507ff53e4fd3483e0f3df84f9913cf783"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r09-mean-progress-score",
+   "sha256": "5c9438b48107f773496bec4fb15eb520729c1e827f410a97fa5b7484c467fe65"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r09-success-rate",
+   "sha256": "f1ca598ba78d668a31a7d571b11bc5703aa1391b347e564a211c58b115a81be7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r09-mean-progress-score",
+   "sha256": "ffb7ad0486ce7e41502830740c2b7104f0a25224bf5bd8ccab97e5cd0106f647"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r10-success-rate",
+   "sha256": "f22e9a2362d19e61bc2b424ef6a0a856e14465edb292a7f9cf5019a6e30647a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-r10-mean-progress-score",
+   "sha256": "0af91c0a9d46bc283e19230af631e7f97524b1493dccb7b0f697fe9bc89ea581"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r10-success-rate",
+   "sha256": "e153d287f1acf02e1b292f83ac9f58fa1c84980f0d9b37a7ec947b16d1a5def0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-r10-mean-progress-score",
+   "sha256": "12f43e4d28e8a733f49c8648ec04060763a152975b70a0abbc7611ee12b0f2e0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r10-success-rate",
+   "sha256": "716f26471381931196d6a7af9d7f5fcf1b7f749951c5a913dcaedcc06c9e2b24"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-r10-mean-progress-score",
+   "sha256": "8b7be982849f38b095e17f264ee5c52e9ffa27c56084d25b7273aa3f46ee8148"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r10-success-rate",
+   "sha256": "317076b01edb3370ba4397c89837248bfd5dc2ffe82a858c8ba38f6cc71ff06c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-r10-mean-progress-score",
+   "sha256": "bbde3eb4158760a9c68f8f4f0e76f18bcbe910e8b0008f05232b8c6bf3887238"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r10-success-rate",
+   "sha256": "60d2ffccf253da70f52cc6cef872500a7c3a0c7bb267dd6c1e8b49107c4e31fd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-r10-mean-progress-score",
+   "sha256": "985badc0f0d14afefc2447a40ac8c57912cb9097b0c9538fe4c49b9e717c802b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r10-success-rate",
+   "sha256": "54337800af8e5645de80f4d360bca929017969ab51f6418638f105f79b939061"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-r10-mean-progress-score",
+   "sha256": "d832b0b646c30c9d0dfb4d9e1e570dc1faba9c2c08f2d2a0a85287cac476d4a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r10-success-rate",
+   "sha256": "3fe2df0a961eb62c1eabf45f5a9ac06586331d587449009f2596e931495e1048"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-r10-mean-progress-score",
+   "sha256": "1d203b73bf69177742986dab334264dd76341fc673cd803e38d0de13c1ee7556"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i01-success-rate",
+   "sha256": "33860c6f1b941dae59310cf161c1b2ed497a4f28918ca0879d666c28a2958456"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i01-mean-progress-score",
+   "sha256": "c033b88683f0a77598257e8cf5aedb9ca1adcb1b3a6cb4982179b73951ab41fb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i01-success-rate",
+   "sha256": "8070e0e71b6de1b74a46f893901b38aa0dfec20d7e0e11a6d4e57ad35daae522"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i01-mean-progress-score",
+   "sha256": "7fbf723e6d8f954e6b5460967af672bfb21a0e517cc499eacd0e8244e4b2e0f1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i01-success-rate",
+   "sha256": "1c3d324b6b164a292997d74914016acc17c0b72105b846cc1770daada945ac49"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i01-mean-progress-score",
+   "sha256": "18d7024e39f2820ec69b9ed4de82f1fccfcd6e51f67fd602791d2e33a5b0ff8b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i01-success-rate",
+   "sha256": "2b4a0542229f17238d85eebcf3593de76d8e77112a844ab71df7333b401209c2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i01-mean-progress-score",
+   "sha256": "8fb09fb98ac31c1453b84a5cc590c9fe85c8bf5b83482b0db21bded0e3c3156c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i01-success-rate",
+   "sha256": "817640770fe547c9a4708b4a0b1654189f09d1ab6af66d9faec2141542a93980"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i01-mean-progress-score",
+   "sha256": "901e19787e65844e7da433d8106388ff6fdae965ad27eb298fcb58655da872e1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i01-success-rate",
+   "sha256": "0f7bd1bcade47dfd6da01052bd37c006d6ca087a1d597a7f40f70903a4d84046"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i01-mean-progress-score",
+   "sha256": "9cf5a64a65ca68f7514d3355ffb69c5e98c3aa0dc39dbb7187666e6e7bdd5e64"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i01-success-rate",
+   "sha256": "3d70690a65b947166118624ed2b0ceae6853f6dd693335cc6887eab8a4826a12"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i01-mean-progress-score",
+   "sha256": "f66d2de2bb31b55559167ba8fcd92da6723bef818a8f84ffbc4d3f2fd9ef76fd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i02-success-rate",
+   "sha256": "19e80a629d15d2fdf2217c65146bd383cf6a3751681aa8c4174d225330416a24"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i02-mean-progress-score",
+   "sha256": "c197ca2f1bb8c253d347ca814c94d74758fae47c3fcfd0e00f39fb10a2693e35"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i02-success-rate",
+   "sha256": "174046fb53b17c5682e29e08221bf83526a7c895c8a3128204d3d40a320d1ce9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i02-mean-progress-score",
+   "sha256": "3b1ea56ed84ae2858caa155ebaf19d14db410775bd91207dc104cd347033cab4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i02-success-rate",
+   "sha256": "c2eb1e29967d44859898eefa2308e52f0233f65a43c7f585a521e1ee2a784f41"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i02-mean-progress-score",
+   "sha256": "5ccae1d5e3cae578788260dc75fe0c993950895b2d211bbb45109716e0513eed"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i02-success-rate",
+   "sha256": "f1d67b27f624cc9f9db667f7410bc68d7583452dc145e1339e7d9a0ed6099846"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i02-mean-progress-score",
+   "sha256": "751b5838428ba780503a38c7c75d2cd391739ee8fb7f7461cea37da00bf8d343"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i02-success-rate",
+   "sha256": "dd2acc3061499dd8ffcac1d135427ea4ee01fe103492af08a97096686218c374"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i02-mean-progress-score",
+   "sha256": "d2cff8bc37b655e0a1e4af1954fec41729a09ee8db1cd2ec73952cf1a6acc900"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i02-success-rate",
+   "sha256": "a1a54e0b69bad4636ac2e443046c8ce5276089b591aadf3f8ec4a0de173881ee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i02-mean-progress-score",
+   "sha256": "a1858c9dc8c33470b09c94c90a504a2dab6411c94e31273e9c272a51333d8838"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i02-success-rate",
+   "sha256": "2bcb78d23ccdd5feb78119eac09afcc904937e1de5470dbf72f88c8c512e9775"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i02-mean-progress-score",
+   "sha256": "bd562868b46278ca6c65edaf7cf96bbb025f9f7446013556528ee294592bf957"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i03-success-rate",
+   "sha256": "bd23a1a0719d259721b0e1b2711d62542579d6c9d61dedccf812db6df1606100"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i03-mean-progress-score",
+   "sha256": "43ccadf7661639fa5d9689d442d9087401a91572f4711acb4c227c2f6a96ec36"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i03-success-rate",
+   "sha256": "4f945a343e18a2bf5ef1be1ac33aced2714c5d09653a581bda9c7027f57ed2f4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i03-mean-progress-score",
+   "sha256": "7beea2a8360668b222f3d08ef933ff8aee8a2add756785062e466972343bf42e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i03-success-rate",
+   "sha256": "f17a06727e95c3d1c0f3d248d0f714aaf59ded2a1b9b3976ddd2ac2180dd5be9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i03-mean-progress-score",
+   "sha256": "61a75ceb520b8450d38a3a6af993e1a76216d70b42d4e008476c3390a4d326ad"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i03-success-rate",
+   "sha256": "6208b2d5f89a7a0367640ff34c92eb4b21acc9f9e709772d150d520a6ac7dda1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i03-mean-progress-score",
+   "sha256": "9f7588f854a711f897f606a96102639b0b6869a5ffd71663d33c9f1302545fb6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i03-success-rate",
+   "sha256": "149a6f0201546f91c6d930d60068755552646eba030069e4d0e032467239d998"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i03-mean-progress-score",
+   "sha256": "1a3c25887ebf702f6d4b7a12708785367b5d2d0d9f3721988f246fd1f6b02690"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i03-success-rate",
+   "sha256": "a9a9b206e82e9ecdf33b865ee519e6c3dfeeb82131c79b8be2af9b3bc1391971"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i03-mean-progress-score",
+   "sha256": "70c65509cbe6d2d3d924d3b2cc03b9ffdf3a353ae0fa51ccb8197ae321b3a2af"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i03-success-rate",
+   "sha256": "8034b158a2dfb662423307435b9d79bdf651e72e30911bbb632557674d5a684f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i03-mean-progress-score",
+   "sha256": "cf2a50349d870636c260e63df61f31ef01dd0782fb7f101bdabcf4bbbc27d25f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i04-success-rate",
+   "sha256": "567ffebe967d576678f5d489e3b91bc714b0134b9f24edc43aa92d221f57ed37"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i04-mean-progress-score",
+   "sha256": "65ce0c21396e7007ab885e6f1c11b0c284bd3e394d97c8e112b4e076c6c8d11e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i04-success-rate",
+   "sha256": "75787538b41f940f33bb8187411d33312c1a224607b86e3683062d2b635fba11"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i04-mean-progress-score",
+   "sha256": "689432e54f5206f7333b6e0a26796168d7b3979fc077a63c7e81ab53613bab2e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i04-success-rate",
+   "sha256": "cc562e38f1bc04e1961b511071464111ba28933382f53df24d89971e28b31461"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i04-mean-progress-score",
+   "sha256": "9379c3ae532d0c6a6749078d76192bd5583083a61aafb159e317af8c8e7c2ce3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i04-success-rate",
+   "sha256": "58475bd364aa07ef4f10f792b6aa8945dded6f1d5c5368f6fff821f7379558fc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i04-mean-progress-score",
+   "sha256": "448ee14d8c0f11f0a89a71b484a0844b1e8d37947daddb80d683d72f4aa37615"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i04-success-rate",
+   "sha256": "53c467fbbb33d3cf1b5d674f2cb72134d45e7010673db19d111cdc3f362a75f4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i04-mean-progress-score",
+   "sha256": "80e2bfb97e01b08f59ab828f693d4cf09f81c6332c49f6422897d66abdb0e2f5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i04-success-rate",
+   "sha256": "9a5ccdf9d1769be1467b61e3b3e2c083999b6ca80a7a87f8c23bb1c2b78f30ff"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i04-mean-progress-score",
+   "sha256": "ff0e379ff737f52d47e3cf9fea4e8f884979f7bb5e800c9f2c2fee3da98d8349"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i04-success-rate",
+   "sha256": "719c84e3d4f944f363b5e160787b15e9e5cab6fcfb414a17734ad20fe19da292"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i04-mean-progress-score",
+   "sha256": "f0aa7b6a13dda70374ed969dede0e2498fa5f7d2b5387510bb52218f478c75c7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i05-success-rate",
+   "sha256": "5ae331f6678a317c33736175f5f00ebad0d463078af430c1411ea851b44cf07c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i05-mean-progress-score",
+   "sha256": "46b3bc5a82fb55b7a4f8c54ee1bbfbda437c777332dafb3bc7bd3368420c2fe3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i05-success-rate",
+   "sha256": "bd6b2ac4d321dd36c655dc8b0b7060968338e4f1c0154824654627fccc10039a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i05-mean-progress-score",
+   "sha256": "da5e339b992d97cdb4f8a3649e6f9789a6bd9c7b6849144f38ac3401c751019a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i05-success-rate",
+   "sha256": "dc34dba94925352472bcdeaaee5c21c73d9dbd628b85dbe8b652b5def6746ceb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i05-mean-progress-score",
+   "sha256": "d670fc2fb49a5ff4f4a25a64cb2c4731f11290bfe606160231a826ce15ab4e03"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i05-success-rate",
+   "sha256": "7b0582763fc270bf1367a4cfc59a79252df77fccd20bd541c448f0ef11e0fb42"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i05-mean-progress-score",
+   "sha256": "b12e6f1c32fe4768a2874064f2351b920020b9ebe99e3a596a7815e91e0439c9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i05-success-rate",
+   "sha256": "22ed0ce131201d1aaa14cd1d52c1eff44ee256974302e0c800db18a71dd389ea"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i05-mean-progress-score",
+   "sha256": "258c262db2926d9968dea86dba76cd2f98dc27fd116886cd1b768c7b56072943"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i05-success-rate",
+   "sha256": "50a1565bf3f2426a79f6efdc094ae27f374b6ccb25046b0f96fef4efe37eee9e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i05-mean-progress-score",
+   "sha256": "7eb5474f40976468762171d0965bb54d9233edb746cc683ec6bd8b68dd17e677"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i05-success-rate",
+   "sha256": "ec3fc53cfe8050e22d69d4b85046de559325ad367d1d5a29864771418cbaf0bb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i05-mean-progress-score",
+   "sha256": "902a28babc2bb57e01204c95b24d447c0b3f28b4320540ff539c8c56ab457bfd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i06-success-rate",
+   "sha256": "802d5e2dd66eaa2315bcb6437e19441c070979215c4f08c7905ffedd475f9058"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i06-mean-progress-score",
+   "sha256": "1b2834b376ce0bca37a8de33ba49c07b64cd2b4c8c589cdad5489621f117aba0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i06-success-rate",
+   "sha256": "03a16d10852e8ced0ac36037881ba588a9916926cb3b57605ba36f9cd20b8e42"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i06-mean-progress-score",
+   "sha256": "47f5eae9fe028de1044378f36bcb222c5dd6da0cdc35a257596d7b1aeddf003d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i06-success-rate",
+   "sha256": "44fa3b1955d6da4dac92debe83318456b37af2406b0b3a7c07614ca9a88225ee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i06-mean-progress-score",
+   "sha256": "fd0017890ed107dd0473b309f660f7cf5f1f05270b21705ddd5c984389fec983"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i06-success-rate",
+   "sha256": "9fd6ca8fde7d4da7258524881c602cb4a6f4a3e5e89a4e069835625f7ff4b4d1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i06-mean-progress-score",
+   "sha256": "2851a5d00e63f27d87953b16bc2f8ae7ff6bf3c5ab9ff882c34f76169ab9c8d1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i06-success-rate",
+   "sha256": "235294d16af459e4340c9066cf3ecff31b669ae945c2efc994d31b612d16b78a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i06-mean-progress-score",
+   "sha256": "6541d0ef228983831423f4f7c24010a49901a34db6fd73db89ce2e49b12cf0d7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i06-success-rate",
+   "sha256": "4a049bdb1747d8a21cc25de93679fe9d933f28400923b1d5dac2d4784cbbece9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i06-mean-progress-score",
+   "sha256": "351a89606b0744aa1faebd3a958d839aeb5c33f881e47cb0eefa75f2e8cf4dfd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i06-success-rate",
+   "sha256": "c14f4c2cdc467e61ebe1488ae3a1adae1a302a551e51a5e3022dcdcb056e8c55"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i06-mean-progress-score",
+   "sha256": "21176a48d7894149320e307b1b1cdf4bd8da83b8027e51546d75e1c735ab3591"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i07-success-rate",
+   "sha256": "5e726bd0d066a2a4fc1f45c984d20a18efa504942078d5530f1f037261bfab4b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i07-mean-progress-score",
+   "sha256": "c9607b93703e22aec1c735cdf84e474457baab194ad2965b49489b20c930929a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i07-success-rate",
+   "sha256": "b3c0616f3ca10bb97fc26747386755dfe9367cbd3a7330a44c0234c90ced75d2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i07-mean-progress-score",
+   "sha256": "d7b314722f3a3089f047cd0ae2de4451f5fb8edac45de1d15be30bec2a33ea78"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i07-success-rate",
+   "sha256": "b7d54b8d6f33e8baac7b181114b6493463aa96691661dc55e6bab33e7bc1fe15"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i07-mean-progress-score",
+   "sha256": "7b74dc417d234247b15bcf6631196291002279eda81c3d3059a08fc635cec779"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i07-success-rate",
+   "sha256": "0453d1b37955fa0bc6048a1f3db7f8024092d21ec7c7164154e9641100e14e5f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i07-mean-progress-score",
+   "sha256": "ae995d6dff944c1f59c9298827325d5c5dbb2be794925f91c2125dc8b1bc21d5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i07-success-rate",
+   "sha256": "a501d50e23641b02e50197d32a67634973163f9f4adf2a34c21ad6db9ff0664e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i07-mean-progress-score",
+   "sha256": "dd23f19cbddd7bfba8c98f4bb2df2fd69d3aac50cdf04fa300c00c98d2017f74"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i07-success-rate",
+   "sha256": "999ab04bdafebbf3b662580b295a612b82cd5ef3e96bde1ba5d78e0ac6ee9483"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i07-mean-progress-score",
+   "sha256": "7f1e80b33f53f1adc7fefdd41943da3d08916a49142e8e44fce52aeb726eab4e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i07-success-rate",
+   "sha256": "e451edc2000bac362736e0ce20c9fad00f522505c57994ffe3bd63cadd462416"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i07-mean-progress-score",
+   "sha256": "3f82217e2c90a0f14c5f50757ff0f42f9f9075741a75ff1e24052dfc5659c5d4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i08-success-rate",
+   "sha256": "36a879ff305f6bf94a6baee87e1c65bf62f06c8eb89a8bdf6505fd2728ffc41a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i08-mean-progress-score",
+   "sha256": "0666f2b26a7010aa676e2a12d5a033293760414d5027d57c7866b6623a71dfba"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i08-success-rate",
+   "sha256": "f38a2f0546a8c6471439e466dbf0e91d25a5ab172b1ecc6e4b408aaad8f9add4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i08-mean-progress-score",
+   "sha256": "1ae3527f3e2187f40d7f59c313fae3d95595ffe3824b884370464dc33ad1ed60"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i08-success-rate",
+   "sha256": "2569dc5e5230aea15b48be55430c8b8a1690a672b601a056ba6e57e43137d4e9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i08-mean-progress-score",
+   "sha256": "0a19c4488b3ef406ab3a2dfcbc60affde19c2cc92bcccee0d896a17b20716d21"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i08-success-rate",
+   "sha256": "531d5400a7d055d0c394afef43b164ed0ecb3e2a66609ac93eca32d3ef8f08eb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i08-mean-progress-score",
+   "sha256": "8b64799efe32288db3ec8f809c43f62c82883906f06c4ad5faae4c72e3af831f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i08-success-rate",
+   "sha256": "0e82e1c8611e5d77ed588ce01de23b0635f2d8791f7796b1e9b329f181628dd5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i08-mean-progress-score",
+   "sha256": "f484aa3c4f340fd8c2136677907bf38948c2576d95dc3e9b9f1501ef63f21284"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i08-success-rate",
+   "sha256": "b04e1cd969490d9d2aced7374bee91e42a30112e50b936ebaad953418a77fbee"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i08-mean-progress-score",
+   "sha256": "c8d46658aab4bb22a7d0c60e22228e580c15fd4160de53a9abaca0dc051dbee3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i08-success-rate",
+   "sha256": "ab4b4524a122d07e3b59b8bc4f0dc198ff6fe1beac831d94a9ae205da25cadc4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i08-mean-progress-score",
+   "sha256": "1313475df34862a40933c2d1bd5f0de4891c1d32d5d5dcd5b7573bc674979c10"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i09-success-rate",
+   "sha256": "0e32e6a3fca5358161121c89bd26f6617def55e7abbd5f800f881c0f987c895a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i09-mean-progress-score",
+   "sha256": "c2d9f790313fb7ac837aedb9a22bc2696b326ba18eb2a5e9a64f3b14ec2c2ecf"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i09-success-rate",
+   "sha256": "1305ea6209fa11264df3ec5dff8c4faae871d9883ae515ee4bd4371d30d87bf1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i09-mean-progress-score",
+   "sha256": "25f04a6b430578021ae5fd931b335a8137b9a42f1f6ef9290d34c83a2bf2d5a8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i09-success-rate",
+   "sha256": "32b668b8670da7224af4c1b4ed89929540ab7183f7f1d40e34c0aaccfe4100f4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i09-mean-progress-score",
+   "sha256": "37dfaaf06151f30695543d4ae16362737fdf42df6ffbcb47c33df244d0616e16"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i09-success-rate",
+   "sha256": "684b0f16966415b4426cc9e56004b18615d9326e55a11d99aa575c25759d323f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i09-mean-progress-score",
+   "sha256": "0eede1fea0cd866515b429da21c9794012dd7efd1383547129e6fd51e9289bf6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i09-success-rate",
+   "sha256": "fdc5992efee5d7428607a5c6b54e9ba87fc474e39c29f6015c8f7ee4ebb6eb98"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i09-mean-progress-score",
+   "sha256": "529ae400f326cf82a317a454b93bfd35abd06006434d10c2cd75ae280b8de2e7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i09-success-rate",
+   "sha256": "ef57c7c97d8fd66e4aff8be541b6c49087194ef371a59ace89b7e8d8321dbde4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i09-mean-progress-score",
+   "sha256": "032e477b8859fd3e111d8e14c48fa029201ce9afc4259935224d6fd192dffc4e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i09-success-rate",
+   "sha256": "0357da6d5b2a76239df26b16c0b2612e140222d1653c13772ee8cb86769a44b5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i09-mean-progress-score",
+   "sha256": "6057f87570cfc48bd7728d8fb7b3e041b8edbc3fcf2bc4a81204f18d393e23db"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i10-success-rate",
+   "sha256": "47d09c6368c05ea884c469fd51530d50c9af2fcdc6edb9b6ac2ebce5c46f005b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-main-i10-mean-progress-score",
+   "sha256": "b25b3dd926da0786fdc7e779fa879225c6e3c6e398648d962a09b65476de925d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i10-success-rate",
+   "sha256": "aaccdfa3e9fd2b8af35cfd5ad20db6996086d8e025aebc7a2df8182a3fc8594e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-main-i10-mean-progress-score",
+   "sha256": "14536f533b6925d024d54e62ef0cb95accbb996e5bf1afdfbd9892881a1db005"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i10-success-rate",
+   "sha256": "b0c0b8aed01ddd4879b91fa634f4f14bb7b01595bf6b2c7752310c1bbbee2b53"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-main-i10-mean-progress-score",
+   "sha256": "6d3c2392eec2346aabc0e61f0be2af3e57a160284779042c7ce1df1938a9f302"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i10-success-rate",
+   "sha256": "364d0b15d2c058bd8ffc7832481a041c7fe013ac6bc01e793b7c8752a8240c77"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-main-i10-mean-progress-score",
+   "sha256": "79500279a46007cc1bbeb37508b680e3c5db9d9c0008ac45f69b1dbb7d523018"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i10-success-rate",
+   "sha256": "4a8107612b065c0a3b8aa1ecb1b230e6eb2d7b48f27b9a46c431ef69e34426d4"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-main-i10-mean-progress-score",
+   "sha256": "e9b6daff5fc228374aa8960bf48c6224f65e335130fe1d9654234c5e3ffd3e4a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i10-success-rate",
+   "sha256": "d767dad93bc956cac092223160f32d2c8a692063b9cc6552334432f9099d69a1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-main-i10-mean-progress-score",
+   "sha256": "18c82a3c6e5aeb6e85ebbd592048d2bba974e8b69db66e9824e1a65dd78f4d30"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i10-success-rate",
+   "sha256": "0ac522e0eaca22af054029a573026d90c8284f67557f2ecd04f1e009e445ba0b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gpt-6-astra-main-i10-mean-progress-score",
+   "sha256": "036252d644e3eafd17d97fc99fadf40bb79a8411de445d8dfa38fc6228bc8ed3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s01-success-rate",
+   "sha256": "5d91cd84d6b973113198a4cf467e4ccafcd8a2b6d299b7e7f195f00a7c659a5d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s01-mean-progress-score",
+   "sha256": "a6f07bb1a45b435da94dce3e891fb5d0ff6ec507c6eb189c1035ad7e3c93aa19"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s02-success-rate",
+   "sha256": "93f9be87a685da1708fa6cdec4bb4c97588fc8910ab406a9959216dc5076e066"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s02-mean-progress-score",
+   "sha256": "446d86d0d6d7b5e1decfc867166e278230384822f0ed277c9f00f3a902df9f25"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s03-success-rate",
+   "sha256": "caaa0bfee6002386760e1b302be69466f767d7db142ea804f474019ceb1eefa6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s03-mean-progress-score",
+   "sha256": "3a8cb9caf713a7d4635ec28d5715dddd7f8b7f90136fae3fc444c532480230ef"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s04-success-rate",
+   "sha256": "57f3300a19ed538ce4800372b8320e92e9aeb5bd50857bf7726e06b1745724d1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-s04-mean-progress-score",
+   "sha256": "527590de37396f6315b059c9fb03eeae17fc94d827c9b723a2ca7f233a66ba83"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-4-task-aggregate-success-rate",
+   "sha256": "f0498b0e9fc659d563eeb3f4e02c8ff692d0579e90fb1c04e90c8192d998a509"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "35f1919362b6949362e50c390fb723e5201b7fb721f0080a94cab4fa68b4386e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s01-success-rate",
+   "sha256": "b88f7c0f214b6f4756987b1f56bbf08b5f6d3820a0ff8c55e829e1bef34645ba"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s01-mean-progress-score",
+   "sha256": "37817f1ab13daca85320c35377219e2e4100bf7bbd42cf78880d02b91b6a718b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s02-success-rate",
+   "sha256": "ea3306436cbdeadce7333399ade22404693a8dfef9544bec5b8f0b9a420849c0"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s02-mean-progress-score",
+   "sha256": "3465f39ffd962da2cee5644966b7e1fefc5ec1cad3f5847b030d464b3359cf52"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s03-success-rate",
+   "sha256": "990967af4de2e2ebd55e4402188c7984c5a4bf4a4e7493129a945781b5e42b1d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s03-mean-progress-score",
+   "sha256": "ee422aee042fd80ba6d2d8d4b1b80e3091a75b37d1e9f288844bd5a86adf52d5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s04-success-rate",
+   "sha256": "9aea777f5b1743ee2004f5b73cce57bec898dcc8d55f1af97e4814dfe72d8587"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-s04-mean-progress-score",
+   "sha256": "056a574aeb2de259b49fca0451fbe68a4f9e56b4425f58b7657bb254c85ec975"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-4-task-aggregate-success-rate",
+   "sha256": "dc2aa3a29fe0fd886f99eb6a2b2843da55403cf2ab69beae41cb070f728407ef"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "6cdf9d310289784c83130f0689f1f96754dc2cbecc704be9807c4573bdfbe049"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s01-success-rate",
+   "sha256": "7ab169ff0661b36b055cf4514dbed76362f519c89058d4fdbf534db468a9eb51"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s01-mean-progress-score",
+   "sha256": "a48198fb0f756679238fb4e6bca7fad6e2bc942d74d556342781a4dd8dbcc187"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s02-success-rate",
+   "sha256": "d53bb32f25922aa8ed7ba0660e952c31be651eb815aebc63bef6634ae1f4bf9a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s02-mean-progress-score",
+   "sha256": "9dc42849e648eff88966315b464195e894f592c44363cd3688043d4563144447"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s03-success-rate",
+   "sha256": "fa9ed7f6e2747a1377f533e9180107712fc9ce338cd23ff97ce705ca14c3e230"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s03-mean-progress-score",
+   "sha256": "bf977d79b3080db6743f1eecbd23d9d28e741bc28bb236ca3b7edf43f9eeef9c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s04-success-rate",
+   "sha256": "3177f501750a3bedc219eb61c0db17ff935c891c99503ac3368a9672b9bf011d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-s04-mean-progress-score",
+   "sha256": "405e2881c81e54e5ebda1a7bf29cb0a87d798b98f6e7af169dc16b7647587e7b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-4-task-aggregate-success-rate",
+   "sha256": "49b631d43a92274fc7dff2c582bda7b74bcf6a3ad364d083f50113280c905356"
+  },
+  {
+   "id": "res-humanoiddojo-v1-fast-wam-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "05b5d4c6170a8e2b72175ce928dec46c003bb75258e2086a160cc5a403dec926"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s01-success-rate",
+   "sha256": "5c914004c5924cd2cc66c89bd91649b98c28edff2245b6b32548a11ede787f89"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s01-mean-progress-score",
+   "sha256": "c61d9fbb13c958ecfcb7d8bbf46f54afef4b9087d2519b4aad24453dbba01ab2"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s02-success-rate",
+   "sha256": "690b812fe651dc49336e6c6e5261f71d27a93c971de4dd1592e0c2418d82b4f1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s02-mean-progress-score",
+   "sha256": "5101280cc9fd9b6f436dd0821ffd19313b9355ac80e72964bf1ef6e77499a2e7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s03-success-rate",
+   "sha256": "725db908742f28e2d0c199f5f941291aaf7804289bc000e8eb693d5c77c01f6b"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s03-mean-progress-score",
+   "sha256": "031c5ac9cf5aa06d81e2455c932461fe962b13fc84846bfe54a30eb6aea37cdb"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s04-success-rate",
+   "sha256": "47b4816be821e9662f4f24c9fb39fe5702502a5872fb8315ee667b5403da6ac1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-s04-mean-progress-score",
+   "sha256": "d951e7b67c213f600ecfd1b7e6b339b8f3b8d4b93bbb5af6c9104f721ba82ae3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-4-task-aggregate-success-rate",
+   "sha256": "320da428e5b3d2431d0fa406df89181e4e4a7bb569b373e90d39f613e28c7db9"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "6fe1c4e90f6c832e28cf193f247237a3e3296a73165c7c6a84c9e029ef9886c8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s01-success-rate",
+   "sha256": "b1735ae9fe4efde7972498c61f3eca86cbaf02e9cdd63eccb1d23b1754e31fd7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s01-mean-progress-score",
+   "sha256": "6c1244f4902644d2db55c6a20467cc30ff60e3c34cf8bec0511b64e399197441"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s02-success-rate",
+   "sha256": "74183dee30c267d39a905815867018ef1d643b9a8167946f8ff5088279cc9e38"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s02-mean-progress-score",
+   "sha256": "dc7c54686a22be40bfd9f165e2b0be22faf454c60bd69f67157847105f6a776f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s03-success-rate",
+   "sha256": "3cedd127544dc70192cf56ac95af0ec23fb7e7a82779b35545932d77f2fdc65a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s03-mean-progress-score",
+   "sha256": "b9b09911903003829012f22bf330a2e48ac4d0348d77b902f7b9af2cb6f01661"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s04-success-rate",
+   "sha256": "7a43739e7119f2d8135b9e0201821123be71c1822df5a34ee097b57e7a182499"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-s04-mean-progress-score",
+   "sha256": "9862dc2b18a162ff7bf38c9dcfefe75917405029df910c361b639d19dfd654ce"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-4-task-aggregate-success-rate",
+   "sha256": "c3b586e0fa9a48ad9e2c004e73e1d49e11116853106e195eccc1d0d07e846868"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "e72329d092a84d547695c887160f3e6b2f7a0ce78e8f382ba17d945c52bdca59"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s01-success-rate",
+   "sha256": "2c4c4c4889bb332c49f9a40875795f0824ac483f0909077c047273f4dc2a16ec"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s01-mean-progress-score",
+   "sha256": "af8047efb83df1539674cb4939463aa60cebaa58e4af41813e766ce0c60b6cec"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s02-success-rate",
+   "sha256": "d887d263d2ca449ae24abe79af1fb9d4f467f01c93cc03b149858ee17a6fa4a8"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s02-mean-progress-score",
+   "sha256": "b0635a26904d8bbb785f8641f0944c7271a588fa327538047d26c3c5eda0c71f"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s03-success-rate",
+   "sha256": "58bfc7e11d8945475ef7082ed166596207b1fa38159c8f5e313211255b9a94fd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s03-mean-progress-score",
+   "sha256": "9a5e0cf8cdecad430c026fc1e492f5e05be74b2d01667dd6a26ac230e7388280"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s04-success-rate",
+   "sha256": "246d23b9e1829490a14a00b798c06617d01bb5b7fa33c8799a473e6914abf0ce"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-s04-mean-progress-score",
+   "sha256": "1a3d5f0224983ab080605f0da39d99696f7cdd6a838dfcab63e257526b09a268"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-4-task-aggregate-success-rate",
+   "sha256": "6cc2f38d298ce628e3752b7574cb80ec2a8670d56489f61432fa8d7f13feab32"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-dex-4-task-aggregate-mean-progress-score",
+   "sha256": "9a33d12e0ab767d6c31ea8bcb94785f47624c09740c36305a9d7971d8ecae633"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-real-rw1-success-rate",
+   "sha256": "bbc500a4746100af248aca74b7f94fc31f2c5e7de4cb994d6e5f6ea79d86020e"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-real-rw2-success-rate",
+   "sha256": "9271f171870b9be90d8b10d00eaf544238c699a707855799b8af472af4519aa5"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-real-rw3-success-rate",
+   "sha256": "2257a0a396fd6034f7c7995f0df92e1885a0c8a42657dfa125fed4f4c3cd750c"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-real-rw4-success-rate",
+   "sha256": "3e2e6889358626a49bf60fa21988ec1cc8c6d1b7a681d1b0d905ef5d363bd753"
+  },
+  {
+   "id": "res-humanoiddojo-v1-pi0-5-real-4-task-aggregate-success-rate",
+   "sha256": "9f3811f812d2f93b150fdfbcaef46159ba31413f2b7dad3c26ebe056023b131d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-real-rw1-success-rate",
+   "sha256": "8faccc3befbf6681778be769a421023040cb92a0d3bc1b195c9c86264d63b52a"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-real-rw2-success-rate",
+   "sha256": "b9c9ef7e7e8a73834efcb1236c67add924cfa082205b18a62118c65ab0b177a7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-real-rw3-success-rate",
+   "sha256": "648de3267369a0a7180fffccb7e4efb706089c98e0144bc2de1e8dcd814503b1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-real-rw4-success-rate",
+   "sha256": "74d06fccc8290e692994509aebfeff43b40b9e63f12cf653ebfa9fd52bfc2850"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xiaomi-robotics-1-real-4-task-aggregate-success-rate",
+   "sha256": "8582ee96ff46faf1f77df6cf3818568acc9d8ebbbf319eab30ab88f3070e7f4d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-real-rw1-success-rate",
+   "sha256": "901020821cb21217336f6d03102ac5088bafc4f025a7e7a3efc98cfe0c19992d"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-real-rw2-success-rate",
+   "sha256": "4a3973caf485ee81aa1a2e76a9d1d2cb3da63bac2a9f4adfc739a161fa1406fd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-real-rw3-success-rate",
+   "sha256": "7168d8914d3e7c0dece5a2fbbcf4a8b4011ecd6a5a968d7dcd10a2c93bf16bbc"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-real-rw4-success-rate",
+   "sha256": "3a3f2130413a9dbf36eb365eb39afb06d5c4c2b292a366b5d9f64668dcc5edbd"
+  },
+  {
+   "id": "res-humanoiddojo-v1-xr-1-real-4-task-aggregate-success-rate",
+   "sha256": "4d7d5ccc646a5d2b5917d75bd6b1a2b6e285983b6a609e9442f786c61e93def1"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-real-rw1-success-rate",
+   "sha256": "bbd8a358c5cda0deddae1e70c348d5422ac1c1eea005e120225832d3a83f0888"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-real-rw2-success-rate",
+   "sha256": "d487f71a62ddeef05778f87edbaee2d5932083b9f35ed01de60c1782d2713ca3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-real-rw3-success-rate",
+   "sha256": "7744d9d3a982169795a1dd72dcaab8b7cfce3ca5a5edd3817f89d33e8dd73661"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-real-rw4-success-rate",
+   "sha256": "bf89b2828f2d26b3976bf0de6bb3541f9b100cf0306cbe483f8c4a4428ecdab6"
+  },
+  {
+   "id": "res-humanoiddojo-v1-0-real-4-task-aggregate-success-rate",
+   "sha256": "bd77ff9eff569eb79be6c53a0375adaa8036097d48f1d8acbc47666283d476c7"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-real-rw1-success-rate",
+   "sha256": "fa9cda7632a20d4b1a7ed628b63f4bd3be23fc4d3e0e48babec7d53e3f70b7a3"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-real-rw2-success-rate",
+   "sha256": "6f372cabe87e2070201df1e55c771068d8e694ff68f1168a7a6ffdfb521916ca"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-real-rw3-success-rate",
+   "sha256": "ef68a70156200a896e16d68c2f442e93b02cd50c2fe1e1df84514b9fa23b8a09"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-real-rw4-success-rate",
+   "sha256": "203f0c1868358a5f5b761246971c98beccb4e32b02502f2720abb9fadbf72265"
+  },
+  {
+   "id": "res-humanoiddojo-v1-gr00t-n1-7-real-4-task-aggregate-success-rate",
+   "sha256": "3046ef4d55fa31e7ffde3e1159818429d66d62a4491ea14112ffb1767b8d02d6"
+  }
+ ]
+}

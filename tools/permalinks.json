@@ -9207,7 +9207,20 @@
     "/benchmarks/models/md_gemini4_hydrogen/",
     "/benchmarks/models/md_dit_d/",
     "/benchmarks/models/md_dit_f/",
-    "/benchmarks/models/md_molmoact2_so100_101/"
+    "/benchmarks/models/md_molmoact2_so100_101/",
+    "/benchmarks/results/nvidia-robolab-120/",
+    "/benchmarks/results/humanoiddojo/",
+    "/benchmarks/results/humanoiddojo/2/",
+    "/benchmarks/results/humanoiddojo/3/",
+    "/benchmarks/results/humanoiddojo/4/",
+    "/benchmarks/results/humanoiddojo/5/",
+    "/benchmarks/results/humanoiddojo/6/",
+    "/benchmarks/results/humanoiddojo/7/",
+    "/benchmarks/results/humanoiddojo/8/",
+    "/benchmarks/results/currentdojo/",
+    "/benchmarks/results/embodied-first-exam/",
+    "/benchmarks/results/efe-98/",
+    "/benchmarks/models/md_gpt63_astra/"
   ],
   "safety": [
     "/deployments/safety/",

@@ -17,3 +17,22 @@
 @media(max-width:420px){.bex-plot text{font-size:17px}.bex-plot .bex-axis-label{font-size:14px}.bex-plot .bex-number{font-size:13px}}
 /* Keep the existing observation picker inside the same narrow viewport as the new charts. */
 .atlas-page .pick{min-width:0;max-width:100%}.atlas-page .pick select{min-width:0;max-width:100%}
+
+/* Section headings support one page title and a continuous three-level reading order. */
+.atlas-level>.sec-h{border-top:1px solid var(--line-2);padding-top:2rem;margin-top:3rem}
+.atlas-page .bex .bex-intro h2{font:400 clamp(27px,3vw,40px)/1.15 var(--f-serif);letter-spacing:-.02em}
+.atlas-page .cov-title{color:var(--bone);font-weight:500}.benchmark-use{max-width:80ch;color:var(--bone-2);font-size:15px;line-height:1.6}
+.atlas-page .atlas-head .lede{max-width:65ch}.atlas-page .atlas-head .prov{max-width:90ch}
+@media(max-width:420px){.atlas-page .bex .bex-intro h2{font-size:28px}}
+
+.bex-robot .bex-panel h4{font:400 27px/1.2 var(--f-serif);color:var(--bone);margin:.4rem 0}.robot-bar{fill:var(--amber-hi)}.robot-model-1{fill:#b9fa69}.robot-model-2{fill:#9fa9ff}.robot-model-3{fill:#ff65c5}.robot-success a:hover rect,.robot-success a:focus-visible rect{stroke:var(--bone);stroke-width:3}.benchmark-release-context{margin-top:2rem;padding:1.5rem;border:1px solid var(--line-2)}.benchmark-release-context h3{font:400 28px/1.2 var(--f-serif);margin:0 0 .75rem}.benchmark-release-context td{min-width:9rem}.benchmark-release-context td:last-child{min-width:16rem;font-family:var(--f-sans)}.bex-robot .robot-success text{font-size:14px}.bex-robot .bex-panel>p{font-size:12px}.bex-robot .bex-panel{min-width:0}.robot-success{margin:1rem 0}.benchmark-release-context a{min-height:44px;display:inline-flex;align-items:center}
+.atlas-page .bex,.atlas-page .atlas-level{scroll-margin-top:8rem}
+.robot-label-short{display:none}
+@media(max-width:600px){
+ .atlas-page .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .atlas-page .tile{min-height:44px;padding:8px;align-items:center;gap:7px}
+ .atlas-page .tile .tl{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+ .bex-robot .robot-success text{font-size:23px}
+ .robot-label-full{display:none}.robot-label-short{display:initial}
+ .benchmark-release-context{padding:1rem}
+}

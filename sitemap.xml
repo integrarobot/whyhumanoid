@@ -108,6 +108,7 @@
   <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/2/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/3/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/aa-robotics-sim/4/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/nvidia-robolab-120/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/robodojo-rc-tier1/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/six-easy-tasks/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/enpire/</loc></url>
@@ -120,6 +121,17 @@
   <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/2/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/3/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/results/robochallenge-table30/4/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/2/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/3/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/4/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/5/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/6/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/7/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/humanoiddojo/8/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/currentdojo/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/embodied-first-exam/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/results/efe-98/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/models/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/models/md_pi0/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/models/md_pi0_fast/</loc></url>
@@ -152,6 +164,7 @@
   <url><loc>https://whyhumanoid.com/benchmarks/models/md_dit_d/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/models/md_dit_f/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/models/md_molmoact2_so100_101/</loc></url>
+  <url><loc>https://whyhumanoid.com/benchmarks/models/md_gpt63_astra/</loc></url>
   <url><loc>https://whyhumanoid.com/benchmarks/configurations/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/mujoco/</loc></url>
   <url><loc>https://whyhumanoid.com/simulators/newton/</loc></url>

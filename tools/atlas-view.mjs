@@ -65,21 +65,18 @@ function head(atlas, c) {
   const tiles = atlas.benchmarks.map((b) => `<li><a class="tile${b.observations ? ' has' : ''}" href="#${esc(b.id)}" data-bm="${esc(b.id)}" title="${esc(b.name)}: ${b.observations ? `${b.observations} observations` : 'awaiting extraction'}">${settingGlyph(atlas, b.setting)}<span class="tl">${esc(b.name)}</span></a></li>`).join('');
   return `<header class="atlas-head">
 <p class="kicker">Category ${c.index} of ${c.total} · Benchmarks${c.badge ?? ''}</p>
-<h1>Robotics Evaluation Atlas</h1>
-<p class="lede">Explore what robotics benchmarks test, what models achieve, and where evidence is still missing.</p>
-${c.explorerSection ?? ''}
-${c.identitySection ?? ''}
-${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${esc(c.profiles[p.benchmark_id])}">${esc(p.entry_label)}</a></p>`).join('')}
+<h1>Humanoid robotics benchmark aggregator</h1>
+<p class="lede">Explore benchmarks for humanoid robots and physical AI. Compare model results, robot capabilities, inference cost and test conditions to choose the software and trials for your next robotics project.</p>
 <dl class="atlas-counts">
-<div><dt>Benchmarks with numerical results</dt><dd>${n.resources_with_results} / ${n.resources}</dd></div>
+<div><dt>Benchmarks with numerical results</dt><dd>${n.resources_with_results}</dd></div>
 <div><dt>Source-reported observations</dt><dd><a href="${core.RESULTS_PATH}" aria-label="View all ${n.observations} source-reported observations">${n.observations}</a></dd></div>
 <div><dt>Observations on real robots</dt><dd><a href="${REAL_ROBOT_PATH}" aria-label="View ${real} observations on real robots">${real}</a></dd></div>
-<div><dt>Awaiting extraction</dt><dd>${n.resources_awaiting_results}</dd></div>
+${n.resources_awaiting_results ? `<div><dt>Awaiting extraction</dt><dd>${n.resources_awaiting_results}</dd></div>` : `<div><dt>Simulation observations</dt><dd>${atlas.results.filter(r => r.environment === 'Simulation').length}</dd></div>`}
 </dl>
-<div class="cov" aria-labelledby="cov-h"><p class="cov-h" id="cov-h">Every resource in the catalogue. <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results extracted · <span class="tile-key" aria-hidden="true"></span> awaiting extraction</span></p>
+<div class="cov" id="benchmark-index" aria-labelledby="cov-h"><p class="cov-h" id="cov-h"><span class="cov-title">Browse all ${n.resources} benchmarks</span> <span class="cov-key"><span class="tile-key has" aria-hidden="true"></span> numerical results${n.resources_awaiting_results ? ' · <span class="tile-key" aria-hidden="true"></span> awaiting extraction' : ' available'}</span></p>
 <ol class="tiles">${tiles}</ol></div>
-<p class="prov">${resultsCutoff(atlas)}. Results are transcribed from public sources and not independently replicated. Selected results are not complete leaderboards, nor the current state of the art.</p>
-<nav class="views" aria-label="Atlas views">${c.identitySection ? '<a href="#evidence-grades">Evidence grades</a>' : ''}${c.gapMap ? '<a href="#industrial-gaps">Industrial evidence gaps</a>' : ''}<a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
+<p class="prov">${resultsCutoff(atlas)}. Source-reported results, with protocols and citations. A score describes the tested configuration and tasks.</p>
+<nav class="views" aria-label="Atlas views"><a href="#benchmark-index">1 · Benchmark index</a><a href="#benchmark-analysis">2 · Results &amp; analysis</a><a href="#benchmark-details">3 · Benchmark details</a>${c.identitySection ? '<a href="#evidence-grades">Evidence grades</a>' : ''}${c.gapMap ? '<a href="#industrial-gaps">Industrial evidence gaps</a>' : ''}<a href="#results">Results</a><a href="#landscape">Landscape</a><a href="#compare">Compare</a><a href="#observations">Observations</a><a href="${core.RESULTS_PATH}">All ${n.observations} observations</a><a href="#resources">All ${n.resources} resources</a></nav>
 </header>`;
 }
 
@@ -194,7 +191,7 @@ ${groups.map((g) => `<td class="cv">${b.capabilities.includes(g.key) ? `<span cl
 </tr>`).join('');
   const settings = atlas.vocabulary.settings.map((s) => `<button type="button" class="set-f" data-set="${esc(s.key)}" aria-pressed="false">${settingGlyph(atlas, s.key, true)} <span class="cn">${n.by_setting[s.key]}</span></button>`).join('');
   return `<section class="atlas-sec" id="landscape" aria-labelledby="land-h">
-<div class="sec-h"><h2 id="land-h">Landscape</h2><p>What each of the ${n.resources} resources tests, and where. A mark says a resource covers a capability, not that any model is good at it. A resource can cover several capabilities, so the counts do not add up to ${n.resources}.</p></div>
+<div class="sec-h"><h2 id="land-h">Which benchmarks cover your task?</h2><p>Use this capability map to find tests for manipulation, mobility, whole-body control or physical reasoning. What each of the ${n.resources} resources tests, and where. A mark says a resource covers a capability, not that any model is good at it. A resource can cover several capabilities, so the counts do not add up to ${n.resources}.</p></div>
 <div class="filters"><div class="frow" role="group" aria-label="Filter by setting"><span class="fl">Setting</span>${settings}</div>
 <div class="frow"><label class="tg"><input type="checkbox" id="only-res"> Only resources with numerical results</label><button type="button" class="clear-f" hidden>Clear filters</button></div></div>
 <div class="land">
@@ -214,7 +211,7 @@ function compareSection(atlas) {
   const def = groups[0];
   const opts = groups.map((g) => `<option value="${esc(g)}"${g === def ? ' selected' : ''}>${esc(groupLabel(atlas, g))}</option>`).join('');
   return `<section class="atlas-sec" id="compare" aria-labelledby="cmp-h">
-<div class="sec-h"><h2 id="cmp-h">Compare</h2><p>Model configurations side by side only where the benchmark, version, track and metric are the same. Comparability groups are an editorial aid, not proof of equal compute, data or statistical significance. Success percentages from different benchmarks are never compared, and there is no cross-benchmark score: the data does not overlap enough for one.</p><p>For selected benchmarks, <a href="/benchmarks/configurations/">evaluated configurations</a> record the eleven factors behind a result (robot, hands, sensors, model, reasoning, harness, tools, adaptation, budgets, task and objects) and what it can and cannot be compared with.</p></div>
+<div class="sec-h"><h2 id="cmp-h">Compare software under the same test</h2><p>Build a shortlist within a relevant protocol, then check whether differences in the robot, training or tools affect the comparison. Model configurations side by side only where the benchmark, version, track and metric are the same. Comparability groups are an editorial aid, not proof of equal compute, data or statistical significance. Success percentages from different benchmarks are never compared, and there is no cross-benchmark score: the data does not overlap enough for one.</p><p>For selected benchmarks, <a href="/benchmarks/configurations/">evaluated configurations</a> record the eleven factors behind a result (robot, hands, sensors, model, reasoning, harness, tools, adaptation, budgets, task and objects) and what it can and cannot be compared with.</p></div>
 <label class="pick">Comparison <select id="cmp-group">${opts}</select></label>
 <div id="cmp-out" aria-live="polite">${compareGroup(atlas, def)}</div>
 <p class="fine cmp-all">All ${groups.length} comparability groups, each with its observations, conditions and sources, are listed on the <a href="${core.RESULTS_PATH}#groups">results pages</a>.</p></section>`;
@@ -265,7 +262,7 @@ ${kv('Links', links || null)}${kv('Source checked', `${esc(fmtDate(b.checked_at)
 
 function resources(atlas, profiles) {
   return `<section class="atlas-sec" id="resources" aria-labelledby="all-h">
-<div class="sec-h"><h2 id="all-h">All ${atlas.counts.resources} resources</h2><p>Each resource as recorded in the catalogue, with its links. Its address stays the same: /benchmarks/#&lt;resource id&gt;, for example /benchmarks/#bm-libero.</p></div>
+<div class="sec-h"><h2 id="all-h">All ${atlas.counts.resources} resources</h2><p>Protocols, robot types, metrics, numerical results and source links for every benchmark in the index.</p></div>
 <div class="res-list">${atlas.benchmarks.map((b) => `<details class="res-card" id="${esc(b.id)}"><summary>${settingGlyph(atlas, b.setting)}<span class="rn">${esc(b.name)}</span><span class="rc">${b.observations ? `${b.observations} observations` : 'awaiting extraction'}</span></summary><div class="res-body">${resourceDetail(atlas, b, profiles)}</div></details>`).join('')}</div></section>`;
 }
 
@@ -288,17 +285,25 @@ function method(atlas) {
 export function renderAtlas(atlas, c) {
   return `<div class="atlas" id="atlas" data-atlas="${esc(c.dataUrl ?? '/data/benchmarks/atlas.json')}">
 ${head(atlas, c)}
+<section class="atlas-sec atlas-level" id="benchmark-analysis" aria-labelledby="analysis-h"><div class="sec-h"><p class="eyebrow">02 / Results &amp; analysis</p><h2 id="analysis-h">Choose what to test for your robotics project</h2><p>Start with the capabilities your task needs, then examine performance, inference cost and the evidence on your robot type. Each analysis links to the underlying values and conditions.</p></div>
+<!--benchmark-evolution-->
+${c.explorerSection ?? ''}
+${c.identitySection ?? ''}
+${(c.featuredProfiles ?? []).map((p) => `<p><a class="bp-featured-link" href="${esc(c.profiles[p.benchmark_id])}">${esc(p.entry_label)}</a></p>`).join('')}
 ${c.gapMap ?? ''}
 <section class="atlas-sec" id="results" aria-labelledby="res-h">
-<div class="sec-h"><h2 id="res-h">Results</h2><p>What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
+<div class="sec-h"><h2 id="res-h">Robustness and physical reasoning</h2><p>Poke and Wiggle shows how manipulation changes with task conditions; Physics IQ tests physical understanding in generated video. Use the first to examine generalization and the second to investigate a model capability. What models achieved, on each source's own scale and protocol. Selected source-reported observations: not full leaderboards, not the current state of the art, not replicated by Why Humanoid?. Choose a mark or a model for its conditions and citation.</p></div>
 <div class="panels">${pawPanel(atlas)}${piqPanel(atlas)}</div>
 <div class="detail res-detail" id="res-detail" aria-live="polite" tabindex="-1" hidden></div>
 </section>
 ${landscape(atlas)}
 ${compareSection(atlas)}
+${method(atlas)}
+</section>
+<section class="atlas-sec atlas-level" id="benchmark-details" aria-labelledby="details-h"><div class="sec-h"><p class="eyebrow">03 / Benchmark details</p><h2 id="details-h">Inspect the full evidence</h2><p>Open the result tables and benchmark records to check tasks, hardware, protocols, limitations and original sources before choosing a system for a pilot.</p></div>
 ${observations(atlas)}
 ${resources(atlas, c.profiles ?? {})}
-${method(atlas)}
+</section>
 <p class="sr" id="atlas-status" role="status"></p>
 <p class="atlas-error" id="atlas-error" hidden>The interactive views could not load their data. Every value, condition and source is on the <a href="${core.RESULTS_PATH}">results pages</a>.</p>
 </div>`;

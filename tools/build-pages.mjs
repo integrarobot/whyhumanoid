@@ -1008,6 +1008,7 @@ function withEvolution(c, body) {
   if (!evo || body.includes('id="evolution"')) return body;
   // A section can follow its chart with a second one (Benchmarks: the dated results after the publication chronology).
   const section = `${renderEvolutionSection(evo)}${evo.secondary ? `\n${renderEvolutionSection(evo.secondary, { anchor: 'evolution-results' })}` : ''}`;
+  if (c.id === 'benchmarks' && body.includes('<!--benchmark-evolution-->')) return body.replace('<!--benchmark-evolution-->', `<div class="benchmark-history"><p class="benchmark-use">Find when evaluation methods appeared and how results changed within a fixed protocol. The publication timeline measures benchmark releases, not robot adoption.</p>${section}</div>`);
   const at = body.indexOf('</header>');
   if (at < 0) throw new Error(`${c.id}: no page header to place the evolution chart after`);
   return `${body.slice(0, at + 9)}\n${section}${body.slice(at + 9)}`;
@@ -1409,13 +1410,13 @@ function benchmarksCategory(model) {
   const profiles = profileLinks();
   const gapMap = renderBenchmarkGaps(atlas, model.cases, profiles);
   const identity = read('data/benchmarks/identity.json');
-  const explorerSection = renderEvidenceExpansion(atlas) + renderBenchmarkExplorer(atlas, identity);
+  const explorerSection = renderBenchmarkExplorer(atlas, identity) + renderEvidenceExpansion(atlas);
   const identitySection = renderIdentitySection(identity, atlas);
   const body = `${crumbs([['/', 'Why Humanoid?'], [null, c.label]])}
 <article class="entity atlas-page">
 ${emailOff(renderAtlas(atlas, { index: CATEGORIES.indexOf(c) + 1, total: CATEGORIES.length, badge: accessBadge(c), profiles, gapMap, explorerSection, identitySection, featuredProfiles: benchmarkProfileSpecs().filter((p) => p.entry_label), dataUrl: `/data/benchmarks/atlas.json?v=${assetVersion('data/benchmarks/atlas.json')}` }))}`;
   return catPage(c, null, body, `Robotics Evaluation Atlas: what ${n.resources} robotics benchmark resources test, ${n.observations} source-reported model results from ${n.resources_with_results} of them, and where evidence is still missing. Free.`, {
-    title: 'Robotics Evaluation Atlas: what robotics benchmarks test and what models achieve · Why Humanoid?',
+    title: 'Humanoid robotics benchmark aggregator: AI results and comparisons · Why Humanoid?',
     head: `<link rel="stylesheet" href="/assets/benchmark-evidence.css?v=${assetVersion('assets/benchmark-evidence.css')}">\n<link rel="stylesheet" href="/assets/benchmark-explorer.css?v=${assetVersion('assets/benchmark-explorer.css')}">\n<link rel="stylesheet" href="/assets/atlas.css?v=${assetVersion('assets/atlas.css')}">\n<link rel="stylesheet" href="/assets/benchmark-results.css?v=${assetVersion('assets/benchmark-results.css')}">\n<link rel="stylesheet" href="/assets/benchmark-gaps.css?v=${assetVersion('assets/benchmark-gaps.css')}">\n<link rel="stylesheet" href="/assets/benchmark-identity.css?v=${assetVersion('assets/benchmark-identity.css')}">\n<link rel="stylesheet" href="/assets/deployment-operation.css?v=${assetVersion('assets/deployment-operation.css')}">\n`,
     tail: `\n<script src="/assets/benchmark-evidence-core.js?v=${assetVersion('assets/benchmark-evidence-core.js')}" defer></script>\n<script src="/assets/benchmark-evidence.js?v=${assetVersion('assets/benchmark-evidence.js')}" defer></script>\n<script src="/assets/benchmark-explorer.js?v=${assetVersion('assets/benchmark-explorer.js')}" defer></script>\n<script src="/assets/atlas-core.js?v=${assetVersion('assets/atlas-core.js')}" defer></script>\n<script src="/assets/atlas.js?v=${assetVersion('assets/atlas.js')}" defer></script>`,
     wide: true,

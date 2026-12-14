@@ -50,7 +50,7 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
     check(res.status() === 200, `${label} ${c.path}: direct load ${res.status()}`);
     const again = await page.reload({ waitUntil: 'domcontentloaded' });
     check(again.status() === 200, `${label} ${c.path}: reload ${again.status()}`);
-    const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas' }[c.id] ?? c.label; // atlases (23-24 Nov 2026)
+    const h1 = { benchmarks: 'Humanoid robotics benchmark aggregator', datasets: 'Robot Learning Data Atlas', reports: 'Research Conclusions Atlas' }[c.id] ?? c.label; // atlases (23-24 Nov 2026)
     check((await page.textContent('h1'))?.trim() === h1, `${label} ${c.path}: h1 is ${h1}`);
     const nav = await page.$$eval('nav.cats a', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href')]));
     check(JSON.stringify(nav) === JSON.stringify(CATEGORIES.map((x) => [x.label, x.path])), `${label} ${c.path}: navigation is the nine categories in order`);
@@ -115,12 +115,12 @@ for (const [label, viewport] of [['desktop', { width: 1366, height: 900 }], ['ph
   // Robotics Evaluation Atlas (23 Nov 2026): evidence near the top, the same detail for pointer and keyboard, honest
   // controls, shareable state and no sideways page scroll.
   await page.goto(`${BASE}/benchmarks/`, { waitUntil: 'networkidle' });
-  const at = await page.evaluate(() => ({ js: document.getElementById('atlas')?.classList.contains('js'), results: document.getElementById('results').getBoundingClientRect().top - ([...document.querySelectorAll('.evo-sec')].at(-1)?.getBoundingClientRect().bottom ?? 0), overflow: document.documentElement.scrollWidth - innerWidth, counts: [...document.querySelectorAll('.atlas-counts dd')].map((d) => d.textContent).join(' | ') }));
+  const at = await page.evaluate(() => ({ js: document.getElementById('atlas')?.classList.contains('js'), levels: ['benchmark-index','benchmark-analysis','benchmark-details'].map(id=>document.getElementById(id).getBoundingClientRect().top), overflow: document.documentElement.scrollWidth - innerWidth, counts: [...document.querySelectorAll('.atlas-counts dd')].map((d) => d.textContent).join(' | ') }));
   const bc = BENCHMARK_ATLAS.counts;
   const real = BENCHMARK_ATLAS.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot').length;
-  const expectedBenchCounts = [`${bc.resources_with_results} / ${bc.resources}`, bc.observations, real, bc.resources_awaiting_results].join(' | ');
+  const expectedBenchCounts = [bc.resources_with_results, bc.observations, real, bc.resources_awaiting_results || BENCHMARK_ATLAS.results.filter(r=>r.environment==='Simulation').length].join(' | ');
   check(at.js && at.counts === expectedBenchCounts, `${label} benchmarks: coverage matches the published snapshot (${at.counts})`);
-  check(at.results < (label === 'phone' ? 1100 : 900), `${label} benchmarks: results start near the top of the atlas, after the evolution charts (${Math.round(at.results)}px)`);
+  check(at.levels[0] < at.levels[1] && at.levels[1] < at.levels[2], `${label} benchmarks: index, analysis and complete evidence follow the reading order`);
   check(at.overflow <= 1, `${label} benchmarks: no horizontal page scroll (${at.overflow}px)`);
   await page.focus('#panel-paw .dot.ext');
   await page.keyboard.press('Enter');

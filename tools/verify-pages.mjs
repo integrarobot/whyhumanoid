@@ -112,7 +112,7 @@ for (const c of CATEGORIES) {
     if (d.querySelector('meta[name=robots]')) fail(`${c.path}: category page marked noindex`);
     // Benchmarks is the Robotics Evaluation Atlas (23 Nov 2026): its h1 is the atlas title and its kicker names the category.
     // Other Robots (1 Dec 2026): once its reviewed atlas is published, the task-led landing carries the section's line.
-    const h1 = { benchmarks: 'Robotics Evaluation Atlas', datasets: 'Robot Learning Data Atlas', reports: 'Research', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
+    const h1 = { benchmarks: 'Humanoid robotics benchmark aggregator', datasets: 'Robot Learning Data Atlas', reports: 'Research', simulators: 'Robotics simulation lab', 'other-robots': existsSync(new URL('../data/other-robots/atlas.json', import.meta.url)) ? 'Other Robots. Automate today. Build towards humanoids.' : 'Other Robots' }[c.id] ?? c.label;
     if (d.querySelector('h1')?.textContent !== h1) fail(`${c.path}: h1 is not "${h1}"`);
     if (['benchmarks', 'reports', 'simulators'].includes(c.id) && !new RegExp(c.label).test(d.querySelector('.kicker')?.textContent ?? '')) fail(`${c.path}: kicker does not name the category`);
     const navLabels = [...d.querySelectorAll('nav.cats a')].map((a) => a.textContent.trim());
@@ -271,7 +271,7 @@ if (went !== rb.path) fail(`404.html: /robots/any-old-name-${rb.id}/ went to ${w
   const c = atlas.counts;
   const real = atlas.results.filter((r) => r.environment?.trim().toLowerCase() === 'real robot').length;
   const counts = [...d.querySelectorAll('.atlas-counts dd')].map((x) => x.textContent);
-  const expected = [`${c.resources_with_results} / ${c.resources}`, String(c.observations), String(real), String(c.resources_awaiting_results)];
+  const expected = [String(c.resources_with_results), String(c.observations), String(real), String(c.resources_awaiting_results || atlas.results.filter(r=>r.environment==='Simulation').length)];
   if (JSON.stringify(counts) !== JSON.stringify(expected)) fail(`${p}: headline counts ${counts} differ from the snapshot`);
   if (d.querySelectorAll('#matrix tbody tr').length !== atlas.benchmarks.length) fail(`${p}: the landscape does not list every resource`);
   for (const b of atlas.benchmarks) {

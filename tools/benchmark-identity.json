@@ -1,8 +1,8 @@
 {
   "note": "Reviewed identity registry and evidence grades for the Robotics Evaluation Atlas (phase 1, contract ops/benchmarks/identity-contract.md). It maps model names exactly as each source writes them to a family, a model and a checkpoint, and records who reported each source's results. It adds no result values. Proposed by Claude on 10 Dec 2026; awaiting review by Javier or Codex.",
   "contract": "benchmark-identity/1",
-  "reviewed_by": "Claude",
-  "reviewed_at": "2026-12-10",
+  "reviewed_by": "Claude (baseline); Codex (2026-12-14 additions)",
+  "reviewed_at": "2026-12-14",
   "review_status": "proposed",
   "families": [
     {
@@ -226,6 +226,11 @@
       "id": "md_molmoact2_so100_101",
       "family_id": "mf_molmoact",
       "name": "MolmoAct2-SO100_101"
+    },
+    {
+      "id": "md_gpt63_astra",
+      "family_id": "mf_gpt",
+      "name": "GPT-6.3 Astra"
     }
   ],
   "checkpoints": [
@@ -853,6 +858,11 @@
           "benchmark_id": "bm-aa-robotics-real",
           "model": "GPT-6 Astra",
           "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "GPT-6 Astra",
+          "basis": "same_label"
         }
       ]
     },
@@ -869,6 +879,11 @@
         },
         {
           "benchmark_id": "bm-aa-robotics-real",
+          "model": "GPT-6.1 Sol",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
           "model": "GPT-6.1 Sol",
           "basis": "same_label"
         }
@@ -909,6 +924,26 @@
           "benchmark_id": "bm-robocolosseum",
           "model": "gpt-6-2-astra-yam",
           "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-currentdojo",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-efe-98",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
+          "model": "GPT-6.2 Astra",
+          "basis": "same_label"
         }
       ]
     },
@@ -978,6 +1013,16 @@
           "benchmark_id": "bm-robocolosseum",
           "model": "claude-fable-5-2-yam",
           "basis": "label_variant"
+        },
+        {
+          "benchmark_id": "bm-currentdojo",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "Claude Fable 5.2",
+          "basis": "same_label"
         }
       ]
     },
@@ -1016,6 +1061,11 @@
           "benchmark_id": "bm-aa-robotics-real",
           "model": "Claude Opus 5.5",
           "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "Claude Opus 5.5",
+          "basis": "same_label"
         }
       ]
     },
@@ -1039,6 +1089,11 @@
           "benchmark_id": "bm-aa-robotics-real",
           "model": "Gemini 4 Argon",
           "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "Gemini 4 Argon",
+          "basis": "same_label"
         }
       ]
     },
@@ -1050,6 +1105,11 @@
       "aliases": [
         {
           "benchmark_id": "bm-aa-robotics-sim",
+          "model": "Gemini 4 Neon",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-currentdojo",
           "model": "Gemini 4 Neon",
           "basis": "same_label"
         }
@@ -1200,6 +1260,34 @@
           "benchmark_id": "bm-vla-replica",
           "model": "GR00T N1.7",
           "basis": "source_description"
+        }
+      ]
+    },
+    {
+      "id": "ck_gpt63_astra_api",
+      "model_id": "md_gpt63_astra",
+      "label": "GPT-6.3 Astra API release; exact effort and harness as each source states",
+      "adaptation": "api_model",
+      "aliases": [
+        {
+          "benchmark_id": "bm-currentdojo",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-embodied-first-exam",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-efe-98",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
+        },
+        {
+          "benchmark_id": "bm-aa-robotics-real",
+          "model": "GPT-6.3 Astra",
+          "basis": "same_label"
         }
       ]
     }
@@ -1696,6 +1784,97 @@
       "model_verifiable": null,
       "per_trial_records": null,
       "basis": "Paper v1 Figure 9 and Sections 3.2 and 4.1 report author-run evaluation. Task-specific and machine-generalist training remain separate; not a current live leaderboard.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_aa_real_december_post",
+      "benchmark_id": "bm-aa-robotics-real",
+      "source_url_prefix": "https://x.com/ArtificialAnlys/",
+      "role": "central_evaluator",
+      "evaluator": "Artificial Analysis",
+      "conflict_of_interest": false,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Original evaluator post reports December model scores; exact harness and effort unspecified.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_currentdojo",
+      "benchmark_id": "bm-currentdojo",
+      "source_url_prefix": "https://current-robotics.com/blog/currentdojo",
+      "role": "benchmark_authors",
+      "evaluator": "Current Robotics",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Benchmark authors publish the detailed task-weighted table; X latency values disagree. Partial trial recordings do not establish complete per-result trial records.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_efe_official",
+      "benchmark_id": "bm-embodied-first-exam",
+      "source_url_prefix": "https://www.embodied-first-exam.ai/",
+      "role": "benchmark_authors",
+      "evaluator": "Embodied First Exam team",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Official 481-core-task overall leaderboard; each task must pass all applicable modes.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_efe_runtime",
+      "benchmark_id": "bm-embodied-first-exam",
+      "source_url_prefix": "https://x.com/runtimesi/",
+      "role": "benchmark_authors",
+      "evaluator": "Runtime selected-task demonstration",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Separate Runtime demonstration of seven chosen EFE tasks; evaluator independence and complete protocol not established.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_efe98",
+      "benchmark_id": "bm-efe-98",
+      "source_url_prefix": "https://www.withplayground.ai/",
+      "role": "benchmark_authors",
+      "evaluator": "Playground",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Playground reports its direct runs of a 98-test selected short form; not a full EFE or physical-robot evaluation.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_nvidia_robolab_120_paper",
+      "benchmark_id": "bm-nvidia-robolab-120",
+      "source_url_prefix": "https://arxiv.org/html/2604.09860v1",
+      "role": "benchmark_authors",
+      "evaluator": "RoboLab authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Version-scoped primary paper tables; no claim of independent replication or latest leaderboard.",
+      "model_configuration_includes": null,
+      "model_configuration_excludes": null
+    },
+    {
+      "id": "rp_humanoiddojo_paper",
+      "benchmark_id": "bm-humanoiddojo",
+      "source_url_prefix": "https://arxiv.org/html/2612.11989v1",
+      "role": "benchmark_authors",
+      "evaluator": "HumanoidDojo authors",
+      "conflict_of_interest": null,
+      "model_verifiable": null,
+      "per_trial_records": null,
+      "basis": "Version-scoped primary paper tables; no claim of independent replication or latest leaderboard.",
       "model_configuration_includes": null,
       "model_configuration_excludes": null
     }
