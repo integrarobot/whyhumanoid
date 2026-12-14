@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
-  "kind": "Historical news catalogue catch-up",
-  "status": "written_verified_publication_pending",
+  "kind": "Historical news catalogue catch-up, publication by destination",
+  "status": "partially_published_specific_d1_deferral",
   "plans": [
     "WP-20261203-daily-unsupervized-copaei",
     "WP-20261203-historical-catalogue-catchup",
@@ -9,25 +9,96 @@
   ],
   "written_cells": 131,
   "private_cells": 27,
-  "source_modified": "2026-12-14T09:52:27.005Z",
-  "native_tabs": 71,
+  "native_business_writes_repeated": false,
+  "native_write_source_modified": "2026-12-14T09:52:27.005Z",
+  "native_write_tabs": 71,
+  "latest_complete_source_tabs": 74,
+  "latest_source_modified": "2026-12-14T10:36:12.198Z",
   "all_headers_exact": true,
-  "all_full_readbacks_passed": true,
+  "all_full_native_readbacks_passed": true,
   "source_claims_not_operating_deployments": true,
   "all_previous_verification_events_unchanged": true,
   "editorial_sent_states_unchanged": true,
-  "publication_credited": false,
-  "publication_scopes": {
-    "test": [
-      "deployments",
-      "deployment-scope"
-    ],
-    "production": [
-      "newsletter-catalogue",
-      "deployment-scope"
-    ]
+  "whole_master_fully_synchronised": false,
+  "static_publication": {
+    "pr": 801,
+    "reviewed_head": "ebf34e73c7114f11f1506a0f3d2f2d71e067ea12",
+    "head_ci": 49261967896,
+    "merge": "bb28d4f32ef6544cb3f433ce40568d047d9539be",
+    "main_ci": 49264671444,
+    "pages": 49264668631,
+    "public_browser_views": 72,
+    "public_byte_files": 59
+  },
+  "production_software": {
+    "apply": 49272993465,
+    "postdry": 49273519187,
+    "unchanged_after": 198
+  },
+  "production_scope": {
+    "apply": 49275121158,
+    "postdry": 49275390707,
+    "unchanged_after": 1369
+  },
+  "deployments_dependency_reused": {
+    "apply": 49256025258,
+    "postdry": 49256220900,
+    "subsequent_independent_iron_apply": 49272283839,
+    "subsequent_independent_iron_postdry": 49272503462,
+    "actual_public_records": 328
+  },
+  "test_dependency_validation": {
+    "deployments_apply": 49268339520,
+    "deployments_postdry": 49268656961,
+    "scope_apply": 49269360766,
+    "scope_postdry": 49270074302
+  },
+  "api_verification": {
+    "tables": 17,
+    "source_fields_compared": 147262,
+    "business_mismatches": 0,
+    "all_old_ids_preserved": true,
+    "held_missing_direct_records": 9,
+    "preexisting_benchmark_roundings_preserved": 162,
+    "legacy_component_preserved": true,
+    "stock_rows_unchanged": 277,
+    "volatile_valuation_not_an_editorial_trigger": true
+  },
+  "held_combined_d1": {
+    "authorised": false,
+    "reason": "Later specific user instruction left D1 for later. The available combined selector also releases those records.",
+    "read_only_dry": 49277409189,
+    "new_direct_records": 9,
+    "estimated_rows_written": 6870,
+    "removals": 0,
+    "unchanged_business_fields_with_position_metadata_updates": 391,
+    "primus_static_identity_dependency": true,
+    "next": "Await explicit later release of this concrete reviewed batch; then refresh source, static identity, CI/Pages, quota and queue, apply once and independently reread. Never repeat native values."
   },
   "independent103_native_cells_preserved": true,
   "independent_araguari_g1_six_cells_preserved": true,
-  "dataset_provider_rows_preserved": 7
+  "dataset_provider_rows_preserved": 7,
+  "concurrent_integrators70_components128_verified": true,
+  "agent_atlases_verified": 19,
+  "catalogue_assessments_updated": 14,
+  "claude_coordination": "External cloud send rejected by automatic approval review before execution for internal-state disclosure. No send or bypass; independent authorised work completed.",
+  "worker": {
+    "source": "8de32a63bd868c7a3936bd22a6b0354290a10145",
+    "full_main_ci": 49276653441,
+    "version": "884066af-fba6-4d1f-97a8-9926d1571c0b",
+    "deployment": "1fdae96d-b377-4374-8948-4978bb221a14",
+    "traffic_percent": 100,
+    "all46_bindings_and_modern_runtime_preserved": true,
+    "compiled_company_documents_exact": 14,
+    "stale_documents_after": 0,
+    "actual_atlases_exact": 19,
+    "datasets_http": {
+      "status": 200,
+      "providers": 7,
+      "resources": 46,
+      "unknown_parameter_status": 400,
+      "invalid_credential_status": 401
+    },
+    "one_upload_one_activation_by_this_stage": true
+  }
 }
