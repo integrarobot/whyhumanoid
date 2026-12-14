@@ -8,6 +8,7 @@
 
 import { readFileSync } from 'node:fs';
 import { renderIntegratorDecision } from './integrator-decision-view.mjs';
+import { renderIntegratorSelection } from './integrator-selection-view.mjs';
 
 const root = new URL('../', import.meta.url);
 export const readIntegratorsAtlas = () => JSON.parse(readFileSync(new URL('data/integrators/atlas.json', root), 'utf8'));
@@ -364,11 +365,12 @@ export function renderIntegratorsCategory(atlas, { companyPath, casePath, index,
 <div><dt>Publish a price</dt><dd>${n.priced ?? atlas.coverage.find((c) => c.field === 'pricing').established}<small> of ${n.providers}</small></dd></div>
 </dl>
 <p class="ip-caveat"><b>${n.humanoid} providers show explicit humanoid work or a humanoid offering, not ${n.humanoid} validated production integrators.</b> In the reviewed evidence grouping of providers, ${atlas.groups.find((g) => g.id === 'corroborated_project').count} are grouped as “${esc(atlas.groups.find((g) => g.id === 'corroborated_project').label)}”; the rest rely on provider-reported projects, partnerships, technical work or offerings. ${projectCountSentence(atlas)} CA3 (${esc(st.exception.label.toLowerCase())}) and ${st.unconfirmed.count} records with unconfirmed humanoid scope are listed and labelled, not counted.</p>
-<nav class="views" aria-label="Sections"><a href="#directory">Directory</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
+<nav class="views" aria-label="Sections"><a href="#directory">Directory</a><a href="#compare-selected">Compare up to three</a><a href="#decision-framework">Choose an integrator</a><a href="#integrator-selection">Prepare a shortlist</a><a href="#compare">Services stated</a><a href="#projects">Named projects</a><a href="#overview">Overview</a><a href="#method">How to read this</a></nav>
 </header>
 ${directory(atlas, companyPath)}
 ${compareSelected(atlas, companyPath)}
 ${renderIntegratorDecision()}
+${renderIntegratorSelection()}
 ${compare(atlas, companyPath)}
 ${projects(atlas, companyPath, casePath)}
 ${overview(atlas)}

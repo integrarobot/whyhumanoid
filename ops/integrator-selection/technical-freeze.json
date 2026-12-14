@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "freeze_date": "2026-12-14",
+  "scope": "Implementation frozen after inspection/France development and before the first reserved Spanish palletising technical run. Not owner-approved business acceptance.",
+  "files": {
+    "assets/integrator-selection-core.js": "7e54ba18b960882bbe7344f6724a9effc9e137d5f1ed3b1ea2d39bbded1f0ad8",
+    "assets/integrator-selection-ui.js": "0658e621f52db7949a1646ce05ee25e1c1a2c1d2568e0980c8ac427ffdaa7f40",
+    "server/public/premium.js": "ff77160820e2f1573c200a6061f1e89a7506e8a3678e2ba7eb6ebc246c841187",
+    "tools/fixtures/integrator-selection/reserved-v1.json": "79705dfae79f794b739ab1e422aa7b0220a220235aa9f323040ee225c3b88a06"
+  }
+}

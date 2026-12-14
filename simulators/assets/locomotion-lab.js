@@ -5,7 +5,10 @@ const root = document.querySelector('[data-locomotion-lab]');
 if (root) {
   const find = (name) => root.querySelector(`[data-loco-${name}]`);
   const status = find('status'), load = find('load'), controls = [...root.querySelectorAll('[data-needs-model]')];
+  const preview = find('preview'), loading = find('loading'), progress = find('progress'), progressBar = find('progress-bar'), retry = find('retry');
+  const settings = [find('policy'), find('friction')];
   let world, view, playing = false, previousTime = 0, budget = 0, busy = false;
+  function showProgress(text) { status.textContent = text; progress.textContent = text; }
   function command() { return ['vx', 'vy', 'wz'].map((name) => Number(find(name).value)); }
   function updateLabels() {
     for (const name of ['vx', 'vy', 'wz', 'friction', 'force']) find(`${name}-value`).textContent = Number(find(name).value).toFixed(name === 'force' ? 0 : 2);
@@ -37,7 +40,11 @@ if (root) {
     }
   }
   function error(error) {
-    setPlaying(false); root.dataset.state = 'error'; status.textContent = error.message;
+    setPlaying(false); root.dataset.state = 'error'; showProgress(error.message);
+    find('loading-title').textContent = 'Asimov could not be displayed';
+    loading.hidden = false; progressBar.hidden = true; retry.hidden = false;
+    controls.forEach((c) => { c.disabled = true; });
+    load.textContent = 'Retry loading Asimov';
   }
   function settingsChanged() {
     if (!world) return;
@@ -47,20 +54,32 @@ if (root) {
   }
   async function loadModel() {
     if (busy) return;
-    busy = true; setPlaying(false); load.disabled = true;
+    busy = true; setPlaying(false); root.dataset.state = 'loading';
+    load.disabled = true; load.textContent = 'Loading Asimov…';
+    preview.setAttribute('aria-busy', 'true');
+    loading.hidden = false; progressBar.hidden = false; retry.hidden = true;
+    find('loading-title').textContent = 'Loading Asimov';
+    showProgress('Preparing the robot model and policy. About 45 MB will load in this browser.');
+    settings.forEach((c) => { c.disabled = true; });
     controls.forEach((c) => { c.disabled = true; });
     try {
       world?.dispose(); world = null;
       view?.dispose(); view = null;
-      world = await createLocomotionWorld({ policyId: find('policy').value, friction: Number(find('friction').value), progress: (text) => { status.textContent = text; } });
+      world = await createLocomotionWorld({ policyId: find('policy').value, friction: Number(find('friction').value), progress: showProgress });
       view = createPhysicalViewport(find('viewport')); view.setup(world.geometry()); view.zoom(.62);
       world.setCommand(command()); display(world.sample());
       find('mass').textContent = `${world.massKg.toFixed(3)} kg in this model`;
       find('interface').textContent = `${world.config.inputSize} observations → ${world.config.outputSize} actions · 50 Hz`;
-      status.textContent = 'Source model and policy verified. Press Run policy.';
+      status.textContent = 'Asimov is ready. Choose a command and press Run policy to begin.';
+      loading.hidden = true;
       root.dataset.state = 'ready'; controls.forEach((c) => { c.disabled = false; }); load.textContent = 'Reload model with settings';
-    } catch (e) { error(e); controls.forEach((c) => { c.disabled = true; }); }
-    finally { busy = false; load.disabled = false; }
+    } catch (e) {
+      world?.dispose(); world = null; view?.dispose(); view = null;
+      find('viewport').replaceChildren(); error(e);
+    } finally {
+      busy = false; load.disabled = false; preview.setAttribute('aria-busy', 'false');
+      settings.forEach((c) => { c.disabled = false; });
+    }
   }
   function tick() {
     const frame = world.step();
@@ -81,6 +100,7 @@ if (root) {
     requestAnimationFrame(animate);
   }
   load.addEventListener('click', loadModel);
+  retry.addEventListener('click', loadModel);
   find('run').addEventListener('click', () => { if (world) { setPlaying(!playing); status.textContent = playing ? 'Fresh policy inference and physics in this browser.' : 'Paused; measurements preserved.'; } });
   find('step').addEventListener('click', () => { setPlaying(false); try { display(tick()); } catch (e) { error(e); } });
   find('reset').addEventListener('click', () => { setPlaying(false); world.reset(); world.setCommand(command()); display(world.sample()); status.textContent = 'Initial conditions restored. Press Run policy.'; });
@@ -107,4 +127,5 @@ if (root) {
     display(frame); return frame;
   } };
   updateLabels(); requestAnimationFrame(animate);
+  void loadModel();
 }

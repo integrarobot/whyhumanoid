@@ -2291,7 +2291,7 @@
       "editions": [
         "source:2026-12-09:xpeng-iron-auto-guangzhou-completion"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 2,
       "cells": 94,
       "private_cells": 94,
@@ -2308,6 +2308,43 @@
         "prior_records_preserved": 326,
         "native_neighbour_cells_and_metadata_preserved": 282,
         "complete_workbook_readback": "passed"
+      },
+      "publication": {
+        "status": "published_verified",
+        "checked_at": "2026-12-14T11:12:52.346312+00:00",
+        "case_url": "https://whyhumanoid.com/deployments/xpeng-iron-auto-guangzhou-2026/",
+        "plan_pr": 809,
+        "plan_ci": 49263477686,
+        "content_pr": 812,
+        "reviewed_head": "1211a89905da0a248e7f57382047fe2cee9671c3",
+        "content_merge": "fb372fcb93d0e962a853ead6f21d8dbf21d38d14",
+        "deployed_commit": "32581ef3584875c9f7848476b66d08e1bbf369c7",
+        "ci": 49267821728,
+        "pages": 49271434150,
+        "dry_run": 49271910395,
+        "apply_run": 49272283839,
+        "postapply_run": 49272503462,
+        "new_cases": 1,
+        "new_records": 2,
+        "native_cells_written": 94,
+        "previous_records_unchanged": 326,
+        "total_records": 328,
+        "stored_fields_per_record": 47,
+        "nonempty_stored_values": 13362,
+        "postapply_differences": 0,
+        "web_api_public_values_exact": 11808,
+        "mcp_new_record_values_exact": 36,
+        "mcp_search_xpeng_records": 5,
+        "browser_views": 4,
+        "classification": "E2/testing; manufacturer-reported temporary exhibition trial",
+        "operator_role": "Manufacturer operating its own robots",
+        "limits": [
+          "Exact hardware/software build, per-unit shifts, autonomy, teleoperation, supervision and intervention rates remain unestablished.",
+          "Event participation and promotional attendance wording are not measured availability, productivity or economic results.",
+          "The event remains separate from the historical factory pilot and planned retail assignments."
+        ],
+        "full_storage_verification": "Authorised postapply comparison of all records and all fields. No subscriber UI session claimed.",
+        "concurrent_pages_handled": "Reused the later successful Pages after ancestry, eleven critical artifact hashes and unchanged access/relations/import code were checked. No concurrent work reverted."
       }
     },
     {
@@ -2417,7 +2454,9 @@
         "concurrent_reconciliation": "Exact header-only Component Suppliers preparation reconciled against its independent native receipt"
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2473,7 +2512,9 @@
         }
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2529,8 +2570,40 @@
         }
       },
       "publication": {
-        "status": "six public records prepared; Primus P1 public import deferred"
-      }
+        "status": "partially_published_6_of_7_master_rows",
+        "public_ids": [
+          "int_ml_humanoids",
+          "int_e3r_automation",
+          "CMP-ACT-008",
+          "CMP-ACT-009",
+          "CMP-ACT-010",
+          "CMP-DRV-005"
+        ],
+        "master_only": [
+          "Primus P1"
+        ],
+        "pr": 811,
+        "commit": "8de32a63bd868c7a3936bd22a6b0354290a10145",
+        "ci_run": 49273185467,
+        "pages_run": 49276658304,
+        "import_runs": [
+          49277036604,
+          49277541992
+        ],
+        "production_snapshot": {
+          "integrators": "2026-12-14T11:35:55.000Z",
+          "hardware": "2026-12-14T11:38:53.000Z"
+        },
+        "verification": "Public pages, datasets, search and MCP match the reviewed master export; all previous records preserved.",
+        "receipt": "ops/weekly-update/receipts/WP-20261214-association-catalogue-additions-publication.json"
+      },
+      "open_defects": [
+        {
+          "record": "Primus P1",
+          "status": "master_written_public_import_deferred",
+          "reason": "Available Humanoids addition scopes would also publish other records whose D1 import remains explicitly deferred. Preserve that boundary."
+        }
+      ]
     },
     {
       "plan_id": "WP-20261214-anima-component-products",
