@@ -510,6 +510,19 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261214-changhong-concept-source-details",
+      "plan": "ops/weekly-update/plans/WP-20261214-changhong-concept-source-details.json",
+      "editions": [
+        "source:2026-12-02:changhong-concept-details"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "ada1965054855d2345f47330a75313bda072332e087511eb2fbcfddcb500ad2b",
+      "next": "After exact-head review, CI and merge, write only the two pending attributes through the native connector and complete full workbook readback. The previously written129cells/plans remain immutable; this is a separate additive follow-up. Claims retain their manufacturer/concept scope and do not establish measured runtime or operation."
+    },
+    {
       "plan_id": "WP-20261125-integrarobot-why-humanoid",
       "plan": "ops/weekly-update/plans/WP-20261125-integrarobot-why-humanoid.json",
       "editions": [

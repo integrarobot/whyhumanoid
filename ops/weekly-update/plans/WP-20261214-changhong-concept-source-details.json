@@ -1,0 +1,83 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-changhong-concept-source-details",
+  "created_at": "2026-12-14T09:23:04.950542Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T09:07:36.693Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-02:changhong-concept-details",
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+      "title": "Changhong Honghu concept: battery and on-device inference",
+      "published": "2026-12-02",
+      "section": "Verified source details for the existing home concept",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "changhong-concept-details",
+      "edition_id": "source:2026-12-02:changhong-concept-details",
+      "order": 1,
+      "title": "Source-qualified battery and on-device inference claims",
+      "link": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+      "new_information": "Complete the existing home-concept record with two claims present in the published Daily and its primary SCOL account quoting Changhong. Keep reported battery chemistry and on-device inference distinct from measured runtime, response performance, certified safety and autonomous operation.",
+      "entity": {
+        "exists": true,
+        "where": "The existing Changhong Honghu home-concept record is already written; this adds only two previously empty attributes. It does not modify or rebase either completed plan."
+      },
+      "outcome": "planned",
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "changhong-concept-details",
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 265,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Honghu (home concept)"
+        },
+        "unique": [
+          {
+            "column": "C",
+            "header": "Web",
+            "value": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "AA",
+          "header": "Sensors / compute",
+          "expected_previous": "",
+          "proposed": "Changhong describes on-device embodied-AI inference without an internet connection. Installed compute configuration, measured latency and independent task results are unconfirmed."
+        },
+        {
+          "column": "AB",
+          "header": "Battery / charging",
+          "expected_previous": "",
+          "proposed": "Company-reported in-house semi-solid battery for the home-oriented concept. Capacity, rated-load runtime, charging and replacement protocols are not established."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+          "publisher": "SCOL / Sichuan Online, quoting Changhong Group",
+          "published": "2026-12-02",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}
