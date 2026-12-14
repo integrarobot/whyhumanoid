@@ -105,6 +105,32 @@ try {
     const secondBefore = await apiCase(B);
     await go(page, `#planner/${owner.caseId}/pilot`);
     const dataQuestions = page.locator('#pl-pilot-data');
+    const field = page.locator('#pl-field');
+    const requests = [];
+    await page.route('**/v1/contact', async route => {
+      requests.push({ headers: await route.request().allHeaders(), payload: route.request().postDataJSON() });
+      await route.fulfill({ json: { ok: true } });
+    });
+    await field.locator('summary').click();
+    for (const select of await field.locator('select').all()) await select.selectOption({ index: 1 });
+    const counts = field.locator('input[type=number]');
+    for (const [i,n] of [137,110,12,10].entries()) await counts.nth(i).fill(String(n));
+    await field.locator('[data-review]').click();
+    check(await field.locator('[data-preview]').isHidden(), 'field: impossible breakdown blocked');
+    await counts.nth(3).fill('16');
+    await field.locator('[data-review]').click();
+    check(await field.locator('[data-send]').isDisabled() && !requests.length && await overflow(page) <= 1, 'field: no send before consent and fits mobile');
+    await field.locator('[data-consent]').check();
+    await counts.nth(3).fill('18');
+    check(await field.locator('[data-preview]').isHidden() && !await field.locator('[data-consent]').isChecked(), 'field: edit revokes consent');
+    await field.locator('[data-review]').click();
+    const reviewed = await field.locator('pre').textContent();
+    await field.locator('[data-consent]').check();
+    await field.locator('[data-send]').click();
+    await field.getByText('Accepted for editorial review.', { exact: false }).waitFor();
+    const [{headers,payload}] = requests;
+    check(requests.length === 1 && !headers.cookie && !headers.authorization && !headers.referer && payload.message === reviewed && !JSON.stringify(payload).includes(owner.caseId) && !/137|110|example.com/.test(JSON.stringify(payload)), 'field: only reviewed bands and service envelope, no credentials or case');
+
     check(await dataQuestions.locator('[data-pilot-question]').count() === 3 && await overflow(page) <= 1, 'pilot data: three questions fit at 320px');
     check(!(await apiCase(owner.caseId, owner.session)).items.some((item) => item.data.asked_by?.startsWith('Pilot data:')), 'pilot data: viewing the prompts creates no records');
     for (const key of ['access', 'reuse', 'improvement']) {
@@ -121,6 +147,12 @@ try {
     await page.waitForFunction(() => !document.querySelector('dialog.pl-dlg[open]'));
     const privatePrompts = (await apiCase(owner.caseId, owner.session)).items.filter((item) => item.kind === 'question' && item.data.asked_by?.startsWith('Pilot data:'));
     check(privatePrompts.length === 3 && privatePrompts.some((item) => item.data.answer === 'The customer can export intervention logs as CSV.'), 'pilot data: all questions and the answer survive via the ordinary records API');
+    await go(page, `#planner/${owner.caseId}/pilot`);
+    const saveGuide = page.locator('[data-pilot-question=handling]');
+    await saveGuide.locator('..').locator('summary').click();
+    await saveGuide.click();
+    await saveGuide.waitFor({state:'detached'});
+    check((await apiCase(owner.caseId, owner.session)).items.some(item => item.data.asked_by === 'Pilot data: Object handling'), 'field: site test saved privately');
     check((await apiCase(B)).case.revision === secondBefore.case.revision, 'pilot data: another project stays unchanged');
     await page.context().close();
   }
