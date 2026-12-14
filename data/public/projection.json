@@ -1,6 +1,6 @@
 {
  "version": 1,
- "snapshot": "2026-12-14T08:00:14.914Z",
+ "snapshot": "2026-12-14T09:16:57.948Z",
  "totals": {
   "records": 326,
   "deployments": 180,
@@ -185,11 +185,11 @@
    },
    {
     "key": "2026",
-    "records": 222
+    "records": 223
    },
    {
     "key": "other",
-    "records": 9
+    "records": 8
    }
   ]
  },
@@ -835,12 +835,12 @@
     "name": "AHBB (Associação Hospitalar Beneficente do Brasil)"
    },
    "maker": {
-    "company": null,
-    "name": "Not disclosed"
+    "company": "mfr_unitree",
+    "name": "Unitree Robotics"
    },
-   "robot_recorded": "Unspecified humanoid",
-   "robot": null,
-   "level": null,
+   "robot_recorded": "Unitree G1",
+   "robot": 138,
+   "level": "model",
    "sector": "healthcare",
    "countries": [
     "Brazil"
@@ -1514,7 +1514,7 @@
   },
   {
    "stage": "pilot",
-   "dated": false,
+   "dated": true,
    "tie": false,
    "status": {
     "op": 0,
@@ -1540,7 +1540,10 @@
     "Not disclosed"
    ],
    "country_multiple": false,
-   "years": null
+   "years": [
+    2026,
+    2026
+   ]
   },
   {
    "stage": "pilot",
@@ -6416,7 +6419,10 @@
        "ann": 0,
        "unc": 0
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      },
      {
@@ -10554,7 +10560,7 @@
    "name": "Unitree Robotics",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 18,
+    "maker": 20,
     "customer_operator": 1
    },
    "countries": [
@@ -10575,16 +10581,17 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 18,
+    "records": 20,
     "status": {
      "op": 0,
-     "pilot": 17,
+     "pilot": 19,
      "ann": 1,
      "unc": 0
     },
     "sectors": [
      "automotive_manufacturing",
      "electricity_transmission",
+     "healthcare",
      "logistics",
      "logistics_technology",
      "multiple",
@@ -10594,6 +10601,7 @@
      "robotics_research"
     ],
     "site_countries": [
+     "Brazil",
      "China",
      "Germany",
      "Spain",
@@ -10622,6 +10630,24 @@
        2026
       ],
       "records": 9
+     },
+     {
+      "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+      "company": "org_ahbb",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
      },
      {
       "name": "NC State University",
@@ -20964,7 +20990,10 @@
      "foodservice_packaging_manufacturing"
     ],
     "site_countries": [],
-    "years": null,
+    "years": [
+     2026,
+     2026
+    ],
     "counterparts": [
      {
       "name": "AgiBot",
@@ -20978,7 +21007,10 @@
        "ann": 0,
        "unc": 0
       },
-      "years": null,
+      "years": [
+       2026,
+       2026
+      ],
       "records": 1
      }
     ]
@@ -20990,8 +21022,8 @@
     "status": "pilot",
     "verification_status": "vendor_reported",
     "source_publisher": "Motion1",
-    "source_url": "https://be.linkedin.com/company/motion-1-robotics",
-    "publication_date": null
+    "source_url": "https://www.linkedin.com/posts/motion-1-robotics_humanoids-robotics-manufacturing-activity-7533069886923685890-FRe6",
+    "publication_date": "2026-11-30"
    }
   },
   {
@@ -23176,11 +23208,11 @@
     ],
     "counterparts": [
      {
-      "name": "Not disclosed",
-      "company": null,
-      "robot_recorded": "Unspecified humanoid",
-      "robot": null,
-      "level": null,
+      "name": "Unitree Robotics",
+      "company": "mfr_unitree",
+      "robot_recorded": "Unitree G1",
+      "robot": 138,
+      "level": "model",
       "status": {
        "op": 0,
        "pilot": 2,
@@ -23197,7 +23229,7 @@
    },
    "evidence": {
     "organization_name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
-    "robot_recorded": "Unspecified humanoid",
+    "robot_recorded": "Unitree G1",
     "country": "Brazil",
     "status": "pilot",
     "verification_status": "customer_confirmed",
@@ -24873,20 +24905,22 @@
    }
   },
   "138": {
-   "records": 5,
+   "records": 7,
    "status": {
     "op": 0,
-    "pilot": 5,
+    "pilot": 7,
     "ann": 0,
     "unc": 0
    },
    "sectors": [
+    "healthcare",
     "logistics",
     "logistics_technology",
     "poultry_farming",
     "robot_manufacturing"
    ],
    "site_countries": [
+    "Brazil",
     "China",
     "Germany",
     "United States"
@@ -24896,6 +24930,24 @@
     2026
    ],
    "counterparts": [
+    {
+     "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+     "company": "org_ahbb",
+     "robot_recorded": "Unitree G1",
+     "robot": 138,
+     "level": "model",
+     "status": {
+      "op": 0,
+      "pilot": 2,
+      "ann": 0,
+      "unc": 0
+     },
+     "years": [
+      2026,
+      2026
+     ],
+     "records": 2
+    },
     {
      "name": "NC State University",
      "company": "org_nc_state_university",
@@ -25296,7 +25348,10 @@
       "ann": 0,
       "unc": 0
      },
-     "years": null,
+     "years": [
+      2026,
+      2026
+     ],
      "records": 1
     },
     {
