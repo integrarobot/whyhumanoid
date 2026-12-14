@@ -9096,6 +9096,15 @@
     "/software/gmr/",
     "/software/alias-robotics-ris/"
   ],
+  "dataset_providers": [
+    "/datasets/providers/build-ai/",
+    "/datasets/providers/dexset/",
+    "/datasets/providers/egoscale/",
+    "/datasets/providers/human-archive/",
+    "/datasets/providers/humyn-labs/",
+    "/datasets/providers/mecka/",
+    "/datasets/providers/toloka/"
+  ],
   "wiki": [
     "/wiki/",
     "/wiki/actuator/",

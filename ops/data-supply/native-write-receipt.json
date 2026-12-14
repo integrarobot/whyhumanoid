@@ -1,0 +1,21 @@
+{
+  "contract": "whyhumanoid/data-supply-native-receipt@1",
+  "plan_id": "WP-20261214-robotics-data-supply",
+  "plan_main_commit": "58754df9636847ce59581b34fdc3e8314454a5aa",
+  "plan_sha256": "5a05be2bd79f2ead1ca666ea7e0504fd9b95d18b3889872e2b21f190c3c15006",
+  "private_payload_sha256": "115c54a29cbf6adc161e5469c3b7fe8dd8badc8e09e784382f536e6c1e180fa2",
+  "status": "written_readback_verified",
+  "cells_written": 131,
+  "readback_differences": 0,
+  "unplanned_cell_changes": 0,
+  "native_cells_checked": 2500,
+  "native_neighbours_checked": 44,
+  "unexpected_native_metadata_differences": 0,
+  "automatic_url_links_verified": 7,
+  "existing_tabs_preserved": 70,
+  "resulting_tabs": 71,
+  "reviewed_provider_records": 7,
+  "source_exported_at": "2026-12-14T08:54:32.155Z",
+  "native_visual_check": "Passed at 100% in the hidden authenticated Google Sheets view; frozen IDs, hyperlinks, wrapped summaries and record heights checked.",
+  "publication_status": "pending_reviewed_publication"
+}
