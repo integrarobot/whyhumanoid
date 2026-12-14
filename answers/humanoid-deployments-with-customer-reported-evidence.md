@@ -1,8 +1,8 @@
 # Which humanoid deployments have customer-reported evidence?
 
-[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-9b70666ed727` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/>) · Answer snapshot `answers-a1c7c3ba5c7f` · Editorial review 2026-12-07 by Claude
 
-34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
+34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 27 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.
 
 ## Cases with a customer-reported record and a catalogue humanoid
 
@@ -67,12 +67,13 @@
 - [HD Hyundai](<https://whyhumanoid.com/deployments/persona-hdhyundai-shipyards/>): Persona AI Welding humanoid (model not disclosed) (version as recorded: Not disclosed)
 - [Network Rail](<https://whyhumanoid.com/deployments/networkrail-eric-essex-culvert/>): Unitree Eric (Unitree quadruped; model not disclosed) (version as recorded: Not disclosed)
 - [BMW Group (Plant Spartanburg)](<https://whyhumanoid.com/deployments/figure-bmw-spartanburg-2024/>): Figure AI Figure 02 (version as recorded: Not disclosed)
+- [AHBB (Associação Hospitalar Beneficente do Brasil)](<https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/>): Unspecified humanoid (version as recorded: Not disclosed)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/humanoid-schaeffler-erlangen-poc-2025/>): Humanoid HMND 01 pre-alpha (version as recorded: Pre-alpha)
 - [Schaeffler Group](<https://whyhumanoid.com/deployments/schaeffler-multi-oem-factories/>): Multiple / not disclosed Humanoid systems (version as recorded: Not disclosed)
 
 ## How this answer is derived
 
-- Universe: all 324 public Deployments records in 179 cases (one case per deployment id). 85 records in 60 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
+- Universe: all 326 public Deployments records in 180 cases (one case per deployment id). 86 records in 61 cases carry the classification “customer\_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.
 - Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.
 - Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.
 - Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.
