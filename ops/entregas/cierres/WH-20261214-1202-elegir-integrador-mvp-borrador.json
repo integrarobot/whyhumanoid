@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261214-1202-elegir-integrador-mvp-borrador",
+  "tarea": "MVP supervisado Elegir integrador, entregado como PR borrador",
+  "origen": "Javier Martín vía Dot; WH-20261214-INTEGRATOR-SELECTION",
+  "fecha": "2026-12-14T12:02:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Selector con 0–3 candidatos o abstención, evidencia por atributo, descartes y tres preguntas.",
+    "Propuesta confirmada en casos nativos de Planner, con permisos y reintentos existentes.",
+    "Bloques 01–04, checklist de 100 IDs, registros A–E y dos diagramas específicos de marca."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR borrador 817",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/817"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sólo rama y PR borrador por instrucción expresa; sin merge ni producción."
+  ],
+  "verificaciones": [
+    "121 pruebas locales de reglas, Planner, permisos, regresión y CSP correctas.",
+    "20 escenarios técnicos reservados correctos en la primera ejecución; cero fallos críticos.",
+    "21 controles de navegador correctos, incluida persistencia entre sesiones, reintento sin duplicados y 320/390/1440 px; guardas públicas y builds actuales."
+  ],
+  "pendientes": [
+    "Validación de G1, muestra real autorizada, referencia manual y coste/umbral de utilidad.",
+    "Instalación real G3, piloto paralelo y aceptación G4, formación y responsable/sustituto de operación."
+  ],
+  "siguiente_accion": "Javier revisa el PR y el contrato propuesto; no se inicia un piloto real ni producción sin cerrar sus dependencias."
+}

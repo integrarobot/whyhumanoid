@@ -517,6 +517,35 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261214-form-hoi-dataset",
+      "plan": "ops/weekly-update/plans/WP-20261214-form-hoi-dataset.json",
+      "editions": [
+        "source:2026-12-09:form-hoi-paper-v1"
+      ],
+      "status": "written",
+      "operations": 10,
+      "cells": 199,
+      "private_cells": 0,
+      "public_plan_sha256": "857e0f6b771c8381417243b0f23d5c31ffa1c47a0217a738db5ebb159a1dc7d5",
+      "written_at": "2026-12-14T11:39:27.193Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "cells_checked": 199,
+        "unlisted_blank_cells_checked": 15,
+        "neighbour_cells_checked": 3312,
+        "unexpected_changes": 0,
+        "receipt": "ops/datasets/2026-12-14-form-hoi/native-readback-summary.json"
+      },
+      "publication_hold": {
+        "d1_authorised": false,
+        "merge_authorised": false,
+        "pages_authorised": false,
+        "reason": "Current instruction covers native write and PR preparation only."
+      },
+      "next": "Review this draft PR. Do not write this plan again. D1, merging and publication require a later explicit instruction from Javier."
+    },
+    {
       "plan_id": "WP-20261214-robotics-data-supply",
       "plan": "ops/weekly-update/plans/WP-20261214-robotics-data-supply.json",
       "editions": [
@@ -2454,7 +2483,9 @@
         "concurrent_reconciliation": "Exact header-only Component Suppliers preparation reconciled against its independent native receipt"
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2510,7 +2541,9 @@
         }
       },
       "publication": {
-        "status": "internal source register, no production import applicable"
+        "status": "not_applicable_internal_provenance_registry",
+        "reason": "Association and listing relationships are internal source records, not new public catalogue rows. No D1 import applies.",
+        "closeout": "WH-20261214-1244-asociaciones-mundiales"
       }
     },
     {
@@ -2566,37 +2599,40 @@
         }
       },
       "publication": {
-        "status": "six public records prepared; Primus P1 public import deferred"
-      }
-    },
-    {
-      "plan_id": "WP-20261214-form-hoi-dataset",
-      "plan": "ops/weekly-update/plans/WP-20261214-form-hoi-dataset.json",
-      "editions": [
-        "source:2026-12-09:form-hoi-paper-v1"
-      ],
-      "status": "written",
-      "operations": 10,
-      "cells": 199,
-      "private_cells": 0,
-      "public_plan_sha256": "857e0f6b771c8381417243b0f23d5c31ffa1c47a0217a738db5ebb159a1dc7d5",
-      "written_at": "2026-12-14T11:39:27.193Z",
-      "phase2": {
-        "status": "written_verified",
-        "writer": "Codex native Google Sheets connector",
-        "cells_checked": 199,
-        "unlisted_blank_cells_checked": 15,
-        "neighbour_cells_checked": 3312,
-        "unexpected_changes": 0,
-        "receipt": "ops/datasets/2026-12-14-form-hoi/native-readback-summary.json"
+        "status": "partially_published_6_of_7_master_rows",
+        "public_ids": [
+          "int_ml_humanoids",
+          "int_e3r_automation",
+          "CMP-ACT-008",
+          "CMP-ACT-009",
+          "CMP-ACT-010",
+          "CMP-DRV-005"
+        ],
+        "master_only": [
+          "Primus P1"
+        ],
+        "pr": 811,
+        "commit": "8de32a63bd868c7a3936bd22a6b0354290a10145",
+        "ci_run": 49273185467,
+        "pages_run": 49276658304,
+        "import_runs": [
+          49277036604,
+          49277541992
+        ],
+        "production_snapshot": {
+          "integrators": "2026-12-14T11:35:55.000Z",
+          "hardware": "2026-12-14T11:38:53.000Z"
+        },
+        "verification": "Public pages, datasets, search and MCP match the reviewed master export; all previous records preserved.",
+        "receipt": "ops/weekly-update/receipts/WP-20261214-association-catalogue-additions-publication.json"
       },
-      "publication_hold": {
-        "d1_authorised": false,
-        "merge_authorised": false,
-        "pages_authorised": false,
-        "reason": "Current instruction covers native write and PR preparation only."
-      },
-      "next": "Review this draft PR. Do not write this plan again. D1, merging and publication require a later explicit instruction from Javier."
+      "open_defects": [
+        {
+          "record": "Primus P1",
+          "status": "master_written_public_import_deferred",
+          "reason": "Available Humanoids addition scopes would also publish other records whose D1 import remains explicitly deferred. Preserve that boundary."
+        }
+      ]
     }
   ]
 }

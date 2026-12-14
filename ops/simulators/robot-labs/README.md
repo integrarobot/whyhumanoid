@@ -30,6 +30,10 @@ The 65-test official benchmark has its own seeds, repeats, terrain, noise, delay
 5. Execute baseline, changed-condition and failing cases in the real engine. Check torque limits, actual base response, command effectiveness, reset, pause, hashes, export and browser/device fallback. Distinguish dynamic stability from task completion and real-world results.
 6. Add one reviewed registry entry and the generated lab page. Reuse shared branding, source guide, viewport and record format. Keep future candidates outside the executable registry until verified.
 
+## Opening the experiment
+
+The Asimov lab loads its approximately 45 MB model and controller automatically on entry. The viewport shows the current loading phase, then the paused robot preview. Physics starts only after Run policy. Policy and friction settings are locked during loading; changing them afterwards requires reloading the fixture. A failed load displays its error and a Retry loading action in the viewport. The source guide remains available without JavaScript.
+
 ## Rebuild and verification
 
 `export-asimov.py --sources /path/to/archived-sources --stage /path/to/staging --vectors /tmp/onnx-reference.json` regenerates the first fixture from the documented source layout. It reads YAML safely as data; Python-specific tags are never imported or executed. Required authoring packages: NumPy, ONNX, ONNX Runtime and PyYAML. They are unnecessary in the browser or CI.

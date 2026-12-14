@@ -34,14 +34,29 @@ const advance = async (p, ticks) => {
 try {
   p = await browser.newPage({ viewport: { width: 1440, height: 1100 }, acceptDownloads: true });
   p.on('pageerror', (e) => errors.push(e.message));
+  let releaseInitialLoad;
+  const initialLoadGate = new Promise((resolve) => { releaseInitialLoad = resolve; });
+  await p.route('**/simulators/assets/robot-labs/asimov-1/manifest.json', async (route) => { await initialLoadGate; await route.continue(); }, { times: 1 });
   await p.goto(`${base}/simulators/labs/asimov-1/`, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => document.querySelector('[data-locomotion-lab]').dataset.state === 'loading');
   await p.waitForFunction(() => Array.from(document.querySelectorAll('header img')).every((img) => img.complete && img.naturalWidth > 0));
   check(await p.locator('header img').count() > 0, 'Shared Why Humanoid logo loads with the existing site identity');
-  check(await p.locator('[data-loco-run]').isDisabled(), 'Execution requires explicit model loading');
+  check(await p.locator('[data-loco-loading]').isVisible() && await p.locator('[data-loco-progress-bar]').isVisible() && await p.locator('[data-loco-preview]').getAttribute('aria-busy') === 'true', 'Opening the page starts loading automatically with visible progress inside the viewport');
+  check(await p.locator('[data-loco-run]').isDisabled() && await p.locator('[data-loco-policy]').isDisabled() && await p.locator('[data-loco-friction]').isDisabled(), 'Loading locks execution and settings until the selected model is ready');
+  if (shots) await p.locator('[data-loco-preview]').screenshot({ path: join(shots, 'loading.png') });
+  releaseInitialLoad();
+  await p.waitForFunction(() => ['ready', 'error'].includes(document.querySelector('[data-locomotion-lab]').dataset.state), null, { timeout: 180000 });
+  if (await p.locator('[data-locomotion-lab]').getAttribute('data-state') === 'error') throw new Error(await p.locator('[data-loco-status]').textContent());
+  check(await p.locator('[data-loco-viewport] canvas').isVisible() && await p.locator('[data-loco-loading]').isHidden() && !await p.locator('[data-loco-run]').isDisabled(), 'Asimov is visible and ready without pressing a load button');
+  await p.waitForTimeout(100);
+  check(await p.locator('[data-loco-time]').textContent() === '0.00 s' && await p.locator('[data-loco-run]').getAttribute('aria-pressed') === 'false', 'Automatic preview leaves physics paused until Run policy is pressed');
+  if (shots) await p.locator('[data-loco-preview]').screenshot({ path: join(shots, 'automatic-preview.png') });
   check(await p.locator('#source-guide tbody tr').count() === 8, 'The static guide covers hardware, models, five policies, training, viewer, benchmark, USD and SDK');
   for (const policy of ['whole-body', 'legs-only']) {
-    await p.selectOption('[data-loco-policy]', policy);
-    await p.locator('[data-loco-load]').click();
+    if (policy !== 'whole-body') {
+      await p.selectOption('[data-loco-policy]', policy);
+      await p.locator('[data-loco-load]').click();
+    }
     await p.waitForFunction(() => ['ready', 'error'].includes(document.querySelector('[data-locomotion-lab]').dataset.state), null, { timeout: 180000 });
     if (await p.locator('[data-locomotion-lab]').getAttribute('data-state') === 'error') throw new Error(await p.locator('[data-loco-status]').textContent());
     check(await p.locator('[data-loco-viewport] canvas').count() === 1, `${policy}: one rendered source robot viewport`);
@@ -90,10 +105,13 @@ try {
   await nojs.goto(`${base}/simulators/labs/asimov-1/`, { waitUntil: 'domcontentloaded' });
   check(await nojs.locator('#source-guide a').count() >= 15 && await nojs.locator('noscript').isVisible(), 'Sources, configuration limits and fallback remain usable without JavaScript'); await nojs.close();
   const nogl = await browser.newPage();
-  await nogl.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(type, ...args) { return type.startsWith('webgl') ? null : original.call(this, type, ...args); }; });
-  await nogl.goto(`${base}/simulators/labs/asimov-1/`, { waitUntil: 'domcontentloaded' }); await nogl.locator('[data-loco-load]').click();
+  await nogl.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(type, ...args) { return type.startsWith('webgl') && !window.allowTestWebGL ? null : original.call(this, type, ...args); }; });
+  await nogl.goto(`${base}/simulators/labs/asimov-1/`, { waitUntil: 'domcontentloaded' });
   await nogl.waitForFunction(() => document.querySelector('[data-locomotion-lab]').dataset.state === 'error', null, { timeout: 180000 });
-  check(await nogl.locator('[data-loco-run]').isDisabled(), 'Missing WebGL blocks execution and shows a readable load error'); await nogl.close();
+  check(await nogl.locator('[data-loco-run]').isDisabled() && await nogl.locator('[data-loco-retry]').isVisible() && await nogl.locator('[data-loco-loading-title]').textContent() === 'Asimov could not be displayed' && await nogl.locator('[data-loco-preview]').getAttribute('aria-busy') === 'false', 'Missing WebGL shows an error and retry directly inside the viewport');
+  await nogl.evaluate(() => { window.allowTestWebGL = true; }); await nogl.locator('[data-loco-retry]').click();
+  await nogl.waitForFunction(() => ['ready', 'error'].includes(document.querySelector('[data-locomotion-lab]').dataset.state), null, { timeout: 180000 });
+  check(await nogl.locator('[data-locomotion-lab]').getAttribute('data-state') === 'ready' && await nogl.locator('[data-loco-viewport] canvas').isVisible() && await nogl.locator('[data-loco-loading]').isHidden(), 'Retry recovers a failed automatic load and displays Asimov'); await nogl.close();
   check(errors.length === 0, 'No uncaught JavaScript or CSP execution errors');
 } catch (error) {
   errors.push(error.stack ?? error.message); check(false, error.message);

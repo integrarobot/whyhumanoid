@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261214-1244-asociaciones-mundiales",
+  "tarea": "Investigar asociaciones mundiales de robótica humanoide, registrar a sus organizaciones y actualizar fichas del catálogo",
+  "origen": "Encargo directo de Javier, 2026-12-14",
+  "fecha": "2026-12-14T12:44:01+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "41 organismos revisados y 1.427 relaciones extraídas de 23 fuentes nominales, incluidos los 131 perfiles de ÁNIMA, registradas en el maestro con procedencia y límites.",
+    "Siete altas de catálogo escritas y releídas: ML Humanoids, E3R, Primus P1 y cuatro productos de Pulsar HRI y Synapticon.",
+    "Dos integradores y cuatro productos publicados y verificados; conservados los 192 registros anteriores y las 23 fichas de proveedores de ÁNIMA."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/811"
+    },
+    {
+      "etiqueta": "Planes",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/802"
+    },
+    {
+      "etiqueta": "Integrators",
+      "url": "https://whyhumanoid.com/integrators/"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    }
+  ],
+  "despliegue": [
+    "PR 811 fusionado en 8de32a63; CI 49273185467 y Pages 49276658304 correctos. Importaciones acotadas 49277036604 y 49277541992: seis altas, cero cambios o bajas en registros anteriores. Sin importación de Humanoids."
+  ],
+  "verificaciones": [
+    "Relectura de 24.155 celdas, sin diferencias ni cambios ajenos sin explicar. Las seis altas coinciden en web, API y MCP; búsquedas correctas y ocho páginas cotejadas.",
+    "735 pruebas API, 62 comprobaciones específicas, 245 comprobaciones de integradores en producción y 12 de las fichas nuevas en móvil y escritorio, correctas."
+  ],
+  "pendientes": [
+    "Primus P1 permanece en el maestro; su publicación se separa para respetar el lote de Humanoids con importación aplazada.",
+    "No es un censo mundial exhaustivo: quedan listas parciales y 59 miembros de Tianjin no recuperados. El cruce inicial detectó 38 posibles coincidencias nominales; no justifican por sí solas una fusión de entidades."
+  ],
+  "siguiente_accion": "Codex: conservar este registro como fuente y resolver identidad y evidencia de cada candidato antes de nuevas altas; retomar Primus P1 cuando pueda importarse sin arrastrar el lote aplazado."
+}

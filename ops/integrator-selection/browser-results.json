@@ -1,0 +1,27 @@
+{
+  "scope": "Fictional local software development run, not real installation or accepted pilot",
+  "checks": [
+    "corrupt downloaded state is rejected without a native write",
+    "unsupported saved state cannot supply catalogue evidence",
+    "new selector is alongside the existing decision method",
+    "source-matched candidate rendered",
+    "offer attribution visible",
+    "public page has no overflow at 1440px",
+    "public page has no overflow at 390px",
+    "public page has no overflow at 320px",
+    "browser transfer does not write before confirmation",
+    "confirmation saves the review and evidence as native candidate options",
+    "repeat confirmation reconciles the saved signature",
+    "interrupted acknowledgement occurs after the local transaction committed",
+    "lost acknowledgement is reconciled after reload without another draft",
+    "saved proposals reopen in another browser context",
+    "changed source snapshot requires a fresh review",
+    "Planner selector has no overflow at 1440px",
+    "Planner selector has no overflow at 390px",
+    "Planner selector has no overflow at 320px",
+    "inaccessible case exposes no selector or private draft",
+    "a new case uses the existing create-case flow",
+    "no browser JavaScript errors"
+  ],
+  "errors": []
+}

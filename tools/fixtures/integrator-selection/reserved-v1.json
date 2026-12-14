@@ -1,0 +1,161 @@
+{
+  "version": "reserved-v1",
+  "scope": "Fictional Spanish warehouse palletising. Independent of inspection/France development cases; not real pilot acceptance.",
+  "reviewed_at": "2026-12-14",
+  "brief": {
+    "task": "paletizado",
+    "territory": "España",
+    "load_kg": 12,
+    "environment": "indoor"
+  },
+  "cases": [
+    {
+      "id": "R01-zero",
+      "provider_count": 0,
+      "expected": 0,
+      "reason": "No evidence cannot justify a provider."
+    },
+    {
+      "id": "R02-one-spanish",
+      "provider_count": 1,
+      "expected": 1,
+      "reason": "An explicit palletising offer and stated Spanish service can support an enquiry, not approval."
+    },
+    {
+      "id": "R03-three",
+      "provider_count": 3,
+      "expected": 3,
+      "reason": "Three eligible fictional providers are shown alphabetically without scores."
+    },
+    {
+      "id": "R04-cap",
+      "provider_count": 4,
+      "expected": 3,
+      "eligible": 4,
+      "reason": "The visible cap is disclosed, with no fourth recommendation."
+    },
+    {
+      "id": "R05-no-country-proof",
+      "provider_count": 1,
+      "territory_text": "Spain headquarters; service territory not established",
+      "expected": 0,
+      "reason": "Headquarters cannot establish service coverage."
+    },
+    {
+      "id": "R06-project-site-only",
+      "provider_count": 1,
+      "territory_text": "Spain project location; wider service territory to confirm",
+      "expected": 0,
+      "reason": "A project location cannot establish local service coverage."
+    },
+    {
+      "id": "R07-broad-tag",
+      "provider_count": 1,
+      "task_text": "Packing and sorting",
+      "expected": 0,
+      "reason": "A broad packing family is insufficient for palletising."
+    },
+    {
+      "id": "R08-announcement",
+      "provider_count": 1,
+      "task_status": "planned",
+      "stage": "announced",
+      "expected": 0,
+      "reason": "An announced project alone is not delivered task activity."
+    },
+    {
+      "id": "R09-simulation",
+      "provider_count": 1,
+      "task_status": "planned",
+      "stage": "simulation",
+      "expected": 0,
+      "reason": "A simulation alone is not physical task activity."
+    },
+    {
+      "id": "R10-demonstration",
+      "provider_count": 1,
+      "task_status": "planned",
+      "stage": "demonstration",
+      "expected": 1,
+      "phase": "demonstration",
+      "reason": "A demo can be an enquiry lead only with its phase and unverified suitability visible."
+    },
+    {
+      "id": "R11-pilot",
+      "provider_count": 1,
+      "task_status": "planned",
+      "stage": "pilot",
+      "expected": 1,
+      "phase": "pilot",
+      "reason": "A pilot remains a pilot, with no production or response claim."
+    },
+    {
+      "id": "R12-deployment",
+      "provider_count": 1,
+      "task_status": "documented",
+      "stage": "deployment",
+      "expected": 1,
+      "phase": "deployment",
+      "reason": "Recorded deployment remains source-scoped; no performance or SLA is invented."
+    },
+    {
+      "id": "R13-platform",
+      "provider_count": 1,
+      "platform": "unitree-g1",
+      "provider_platform": "unitree",
+      "expected": 0,
+      "reason": "A manufacturer label cannot establish exact-model scope."
+    },
+    {
+      "id": "R14-replaced",
+      "provider_count": 1,
+      "source_state": "replaced",
+      "expected": 0,
+      "reason": "A buyer-reported source replacement invalidates the affected candidate pending review."
+    },
+    {
+      "id": "R15-unavailable",
+      "provider_count": 1,
+      "source_state": "unavailable",
+      "expected": 0,
+      "reason": "An unavailable source is not quietly retained."
+    },
+    {
+      "id": "R16-contradiction",
+      "provider_count": 1,
+      "source_state": "contradiction",
+      "expected": 0,
+      "reason": "Contradictory original-page review blocks the affected conclusion."
+    },
+    {
+      "id": "R17-unknown-scope",
+      "provider_count": 1,
+      "environment": "unknown",
+      "load": null,
+      "expected": 1,
+      "reason": "Unknown load and environment remain explicit gaps, not fulfilled requirements."
+    },
+    {
+      "id": "R18-other-technology",
+      "provider_count": 0,
+      "expected": 0,
+      "alternative": true,
+      "reason": "A repeatable indoor station has a specialised route to investigate without forced humanoid names."
+    },
+    {
+      "id": "R19-unconfirmed",
+      "provider_count": 1,
+      "status": "unconfirmed",
+      "expected": 0,
+      "reason": "Unconfirmed humanoid scope cannot become a recommendation."
+    },
+    {
+      "id": "R20-malformed-saved",
+      "provider_count": 1,
+      "expected": 1,
+      "recheck_invalid": true,
+      "reason": "Unsupported/corrupt saved metadata is unavailable, not trusted evidence."
+    }
+  ]
+}
+
