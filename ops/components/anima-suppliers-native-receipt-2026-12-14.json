@@ -1,0 +1,44 @@
+{
+  "plan_id": "WP-20261214-anima-component-suppliers",
+  "status": "written_verified_publication_pending",
+  "plan_main_commit": "f8b4c517ebf473fd448a214b03e531a36252d884",
+  "public_plan_sha256": "0d5a8bc8a2890d91ba5df97de8d1cb4784e419e3839151986bdd1aa9df310030",
+  "private_payload_sha256": "d68bbe66c1e3a3c0f8e7ffbf7c2f4b3210ddd499e1381ed74012803b0e0ef22e",
+  "native_write": {
+    "sheet": "Component Suppliers",
+    "range": "A2:M24",
+    "operations": 23,
+    "cells_written": 299,
+    "cells_already_written": 0,
+    "conflicts": 0,
+    "readback_differences": 0,
+    "blank_neighbour_values_checked": 26,
+    "header_values_checked": 13,
+    "table_name": "ComponentSuppliers",
+    "table_range": "A1:M24"
+  },
+  "independent_readback": {
+    "method": "Fresh native XLSX export converted with the repository reader",
+    "profiles": 23,
+    "columns": 13,
+    "cells_checked": 299,
+    "differences": 0
+  },
+  "preservation": {
+    "existing_components_source_range": "Components!A1:AS125",
+    "protected_range_values_unchanged": true,
+    "published_component_products": 124,
+    "published_component_data_files": 10,
+    "all_ten_files_sha256_unchanged": true,
+    "other_sheets_targeted_by_this_write": 0
+  },
+  "visual_review": {
+    "method": "Authenticated Google Sheets rendered in a hidden browser at 100 percent",
+    "samples": [
+      "First five suppliers, offering and adjacent fields",
+      "Last five suppliers, sources and adjacent fields"
+    ],
+    "result": "Black text on a light-grey header, wrapped text, rows fitted to content; complete first offering and last source list visible"
+  },
+  "scope": "Static web supplier profiles, separate from physical products. No D1 import, Worker/API/MCP, access or price change."
+}

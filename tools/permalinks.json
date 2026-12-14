@@ -9171,6 +9171,9 @@
     "/software/alias-robotics-ris/",
     "/software/unitree-robotskills/"
   ],
+  "component_suppliers": [
+    "/components/suppliers/"
+  ],
   "dataset_providers": [
     "/datasets/providers/build-ai/",
     "/datasets/providers/dexset/",
