@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261214-1012-portada-simplificada",
+  "tarea": "Simplificar la portada y conciliar sus cifras con las secciones de origen",
+  "origen": "Encargo de Javier del 2026-12-14 y aclaración sobre los 44 suscriptores de newsletter",
+  "fecha": "2026-12-14T10:12:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Diez robots en el orden solicitado, título ampliado, ficha lateral y enlace al catálogo completo.",
+    "Gráfico adicional de plataformas sobre los 256 modelos; Browse the data en dos columnas.",
+    "Bloques de Components retirados de portada y conservados en su categoría, con redirección de enlaces antiguos.",
+    "Recuentos compartidos con el manifiesto; 44 etiquetado como newsletter, visitas actualizadas y tres informes declarados con fecha histórica."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada",
+      "url": "https://whyhumanoid.com/"
+    },
+    {
+      "etiqueta": "Catálogo completo",
+      "url": "https://whyhumanoid.com/humanoids/"
+    },
+    {
+      "etiqueta": "Implementación revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/792"
+    },
+    {
+      "etiqueta": "CI de la cabeza exacta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49248234137"
+    },
+    {
+      "etiqueta": "Pages verificado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49250943085"
+    }
+  ],
+  "despliegue": [
+    "PR792 fusionada desde c7a6f54b8d7d02d48f6ef47ed020ccfb94904cb9 tras CI49248234137 correcto.",
+    "Main 1c7a1674662c43c4d39af6510217f3d6f0bf4c49; Pages49250943085 correcto.",
+    "HTTP200 público; HTML idéntico al revisado al descontar cuatro etiquetas meta añadidas por la capa de servicio."
+  ],
+  "verificaciones": [
+    "408 comprobaciones públicas y 408 locales a 1440, 1024, 768, 390 y 320 px, sin fallos de portada.",
+    "Diez selecciones, imágenes, enlaces al registro exacto, cierre móvil, columnas, cifras y acceso al catálogo completo comprobados.",
+    "44 pruebas de coherencia, publicación, evolución, marco y CSP, guardias pública/CSP y paridad correctas.",
+    "Components conserva 124 productos y un software relacionado; comprobación de las 125 páginas correcta.",
+    "107 pruebas adicionales de modelos correctas; CI completa de la cabeza publicada correcta."
+  ],
+  "pendientes": [
+    "La cifra de tres informes sigue siendo una declaración histórica registrada el 2026-12-01, con fecha visible; no se dispone de contador vivo de entregas.",
+    "El desbordamiento de Datasets a 320 px es previo y queda fuera de esta modificación de portada."
+  ],
+  "siguiente_accion": "Portada lista para uso. Actualizar las cifras declaradas cuando exista una fuente nueva y conservar el manifiesto compartido para los recuentos del catálogo."
+}
