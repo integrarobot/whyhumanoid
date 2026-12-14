@@ -1,8 +1,8 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
-import { VERSION, MODEL, DEFAULTS, LIMITS, PHASES, DURATION, parameters, layout, pose, assess, exportPlan } from './workcell-core.mjs';
+import { VERSION, MODEL, DEFAULTS, LIMITS, PHASES, DURATION, parameters, layout, pose, assess, exportPlan } from './workcell-core.mjs?v=2.0.0';
 
-import { MOVABLE, JOINTS, ARM_NAMES } from './g1-kinematics.mjs';
+import { MOVABLE, JOINTS, ARM_NAMES } from './g1-kinematics.mjs?v=2.0.0';
 
 const root=document.querySelector('[data-workcell]');
 if(root) start().catch(error=>{
@@ -30,7 +30,7 @@ async function start() {
   function cameraUpdate(){camera.position.set(target.x+distance*Math.cos(elevation)*Math.sin(azimuth),target.y+distance*Math.cos(elevation)*Math.cos(azimuth),target.z+distance*Math.sin(elevation));camera.lookAt(target);}
   cameraUpdate();
   const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});resize.observe(stage);
-  const gltf=await new GLTFLoader().loadAsync(new URL('./humanoid-workcell.glb',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('./humanoid-workcell.glb?v=2.0.0',import.meta.url).href);
   model=gltf.scene;model.name='Blender workcell';scene.add(model);
   const adjustedMaterials=new Set();
   model.traverse(o=>{if(o.isMesh){o.castShadow=!o.name.startsWith('fixture_grid');o.receiveShadow=true;for(const m of Array.isArray(o.material)?o.material:[o.material])if(!adjustedMaterials.has(m)){adjustedMaterials.add(m);if(typeof m.metalness==='number')m.metalness*=.35;}}});

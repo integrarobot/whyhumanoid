@@ -1,5 +1,5 @@
 /* Why Humanoid? G1 layout planner. OEM FK, bounded numerical IK, no dynamics/contact. */
-import {MODEL,ARM_NAMES,MOVABLE,JOINTS,solveArm,armState,forward,tcp,quaternion,mm,transpose,mv,DOWN,add,sub,mul,norm,clamp} from './g1-kinematics.mjs';
+import {MODEL,ARM_NAMES,MOVABLE,JOINTS,solveArm,armState,forward,tcp,quaternion,mm,transpose,mv,DOWN,add,sub,mul,norm,clamp} from './g1-kinematics.mjs?v=2.0.0';
 export {MODEL,solveArm,add,sub,mul,norm};
 export const VERSION='2.0.0',DURATION=46,SAMPLE_HZ=24;
 export const PHASES=[

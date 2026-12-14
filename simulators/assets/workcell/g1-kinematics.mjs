@@ -1,5 +1,5 @@
 /* URDF semantics: parent * origin(xyz,RzRyRx) * motion(axis,q). Metres/radians. */
-import {MODEL} from './g1-model.mjs';
+import {MODEL} from './g1-model.mjs?v=2.0.0';
 export {MODEL};
 export const add=(a,b)=>a.map((v,i)=>v+b[i]);
 export const sub=(a,b)=>a.map((v,i)=>v-b[i]);
