@@ -12,10 +12,9 @@ import { buildPages } from './build-pages.mjs';
 const root = new URL('../', import.meta.url);
 const file = (p) => readFileSync(new URL(p, root), 'utf8');
 const model = readWikiModel();
-// The technical review covers exactly this content (ops/wiki/2026-11-30-course/technical-review.md, course expansion:
-// 28 articles). A content change needs a new review and a new hash here. The first collection's packet (10 actuation
-// articles, ops/wiki/2026-11-30/review.md) stays as history with its own hash, and its articles and sources are
-// unchanged, field for field, in the combined corpus.
+// The R2 technical review covers the complete 33-article corpus (ops/wiki/2026-12-14-simulation-evaluation/review.md).
+// A content change needs a new review and a new hash here. Earlier packets retain their own hashes and their complete
+// articles and sources unchanged, field for field, in this append-only collection.
 const REVIEWED_SHA = '8507a7e969b1c3dc0630edd0508a5064dd45ae79494792be8d8befe2427deed1';
 const PREVIOUS_PACKET = 'ops/wiki/2026-12-10-export-controls/articles.en.json';
 const PREVIOUS_SHA = '25c7c42309a4e7d233f3b235b10aeec80e3dae8829de55902fda75df2deb5446';

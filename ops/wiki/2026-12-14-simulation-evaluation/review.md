@@ -16,4 +16,6 @@ The article reuses the existing Peng, V-JEPA 2 and world-model sources without c
 
 ## Validation and release boundary
 
-The existing Wiki regression tests check the complete earlier corpus, the new citation backlinks, the category, the permanent address, the sitemap, llms.txt and search by the new alias. The source validator, generated-page check, public-data guard and CSP checks remain required. This is a review candidate: a PR and passing CI do not establish publication. Normal approval is required before merging, followed by Pages completion and a public readback of the exact route.
+The existing Wiki regression tests check the complete earlier corpus, the new citation backlinks, the category, the permanent address, the sitemap, llms.txt and search by the new alias. Seven Wiki tests and seven CSP tests pass locally, as do the generated-page check, public-data guard and CSP check. The real-browser verifier passes 159 of 159 checks, including the new article at 320, 390, 768 and 1366 pixels, its alias and all eight paragraphs and eleven references without JavaScript. Its stale fixed count is updated from 31 to 33. A hidden local-browser read also confirms the exact article route, citation return and alias result.
+
+This is a review candidate: a PR and passing CI do not establish publication. Normal approval is required before merging, followed by Pages completion and a public readback of the exact route.
