@@ -499,6 +499,13 @@
         "WP-20261211-duraloy-source-month"
       ],
       "file": "ops/weekly-update/runs/2026-12-14-catalogue-recovery.json"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "Complete-master reconciliation: publish existing VOYAH/Xiaolan native source",
+      "result": "published_verified",
+      "batch_id": "WH-20261214-voyah-xiaolan",
+      "file": "ops/weekly-update/runs/2026-12-14-voyah-xiaolan.json"
     }
   ],
   "handoffs": [

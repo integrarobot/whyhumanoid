@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "kind": "Publish VOYAH/Xiaolan from the existing native write",
+  "status": "published_verified",
+  "batch_id": "WH-20261214-voyah-xiaolan",
+  "native_writes_by_publisher": 0,
+  "source_native_values_already_written_and_read_back": 141,
+  "publication": {
+    "content_pr": 783,
+    "reviewed_head": "5ff95eb4a14ecabc51aa48c45ef15cea2fed6f73",
+    "content_ci": 49226331679,
+    "content_merge": "2bf7f0b4c9aa46623c925a9cdf66826be0b7ada4",
+    "content_pages": 49228932176,
+    "production_source": "bb26d2f17b617ba79a03f59f6ef82c2e6c780567",
+    "reused_later_pages": 49229147237,
+    "source_ci": 49229148869,
+    "all_ci_pages_success": true,
+    "preserved_later_reviews": [
+      782,
+      784
+    ],
+    "dry": 49229790071,
+    "apply": 49230129931,
+    "postapply": 49230400076,
+    "scope": [
+      "deployments",
+      "entities",
+      "evidence-links"
+    ],
+    "snapshot": "2026-12-14T06:50:03.000Z",
+    "estimated_writes": 431,
+    "previous_rows_unchanged": 321,
+    "new_rows": 3,
+    "stored_rows": 324,
+    "stored_columns": 47,
+    "stored_nonempty_values": 13200,
+    "unjustified_removals": 0,
+    "new_cases": 1,
+    "total_cases": 179,
+    "public_source_fields_checked": 5832,
+    "public_files_exact": 13,
+    "browser_views": 8,
+    "actual_atlases_verified": 19,
+    "new_company_search_verified": 1,
+    "worker_deployments_for_this_batch": 0,
+    "worker_version_unchanged": "2060dbbc-8743-4991-8b09-9c968a040aa5",
+    "subscriber_ui_or_privileged_rest_access_claimed": false
+  },
+  "limits": [
+    "Source-attributed media report, not independent performance validation.",
+    "Commercial hardware model/manufacturer remain unconfirmed; no inferredNAVIAIWA2 robot link.",
+    "Protected datasetREST requireskey(401); respected. Complete47-field stored rows verified by authorised postapplydry comparison, public18fields by nativeMCP and HTTP feed.",
+    "No additionalWorker needed: actual19atlases/newcompanydoc already exact; runtime/bindings/credentials/access/billing untouched."
+  ],
+  "queue": {
+    "published_case_entities": 1,
+    "hardware_identity_separately_pending": true,
+    "editorial_status_unchanged": true
+  },
+  "next": "Reconcile the remaining historical sources through bounded native plans; do not rewrite or reimport this case."
+}
