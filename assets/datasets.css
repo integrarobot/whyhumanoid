@@ -77,7 +77,8 @@
 .bar.q-more_than,.kb.q-more_than{border-radius:0;background:var(--amber-hi);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
 .bar.q-more_than::after{content:"";position:absolute;left:calc(100% + 3px);top:5px;width:14px;border-top:2px dotted var(--amber-hi)}
 .bar.apart{background:repeating-linear-gradient(135deg,var(--bone-3) 0 3px,transparent 3px 6px);border:1px solid var(--bone-3)}
-.sl{margin:0;font-size:13px;line-height:1.4}
+/* Preserve long source-version identifiers while keeping quantity labels inside their panel. */
+.sl{margin:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 .sl b{color:var(--bone);font-weight:600}
 .stack{display:flex;gap:2px;height:8px;width:var(--lin);margin:4px 0 2px}
 #scale[data-scale="log"] .stack{display:none}
