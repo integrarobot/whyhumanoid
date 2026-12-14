@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261214-1258-catalogo-historico-d1-retenido",
+  "tarea": "Conciliar el maestro completo y publicar novedades contrastadas por destino",
+  "origen": "Tarea diaria de Javier y conciliación de noticias enviadas",
+  "fecha": "2026-12-14T12:58:54+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "131 valores nativos escritos una vez y releídos; planes anteriores preservados.",
+    "Software y fuentes de Motion1/Scope publicados; PR801 y Pages verificados.",
+    "Worker actualizado:14 documentos de empresa y19 atlas coinciden; OpenCV,46 bindings y runtime preservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Publicación de contenido PR801",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/801"
+    },
+    {
+      "etiqueta": "RobotSkills publicado",
+      "url": "https://whyhumanoid.com/software/unitree-robotskills/"
+    },
+    {
+      "etiqueta": "Motion1 con fuente corregida",
+      "url": "https://whyhumanoid.com/deployments/agibot-g2-dester-motion1-2026/"
+    }
+  ],
+  "despliegue": [
+    "PR801: CI49261967896, mainbb28/CI49264671444, Pages49264668631 correctos. Software49272993465/postdry49273519187 y Scope49275121158/postdry49275390707 sin diferencias. Worker884066af al100%, fuente8de/CI49276653441 correcta, deployment1fdae96d."
+  ],
+  "verificaciones": [
+    "17 tablas,147.262 campos, todos los IDs anteriores conservados; cero discrepancias de negocio fuera de excepciones documentadas.",
+    "72 vistas y59 archivos públicos comprobados; Datasets HTTP200/400/401,7 proveedores y46 recursos exactos.",
+    "14 evaluaciones de catálogo actualizadas; edición y estados de envío conservados."
+  ],
+  "pendientes": [
+    "Nueve altas directas Humanoids/Other Robots retenidas por la instrucción posterior de dejar D1 para después. Simulación49277409189: cero bajas y6.870 escrituras estimadas.",
+    "Primus P1 tiene borrador privado listo y requiere completar identidad estática antes del futuro lote. Quedan fuentes históricas y radar aún por contrastar."
+  ],
+  "siguiente_accion": "Javier decide sobre el lote D1 concreto preparado; Codex revalida fuente, identidad estática, CI/Pages, cuota y cola antes de una única aplicación. La tarea diaria sigue activa; no repetir la petición diariamente ni escrituras ya verificadas."
+}

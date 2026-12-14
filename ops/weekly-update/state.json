@@ -513,6 +513,17 @@
       "result": "published_verified",
       "batch_id": "WH-20261214-voyah-xiaolan",
       "file": "ops/weekly-update/runs/2026-12-14-voyah-xiaolan.json"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "Historical news catch-up: publication by destination",
+      "result": "partially_published_specific_d1_deferral",
+      "plans": [
+        "WP-20261203-daily-unsupervized-copaei",
+        "WP-20261203-historical-catalogue-catchup",
+        "WP-20261214-changhong-concept-source-details"
+      ],
+      "file": "ops/weekly-update/runs/2026-12-14-historical-catalogue.json"
     }
   ],
   "handoffs": [
@@ -624,7 +635,7 @@
       "cells": 2,
       "private_cells": 0,
       "public_plan_sha256": "ada1965054855d2345f47330a75313bda072332e087511eb2fbcfddcb500ad2b",
-      "next": "Publish and independently verify the two source-qualified concept fields. Do not write or rebase this plan again.",
+      "next": "Await explicit later release of the concrete combined D1 lot. Source, static Primus identity, CI/Pages, quota and queue must be refreshed before one apply. Software and Scope already complete; never repeat native writes or completed imports.",
       "written_at": "2026-12-14T09:52:27.005Z",
       "phase2": {
         "status": "written_verified",
@@ -633,6 +644,16 @@
         "neighbour_cells_checked": 126,
         "unexpected_changes": 0,
         "receipt": "Private Dec14 historical-catchup/changhong-supplement-native-readback.json; complete71-tab export readback confirmed2onlynonvolatilechanges."
+      },
+      "phase3": {
+        "status": "partially_published_d1_deferred",
+        "content_pr": 801,
+        "pages": 49264668631,
+        "worker_version": "884066af-fba6-4d1f-97a8-9926d1571c0b",
+        "web_verified": true,
+        "native_replay_forbidden": true,
+        "publication_receipt": "ops/weekly-update/runs/2026-12-14-historical-catalogue.json",
+        "direct_d1_status": "Specific later user deferral; combined scope not authorised."
       }
     },
     {
@@ -2123,7 +2144,7 @@
       "cells": 13,
       "private_cells": 0,
       "public_plan_sha256": "b81dd90834547f18a3bc8234b84cb7c7b65b3803ded59043f18b65b775016243",
-      "next": "Publish the actual written master, preserve concurrent provider/home/hospital changes, complete CI/Pages and the existing serial dependency scopes, then independently verify public pages and API/MCP. Never repeat or rebase this written plan.",
+      "next": "Await explicit later release of the concrete combined D1 lot. Source, static Primus identity, CI/Pages, quota and queue must be refreshed before one apply. Software and Scope already complete; never repeat native writes or completed imports.",
       "rebased_from": "4297caa2d29b95cc0b45a1056a1d0304f261efeac8fcec2f7493ce3e604a9c1c",
       "rebase_reason": "Unwritten plan refreshed from current manufacturer page: Developer Edition pre-orders, explicitly manufacturer-stated height and sample-data limits; prototype 0.1 and planned cloud workflows kept distinct. Country left unknown without a checked source.",
       "write_receipt": {
@@ -2150,6 +2171,16 @@
         "volatile_market_fields_only": {
           "Investment": 51
         }
+      },
+      "phase3": {
+        "status": "partially_published_d1_deferred",
+        "content_pr": 801,
+        "pages": 49264668631,
+        "worker_version": "884066af-fba6-4d1f-97a8-9926d1571c0b",
+        "web_verified": true,
+        "native_replay_forbidden": true,
+        "publication_receipt": "ops/weekly-update/runs/2026-12-14-historical-catalogue.json",
+        "direct_d1_status": "Specific later user deferral; combined scope not authorised."
       }
     },
     {
@@ -2173,7 +2204,7 @@
       "cells": 116,
       "private_cells": 27,
       "public_plan_sha256": "82e7d529cd8f29ba9cb546cbc252113a7d2b2be73ce4c6abff7ab624ebeba2f6",
-      "next": "Publish the actual written master, preserve concurrent provider/home/hospital changes, complete CI/Pages and the existing serial dependency scopes, then independently verify public pages and API/MCP. Never repeat or rebase this written plan.",
+      "next": "Await explicit later release of the concrete combined D1 lot. Source, static Primus identity, CI/Pages, quota and queue must be refreshed before one apply. Software and Scope already complete; never repeat native writes or completed imports.",
       "private_payload": {
         "sha256": "1ab6c85d7ac5579157b248c85ba0c08827aec5c9f5f12371e71767b8f5802e3e",
         "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure."
@@ -2224,6 +2255,20 @@
         "volatile_market_fields_only": {
           "Investment": 93
         }
+      },
+      "phase3": {
+        "status": "partially_published_d1_deferred",
+        "content_pr": 801,
+        "pages": 49264668631,
+        "worker_version": "884066af-fba6-4d1f-97a8-9926d1571c0b",
+        "web_verified": true,
+        "native_replay_forbidden": true,
+        "publication_receipt": "ops/weekly-update/runs/2026-12-14-historical-catalogue.json",
+        "direct_d1_status": "Specific later user deferral; combined scope not authorised.",
+        "software_apply": 49272993465,
+        "software_postdry": 49273519187,
+        "scope_apply": 49275121158,
+        "scope_postdry": 49275390707
       }
     },
     {
