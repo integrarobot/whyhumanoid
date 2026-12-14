@@ -3769,13 +3769,18 @@
       (cases.length ? `<ul class="pl-cases">${cases.map((c) => `<li class="panel"><h3><a href="#planner/${esc(c.id)}">${esc(c.name)}</a></h3>${c.client ? `<p class="lbl">Client: ${esc(c.client)}${c.planning_organisation ? ` · Led by ${esc(c.planning_organisation)}` : ''}</p>` : ''}${c.objective ? `<p>${esc(c.objective)}</p>` : ''}<p class="pl-meta"><span class="state">${esc(PL_PHASE[c.phase] || c.phase)}</span> <span class="lbl">${esc(pl[c.planner] || c.planner)}${c.archived ? ' · archived' : ''}</span></p>` +
         `<p class="pl-figs">${c.planner === 'active' ? `<span>${c.overview.actions.open} open actions</span><span class="${c.overview.actions.overdue ? 'bad' : ''}">${c.overview.actions.overdue} overdue</span><span class="${c.overview.actions.blocked ? 'warn' : ''}">${c.overview.actions.blocked} blocked</span><span>${c.overview.next_milestone ? `Next milestone: ${esc(c.overview.next_milestone.title)}, ${esc(plFmtDate(c.overview.next_milestone.due_on))}` : 'No upcoming milestone'}</span>` : ''}<span>${c.overview.open_questions} open questions</span><span>${c.overview.requirement_unknowns} requirements with unknowns</span></p>` +
         (c.recent_changes.length ? `<p class="lbl">Last change ${when(c.recent_changes[0].at)}: ${esc(c.recent_changes[0].summary)}</p>` : '') + '</li>').join('')}</ul>` : '<p class="db-empty">No cases yet. Create one above: a name is enough to start.</p>');
+    if(plHasIntegratorTransfer()) {
+      const note=document.createElement('p');note.className='notice';note.textContent='An integrator comparison is ready in this browser session. Choose or create a case, then review it in Options. Saving still requires your confirmation and the existing Planner access.';
+      $('pl-new').before(note);
+      for(const a of document.querySelectorAll('.pl-cases a[href^="#planner/"]'))a.setAttribute('href',a.getAttribute('href')+'/options');
+    }
     $('pl-new').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = e.target;
       f.querySelector('button').disabled = true;
       const c = await api('/v1/planner/cases', { method: 'POST', body: { name: f.elements.name.value, objective: f.elements.objective.value, ...(clientProjects ? {context: { ...(f.elements.client.value.trim()?{company_name:f.elements.client.value.trim()}:{}), planning_role:f.elements.planning_role.value, ...(f.elements.planning_organisation.value.trim()?{planning_organisation:f.elements.planning_organisation.value.trim()}:{}) }} : {}) } });
       f.querySelector('button').disabled = false;
-      if (c.status === 201) { location.hash = `#planner/${c.data.case.id}/context`; return; }
+      if (c.status === 201) { location.hash = `#planner/${c.data.case.id}/${plHasIntegratorTransfer()?'options':'context'}`; return; }
       notice(c.data.error === 'case_limit_reached' ? 'You have the maximum number of open cases. Archive one to create another.' : 'The case could not be created. Check the name and try again.', true);
     });
   }
@@ -3797,7 +3802,7 @@
     else if (tab === 'requirements') body = `${plAddForm('requirement', 'New requirement', '<label><span class="lbl">Level</span><select name="level"><option value="mandatory">Mandatory</option><option value="preferred">Preferred</option></select></label>')}${plRecordList('requirement', (i) => [i.data.level, i.data.fit && i.data.fit !== 'compatible' ? human(i.data.fit) : '', i.data.unknowns ? 'unknowns recorded' : ''].filter(Boolean).map(human).join(' · '))}`;
     else if (tab === 'diagnostic') body = await plDiagnosticHtml();
     else if (tab === 'plan') body = plPlanHtml();
-    else if (tab === 'options') body = `${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
+    else if (tab === 'options') body = `<h3>Integrator selection</h3><p>Prepare a source-linked proposal for this case. Review and confirm before saving candidate options. <a href="/integrators/#integrator-selection">Start from the public directory</a>.</p><div id="pl-integrator-selection"></div>${plAgenteComparison()}<h3>Options</h3>${plAddForm('option', 'New option')}${plRecordList('option', (i) => [i.data.approach ? human(i.data.approach) : '', i.data.provider || '', i.data.quote_amount !== undefined ? `${i.data.quote_amount} ${i.data.quote_currency || ''} (${human(i.data.quote_basis || 'basis not stated')})` : 'no cost value'].filter(Boolean).map(esc).join(' · '))}<h3>Assumptions</h3>${plAddForm('assumption', 'New assumption')}${plRecordList('assumption', (i) => esc([i.data.value, i.data.unit].filter(Boolean).join(' ')) + (i.data.basis ? ' · ' + esc(human(i.data.basis)) : ''))}<h3>Economic scenarios</h3><p class="rel-note">Results are scenarios based on your inputs, not measured ROI. A supplier charge is not the whole cost to your company.</p>${plAddForm('scenario', 'New scenario')}${plRecordList('scenario', (i) => (i.economics_results?.errors ? 'inputs incomplete' : `${(i.economics_results?.results || []).length} scenarios`))}`;
     else if (tab === 'suppliers') body = pcHtml();
     else if (tab === 'pilot') body = plPilotHtml();
     else if (tab === 'history') body = plHistoryHtml();
@@ -3825,6 +3830,7 @@
       if((await plLoad(id,g)).applied){delete $('db-panel').dataset.where;await plRenderTab();}
     });
     plWireTab(tab);
+    if(tab==='options'&&open)plIntegratorSelection(id);
     wireFieldPanel();
     if(tab === 'context' && PL.model.agent_intake_enabled && PL.view.planner.active) plMediaMount(id);
     if (tab === 'evidence' && open) pvMount(id);
@@ -3860,6 +3866,20 @@
     for (const [k, v] of t.values) { const el = find(k); if (!el) continue; if (typeof v === 'boolean') el.checked = v; else el.value = v; }
     const f = t.focus && find(t.focus);
     if (f) { f.focus({ preventScroll: true }); if (t.caret) try { f.setSelectionRange(t.caret[0], t.caret[1]); } catch { /* not a text field */ } }
+  }
+  function plHasIntegratorTransfer(){try{return !!sessionStorage.getItem('wh.integrator-selection.transfer.v1');}catch{return false;}}
+  async function plIntegratorSelection(id){
+    const root=document.getElementById('pl-integrator-selection'),guard=plGuard(id);
+    if(!root)return;
+    root.textContent='Loading the supervised selector…';
+    try{
+      const {mountSelection}=await import('/assets/integrator-selection-ui.js?v=0.1.0');
+      if(!root.isConnected||!plActive(id))return;
+      await mountSelection(root,{planner:{view:PL.view,model:PL.model,
+        saveDraft:body=>api(`/v1/planner/cases/${id}/intake/draft`,{method:'POST',body}),
+        onSaved:async()=>{if(!plActive(id))return;if((await plLoad(id,guard)).applied)await plRenderTab();},
+      }});
+    }catch{if(root.isConnected)root.textContent='The selector could not load. Use the public directory and existing options form.';}
   }
   function plLocked(tab) {
     const what = { evidence: 'private operation evidence and capacity scenarios', plan: 'actions and milestones in list, board and timeline views', options: 'options, quotes, assumptions and economic scenarios', pilot: 'the pilot definition, declared progress and decisions', export: 'print view, CSV and JSON exports, and read-only access for your agents' }[tab];

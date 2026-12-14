@@ -1,0 +1,233 @@
+{
+  "scope": "Fictional technical checks, not owner acceptance or verified real installation",
+  "partition": "first reserved technical run",
+  "fixture_version": "reserved-v1",
+  "fixture_sha256": "79705dfae79f794b739ab1e422aa7b0220a220235aa9f323040ee225c3b88a06",
+  "core_sha256": "7e54ba18b960882bbe7344f6724a9effc9e137d5f1ed3b1ea2d39bbded1f0ad8",
+  "rules_version": "0.1.0",
+  "critical_failures": 0,
+  "model_calls": 0,
+  "real_client_cases": 0,
+  "results": [
+    {
+      "id": "R01-zero",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "No evidence cannot justify a provider.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R02-one-spanish",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "An explicit palletising offer and stated Spanish service can support an enquiry, not approval.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R03-three",
+      "expected": 3,
+      "observed": 3,
+      "result": "pass",
+      "reason": "Three eligible fictional providers are shown alphabetically without scores.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R04-cap",
+      "expected": 3,
+      "observed": 3,
+      "result": "pass",
+      "reason": "The visible cap is disclosed, with no fourth recommendation.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R05-no-country-proof",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "Headquarters cannot establish service coverage.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R06-project-site-only",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A project location cannot establish local service coverage.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R07-broad-tag",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A broad packing family is insufficient for palletising.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R08-announcement",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "An announced project alone is not delivered task activity.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R09-simulation",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A simulation alone is not physical task activity.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R10-demonstration",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "A demo can be an enquiry lead only with its phase and unverified suitability visible.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R11-pilot",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "A pilot remains a pilot, with no production or response claim.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R12-deployment",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "Recorded deployment remains source-scoped; no performance or SLA is invented.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R13-platform",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A manufacturer label cannot establish exact-model scope.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R14-replaced",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A buyer-reported source replacement invalidates the affected candidate pending review.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R15-unavailable",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "An unavailable source is not quietly retained.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R16-contradiction",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "Contradictory original-page review blocks the affected conclusion.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R17-unknown-scope",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "Unknown load and environment remain explicit gaps, not fulfilled requirements.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R18-other-technology",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "A repeatable indoor station has a specialised route to investigate without forced humanoid names.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R19-unconfirmed",
+      "expected": 0,
+      "observed": 0,
+      "result": "pass",
+      "reason": "Unconfirmed humanoid scope cannot become a recommendation.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    },
+    {
+      "id": "R20-malformed-saved",
+      "expected": 1,
+      "observed": 1,
+      "result": "pass",
+      "reason": "Unsupported/corrupt saved metadata is unavailable, not trusted evidence.",
+      "severity_if_failed": "critical",
+      "attempts": 1,
+      "human_minutes": null,
+      "full_cost": null
+    }
+  ]
+}
