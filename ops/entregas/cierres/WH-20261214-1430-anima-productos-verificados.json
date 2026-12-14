@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261214-1430-anima-productos-verificados",
+  "tarea": "Investigar e incorporar productos verificables de los 23 proveedores de ANIMA",
+  "origen": "Encargo de Javier en este chat, 2026-12-14",
+  "fecha": "2026-12-14T14:30:35+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "28 fichas nuevas y tres ampliadas, con 276 especificaciones documentadas y cobertura de producto para 14 de las 23 empresas.",
+    "Catálogo con 156 componentes físicos; 23 perfiles de proveedor y 35 enlaces a fichas.",
+    "Se conservan los 125 productos ajenos al lote, TACTO, la clasificación y las relaciones con robots.",
+    "Nueve perfiles mantienen lagunas concretas; se distinguen configuraciones, estados de desarrollo y procedencia de las fuentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Catálogo de componentes",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Proveedores y enlaces a productos",
+      "url": "https://whyhumanoid.com/components/suppliers/"
+    },
+    {
+      "etiqueta": "Publicación revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/833"
+    }
+  ],
+  "despliegue": [
+    "PR 833 fusionado en 17f45919342f2f8e57b033b8a245531f2d80402a; CI 49291975848 y Pages 49295943357 correctos.",
+    "Una importación real acotada a 31 IDs: flujo 49296744772, imp_QBJ7C7IA983O8Nj7, instantánea 2026-12-14T13:26:03.000Z.",
+    "28 altas, tres cambios, cero bajas y 125 registros sin cambios; margen de cuota comprobado antes de aplicar.",
+    "Worker compatible verificado en pruebas y producción, conservando configuración y vínculos existentes."
+  ],
+  "verificaciones": [
+    "Maestro: 1.325 celdas y 369 vecinas comprobadas, sin diferencias ni cambios inesperados.",
+    "36 archivos públicos coinciden con la versión revisada; 1.305 comprobaciones de navegador correctas en cuatro anchuras, con y sin JavaScript.",
+    "445 comprobaciones HTTP correctas; los 156 registros y todos sus campos públicos coinciden con el catálogo y el MCP.",
+    "26 pruebas de componentes, 14 de fechas, pruebas de proveedores y controles de datos públicos y CSP correctos."
+  ],
+  "pendientes": [
+    "Para ampliar los nueve perfiles restantes hacen falta referencias y documentación de producto adicionales. La exportación binaria posterior falló; la verificación se completó mediante relectura nativa, lectura independiente del flujo y comparación íntegra de API/MCP."
+  ],
+  "siguiente_accion": "Conservar las lagunas documentadas y actualizar únicamente cuando aparezcan fuentes verificables; no repetir la importación de este lote."
+}

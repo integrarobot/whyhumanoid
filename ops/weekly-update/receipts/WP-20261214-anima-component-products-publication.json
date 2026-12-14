@@ -1,0 +1,147 @@
+{
+  "plan_id": "WP-20261214-anima-component-products",
+  "verified_at": "2026-12-14T13:30:35.704896+00:00",
+  "status": "published",
+  "public_plan_sha256": "99615f189bd0bc73af755ae3b33071c06b0d6cdb8e9d85db495bb900caabb7ec",
+  "private_payload_sha256": "4a87e49092cfe2ecf5da65c804866d525a7bd36698b98eaf0c97da719ce76ffd",
+  "new_ids": [
+    "CMP-ACT-011",
+    "CMP-ACT-012",
+    "CMP-ACT-013",
+    "CMP-ACT-014",
+    "CMP-ACT-015",
+    "CMP-ACT-016",
+    "CMP-ACT-017",
+    "CMP-ACT-018",
+    "CMP-FTS-004",
+    "CMP-FTS-005",
+    "CMP-FTS-006",
+    "CMP-ENC-003",
+    "CMP-ENC-004",
+    "CMP-DRV-006",
+    "CMP-DRV-007",
+    "CMP-CON-001",
+    "CMP-CON-002",
+    "CMP-GRP-008",
+    "CMP-GRP-009",
+    "CMP-GRP-010",
+    "CMP-GRP-011",
+    "CMP-STR-001",
+    "CMP-TMP-001",
+    "CMP-TAC-022",
+    "CMP-HTR-001",
+    "CMP-GWY-001",
+    "CMP-FLD-001",
+    "CMP-BRG-003"
+  ],
+  "enriched_ids": [
+    "CMP-ACT-008",
+    "CMP-ACT-010",
+    "CMP-DRV-005"
+  ],
+  "counts": {
+    "physical_products": 156,
+    "new_products": 28,
+    "enriched_products": 3,
+    "structured_specification_lines": 276,
+    "supplier_profiles": 23,
+    "supplier_product_links": 35,
+    "suppliers_with_product_coverage": 14,
+    "explicit_research_gaps": 9,
+    "related_software": 1
+  },
+  "native_write_readback": {
+    "cells_checked": 1325,
+    "differences": 0,
+    "neighbour_cells_checked": 369,
+    "unexpected_changes": 0,
+    "requests": 75,
+    "field_mask": "userEnteredValue"
+  },
+  "independent_source_validation": {
+    "method": "Fresh service-account native workbook read by the established import workflow; scoped dry run and one scoped production application; every public field compared with the site and MCP by Component ID. The API and site retain their own pre-existing order.",
+    "binary_export_limitation": "Post-write binary export and streaming download were unavailable. Actual native CellData was used, never a simulation.",
+    "dry_run": 49291195178,
+    "production_workflow_run": 49296744772,
+    "import_run_id": "imp_QBJ7C7IA983O8Nj7",
+    "snapshot": "2026-12-14T13:26:03.000Z",
+    "scope": [
+      "hardware",
+      "component-classification",
+      "component-robot-relations"
+    ],
+    "changes": {
+      "hardware": {
+        "added": 28,
+        "changed": 3,
+        "removed": 0,
+        "unchanged": 125
+      },
+      "component-classification": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 5
+      },
+      "component-robot-relations": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0,
+        "unchanged": 3
+      }
+    },
+    "estimated_rows_written": 507,
+    "public_field_values_compared": 6708,
+    "canonical_public_rows_sha256": "a696ec2a80a1a62636be9f69229177f60b5eddc09643e59b1e7155ec010c23df"
+  },
+  "publication": {
+    "support_pr": 823,
+    "pr": 833,
+    "accepted_head": "2f5c80fed270f7387e766a6cfddde3c2c45e4c5f",
+    "commit": "17f45919342f2f8e57b033b8a245531f2d80402a",
+    "ci_run": 49291975848,
+    "ci_conclusion": "success",
+    "pages_run": 49295943357,
+    "pages_conclusion": "success",
+    "actual_merged_source_build_and_public_guard": "passed"
+  },
+  "worker": {
+    "reviewed_source": "54310450c9356e514c73dc42fc288f3d51d08512",
+    "test_version": "bde8abe5-c06f-4608-b30c-68b7f0027d16",
+    "production_version": "ad0f20c8-832c-448c-8115-acc43e6fe27b",
+    "checks_each": 9,
+    "runtime_assets_settings_and_existing_bindings_preserved": true,
+    "runtime_source_equivalent_to_published_commit": true
+  },
+  "verification": {
+    "public_files": 36,
+    "html_comparison": "Every byte after removing only the four observed extra metadata tags agent:instructions, agent:endpoint, agent:method and agent:documentation; JSON compared byte for byte without normalisation.",
+    "browser_assertions": 1305,
+    "browser_widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "javascript_modes": [
+      false,
+      true
+    ],
+    "http_assertions": 445,
+    "mcp_records_compared": 156,
+    "new_component_search": "passed",
+    "unselected_api_records_identical": 125,
+    "api_original_order_preserved": true,
+    "public_original_order_preserved": true,
+    "related_software_classification_and_robot_relations_unchanged": true,
+    "public_preservation_baseline": "ac509405bb9cb6634a1bb0a7021ca77066f64f6b",
+    "public_unselected_rows_identical": 125,
+    "public_related_tables_byte_identical": true
+  },
+  "scope_limits": [
+    "Manufacturer or research source claims are not independent performance tests.",
+    "Maflow figures retain distributor-catalogue provenance and unknown current availability.",
+    "Nine supplier profiles lack a sufficiently specified product reference in the reviewed sources.",
+    "No humanoid installation, compatibility, stock, price or certification is inferred."
+  ]
+}
