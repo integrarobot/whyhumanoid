@@ -10,6 +10,8 @@ Open `humanoid-workcell.blend` in Blender 5.2.5 LTS or a compatible later versio
 
 The baseline Blender scene and browser use the same motion samples from `workcell-core.mjs`. Blender interpolates the 12 Hz samples linearly. Browser motion evaluates the same analytic paths at display time. Coordinates are metres, Z up; the GLB deliberately preserves this convention.
 
+The web GLB references `brand.png` alongside it, so the existing site security policy can load the original logo from the same origin. Keep both files together. The Blender scene packs its image and fonts independently.
+
 ## Rebuild a changed layout
 
 Use the browser's **Export layout & motion** button. Its JSON already contains the samples needed by the Blender builder:

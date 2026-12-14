@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
 import { DEFAULTS, DURATION, layout, pose, solveArm, assess, parameters, exportPlan, norm, sub } from '../simulators/assets/workcell/workcell-core.mjs';
 const near=(a,b,tol=1e-8)=>assert.ok(norm(sub(a,b))<tol,`${a} differs from ${b}`);
 test('baseline reaches every sampled wrist target and fixture footprints fit',()=>{
@@ -42,4 +43,12 @@ test('export states the scope and records samples derived from current settings'
   assert.equal(out.schema,'whyhumanoid.workcell-plan');assert.equal(out.samples.length,553);
   assert.equal(out.settings.tableHeight,.88);assert.match(out.timeBasis,/illustrative/);
   assert.match(out.assessment.scope,/No joint limits/);near(out.samples.at(-1).connectors[0].point,layout(p).output[0]);
+});
+test('GLB textures use existing same-origin files compatible with the production CSP',()=>{
+  const asset=new URL('../simulators/assets/workcell/humanoid-workcell.glb',import.meta.url),b=readFileSync(asset);
+  assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
+  const g=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));
+  assert.ok(g.images.length>0);
+  for(const image of g.images){assert.equal(image.bufferView,undefined);assert.equal(image.uri,'brand.png');assert.ok(existsSync(new URL(image.uri,asset)));}
+  const image=readFileSync(new URL('brand.png',asset));assert.equal(image.subarray(1,4).toString('ascii'),'PNG');
 });
