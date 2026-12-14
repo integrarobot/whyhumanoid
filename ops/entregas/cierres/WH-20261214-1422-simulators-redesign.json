@@ -1,0 +1,55 @@
+{
+  "id": "WH-20261214-1422-simulators-redesign",
+  "tarea": "Rediseñar Simulators con nuestro laboratorio primero y permitir probar los demás simuladores con funcionamiento comprobado.",
+  "origen": "Javier, petición directa del 2026-12-14 en el chat del proyecto.",
+  "fecha": "2026-12-14T14:22:24+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Asimov completo al principio de Simulators, seguido del catálogo de 21 simuladores con búsqueda, filtros, requisitos y una acción de acceso por ficha.",
+    "Seis laboratorios de catálogo que calculan en el navegador, tres experiencias grabadas y doce vías oficiales externas, con etiquetas que distinguen sus modos de ejecución.",
+    "Carga diferida de los laboratorios secundarios, compatibilidad de enlaces con ancla y por robot/tarea, y acciones antiguas desactivadas hasta cargar sus módulos.",
+    "Publicación y verificación del rediseño, conservando el planificador G1 y las publicaciones concurrentes; sin cambios propios de maestro, precios o contratos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators público",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "PR del rediseño",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/830"
+    },
+    {
+      "etiqueta": "CI correcta del candidato",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49291390154"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49294696149"
+    },
+    {
+      "etiqueta": "Revisión publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/ac509405bb9cb6634a1bb0a7021ca77066f64f6b"
+    }
+  ],
+  "despliegue": [
+    "PR830 fusionado en ac509405bb9cb6634a1bb0a7021ca77066f64f6b tras CI completa correcta sobre 4a303f8668e19e43d0b243711031260b1dd73865.",
+    "Pages49294696149 correcto; lectura anónima del HTML y de los recursos versionados que carga la página.",
+    "74 controles públicos del catálogo y los laboratorios, más 47 del laboratorio físico, correctos y sin errores JavaScript."
+  ],
+  "verificaciones": [
+    "74 controles locales y 74 públicos: dos políticas Asimov, cinemática UAIbot, dinámica BamBot y Reachy, inferencia RWM-U Lite, reproducciones Newton/Genesis/Gazebo, filtros, descargas y enlaces.",
+    "47 controles locales y 47 públicos del laboratorio físico: tareas MuJoCo/Bullet, estados medidos, límites de par, controles, exportación, modelos fuente y errores de disponibilidad.",
+    "23 pruebas de contrato/unidad/CSP correctas; guardia CSP local con 3.879 HTML y cero problemas.",
+    "33 archivos públicos del rediseño coinciden con el candidato; en HTML se excluyen exclusivamente cuatro metadatos exactos de búsqueda añadidos por Cloudflare. CSS y JavaScript se cotejan por las URL versionadas del HTML.",
+    "Logo original, cuatro anchuras de 320/390/768/1440 px, funcionamiento sin JavaScript y error WebGL comprobados; capturas públicas inspeccionadas.",
+    "21 páginas oficiales de acceso responden 200. Ese recibo no acredita inicio de sesión, instalación, licencia ni ejecución de los entornos externos."
+  ],
+  "pendientes": [
+    "La petición de ejecutar todos los motores dentro de Why Humanoid? no está completada: Newton, Genesis y Gazebo siguen siendo grabaciones; doce herramientas conservan acceso/configuración en el entorno oficial.",
+    "Falta conectar y verificar los runtimes nativos o de proveedor correspondientes y sus condiciones de hardware, alojamiento, cuenta y derechos. No se han contratado GPU, alojamiento ni licencias nuevas."
+  ],
+  "siguiente_accion": "Concretar el entorno y los derechos que faltan para cada motor antes de integrar y anunciar nuevas ejecuciones; conservar las etiquetas actuales hasta verificar cada runtime."
+}
