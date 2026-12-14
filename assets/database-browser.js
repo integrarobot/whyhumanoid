@@ -40,7 +40,7 @@
   var hd = document.getElementById('h-dates'), ci = (DATA.cols || []).indexOf('Sources / checked');
   if (hd && ci >= 0) {
     var ds = DATA.models.map(function (m) { var v = String(m.f[ci] || '').match(/^(\d{4}-\d{2}-\d{2})/); return v && v[1]; }).filter(Boolean).sort();
-    hd.textContent = (ds.length ? 'Records reviewed ' + day(ds[0]) + (ds[ds.length - 1] !== ds[0] ? ' to ' + day(ds[ds.length - 1]) : '') + ' · ' : '') + 'exported ' + exported + ' (not a new check)';
+    hd.textContent = (ds.length ? 'Records reviewed ' + day(ds[0]) + (ds[ds.length - 1] !== ds[0] ? ' to ' + day(ds[ds.length - 1]) : '') + ' · ' : '') + 'exported ' + day(DATA.snapshot) + ' (not a new check)';
   }
 
   // Traceability: which fields hold sources, fact dates and review dates in each tab.
@@ -52,6 +52,7 @@
     'data-space': { src: ['source_url'] }
   };
   function trace(id, r) {
+    var exported = day(byId[id].snapshot || DB.snapshot);
     var t = TRACE[id] || { src: byId[id].fields.filter(function (f) { return /(^|_)url$/.test(f); }) };
     var srcs = (t.src || []).filter(function (f) { return r[f]; }).map(function (f) {
       return (String(r[f]).match(/https?:\/\/[^\s|,;]+/g) || []).map(function (u) { return link(u, t.title && r[t.title] ? r[t.title] + (t.by && r[t.by] ? ' · ' + r[t.by] : '') : u); }).join(' ');
