@@ -1,0 +1,14 @@
+{
+  "plan_id": "WP-20261214-xpeng-iron-auto-guangzhou",
+  "status": "written_pending_publication",
+  "new_cases": 1,
+  "new_evidence_records": 2,
+  "cells_written": 94,
+  "all_prior_records_preserved": 326,
+  "readback_differences": 0,
+  "unknowns": "Exact hardware/software build, per-unit shifts, autonomy, teleoperation, supervision, interventions, effective hours, productivity, costs and ROI.",
+  "classification": "E2/testing; manufacturer-reported temporary exhibition trial",
+  "first_assignment_scope": "This event campaign; do not reinterpret historical IRON family use.",
+  "native_table_preserved": true,
+  "native_render_checked": true
+}

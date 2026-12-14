@@ -2187,7 +2187,7 @@
       "editions": [
         "source:2026-12-09:xpeng-iron-auto-guangzhou-completion"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 2,
       "cells": 94,
       "private_cells": 94,
@@ -2195,6 +2195,15 @@
         "delivery": "Private local payload retained with native writer receipt",
         "cells": 94,
         "sha256": "5d18f23d38e351222e778afa96952b36b5fad8932109650b627e9ae2c47c4cac"
+      },
+      "write_receipt": "Native writer added two evidence records for one temporary event trial after successful plan CI. All 94 planned values match; all 326 prior records and 282 sampled native cells with metadata are preserved. Native table options, colours and columns unchanged; its range was extended to include the new rows. Both rows were inspected in the native Sheet at normal zoom. Classification is E2/testing with vendor attribution and manufacturer-owned operation; exact build, autonomy, interventions, uptime and economics remain unknown.",
+      "independent_readback": {
+        "cells_checked": 94,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "prior_records_preserved": 326,
+        "native_neighbour_cells_and_metadata_preserved": 282,
+        "complete_workbook_readback": "passed"
       }
     },
     {
