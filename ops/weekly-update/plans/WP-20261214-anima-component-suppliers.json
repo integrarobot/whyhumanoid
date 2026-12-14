@@ -252,8 +252,8 @@
       "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
       "outcome": "planned",
       "entity": {
-        "exists": false,
-        "where": "No supplier profile in the current Components catalogue"
+        "exists": true,
+        "where": "Existing company profile /companies/novanta/; no supplier profile in the current Components directory."
       },
       "ops": [
         "op-015"
@@ -332,8 +332,8 @@
       "new_information": "Documented supplier offering with primary-source provenance; a supplier profile separate from physical product records.",
       "outcome": "planned",
       "entity": {
-        "exists": false,
-        "where": "No supplier profile in the current Components catalogue"
+        "exists": true,
+        "where": "Existing company profile /companies/smc/; no supplier profile in the current Components directory."
       },
       "ops": [
         "op-020"
