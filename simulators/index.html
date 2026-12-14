@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulators: run and compare robot physics · Why Humanoid?</title>
-<meta name="description" content="Run articulated robot physics in MuJoCo and Bullet, test G1 object handling, inspect source robot dynamics and compare simulator requirements.">
+<meta name="description" content="Run published Asimov locomotion policies, test articulated robot physics and G1 object handling, inspect source models and compare simulator requirements.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/">
 <meta property="og:title" content="Simulators: run and compare robot physics · Why Humanoid?">
-<meta property="og:description" content="Run articulated robot physics in MuJoCo and Bullet, test G1 object handling, inspect source robot dynamics and compare simulator requirements.">
+<meta property="og:description" content="Run published Asimov locomotion policies, test articulated robot physics and G1 object handling, inspect source models and compare simulator requirements.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=2e8510b41e">
-<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=be930324bb">
+<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=aa11633b7a"><link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=be930324bb">
 <script type="module" src="/simulators/assets/physical-lab.js?v=88bb40563f"></script>
 <link rel="stylesheet" href="/simulators/assets/task-lab.css?v=d49eba4138">
 <script type="module" src="/simulators/assets/task-lab.js?v=cc54b677b6"></script>
@@ -48,11 +48,12 @@
       <div>
         <p class="eyebrow kicker">Simulators <span class="badge">Free</span></p>
         <h1>Robotics simulation lab</h1>
-        <p>Run robot dynamics in MuJoCo or Bullet. Test object handling with the G1 research controller, inspect other source models and compare simulator requirements.</p>
+        <p>Run published Asimov locomotion policies, test robot dynamics in MuJoCo or Bullet, explore G1 object handling and compare simulator requirements.</p>
       </div>
-      <aside class="hero-note"><strong>Two tasks, measured outcomes</strong><p>Pull a wheeled suitcase or pick an object off the floor. Mass, inertia, motor limits and contacts affect the result. Compatible controllers and physical source data determine which combinations can run.</p></aside>
+      <aside class="hero-note"><strong>Source robots, measured response</strong><p>Explore learned walking, apply a push or test object handling. The physical model, compatible controller and experiment conditions determine what can run and what the result means.</p></aside>
     </header>
-    <section class="method" id="workcell-planning"><p class="kicker">Geometric layout planning · Blender scene</p><h2>A humanoid at the workbench</h2><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></section>
+    <section id="robot-labs" class="method"><p class="eyebrow">Models, controllers and measured response</p><h2>Open robot experiments</h2><p>Explore a complete robot experiment, from its published physical model to the controller that moves it. Each lab identifies what runs here and what remains a source resource.</p><article class="robot-lab-card"><p class="mode">Menlo Research · MuJoCo · fresh computation in your browser</p><h3><a href="/simulators/labs/asimov-1/">Asimov 1 locomotion</a></h3><p>Run two published locomotion policies on the versioned Asimov body model. Change velocity commands, apply a measured push and export the physical response.</p><p class="meta">23 controlled body joints and a fixed neck; a research fixture, distinct from the current 25-powered-joint hardware description.</p><p><a href="/simulators/labs/asimov-1/">Open the locomotion lab</a> · <a href="/simulators/labs/asimov-1/#source-guide">Explore the open stack</a></p></article></section>
+<section class="method" id="workcell-planning"><p class="kicker">Geometric layout planning · Blender scene</p><h2>A humanoid at the workbench</h2><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></section>
 
 <section class="experiment physical-lab simulator-workbench" id="task-lab" data-physical-lab aria-labelledby="physical-title">
   <header class="experiment-header"><div><p class="eyebrow">Articulated bodies · motor control · physical contact</p><h2 id="physical-title">Physical robot laboratory</h2></div><p class="status" data-phy-status role="status">Preparing the physical model…</p></header>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run two published Asimov 1 locomotion policies on a versioned source robot in MuJoCo. Change commands, apply a push and export measured states.">
+  <title>Asimov 1 locomotion lab · Why Humanoid?</title>
+  <link rel="stylesheet" href="/simulators/assets/locomotion-lab.css">
+  <script type="module" src="/simulators/assets/locomotion-lab.js"></script>
+</head>
+<body><main>
+<article class="locomotion-intro">
+  <p class="kicker">Open robot experiments · Menlo Research</p>
+  <h1>Make Asimov walk</h1>
+  <p class="lede">A published neural policy sends joint targets to a source robot model. MuJoCo computes its balance, movement and contacts. Change the command and measure the response.</p>
+  <p>Runs locally in your browser. Loading the robot downloads about 45 MB. No account or GPU is required.</p>
+  <p><a href="#source-guide">Explore the open stack</a> · <a href="#experiment-method">Understand this experiment</a> · <a href="/simulators/#robot-labs">Other simulation labs</a></p>
+</article>
+<section class="locomotion-lab" data-locomotion-lab data-state="idle" aria-label="Asimov locomotion experiment">
+  <div class="locomotion-scene">
+    <div data-loco-viewport class="locomotion-viewport" role="img" aria-label="Versioned Asimov 1 model in a physics simulation"><p>Load the source model to begin.</p></div>
+    <div class="locomotion-actions" role="group" aria-label="Camera"><button type="button" data-camera="3d">3D</button><button type="button" data-camera="side">Side</button><button type="button" data-camera="top">Top</button></div>
+    <p class="meta">Source geometry · metres · Z up · free base</p>
+    <dl class="locomotion-metrics">
+      <div><dt>Simulated time</dt><dd data-loco-time>0.00 s</dd></div>
+      <div><dt>Pelvis height</dt><dd data-loco-height>—</dd></div>
+      <div><dt>Base tilt</dt><dd data-loco-tilt>—</dd></div>
+      <div><dt>Forward speed, body frame</dt><dd data-loco-speed>—</dd></div>
+      <div><dt>Horizontal displacement</dt><dd data-loco-travel>—</dd></div>
+      <div><dt>Peak motor torque</dt><dd data-loco-torque>—</dd></div>
+      <div><dt>Contact points</dt><dd data-loco-contacts>—</dd></div>
+      <div><dt>Source mass</dt><dd data-loco-mass>—</dd></div>
+    </dl>
+    <figure class="locomotion-trace"><canvas data-loco-chart width="700" height="160" role="img" aria-label="Measured forward speed over the most recent ten simulated seconds"></canvas><figcaption>Forward speed · latest 10 simulated seconds · centre line 0 m/s, vertical range −1 to +1 m/s</figcaption></figure>
+  </div>
+  <div class="locomotion-controls">
+    <h2>One experiment, two controllers</h2>
+    <label>Published policy<select data-loco-policy><option value="whole-body">September 24 · 23 body actions</option><option value="legs-only">October 17 · 12 leg actions</option></select></label>
+    <p data-loco-interface class="meta">78 → 23 or 45 → 12 · both at 50 Hz</p>
+    <label>Contact sliding friction <output data-loco-friction-value>0.60</output><input data-loco-friction type="range" min="0.05" max="1.5" step="0.05" value="0.6"></label>
+    <button type="button" data-loco-load class="primary">Load Asimov and policy</button>
+    <p data-loco-status role="status">Ready to load. Physics and downloads start when you choose.</p>
+    <h3>Velocity command</h3>
+    <label>Forward <output data-loco-vx-value>0.00</output> m/s<input data-loco-vx type="range" min="-0.8" max="0.8" step="0.05" value="0" data-needs-model disabled></label>
+    <label>Sideways <output data-loco-vy-value>0.00</output> m/s<input data-loco-vy type="range" min="-0.4" max="0.4" step="0.05" value="0" data-needs-model disabled></label>
+    <label>Turn <output data-loco-wz-value>0.00</output> rad/s<input data-loco-wz type="range" min="-1" max="1" step="0.05" value="0" data-needs-model disabled></label>
+    <div class="locomotion-actions" role="group" aria-label="Command presets"><button type="button" data-command="0,0,0" data-needs-model disabled>Stand</button><button type="button" data-command="0.3,0,0" data-needs-model disabled>Walk</button><button type="button" data-command="0,0.2,0" data-needs-model disabled>Lateral command</button><button type="button" data-command="0.15,0,0.4" data-needs-model disabled>Turn command</button></div>
+    <h3>Apply a push</h3>
+    <label>Force <output data-loco-force-value>70</output> N<input data-loco-force type="range" min="0" max="250" step="10" value="70"></label>
+    <label>World direction<select data-loco-axis><option value="1">+Y · sideways at the initial heading</option><option value="0">+X · forward at the initial heading</option></select></label>
+    <button type="button" data-loco-push data-needs-model disabled>Push for 150 ms</button>
+    <div class="locomotion-actions"><button type="button" data-loco-run data-needs-model disabled aria-pressed="false" class="primary">Run policy</button><button type="button" data-loco-step data-needs-model disabled>Step 20 ms</button><button type="button" data-loco-reset data-needs-model disabled>Reset</button><button type="button" data-loco-export data-needs-model disabled>Export experiment</button></div>
+    <p class="meta">Each run lasts up to 60 simulated seconds and pauses on a fall. A command is a target, not a guaranteed speed.</p>
+    <noscript><p>JavaScript and WebGL are needed to run the experiment. The source guide and downloads below remain available.</p></noscript>
+  </div>
+</section>
+<section class="locomotion-method" id="experiment-method">
+  <h2>What runs here</h2>
+  <p>The versioned research model has 23 controlled body joints and a fixed neck. Asimov’s current hardware documentation describes 25 powered joints. The September policy controls all 23 body joints; the October policy controls the 12 leg joints while a separate PD controller holds the other 11 at their default pose.</p>
+  <p>This pinned model sums to 32.225 kg, compared with the manufacturer’s nominal 35 kg hardware specification. Local baseline runs keep both policies standing and moving forward; a lateral command of 0.2 m/s did not produce the requested sideways travel. Use the measured response, including unsuccessful commands, to assess each experiment.</p>
+  <p>The original model supplies the geometry, masses, inertias and contact shapes. The policy’s saved training settings supply joint order, gains, torque caps, armatures, action scales and ankle-roll target clipping. The network runs at 50 Hz; physics advances every 5 ms. Only initialisation sets the base pose. All subsequent motion comes from forces and motor torques.</p>
+  <p>This experiment uses a fixed 10 ms actuator delay, noiseless instantaneous observations and an editable sliding-friction coefficient. It does not reproduce the training randomisation or the official benchmark protocol. The older checkpoints do not record a checked training-model revision; this fixture follows the version pinned by the official viewer.</p>
+  <p>A fall means pelvis height below 0.28 m or base tilt above 70°. These are local experiment thresholds. The export contains the engine version, exact model and policy revisions, file hashes, settings, timed commands and pushes, joint states, motor torques and the measured stopping condition. These runs do not establish hardware performance, payload or safe operation.</p>
+</section>
+<section class="locomotion-method" id="source-guide">
+  <h2>Explore the open Asimov stack</h2>
+  <p>Sources reviewed 14 December 2026. A robot description, a trained controller and a running simulation are separate resources.</p>
+  <div class="locomotion-table"><table><thead><tr><th>Resource</th><th>What is available</th><th>How to use it</th></tr></thead><tbody>
+    <tr><th><a href="https://github.com/asimovinc/asimov-1">Robot source</a></th><td data-label="Available resource">Mechanical and electrical CAD, fabrication inventory, simulation models and accessories.</td><td data-label="Use and limits">Inspect or build the design. CERN-OHL-S-2.0 covers hardware; repository software has a separate GPL-2.0 licence. The full procurement BOM is requested through a form.</td></tr>
+    <tr><th><a href="https://github.com/asimovinc/asimov-1/tree/main/sim-model">Current simulation models</a></th><td data-label="Available resource">25-joint URDF/MJCF with a floating base; a 27-body-joint variant with gripper joints and a fixed-base MJCF.</td><td data-label="Use and limits">Keep configurations separate. The 27-joint model and its torso-IMU policy require their own compatible runtime; they are not substituted into this lab.</td></tr>
+    <tr><th><a href="https://huggingface.co/Menlo/asimov1-locomotion-0818">August 18</a> · <a href="https://huggingface.co/Menlo/asimov1-locomotion-26-09-24">September 24</a> · <a href="https://huggingface.co/Menlo/asimov1-locomotion-26-10-05-upper-body">October 5</a> · <a href="https://huggingface.co/Menlo/asimov1-locomotion-26-10-17-upper-body-blind">October 17</a> · <a href="https://huggingface.co/Menlo/asimov1-locomotion-26-10-26-lower-body-27dof">October 26</a></th><td data-label="Available resource">Five official locomotion checkpoints with ONNX, TorchScript and saved training settings; BSD-3-Clause.</td><td data-label="Use and limits">Use the exact observation recipe and action processing for each policy. Two reviewed checkpoints run above; the others remain external resources.</td></tr>
+    <tr><th><a href="https://github.com/asimovinc/cyclotron">Cyclotron</a> · <a href="https://github.com/asimovinc/asimov-1-amp">Asimov-1 AMP</a></th><td data-label="Available resource">Isaac Lab training, PPO and adversarial motion priors; export and evaluation tools.</td><td data-label="Use and limits">Train on a compatible NVIDIA/Linux environment. Browser inference needs neither Isaac Sim nor a training GPU. BSD-3-Clause framework code.</td></tr>
+    <tr><th><a href="https://github.com/asimovinc/humanoid-policy-viewer">Humanoid Policy Viewer</a></th><td data-label="Available resource">MuJoCo/WASM, ONNX inference, commands, disturbances and a test harness.</td><td data-label="Use and limits">Official reference for policy viewing. Viewer code is BSD-3-Clause; robot assets keep their own licence.</td></tr>
+    <tr><th><a href="https://huggingface.co/datasets/Menlo/asimov-locomotion-bench">Locomotion benchmark</a></th><td data-label="Available resource">65 test definitions in seven groups: locomotion, standing pushes, walking pushes, sustained pushes, friction, distance and terrain.</td><td data-label="Use and limits">Run the complete pinned protocol and seeded repeats for a benchmark score. This interactive experiment does not produce an official score or a hardware result.</td></tr>
+    <tr><th><a href="https://huggingface.co/datasets/Menlo/asimov-1-simready-usd">SimReady USD</a></th><td data-label="Available resource">Packaged asset, validation and integrity metadata; package declared CC-BY-4.0, with its source-design terms retained separately.</td><td data-label="Use and limits">Open the complete package in Isaac Sim. A USD asset does not supply a balance or locomotion controller. NVIDIA runtime materials remain external.</td></tr>
+    <tr><th><a href="https://github.com/asimovinc/menlo-sdk">Python SDK</a> · <a href="https://docs.asimov.inc/sdk/quickstart">SDK guide</a></th><td data-label="Available resource">Python control, state, joint trajectories, media and connection modes. Apache-2.0 SDK code.</td><td data-label="Use and limits">Separate from the motor-level policy experiment above. Some overview pages still describe the SDK as in development; use the released code and current quickstart for its documented interface.</td></tr>
+  </tbody></table></div>
+  <p>Community experiments offer further candidates: <a href="https://huggingface.co/openhorizon-labs/asimov1-getup-safefall">OpenHorizon get-up and safe-fall</a> uses 375-value observations with history, while <a href="https://huggingface.co/dene33/asimov1-forward-jump">dene33’s forward-jump policy</a> uses a velocity command as a jump trigger. Their authors describe simulation results and explicitly report no physical-robot testing. These policies are external resources, not running modes of this lab.</p>
+  <p><a href="/simulators/assets/robot-labs/asimov-1/manifest.json">Versioned model and policy manifest</a> · <a href="/simulators/assets/robot-labs/asimov-1/HARDWARE-LICENSE.txt">Hardware licence</a> · <a href="/simulators/assets/robot-labs/asimov-1/POLICY-LICENSE.txt">Policy licence and attribution</a> · <a href="/simulators/mujoco/">MuJoCo profile</a> · <a href="/simulators/isaac-sim/">Isaac Sim profile</a></p>
+</section>
+</main></body></html>
