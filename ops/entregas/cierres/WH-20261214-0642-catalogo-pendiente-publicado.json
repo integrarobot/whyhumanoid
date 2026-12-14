@@ -1,0 +1,54 @@
+{
+  "id": "WH-20261214-0642-catalogo-pendiente-publicado",
+  "tarea": "Recuperar y verificar el lote pendiente de Runtime, Gambit, Instinct/Duraloy y Stretch",
+  "origen": "Tarea programada actualizar-novedades-de-why-humanoid; autorización vigente de Javier para maestro completo y publicación verificada",
+  "fecha": "2026-12-14T06:42:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas y verificadas las 191 escrituras anteriores sin repetirlas: una entrada Software, dos Other Robots y cuatro evidencias de Deployments.",
+    "Reutilizada la publicación posterior de Pages desde main 807 conservando RoboSavvy y las aclaraciones de recuentos. Una única importación del alcance existente y actualización del bundle de agentes."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Software / Runtime",
+      "url": "https://whyhumanoid.com/software/"
+    },
+    {
+      "etiqueta": "Gambit",
+      "url": "https://whyhumanoid.com/other-robots/gambit-robotics/"
+    },
+    {
+      "etiqueta": "InstinctGrind",
+      "url": "https://whyhumanoid.com/other-robots/instinctgrind-instinct-robotics/"
+    },
+    {
+      "etiqueta": "Duraloy histórico",
+      "url": "https://whyhumanoid.com/deployments/instinct-duraloy-casting-grinding/"
+    },
+    {
+      "etiqueta": "Stretch agregado",
+      "url": "https://whyhumanoid.com/deployments/bd-stretch-commercial-customer-network-2026/"
+    },
+    {
+      "etiqueta": "Contenido PR774",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/774"
+    }
+  ],
+  "despliegue": [
+    "Main807aa455fa420473fe52da4f4d1b8de70d0ff31b: CI48846397054 y Pages48846393373 correctos. Simulación 49218997366, aplicación 49219641792 y relectura 49219881910. Snapshot 2026-12-14T05:28:43.000Z.",
+    "Worker 2060dbbc-8743-4991-8b09-9c968a040aa5, deployment d3fbb8de-f826-4a60-8adb-2c0bdd1c3698,100%; runtime, activos y 46 bindings preservados."
+  ],
+  "verificaciones": [
+    "70 pestañas leídas;66 cabeceras activas exactas y cuatro archivos ocultos excluidos.22 rutas/archivos públicos exactos y32 vistas con y sin JavaScript.",
+    "17 tablas API/MCP y 123941 campos contrastados; todas las identidades anteriores conservadas, cero bajas.19 atlas exactos y cinco documentos de empresa/búsquedas por identidades verificadas.",
+    "321 registros completos y 47 campos de Deployments iguales al maestro por comparación posterior autorizada; no se afirma inspección de la interfaz de suscriptor.",
+    "Cuatro historias/cinco entidades registradas con catalogue-record; los estados editoriales y las ediciones enviadas permanecen intactos."
+  ],
+  "pendientes": [
+    "La conciliación de noticias anteriores continúa con sus decisiones propias: despliegues y ocho carencias públicas, CoPAEI y RobotSkills. No forman parte de las 191 escrituras cerradas.",
+    "El aviso externo de coordinación a Claude quedó bloqueado por la revisión automática antes de ejecutarse; paquete local conservado, sin reintento ni sesión competidora."
+  ],
+  "siguiente_accion": "Codex continúa la cola de catálogo por fuente y entidad, con planes nuevos acotados, sin volver a escribir ni importar este lote."
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-14",
+  "kind": "Recover the existing Runtime, Gambit, Instinct/Duraloy and Stretch batch",
+  "status": "published_verified",
+  "plans": [
+    "WP-20261211-daily-catalogue",
+    "WP-20261211-duraloy-source-month"
+  ],
+  "native_writes": 0,
+  "original_native_values": 191,
+  "current_master_readback": {
+    "tabs": 70,
+    "active_headers": 66,
+    "hidden_archives_excluded": 4,
+    "other_source_changes": "One already-published RoboSavvy provider,18values; existing live Valuation and Investment formula caches only.",
+    "all_previous_source_values_and_ids_preserved": true
+  },
+  "publication": {
+    "pr": 774,
+    "reviewed_head": "fb1fb4edfefa02d52d07b6706161eebafe4fab0b",
+    "original_merge": "e5ea279952dc4f54da70ab27b4c8811906f39aff",
+    "production_source": "807aa455fa420473fe52da4f4d1b8de70d0ff31b",
+    "production_source_ci": 48846397054,
+    "recovered_pages": 48846393373,
+    "import_dry": 49218997366,
+    "import_apply": 49219641792,
+    "import_postapply": 49219881910,
+    "import_scope": [
+      "humanoids",
+      "software",
+      "other-robots",
+      "deployments",
+      "entities",
+      "evidence-links"
+    ],
+    "import_snapshot": "2026-12-14T05:28:43.000Z",
+    "estimated_rows_written": 8631,
+    "worker_version": "2060dbbc-8743-4991-8b09-9c968a040aa5",
+    "worker_deployment": "d3fbb8de-f826-4a60-8adb-2c0bdd1c3698",
+    "verification": {
+      "public_files": 22,
+      "browser_views": 32,
+      "api_tables": 17,
+      "api_source_fields": 123941,
+      "atlases": 19,
+      "company_search_documents": 5,
+      "news_searches_with_exact_ids": 5,
+      "all_previous_api_ids_preserved": true,
+      "unjustified_removals": 0,
+      "stored_deployment_full_rows": 321,
+      "stored_deployment_fields": 47,
+      "native_live_formula_cache_rounding_checks": 1,
+      "subscriber_ui_access_claimed": false,
+      "runtime_assets_and46bindings_preserved": true
+    }
+  },
+  "queue": {
+    "stories": 4,
+    "entity_decisions": 5,
+    "legacy_workflow_assessments_resolved": 7,
+    "editorial_statuses_and_frozen_editions_unchanged": true
+  },
+  "operational_limits": [
+    "No subscriber UI access or directSQL claimed; full321x47 stored rows checked by authorised postapplydry comparison.",
+    "One native formula value independently verified where the XLSX cache rounds it; no quote-only repeat import.",
+    "External Claude coordination was rejected before execution by automatic review; no retry or rerouting. Authorised publication completed directly with project tools.",
+    "No credentials, permissions, billing, subscriptions or prices changed."
+  ],
+  "next": "Continue older sent-story reconciliation by source and entity: deployments first, then eight public gaps. Separate fresh plans; no repeated191writes or Moby batch."
+}
