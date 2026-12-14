@@ -1,0 +1,61 @@
+{
+  "id": "WH-20261214-1408-document-a-deployment-publicado",
+  "tarea": "Publicar Document a deployment y verificar la oferta, el ejemplo y las descargas en producción",
+  "origen": "Javier: adelante ponlo en producción, tras revisar la vista privada del 2026-12-14",
+  "fecha": "2026-12-14T14:08:27+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Oferta inglesa publicada junto a Deployments, con preparación del caso y consulta por Contact existente.",
+    "Ejemplo público de LOXXESS Bor y registro estructurado, sin presentarlo como cliente ni duplicar el catálogo.",
+    "Investigación y documentación de pago separadas de ficha, ranking, recomendación, certificación y cobertura editorial.",
+    "Kit comercial y costes internos conservados privados; sin formularios, pagos, órdenes, maestro, D1 o Worker nuevos."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta publicada",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/"
+    },
+    {
+      "etiqueta": "Ejemplo de LOXXESS Bor",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/example/"
+    },
+    {
+      "etiqueta": "Registro público del ejemplo",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/example/evidence.json"
+    },
+    {
+      "etiqueta": "Preparación del caso",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/preparation.txt"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/829"
+    },
+    {
+      "etiqueta": "CI correcta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49288551934"
+    },
+    {
+      "etiqueta": "Pages correcto",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49291897980"
+    }
+  ],
+  "despliegue": [
+    "PR829 fusionado en 30fc13253dc9c5637d64e7a4bafc05900c86493a, con CI correcta sobre 75a5d0b5b696e02526338d31cbb24527643092f9.",
+    "Pages 49291897980 completado correctamente sobre el commit fusionado; oferta, ejemplo, JSON, preparación y CSS comprobados públicamente.",
+    "No se modifican API/MCP, matriz de acceso, newsletter, diagnóstico, selector ni programas de despliegue."
+  ],
+  "verificaciones": [
+    "37 regresiones y 16 pruebas de seguridad/navegación correctas. La prueba de menú conserva los nueve enlaces anteriores y comprueba el décimo y su destino.",
+    "238 comprobaciones de navegador correctas sobre la web real, a 320, 390, 768 y 1440 px, con JavaScript activado y desactivado; revisión visual móvil/escritorio y ficha imprimible en dos páginas A4.",
+    "22 controles públicos correctos: HTTP y MIME, CSP real, descargas, acceso desde Deployments y sitemap. JSON, preparación y CSS coinciden exactamente; HTML coincide íntegramente salvo cuatro metadatos de búsqueda de Cloudflare, contrastados con la integración existente.",
+    "Cruzr S2 y MP2000 conservan tareas distintas; métricas, denominadores, intervención, autonomía y permisos desconocidos permanecen explícitos. Sin entrevista, visita, ensayo independiente o material de terceros reproducido.",
+    "No se envían consultas de prueba, no se contacta a prospectos y no se recogen datos reales de clientes."
+  ],
+  "pendientes": [
+    "Validación comercial todavía no iniciada: disposición a pagar, precio y esfuerzo real por contrastar. No son bloqueos de publicación."
+  ],
+  "siguiente_accion": "Oferta lista para recibir consultas y acordar alcance y presupuesto por Contact. La validación de tres conversaciones y un encargo pagado sigue siendo un objetivo, sin prospección ejecutada."
+}
