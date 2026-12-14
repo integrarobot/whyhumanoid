@@ -1,0 +1,43 @@
+{
+  "id": "WH-20261214-1107-simulation-evaluation-nine-records",
+  "tarea": "Publicar la entrada Wiki del PR795 y aplicar nueve registros al maestro con relectura; D1 aplazada.",
+  "origen": "Javier, autorización expresa del 14/12/2026 en el chat del proyecto.",
+  "fecha": "2026-12-14T11:07:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Entrada Simulation-based robot evaluation publicada mediante PR795, con ocho fuentes nuevas y corpus anterior conservado.",
+    "Nueve registros del alcance de Minerva/Roger, WorkFar/Syntro, Robo Robotics/ROBO-T1 y RoboKind/Milo escritos y releídos en el maestro."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Entrada publicada",
+      "url": "https://whyhumanoid.com/wiki/simulation-based-robot-evaluation/"
+    },
+    {
+      "etiqueta": "PR de la entrada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/795"
+    },
+    {
+      "etiqueta": "CI final de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49257548299"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49257547131"
+    }
+  ],
+  "despliegue": [
+    "PR795 fusionado en 44b555416b07a0d312a2a4d891b70151eff7e7cd; Pages y CI final correctos en el main posterior 4455679466b44084ccb514e36c110d17d417f7e0, que lo contiene.",
+    "Primer CI de main falló al iniciar Chrome; el siguiente CI completo terminó correctamente."
+  ],
+  "verificaciones": [
+    "Lectura pública: entrada, referencias y regreso, índice de 33 artículos, búsqueda por alias, sitemap y llms.txt correctos.",
+    "Relectura nativa: 103 valores exactos, 54 celdas vacías conservadas, 242 celdas vecinas y listado paralelo sin cambios. Descripción nueva de Milo visible al 100 %."
+  ],
+  "pendientes": [
+    "D1 y la publicación de las cuatro altas del catálogo quedan para después, por instrucción de Javier."
+  ],
+  "siguiente_accion": "Retomar la importación D1 solo cuando Javier la autorice, con preflight y alcance vigente."
+}
