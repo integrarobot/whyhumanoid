@@ -6,6 +6,200 @@
     "robot": "catalogue robot id, only for an exact model of that company that the item names"
   },
   "items": {
+    "roundup-2026-12-14-why-humanoid-daily/01": {
+      "content_sha256": "009d8762bc2f40f7d29cb7608fd9385c20e36f1ba9ec27a23b4fb71d73f1895d",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_lg",
+          "company_path": "/companies/lg/",
+          "relation": "subject",
+          "robot": 136
+        },
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "participant"
+        }
+      ],
+      "unmatched_names": [
+        "UL Solutions"
+      ],
+      "note": "LG/CLOiD is the subject; NVIDIA supplies the named base model. Isaac GR00T is not Weave’s Isaac robot. Reported software/process certification does not certify robot hardware."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/02": {
+      "content_sha256": "f53c18b434d8821529868f1e01cbcef94d329a067d98e2c5575fb5c75bee0583",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Neuralink"
+      ],
+      "note": "No canonical company identity for Neuralink in the current public model. CONVOY is its investigational study, not a humanoid manufacturer."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/03": {
+      "content_sha256": "fb2e8b83e2a00f34bbfe6b38cd4d9bdb8031325faac2365a10c16bb4442ee896",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Horizon Surgical Systems",
+        "UCLA"
+      ],
+      "note": "Horizon Surgical Systems is not Horizon Robotics; Polaris is its surgeon-controlled surgical system. No false association from the shared Horizon name."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/04": {
+      "content_sha256": "b83acbad4419ae500d7ea2d243f46713150624c5ba0e4488fb28b1f011c9c310",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Artificial Analysis"
+      ],
+      "note": "Artificial Analysis is the benchmark publisher. No guessed model-owner or generic arm company relationship from model names alone."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/05": {
+      "content_sha256": "9f487e1b4a7c2a25b5cb71677c8a0ff8f1c147a8b465931663e8953d68d23f13",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_nvidia",
+          "company_path": "/companies/nvidia/",
+          "relation": "subject"
+        },
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used"
+        }
+      ],
+      "note": "NVIDIA authored FORM-HOI; a Unitree G1 is used for simulated policy training/evaluation. Unitree is the platform used, not a research partner or physical deployment. No robot variant ID inferred."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/06": {
+      "content_sha256": "1be910a1764e61dfd43d69a827a620891604a7ea612561c6076d899172ab46d3",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "platform_used"
+        }
+      ],
+      "unmatched_names": [
+        "Current Robotics"
+      ],
+      "note": "Independent CurrentDojo benchmark uses a Unitree G1. Unitree is platform_used, not an author, customer or deployment partner; lab-only results. No canonical identity for Current Robotics."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/07": {
+      "content_sha256": "ef4a75054591778a94eb3ad48a1da6eeb6f24cca5d3121bf25a5c9971ff8eb20",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "org_amazon",
+          "company_path": "/companies/amazon/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Amazon FAR and official far.amazon source unambiguously identify Amazon; generic-name check satisfied by team and domain. Navigation simulation, not deployment."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/08": {
+      "content_sha256": "93329cfcb968cd8f1f65643c14e9170102acbb0e7b5cd96b190ad2245a5ab511",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_unitree",
+          "company_path": "/companies/unitree/",
+          "relation": "subject"
+        }
+      ],
+      "note": "Unitree owns RobotSkills and the announcement. Multiple R1/G1 variants are mentioned; no catalogue generation or robot ID assigned by approximation."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/09": {
+      "content_sha256": "4d012b631bc6476828737f210d350ec18ede3543a6132ae85dc6f7aa28af5c0a",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_pollen",
+          "company_path": "/companies/pollen/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "Hugging Face"
+      ],
+      "note": "Microduck and official pollen-robotics.com source identify Pollen, owned by Hugging Face. No separate canonical Hugging Face company candidate. No merge with a community robot or hardware-open-source claim."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/10": {
+      "content_sha256": "9c9366bfd9661e4b93c72b9a77ab0326b98735d8220a220503debcc20f782313",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_wirobotics",
+          "company_path": "/companies/wirobotics/",
+          "relation": "subject"
+        }
+      ],
+      "note": "WIRobotics manufactures ALLEX-02. Candidate Allex100 is the earlier torso, not this new wheeled variant, so no robot ID is assigned."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/11": {
+      "content_sha256": "74bb5d9a45cc2ed2655c594265bdee93c9084e761b1128fae3b6140d9a6677fb",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "mfr_faraday_future",
+          "company_path": "/companies/faraday-future/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "FFR"
+      ],
+      "note": "Faraday Future’s official release and exact name identify the subject; Faraday Technology is a different company. FFR is separately listed and not equated with its parent. No model-specific sales association."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/12": {
+      "content_sha256": "2614fe5d1a9bea1411e8eec79e763a3dd95bd681f2d84f0419c29b5e1106c371",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "matched",
+      "relations": [
+        {
+          "company": "lst_serve-robotics",
+          "company_path": "/companies/serve-robotics/",
+          "relation": "subject"
+        }
+      ],
+      "unmatched_names": [
+        "T-Mobile"
+      ],
+      "note": "Serve Robotics is the subject; T-Mobile has no canonical candidate. No inferred parent-company association or already-connected deployment count."
+    },
+    "roundup-2026-12-14-why-humanoid-daily/13": {
+      "content_sha256": "594d8e7184696dce8403f5d7460910993cb3cb3bfbbfd45c03278428dddb9226",
+      "reviewer": "Codex",
+      "reviewed_on": "2026-12-14",
+      "disposition": "no_catalogue_match",
+      "unmatched_names": [
+        "Dai Nippon Printing",
+        "Atom Inc. (Tokyo)"
+      ],
+      "note": "Tokyo is a location, not the catalogue manufacturer Tokyo. Dobot is mentioned only to disambiguate its Atom robot. Neither lexical candidate participates in the DNP/Tokyo Atom memorandum."
+    },
     "roundup-2026-12-11-humanoid-robots/01": {
       "content_sha256": "e3f49d703bbab924d1dfe9fdb642532ecb726d20195caa1b93d5e250ca4cb8eb",
       "reviewer": "Codex",

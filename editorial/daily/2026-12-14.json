@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "source_digest": "c42cf8443475e0af86f07bbd9f9858d3e56f496fb2e532c0a11eb24fc422e81b",
+  "edition": {
+    "format": "wh-daily-edition",
+    "version": 1,
+    "date": "2026-12-14",
+    "edition_id": "wh-daily-2026-12-14",
+    "subject": "LG reports robot-AI safety certification; Microduck starts shipping",
+    "preheader": "Unitree RobotSkills, physical benchmarks, Neuralink's arm study and new humanoid development plans.",
+    "review": {
+      "reviewed_at": "2026-12-14T13:30:22+01:00",
+      "reviewer": "Codex",
+      "status": "reviewed"
+    },
+    "intro": "LG reports a robot-AI safety certification, Unitree expands its skills library and Microduck starts shipping. Also inside: physical robot tests, human-motion data and an updated navigation model.",
+    "glance": [
+      "Software and safety: LG reports UL 3115 certification; Unitree expands RobotSkills.",
+      "Research: CurrentDojo and AA-Robotics report physical tests; FORM-HOI and FAR-1 Navigation separate data from simulation results.",
+      "Industry: Microduck starts shipping; ALLEX-02 targets CES; Faraday Future plans to sell its auto business."
+    ],
+    "lead": {
+      "id": "daily-2026-12-14-01",
+      "title": "LG reports UL 3115 certification for its robot-AI software",
+      "summary": "LG says UL Solutions has certified its Vision-Language-Action software and its development and operating processes to UL 3115. In its December 14 release, LG says the model is built on NVIDIA Isaac GR00T 1.7 and that evidence came from an initial CLOiD proof of concept at its Tennessee factory. The certification covers the AI software and associated processes, not the robot's hardware. The release gives no certificate number or detailed factory performance results.",
+      "sources": [
+        "https://www.lgcorp.com/media/release/30891",
+        "https://www.prnewswire.com/news-releases/lg-electronics-earns-worlds-first-ul-3115-certification-for-robot-ai-software-302966217.html"
+      ]
+    },
+    "stories": [
+      {
+        "id": "daily-2026-12-14-02",
+        "title": "Neuralink reports independent robotic-arm use at home",
+        "summary": "In a December 8 engineering update, Neuralink said some CONVOY participants used a brain-controlled robotic arm independently at home for tasks including feeding themselves. Its system lets participants control seven degrees of freedom at once, including opening and closing the gripper. The company reports that a new calibration method reduced eating cycle times by more than 40% in its tests. The device remains investigational; these observations do not establish clinical benefit across participants.",
+        "sources": [
+          "https://neuralink.com/updates/robotic-arm-embodiment/",
+          "https://neuralink.com/updates/convoy-study-launch/"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-03",
+        "title": "Horizon outlines the next clinical steps for Polaris",
+        "summary": "In a December 8 interview, Horizon Surgical Systems said it was preparing an FDA submission and planned more studies of Polaris, a robot designed to assist surgeons during cataract procedures. The surgeon remains in control. UCLA reported the first feasibility series of 10 patients in 2025; the profile does not report a new trial result or regulatory clearance.",
+        "sources": [
+          "https://www.medtechdive.com/news/in-eye-surgery-ucla-spinoff-aims-to-create-a-new-robotics-category/876484/",
+          "https://www.uclahealth.org/news/release/ucla-research-leads-worlds-first-robotic-assisted-cataract",
+          "https://clinicaltrials.gov/study/NCT06990074"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-04",
+        "title": "Artificial Analysis reports a 96-point physical-robot score",
+        "summary": "Artificial Analysis reports a score of 96 for GPT-6.3 Astra on its physical-arm AA-Robotics v0.1 research preview, compared with 79 for GPT-6.2 Astra. These are benchmark scores, not percentages of autonomous task completion. The December 12 post does not specify the complete configuration or repetition counts.",
+        "sources": [
+          "https://x.com/ArtificialAnlys/status/2131542968603668871",
+          "https://artificialanalysis.ai/articles/aa-robotics"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-05",
+        "title": "FORM-HOI turns human-object motion into robot training data",
+        "summary": "NVIDIA's FORM-HOI paper describes 43.6 hours of markerless human-object interaction data from 50 people and 96 objects. The cleaned, gated dataset release is a smaller subset: 4,135 episodes, about 29.1 hours, 22 people and 61 objects. Its Unitree G1 policies are trained and evaluated in simulation. The dataset and paper do not establish physical robot reliability.",
+        "sources": [
+          "https://nvidia-isaac.github.io/FORM-HOI/",
+          "https://arxiv.org/abs/2612.15683",
+          "https://huggingface.co/datasets/nvidia/form-hoi"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-06",
+        "title": "CurrentDojo compares models on physical robots",
+        "summary": "Current Robotics reports testing 18 tasks across four physical robot setups, including the Unitree G1. In its December 12 comparison, GPT-6.3 Astra achieved 66.7% full task success on the humanoid and 86.7% on dexterous hands. Milestone progress is reported separately. These lab results apply to the authors' tasks and harness, not routine customer operation.",
+        "sources": [
+          "https://x.com/Curr_Robotics/status/2131779023445594551",
+          "https://current-robotics.com/blog/currentdojo",
+          "https://current-robotics.com/currentdojo/results/?lang=en"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-07",
+        "title": "Amazon tests FAR-1 Navigation with a single camera",
+        "summary": "Amazon FAR introduced a navigation model built on FAR-1 that uses a single standard camera. The team reports results across 10 benchmarks and five types of task, including finding objects, following people and following directions. The recorded examples span 13 robot types in simulation; Amazon says bringing this navigation capability to real robots at scale is a next step.",
+        "sources": [
+          "https://far.amazon/blog/far-1-navigation/",
+          "https://x.com/yunshengtian/status/2131523827586961531"
+        ],
+        "topic": "research"
+      },
+      {
+        "id": "daily-2026-12-14-08",
+        "title": "Unitree expands its open-source RobotSkills library",
+        "summary": "Unitree highlighted RobotSkills on December 11, an Apache-2.0 library connecting AI agents to task-specific tools on supported robots. The announcement names the wheeled R1-A7-D; the repository includes R1-D navigation and a G1-D shirt-folding skill added that day. The repository predates the announcement. Its edited demonstrations do not establish reliability in customer operation.",
+        "sources": [
+          "https://x.com/UnitreeRobotics/status/2131336838388515136",
+          "https://github.com/unitreerobotics/unitree_robotskills",
+          "https://github.com/unitreerobotics/unitree_robotskills/blob/ee11abbb6970f969efb1207e960459f137c91d41/README.md"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-14-09",
+        "title": "Hugging Face starts shipping Microduck",
+        "summary": "Hugging Face CEO Clement Delangue said on December 12 that the first Microducks had started shipping. He reports output of 1,000 robots a week and a target of 5,000 shipped in December; no actual shipment total is given. Pollen's 25 cm biped costs $399 before tax and shipping. Its software is open source; its hardware design files are not.",
+        "sources": [
+          "https://x.com/ClementDelangue/status/2131765690029723777",
+          "https://pollen-robotics.com/microduck/press-kit/"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-14-10",
+        "title": "WIRobotics plans a CES debut for wheeled ALLEX-02",
+        "summary": "WIRobotics announced ALLEX-02 on December 14: a wheeled full-body humanoid with 52 degrees of freedom and 15-degree-of-freedom hands, according to ETNews. The company plans to show it at CES 2027, offer build-to-order supply in Korea from 2027 and develop a mass-production product for 2028. These are product specifications and plans; the report gives no price or battery runtime.",
+        "sources": [
+          "https://www.etnews.com/20261214000335"
+        ],
+        "topic": "industry"
+      },
+      {
+        "id": "daily-2026-12-14-11",
+        "title": "Faraday Future plans to sell its automotive business",
+        "summary": "Faraday Future said on December 13 that its board had approved selling its automotive business and exiting vehicle manufacturing as it shifts toward robotics AI. The sale is not complete, and no buyer or price is given. Separately, listed subsidiary FFR reports 429 robots sold in November and 1,597 cumulatively by month-end. Those company-reported totals have no model breakdown; they are not a count of humanoids installed and operating.",
+        "sources": [
+          "https://app-us.ff.com/ff-v3/news/1735?lang=en-US"
+        ],
+        "topic": "funding"
+      },
+      {
+        "id": "daily-2026-12-14-12",
+        "title": "Serve plans to connect 1,700 delivery robots to T-Mobile",
+        "summary": "Serve Robotics and T-Mobile announced a multi-year agreement on December 11. Serve plans to connect an initial 1,700 sidewalk delivery robots to T-Mobile's network. The partners also plan to develop AI-assisted remote supervision and navigation that takes network coverage into account. The announcement does not say that the 1,700 robots are already connected.",
+        "sources": [
+          "https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-and-t-mobile-announce-strategic-partnership",
+          "https://www.thenew.money/article/serve-robotics-and-t-mobile-strike-5g-connectivity-deal-for-delivery-robots"
+        ],
+        "topic": "deployments"
+      },
+      {
+        "id": "daily-2026-12-14-13",
+        "title": "DNP and Tokyo-based Atom sign a humanoid development memorandum",
+        "summary": "Dai Nippon Printing and Tokyo-based Atom signed a memorandum on December 14 covering physical AI, humanoid exterior and tactile parts, and robot security. They plan initial validation at DNP sites, with transport, picking and inspection among the proposed uses. The announcement gives no supply volume, contract value or start date for operational deployment. This Atom is separate from Dobot's Atom robot.",
+        "sources": [
+          "https://www.dnp.co.jp/news/detail/20178875_1587.html"
+        ],
+        "topic": "hardware"
+      }
+    ]
+  }
+}
