@@ -1992,14 +1992,39 @@
       "editions": [
         "whyhumanoid:2026-12-03:daily-copaei"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 13,
       "private_cells": 0,
       "public_plan_sha256": "b81dd90834547f18a3bc8234b84cb7c7b65b3803ded59043f18b65b775016243",
-      "next": "After exact-head review, CI and merge, native Codex writer checks current cells and table bounds, writes pending cells only, and independently reads back. No source or deployment credit before real publication.",
+      "next": "Publish the actual written master, preserve concurrent provider/home/hospital changes, complete CI/Pages and the existing serial dependency scopes, then independently verify public pages and API/MCP. Never repeat or rebase this written plan.",
       "rebased_from": "4297caa2d29b95cc0b45a1056a1d0304f261efeac8fcec2f7493ce3e604a9c1c",
-      "rebase_reason": "Unwritten plan refreshed from current manufacturer page: Developer Edition pre-orders, explicitly manufacturer-stated height and sample-data limits; prototype 0.1 and planned cloud workflows kept distinct. Country left unknown without a checked source."
+      "rebase_reason": "Unwritten plan refreshed from current manufacturer page: Developer Edition pre-orders, explicitly manufacturer-stated height and sample-data limits; prototype 0.1 and planned cloud workflows kept distinct. Country left unknown without a checked source.",
+      "write_receipt": {
+        "writer": "Codex native Sheets connector",
+        "plan_main": "2be6ebd02bffa0d8762c1d3efad962e51413d9c7",
+        "reviewed_plan_head": "3a95298c775e1dae560d3f7b549d9cfb4f882717",
+        "head_ci": 49245914469,
+        "source_modified_after_write": "2026-12-14T08:58:01.102Z",
+        "cells_written": 13,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_readback_differences": 0,
+        "native_neighbor_cells_checked": 96,
+        "all71_headers_exact": true,
+        "independent7_provider_rows_preserved": true,
+        "credentials_sharing_or_identities_changed": false
+      },
+      "independent_readback": {
+        "full_tabs": 71,
+        "cells_checked": 13,
+        "neighbors_checked": 19,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "volatile_market_fields_only": {
+          "Investment": 51
+        }
+      }
     },
     {
       "plan_id": "WP-20261203-historical-catalogue-catchup",
@@ -2017,12 +2042,12 @@
         "source:2026-12-01:nvidia-gr00t-2-contexts",
         "source:2026-11-30:motion1-dester"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 25,
       "cells": 116,
       "private_cells": 27,
       "public_plan_sha256": "82e7d529cd8f29ba9cb546cbc252113a7d2b2be73ce4c6abff7ab624ebeba2f6",
-      "next": "After exact-head review, CI and merge, native Codex writer checks current cells and table bounds, writes pending cells only, and independently reads back. No source or deployment credit before real publication.",
+      "next": "Publish the actual written master, preserve concurrent provider/home/hospital changes, complete CI/Pages and the existing serial dependency scopes, then independently verify public pages and API/MCP. Never repeat or rebase this written plan.",
       "private_payload": {
         "sha256": "1ab6c85d7ac5579157b248c85ba0c08827aec5c9f5f12371e71767b8f5802e3e",
         "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure."
@@ -2046,7 +2071,34 @@
         "nonvolatile_changes_outside_preparation": 0,
         "basis_modified_time": "2026-12-14T07:46:57.879Z"
       },
-      "source_dependency": "Motion1 source correction also updates eight existing Deployment Scope rows (source/date/review provenance only). Full local import now passes against authentic prior revisions. Use the existing deployment-scope workflow separately after Deployments source is served; preserve subscriber-only access and validate TEST before production under its existing contract. No full import or new selector."
+      "source_dependency": "Motion1 source correction also updates eight existing Deployment Scope rows (source/date/review provenance only). Full local import now passes against authentic prior revisions. Use the existing deployment-scope workflow separately after Deployments source is served; preserve subscriber-only access and validate TEST before production under its existing contract. No full import or new selector.",
+      "write_receipt": {
+        "writer": "Codex native Sheets connector",
+        "plan_main": "2be6ebd02bffa0d8762c1d3efad962e51413d9c7",
+        "reviewed_plan_head": "3a95298c775e1dae560d3f7b549d9cfb4f882717",
+        "head_ci": 49245914469,
+        "source_modified_after_write": "2026-12-14T09:03:12.956Z",
+        "cells_written": 116,
+        "already_written": 0,
+        "conflicts": 0,
+        "native_readback_differences": 0,
+        "native_neighbor_cells_checked": 2620,
+        "all71_headers_exact": true,
+        "independent7_provider_rows_preserved": true,
+        "credentials_sharing_or_identities_changed": false,
+        "existing_cell_formats_preserved_except_matching_source_links": 31,
+        "corrected_explicit_source_links": 9
+      },
+      "independent_readback": {
+        "full_tabs": 71,
+        "cells_checked": 116,
+        "neighbors_checked": 364,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "volatile_market_fields_only": {
+          "Investment": 93
+        }
+      }
     }
   ]
 }

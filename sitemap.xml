@@ -55,6 +55,7 @@
   <url><loc>https://whyhumanoid.com/software/alias-robotics-ris/</loc></url>
   <url><loc>https://whyhumanoid.com/software/ros-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/thingworx-ptc/</loc></url>
+  <url><loc>https://whyhumanoid.com/software/unitree-robotskills/</loc></url>
   <url><loc>https://whyhumanoid.com/software/v-jepa-2/</loc></url>
   <url><loc>https://whyhumanoid.com/software/yk-platform/</loc></url>
   <url><loc>https://whyhumanoid.com/software/openpi/</loc></url>
@@ -474,6 +475,8 @@
   <url><loc>https://whyhumanoid.com/humanoids/noble-machines-moby-258/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/chengdu-humanoid-robot-innovation-center-honghu-ii-259/</loc></url>
   <url><loc>https://whyhumanoid.com/humanoids/highlanders-n-260/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/unsupervized-copaei-261/</loc></url>
+  <url><loc>https://whyhumanoid.com/humanoids/changhong-honghu-home-concept-262/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/1x/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/1xdynamics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/3d-systems/</loc></url>
@@ -586,6 +589,7 @@
   <url><loc>https://whyhumanoid.com/companies/celestica/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ceva/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/champion/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/changhong/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chengdu-humanoid-robot-innovation-center/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chery-dealers/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/chla/</loc></url>
@@ -1141,6 +1145,7 @@
   <url><loc>https://whyhumanoid.com/companies/university-of-bristol/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/university-of-michigan/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unix/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/unsupervized/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/unusual-machines/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/valmet/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/vanar/</loc></url>
@@ -1377,8 +1382,11 @@
   <url><loc>https://whyhumanoid.com/other-robots/berkeley-humanoid-lite-arm-bhl-v1-5/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/gambit-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/bipedal-self-balancing-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/viscous-rov/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/calou/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/robocook-xianchao-ark-xianglu/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cenk-ai-desk-robot/</loc></url>
+  <url><loc>https://whyhumanoid.com/other-robots/rhosie-rhem-labs/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cosi-measure/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/cubli-armonia-reaction-wheel-cube/</loc></url>
   <url><loc>https://whyhumanoid.com/other-robots/dengfoc-inverted-pendulum/</loc></url>

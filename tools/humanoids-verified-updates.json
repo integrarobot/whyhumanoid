@@ -2,8 +2,8 @@
   "note": "Public Humanoids values that changed in the workbook after the legacy snapshot, taken from the verified staging import. tools/export-humanoids.mjs applies them on top of the cleaned legacy snapshot, and tools/build-site.mjs accepts exactly these differences in its parity check. Public values only. Regenerate with tools/sync-humanoids.mjs from a saved copy of the public preview.",
   "source": {
     "environment": "workbook export",
-    "snapshot": "2026-12-11T09:23:23.182Z",
-    "import_run": "workbook export of 2026-12-11T09:23:23.182Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
+    "snapshot": "2026-12-14T09:03:12.956Z",
+    "import_run": "workbook export of 2026-12-14T09:03:12.956Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)"
   },
   "updated": [
     {
@@ -1884,7 +1884,7 @@
     {
       "id": 72,
       "field": "Valuation",
-      "value": "35,190,080.00"
+      "value": "39,588,840.00"
     },
     {
       "id": 72,
@@ -2259,7 +2259,7 @@
     {
       "id": 86,
       "field": "Valuation",
-      "value": "1,423,150,990,320.00"
+      "value": "1,380,184,510,860.00"
     },
     {
       "id": 86,
@@ -2424,7 +2424,7 @@
     {
       "id": 91,
       "field": "Valuation",
-      "value": "25,219,655,839.00"
+      "value": "26,724,408,574.00"
     },
     {
       "id": 91,
@@ -8402,6 +8402,82 @@
         "Autonomy / supervision": "The model page shows a separate teleoperation demonstration. Control mode for the SEMICON walk and operating autonomy at customer sites are not established.",
         "Buyer checks": "Manufacturer describes 8 kg per arm or 12 kg with both arms; conditions and duty cycle are not stated, so these are not treated as a comparable load measurement. Mitsubishi Motors signed an exploratory MOU; no operating installation is claimed.",
         "Sources / checked": "2026-12-11 | Manufacturer model page: prototype identity, reported specifications and planned production | https://highlanders.co.jp/en/n\n2026-12-11 | Manufacturer SEMICON release: walking demonstration, not customer operation | https://prtimes.jp/main/html/rd/p/000000014.000156831.html\n2026-12-11 | Mitsubishi Motors source: July exploratory MOU | https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2026/20260709_1.html"
+      }
+    },
+    {
+      "id": 261,
+      "sheet_row": 264,
+      "values": {
+        "Lab": "Unsupervized",
+        "Robot": "CoPAEI",
+        "Web": "https://unsupervized.com/",
+        "X": null,
+        "Linkedin": null,
+        "Youtube": null,
+        "Country": null,
+        "Careers": null,
+        "B2B Client": null,
+        "Stock": null,
+        "Valuation": null,
+        "Investors": null,
+        "Rounds": null,
+        "Release": "Platform and Founding Cohort announced on 2026-10-02. Developer Edition pre-orders advertised on the undated home page reviewed 2026-12-14; first announcement and delivery dates unconfirmed.",
+        "Height (cm)": "180",
+        "Weight (kg)": null,
+        "Walk (km/h)": null,
+        "Run (km/h)": null,
+        "Payload/carry (kg)": null,
+        "Power (hours)": null,
+        "Software": "Manufacturer describes a simulator learned from actuator recordings and claims a small sim-to-real pick-and-place example. No released simulator or downloadable dataset is established; the broader customer/cloud training workflow is advertised as the intended direction.",
+        "Voice": null,
+        "Clothed?": null,
+        "Model checked": "CoPAEI platform. The dated announcement describes 180 cm prototype 0.1. The current home page separately advertises a 180 cm Developer Edition with grippers and stereo vision; dimensions are manufacturer-stated, not independently measured.",
+        "Platform / mobility": "Modular humanoid with replaceable head, torso, arm, hip, gripper, leg and foot modules, according to the manufacturer.",
+        "DoF / grippers": null,
+        "Sensors / compute": "Developer Edition: stereo vision and 20+ actuator signals advertised. Named examples are position, velocity, motor current, torque, temperature and vibration. Illustrated readings are explicitly sample data.",
+        "Battery / charging": null,
+        "Price / availability": "Developer Edition pre-orders advertised; price, supplied configuration and delivery schedule unconfirmed. The October 2026 Founding Cohort offered up to ten institutions two robots each; selection, deliveries and operation remain unconfirmed.",
+        "Autonomy / supervision": "Small sim-to-real pick-and-place is a manufacturer claim. Broader skill-learning/customer workflows, required supervision and independent task reliability are unconfirmed.",
+        "Buyer checks": "Confirm supplied hardware, measured specifications, software access and cloud-service availability. Keep prototype 0.1 and Developer Edition distinct; sample readings and illustrated future workflows are not deployment evidence.",
+        "Sources / checked": "2026-12-14 | Manufacturer: prototype 0.1 and historical Founding Cohort, 2026-10-02 | https://unsupervized.com/blog/introducing-copaei\n2026-12-14 | Undated current manufacturer page: Developer Edition, sample readings, research claim and planned training workflow | https://unsupervized.com/\n2026-12-14 | Historical Daily coverage, 2026-12-03; current catalogue observations remain separate | https://whyhumanoid.com/news/roundup-2026-12-03-why-humanoid-daily/07/"
+      }
+    },
+    {
+      "id": 262,
+      "sheet_row": 265,
+      "values": {
+        "Lab": "Changhong",
+        "Robot": "Honghu (home concept)",
+        "Web": "https://sichuan.scol.com.cn/ggxw/202612/83367326.html",
+        "X": null,
+        "Linkedin": null,
+        "Youtube": null,
+        "Country": "China",
+        "Careers": null,
+        "B2B Client": null,
+        "Stock": null,
+        "Valuation": null,
+        "Investors": null,
+        "Rounds": null,
+        "Release": "Reported 2026-12-02; first announcement and delivery dates unconfirmed.",
+        "Height (cm)": "174",
+        "Weight (kg)": "56",
+        "Walk (km/h)": null,
+        "Run (km/h)": null,
+        "Payload/carry (kg)": null,
+        "Power (hours)": null,
+        "Software": null,
+        "Voice": null,
+        "Clothed?": null,
+        "Model checked": "Home-oriented Honghu concept described by Changhong Group in the cited report; not Chengdu Honghu II. Dimensions are company-reported, not independently measured.",
+        "Platform / mobility": "Humanoid concept oriented to household tasks; final commercial configuration unconfirmed.",
+        "DoF / grippers": null,
+        "Sensors / compute": null,
+        "Battery / charging": null,
+        "Price / availability": "Concept reported; price, order availability and deliveries unconfirmed.",
+        "Autonomy / supervision": "No independently validated household autonomy, intervention rate or operational reliability established.",
+        "Buyer checks": "Confirm hardware generation, supplied configuration, support and measured task results before assessing procurement.",
+        "Sources / checked": "2026-12-14 | SCOL report quoting Changhong Group, 2026-12-02 | https://sichuan.scol.com.cn/ggxw/202612/83367326.html"
       }
     }
   ],

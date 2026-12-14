@@ -8,6 +8,16 @@
         "id": 132,
         "excerpt": "no product released",
         "reason": "No product released; the dates are company and software events."
+      },
+      {
+        "id": 261,
+        "excerpt": "Founding Cohort announced on 2026-10-02",
+        "reason": "The field combines the historical platform/prototype 0.1 announcement with undated Developer Edition pre-orders. The Developer Edition introduction date is unconfirmed; its later availability is not dated from the prototype announcement."
+      },
+      {
+        "id": 262,
+        "excerpt": "Reported 2026-12-02",
+        "reason": "This is the source report date, not an established first public introduction date of the concept. Delivery dates and commercial operation remain unconfirmed."
       }
     ]
   },

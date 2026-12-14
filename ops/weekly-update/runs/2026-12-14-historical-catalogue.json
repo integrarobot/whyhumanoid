@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "kind": "Historical news catalogue catch-up",
+  "status": "written_verified_publication_pending",
+  "plans": [
+    "WP-20261203-daily-unsupervized-copaei",
+    "WP-20261203-historical-catalogue-catchup"
+  ],
+  "written_cells": 129,
+  "private_cells": 27,
+  "source_modified": "2026-12-14T09:03:12.956Z",
+  "native_tabs": 71,
+  "all_headers_exact": true,
+  "all_full_readbacks_passed": true,
+  "source_claims_not_operating_deployments": true,
+  "all_previous_verification_events_unchanged": true,
+  "editorial_sent_states_unchanged": true,
+  "publication_credited": false,
+  "publication_scopes": {
+    "test": [
+      "deployments",
+      "deployment-scope"
+    ],
+    "production": [
+      "newsletter-catalogue",
+      "deployment-scope"
+    ]
+  }
+}

@@ -789,6 +789,12 @@
     ],
     "260": [
       "highlanders-n-260"
+    ],
+    "261": [
+      "unsupervized-copaei-261"
+    ],
+    "262": [
+      "changhong-honghu-home-concept-262"
     ]
   },
   "companies": {
@@ -6676,6 +6682,24 @@
       "organization_ids": [
         "org_ahbb"
       ]
+    },
+    "mfr_changhong": {
+      "slugs": [
+        "changhong"
+      ],
+      "robots": [
+        262
+      ],
+      "organization_ids": []
+    },
+    "mfr_unsupervized": {
+      "slugs": [
+        "unsupervized"
+      ],
+      "robots": [
+        261
+      ],
+      "organization_ids": []
     }
   },
   "other_robots": {
@@ -8434,6 +8458,15 @@
     ],
     "other_robot|gambitrobotics.ai": [
       "gambit-robotics"
+    ],
+    "other_robot|viscousrobotics.com": [
+      "viscous-rov"
+    ],
+    "other_robot|flygood.top/zh/products/robocook": [
+      "robocook-xianchao-ark-xianglu"
+    ],
+    "other_robot|ycombinator.com/launches/xi2-meet-rhosie-the-fully-autonomous-care-robot": [
+      "rhosie-rhem-labs"
     ]
   },
   "reports": {
@@ -9094,7 +9127,8 @@
     "/software/act/",
     "/software/diffusion-policy/",
     "/software/gmr/",
-    "/software/alias-robotics-ris/"
+    "/software/alias-robotics-ris/",
+    "/software/unitree-robotskills/"
   ],
   "wiki": [
     "/wiki/",

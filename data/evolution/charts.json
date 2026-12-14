@@ -18,13 +18,13 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "256 catalogue robot entries: 236 dated + 20 date unknown. Each entry counts once.",
+   "subtitle": "258 catalogue robot entries: 236 dated + 22 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-11"
+    "end": "2026-12-14"
    },
    "columns": [
     {
@@ -368,7 +368,7 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-11",
+     "t": "2026-12-14",
      "value": 86,
      "partial": true,
      "items": [
@@ -463,11 +463,12 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "models": 20,
+    "models": 22,
     "items": [
      "Anigon FA-L Series",
      "Avatar Robotics Avatar humanoid (model name not disclosed)",
      "Axibo Not disclosed",
+     "Changhong Honghu (home concept)",
      "Highlanders N",
      "Linkerbot Linker Humanoid",
      "Mind Industrial platform (model unconfirmed)",
@@ -484,13 +485,14 @@
      "Rhoda Not disclosed",
      "The Bot Company Not disclosed",
      "Ubtech Cruzr 1S",
+     "Unsupervized CoPAEI",
      "Walden General-purpose platform (name unconfirmed)"
     ]
    },
    "final": {
     "dated": 236,
-    "undated": 20,
-    "total": 256,
+    "undated": 22,
+    "total": 258,
     "by_year": {
      "2004": 1,
      "2005": 0,
@@ -517,10 +519,10 @@
      "2026": 86
     }
    },
-   "summary": "236 dated introductions from 2004 to 2026; 2026 has the most (86). 236 dated + 20 date unknown = 256 catalogue entries. 2026 counts to 2026-12-11.",
+   "summary": "236 dated introductions from 2004 to 2026; 2026 has the most (86). 236 dated + 22 date unknown = 258 catalogue entries. 2026 counts to 2026-12-14.",
    "coverage": {
     "included": 236,
-    "total": 256,
+    "total": 258,
     "unit": "catalogue entries",
     "excluded": [
      {
@@ -534,15 +536,23 @@
      {
       "reason": "Noble Machines Moby: a plan or target, not a release",
       "count": 1
+     },
+     {
+      "reason": "Unsupervized CoPAEI: The field combines the historical platform/prototype 0.1 announcement with undated Developer Edition pre-orders. The Developer Edition introduction date is unconfirmed; its later availability is not dated from the prototype announcement.",
+      "count": 1
+     },
+     {
+      "reason": "Changhong Honghu (home concept): This is the source report date, not an established first public introduction date of the concept. Delivery dates and commercial operation remain unconfirmed.",
+      "count": 1
      }
     ],
     "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 83 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "236 of 256 entries have a documented introduction date (92%). 20 remain undated and are shown separately, outside the timeline.",
+   "status_note": "236 of 258 entries have a documented introduction date (91%). 22 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-11",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-14",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -620,12 +630,12 @@
      ],
      [
       "Date unknown",
-      "20",
-      "Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; The Bot Company Not disclosed; Ubtech Cruzr 1S; Walden General-purpose platform (name unconfirmed)"
+      "22",
+      "Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed)"
      ],
      [
       "Total",
-      "256",
+      "258",
       "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]
@@ -911,11 +921,11 @@
      "label": "",
      "long": "Q4 2026 (to 2026-12-14)",
      "t": "2026-12-14",
-     "value": 174,
+     "value": 175,
      "segments": {
       "ann": 42,
       "unc": 35,
-      "pilot": 79,
+      "pilot": 80,
       "op": 18
      },
      "partial": true
@@ -923,21 +933,21 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "cases": 6,
-    "records": 15,
+    "cases": 5,
+    "records": 14,
     "segments": {
      "ann": 0,
      "unc": 3,
-     "pilot": 2,
+     "pilot": 1,
      "op": 1
     }
    },
    "final": {
-    "cases": 174,
+    "cases": 175,
     "segments": {
      "ann": 42,
      "unc": 35,
-     "pilot": 79,
+     "pilot": 80,
      "op": 18
     },
     "all_records_now": {
@@ -947,25 +957,25 @@
      "op": 19
     }
    },
-   "summary": "By 2026-12-14, 174 of 180 cases have a dated source: 18 in operation, 79 pilot or trial, 35 unconfirmed, 42 announced.",
+   "summary": "By 2026-12-14, 175 of 180 cases have a dated source: 18 in operation, 80 pilot or trial, 35 unconfirmed, 42 announced.",
    "coverage": {
-    "included": 174,
+    "included": 175,
     "total": 180,
     "unit": "cases",
     "excluded": [
      {
       "reason": "Cases whose records all lack a publication date",
-      "count": 6
+      "count": 5
      },
      {
       "reason": "Records without a publication date (of 326)",
-      "count": 15
+      "count": 14
      }
     ],
-    "note": "4 records dated only by the current year or month count from the snapshot date. 6 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 18 in operation, 79 pilot or trial, 35 unconfirmed, 42 announced among the 174 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "4 records dated only by the current year or month count from the snapshot date. 6 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 18 in operation, 80 pilot or trial, 35 unconfirmed, 42 announced among the 175 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "174 of 180 cases placed in time; 6 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "175 of 180 cases placed in time; 5 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
      "label": "Deployments public summaries, snapshot 2026-12-14",
@@ -1121,10 +1131,10 @@
      [
       "Q4 2026 (to 2026-12-14)",
       "18",
-      "79",
+      "80",
       "35",
       "42",
-      "174"
+      "175"
      ]
     ]
    }
