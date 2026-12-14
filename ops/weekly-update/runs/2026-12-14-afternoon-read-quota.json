@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "kind": "Afternoon full-master reconciliation; D1 daily read quota incident",
+  "status": "blocked_live_agent_recheck",
+  "source_tabs": 74,
+  "headers_exact": 74,
+  "archives_not_public": 4,
+  "new_native_writes": 0,
+  "new_d1_imports": 0,
+  "new_worker_releases": 0,
+  "reused_component_apply": 49296744772,
+  "public_static_routes_verified": 6,
+  "oldest_news_assessments": 2,
+  "no_new_publication_credit": true,
+  "editorial_sent_states_preserved": true,
+  "two_specific_publication_deferrals_preserved": true,
+  "blocking_cause": "Actual native MCP calls returned the account free-tier daily D1 read-limit error. Static pages remain available.",
+  "daily_read_limit": 5000000,
+  "quota_reset_utc": "2026-12-15T00:00:00Z",
+  "quota_reset_madrid": "2026-12-15T01:00:00+01:00",
+  "next": "Fresh quota and minimal agent health after reset, then bounded changed-record checks. No import replay, plan purchase or implicit release of deferred batches."
+}
