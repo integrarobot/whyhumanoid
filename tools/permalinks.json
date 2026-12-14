@@ -9135,7 +9135,8 @@
     "/wiki/walking-balance/",
     "/wiki/robot-kinematics/",
     "/wiki/whole-body-control/",
-    "/wiki/china-legged-robot-export-controls/"
+    "/wiki/china-legged-robot-export-controls/",
+    "/wiki/simulation-based-robot-evaluation/"
   ],
   "benchmarks": [
     "/benchmarks/aa-robotics-sim/",
