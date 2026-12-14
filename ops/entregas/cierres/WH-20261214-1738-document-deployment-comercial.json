@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261214-1738-document-deployment-comercial",
+  "tarea": "Priorizar los tres integradores del kit e iniciar la validación comercial de Document a deployment",
+  "origen": "Javier: prioriza los tres integradores del kit y manda un mensaje personalizado para cada uno",
+  "fecha": "2026-12-14T17:38:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Prioridad comercial: Innov8 Robotics, Probot Oy y Capgemini, con motivos y límites contrastados en fuentes primarias.",
+    "Tres mensajes personalizados enviados y releídos; francés para los contactos franceses y finés para el contacto finlandés.",
+    "Servicio de investigación y documentación de pago separado de la contribución editorial gratuita, sin prometer ficha, posición, recomendación o cobertura.",
+    "Prioridades, texto exacto y recibos conservados en el expediente privado de validación; ningún material comercial privado publicado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Oferta existente",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/"
+    },
+    {
+      "etiqueta": "Ejemplo público existente",
+      "url": "https://whyhumanoid.com/deployments/document-a-deployment/example/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: esta entrega envía tres mensajes autorizados y registra sus resultados; no modifica web, API, MCP, maestro, D1, formularios, pagos ni programas."
+  ],
+  "verificaciones": [
+    "Alias corporativo existente y aceptado comprobado antes de enviar. Cada mensaje releído con etiqueta SENT, remitente corporativo correcto, destinatario previsto, asunto y cuerpo exactos.",
+    "Buzón, hilos anteriores, spam y papelera revisados; sin duplicados de esta propuesta ni solicitudes de no contacto observadas. Capgemini tenía un acuse automático antiguo, no una respuesta humana.",
+    "Casos y contactos contrastados: PoC Novares-Seseña; célula KUKA y oferta G1 de Probot diferenciadas; Hoxo como ensayo anunciado en una escuela de formación y contacto de prensa para derivación.",
+    "Sin adjuntos privados, precio fijado, fecha de entrega prometida, pedido aceptado o seguimiento por silencio programado. Tres envíos no acreditan tres conversaciones."
+  ],
+  "pendientes": [
+    "Respuestas e identificación del comprador, necesidad comercial, acceso a evidencia y revisión del operador por confirmar.",
+    "Tres conversaciones y tratar de cerrar un encargo pagado siguen siendo objetivos. No hay conversaciones ni ventas acreditadas por estos envíos."
+  ],
+  "siguiente_accion": "Revisar las respuestas que lleguen y cualificar caso, uso comercial, evidencia y presupuesto antes de aceptar un encargo. No repetir estos tres envíos."
+}
