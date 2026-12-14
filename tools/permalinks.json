@@ -6658,6 +6658,15 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "org_voyah": {
+      "slugs": [
+        "voyah"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_voyah"
+      ]
     }
   },
   "other_robots": {
@@ -9017,6 +9026,9 @@
     ],
     "dep_instinct_duraloy_casting_grinding": [
       "instinct-duraloy-casting-grinding"
+    ],
+    "dep_voyah_xiaolan_wuhan_golden_factory_2026": [
+      "voyah-xiaolan-wuhan-golden-factory-2026"
     ]
   },
   "software": [
