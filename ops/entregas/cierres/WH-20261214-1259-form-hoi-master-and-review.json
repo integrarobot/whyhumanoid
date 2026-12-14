@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261214-1259-form-hoi-master-and-review",
+  "tarea": "Aplicar FORM-HOI al maestro con relectura y preparar la ampliación de Datasets para revisión.",
+  "origen": "Javier, autorización expresa del 14/12/2026 en el chat del proyecto.",
+  "fecha": "2026-12-14T12:59:19+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Escritos una vez ds-form-hoi y sus nueve magnitudes: 199 valores, con corpus del paper v1 y publicación limpia v0.1.0 separados.",
+    "Preparada la propuesta de Atlas, cronología y páginas generadas para revisión, conservando el contenido anterior.",
+    "Incluidos plan original inalterado, recibo sanitizado y handoff con publicación aplazada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Proyecto y corpus",
+      "url": "https://nvidia-isaac.github.io/FORM-HOI/"
+    },
+    {
+      "etiqueta": "Paper v1",
+      "url": "https://arxiv.org/html/2612.15683v1"
+    },
+    {
+      "etiqueta": "Publicación limpia v0.1.0",
+      "url": "https://huggingface.co/datasets/nvidia/form-hoi"
+    }
+  ],
+  "despliegue": [
+    "No aplica a esta entrega: PR de revisión, sin fusión, publicación, Pages ni importación D1."
+  ],
+  "verificaciones": [
+    "Relectura nativa: 199 valores exactos, 9 cifras numéricas, 15 vacíos, 214 formatos y 3.312 celdas anteriores o vecinas sin diferencias inesperadas.",
+    "Exportación privada reconciliada con los 199 valores y cuatro rangos renderizados legibles. Navegador Google no disponible; estructura y tipos verificados por API nativa.",
+    "53 pruebas locales de datos, fechas y coherencia correctas; instantáneas y páginas generadas verificadas; CSP sin problemas.",
+    "Propuesta conserva 46 recursos, 82 magnitudes, 7 proveedores y los enlaces a benchmarks; solo cambia la cronología de Datasets."
+  ],
+  "pendientes": [
+    "Revisión del PR. D1, fusión y publicación quedan aplazados por instrucción expresa de Javier."
+  ],
+  "siguiente_accion": "Revisar el PR preparado. No repetir escrituras al maestro ni ejecutar D1 o publicación con la autorización actual."
+}

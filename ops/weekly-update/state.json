@@ -2568,6 +2568,35 @@
       "publication": {
         "status": "six public records prepared; Primus P1 public import deferred"
       }
+    },
+    {
+      "plan_id": "WP-20261214-form-hoi-dataset",
+      "plan": "ops/weekly-update/plans/WP-20261214-form-hoi-dataset.json",
+      "editions": [
+        "source:2026-12-09:form-hoi-paper-v1"
+      ],
+      "status": "written",
+      "operations": 10,
+      "cells": 199,
+      "private_cells": 0,
+      "public_plan_sha256": "857e0f6b771c8381417243b0f23d5c31ffa1c47a0217a738db5ebb159a1dc7d5",
+      "written_at": "2026-12-14T11:39:27.193Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "cells_checked": 199,
+        "unlisted_blank_cells_checked": 15,
+        "neighbour_cells_checked": 3312,
+        "unexpected_changes": 0,
+        "receipt": "ops/datasets/2026-12-14-form-hoi/native-readback-summary.json"
+      },
+      "publication_hold": {
+        "d1_authorised": false,
+        "merge_authorised": false,
+        "pages_authorised": false,
+        "reason": "Current instruction covers native write and PR preparation only."
+      },
+      "next": "Review this draft PR. Do not write this plan again. D1, merging and publication require a later explicit instruction from Javier."
     }
   ]
 }
