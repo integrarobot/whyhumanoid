@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261214-0804-voyah-catalogo-publicado",
+  "tarea": "Publicar y verificar el caso de VOYAH/Xiaolan ya incorporado al maestro",
+  "origen": "Conciliación diaria del maestro completo; autorización vigente de Javier para publicar las novedades justificadas sin nueva petición por noticia",
+  "fecha": "2026-12-14T08:04:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Publicadas las tres evidencias de un único caso VOYAH/Xiaolan y su ficha de operador;324 registros representan179 casos. No se repiten las141 celdas escritas anteriormente.",
+    "Una aplicación del alcance exclusivo Deployments y sus relaciones, con321 registros anteriores idénticos y cero bajas. Se conservan las publicaciones concurrentes de Planner y Benchmarks."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Caso de VOYAH/Xiaolan",
+      "url": "https://whyhumanoid.com/deployments/voyah-xiaolan-wuhan-golden-factory-2026/"
+    },
+    {
+      "etiqueta": "VOYAH",
+      "url": "https://whyhumanoid.com/companies/voyah/"
+    },
+    {
+      "etiqueta": "Contenido PR783",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/783"
+    },
+    {
+      "etiqueta": "Main publicado",
+      "url": "https://github.com/integrarobot/whyhumanoid/commit/bb26d2f17b617ba79a03f59f6ef82c2e6c780567"
+    }
+  ],
+  "despliegue": [
+    "PR783: head 5ff95eb4a14ecabc51aa48c45ef15cea2fed6f73,CI 49226331679,merge 2bf7f0b4c9aa46623c925a9cdf66826be0b7ada4 y Pages 49228932176 correctos. Reutilizados el avance de main bb26d2f/CI 49229148869/Pages 49229147237 para conservar el sello de Benchmarks.",
+    "Simulación 49229790071, aplicación 49230129931 y comparación posterior 49230400076 correctas; snapshot 2026-12-14T06:50:03.000Z. Estimación de 431 escrituras, con cuota real y cola comprobadas inmediatamente antes.",
+    "No hace falta otro despliegue de Worker: los 19 atlas y el documento de VOYAH ya coinciden en producción. Se mantiene la versión 2060dbbc y no se cambia runtime, bindings, acceso, credenciales ni cobro."
+  ],
+  "verificaciones": [
+    "324 registros completos,47 columnas y13.200 valores no vacíos iguales al maestro por comparación posterior autorizada.321 evidencias previas conservadas; cero cambios imprevistos o bajas.",
+    "5.832 campos públicos comparados con el conector nativo MCP, paginación completa,18 campos por registro y todas las identidades anteriores conservadas. Feed HTTP público completo idéntico.",
+    "13 archivos/rutas públicos exactos al main publicado y ocho vistas reales de caso/empresa a 320/1440 px con y sin JavaScript. Dos capturas móviles inspeccionadas.",
+    "19 atlas HTTP/MCP exactos y documento de empresa/buscador correcto. Todos los datos anteriores del grafo y buscador de empresas iguales;38 posiciones alfabéticas desplazadas por la nueva entrada.",
+    "REST de registros requiere clave (401), límite respetado; no se afirma acceso de suscriptor a la interfaz ni REST autenticado. Se verifica el almacenamiento completo mediante el workflow autorizado."
+  ],
+  "pendientes": [
+    "La atribución del hardware a NAVIAI WA2 no está confirmada por la fuente de la instalación; se conserva como evaluación separada, sin inventar modelo/fabricante ni volver a publicar el caso.",
+    "Las ocho carencias históricas ya tienen evaluación por fuente/entidad y siguen requiriendo planes y publicación; CoPAEI y RobotSkills conservan su traspaso independiente."
+  ],
+  "siguiente_accion": "Codex continúa los planes acotados de las noticias más antiguas y registra las nuevas fuentes de identidad cuando existan; la tarea diaria sigue activa en la carpeta renombrada por Javier."
+}
