@@ -31,7 +31,6 @@ import { applySocialImage } from './social-view.mjs';
 import { countryNames } from '../server/src/search/vocabulary.js';
 import { deploymentOperationCases, renderHomeAdoption, renderHomeDeploymentOperation } from './deployments-view.mjs';
 import { renderHomeBenchmarkResults } from './atlas-view.mjs';
-import { componentsModel, renderComponentReviewSummary } from './components-view.mjs';
 import { publicCases } from '../server/src/public/cases.js';
 import { renderEvolutionCarousel } from './evolution-view.mjs';
 import { robotDisplayName, robotPresentation } from './robot-presentation.mjs';
@@ -41,6 +40,7 @@ import { categoryIcon, taskIcon } from './icons.mjs';
 import { publication, humanoidSummary } from './publication.mjs';
 import { renderDailySignup } from './daily-signup-view.mjs';
 import { subscriptionBenefitsHtml, SUBSCRIPTION_NOTE } from './offer-view.mjs';
+import { applyHomeLayout, homeFeatured } from './home-layout-view.mjs';
 
 // Where the catalogue sends buyers: the premium app on the production backend. Change it here when
 // premium.whyhumanoid.com is set up as a custom domain.
@@ -367,13 +367,13 @@ export function renderPathsMini() {
 export function renderFooterHelp() {
   return `<!-- footer-help:start --><style>${FOOTER_CSS}.foot .site-foot{margin:0;flex-basis:100%}</style>${renderSiteFooterNav()}<!-- footer-help:end -->`;
 }
-// These two figures are supplied by Javier. The rest are generated from the public catalogue snapshots.
-const PAID_SUBSCRIBERS = 44;
-const COMPLETED_REPORTS = 3;
+// Non-catalogue figures retain their source and reporting date. Newsletter
+// subscribers are not paying subscribers (Javier, 14 December 2026).
+const homeMetricSources = JSON.parse(readFileSync(new URL('tools/home-metrics.json', root), 'utf8'));
 const countText = (value) => value.toLocaleString('en-US');
 
 // Cloudflare Web Analytics for the two public hostnames, used if the live lookup is unavailable.
-const visitSnapshot = { visits: 1660, through: '2026-11-30' };
+const visitSnapshot = homeMetricSources.visits;
 const throughText = (date) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
@@ -384,27 +384,27 @@ function homeMetrics() {
   return [
     ['humanoids', 'Humanoid robot models', counts.humanoids, '#humanoids'],
     ['deployments', 'Deployment cases', counts.deployments, '/deployments/'],
-    ['other-robots', 'Other robots', counts['other-robots'], '/other-robots/'],
+    ['other-robots', 'Other robot catalogue entries', counts['other-robots'], '/other-robots/'],
     ['software', 'Software entries', counts.software, '/software/'],
     ['simulators', 'Simulator profiles', counts.simulators, '/simulators/'],
     ['components', 'Components', counts.components, '/components/'],
     ['datasets', 'Data resources', counts.datasets, '/datasets/'],
     ['investment', 'Listed companies', counts.investment, '/investment/'],
-    ['integrators', 'Integrators', counts.integrators, '/integrators/'],
+    ['integrators', 'Integrator directory entries', counts.integrators, '/integrators/'],
     ['benchmarks', 'Benchmarks', counts.benchmarks, '/benchmarks/'],
     ['reports', 'External research reports', counts.reports, '/research/'],
     ['visits', 'Website visits (30 days)', visitSnapshot.visits],
-    ['subscribers', 'Paid subscribers', PAID_SUBSCRIBERS],
-    ['completed-reports', 'Client reports completed', COMPLETED_REPORTS],
+    ['subscribers', 'Newsletter subscribers', homeMetricSources.newsletter_subscribers.value, null, homeMetricSources.newsletter_subscribers.reported_at],
+    ['completed-reports', 'Client reports completed', homeMetricSources.completed_reports.value, null, homeMetricSources.completed_reports.reported_at],
   ];
 }
 
 function renderStatistics(metrics, visitsScript, evidenceSummaries) {
-  const cells = metrics.map(([key, label, value, href]) => {
+  const cells = metrics.map(([key, label, value, href, reportedAt]) => {
     const number = `<b${key === 'humanoids' ? ' id="h-n"' : ''}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b>`;
     const asOf = key === 'visits'
       ? `<small>Through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>`
-      : '';
+      : reportedAt ? `<small>Reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : '';
     const content = `${number}<span>${label}</span>${asOf}`;
     return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
   }).join('');
@@ -416,7 +416,7 @@ function renderStatistics(metrics, visitsScript, evidenceSummaries) {
 }
 
 function renderFooterStatistics(metrics) {
-  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
+  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href, reportedAt]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}${key === 'visits' ? ` <small>through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>` : reportedAt ? ` <small>reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : ''}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
 }
 
 // The site's WebSite node with its publisher (tools/structured-data.mjs): on the home page only, replaced on every build.
@@ -429,6 +429,7 @@ export function applyWebsiteLd(html) {
 export function renderIndex(html, data) {
   html = applyWebsiteLd(applySocialImage(applyBrand(html)));
   data.humanoidSummary = humanoidSummary(data);
+  data.homeFeatured = homeFeatured(data);
   for (const [id, key] of Object.entries({ 'r-n': 'records', 'r-c': 'countries', 'r-hw': 'height_mass', 'r-f': 'funding', 'r-s': 'specs' })) {
     html = html.replace(new RegExp(`(<span class="v" id="${id}">)[\\s\\S]*?(</span>)`), (_, open, close) => open + data.humanoidSummary[key] + (['r-hw', 'r-f', 'r-s'].includes(id) ? `<small> of ${data.humanoidSummary.records}</small>` : '') + close);
   }
@@ -462,7 +463,7 @@ export function renderIndex(html, data) {
   const evolution = JSON.parse(readFileSync(new URL('data/evolution/charts.json', root), 'utf8'));
   const ver = (f) => createHash('sha256').update(readFileSync(new URL(f, root))).digest('hex').slice(0, 10);
   html = html.replace(/<script src="\/assets\/(home-catalogue|database-browser)\.js(?:\?[^"]*)?"><\/script>/g, (_, name) => `<script src="/assets/${name}.js?v=${ver(`assets/${name}.js`)}"></script>`);
-  const carousel = renderEvolutionCarousel(evolution).replace('<!-- evolution:start -->', `<!-- evolution:start -->\n      <link rel="stylesheet" href="/assets/evolution.css?v=${ver('assets/evolution.css')}">`).replace('<!-- evolution:end -->', `<script src="/assets/evolution.js?v=${ver('assets/evolution.js')}" defer></script>\n      <!-- evolution:end -->`);
+  const carousel = renderEvolutionCarousel({ ...evolution, charts: evolution.charts.filter((c) => c.id !== 'components') }).replace('<!-- evolution:start -->', `<!-- evolution:start -->\n      <link rel="stylesheet" href="/assets/evolution.css?v=${ver('assets/evolution.css')}">`).replace('<!-- evolution:end -->', `<script src="/assets/evolution.js?v=${ver('assets/evolution.js')}" defer></script>\n      <!-- evolution:end -->`);
   // Why Humanoid? Daily (2 Dec 2026): the compact signup band after the hero and its charts, right before the
   // statistics (Javier, 2 Dec 2026: horizontal, across the full width, so the charts keep their place in the hero), with
   // the same shared stylesheet and script as /news/ (tools/daily-signup-view.mjs). The page carries this one form.
@@ -479,20 +480,20 @@ export function renderIndex(html, data) {
     `<link rel="stylesheet" href="/assets/deployment-operation.css?v=${ver('assets/deployment-operation.css')}">`,
     renderHomeDeploymentOperation(deploymentOperationCases(cases, deploymentData.snapshot)),
     renderHomeBenchmarkResults(benchmarks),
-    renderComponentReviewSummary(componentsModel(), { home: true }),
   ].join('\n');
   const metrics = homeMetrics();
   const counts = /<!-- statistics:start -->[\s\S]*?<!-- statistics:end -->/;
   const footer = /<!-- footer-statistics:start -->[\s\S]*?<!-- footer-statistics:end -->/;
   const adoptionStyles = `<link rel="stylesheet" href="/assets/adoption-summary.css?v=${ver('assets/adoption-summary.css')}">`;
   const visitsScript = `<script src="/assets/site-visits.js?v=${ver('assets/site-visits.js')}" defer></script>`;
-  return html.replace(cats, () => renderCategories(data))
+  const rendered = html.replace(cats, () => renderCategories(data))
     .replace(adoption, () => carousel)
     .replace(signup, () => signupBlock)
     .replace(explorer, () => `<!-- adoption-explorer:start -->\n${adoptionStyles}\n${renderHomeAdoption(cases, projection.companies, String(deploymentData.snapshot).slice(0, 10))}\n<!-- adoption-explorer:end -->`)
     .replace(counts, () => renderStatistics(metrics, visitsScript, evidenceSummaries))
     .replace(footer, () => renderFooterStatistics(metrics))
     .replace(block, (_, open, close) => `${open}${json}${close}`);
+  return applyHomeLayout(rendered, data, ver('assets/home-layout.css'));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {

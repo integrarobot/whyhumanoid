@@ -23,9 +23,12 @@
   MODELS.forEach(m => { m.slug = slugOf(m); const pr = PRESENT[m.id]; m.name = DATA.shortNames?.[m.id] || pr?.name || robotName(m); m.hay = [m.lab, m.name, pr?.name, robotName(m), F(m,'Country'), m.c.join(' '), F(m,'Software'), F(m,'Platform / mobility'), F(m,'Model checked')].join(' ').toLowerCase(); });
   const byId = new Map(MODELS.map(m => [m.id, m]));
   const bySlug = new Map(MODELS.map(m => [m.slug, m]));
+  const FEATURED = DATA.homeFeatured.map(item => byId.get(item.id));
+  const featuredLabels = new Map(DATA.homeFeatured.map(item => [item.id, item.name]));
+  const featuredOrder = new Map(FEATURED.map((m, i) => [m.id, i]));
 
   // Estado
-  const st = { q: '', mob: 'all', country: 'all', ver: 'all', sort: 'lab', sel: null };
+  const st = { q: '', mob: 'all', country: 'all', ver: 'all', sort: 'featured', sel: null };
   const MOBS = ['Bipedal', 'Wheeled', 'Bipedal or wheeled', 'Torso or arms', 'DIY or open', 'Software or other', 'No data'];
 
   function match(m) {
@@ -44,6 +47,7 @@
   function sorted(list) {
     const a = list.slice();
     const desc = k => (x, y) => (y[k] == null) - (x[k] == null) || (y[k] || 0) - (x[k] || 0) || collator.compare(x.lab, y.lab);
+    if (st.sort === 'featured') a.sort((x, y) => featuredOrder.get(x.id) - featuredOrder.get(y.id));
     if (st.sort === 'lab') a.sort((x, y) => collator.compare(x.lab, y.lab) || collator.compare(x.name, y.name));
     if (st.sort === 'h') a.sort(desc('h'));
     if (st.sort === 'w') a.sort(desc('w'));
@@ -71,7 +75,7 @@
     $('#q-rows').textContent = `Why ${N} records?`;
     $('#a-rows').textContent = `The catalogue counts ${N} identified robot models. Entries whose scope is uncertain are listed separately on the Humanoids page. Source records, software and duplicate identities are not additional robot models.`;
     const note = $('#preview-note');
-    note.textContent = `The complete catalogue is free: all ${N} records, with search and filters. Components is also free in full. The subscription adds complete Deployments, the Deployment Planner and authenticated catalogue access for your agents, for ${DATA.access.price}${DATA.access.checkout_open ? '' : '; new subscriptions are temporarily unavailable'}. `;
+    note.textContent = `The complete catalogue is free: all ${N} records. This page presents ten selected robots. The subscription adds complete Deployments, the Deployment Planner and authenticated catalogue access for your agents, for ${DATA.access.price}${DATA.access.checkout_open ? '' : '; new subscriptions are temporarily unavailable'}. `;
     if (DATA.access.url) {
       const link = document.createElement('a');
       link.href = DATA.access.url;
@@ -97,11 +101,15 @@
   tick(); setInterval(tick, 1000);
 
   // Filtros
-  const mobCounts = {}; MODELS.forEach(m => mobCounts[m.mob] = (mobCounts[m.mob] || 0) + 1);
-  $('#f-mob').innerHTML = [['all', 'All', N], ...MOBS.filter(k => mobCounts[k]).map(k => [k, k, mobCounts[k]])]
+  const mobCounts = {}; FEATURED.forEach(m => mobCounts[m.mob] = (mobCounts[m.mob] || 0) + 1);
+  $('#f-mob').innerHTML = [['all', 'All', FEATURED.length], ...MOBS.filter(k => mobCounts[k]).map(k => [k, k, mobCounts[k]])]
     .map(([k, l, n]) => `<button class="chip" type="button" data-mob="${esc(k)}" aria-pressed="${k === 'all'}">${esc(l)}<span class="n tn">${n}</span></button>`).join('');
   const cList = [...countries.entries()].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
-  $('#f-country').innerHTML = `<option value="all">All (${N})</option>` + cList.map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join('') + `<option value="none">No country given (${noCountry})</option>`;
+  const featuredCountries = new Map();
+  FEATURED.forEach(m => m.c.forEach(c => featuredCountries.set(c, (featuredCountries.get(c) || 0) + 1)));
+  // Keep the full country choices: the chart can select a country with no featured
+  // model, in which case the empty state still links to the complete catalogue.
+  $('#f-country').innerHTML = `<option value="all">All (${FEATURED.length})</option>` + cList.map(([c]) => `<option value="${esc(c)}">${esc(c)} (${featuredCountries.get(c) || 0} selected)</option>`).join('') + `<option value="none">No country given (${FEATURED.filter(m => !m.c.length).length})</option>`;
 
   // Registro
   const mark = (txt, cls, title) => `<i class="st ${cls}" title="${esc(title)}" aria-label="${esc(title)}">${txt}</i>`;
@@ -109,13 +117,13 @@
   const sMark = m => m.chk.specs === 'reviewed' ? mark('S', 'ok', 'Specifications reviewed') : m.chk.specs === 'inherited' ? mark('S', 'warn', 'Specifications carried over, not revalidated') : m.chk.specs === 'unpublished' ? mark('S', 'mute', 'Specifications not published') : mark('S', 'mute', 'Specifications status unknown');
   const num = v => v == null ? '<span class="c-num na">·</span>' : `<span class="c-num">${+v.toFixed(1)}</span>`;
   function renderRows() {
-    const list = sorted(MODELS.filter(match));
+    const list = sorted(FEATURED.filter(match));
     $('#rows').innerHTML = list.map(m => {
       const pay = lead(F(m, 'Payload/carry (kg)'));
       const cty = m.c.length ? m.c.join(' / ') : '·';
       const meta = [cty, m.mob, m.h ? `${+m.h.toFixed(1)} cm` : null, m.w ? `${+m.w.toFixed(1)} kg` : null].filter(Boolean).join(' · ');
       return `<div role="listitem"><button class="row grid-cols" type="button" data-id="${m.id}" aria-current="${st.sel === m.id}">
-        <span class="c-name"><span class="lab">${esc(m.lab)}</span><span class="rb">${esc(m.name)}</span></span>
+        <span class="c-name"><span class="lab">${esc(m.lab)}</span><span class="rb">${esc(featuredLabels.get(m.id))}</span></span>
         <span class="c-txt">${esc(cty)}</span>
         <span class="c-txt">${esc(m.mob)}</span>
         ${num(m.h)}${num(m.w)}${pay ? `<span class="c-num">${esc(pay)}</span>` : '<span class="c-num na">·</span>'}
@@ -123,10 +131,10 @@
         <span class="c-meta">${esc(meta)}</span>
       </button></div>`;
     }).join('');
-    $('#count').hidden = list.length === N;
-    $('#count').textContent = list.length === N ? '' : `${list.length} of ${N} records`;
+    $('#count').hidden = list.length === FEATURED.length;
+    $('#count').textContent = list.length === FEATURED.length ? '' : `${list.length} of ${FEATURED.length} selected robots`;
     $('#empty').hidden = list.length > 0;
-    const filtered = st.q || st.mob !== 'all' || st.country !== 'all' || st.ver !== 'all';
+    const filtered = st.q || st.mob !== 'all' || st.country !== 'all' || st.ver !== 'all' || st.sort !== 'featured';
     $('#reset').hidden = !filtered;
     $('#q-clear').hidden = !st.q;
     document.querySelectorAll('#f-mob .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.mob === st.mob));
@@ -190,7 +198,7 @@
 
   // Países
   const maxC = Math.max(...countries.values());
-  $('#bars').innerHTML = cList.map(([c, n]) => `<button class="bar" type="button" data-c="${esc(c)}" aria-pressed="false" aria-label="${esc(c)}: ${n} records. Filter humanoids"><span class="nm">${esc(c)}</span><span class="tr"><span class="fl" style="width:${(n / maxC * 100).toFixed(1)}%"></span></span><span class="ct">${n}</span></button>`).join('');
+  $('#bars').innerHTML = cList.map(([c, n]) => `<button class="bar" type="button" data-c="${esc(c)}" aria-pressed="false" aria-label="${esc(c)}: ${n} catalogue models. Filter selected robots"><span class="nm">${esc(c)}</span><span class="tr"><span class="fl" style="width:${(n / maxC * 100).toFixed(1)}%"></span></span><span class="ct">${n}</span></button>`).join('');
   $('#bars').addEventListener('click', e => {
     const b = e.target.closest('.bar'); if (!b) return;
     st.country = st.country === b.dataset.c ? 'all' : b.dataset.c;
@@ -209,7 +217,7 @@
     for (let y = y0; y <= y1; y++) {
       const cx = l + step * (y - y0) + step / 2, v = yc[y] || 0, h = v / mx * (H - t - b);
       if (v) s += `<path class="col" d="M${cx - bw / 2},${H - b} V${H - b - h + 2} q0,-2 2,-2 H${cx + bw / 2 - 2} q2,0 2,2 V${H - b} Z"><title>${y}: ${v} records</title></path><text class="cn" x="${cx}" y="${H - b - h - 6}" text-anchor="middle">${v}</text>`;
-      s += `<text class="yl" x="${cx}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+      if ((y - y0) % 3 === 0 || y === y1) s += `<text class="yl" x="${cx}" y="${H - 8}" text-anchor="middle">${y}</text>`;
     }
     $('#years').innerHTML = s;
     const undated = N - DATA.introductions.dated;
@@ -369,7 +377,7 @@
   // The same words in the global search of the full database app (visitors search the free data there).
   $('#q').addEventListener('input', e => { const v = e.target.value.trim(); $('#q-all').href = v ? `/app/#search?${new URLSearchParams({ q: v })}` : '/app/#search'; });
   $('#q').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { const first = sorted(MODELS.filter(match))[0]; if (first) select(first.id, { scroll: true }); }
+    if (e.key === 'Enter') { const first = sorted(FEATURED.filter(match))[0]; if (first) select(first.id, { scroll: true }); }
     if (e.key === 'Escape') { e.target.value = ''; st.q = ''; renderRows(); }
   });
   $('#q-clear').addEventListener('click', () => { $('#q').value = ''; st.q = ''; renderRows(); $('#q').focus(); });
@@ -381,7 +389,7 @@
   $('#f-country').addEventListener('change', e => { st.country = e.target.value; renderRows(); });
   $('#f-ver').addEventListener('change', e => { st.ver = e.target.value; renderRows(); });
   $('#f-sort').addEventListener('change', e => { st.sort = e.target.value; renderRows(); });
-  function resetAll() { st.q = ''; st.mob = 'all'; st.country = 'all'; st.ver = 'all'; $('#q').value = ''; $('#f-country').value = 'all'; $('#f-ver').value = 'all'; renderRows(); }
+  function resetAll() { st.q = ''; st.mob = 'all'; st.country = 'all'; st.ver = 'all'; st.sort = 'featured'; $('#q').value = ''; $('#f-country').value = 'all'; $('#f-ver').value = 'all'; $('#f-sort').value = 'featured'; renderRows(); }
   $('#reset').addEventListener('click', resetAll);
   $('#empty-reset').addEventListener('click', resetAll);
   $('#rows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) select(+b.dataset.id); });
@@ -391,6 +399,6 @@
   // Arranque: ficha enlazada o una de referencia
   renderRows();
   const fromHash = bySlug.get(location.hash.slice(1));
-  const start = fromHash || MODELS.find(m => m.lab === 'Boston Dynamics') || MODELS[0];
+  const start = fromHash || FEATURED[0];
   select(start.id, { hash: !!fromHash, open: !!fromHash });
 })();
