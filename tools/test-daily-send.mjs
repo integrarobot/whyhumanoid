@@ -807,3 +807,38 @@ test('no contacts call is ever made, and the provider wrapper refuses any path o
   const src = readFileSync(new URL('./daily-send.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(src.replace(/\/contact\/i|contacts endpoint|contact writer|contacts call/g, ''), /contacts/i);
 });
+
+test('product status is optional, separate from news counts, and visible before the footer in both parts', () => {
+  const base = edition(); const old = renderEdition(base);
+  assert.doesNotMatch(old.html + old.text, /What’s new in whyhumanoid/);
+  const update = { title: 'Try our locomotion lab', summary: 'Change friction and apply a push in a simulated environment.', url: 'https://whyhumanoid.com/simulators/labs/asimov-1/', link_label: 'Open the lab' };
+  const next = { ...base, product_update: update }; assert.deepEqual(editionProblems(next), []);
+  const r = renderEdition(next);
+  for (const [part, footer] of [[r.html, FOOTER_MARK], [r.text, TEXT_FOOTER_MARK]]) {
+    assert.ok(part.includes(update.title)); assert.ok(part.includes(update.summary)); assert.ok(part.includes(update.url));
+    assert.ok(part.indexOf('What’s new in whyhumanoid') < part.indexOf(footer));
+    assert.equal(part.split(UNSUBSCRIBE_PLACEHOLDER).length - 1, 1);
+  }
+  assert.match(r.text, /3 developments/); assert.notEqual(r.digest, old.digest);
+  assert.ok(readingMinutes({ ...next, product_update: { ...update, summary: 'word '.repeat(190).trim() } }) > readingMinutes(base));
+});
+
+test('product updates reject private/external destinations, injection, oversized copy and extra private metadata', () => {
+  const valid = { title: 'Try our lab', summary: 'A new published experiment.', url: 'https://whyhumanoid.com/simulators/', link_label: 'Try it' };
+  for (const url of ['https://outside.org/lab/', 'https://whyhumanoid.com.evil.org/', 'https://whyhumanoid.com/app/', 'https://whyhumanoid.com/v1/private', 'https://whyhumanoid.com/simulators/?token=private', 'https://whyhumanoid.com/simulators/#internal', 'http://whyhumanoid.com/simulators/']) assert.ok(editionProblems(edition(DATE, { product_update: { ...valid, url } })).length, url);
+  for (const patch of [{ summary: '<script>bad</script>' }, { title: '{{injected}}' }, { summary: 'x'.repeat(1001) }, { broadcast_id: 'private' }, { intake_id: 'news_' + '1'.repeat(20) }]) assert.ok(editionProblems(edition(DATE, { product_update: { ...valid, ...patch } })).length);
+  assert.ok(editionProblems(edition(DATE, { product_update: null })).length);
+});
+
+test('changing a product status note changes the frozen digest and provider drift still blocks scheduling', async () => {
+  const update = { title: 'New browser experiment', summary: 'Our lab is available.', url: 'https://whyhumanoid.com/simulators/', link_label: 'Try it' };
+  const e = edition(DATE, { product_update: update });
+  assert.notEqual(renderEdition(e).digest, renderEdition({ ...e, product_update: { ...update, summary: 'Different reviewed copy.' } }).digest);
+  const dir = privateDir(), env = ENV(dir), fake = fakeResend();
+  try {
+    const draft = await run(['draft', editionFile(e)], { env, fetch: fake.fetch }); assert.equal(draft.code, 0);
+    fake.broadcasts[0].html = fake.broadcasts[0].html.replace('Our lab is available.', 'Unreviewed change.');
+    const result = await run(['schedule'], { env, fetch: fake.fetch }); assert.notEqual(result.code, 0);
+    assert.ok(!fake.calls.some(c => c.path.endsWith('/send')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

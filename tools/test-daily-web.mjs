@@ -80,3 +80,15 @@ test('the real latest edition is complete, dated and escaped, with no email-only
   const hostile = structuredClone(record); hostile.edition.intro = '<script>alert(1)</script>';
   assert.ok(renderDailyWeb(hostile).includes('&lt;script&gt;')); assert.doesNotMatch(renderDailyWeb(hostile), /<script>/);
 });
+
+test('a sent product update survives public projection without becoming another sector story', () => {
+  const update = { title: 'Try a published simulation', summary: 'A new lab, not a physical robot test.', url: 'https://whyhumanoid.com/simulators/labs/asimov-1/', link_label: 'Try the lab' };
+  const p = packet('2026-12-15', e => { e.product_update = update; });
+  const record = publish(p); assert.deepEqual(record.edition.product_update, update);
+  assert.equal(dailyNewsGroup(record).items.length, 2);
+  const html = renderDailyWeb(record); assert.match(html, /What’s new in whyhumanoid/); assert.ok(html.includes(update.summary));
+  assert.ok(html.indexOf('id="product-update"') < html.indexOf('<footer'));
+  assert.ok(html.includes('href="' + update.url + '"'));
+  const altered = structuredClone(p); altered.e.product_update.summary = 'Unreviewed replacement'; assert.throws(() => publish(altered));
+  const scheduled = structuredClone(p); scheduled.receipt.stage = 'scheduled'; assert.throws(() => publish(scheduled));
+});

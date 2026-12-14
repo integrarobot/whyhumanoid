@@ -16,6 +16,7 @@ export const SITE_URL = 'https://whyhumanoid.com/';
 export const KICKER = 'Robotics & Physical AI Daily';
 export const FOOTER_MARK = '<!-- wh-daily-footer -->';
 export const TEXT_FOOTER_MARK = '\n-- \n';
+export const PRODUCT_UPDATE_LABEL = 'What’s new in whyhumanoid';
 
 // assets/pages.css tokens; bone-2, bone-3, line and line-2 are bone mixed over ink-1 at 72, 58, 10 and 22 per cent.
 export const COLORS = { ink0: '#0B0C0E', ink1: '#111316', bone: '#EAE6DD', bone2: '#ADABA5', bone3: '#8F8D89', line: '#27282A', line2: '#414142', amber: '#F0A23B', amberHi: '#FFBA5E', neon: '#B9FA69' };
@@ -37,7 +38,7 @@ export const shortDate = (date) => fmt(date, { day: 'numeric', month: 'short', y
 // The count and reading time of the edition heading: every story once, about 200 words a minute.
 export const developments = (e) => 1 + e.stories.length;
 export function readingMinutes(e) {
-  const words = [e.subject, e.intro, ...(e.glance ?? []), e.lead.title, e.lead.summary, ...e.stories.flatMap((s) => [s.title, s.summary])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
+  const words = [e.subject, e.intro, ...(e.glance ?? []), e.lead.title, e.lead.summary, ...e.stories.flatMap((s) => [s.title, s.summary]), ...(e.product_update ? [e.product_update.title, e.product_update.summary] : [])].filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
 }
 const countLine = (e) => { const n = developments(e); return `${n} ${n === 1 ? 'development' : 'developments'}`; };
@@ -97,6 +98,13 @@ ${label(`${pad(i + 1)} &middot; ${t.stories.length} ${t.stories.length === 1 ? '
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${t.stories.map((s, j) => storyHtml(s, j === t.stories.length - 1)).join('\n')}
 </table>`, '18px 24px 0 24px')),
+    e.product_update ? row(`${sectionRule}
+${spacer(16)}
+${label('Product update', C.neon)}
+<h2 style="margin:2px 0 12px 0;${SERIF}font-size:24px;line-height:29px;font-weight:400;color:${C.bone};">${PRODUCT_UPDATE_LABEL}</h2>
+<h3 style="margin:0 0 6px 0;${SANS}font-size:17px;line-height:24px;color:${C.bone};${WRAP}">${esc(e.product_update.title)}</h3>
+${para(e.product_update.summary)}
+<p style="margin:12px 0 0 0;${SANS}font-size:15px;line-height:23px;"><a href="${esc(e.product_update.url)}" style="color:${C.amberHi};text-decoration:underline;">${esc(e.product_update.link_label)} &rarr;</a></p>`, '18px 24px 0 24px') : '',
   ].filter(Boolean).join('\n');
   const footer = `${FOOTER_MARK}
 <tr><td style="padding:22px 24px 28px 24px;">
@@ -160,6 +168,7 @@ export function renderText(e) {
     '',
     storyText(e.lead),
     ...topics.flatMap((t, i) => ['', '', `${pad(i + 1)} · ${t.title.toUpperCase()}`, '', t.stories.map(storyText).join('\n\n')]),
+    ...(e.product_update ? ['', '', PRODUCT_UPDATE_LABEL, '', e.product_update.title, '', wrap(e.product_update.summary), '', `${e.product_update.link_label}: ${e.product_update.url}`] : []),
   ].join('\n');
   const footer = `${TEXT_FOOTER_MARK.slice(1)}Each story summarizes its linked sources. Company statements, targets and plans are reported as such, not as verified results.
 

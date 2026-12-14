@@ -272,3 +272,10 @@ Still needs live verification (Codex), before the first real send:
 - Send to a real recipient in tests.
 - Make a purchase, add a provider or add a cron (the scheduled task is Codex's, separately).
 - Put the private intake, frozen editions, the ledger, real segment or topic ids, or the Keychain item in Git.
+
+
+## Product updates (Javier, 14 December 2026)
+
+An optional `product_update` object carries `title`, `summary` (up to 1,000 characters), `url` and `link_label`. It renders as **What’s new in whyhumanoid**, after all news topics and before the footer in both email parts and the sent edition on News. The URL must be a public HTTPS page on whyhumanoid.com, without query or fragment. Content is plain text, reviewed with the edition, frozen and covered by the same digest/readback protections.
+
+This is a product status note, separate from the six news topics, news intake IDs and development count. It contributes to reading time. Use it when a substantive change is shipped and publicly verified; omit it when there is no new update. Say what readers can do, why it is useful and link to it. Plans and work in progress must not be presented as shipped. The first prepared item is the Asimov 1 browser lab, using its public release and capability evidence. A subsequent editorial correction from Javier takes precedence before freezing. The December14 campaign was already scheduled when this request arrived and must not be rewritten or resent. Historical editions without this field retain their exact renderer output and digest.
