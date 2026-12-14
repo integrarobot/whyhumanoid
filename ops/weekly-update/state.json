@@ -506,6 +506,13 @@
       "result": "published_verified",
       "batch_id": "WH-20261214-voyah-xiaolan",
       "file": "ops/weekly-update/runs/2026-12-14-voyah-xiaolan.json"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "Robotics Data Supply: seven source-reviewed provider profiles",
+      "result": "published_verified",
+      "batch_id": "WP-20261214-robotics-data-supply",
+      "file": "ops/weekly-update/runs/2026-12-14-robotics-data-supply.json"
     }
   ],
   "handoffs": [
@@ -2216,6 +2223,103 @@
         "existing_catalogue_unchanged": true
       },
       "next": "After the reviewed plan is on main, verify native preconditions, write and reread 299 cells; export the static supplier snapshot and publish it. No hardware import or product additions."
+    },
+    {
+      "plan_id": "WP-20261214-robotics-data-supply",
+      "plan": "ops/weekly-update/plans/WP-20261214-robotics-data-supply.json",
+      "editions": [
+        "source:undated:dsp-egoscale",
+        "source:undated:dsp-human-archive",
+        "source:undated:dsp-humyn-labs",
+        "source:undated:dsp-toloka",
+        "source:undated:dsp-build-ai",
+        "source:undated:dsp-mecka",
+        "source:undated:dsp-dexset"
+      ],
+      "status": "published",
+      "operations": 7,
+      "cells": 131,
+      "private_cells": 131,
+      "private_payload": {
+        "delivery": "Private local payload retained by the native writer outside Git.",
+        "cells": 131,
+        "sha256": "115c54a29cbf6adc161e5469c3b7fe8dd8badc8e09e784382f536e6c1e180fa2"
+      },
+      "write_receipt": "Plan PR791 merged after exact-head CI success. Native writer applied 131 planned values once; fresh native and complete export readback confirmed zero differences or unexpected changes. Seventy existing tabs preserved; seven automatically derived website links verified.",
+      "independent_readback": {
+        "cells_checked": 131,
+        "differences": 0,
+        "neighbour_cells_checked": 44,
+        "unexpected_changes": 0,
+        "native_cells_checked": 2500,
+        "automatic_url_links_verified": 7
+      },
+      "publication": {
+        "contract": "whyhumanoid/data-supply-publication@1",
+        "status": "published_verified",
+        "checked_at": "2026-12-14T10:54:08.671126+00:00",
+        "plan_id": "WP-20261214-robotics-data-supply",
+        "plan_pr": 791,
+        "content_pr": 794,
+        "reviewed_head": "ed2c27b15f829a9d76092bf9e1e52a45b10b8272",
+        "merge_commit": "9a3e997b45de08bccabe972b7735cabcc590d027",
+        "ci": 49256084541,
+        "pages": 49259601400,
+        "native_cells_written": 131,
+        "native_readback_differences": 0,
+        "unexpected_whole_workbook_changes": 0,
+        "previous_resources_unchanged": 46,
+        "previous_quantities_unchanged": 82,
+        "providers": 7,
+        "provider_ids": [
+          "dsp-build-ai",
+          "dsp-dexset",
+          "dsp-egoscale",
+          "dsp-human-archive",
+          "dsp-humyn-labs",
+          "dsp-mecka",
+          "dsp-toloka"
+        ],
+        "linked_resources": 4,
+        "browser_checks": 48,
+        "http_all_fields_exact": true,
+        "mcp_all_fields_exact": true,
+        "test_mode": "Nonactive TEST Worker Version URL; active TEST traffic preserved",
+        "native_google_sheets_visual_check": true,
+        "web_url": "https://whyhumanoid.com/datasets/#data-supply",
+        "api_url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/datasets",
+        "mcp_call": {
+          "name": "get_atlas",
+          "arguments": {
+            "name": "datasets"
+          }
+        },
+        "source_exported_at": "2026-12-14T09:52:27.005Z",
+        "native_write_readback_exported_at": "2026-12-14T08:54:32.155Z",
+        "native_provider_projection_preserved": true,
+        "d1_import": {
+          "required": false,
+          "reason": "New optional provider projection in the existing public atlas; existing resource and metric rows are unchanged."
+        },
+        "worker_deployment": {
+          "required": true,
+          "reason": "Production verification exposed the missing HTTP Datasets route. The bounded route merged in PR801 was reused and verified against the complete provider projection.",
+          "api_pr": 801,
+          "reviewed_head": "ebf34e73c7114f11f1506a0f3d2f2d71e067ea12",
+          "merge_commit": "bb28d4f32ef6544cb3f433ce40568d047d9539be",
+          "ci": 49262180549,
+          "main_ci": 49264671444,
+          "pages": 49264668631,
+          "active_version": "4d6ca2ce-0bb2-44c0-b8ca-47b70ed22772",
+          "runtime_and_bindings_preserved": true,
+          "active_static_assets_preserved": true,
+          "existing_public_surfaces_preserved": 7
+        },
+        "limits": [
+          "Provider capabilities are source-attributed claims, not independently tested performance or guaranteed availability.",
+          "Unknown licence, exclusivity, pricing and service coverage remain explicit."
+        ]
+      }
     }
   ]
 }
