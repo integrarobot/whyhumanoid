@@ -123,9 +123,14 @@ test('an inconsistent Benchmark Results tab makes the whole import fail', async 
   assert.match(result.error, /Benchmarks: .*not in the Benchmarks catalogue/);
 });
 
-test('the snapshot adds HumanoidDojo protocol without scores and preserves the historical measurements', () => {
-  const fullAtlas = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
-  assert.deepEqual(snapshotProblems(fullAtlas), []);
+test('dated benchmark additions preserve the historical measurements and keep later extractions separate', () => {
+  const published = JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json', import.meta.url), 'utf8'));
+  assert.deepEqual(snapshotProblems(published), []);
+  const later = published.results.filter(r=>r.checked_at==='2026-12-14');
+  assert.equal(later.length,878);
+  const previousResults=published.results.filter(r=>r.checked_at!=='2026-12-14');
+  const previousBenchmarks=published.benchmarks.filter(b=>!['bm-currentdojo','bm-embodied-first-exam','bm-efe-98'].includes(b.id)).map(b=>({...b,observations:previousResults.filter(r=>r.benchmark_id===b.id).length}));
+  const fullAtlas={...published,benchmarks:previousBenchmarks,results:previousResults,counts:{...published.counts,resources:previousBenchmarks.length,resources_with_results:new Set(previousResults.map(r=>r.benchmark_id)).size,observations:previousResults.length,resources_awaiting_results:previousBenchmarks.filter(b=>!b.observations).length}};
   const batch=JSON.parse(readFileSync(new URL('../../ops/benchmarks/expansion-2026-12-11/native-readback.json',import.meta.url),'utf8'));
   const resultIds=new Set(batch.results.map(r=>r[0])),benchmarkIds=new Set(batch.benchmarks.map(r=>r[3]));
   assert.equal(resultIds.size,543);assert.equal(benchmarkIds.size,4);
@@ -300,3 +305,19 @@ test('AA-Sim preserves 307 historical observations and separately adds three Sol
   }
 });
 
+
+
+test('14 December evidence keeps physical bodies, simulation subsets and historical protocol versions separate',()=>{
+ const a=JSON.parse(readFileSync(new URL('../../data/benchmarks/atlas.json',import.meta.url),'utf8'));
+ assert.deepEqual([a.counts.resources,a.counts.resources_with_results,a.counts.observations,a.counts.resources_awaiting_results],[39,39,4160,0]);
+ const current=a.results.filter(r=>r.benchmark_id==='bm-currentdojo');assert.equal(current.length,76);
+ assert.equal(current.find(r=>r.model==='GPT-6.3 Astra'&&r.track==='Whole-body humanoid'&&r.metric==='Full task success rate').value,66.67);
+ assert.equal(current.find(r=>r.model==='GPT-6.3 Astra'&&r.track==='Whole-body humanoid'&&r.metric==='Mean model-call latency').value,13.14);
+ assert.ok(current.every(r=>r.environment==='Real robot'&&r.n_evals===null));
+ const runtime=a.results.find(r=>r.id==='res-efe-runtime-20261212-gpt-6-3-astra-selected-seven');assert.deepEqual([runtime.value,runtime.n_evals,runtime.environment],[4,7,'Simulation']);
+ assert.ok(!a.results.some(r=>r.benchmark_id==='bm-embodied-first-exam'&&r.model==='GPT-6.3 Astra'&&r.track==='Overall, all applicable modes'));
+ const aa=a.results.find(r=>r.id==='res-aa-real-v01-20261212-gpt-6-3-astra-index');assert.equal(aa.value,96);assert.equal(aa.n_evals,null);assert.match(aa.model_configuration,/not stated/);
+ assert.equal(a.results.filter(r=>r.benchmark_id==='bm-humanoiddojo').length,715);assert.equal(a.results.filter(r=>r.benchmark_id==='bm-nvidia-robolab-120').length,70);
+ assert.ok(a.results.filter(r=>r.benchmark_id==='bm-nvidia-robolab-120').every(r=>/80-task/.test(r.benchmark_version)&&r.n_evals===null));
+ assert.ok(a.results.filter(r=>r.benchmark_id==='bm-humanoiddojo').every(r=>r.model!=='GPT-6.3 Astra'));
+});
