@@ -46,12 +46,20 @@
   <p class="kicker">Open robot experiments · Menlo Research</p>
   <h1>Make Asimov walk</h1>
   <p class="lede">A published neural policy sends joint targets to a source robot model. MuJoCo computes its balance, movement and contacts. Change the command and measure the response.</p>
-  <p>Runs locally in your browser. Loading the robot downloads about 45 MB. No account or GPU is required.</p>
+  <p>Asimov loads automatically in your browser (about 45 MB). Once the robot appears, choose a command and press Run policy. No account or GPU is required.</p>
   <p><a href="#source-guide">Explore the open stack</a> · <a href="#experiment-method">Understand this experiment</a> · <a href="/simulators/#robot-labs">Other simulation labs</a></p>
 </article>
 <section class="locomotion-lab" data-locomotion-lab data-state="idle" aria-label="Asimov locomotion experiment">
   <div class="locomotion-scene">
-    <div data-loco-viewport class="locomotion-viewport" role="img" aria-label="Versioned Asimov 1 model in a physics simulation"><p>Load the source model to begin.</p></div>
+    <div data-loco-preview class="locomotion-preview" aria-busy="false">
+      <div data-loco-viewport class="locomotion-viewport" role="img" aria-label="Versioned Asimov 1 model in a physics simulation"></div>
+      <div data-loco-loading class="locomotion-loading">
+        <strong data-loco-loading-title>Asimov 1</strong>
+        <p data-loco-progress>The interactive model loads automatically when JavaScript is available.</p>
+        <progress data-loco-progress-bar aria-label="Loading the robot model and policy" hidden></progress>
+        <button type="button" data-loco-retry hidden>Retry loading</button>
+      </div>
+    </div>
     <div class="locomotion-actions" role="group" aria-label="Camera"><button type="button" data-camera="3d">3D</button><button type="button" data-camera="side">Side</button><button type="button" data-camera="top">Top</button></div>
     <p class="meta">Source geometry · metres · Z up · free base</p>
     <dl class="locomotion-metrics">
@@ -71,8 +79,8 @@
     <label>Published policy<select data-loco-policy><option value="whole-body">September 24 · 23 body actions</option><option value="legs-only">October 17 · 12 leg actions</option></select></label>
     <p data-loco-interface class="meta">78 → 23 or 45 → 12 · both at 50 Hz</p>
     <label>Contact sliding friction <output data-loco-friction-value>0.60</output><input data-loco-friction type="range" min="0.05" max="1.5" step="0.05" value="0.6"></label>
-    <button type="button" data-loco-load class="primary">Load Asimov and policy</button>
-    <p data-loco-status role="status">Ready to load. Physics and downloads start when you choose.</p>
+    <button type="button" data-loco-load class="primary" disabled>Loading Asimov…</button>
+    <p data-loco-status role="status">The robot will appear automatically. The simulation starts when you press Run policy.</p>
     <h3>Velocity command</h3>
     <label>Forward <output data-loco-vx-value>0.00</output> m/s<input data-loco-vx type="range" min="-0.8" max="0.8" step="0.05" value="0" data-needs-model disabled></label>
     <label>Sideways <output data-loco-vy-value>0.00</output> m/s<input data-loco-vy type="range" min="-0.4" max="0.4" step="0.05" value="0" data-needs-model disabled></label>
