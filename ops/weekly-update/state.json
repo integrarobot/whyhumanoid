@@ -1970,10 +1970,10 @@
       "operations": 17,
       "cells": 92,
       "private_cells": 3,
-      "public_plan_sha256": "750cd8f03a907c834312d035e8bd7182417601cf21c422285ba3694ca85bfbb7",
+      "public_plan_sha256": "ceecf0aab765a59ea254f2329a0419e6e04d1fb63b496e8786b09e7ed93ed92e",
       "next": "After exact-head review, CI and merge, native Codex writer checks current cells and table bounds, writes pending cells only, and independently reads back. No source or deployment credit before real publication.",
       "private_payload": {
-        "sha256": "2b748ac3d1f6187891186a0c23562ca359ce9411f1949e7d9e22ea6a4c930ff5",
+        "sha256": "a72e346ccc5c1b15acae884cd395be2000226cfe5d14b17369e2b4ec0a965457",
         "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure."
       },
       "preparation": {

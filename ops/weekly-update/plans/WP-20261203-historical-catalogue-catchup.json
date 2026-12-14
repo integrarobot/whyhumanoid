@@ -1288,7 +1288,7 @@
           "column": "C",
           "header": "DESCRIPTION",
           "expected_previous": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. The page reviewed says code available in December, without a verified download in this review. Reported research success is not deployment reliability.",
-          "proposed": "Joint future-video/action robot model. NVIDIA names Nexuni laundry testing, Foxconn server-manufacturing work and Siemens industrial evaluation. These are source-qualified exploration contexts, not three verified operating deployments. Project code/weights availability requires a separate release check."
+          "proposed": "Jointly predicts future video and robot actions; the project reports manipulation and humanoid experiments. NVIDIA names Nexuni laundry testing, Foxconn server-manufacturing work and Siemens industrial evaluation. These exploration contexts are not three verified operating deployments. Check code and weights against a versioned release; source research success is not deployment reliability."
         }
       ],
       "sources": [
@@ -1355,7 +1355,7 @@
         "key": {
           "column": "A",
           "header": "record_id",
-          "value_hmac": "f92ed4a487787cc53bd98517d23cb6e5ba63e99c77e4e5ca0cd52c63a1efaf17"
+          "value_hmac": "04aa3f905ef8e1a46f05375f11989d68dd9fa1629caef8d977510ac625be25b1"
         }
       },
       "cells": [
@@ -1363,22 +1363,22 @@
           "column": "AN",
           "header": "source_url",
           "private": true,
-          "proposed_hmac": "826db220dc346ff2acb7d3dfee9adbf1b820e7fc20a5f8502bb06ef881fadb70",
-          "expected_previous_hmac": "afca1e295c7fad4244a7be350c210373bd74bbbc762936c1b96c005fd6fae917"
+          "proposed_hmac": "841421dddf63cee612e24de610b01729ea60f25d9def1f8eb51a5eb9f74dd20d",
+          "expected_previous_hmac": "f034efeebe81302e1774a896b41a829ec16121d2f810e710a407b362eff9e26e"
         },
         {
           "column": "AR",
           "header": "publication_date",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a52ed29b057d5768c2ae41077ef21ce6897e4ee380a24afb806d81f2cdf60a23"
+          "proposed_hmac": "a4df57bb27d4ac81dbdb5b863e6fbc0399f834481f44955a0f0c8625b23668e4"
         },
         {
           "column": "AS",
           "header": "accessed_at",
           "private": true,
-          "proposed_hmac": "210ea8eac46796b51d48d428ef9e927c686956c69c3cb03b06d5d99acff12b82",
-          "expected_previous_hmac": "4aaa9df02ad591b85de43e579e8d7bef410d2ca72717f2574ca2015503167b95"
+          "proposed_hmac": "491c8e09c125266442957b2943e9e57b29225f2c17744139a8b7ca7a04c62a4c",
+          "expected_previous_hmac": "c7a099b5ad774a778d4d19c2d51429a089c084e8bd393d69df718165c85ac0aa"
         }
       ],
       "sources": [
@@ -1394,6 +1394,6 @@
   "private_payload": {
     "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure.",
     "cells": 3,
-    "sha256": "2b748ac3d1f6187891186a0c23562ca359ce9411f1949e7d9e22ea6a4c930ff5"
+    "sha256": "a72e346ccc5c1b15acae884cd395be2000226cfe5d14b17369e2b4ec0a965457"
   }
 }
