@@ -1,16 +1,20 @@
-// Additional labs acquire their WebGL contexts only when a visitor opens them.
+// Deferred controls stay disabled until their actual event handlers are ready.
 const details = document.querySelector('#humanoid')?.closest('.secondary-labs');
 if (details) {
+  const starts = [...details.querySelectorAll('[data-legacy-start]')];
+  const notice = details.querySelector('[data-legacy-loading]');
   let loading;
   const load = () => {
     if (!details.open || loading) return;
-    loading = Promise.all([import('./lab.js'),import('./humanoid.js'),import('./newton-playback.js')]).catch(()=>{
-      loading=null;
-      const notice=document.createElement('p');notice.setAttribute('role','alert');
-      notice.textContent='The additional experiments could not load. Close and reopen this section to try again.';
-      details.append(notice);
+    starts.forEach((button) => { button.disabled = true; });
+    if (notice) { notice.hidden = false; notice.textContent = 'Preparing the additional experiments…'; }
+    loading = Promise.all([import('./lab.js'), import('./humanoid.js'), import('./newton-playback.js')]).then(() => {
+      starts.forEach((button) => { button.disabled = false; });
+      if (notice) notice.hidden = true;
+    }).catch(() => {
+      if (notice) { notice.setAttribute('role', 'alert'); notice.textContent = 'The additional experiments could not load. Reload this page to try again.'; }
     });
   };
-  details.addEventListener('toggle',load);
+  details.addEventListener('toggle', load);
   load();
 }

@@ -25,10 +25,10 @@ test('task readiness is specific to engine, physical model and task, with measur
   for(const file of source.files)assert.equal(createHash('sha256').update(read(file.path)).digest('hex'),file.sha256,`${file.path}: source controller evidence is current`);
   for(const r of source.results){assert.equal(r.passed,true);assert.equal(r.summary.fallAtS,null);if(r.mode==='pickup')assert.ok(r.heldOver30cmS>2);else assert.ok(r.objectTiltDeg<25&&r.summary.maximumObjectTravelM>1);}
 });
-test('the articulated lab leads the page, the simulator profiles follow, and the visual demo is secondary',()=>{
+test('the engine library follows Asimov and precedes the secondary physical and guided labs',()=>{
   const dom=new JSDOM(simulatorLanding(simulatorsAtlas(),{explorer:'<section id="model-explorer-test"></section>'})),d=dom.window.document;
   const lab=d.querySelector('[data-physical-lab]'),library=d.querySelector('#engines'),guided=d.querySelector('[data-task-lab]');
-  assert.equal(lab.id,'task-lab');assert.ok(lab.compareDocumentPosition(library)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING);assert.ok(library.compareDocumentPosition(guided)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING);assert.equal(guided.closest('details').open,false);
+  assert.equal(lab.id,'task-lab');assert.ok(library.compareDocumentPosition(lab)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING);assert.ok(library.compareDocumentPosition(guided)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING);assert.equal(guided.closest('details').open,false);
   for(const selector of ['[data-phy-run]','[data-phy-probe]'])assert.equal(d.querySelector(selector).disabled,true,'Execution stays closed until a real worker/model/controller is ready.');
   assert.ok(d.querySelector('[data-phy-method]'));assert.ok(d.querySelector('[data-phy-outcome]'));assert.ok(d.querySelector('[data-phy-export]'));
   dom.window.close();

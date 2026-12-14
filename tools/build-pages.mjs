@@ -1312,9 +1312,9 @@ const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/la
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
   const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
-  const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">\n<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).join('\n');
-  const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n<script type="module" src="/simulators/assets/physical-lab.js?v=${assetVersion('simulators/assets/physical-lab.js')}"></script>\n`;
-  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + `<script type="module" src="/simulators/assets/task-native.js?v=${assetVersion('simulators/assets/task-native.js')}"></script>` + ['legacy-labs'].map((name) =>
+  const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">`).join('\n');
+  const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n`;
+  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
     `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n');
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · Why Humanoid?',

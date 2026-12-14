@@ -1,5 +1,11 @@
 # Simulators implementation handoff
 
+## Landing page and reviewed access, 14 December 2026
+
+The full Asimov locomotion lab is the first interactive section on `/simulators/`, using the same source markup and runtime as its dedicated page. The engine library follows immediately. All catalogue entries have an explicit action, execution mode, prerequisites and official setup route in `tools/simulator-access-view.mjs`. Browser computation, recorded native output and provider environments remain distinct. The web presentation does not alter the master atlas or claim that all native engines are hosted here. Search and access filters are progressive enhancement; without JavaScript all links and profiles remain visible.
+
+Physical and guided task labs are secondary details elements. `simulator-library.js` loads their modules only when opened; fragment links open the containing section, including older permanent anchors. Keep the dedicated Asimov page, historical labs, shared identity and existing access contracts. Test the actual published entry points, not just HTTP status: fresh state changes, resets, exports, replay scrubbing, filters, keyboard, mobile and no-WebGL recovery.
+
 ## Humanoid task laboratory, 2 December 2026
 
 The main lab is generated from `tools/simulators/task-lab.html`. Its controller and measured object dynamics are in `simulators/assets/task-lab-core.js`; the Three.js UI is in `task-lab.js`. MuJoCo computes the suitcase's four wheel hinges and floor contact, or the pickup object's free body under a bounded hand coupling. Robot translation and joint motion are prescribed teaching motions: no dynamic humanoid plant, autonomous balance, finger contact or calibrated product model. The tow acts at the suitcase centre of mass, so handle torque is excluded. Success checks measured object position and, for transport, orientation.

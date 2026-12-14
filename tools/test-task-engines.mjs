@@ -119,7 +119,7 @@ test('landing actually injects the engine buttons and places descriptions and li
   const physical = d.querySelector('[data-physical-lab]');
   assert.ok(physical);
   assert.equal(lab.closest('details').open, false, 'The earlier guided demo is secondary and closed initially.');
-  for (const [a, b] of [[physical, library], [library, lab], [lab, description], [description, explorer]]) {
+  for (const [a, b] of [[library, physical], [physical, lab], [lab, description], [description, explorer]]) {
     assert.ok(a.compareDocumentPosition(b) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING);
   }
   assert.equal(d.querySelectorAll('#engines').length, 1);
