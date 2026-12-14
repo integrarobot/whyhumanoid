@@ -78,7 +78,12 @@ expect(meta('property', 'og:description') === meta('name', 'twitter:description'
 }
 expect(/^User-agent: \*\nAllow: \//.test(readFileSync(new URL('robots.txt', root), 'utf8')), 'robots.txt does not allow crawlers');
 expect(errors.length === 0, `script errors: ${errors.join(' | ')}`);
-expect(rows() === identifiedCount, `rendered rows ${rows()} != catalogue ${manifest.record_count}`);
+const homeData = JSON.parse(document.getElementById('data').textContent);
+const featuredIds = [86, 16, 6, 1, 138, 7, 30, 144, 58, 97];
+expect(rows() === 10, `home renders ${rows()} selected robots, expected 10`);
+expect(JSON.stringify([...document.querySelectorAll('#rows .row')].map(r => Number(r.dataset.id))) === JSON.stringify(featuredIds), 'home selection or order differs from Javier’s ten robots');
+expect(homeData.models.length === manifest.record_count, 'full public catalogue remains available to charts and permanent record links');
+expect(document.querySelector('.featured-more a')?.getAttribute('href') === '/humanoids/', 'no link to the complete humanoid catalogue after the selected rows');
 // The hero counts humanoid robot models: catalogue records minus software and uncertain-scope entries (tools/catalogue-classification.json).
 const classified = JSON.parse(readFileSync(new URL('tools/catalogue-classification.json', root), 'utf8')).records;
 expect(text('#h-n') === String(manifest.record_count - classified.length), `hero total "${text('#h-n')}" is not ${manifest.record_count} records minus ${classified.length} classified apart`);
@@ -112,7 +117,7 @@ const search = document.querySelector('input[type="search"]');
 expect(Boolean(search), 'no search box');
 if (search) {
   const data = JSON.parse(document.getElementById('data').textContent);
-  const target = data.models[1].robot;
+  const target = data.models.find(m => m.id === featuredIds[0]).robot;
   search.value = target;
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 400));
@@ -125,14 +130,20 @@ if (search) {
   search.value = '';
   search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 400));
-  expect(rows() === identifiedCount, 'clearing search does not restore every catalogue row');
+  expect(rows() === 10, 'clearing search does not restore the ten selected robots');
 }
 
 // The homepage dossier links to the reviewed options on the robot's permanent page.
 for (const [id, label] of [[143, 'Where to buy'], [144, 'Where to buy'], [145, 'Where to buy'], [146, 'Where to buy'], [217, 'Request a quote'], [4, null]]) {
   const row = document.querySelector(`#rows .row[data-id="${id}"]`);
-  expect(Boolean(row), `AgiBot robot ${id} is available in the catalogue`);
-  row?.click();
+  if (row) row.click();
+  else {
+    const m = pageData.models.find(m => m.id === id);
+    const slug = 'r-' + (m.lab + '-' + m.robot).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '-' + m.id;
+    dom.window.location.hash = slug;
+    dom.window.dispatchEvent(new dom.window.HashChangeEvent('hashchange'));
+    await new Promise(r => setTimeout(r, 30));
+  }
   const shortcut = document.querySelector('#dossier .d-purchase-shortcut');
   expect((shortcut?.textContent.trim() ?? null) === label, `robot ${id}: expected the appropriate buying shortcut`);
   if (label) expect(shortcut?.getAttribute('href') === `${pageData.pages.robots[id]}#where-to-buy`, `robot ${id}: dossier opens its exact offers`);
@@ -150,7 +161,7 @@ for (const c of pageData.categoryNavigation) {
 }
 expect(!/Data space|Task evaluations|Container handling|Entities/.test(text('#db-index')), 'internal tabs in the public category index');
 expect(pageData.access.open === false, 'page is not in paywall mode');
-const legacyTabs = dbIndex.tabs.filter((t) => t.id !== 'deployments');
+const legacyTabs = dbIndex.tabs.filter((t) => !['deployments', 'hardware', 'component-software'].includes(t.id));
 for (const t of legacyTabs) {
   await go(`#db-${t.id}`);
   const shown = document.querySelectorAll('#db-rows tr.r').length;
@@ -240,8 +251,8 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   const cases = publicCases(publicRows);
   const depPage = new JSDOM(readFileSync(new URL('deployments/index.html', root), 'utf8'));
   expect(!document.getElementById('cuerpos') && !document.getElementById('bc'), 'retired height and mass chart still in the hero');
-  expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Components,Integrators,Datasets,Benchmarks,Research', 'evolution carousel missing from the hero or out of order');
-  expect(document.querySelectorAll('.hero #evo-car .evo-slide').length === 7 && document.querySelectorAll('.hero #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
+  expect([...document.querySelectorAll('.hero #evo-car [role="tab"]')].map((t) => t.textContent).join() === 'Humanoids,Deployments,Integrators,Datasets,Benchmarks,Research', 'evolution carousel missing from the hero or out of order');
+  expect(document.querySelectorAll('.hero #evo-car .evo-slide').length === 6 && document.querySelectorAll('.hero #evo-car .evo-slide.on').length === 1, 'evolution carousel slides');
   expect(document.querySelector('#adoption .dv-grid')?.outerHTML === depPage.window.document.querySelector('#adoption .dv-grid')?.outerHTML, 'home and deployment adoption charts differ');
   for (const stage of ['op', 'pilot', 'unc', 'ann']) {
     const total = cases.filter((c) => c.status.dated && c.status.key === stage).length;
@@ -255,7 +266,7 @@ expect(!document.querySelector('#db-buy, #db-panel .db-lock'), 'paywall elements
   const metrics = [...document.querySelectorAll('#eco li')];
   expect(metrics.slice(0, 2).map((cell) => cell.dataset.metric).join() === 'humanoids,deployments', 'home statistics start out of order');
   expect(text('[data-metric="deployments"] b') === String(cases.length), 'deployment statistics count reports instead of cases');
-  expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => cell.textContent.trim().replace(/\s+/g, '')).join('|'), 'statistics and footer differ');
+  expect(metrics.map((cell) => [...cell.querySelectorAll('b, span')].map((e) => e.textContent).join('').replace(/\s+/g, '')).join('|') === [...document.querySelectorAll('.foot-stats li')].map((cell) => { const core = cell.cloneNode(true); core.querySelectorAll('small').forEach(e => e.remove()); return core.textContent.trim().replace(/\s+/g, ''); }).join('|'), 'statistics and footer differ');
   expect(text('.hero .kicker') === 'Integrarobot database' && !document.querySelector('#quick'), 'old hero copy or quick links still present');
   expect(document.querySelector('#count')?.hidden && !text('#count'), 'unfiltered Humanoids shows a redundant count');
   expect([...document.querySelectorAll('.foot .site-foot a')].slice(0, 3).map((a) => a.textContent).join() === 'About,Answers,Contact', 'footer links do not start with About, Answers and Contact');
@@ -280,7 +291,7 @@ const humanoidsLink = [...document.querySelectorAll('.hud-nav a')].find((a) => a
 expect(humanoidsLink?.textContent.trim() === 'Humanoids', 'navigation does not name the Humanoids section');
 expect(text('#humanoids .h2') === 'Humanoids', `Humanoids section title "${text('#humanoids .h2')}"`);
 expect(Boolean(document.getElementById('catalogue')), 'old #catalogue links no longer have a target');
-expect(![...document.querySelectorAll('.hud-nav a, .h2, label, [aria-label]')].some((e) => /^catalogue$/i.test(e.textContent.trim()) || /catalogue/i.test(e.getAttribute('aria-label') ?? '')), 'a section label still says Catalogue');
+expect(![...document.querySelectorAll('.hud-nav a, .h2, label, [aria-label]')].some((e) => /^catalogue$/i.test(e.textContent.trim()) || /^catalogue$/i.test(e.getAttribute('aria-label') ?? '')), 'a section label still says Catalogue');
 
 const filters = [...document.querySelectorAll('select')];
 if (filters.length) {
@@ -299,5 +310,5 @@ if (failures.length) {
   console.error(`Site verification FAILED:\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Site verification passed: ${identifiedCount} identified robot models rendered (${manifest.record_count - identifiedCount} uncertain entries listed separately), search and filters work on them, ${cardsChecked} preview cards with every field (${valuesChecked} values, ${linksChecked} links) match data/preview, only previews fetched, no script errors.`);
+console.log(`Site verification passed: ten selected robots from ${identifiedCount} catalogue models, selection order and complete-catalogue link correct, search and filters work, ${cardsChecked} preview cards with every field (${valuesChecked} values, ${linksChecked} links) match data/preview, only previews fetched, no script errors.`);
 process.exit(0);

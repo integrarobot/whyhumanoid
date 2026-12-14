@@ -276,13 +276,15 @@
   // Routing: #db-<tab> opens that category; reloads and back/forward restore it.
   function route(scroll) {
     var h = location.hash;
+    // Components belongs to its own category. Keep old shared links useful.
+    if (h === '#db-hardware' || h === '#db-component-software') { location.replace('/components/'); return; }
     if (h === '#db-datasets' && !byId.datasets && DA) { location.replace(DA.path); return; }
     if (h.indexOf('#db-') === 0 && byId[h.slice(4)]) {
       if (!current || current.id !== h.slice(4)) show(h.slice(4));
       if (scroll) document.getElementById('database').scrollIntoView();
     } else if (h === '#humanoids' || h === '#catalogue') {
       mark('humanoids');
-    } else if (!current) show('hardware');
+    }
   }
   window.addEventListener('hashchange', function () { route(true); });
   index.addEventListener('click', function (e) {
@@ -290,6 +292,5 @@
     if (a && a.dataset.id !== 'humanoids' && location.hash === a.getAttribute('href')) { e.preventDefault(); document.getElementById('database').scrollIntoView(); }
   });
   route(location.hash.indexOf('#db-') === 0);
-  if (!current) show('hardware');
   window.WH_DB = { show: show, route: route, status: status };
 })();
