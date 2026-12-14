@@ -1314,11 +1314,11 @@ function simulatorPages(files) {
   const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
   const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">`).join('\n');
   const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n`;
-  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
+  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell-feature.css?v=${assetVersion('simulators/assets/workcell-feature.css')}">\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
     `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n');
   files.set('simulators/index.html', page({
-    title: 'Simulators: run and compare robot physics · Why Humanoid?',
-    description: 'Run published Asimov locomotion policies, test articulated robot physics and G1 object handling, inspect source models and compare simulator requirements.',
+    title: 'Simulators: run and compare robot physics · whyhumanoid',
+    description: 'Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.',
     path: '/simulators/', section: 'simulators', body: simulatorLanding(atlas, { explorer: renderModelExplorer(explorerData(), { scriptSrc: `/simulators/assets/model-explorer.js?v=${assetVersion('simulators/assets/model-explorer.js')}` }) }), head: landingHead, wide: true,
   }));
   const software = versionedSimulatorReviews();
