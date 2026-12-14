@@ -23,7 +23,7 @@ const VIEWPORTS = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], 
 // Each sample page with the h1 that proves it is the real page (not a 404 or a redirect stub).
 const PAGES = [
   ['/humanoids/', /^Humanoids$/], ['/deployments/', /^Deployments$/], ['/components/', /^Components$/], ['/integrators/', /^Integrators$/],
-  ['/software/', /^Software$/], ['/simulators/', /^Robotics simulation lab$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Robotics Evaluation Atlas$/], ['/investment/', /^Investment$/],
+  ['/software/', /^Software$/], ['/simulators/', /^Robotics simulation lab$/], ['/datasets/', /^Robot Learning Data Atlas$/], ['/benchmarks/', /^Humanoid robotics benchmark aggregator$/], ['/investment/', /^Investment$/],
   ['/other-robots/', /^Other Robots\. Automate today\. Build towards humanoids\.$/], ['/research/', /^Research$/],
   ['/humanoids/1x-neo-home-robot-1/', /NEO/], ['/companies/agility-robotics/', /^Agility Robotics$/], ['/deployments/agility-digit-gxo-spanx/', /GXO Logistics/],
   ['/components/cmp-tac-001/', /^DIGIT/], ['/method/', /^Why Humanoid\? Verification Standard v1\.0$/], ['/subscribe/', /subscription/i],
