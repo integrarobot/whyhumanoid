@@ -2,11 +2,18 @@ import { readFileSync } from 'node:fs';
 const escape = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 export function robotLabs() {
   const data = JSON.parse(readFileSync(new URL('../data/simulators/robot-labs.json', import.meta.url)));
-  if (data.schemaVersion !== 1 || !Array.isArray(data.experiments)) throw new Error('Invalid robot experiment registry.');
+  return validateRobotLabs(data);
+}
+export function validateRobotLabs(data) {
+  if (data.schemaVersion !== 1 || !Array.isArray(data.experiments) || !/^\d{4}-\d{2}-\d{2}$/.test(data.reviewedAt)
+    || Object.keys(data).some((k) => !['schemaVersion','reviewedAt','experiments'].includes(k))) throw new Error('Invalid robot experiment registry.');
   const ids = new Set();
+  const fields = ['id','name','maker','path','kind','engine','description','configuration','manifest','source','modelLicence','policyLicence'];
   for (const lab of data.experiments) {
     if (!/^[a-z0-9-]+$/.test(lab.id) || ids.has(lab.id) || lab.path !== `/simulators/labs/${lab.id}/`
-      || lab.kind !== 'fresh-browser-physics' || !lab.modelLicence || !lab.policyLicence || new URL(lab.source).protocol !== 'https:') throw new Error('Invalid robot experiment entry.');
+      || lab.manifest !== `/simulators/assets/robot-labs/${lab.id}/manifest.json` || Object.keys(lab).some((k) => !fields.includes(k))
+      || fields.some((k) => typeof lab[k] !== 'string' || !lab[k].trim()) || lab.kind !== 'fresh-browser-physics'
+      || new URL(lab.source).protocol !== 'https:') throw new Error('Invalid robot experiment entry.');
     ids.add(lab.id);
   }
   return data;

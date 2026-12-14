@@ -3,11 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createLocomotionPolicy } from '../simulators/assets/locomotion-policy.js';
-import { robotLabs } from './robot-labs-view.mjs';
+import { robotLabs, validateRobotLabs } from './robot-labs-view.mjs';
 const root = new URL('../simulators/assets/robot-labs/asimov-1/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root));
 const manifest = JSON.parse(read('manifest.json'));
 const vectors = JSON.parse(readFileSync(new URL('./fixtures/asimov-policy-vectors.json', import.meta.url)));
+test('the public experiment registry refuses undeclared internal fields and incompatible paths', () => {
+  const data = robotLabs();
+  assert.throws(() => validateRobotLabs({ ...data, internalNote: 'private workflow detail' }), /Invalid/);
+  const invalid = structuredClone(data); invalid.experiments[0].privateDetail = 'not a public field';
+  assert.throws(() => validateRobotLabs(invalid), /Invalid/);
+  const path = structuredClone(data); path.experiments[0].manifest = '/elsewhere.json';
+  assert.throws(() => validateRobotLabs(path), /Invalid/);
+});
 test('all distributed model, configuration and policy bytes match the versioned manifest', () => {
   const unique = new Set();
   for (const file of manifest.files) {
