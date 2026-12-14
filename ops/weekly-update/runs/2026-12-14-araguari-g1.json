@@ -1,6 +1,6 @@
 {
   "plan_id": "WP-20261213-araguari-unitree-g1-identity",
-  "status": "written_pending_publication",
+  "status": "published_verified",
   "native_cells_changed": 6,
   "new_cases": 0,
   "new_evidence_records": 0,
@@ -8,5 +8,40 @@
   "native_other_records_preserved": 324,
   "hardware_identity_basis": "Direct editorial visual review of the embedded g1 video; Unitree G1, exact variant and revision not established.",
   "classification_preserved": "E2, testing; autonomy and permanent adoption unestablished.",
-  "retained_existing_source_correction": "The fresh deployment export retains the source-only Motion1/deSter correction already reviewed in WP-20261203-historical-catalogue-catchup, plan PR788. Its native writer and readback are separate; this task performs no additional write for it."
+  "retained_existing_source_correction": "The fresh deployment export retains the source-only Motion1/deSter correction already reviewed in WP-20261203-historical-catalogue-catchup, plan PR788. Its native writer and readback are separate; this task performs no additional write for it.",
+  "publication": {
+    "status": "published_verified",
+    "checked_at": "2026-12-14T09:39:50.886015+00:00",
+    "case_url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/",
+    "plan_pr": 793,
+    "content_pr": 797,
+    "reviewed_head": "69e15f933a39700e803171f538283140f77b3504",
+    "merge_commit": "0ba85853c4d725e6f73cc99d89572d3989354338",
+    "ci": 49252580521,
+    "pages": 49255148212,
+    "dry_run": 49255765810,
+    "apply_run": 49256025258,
+    "postapply_run": 49256220900,
+    "manufacturer": "Unitree",
+    "robot_model": "G1",
+    "robot_version": "Not disclosed",
+    "records_updated": 2,
+    "new_cases": 0,
+    "new_records": 0,
+    "native_cells_changed": 6,
+    "native_other_records_preserved": 324,
+    "total_records": 326,
+    "stored_fields_per_record": 47,
+    "postapply_differences": 0,
+    "all18_public_fields_exact": true,
+    "mcp_evidence_records": 2,
+    "identity_basis": "Direct editorial visual review of the embedded g1 video, around 00:14 and 00:19.",
+    "classification_preserved": "E2, testing",
+    "retained_preapproved_source_correction": "Motion1/deSter source-only correction from plan PR788, independently written and read back; not another native write by this task.",
+    "limits": [
+      "Exact variant, hardware revision, firmware and demonstration autonomy remain unestablished.",
+      "Permanent adoption and operational or clinical results are not established."
+    ],
+    "full_storage_verification": "Authorised postapply dry comparison of all 326 records and 47 fields; no subscriber UI session claimed."
+  }
 }
