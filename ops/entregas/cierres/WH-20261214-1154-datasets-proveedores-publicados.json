@@ -1,0 +1,37 @@
+{
+  "id": "WH-20261214-1154-datasets-proveedores-publicados",
+  "tarea": "Ampliar Datasets con proveedores de datos y publicar web, API y MCP",
+  "origen": "Javier, encargo del 2026-12-14",
+  "fecha": "2026-12-14T11:54:14+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Siete fichas contrastadas, filtros y condiciones conocidas en Robotics Data Supply.",
+    "Maestro actualizado; 46 recursos y 82 magnitudes conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Proveedores de datos",
+      "url": "https://whyhumanoid.com/datasets/#data-supply"
+    },
+    {
+      "etiqueta": "API pública",
+      "url": "https://whyhumanoid-premium.javier-198.workers.dev/v1/atlases/datasets"
+    },
+    {
+      "etiqueta": "Publicación revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/794"
+    }
+  ],
+  "despliegue": [
+    "PR794 publica las fichas; PR801 completa la ruta HTTP pública.",
+    "CI y Pages correctos; versión de inspección TEST y producción comprobadas. Worker 4d6ca2ce-0bb2-44c0-b8ca-47b70ed22772 con runtime, bindings y activos conservados."
+  ],
+  "verificaciones": [
+    "131 celdas escritas y releídas, sin diferencias ni cambios imprevistos.",
+    "48 comprobaciones de navegador; web, API y MCP devuelven los mismos siete perfiles."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantenimiento del catálogo por el flujo habitual."
+}
