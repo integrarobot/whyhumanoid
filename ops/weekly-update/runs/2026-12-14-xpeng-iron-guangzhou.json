@@ -1,6 +1,6 @@
 {
   "plan_id": "WP-20261214-xpeng-iron-auto-guangzhou",
-  "status": "written_pending_publication",
+  "status": "published_verified",
   "new_cases": 1,
   "new_evidence_records": 2,
   "cells_written": 94,
@@ -10,5 +10,42 @@
   "classification": "E2/testing; manufacturer-reported temporary exhibition trial",
   "first_assignment_scope": "This event campaign; do not reinterpret historical IRON family use.",
   "native_table_preserved": true,
-  "native_render_checked": true
+  "native_render_checked": true,
+  "publication": {
+    "status": "published_verified",
+    "checked_at": "2026-12-14T11:12:52.346312+00:00",
+    "case_url": "https://whyhumanoid.com/deployments/xpeng-iron-auto-guangzhou-2026/",
+    "plan_pr": 809,
+    "plan_ci": 49263477686,
+    "content_pr": 812,
+    "reviewed_head": "1211a89905da0a248e7f57382047fe2cee9671c3",
+    "content_merge": "fb372fcb93d0e962a853ead6f21d8dbf21d38d14",
+    "deployed_commit": "32581ef3584875c9f7848476b66d08e1bbf369c7",
+    "ci": 49267821728,
+    "pages": 49271434150,
+    "dry_run": 49271910395,
+    "apply_run": 49272283839,
+    "postapply_run": 49272503462,
+    "new_cases": 1,
+    "new_records": 2,
+    "native_cells_written": 94,
+    "previous_records_unchanged": 326,
+    "total_records": 328,
+    "stored_fields_per_record": 47,
+    "nonempty_stored_values": 13362,
+    "postapply_differences": 0,
+    "web_api_public_values_exact": 11808,
+    "mcp_new_record_values_exact": 36,
+    "mcp_search_xpeng_records": 5,
+    "browser_views": 4,
+    "classification": "E2/testing; manufacturer-reported temporary exhibition trial",
+    "operator_role": "Manufacturer operating its own robots",
+    "limits": [
+      "Exact hardware/software build, per-unit shifts, autonomy, teleoperation, supervision and intervention rates remain unestablished.",
+      "Event participation and promotional attendance wording are not measured availability, productivity or economic results.",
+      "The event remains separate from the historical factory pilot and planned retail assignments."
+    ],
+    "full_storage_verification": "Authorised postapply comparison of all records and all fields. No subscriber UI session claimed.",
+    "concurrent_pages_handled": "Reused the later successful Pages after ancestry, eleven critical artifact hashes and unchanged access/relations/import code were checked. No concurrent work reverted."
+  }
 }
