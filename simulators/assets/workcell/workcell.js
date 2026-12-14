@@ -1,6 +1,8 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
-import { DEFAULTS, LIMITS, PHASES, DURATION, parameters, layout, pose, assess, exportPlan } from './workcell-core.mjs';
+import { VERSION, MODEL, DEFAULTS, LIMITS, PHASES, DURATION, parameters, layout, pose, assess, exportPlan } from './workcell-core.mjs?v=2.0.0';
+
+import { MOVABLE, JOINTS, ARM_NAMES } from './g1-kinematics.mjs?v=2.0.0';
 
 const root=document.querySelector('[data-workcell]');
 if(root) start().catch(error=>{
@@ -23,19 +25,20 @@ async function start() {
   const key=new THREE.DirectionalLight(0xfff4e8,3.0);key.position.set(-2,3,5);key.castShadow=true;
   key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:12});key.shadow.bias=-.00015;scene.add(key);
   const fill=new THREE.DirectionalLight(0xe4edff,1.3);fill.position.set(3,-2,3);scene.add(fill);
-  const target=new THREE.Vector3(0,.27,.87);
+  const target=new THREE.Vector3(0,.27,.78);
   let azimuth=.58,elevation=.37,distance=3.55;
   function cameraUpdate(){camera.position.set(target.x+distance*Math.cos(elevation)*Math.sin(azimuth),target.y+distance*Math.cos(elevation)*Math.cos(azimuth),target.z+distance*Math.sin(elevation));camera.lookAt(target);}
   cameraUpdate();
   const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});resize.observe(stage);
-  const gltf=await new GLTFLoader().loadAsync(new URL('./humanoid-workcell.glb',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('./humanoid-workcell.glb?v=2.0.0',import.meta.url).href);
   model=gltf.scene;model.name='Blender workcell';scene.add(model);
   const adjustedMaterials=new Set();
   model.traverse(o=>{if(o.isMesh){o.castShadow=!o.name.startsWith('fixture_grid');o.receiveShadow=true;for(const m of Array.isArray(o.material)?o.material:[o.material])if(!adjustedMaterials.has(m)){adjustedMaterials.add(m);if(typeof m.metalness==='number')m.metalness*=.35;}}});
   const node=name=>{const n=model.getObjectByName(name);if(!n)throw new Error(`Missing Blender node: ${name}`);return n;};
   const parts={input:node('input_tray'),output:node('output_tray'),nest:node('nest'),rack:node('tool_rack')};
   for(const [name,n] of Object.entries(parts)) n.userData.fixture=name;
-  const arms=Object.fromEntries(['R','L'].map(s=>[s,{upper:node(`arm_${s}_upper`),lower:node(`arm_${s}_lower`),hand:node(`hand_${s}`),fingers:[node(`finger_${s}_a`),node(`finger_${s}_b`)]}]));
+  const jointNodes=Object.fromEntries(MOVABLE.map(j=>[j.name,node('g1__'+j.child)]));
+  $('[data-wc-joint-rows]').innerHTML=[...ARM_NAMES.R,...ARM_NAMES.L].map(name=>{const j=JOINTS[name],deg=v=>(v*180/Math.PI).toFixed(1);return `<tr><th scope="row">${name.replace('_joint','').replaceAll('_',' ')}</th><td data-wc-joint="${name}">—</td><td>${deg(j.limit.lower)}° … ${deg(j.limit.upper)}°</td></tr>`;}).join('');
   const pieces=Array.from({length:5},(_,i)=>node(`connector_${i}`));
   const fills=Array.from({length:5},(_,i)=>node(`epoxy_${i}`));const tool=node('syringe'),body=node('humanoid_body'),table=node('table');
   const paths=new THREE.Group();paths.visible=false;scene.add(paths);
@@ -46,24 +49,27 @@ async function start() {
     for(let i=0;i<=DURATION*8;i++){const f=pose(i/8,settings);for(const s of ['R','L'])positions[s].push(new THREE.Vector3(...f[s].target));}
     for(const s of ['R','L']){const g=new THREE.BufferGeometry().setFromPoints(positions[s]);const m=new THREE.LineBasicMaterial({color:s==='R'?0xf0a23b:0xeae6dd,transparent:true,opacity:.35,depthWrite:false});const line=new THREE.Line(g,m);paths.add(line);}
   }
-  const zaxis=new THREE.Vector3(0,0,1);
-  function link(n,A,B){n.position.fromArray(A);n.quaternion.setFromUnitVectors(zaxis,new THREE.Vector3(...B).sub(new THREE.Vector3(...A)).normalize());}
   function draw(){
     const f=pose(time,settings);
-    for(const s of ['R','L']){const a=f[s],n=arms[s];link(n.upper,a.shoulder,a.elbow);link(n.lower,a.elbow,a.wrist);n.hand.position.fromArray(a.wrist);for(let i=0;i<2;i++)n.fingers[i].position.x=(i===0?-1:1)*((f[`closed${s}`] ? 0.046 : settings.gripWidth)/2+.006);}
-    f.connectors.forEach((v,i)=>{pieces[i].position.fromArray(v.point);fills[i].scale.y=Math.max(.001,v.filled);});tool.position.fromArray(f.needle);
+    for(const j of MOVABLE){const n=jointNodes[j.name],q=f.joints[j.name];if(j.type==='prismatic')n.position.set(...j.axis.map(v=>v*q));else n.quaternion.setFromAxisAngle(new THREE.Vector3(...j.axis),q);}
+    for(const name of [...ARM_NAMES.R,...ARM_NAMES.L]){const value=f.joints[name],j=JOINTS[name],el=$(`[data-wc-joint="${name}"]`);el.textContent=`${(value*180/Math.PI).toFixed(1)}°`;el.classList.toggle('wc-near-limit',Math.min(value-j.limit.lower,j.limit.upper-value)<Math.PI/36);}
+    f.connectors.forEach((v,i)=>{pieces[i].position.fromArray(v.point);pieces[i].quaternion.fromArray(v.quaternion);fills[i].scale.y=Math.max(.001,v.filled);});tool.position.fromArray(f.needle);tool.quaternion.fromArray(f.toolQuaternion);
+    $('[data-wc-current-axis]').textContent=`${(Math.max(f.R.orientationError,f.L.orientationError)*180/Math.PI).toFixed(2)}°`;
     clear(failures);
-    for(const s of ['R','L'])if(f[s].error>.002){const a=f[s];const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a.wrist),new THREE.Vector3(...a.target)]);const line=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xffba5e,dashSize:.015,gapSize:.009}));line.computeLineDistances();failures.add(line);const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.012),new THREE.MeshBasicMaterial({color:0xffba5e,wireframe:true}));mark.position.fromArray(a.target);failures.add(mark);}
+    for(const s of ['R','L'])if(f[s].error>.002||f[s].orientationError>Math.PI/180){const a=f[s];const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a.wrist),new THREE.Vector3(...a.target)]);const line=new THREE.Line(g,new THREE.LineDashedMaterial({color:0xffba5e,dashSize:.015,gapSize:.009}));line.computeLineDistances();failures.add(line);const mark=new THREE.Mesh(new THREE.OctahedronGeometry(.012),new THREE.MeshBasicMaterial({color:0xffba5e,wireframe:true}));mark.position.fromArray(a.target);failures.add(mark);}
     if(f.phase!==lastPhase){lastPhase=f.phase;$$('[data-wc-phase]').forEach((b,i)=>{if(i===f.phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});$('[data-wc-description]').textContent=PHASES[f.phase].detail;}
     $('[data-wc-time]').textContent=`${time.toFixed(1)} / 46.0 s`;$('[data-wc-time-slider]').value=time;
-    canvas.setAttribute('aria-label',`Humanoid workcell. Step ${f.phase+1}: ${PHASES[f.phase].name}. ${report.withinSampledReach?'Within sampled arm reach.':'Some wrist targets exceed reach.'}`);
+    canvas.setAttribute('aria-label',`Unitree G1 workcell. Step ${f.phase+1}: ${PHASES[f.phase].name}. ${report.withinSampledReach?'Within sampled TCP and axis tolerances.':'Some tool targets were not reached.'}`);
   }
   function updateReport(){
-    report=assess(settings);$('[data-wc-reach]').textContent=report.withinSampledReach?'Within sampled reach':'Reach exceeded';
+    report=assess(settings);$('[data-wc-reach]').textContent=report.withinSampledReach?'Targets reached in samples':'Targets not reached';
     $('[data-wc-error]').textContent=`${(report.maxError*1000).toFixed(0)} mm`;
+    $('[data-wc-axis-error]').textContent=`${(report.maxOrientationError*180/Math.PI).toFixed(2)}°`;
+    $('[data-wc-limits]').textContent=report.jointLimitsRespected?'All 33 within OEM limits':'Joint limit violation';
+    $('[data-wc-velocity]').textContent=report.velocityLimitsRespected?'Within sampled OEM speed limits':'Speed limit exceeded';
     $('[data-wc-footprint]').textContent=report.layoutIssues.length?'Layout needs review':'No rectangle overlap or overhang';
-    $('[data-wc-warnings]').textContent=report.layoutIssues.join('\n');
-    $('[data-wc-status]').textContent=report.withinSampledReach?(report.layoutIssues.length?'Check fixture layout':'Within sampled arm reach'):'Wrist targets exceed arm reach';
+    $('[data-wc-warnings]').textContent=[...report.layoutIssues,...(!report.withinSampledReach?['Some prescribed targets were not reached within 2 mm / 1°. Failed transfers remain at their source. A failed search does not prove that no solution exists.']:[])].join('\n');
+    $('[data-wc-status]').textContent=report.withinSampledReach?(report.layoutIssues.length?'Check fixture layout':'Within sampled G1 motion limits'):'Tool targets exceed sampled G1 reach';
   }
   function syncInputs(){
     $$('[data-wc-setting]').forEach(el=>{const k=el.dataset.wcSetting;el.value=settings[k];$(`[data-wc-label="${k}"]`).textContent=k==='gripWidth'?`${Math.round(settings[k]*1000)} mm`:`${settings[k].toFixed(2)} m`;});
@@ -93,9 +99,9 @@ async function start() {
   $$('[data-wc-view]').forEach(b=>b.addEventListener('click',()=>{
     $$('[data-wc-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     const view=b.dataset.wcView;
-    if(view==='detail'){target.set(0,.46,settings.tableHeight+.12);azimuth=.35;elevation=.66;distance=1.32;}
+    if(view==='detail'){target.set(0,.26,settings.tableHeight+.12);azimuth=.35;elevation=.66;distance=1.12;}
     else if(view==='top'){target.set(0,.40,.65);azimuth=Math.PI;elevation=1.55;distance=2.05;}
-    else{target.set(0,.27,.87);azimuth=.58;elevation=.37;distance=3.55;}
+    else{target.set(0,.27,.78);azimuth=.58;elevation=.37;distance=3.55;}
     cameraUpdate();
   }));
   let drag=null;
@@ -105,8 +111,8 @@ async function start() {
   canvas.addEventListener('pointerup',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.originX,e.clientY-drag.originY)<6){const r=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=raycaster.intersectObjects(Object.values(parts),true)[0];let o=hit?.object;while(o&&!o.userData.fixture)o=o.parent;if(o){$('[data-wc-part]').value=o.userData.fixture;syncInputs();}}drag=null;});
   canvas.addEventListener('pointercancel',()=>drag=null);
   canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(.55,Math.min(7,distance*Math.exp(e.deltaY*.001)));cameraUpdate();},{passive:false});
-  $('[data-wc-export]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(exportPlan(settings),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='whyhumanoid-workcell-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('[data-wc-file-status]').textContent='Exported the current layout, scope and sampled motion.';});
-  $('[data-wc-import]').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>5_000_000)throw new Error('The plan is too large (maximum 5 MB).');const imported=JSON.parse(await file.text());if(imported.schema!=='whyhumanoid.workcell-plan'||imported.version!=='1.0.0')throw new Error('Choose a supported Why Humanoid? workcell plan.');const next=parameters(imported.settings);pause();settings=next;time=0;updateLayout();$('[data-wc-file-status]').textContent='Imported the layout. Motion and geometry checks have been recalculated.';}catch(error){$('[data-wc-file-status]').textContent=error.message;}finally{e.target.value='';}});
+  $('[data-wc-export]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(exportPlan(settings),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='whyhumanoid-workcell-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('[data-wc-file-status]').textContent='Exported the G1 model revision, joint limits, current layout and sampled joint motion.';});
+  $('[data-wc-import]').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>15_000_000)throw new Error('The plan is too large (maximum 15 MB).');const imported=JSON.parse(await file.text());if(imported.schema!=='whyhumanoid.workcell-plan'||imported.version!==VERSION||imported.robot?.id!==MODEL.id||imported.robot?.urdfSha256!==MODEL.urdfSha256)throw new Error('Choose a supported Why Humanoid? workcell plan.');const next=parameters(imported.settings);pause();settings=next;time=0;updateLayout();$('[data-wc-file-status]').textContent='Imported the layout. Motion and geometry checks have been recalculated.';}catch(error){$('[data-wc-file-status]').textContent=error.message;}finally{e.target.value='';}});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();disposed=true;$('[data-wc-status]').textContent='3D view interrupted. Reload to restore.';$('[data-wc-loading]').hidden=false;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
   window.addEventListener('pagehide',()=>{disposed=true;resize.disconnect();renderer.dispose();},{once:true});
