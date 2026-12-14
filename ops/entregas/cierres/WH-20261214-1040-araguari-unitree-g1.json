@@ -1,0 +1,33 @@
+{
+  "id": "WH-20261214-1040-araguari-unitree-g1",
+  "tarea": "Identificar el robot del vídeo y actualizar fabricante y modelo en la ficha de Araguari",
+  "origen": "Petición expresa de Javier en este chat",
+  "fecha": "2026-12-14T10:40:06+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Fabricante Unitree y modelo G1 corregidos en las dos evidencias del mismo despliegue.",
+    "Identificación visual atribuida al vídeo; conservados los IDs, el estado de prueba y la variante sin especificar."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Ficha corregida",
+      "url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/"
+    },
+    {
+      "etiqueta": "Corrección PR797",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/797"
+    }
+  ],
+  "despliegue": [
+    "PR797 fusionado en 0ba85853c4d725e6f73cc99d89572d3989354338; CI49252580521 y Pages49255148212 correctos.",
+    "Sincronización acotada 49256025258 correcta; comparación posterior 49256220900 sin diferencias."
+  ],
+  "verificaciones": [
+    "Seis celdas escritas una vez y releídas; formatos conservados.",
+    "Web, API y MCP muestran Unitree G1. Los 326 registros y 47 campos coinciden con el maestro."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Ninguna acción pendiente para la corrección solicitada."
+}
