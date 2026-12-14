@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-14T06:12:00.000Z",
+ "snapshot": "2026-12-14T08:00:14.914Z",
  "totals": {
-  "records": 324,
-  "deployments": 179,
-  "organisations": 126
+  "records": 326,
+  "deployments": 180,
+  "organisations": 127
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 35,
-   "pilot": 147,
+   "pilot": 149,
    "ann": 56,
    "unc": 86
   },
@@ -36,15 +36,15 @@
     "records": 16
    },
    {
+    "key": "healthcare",
+    "records": 13
+   },
+   {
     "key": "retail",
     "records": 12
    },
    {
     "key": "electronics_manufacturing",
-    "records": 11
-   },
-   {
-    "key": "healthcare",
     "records": 11
    },
    {
@@ -163,7 +163,7 @@
    },
    {
     "key": "other",
-    "records": 60
+    "records": 62
    }
   ],
   "by_year": [
@@ -185,11 +185,11 @@
    },
    {
     "key": "2026",
-    "records": 221
+    "records": 222
    },
    {
     "key": "other",
-    "records": 8
+    "records": 9
    }
   ]
  },
@@ -811,6 +811,39 @@
    "sector": "automotive_components",
    "countries": [
     "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "org_ahbb",
+    "name": "AHBB (Associação Hospitalar Beneficente do Brasil)"
+   },
+   "maker": {
+    "company": null,
+    "name": "Not disclosed"
+   },
+   "robot_recorded": "Unspecified humanoid",
+   "robot": null,
+   "level": null,
+   "sector": "healthcare",
+   "countries": [
+    "Brazil"
    ],
    "country_notes": [],
    "country_multiple": false,
@@ -23104,6 +23137,73 @@
     "source_publisher": "Dajiangliu River / Changjiang Daily, republished by Wuhan Economic Development Zone",
     "source_url": "https://www.whkfq.gov.cn/xwzx/yw/kfqyw/qnxw/202612/t20261214_2893506.html",
     "publication_date": "2026-12-14"
+   }
+  },
+  {
+   "id": "org_ahbb",
+   "slug": "ahbb",
+   "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+   "identity": "sheet_organization_id",
+   "roles": {
+    "customer_operator": 2
+   },
+   "countries": [
+    "Brazil"
+   ],
+   "robots": [],
+   "organization_ids": [
+    "org_ahbb"
+   ],
+   "entity": null,
+   "as_maker": null,
+   "as_organisation": {
+    "records": 2,
+    "status": {
+     "op": 0,
+     "pilot": 2,
+     "ann": 0,
+     "unc": 0
+    },
+    "sectors": [
+     "healthcare"
+    ],
+    "site_countries": [
+     "Brazil"
+    ],
+    "years": [
+     2026,
+     2026
+    ],
+    "counterparts": [
+     {
+      "name": "Not disclosed",
+      "company": null,
+      "robot_recorded": "Unspecified humanoid",
+      "robot": null,
+      "level": null,
+      "status": {
+       "op": 0,
+       "pilot": 2,
+       "ann": 0,
+       "unc": 0
+      },
+      "years": [
+       2026,
+       2026
+      ],
+      "records": 2
+     }
+    ]
+   },
+   "evidence": {
+    "organization_name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+    "robot_recorded": "Unspecified humanoid",
+    "country": "Brazil",
+    "status": "pilot",
+    "verification_status": "customer_confirmed",
+    "source_publisher": "AHBB | Rede Santa Casa",
+    "source_url": "https://pt.linkedin.com/posts/ahbb_inova%C3%A7%C3%A3o-e-tecnologia-na-sa%C3%BAde-p%C3%BAblica-activity-7536052917036998656-9eEN",
+    "publication_date": null
    }
   }
  ],

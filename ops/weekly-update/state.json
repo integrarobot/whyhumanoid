@@ -1934,6 +1934,32 @@
           "runtime_assets_and46bindings_preserved": true
         }
       }
+    },
+    {
+      "plan_id": "WP-20261213-araguari-nutrimotion",
+      "plan": "ops/weekly-update/plans/WP-20261213-araguari-nutrimotion.json",
+      "editions": [
+        "source:2026-12-13:araguari-nutrimotion"
+      ],
+      "status": "written",
+      "operations": 2,
+      "cells": 80,
+      "private_cells": 80,
+      "private_payload": {
+        "delivery": "Private local payload retained with native writer receipt",
+        "cells": 80,
+        "sha256": "c7f75dd62fe2e101030fb6822b1ad3c867a0902372441065bfb8f0d873fe761e"
+      },
+      "write_receipt": "Plan PR787 merged after CI success. Native writer applied two new hospital-test evidence records once, preserving324previous records and native table metadata. Added Portuguese source-language option. Native and full fresh-export readback:80planned values exact, zero unexpected changes.",
+      "independent_readback": {
+        "cells_checked": 80,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "prior_records_preserved": 324
+      },
+      "publication": {
+        "status": "awaiting_reviewed_publication"
+      }
     }
   ]
 }
