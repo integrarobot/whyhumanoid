@@ -58,7 +58,7 @@ function openTarget() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   const params = new URLSearchParams(location.search);
-  if (!id && params.has('physical_engine')) id = 'task-lab';
+  if (!id && ['physical_engine', 'physical_model', 'physical_task'].some((key) => params.has(key))) id = 'task-lab';
   const target = document.getElementById(id);
   if (!target) return;
   for (let node = target; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;

@@ -68,3 +68,15 @@ test('filters and search combine, announce counts, handle no matches and restore
   }
   window.close();
 });
+
+
+test('existing physical model and task query URLs open the deferred laboratory without a fragment', () => {
+  for (const query of ['physical_engine=bullet', 'physical_model=unitree_h2&physical_task=pickup', 'physical_task=transport']) {
+    const { window } = new JSDOM('<details><summary>Physical lab</summary><section id="task-lab"></section></details>', { runScripts: 'outside-only', url: `https://whyhumanoid.com/simulators/?${query}` });
+    window.requestAnimationFrame = (fn) => { fn(); return 1; };
+    window.HTMLElement.prototype.scrollIntoView = () => {};
+    window.eval(readFileSync(new URL('../simulators/assets/simulator-library.js', import.meta.url), 'utf8'));
+    assert.equal(window.document.querySelector('details').open, true, query);
+    window.close();
+  }
+});
