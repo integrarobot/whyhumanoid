@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261214-1455-newsletter-novedades-producto",
+  "tarea": "Añadir a la newsletter una sección de novedades de whyhumanoid, empezando por el simulador",
+  "origen": "Javier, petición en esta conversación del 14 de diciembre de 2026",
+  "fecha": "2026-12-14T14:55:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Sección opcional What’s new in whyhumanoid al final del correo, con título, explicación breve y enlace público; conservada también en la proyección sent de News.",
+    "Primera pieza sobre el laboratorio Asimov 1 registrada y verificada para una edición elegible desde el 15; sin modificar el correo del 14.",
+    "Emisor aceptado actualizado tras revisión, CI y fusión; registro independiente de estados del bloque y automatizaciones existentes actualizadas sin cambiar horarios."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Laboratorio Asimov 1",
+      "url": "https://whyhumanoid.com/simulators/labs/asimov-1/"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/832"
+    },
+    {
+      "etiqueta": "CI de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49290514647"
+    },
+    {
+      "etiqueta": "Pages verificado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49294696149"
+    }
+  ],
+  "despliegue": [
+    "PR 832 fusionado en 10f820bd4601053e4be804e3bac85666ae179380; seis módulos cotejados con la revisión y main.",
+    "CI 49290514647 y Pages 49294696149 correctos; el despliegue posterior contiene la fusión. El bloque se verá en News cuando se publique la primera edición real que lo incluya."
+  ],
+  "verificaciones": [
+    "49 pruebas de emisor/web y cinco del registro editorial; siete copias históricas conservan HTML, texto y digest.",
+    "Vista previa del correo a 390/760 px y web a 390/1280 px sin desbordamientos; enlace público del laboratorio responde 200.",
+    "La primera pieza continúa verified y sin reserva. No acredita inclusión ni envío; fecha mínima 15 de diciembre.",
+    "Sin correos de prueba ni cambios de clave, contactos, audiencia, plan, guardas o catálogo."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex prepara la siguiente edición elegible con una novedad sustancial publicada; registra el bloque como enviado solo desde el recibo real de su copia congelada."
+}
