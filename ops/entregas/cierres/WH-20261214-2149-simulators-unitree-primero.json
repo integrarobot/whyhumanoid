@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261214-2149-simulators-unitree-primero",
+  "tarea": "Mostrar el planificador Unitree G1 primero y el laboratorio de Asimov después en la portada de Simulators.",
+  "origen": "Javier, petición expresa en este chat",
+  "fecha": "2026-12-14T21:49:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Bloque abierto del Unitree G1 como primera experiencia, con imagen original de Blender, acceso directo al planificador y descarga de la escena.",
+    "Laboratorio completo de Asimov inmediatamente después; catálogo y anclas existentes conservados.",
+    "Navegación superior con el mismo orden y estilo responsive versionado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Portada de Simulators",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "PR846",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/846"
+    },
+    {
+      "etiqueta": "CI completa",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49385148413"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49388698049"
+    }
+  ],
+  "despliegue": [
+    "PR846 fusionado en 0ea4c3c4227cb44ed6207da9734efb67ed808f27.",
+    "CI del head 92a8e7891138ebc4182aa2cb8a7af765406e533f: auditoría y 71 pasos correctos.",
+    "Pages49388698049: build, deploy y report-build-status correctos.",
+    "Producción verificada el 2026-12-14T20:48:02.347Z; tres recursos y 27 controles del navegador correctos."
+  ],
+  "verificaciones": [
+    "23 pruebas de sección/CSP, guardia pública, build y verificación del sitio correctos.",
+    "Orden visible G1, Asimov y catálogo; imagen del G1 en la entrada, sin desplegables.",
+    "Vistas 1440/768/390/320 px sin desbordamiento; acceso sin JavaScript y entradas de ambos robots correctos.",
+    "CSS e imagen públicas coinciden byte a byte; HTML verifica el contrato visible. Cero errores JavaScript."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar el orden publicado y revisar su visibilidad al modificar la portada."
+}
