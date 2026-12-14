@@ -1985,6 +1985,68 @@
           "Permanent adoption and operational/clinical results are not established."
         ]
       }
+    },
+    {
+      "plan_id": "WP-20261203-daily-unsupervized-copaei",
+      "plan": "ops/weekly-update/plans/WP-20261203-daily-unsupervized-copaei.json",
+      "editions": [
+        "whyhumanoid:2026-12-03:daily-copaei"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 13,
+      "private_cells": 0,
+      "public_plan_sha256": "b81dd90834547f18a3bc8234b84cb7c7b65b3803ded59043f18b65b775016243",
+      "next": "After exact-head review, CI and merge, native Codex writer checks current cells and table bounds, writes pending cells only, and independently reads back. No source or deployment credit before real publication.",
+      "rebased_from": "4297caa2d29b95cc0b45a1056a1d0304f261efeac8fcec2f7493ce3e604a9c1c",
+      "rebase_reason": "Unwritten plan refreshed from current manufacturer page: Developer Edition pre-orders, explicitly manufacturer-stated height and sample-data limits; prototype 0.1 and planned cloud workflows kept distinct. Country left unknown without a checked source."
+    },
+    {
+      "plan_id": "WP-20261203-historical-catalogue-catchup",
+      "plan": "ops/weekly-update/plans/WP-20261203-historical-catalogue-catchup.json",
+      "editions": [
+        "source:undated:swapbot-wild",
+        "source:undated:insync",
+        "source:2026-09-30:workspace-models",
+        "source:undated:sole-stable-footholds",
+        "source:undated:unitree-robotskills",
+        "source:undated:viscous-rov",
+        "source:undated:robocook-xianchao-ark",
+        "source:undated:rhosie-rhem-labs",
+        "source:2026-12-02:changhong-honghu-home",
+        "source:2026-12-01:nvidia-gr00t-2-contexts",
+        "source:2026-11-30:motion1-dester"
+      ],
+      "status": "awaiting_write",
+      "operations": 25,
+      "cells": 116,
+      "private_cells": 27,
+      "public_plan_sha256": "82e7d529cd8f29ba9cb546cbc252113a7d2b2be73ce4c6abff7ab624ebeba2f6",
+      "next": "After exact-head review, CI and merge, native Codex writer checks current cells and table bounds, writes pending cells only, and independently reads back. No source or deployment credit before real publication.",
+      "private_payload": {
+        "sha256": "1ab6c85d7ac5579157b248c85ba0c08827aec5c9f5f12371e71767b8f5802e3e",
+        "delivery": "Private local payload retained by the authorised native writer; never in Git. Planner and writer are this same execution; no external handoff or disclosure."
+      },
+      "preparation": {
+        "status": "verified",
+        "columns": "Software A:C only",
+        "general_slots": [
+          106,
+          107,
+          108,
+          109
+        ],
+        "unitree_slot": 154,
+        "table_range": "A1:C185",
+        "moved_rows": "107:181 ->110:153 and155:185; Unitree heading110, industrial/research heading155",
+        "native_metadata_cells_checked": 4715,
+        "metadata_differences": 0,
+        "parallel_list_changes": 0,
+        "all70_headers_exact": true,
+        "nonvolatile_changes_outside_preparation": 0,
+        "basis_modified_time": "2026-12-14T07:46:57.879Z"
+      },
+      "source_dependency": "Motion1 source correction also updates eight existing Deployment Scope rows (source/date/review provenance only). Full local import now passes against authentic prior revisions. Use the existing deployment-scope workflow separately after Deployments source is served; preserve subscriber-only access and validate TEST before production under its existing contract. No full import or new selector."
     }
   ]
 }

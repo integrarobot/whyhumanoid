@@ -214,7 +214,7 @@ test('no paid or non-public field in the chart data or the pages', () => {
   assert.doesNotMatch(text, /docs\.google|drive\.google|spreadsheets/i);
   for (const p of ['index.html', 'humanoids/index.html', 'deployments/index.html', 'components/index.html', 'integrators/index.html', 'datasets/index.html', 'benchmarks/index.html', 'research/index.html']) {
     const html = read(p);
-    assert.equal((html.match(/class="evo-chart /g) ?? []).length, p === 'index.html' ? 7 : p === 'benchmarks/index.html' ? 2 : 1, p);
+    assert.equal((html.match(/class="evo-chart /g) ?? []).length, p === 'index.html' ? 6 : p === 'benchmarks/index.html' ? 2 : 1, p);
   }
 });
 

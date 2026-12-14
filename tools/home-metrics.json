@@ -1,0 +1,5 @@
+{
+  "visits": { "visits": 8110, "through": "2026-12-13", "days": 30, "source": "Cloudflare Web Analytics, public /v1/site-visits response checked 2026-12-14" },
+  "newsletter_subscribers": { "value": 44, "reported_at": "2026-12-14", "source": "Confirmed by Javier: newsletter subscribers, not paying subscribers" },
+  "completed_reports": { "value": 3, "reported_at": "2026-12-01", "source": "Owner-supplied figure first recorded in bdec4d1f50; retained as a dated snapshot, not a live delivery count" }
+}

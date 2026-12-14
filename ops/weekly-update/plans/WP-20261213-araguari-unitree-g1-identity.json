@@ -1,0 +1,150 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261213-araguari-unitree-g1-identity",
+  "created_at": "2026-12-14T08:47:09.466999Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T08:35:54.819Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-13:araguari-g1-video-identity",
+      "url": "https://x.com/OptimusMXS/status/2132220060630458734",
+      "title": "Visual identification of Unitree G1 in the Araguari hospital-test video",
+      "published": "2026-12-13",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "item-001",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-12-13:araguari-g1-video-identity",
+      "title": "Identify Unitree G1 hardware in the existing NutriMotion case",
+      "link": "https://x.com/OptimusMXS/status/2132220060630458734",
+      "new_information": "Direct review of the embedded g1 video identifies the robot visually as Unitree G1; variant remains unestablished. User explicitly requested this bounded correction.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing two-row NutriMotion test case; preserve both record and case identities."
+      },
+      "ops": [
+        "op-001",
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 326,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "ff886debfecb76fd45415125b4ea0b32bd6ab5de12a9f701066b4465a54d41a1"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "private": true,
+          "proposed_hmac": "2114f635c8e9dca78fea213c5ffbaae8b8db4e45c5afbbe2673b7c068de20fe4",
+          "expected_previous_hmac": "e4cf7dea760446fd001d2dd39c909502f71d7c44af59c3eeae0c43989516783f"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "private": true,
+          "proposed_hmac": "ea200849be4e815077170ec27d35216e9730afb9e0ec7eb11bd0423dd45e6cb3",
+          "expected_previous_hmac": "e5e4b3af83eb89d22f7bede2fd66382965e220124eab3a0992018cdd8861904e"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "private": true,
+          "proposed_hmac": "2f46ba6e64cab918efb19a6c8cc760756bdd6238062fed56114a10feae2b5ff0",
+          "expected_previous_hmac": "c940840ba9a7e61ce813d57faf5b25f101ca9e39c5debe3a196ca0b8085c1782"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/OptimusMXS/status/2132220060630458734",
+          "publisher": "OptimusMXS, embedding g1 video",
+          "published": "2026-12-13",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://x.com/g1/status/2132184479183798575",
+          "publisher": "g1",
+          "published": "2026-12-13",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "item-001",
+      "kind": "update_cells",
+      "sheet": "Deployments",
+      "row": 327,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "record_id",
+          "value_hmac": "1295d4c0b32b3fa1a195d484b1ada5fdcb8dc939de0b83a75f6184e85991812f"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "manufacturer",
+          "private": true,
+          "proposed_hmac": "8bd484919433c9f7d0a27f53918cab9f51ea5c05bb7a6ba710d1d933215ff16b",
+          "expected_previous_hmac": "9926f41406070e09845a033cda1a7a139760c6db72a99a072ea19cde67457ff3"
+        },
+        {
+          "column": "H",
+          "header": "robot_model",
+          "private": true,
+          "proposed_hmac": "6419b4ba50ab4a128e0caaf4c5dddb561b1d3bdc3f9f27479811a86dbe89bf46",
+          "expected_previous_hmac": "39ce5a662194425f38c3660ddef023897387d7094ceaa241aa18a5a765c2f659"
+        },
+        {
+          "column": "AU",
+          "header": "open_questions_notes",
+          "private": true,
+          "proposed_hmac": "50ea8bf46d24befd438094b338ae13512ff574ea8393b3c1310fd249bba7c3b4",
+          "expected_previous_hmac": "0b773d243b4aeeaa664d58b1d2bf41935e05ec2a4da83af169eff8ae70170662"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x.com/OptimusMXS/status/2132220060630458734",
+          "publisher": "OptimusMXS, embedding g1 video",
+          "published": "2026-12-13",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://x.com/g1/status/2132184479183798575",
+          "publisher": "g1",
+          "published": "2026-12-13",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Private local payload retained with native writer receipt",
+    "cells": 6,
+    "sha256": "6d821bb4e89ef4ae27064352998d04068e7dee4f92cc8ba70d5c4a7f5ca03a9c"
+  }
+}

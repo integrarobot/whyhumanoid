@@ -133,13 +133,14 @@ for (const c of doc.charts) {
 }
 
 // ---------- home carousel ----------
+const homeCharts = doc.charts.filter(c => c.id !== 'components');
 const car = '#evo-car';
 const state = (page) => page.$eval(car, (e) => ({ i: +e.getAttribute('data-index'), s: e.getAttribute('data-state') }));
 {
   const { page, ctx } = await open('/', { js: false });
   const tabs = await page.$$eval(`${car} [role="tab"]`, (xs) => xs.map((a) => [a.textContent, a.getAttribute('href')]));
-  check(tabs.map((t) => t[0]).join() === doc.charts.map((c) => c.label).join(), `home: tab order ${tabs.map((t) => t[0]).join()}`);
-  check(tabs.every((t, i) => t[1] === `${doc.charts[i].path}#evolution`), 'home: tabs do not link to their sections without JavaScript');
+  check(tabs.map((t) => t[0]).join() === homeCharts.map((c) => c.label).join(), `home: tab order ${tabs.map((t) => t[0]).join()}`);
+  check(tabs.every((t, i) => t[1] === `${homeCharts[i].path}#evolution`), 'home: tabs do not link to their sections without JavaScript');
   check(doc.charts.map((c) => c.id).join() === ORDER.join(), 'charts.json order');
   check(await page.$eval(`${car} .evo-slide.on`, (s) => s.id) === 'evo-s-0', 'home: no-JS first slide not shown');
   check(await page.$(`${car} .evo-slide.on .evo-go a[href="/humanoids/#evolution"]`), 'home: no-JS link to the section');
@@ -150,7 +151,7 @@ const state = (page) => page.$eval(car, (e) => ({ i: +e.getAttribute('data-index
   const { page, ctx } = await open('/');
   await page.$eval(car, (e) => e.scrollIntoView({ block: 'center' }));
   // Final readouts of every slide equal the chart data.
-  for (let i = 0; i < doc.charts.length; i++) {
+  for (let i = 0; i < homeCharts.length; i++) {
     const n = await page.$eval(`#evo-s-${i} .evo-chart`, (el) => { const s = el.querySelectorAll('[data-t]').length; return s; });
     check(n > 0, `home slide ${i}: no marks`);
   }
@@ -158,12 +159,12 @@ const state = (page) => page.$eval(car, (e) => ({ i: +e.getAttribute('data-index
   // A real rotation: the seven charts in order, 10 seconds each, then back to the first.
   await page.evaluate(() => { window.__evo = []; new MutationObserver(() => window.__evo.push([+document.getElementById('evo-car').getAttribute('data-index'), performance.now()])).observe(document.getElementById('evo-car'), { attributes: true, attributeFilter: ['data-shown-at'] }); });
   const t0 = await page.evaluate(() => performance.now());
-  const waitMs = QUICK ? 21500 : 71500;
+  const waitMs = QUICK ? 21500 : 61500;
   await page.mouse.move(1, 1);
   await page.waitForTimeout(waitMs);
   const log = await page.evaluate(() => window.__evo);
   const seq = log.map((x) => x[0]);
-  const expect = QUICK ? [1, 2] : [1, 2, 3, 4, 5, 6, 0];
+  const expect = QUICK ? [1, 2] : [1, 2, 3, 4, 5, 0];
   check(seq.slice(0, expect.length).join() === expect.join(), `home: rotation order ${seq.join()} (expected ${expect.join()})`);
   const times = [t0, ...log.map((x) => x[1])];
   const gaps = times.slice(1, expect.length + 1).map((t, k) => t - times[k]);
@@ -218,13 +219,13 @@ const state = (page) => page.$eval(car, (e) => ({ i: +e.getAttribute('data-index
   await page.focus(`${car} [role="tab"][aria-selected="true"]`);
   const k0 = (await state(page)).i;
   await page.keyboard.press('ArrowRight');
-  check((await state(page)).i === (k0 + 1) % 7 && await page.evaluate(() => document.activeElement.getAttribute('aria-selected')) === 'true', 'home: ArrowRight');
+  check((await state(page)).i === (k0 + 1) % homeCharts.length && await page.evaluate(() => document.activeElement.getAttribute('aria-selected')) === 'true', 'home: ArrowRight');
   await page.keyboard.press('End');
-  check((await state(page)).i === 6, 'home: End');
+  check((await state(page)).i === homeCharts.length - 1, 'home: End');
   await page.keyboard.press('Home');
   check((await state(page)).i === 0, 'home: Home');
   await page.keyboard.press('ArrowLeft');
-  check((await state(page)).i === 6, 'home: ArrowLeft wraps');
+  check((await state(page)).i === homeCharts.length - 1, 'home: ArrowLeft wraps');
   check(await page.$eval(`${car} .evo-pp`, (b) => b.getAttribute('aria-label')) === 'Play rotation', 'home: play button label');
   await page.keyboard.press('Tab');
   // Mobile: stable height across the seven slides, no horizontal scroll, no clipped labels.
@@ -233,7 +234,7 @@ const state = (page) => page.$eval(car, (e) => ({ i: +e.getAttribute('data-index
     await page.waitForTimeout(200);
     check(await noOverflow(page), `home: horizontal scroll at ${w}px`);
     const hs = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < homeCharts.length; i++) {
       await page.click(`${car} [role="tab"][data-i="${i}"]`);
       hs.push(await page.$eval(car, (e) => Math.round(e.getBoundingClientRect().height)));
       const clipped = await page.$$eval(`${car} [role="tab"], #evo-s-${i} .evo-leg li, #evo-s-${i} h3`, (xs) => xs.filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent));
