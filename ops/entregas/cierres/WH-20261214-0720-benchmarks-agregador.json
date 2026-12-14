@@ -1,0 +1,48 @@
+{
+  "id": "WH-20261214-0720-benchmarks-agregador",
+  "tarea": "Reorganizar Benchmarks en cabecera, análisis y evidencia completa, con resultados contrastados de GPT-6.3",
+  "origen": "Javier",
+  "fecha": "2026-12-14T07:20:56+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Un único titular, recuento numérico e índice con los 39 benchmarks enlazados; nombres legibles en móvil.",
+    "Análisis explicados para seleccionar software y diseñar pilotos; gráficos físicos de CurrentDojo por tipo de robot. Todos los gráficos y tablas anteriores conservados.",
+    "Tres recursos incorporados y dos extracciones resueltas: 4.160 observaciones, con las 3.282 anteriores idénticas.",
+    "Resultados de GPT-6.3 separados por protocolo, cuerpo y ámbito, con discrepancias de latencia y límites de las demostraciones documentados.",
+    "Maestro, web y API/MCP verificados; seis cambios de evidencia sellados con el recibo real de publicación."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Benchmarks",
+      "url": "https://whyhumanoid.com/benchmarks/"
+    },
+    {
+      "etiqueta": "PR de implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/781"
+    },
+    {
+      "etiqueta": "CI del commit revisado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49223339951"
+    },
+    {
+      "etiqueta": "Pages verificado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49225811505"
+    }
+  ],
+  "despliegue": [
+    "PR781 fusionado en d2ba8aa6c1082c9af7bcdb3d63a90be81c70c25d; CI49223339951 correcto en 3ae3c57269df70b24473e5120d8db89ad2431f6c. Pages49225811505 correcto, completado 2026-12-14T06:18:47Z. Importación acotada 49222049878 correcta. Comprobación canónica pública de 87 rutas y ocho variantes reales de navegador; Atlas MCP idéntico al candidato."
+  ],
+  "verificaciones": [
+    "Relectura nativa completa sin diferencias en los 878 registros nuevos; todas las celdas, enlaces y estructura de tablas comprobados por metadatos.",
+    "3.282 observaciones anteriores idénticas, sin bajas ni cambios. Nombres y enlaces de los datasets asociados conservados.",
+    "4.160 filas API/MCP contrastadas con el maestro; diferencias históricas de representación decimal y espacios documentadas, ninguna diferencia nueva.",
+    "39 fichas de catálogo contrastadas; seis enlaces internos del libro permanecen excluidos de la API pública.",
+    "65 pruebas de regresión de la función, 31 de coherencia/evolución, 16 del servidor de benchmarks y siete de CSP. CI completo correcto.",
+    "87 rutas/JSON canónicos coincidentes; 70 páginas de resultados con cada observación exactamente una vez.",
+    "Ocho recorridos públicos a 320/390/900/1440 px, con y sin JavaScript, sin desbordamientos ni errores; índice, comparador, filtro de pares y ficha de GPT-6.3 operativos."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Conservar el mantenimiento ordinario de fuentes y ampliar datos cuando exista evidencia con protocolo verificable."
+}

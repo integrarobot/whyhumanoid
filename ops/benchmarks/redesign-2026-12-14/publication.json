@@ -1,0 +1,17 @@
+{
+  "published_at": "2026-12-14T06:18:47Z",
+  "commit": "d2ba8aa6c1082c9af7bcdb3d63a90be81c70c25d",
+  "pages_run": "49225811505",
+  "ci_run": "49223339951",
+  "ci_head": "3ae3c57269df70b24473e5120d8db89ad2431f6c",
+  "feature_pr": 781,
+  "canonical_url": "https://whyhumanoid.com/benchmarks/",
+  "resources": 39,
+  "observations": 4160,
+  "prior_observations_preserved": 3282,
+  "public_paths_verified": 87,
+  "browser_variants_verified": 8,
+  "mcp_exact_atlas_match": true,
+  "backend_import": 49222049878,
+  "no_previous_result_changed_or_removed": true
+}
