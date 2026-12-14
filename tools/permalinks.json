@@ -6766,6 +6766,62 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "cmp_bitron.com": {
+      "slugs": [
+        "bitron"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_fagorautomation.com": {
+      "slugs": [
+        "fagor-automation"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_harting.com": {
+      "slugs": [
+        "harting"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_iothing.es": {
+      "slugs": [
+        "iothing"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_kistler.com": {
+      "slugs": [
+        "kistler"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_linak.es": {
+      "slugs": [
+        "linak"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_maflow.es": {
+      "slugs": [
+        "maflow"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_thinex.tech": {
+      "slugs": [
+        "thinex-rotimpres"
+      ],
+      "robots": [],
+      "organization_ids": []
     }
   },
   "other_robots": {

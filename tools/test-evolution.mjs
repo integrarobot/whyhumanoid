@@ -118,6 +118,18 @@ test('Components: every dated product quotes its own year cell; the rest are lis
   assert.equal(c.coverage.excluded.reduce((n, x) => n + x.count, 0) + c.points.length, src.hardware.rows.length, 'every product is placed or declared excluded');
 });
 
+test('an undated component stays outside the chronology; a later recorded date requires renewed review', () => {
+  const fixture = structuredClone(src);
+  const row = { ...fixture.hardware.rows.find(r => r.component_class === 'tactile_sensor'), component_id: 'CMP-TAC-999', name: 'Undated test sensor', year: '' };
+  fixture.hardware.rows.push(row);
+  fixture.review.components.excluded.push({ id: row.component_id, excerpt: '', reason: 'No product introduction date recorded.' });
+  const chart = buildEvolution(fixture).charts.find(c => c.id === 'components');
+  assert.ok(!chart.points.some(p => p.id === row.component_id));
+  assert.ok(chart.coverage.excluded.some(x => x.reason.includes(row.name)));
+  row.year = '2026 introduction';
+  assert.throws(() => buildEvolution(fixture), /exclusion excerpt not found/);
+});
+
 test('Integrators: dated events quote their source dates; Novares counted once; simulation and announcements apart', () => {
   const c = chart('integrators');
   const atlas = src.integrators;

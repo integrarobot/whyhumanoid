@@ -1,6 +1,6 @@
 {
  "contract": "whyhumanoid/component-suppliers@1",
- "exported_at": "2026-12-14T10:32:41.022Z",
+ "exported_at": "2026-12-14T12:44:36.874Z",
  "suppliers": [
   {
    "supplier_id": "csp_alterity",
@@ -14,7 +14,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "The association profile names mobile robotics; its manufacturer site offers an industrial autonomous-robot battery case study.",
-   "limitations": "The reviewed pages do not identify a humanoid-specific battery model, robot installation or standard pack specification.",
+   "limitations": "Reviewed industrial packs and mobile-robot case study: custom pack engineering and generic voltage/capacity ranges, but no exact standard battery reference with attributable capacity, discharge and dimensional specifications established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/alterity",
@@ -45,7 +45,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; its reviewed public product catalogue is predominantly for cycling and mobility.",
-   "limitations": "No exact humanoid-joint bearing or torque-sensor model, specification or named installation was established.",
+   "limitations": "Force Measuring Bearing platform reviewed. Five sensing channels and axial/radial integration concepts are described, but no exact robot-relevant bearing reference, dimensions, rated loads, interface or accuracy established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/bikone-dynamics",
@@ -74,10 +74,16 @@
     "thermal"
    ],
    "offering": "Designs and manufactures mechatronic components and electronic systems. Its automotive offering includes valves, switches and electronics, as described in the association profile.",
-   "named_products": [],
-   "component_ids": [],
+   "named_products": [
+    "Type 3165 motor for 3-way valve",
+    "Type 3160 motor for 3-way valve"
+   ],
+   "component_ids": [
+    "CMP-ACT-017",
+    "CMP-ACT-018"
+   ],
    "humanoid_scope": "ÁNIMA lists the Spanish operation as a component manufacturer; the reviewed corporate page describes industrial mechatronics.",
-   "limitations": "Automotive manufacturing capability does not establish a humanoid-ready component, robot supply contract or qualified integration.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/bitron-industrie-espana-sau",
@@ -107,7 +113,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the documented offering is custom composite-part production.",
-   "limitations": "These are manufactured parts to a customer specification, not qualified raw-material grades or a catalogue of humanoid structures.",
+   "limitations": "CF-SMC/SMC compression moulding is custom part production to drawing. No standard humanoid structural-part reference or qualified raw-material grade established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/composites-martiartu",
@@ -138,7 +144,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "ÁNIMA describes adaptive end effectors for collaborative robotics; the manufacturer presents a gripper offering.",
-   "limitations": "No exact gripper version, tested performance or named humanoid installation is established by the reviewed pages.",
+   "limitations": "Reviewed modular adaptive gripper and custom robotics offer: no stable model reference with public stroke, gripping force, payload or electrical/interface specification established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/cooryc",
@@ -167,11 +173,16 @@
    ],
    "offering": "Develops and manufactures machine-control and feedback systems, including encoders, CNC systems and digital readouts. Its manufacturer website presents Smart Encoder Systems.",
    "named_products": [
-    "Smart Encoder Systems"
+    "Smart Encoder Systems",
+    "S2A-D90 (SSI, 23-bit variants)",
+    "ITMRW (IT MINI, 0.1 micrometre TTL readhead)"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-ENC-003",
+    "CMP-ENC-004"
+   ],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed ranges address machine tools and other industrial applications.",
-   "limitations": "A range listing does not select an encoder variant, interface, environmental rating or qualified humanoid integration.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/fagor-automation",
@@ -200,11 +211,16 @@
    ],
    "offering": "Supplies industrial data, signal and power connectivity. The reviewed Spanish manufacturer page presents connector families, cable assemblies and Han MPC PCB connectors in a mobile-robot application announcement.",
    "named_products": [
-    "Han MPC PCB"
+    "Han MPC PCB",
+    "Han MPC30_B_BS_2/4_M (97000005828)",
+    "Han MPC30_B_BS_2/4_F (97000005829)"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-CON-001",
+    "CMP-CON-002"
+   ],
    "humanoid_scope": "ÁNIMA describes connectivity for the humanoid ecosystem; the reviewed product announcement concerns mobile robots.",
-   "limitations": "Mobile-robot relevance is not evidence of installation in a named humanoid. Confirm the exact connector and electrical and mechanical requirements.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/harting-iberia-s-a-u",
@@ -235,7 +251,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "ÁNIMA classifies Idneo as a component manufacturer; this review establishes its stated engineering and manufacturing offer.",
-   "limitations": "No discrete humanoid component, model, datasheet or robot supply relationship was established.",
+   "limitations": "Reviewed product engineering, industrialisation and manufacturing services. No own standard robot-component reference with a public product-specific specification established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/idneo-technologies-sau",
@@ -267,9 +283,11 @@
    "named_products": [
     "PLC NO CODE gateway"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-GWY-001"
+   ],
    "humanoid_scope": "The association profile describes mobile-robotics experience and intended technical and commercial partnerships for humanoids.",
-   "limitations": "The stated humanoid partnership activity is an intention, not a confirmed distribution agreement, robot installation or compatible component specification.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/iothing",
@@ -296,10 +314,18 @@
     "sensing"
    ],
    "offering": "Develops sensors and measurement systems for force, torque, pressure, acceleration and motion, with acquisition, analysis and production-monitoring systems for development, testing and industrial processes.",
-   "named_products": [],
-   "component_ids": [],
+   "named_products": [
+    "9306A six-axis force/torque sensor",
+    "9306A31 six-axis force/torque sensor",
+    "9306A41 six-axis force/torque sensor"
+   ],
+   "component_ids": [
+    "CMP-FTS-004",
+    "CMP-FTS-005",
+    "CMP-FTS-006"
+   ],
    "humanoid_scope": "ÁNIMA describes potential uses in humanoid development, validation and production; these include external test and measurement equipment.",
-   "limitations": "Test equipment and potential applications do not establish an onboard sensor, exact product configuration or installation in a humanoid.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/kistler",
@@ -330,7 +356,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed offer is custom metalworking and industrial manufacturing.",
-   "limitations": "No standard reducer, robot-joint SKU or qualified humanoid part is identified. Parts require a customer drawing, specification and validation.",
+   "limitations": "Reviewed machining, gear cutting and assembly capabilities. Manufacturing equipment and tolerances are process capabilities, not a component model with product specifications.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/lemar",
@@ -359,11 +385,16 @@
    ],
    "offering": "Develops and manufactures electric linear actuators, lifting columns, control boxes and related controls for industrial, healthcare and other applications. TECHLINE is its industrial application range.",
    "named_products": [
-    "TECHLINE"
+    "TECHLINE",
+    "LA25 (24 V, 3 mm spindle pitch)",
+    "LA36 (24 V, H gear, 12 mm spindle pitch)"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-ACT-015",
+    "CMP-ACT-016"
+   ],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed catalogue covers multiple industrial and non-robotic sectors.",
-   "limitations": "Do not treat all linear actuators as humanoid joint actuators. Load, stroke, speed, duty cycle, interfaces and system suitability require the exact variant.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/linak-actuadores-slu",
@@ -390,10 +421,14 @@
     "thermal"
    ],
    "offering": "Manufactures fluid-conveyance components including air-conditioning pipes, rubber hoses and fittings for automotive, commercial-vehicle and mobile-refrigeration applications; also offers tube forming and aluminium welding.",
-   "named_products": [],
-   "component_ids": [],
+   "named_products": [
+    "GHIBLI G6-5/16 hose (FC-06-1806 distributor reference)"
+   ],
+   "component_ids": [
+    "CMP-FLD-001"
+   ],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed offering is automotive and industrial fluid-conveyance hardware.",
-   "limitations": "No humanoid cooling circuit, compatible fluid, pressure specification or robot supply contract is established.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. GHIBLI hose specifications come from an undated distributor catalogue; current manufacturer availability is unconfirmed.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/maflow-spain-automotive-sl",
@@ -423,7 +458,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "The association profile names robotics among the sectors served by this custom-manufacturing offer.",
-   "limitations": "A manufacturing service is not a standard component SKU. Material, process, tolerances, inspection and robot qualification require a defined part.",
+   "limitations": "Reviewed additive manufacturing and custom parts. Materials and printer capabilities do not define a standard robot-component model or qualify a customer part.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/mausa-3d",
@@ -454,11 +489,16 @@
    "offering": "Provides motion and robotic technologies including servo drives, motors, encoders and force/torque sensing. Its manufacturer site names Everest Safe and Denali Safe servo-drive ranges.",
    "named_products": [
     "Everest Safe",
-    "Denali Safe"
+    "Denali Safe",
+    "Denali XCR DEN-XCR-E",
+    "Denali XCR DEN-XCR-C"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-DRV-006",
+    "CMP-DRV-007"
+   ],
    "humanoid_scope": "ÁNIMA identifies the Spanish robotics operation and humanoid applications; the manufacturer site presents a broader robotics and automation portfolio.",
-   "limitations": "A corporate portfolio does not establish the supplier or integration of any particular robot part. Safety claims must be checked for the exact drive and system.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/novanta-inc",
@@ -488,11 +528,21 @@
    ],
    "offering": "Develops torque motors and quasi-direct-drive actuators for dynamic robotic applications, with electromechanical design, integrated electronics, sensing, control and custom development services.",
    "named_products": [
-    "P-series torque motors"
+    "P-series torque motors",
+    "PULSE115-110G",
+    "PULSE98-30G",
+    "PULSE98-55G",
+    "PULSE35-2G"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-ACT-008",
+    "CMP-ACT-011",
+    "CMP-ACT-012",
+    "CMP-ACT-013",
+    "CMP-ACT-014"
+   ],
    "humanoid_scope": "Both its manufacturer site and ÁNIMA profile target mobile and humanoid robotics. The profile also identifies research demonstrators.",
-   "limitations": "Product and development claims are manufacturer statements. No independent actuator test, confirmed order availability or named humanoid customer is established here.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test.  PULSE115-110G, PULSE98-55G and PULSE35-2G are under development; nominal, 25%-duty peak and 2-second maximum are distinct.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/pulsar-hri",
@@ -523,7 +573,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "ÁNIMA describes robotics, including humanoids, among the company’s application areas.",
-   "limitations": "The application scope does not identify a particular humanoid part or customer. Geometry, material, spring behaviour and supply terms require the configured part.",
+   "limitations": "Reviewed torsion-spring and spring-family specifications. Wire/strip manufacturing ranges do not define a spring model, geometry, spring rate or working load for a robot.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/rpk-group",
@@ -550,13 +600,16 @@
     "motion"
    ],
    "offering": "Develops motion components for humanoid robotics. Existing catalogue records cover its planetary-gear actuator platform and its announced formed strain-wave gearbox family.",
-   "named_products": [],
+   "named_products": [
+    "SX011820-A (Schaeffler ID 0071373460000)"
+   ],
    "component_ids": [
     "CMP-ACT-006",
-    "CMP-RED-006"
+    "CMP-RED-006",
+    "CMP-BRG-003"
    ],
    "humanoid_scope": "Its manufacturer humanoid page and existing sourced product records explicitly address humanoid motion technology.",
-   "limitations": "Preserve each product’s published evidence limits and availability. An announced family or manufacturing plan does not establish delivered production or installation.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/schaeffler-iberia-slu",
@@ -584,12 +637,17 @@
     "sensing"
    ],
    "offering": "Provides gripping technology, robot accessories and automation components. The SCHUNK SVH five-finger servo-electric hand is already represented by a sourced technical passport in this catalogue.",
-   "named_products": [],
+   "named_products": [
+    "EGU 50-IL-N-B (1491533)",
+    "EGU 50-EC-M-B (1491546)"
+   ],
    "component_ids": [
-    "CMP-HND-007"
+    "CMP-HND-007",
+    "CMP-GRP-008",
+    "CMP-GRP-009"
    ],
    "humanoid_scope": "ÁNIMA describes gripping and manipulation technologies as enabling capabilities for humanoid robots.",
-   "limitations": "General application relevance does not establish installation in a named humanoid. Use the existing product passport for the specific hand’s evidence and limitations.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/schunk-intec-s-l-u",
@@ -619,10 +677,16 @@
     "sensing"
    ],
    "offering": "Provides pneumatic and electric actuators, grippers, vacuum equipment, valves, fluid-control products, sensors and industrial temperature-control systems.",
-   "named_products": [],
-   "component_ids": [],
+   "named_products": [
+    "LEHZ10K2-4 (basic motor)",
+    "LEHZ16K2-6 (basic motor)"
+   ],
+   "component_ids": [
+    "CMP-GRP-010",
+    "CMP-GRP-011"
+   ],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed catalogue serves broad industrial automation applications.",
-   "limitations": "A broad automation portfolio is not a qualified humanoid bill of materials. Pneumatic products require external air infrastructure and application-specific selection.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/smc",
@@ -654,9 +718,13 @@
     "SOMANET",
     "ACTILINK-JDX"
    ],
-   "component_ids": [],
+   "component_ids": [
+    "CMP-ACT-009",
+    "CMP-ACT-010",
+    "CMP-DRV-005"
+   ],
    "humanoid_scope": "The manufacturer explicitly targets humanoids with ACTILINK-JDX; ÁNIMA also describes its actuator and safety-platform offerings.",
-   "limitations": "A product offering does not establish current stock, independent performance, safety of a complete robot or a supply contract with a named customer.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test.  JD09 is sample-stage; JDX specifications remain project-specific under NDA. JD variants and Circulo 7/9 ratings are separated in their existing family passports.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/synapticon",
@@ -685,10 +753,20 @@
     "connectivity"
    ],
    "offering": "Develops and prints flexible electronic components including touch and other sensors, conductive circuits, NFC/RFID antennas and thin heating elements, with development and manufacturing services.",
-   "named_products": [],
-   "component_ids": [],
+   "named_products": [
+    "Stretchable printed strain gauge (TPU standard design)",
+    "Flexible printed temperature sensor (PET design range)",
+    "Mutual Capacitance Sensor (printed PET design range)",
+    "Flexible PTC heater (110 x 220 mm standard designs)"
+   ],
+   "component_ids": [
+    "CMP-STR-001",
+    "CMP-TMP-001",
+    "CMP-TAC-022",
+    "CMP-HTR-001"
+   ],
    "humanoid_scope": "The association profile names robotics among its application sectors; the manufacturer describes printed sensing and interactive surfaces.",
-   "limitations": "Printed sensing capability does not establish a calibrated robotic skin, taxel specification, force measurement or integration in a named humanoid.",
+   "limitations": "Linked product passports contain model/configuration-specific specifications and original sources. Manufacturer claims and general industrial relevance do not establish a humanoid supply contract, robot qualification or independent test. ",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/thinex-rotimpres",
@@ -719,7 +797,7 @@
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "The association profile names robotics and automation and describes an intention to expand its advanced-robotics presence.",
-   "limitations": "No discrete humanoid component, SKU, datasheet or confirmed robot customer is established. Custom manufacture requires the drawing and application requirements.",
+   "limitations": "Reviewed robotics-parts precision machining to customer drawings. No own standard component reference with public model-level dimensions and ratings established.",
    "sources": [
     {
      "url": "https://anima-humanoides.es/asociados/umec-sl",

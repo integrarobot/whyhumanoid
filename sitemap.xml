@@ -572,6 +572,7 @@
   <url><loc>https://whyhumanoid.com/companies/bentley-systems/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/beyond-imagination/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bigbear-ai-holdings/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/bitron/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bleckmann/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bleu-robotics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/bmw-group/</loc></url>
@@ -678,6 +679,7 @@
   <url><loc>https://whyhumanoid.com/companies/evonik/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/exail-technologies/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/extend-robotics/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/fagor-automation/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/fangchenggang-robot-centre/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/fanuc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/faraday-future/</loc></url>
@@ -737,6 +739,7 @@
   <url><loc>https://whyhumanoid.com/companies/hardin-robotics-partners/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/harmonic-drive-llc/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/harmonic-drive-systems/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/harting/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hd-hyundai/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/hd-hyundai-samho/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/heidelberger-druckmaschinen/</loc></url>
@@ -788,6 +791,7 @@
   <url><loc>https://whyhumanoid.com/companies/intel/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/interroll-holding/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/intuitive-surgical/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/iothing/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ipg-photonics/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/isoftstone-tianqing/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/jabil/</loc></url>
@@ -817,6 +821,7 @@
   <url><loc>https://whyhumanoid.com/companies/kinetix/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kinisi/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kion-group/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/kistler/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kit-h-t/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kivnon/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/kla/</loc></url>
@@ -836,6 +841,7 @@
   <url><loc>https://whyhumanoid.com/companies/lining/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lightberry/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/limx/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/linak/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lincoln-electric-holdings/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lingyi-itech/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/linkerbot/</loc></url>
@@ -848,6 +854,7 @@
   <url><loc>https://whyhumanoid.com/companies/luxshare/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/lynas-rare-earths-limited/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mabel/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/maflow/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magiclab/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/magna/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/mangdang/</loc></url>
@@ -1131,6 +1138,7 @@
   <url><loc>https://whyhumanoid.com/companies/tesollo/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/texas-instruments/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/the-bot-company/</loc></url>
+  <url><loc>https://whyhumanoid.com/companies/thinex-rotimpres/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/thk/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/ti5robot/</loc></url>
   <url><loc>https://whyhumanoid.com/companies/tieto/</loc></url>
@@ -1945,6 +1953,34 @@
   <url><loc>https://whyhumanoid.com/components/cmp-act-009/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-act-010/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-drv-005/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-012/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-013/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-014/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-015/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-016/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-017/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-act-018/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-fts-004/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-fts-005/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-fts-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-enc-003/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-enc-004/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-006/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-drv-007/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-con-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-con-002/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-008/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-009/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-010/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-grp-011/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-str-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-tmp-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-tac-022/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-htr-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-gwy-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-fld-001/</loc></url>
+  <url><loc>https://whyhumanoid.com/components/cmp-brg-003/</loc></url>
   <url><loc>https://whyhumanoid.com/components/cmp-tac-008/</loc></url>
   <url><loc>https://whyhumanoid.com/components/actuation-supply-chain/</loc></url>
   <url><loc>https://whyhumanoid.com/components/tactile-sensing-supply-chain/</loc></url>

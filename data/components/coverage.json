@@ -130,15 +130,58 @@
      "CMP-DRV-005"
     ],
     "exported_at": "2026-12-14T10:37:06.990Z"
+   },
+   {
+    "ids": [
+     "CMP-ACT-011",
+     "CMP-ACT-012",
+     "CMP-ACT-013",
+     "CMP-ACT-014",
+     "CMP-ACT-015",
+     "CMP-ACT-016",
+     "CMP-ACT-017",
+     "CMP-ACT-018",
+     "CMP-FTS-004",
+     "CMP-FTS-005",
+     "CMP-FTS-006",
+     "CMP-ENC-003",
+     "CMP-ENC-004",
+     "CMP-DRV-006",
+     "CMP-DRV-007",
+     "CMP-CON-001",
+     "CMP-CON-002",
+     "CMP-GRP-008",
+     "CMP-GRP-009",
+     "CMP-GRP-010",
+     "CMP-GRP-011",
+     "CMP-STR-001",
+     "CMP-TMP-001",
+     "CMP-TAC-022",
+     "CMP-HTR-001",
+     "CMP-GWY-001",
+     "CMP-FLD-001",
+     "CMP-BRG-003"
+    ],
+    "exported_at": "2026-12-14T12:44:36.874Z"
+   }
+  ],
+  "revisions": [
+   {
+    "ids": [
+     "CMP-ACT-008",
+     "CMP-ACT-010",
+     "CMP-DRV-005"
+    ],
+    "exported_at": "2026-12-14T12:44:36.874Z"
    }
   ]
  },
  "counts": {
-  "products": 128,
+  "products": 156,
   "software": 1,
-  "references": 243,
+  "references": 278,
   "by_class": {
-   "commercial": 112,
+   "commercial": 140,
    "early_access": 1,
    "discontinued": 1,
    "research": 14
@@ -149,13 +192,13 @@
    "magnetic": 4,
    "not_stated": 1,
    "optical_photodiode": 1,
-   "capacitive": 1,
+   "capacitive": 2,
    "fluid": 1,
-   "not_applicable": 108,
+   "not_applicable": 135,
    "unclassified": 1
   },
   "by_family": {
-   "Tactile sensor": 18,
+   "Tactile sensor": 19,
    "Tactile robotic hand": 1,
    "Integrated rotary actuator": 5,
    "Strain-wave reducer component set": 2,
@@ -234,31 +277,49 @@
    "Titanium alloy": 1,
    "Electrical steel": 1,
    "PEEK bearing material": 1,
-   "Formed strain-wave reducer family": 1
+   "Formed strain-wave reducer family": 1,
+   "Actuator": 8,
+   "Force-torque sensor": 3,
+   "Encoder": 2,
+   "Motor or drive": 2,
+   "Electrical connector": 2,
+   "Gripper": 4,
+   "Strain sensor": 1,
+   "Temperature sensor": 1,
+   "Heater": 1,
+   "Industrial gateway": 1,
+   "Fluid-handling component": 1,
+   "Bearing": 1
   },
   "by_component_class": {
-   "tactile_sensor": 19,
+   "tactile_sensor": 20,
    "tactile_hand": 1,
-   "actuator": 10,
+   "actuator": 18,
    "reducer": 6,
    "motion_controller": 3,
    "dexterous_hand": 8,
-   "gripper": 7,
-   "force_torque_sensor": 3,
+   "gripper": 11,
+   "force_torque_sensor": 6,
    "vision_sensor": 16,
    "compute_module": 18,
-   "encoder": 2,
+   "encoder": 4,
    "power_battery": 17,
    "screw": 1,
-   "motor_drive": 5,
-   "bearing": 2,
+   "motor_drive": 7,
+   "bearing": 3,
    "material": 9,
-   "thermal_material": 1
+   "thermal_material": 1,
+   "connector": 2,
+   "strain_sensor": 1,
+   "temperature_sensor": 1,
+   "heater": 1,
+   "industrial_gateway": 1,
+   "fluid_component": 1
   },
   "by_review": {
    "partial": 18,
    "pending": 1,
-   "checked": 109
+   "checked": 137
   },
   "notes_rows": 24
  },
@@ -391,7 +452,35 @@
    "CMP-ACT-008",
    "CMP-ACT-009",
    "CMP-ACT-010",
-   "CMP-DRV-005"
+   "CMP-DRV-005",
+   "CMP-ACT-011",
+   "CMP-ACT-012",
+   "CMP-ACT-013",
+   "CMP-ACT-014",
+   "CMP-ACT-015",
+   "CMP-ACT-016",
+   "CMP-ACT-017",
+   "CMP-ACT-018",
+   "CMP-FTS-004",
+   "CMP-FTS-005",
+   "CMP-FTS-006",
+   "CMP-ENC-003",
+   "CMP-ENC-004",
+   "CMP-DRV-006",
+   "CMP-DRV-007",
+   "CMP-CON-001",
+   "CMP-CON-002",
+   "CMP-GRP-008",
+   "CMP-GRP-009",
+   "CMP-GRP-010",
+   "CMP-GRP-011",
+   "CMP-STR-001",
+   "CMP-TMP-001",
+   "CMP-TAC-022",
+   "CMP-HTR-001",
+   "CMP-GWY-001",
+   "CMP-FLD-001",
+   "CMP-BRG-003"
   ],
   "software": [
    "CMP-TAC-008"
