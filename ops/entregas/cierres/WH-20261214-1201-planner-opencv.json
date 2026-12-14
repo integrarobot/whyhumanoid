@@ -1,0 +1,34 @@
+{
+  "id": "WH-20261214-1201-planner-opencv",
+  "tarea": "Integrar OpenCV en Operation evidence y mostrar la tecnología utilizada.",
+  "origen": "Javier",
+  "fecha": "2026-12-14T12:01:46+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Reconocimiento local de referencias visuales con OpenCV.js 4.13.0, identificado en pantalla y en la evidencia guardada.",
+    "Guardado, revisión y exportación conservan algoritmo, versión, región y fuente. OpenAI mantiene atribución separada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Implementación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/804"
+    }
+  ],
+  "despliegue": [
+    "PR804 fusionado en 85b4684953b7491c98710ffa5be5fef91a5b4363; CI 49266676529 y Pages 49266674447 correctos.",
+    "TEST verificado antes de producción. Worker 4202bedb-0899-4dfe-8779-cbbc74f75ee1 activo y comprobado en la web pública, conservando el despliegue concurrente del catálogo y su configuración."
+  ],
+  "verificaciones": [
+    "40 comprobaciones visuales, 732 pruebas locales de servidor y 928 de regresión; CI final correcto.",
+    "En TEST y producción: patrón conocido localizado, guardado, revisión, recarga y exportación con atribución. Casos sintéticos archivados; sesiones de QA cerradas.",
+    "Reconocimiento de patrones seleccionados; no detector semántico general ni validación industrial."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Javier puede usar la función en Planner > Operation evidence."
+}
