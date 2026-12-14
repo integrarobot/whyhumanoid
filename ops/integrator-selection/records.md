@@ -51,3 +51,7 @@ Version map: UI/core contract 0.1.0; procedure reference rev. 1.1; no model; exi
 Proposed review: every pilot result by the buyer; catalogue/rule-change regression by the maintainer; monthly quality/cost/omission review if live use is accepted. Threshold: zero critical failures; each unclear or stale source is reviewed before reliance. Incident owner: Javier until an operating maintainer/substitute is named. Response window and cost thresholds are not agreed; no alert automation is activated.
 
 Correction workflow: dated private incident with affected version/case/source and expected vs observed behaviour; bounded proposed fix; development regression; a new independent reserved set when earlier acceptance examples were consumed; review before publishing; revert the UI/rules commit if needed, retaining native case history. Real private evidence stays in Planner or an approved private register with retention decided before use. This public record contains fictional evidence only.
+
+## Subsequent owner decision: limited Planner publication
+
+On 2026-12-14 Javier requested making the feature available inside Planner, superseding the initial draft-only publication limit. This accepts the release location and manual supervised mode, not the business thresholds, a real pilot, supplier suitability, savings or expanded autonomy. The existing Options tab and explicit save confirmation remain the entry and control. Source review stays manual. See [release scope and verification boundary](release-2026-12-14.md).

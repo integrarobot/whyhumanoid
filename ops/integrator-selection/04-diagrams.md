@@ -2,6 +2,8 @@
 
 Version 0.1.0, reviewed 2026-12-14. These two views adapt the execution and G0–G5 lifecycle concepts to this agent; they do not reproduce the generic source slides.
 
+The lifecycle image preserves the initial draft-delivery state. Later limited publication authorisation is recorded in [release scope](release-2026-12-14.md); actual use acceptance and measured utility are still pending.
+
 ## Execution
 
 ![Manual selector, evidence review and native Planner save](diagrams/execution.svg)

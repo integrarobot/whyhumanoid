@@ -1,6 +1,6 @@
 # Integrator selection: operating instructions
 
-Version 0.1.0, reviewed 2026-12-14. Process owner: Javier Martín. Mode: manual and supervised. Package review does not verify a real installation or accept a pilot. See [requirements](01-requirements.md), [checklist](02-checklist.md), [diagrams](04-diagrams.md) and [decision records](records.md).
+Version 0.1.0, reviewed 2026-12-14. Process owner: Javier Martín. Mode: manual and supervised. Publication inside Planner was subsequently authorised in the bounded [release scope](release-2026-12-14.md). Package review or a published frontend does not accept a real pilot. See [requirements](01-requirements.md), [checklist](02-checklist.md), [diagrams](04-diagrams.md) and [decision records](records.md).
 
 ## Purpose and activation
 

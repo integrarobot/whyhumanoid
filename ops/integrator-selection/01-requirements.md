@@ -2,6 +2,8 @@
 
 Version: 0.1.0. Date: 2026-12-14. Process owner and approver: Javier Martín. Builder and technical reviewer: Codex. Operating mode: manually started, supervised MVP. Status: G0 decision and G1 proposal recorded before implementation; owner acceptance, real installation and use validation remain pending.
 
+Publication update: the original draft-only scope below is historical. Javier later authorised making the manual prototype available inside Planner; see [release scope](release-2026-12-14.md). This does not accept a representative real pilot, its results or its business thresholds.
+
 ## G0: scope and simplest useful implementation
 
 Help a buyer prepare a comparable integration enquiry or reject an unsuitable route with reasons. The buyer supplies task, territory, handled load and operating environment. Read the existing published Integrators evidence and available public robot/task links. Produce zero to three candidates, exclusions, evidence gaps and three verification questions. A shortlist is a proposal, never a project approval or universal ranking. Membership-based ANIMA proposals are outside the catalogue input.

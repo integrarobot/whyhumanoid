@@ -2,7 +2,7 @@
 
 Version 0.1.0. Reviewed 2026-12-14. Adaptation of checklist rev. 1.1 (2026-12-09), base standard 1.0. All 84 original IDs and the 16 additions are retained. The labels below translate the original criteria; evidence and state are project-specific.
 
-P = pending; D = defined; PR = tested within the stated scope; V = accepted by the competent owner; NA = not applicable, with a reason. No V is assigned. PR entries describe fictional local software execution, never a real installation. Pending critical controls block the dependent real operation. Javier Martín is the process approver; Codex supplies technical evidence. Review date does not imply completion.
+P = pending; D = defined; PR = tested within the stated scope; V = accepted by the competent owner; NA = not applicable, with a reason. V is assigned only to the owner's limited prototype-publication approval in 7.11. PR entries describe fictional local software execution, never a real installation. Pending critical controls block the dependent real operation. Javier Martín is the process approver; Codex supplies technical evidence. Review date does not imply completion.
 
 References: [01 requirements](01-requirements.md), [03 operation](03-operation.md), [04 diagrams](04-diagrams.md), [evaluation](evaluation.md), [procedure records](records.md). Browser evidence is private/local and summarised in evaluation.
 
@@ -128,7 +128,7 @@ References: [01 requirements](01-requirements.md), [03 operation](03-operation.m
 | 7.08 | Define incident reporting | D | 03 and records E: private evidence and maintainer review; response window pending | Codex; Javier approves scope | 2026-12-14 |
 | 7.09 | Define user feedback collection | D | Private case/issue note without personal data; owner reviews | Codex; Javier approves scope | 2026-12-14 |
 | 7.10 | Define periodic quality/cost review | D | records E: monthly review proposed; not scheduled | Codex; Javier approves scope | 2026-12-14 |
-| 7.11 | Obtain production launch approval | P | This task explicitly excludes merge and production deployment | Javier Martín | 2026-12-14 |
+| 7.11 | Obtain production launch approval | V | Javier authorised publication of the manual prototype inside Planner; release scope records the limit. Real operational acceptance remains pending under 5.13 and G4 | Javier Martín | 2026-12-14 |
 
 ## 8. Evidence-based progress, revision 1.1
 
@@ -153,4 +153,4 @@ References: [01 requirements](01-requirements.md), [03 operation](03-operation.m
 
 ## 9. Decision records and remaining work
 
-A initial sheet, B acceptance contract, C evaluation and continuity, D use/launch act, E operation/change record are completed to their actual scope in [records](records.md). Proposed owner: Javier Martín. Approval date: not recorded. Real installation, representative sample, manual baseline, cost/utility thresholds, training, maintenance substitute and production acceptance remain pending. The prototype removes no human review and changes no live permission or schedule.
+A initial sheet, B acceptance contract, C evaluation and continuity, D use/launch act, E operation/change record are completed to their actual scope in [records](records.md). Owner: Javier Martín. Limited prototype-publication approval: 2026-12-14, [release scope](release-2026-12-14.md). Real installation, representative sample, manual baseline, cost/utility thresholds, training, maintenance substitute and operational acceptance remain pending. The prototype removes no human review and changes no live permission or schedule.
