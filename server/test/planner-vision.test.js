@@ -149,3 +149,39 @@ test('malformed bodies are refused before paid work; schema is restricted to fix
  assert.equal((await admin.call('POST','/v1/admin/schema/planner-vision',{headers:{'x-admin-token':'admin-token-fixture'},body:{operation:'schema-0012',sql:'DROP TABLE accounts'}})).status,400);
  const r=await admin.call('POST','/v1/admin/schema/planner-vision',{headers:{'x-admin-token':'admin-token-fixture'},body:{operation:'schema-0012',dry_run:true}});assert.equal(r.status,200);assert.ok((await r.json()).objects.every(x=>x.status==='existed'));
 });
+
+
+const cvObservation = media => ({
+  media_ref:media.id,title:'Fixture marking: visual match',statement:'A candidate visual match for the user-labelled reference at 24 s.',
+  type:'visible_action',basis:'computer_vision',status:'proposed',start_s:24,end_s:24,limitations:'Selected downscaled frames only; similarity is not probability.',review_note:'',complete_accepted_cycle:false,model:'OpenCV.js 4.13.0',
+  recognition:{technology:'OpenCV.js',version:'4.13.0',algorithm:'TM_CCOEFF_NORMED',processing:'local_browser',reference:{frame_index:0,time_s:12,width:384,height:216,region:{x:10,y:20,width:32,height:24},label:'Fixture marking'},frame:{index:1,time_s:24,width:384,height:216},threshold:.8,score:.92,matched:true,is_reference:false,box:{x:100,y:20,width:32,height:24},source_sha256:media.data.sha256}
+});
+test('OpenCV evidence persists reviewed provenance and negative results without becoming manual cycles',async()=>{
+ const {ctx,o,media}=await fixture(),data=cvObservation(media);
+ const saved=await write(ctx,o,'/vision/records',{kind:'observation',data});assert.equal(saved.status,200,JSON.stringify(saved.body));
+ const reviewed=await write(ctx,o,'/vision/records',{id:saved.body.record.id,data:{...saved.body.record.data,status:'reviewed',review_note:'Checked against original.'}});assert.equal(reviewed.status,200);
+ const exported=await(await ctx.call('GET',`/v1/planner/cases/${o.caseId}/export.json`,{token:o.session})).json();
+ const record=exported.operation_evidence.find(r=>r.id===saved.body.record.id);assert.deepEqual(record.data.recognition,data.recognition);assert.equal(record.data.basis,'computer_vision');assert.equal(record.data.complete_accepted_cycle,false);
+ const altered=structuredClone(record.data);altered.recognition.score=.95;assert.equal((await write(ctx,o,'/vision/records',{id:record.id,data:altered})).status,409);
+ const negative=structuredClone(data);negative.recognition.score=.2;negative.recognition.matched=false;
+ assert.equal((await write(ctx,o,'/vision/records',{kind:'observation',data:negative})).status,200);
+ const scenario=await(await ctx.call('POST',`/v1/planner/cases/${o.caseId}/vision/simulate`,{token:o.session,body:sim(media)})).json();assert.equal(scenario.status,'not_estimable');
+ const badCycle={...data,type:'cycle',end_s:30,complete_accepted_cycle:true};assert.equal((await write(ctx,o,'/vision/records',{kind:'observation',data:badCycle})).status,422);
+});
+test('OpenCV source, timestamp, version, similarity and pixel bounds are checked before saving',async()=>{
+ const {ctx,o,media}=await fixture();
+ const changes=[d=>{d.recognition.source_sha256='b'.repeat(64)},d=>{d.recognition.version='9.0.0'},d=>{d.recognition.technology='YOLO'},d=>{d.recognition.frame.time_s=61},d=>{d.recognition.box.x=380},d=>{d.recognition.reference.region.width=2},d=>{d.recognition.matched=false},d=>{d.recognition.is_reference=true},d=>{d.recognition.score=1.2},d=>{d.start_s=23},d=>{d.basis='manual_observation'},d=>{d.model='OpenAI'},d=>{d.recognition=null}];
+ for(const change of changes){const data=cvObservation(media);change(data);const r=await write(ctx,o,'/vision/records',{kind:'observation',data});assert.equal(r.status,422,JSON.stringify(data));}
+ assert.equal((await getCase(ctx,o)).body.operation_evidence.length,1);
+ const stale=await write(ctx,o,'/vision/records',{revision:o.revision-1,kind:'observation',data:cvObservation(media)});assert.equal(stale.status,409);
+ await write(ctx,o,'/archive',{archived:true});assert.equal((await write(ctx,o,'/vision/records',{kind:'observation',data:cvObservation(media)})).status,409);
+});
+test('OpenCV records remain account-private and freeze in a diagnostic scope with their original technology',async()=>{
+ const {ctx,o,media}=await fixture(),data=cvObservation(media),saved=await write(ctx,o,'/vision/records',{kind:'observation',data});assert.equal(saved.status,200);
+ const other=await ownerWithCase(ctx,'opencv-other@example.com');assert.equal((await ctx.call('POST',`/v1/planner/cases/${o.caseId}/vision/records`,{token:other.session,body:{revision:o.revision,kind:'observation',data}})).status,404);
+ const op=(await operatorSignIn(ctx)).session;const {requestId}=await purchaseDiagnostic(ctx,o,op,{sendWebhook,T0});
+ const snapshot=await ctx.db.prepare('SELECT evidence_json FROM planner_vision_scopes WHERE request_id = ?').bind(requestId).first();
+ assert.deepEqual(JSON.parse(snapshot.evidence_json).find(r=>r.id===saved.body.record.id).data.recognition,data.recognition);
+ const removed=await write(ctx,o,'/vision/remove-source',{id:media.id});assert.equal(removed.status,200);assert.equal((await getCase(ctx,o)).body.operation_evidence.length,0);
+ const frozen=await ctx.db.prepare('SELECT evidence_json FROM planner_vision_scopes WHERE request_id = ?').bind(requestId).first();assert.deepEqual(JSON.parse(frozen.evidence_json).find(r=>r.id===saved.body.record.id).data.recognition,data.recognition);
+});

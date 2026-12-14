@@ -32,6 +32,7 @@ export async function saveEvidence(db, account, row, body, now) {
   } else if (kind === 'observation') {
     const m = records.find(r => r.id === body.data?.media_ref && r.kind === 'media');
     data = validateObservation(body.data, m?.data);
+    if (data.basis === 'computer_vision' && !await db.prepare("SELECT id FROM planner_items WHERE id = ? AND case_id = ? AND kind = 'task' AND deleted_at IS NULL").bind(data.task_ref, row.id).first()) throw new HttpError(422, 'unknown_task');
     // Review updates preserve the submitted AI interpretation, timestamps, provenance and source. Correct by
     // rejecting and adding a new manual observation, rather than silently rewriting what the model said.
     if (old) {

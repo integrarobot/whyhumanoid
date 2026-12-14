@@ -10,6 +10,7 @@ import { ownerWithCase } from '../server/test/planner-fixtures.js';
 import { createApp } from '../server/src/app.js';
 import { createScriptedProvider, mockAnswer } from '../server/src/planner/assistant/provider.js';
 import { ASSISTANT_DEFAULTS } from '../server/src/planner/assistant/budget.js';
+import { verifyOpenCV } from './planner-opencv-checks.mjs';
 const require=createRequire(import.meta.url),{chromium}=require('playwright');
 const root=fileURLToPath(new URL('../',import.meta.url));
 const appCsp=JSON.parse(readFileSync(root+'ops/security/csp-policy.json','utf8')).planner.policy.replace('; upgrade-insecure-requests','');
@@ -23,8 +24,8 @@ const server=createServer(async(req,res)=>{
  try{
  const url=new URL(req.url,base),chunks=[];for await(const c of req)chunks.push(c);
  if(url.pathname.startsWith('/v1/')){const r=await app(new Request(url,{method:req.method,headers:req.headers,body:['GET','HEAD'].includes(req.method)?undefined:Buffer.concat(chunks)}));res.writeHead(r.status,{...Object.fromEntries([...r.headers].filter(([k])=>k!=='set-cookie')),...(r.headers.getSetCookie().length?{'set-cookie':r.headers.getSetCookie()}:{})});res.end(Buffer.from(await r.arrayBuffer()));return;}
- const file=url.pathname==='/'?'index.html':url.pathname.slice(1);if(!['index.html','premium.js'].includes(file)){res.writeHead(404);res.end();return;}
- res.writeHead(200,{'content-type':file.endsWith('.js')?'text/javascript':'text/html; charset=utf-8','content-security-policy':appCsp});res.end(readFileSync(root+'server/public/'+file));
+ const file=url.pathname==='/'?'index.html':url.pathname.slice(1);if(!['index.html','premium.js','assets/planner-opencv.js','assets/planner-opencv-worker.js','assets/vendor/opencv/4.13.0/opencv.js','assets/vendor/opencv/4.13.0/opencv.wasm'].includes(file)){res.writeHead(404);res.end();return;}
+ res.writeHead(200,{'content-type':file.endsWith('.js')?'text/javascript':file.endsWith('.wasm')?'application/wasm':'text/html; charset=utf-8','content-security-policy':appCsp});res.end(readFileSync(root+(file.startsWith('assets/')?'':'server/public/')+file));
  }catch(e){res.writeHead(500);res.end(String(e));}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://localhost:${server.address().port}`;
@@ -80,6 +81,7 @@ try{
  while(provider.calls.length<2)await page.waitForTimeout(20);
  await page.locator('a[href="#planner"]').first().click();await page.locator('#pl-new').waitFor();release?.(mockAnswer({summary:'Late answer',observations:[],missing_measurements:[]}));await page.waitForTimeout(100);check(!(await page.locator('#db-panel').textContent()).includes('Late answer'),'Leaving a case discards late visual analysis');
  const fp=await login('free-vision@example.com');await go(fp,free.caseId);check(await fp.locator('.pl-locked').count()===1,'Free accounts see the established premium gate');check(await fp.locator('#pv-file').count()===0,'Locked accounts receive no evidence upload controls');
+ await verifyOpenCV(page,{root,dir,check,go});
  check(errors.length===0,'No browser script errors');
  writeFileSync(dir+'/results.json',JSON.stringify({checks,errors,model_calls:provider.calls.length,synthetic:true},null,2));console.log(JSON.stringify({passed:checks.length,errors,shots:dir}));
 }catch(e){writeFileSync(dir+'/failure.txt',String(e.stack));console.error(e);process.exitCode=1;}
