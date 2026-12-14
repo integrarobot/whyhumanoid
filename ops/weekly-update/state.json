@@ -482,12 +482,23 @@
     {
       "date": "2026-12-11",
       "kind": "Full-master daily reconciliation plus verified Daily/Grok catalogue facts",
-      "result": "written_readback_verified_publication_pending",
+      "result": "published_verified",
       "plans": [
         "WP-20261211-daily-catalogue",
         "WP-20261211-duraloy-source-month"
       ],
-      "file": "ops/weekly-update/runs/2026-12-11-daily-catalogue.json"
+      "file": "ops/weekly-update/runs/2026-12-11-daily-catalogue.json",
+      "recovered_on": "2026-12-14"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "Recovery of existing191native values; complete-master readback",
+      "result": "published_verified",
+      "plans": [
+        "WP-20261211-daily-catalogue",
+        "WP-20261211-duraloy-source-month"
+      ],
+      "file": "ops/weekly-update/runs/2026-12-14-catalogue-recovery.json"
     }
   ],
   "handoffs": [
@@ -1805,7 +1816,7 @@
       "editions": [
         "source:2026-12-11:daily-catalogue"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 8,
       "cells": 190,
       "private_cells": 173,
@@ -1816,9 +1827,46 @@
       },
       "write_receipt": "Native write completed once after reviewed plan PR #770 and successful CI 48805991978; 190 planned values exact on independent native and complete workbook readback, zero unexpected changes. Source modified 2026-12-11T15:06:30.021Z.",
       "independent_readback": "All70 native tab headers retained;66 active headers exact,4 hidden archives excluded. Existing values, structures and neighbours preserved; accepted live market calculation drift separated.",
-      "next": "Publish and independently verify this existing write; never replay it.",
+      "next": "Do not repeat the completed native write or import. New RobotSkills, CoPAEI and older story evidence remain separate bounded work.",
       "publication": {
-        "status": "pending"
+        "status": "published_verified",
+        "pr": 774,
+        "reviewed_head": "fb1fb4edfefa02d52d07b6706161eebafe4fab0b",
+        "original_merge": "e5ea279952dc4f54da70ab27b4c8811906f39aff",
+        "production_source": "807aa455fa420473fe52da4f4d1b8de70d0ff31b",
+        "production_source_ci": 48846397054,
+        "recovered_pages": 48846393373,
+        "import_dry": 49218997366,
+        "import_apply": 49219641792,
+        "import_postapply": 49219881910,
+        "import_scope": [
+          "humanoids",
+          "software",
+          "other-robots",
+          "deployments",
+          "entities",
+          "evidence-links"
+        ],
+        "import_snapshot": "2026-12-14T05:28:43.000Z",
+        "estimated_rows_written": 8631,
+        "worker_version": "2060dbbc-8743-4991-8b09-9c968a040aa5",
+        "worker_deployment": "d3fbb8de-f826-4a60-8adb-2c0bdd1c3698",
+        "verification": {
+          "public_files": 22,
+          "browser_views": 32,
+          "api_tables": 17,
+          "api_source_fields": 123941,
+          "atlases": 19,
+          "company_search_documents": 5,
+          "news_searches_with_exact_ids": 5,
+          "all_previous_api_ids_preserved": true,
+          "unjustified_removals": 0,
+          "stored_deployment_full_rows": 321,
+          "stored_deployment_fields": 47,
+          "native_live_formula_cache_rounding_checks": 1,
+          "subscriber_ui_access_claimed": false,
+          "runtime_assets_and46bindings_preserved": true
+        }
       }
     },
     {
@@ -1827,7 +1875,7 @@
       "editions": [
         "source:2026-12-11:daily-catalogue"
       ],
-      "status": "written",
+      "status": "published",
       "operations": 1,
       "cells": 1,
       "private_cells": 1,
@@ -1838,9 +1886,46 @@
       },
       "write_receipt": "Native write completed once after reviewed plan PR #773 and successful CI 48812031622; 1 planned values exact on independent native and complete workbook readback, zero unexpected changes. Source modified 2026-12-11T15:37:25.661Z.",
       "independent_readback": "All70 native tab headers retained;66 active headers exact,4 hidden archives excluded. Existing values, structures and neighbours preserved; accepted live market calculation drift separated.",
-      "next": "Publish and independently verify this existing write; never replay it.",
+      "next": "Do not repeat the completed native write or import. New RobotSkills, CoPAEI and older story evidence remain separate bounded work.",
       "publication": {
-        "status": "pending"
+        "status": "published_verified",
+        "pr": 774,
+        "reviewed_head": "fb1fb4edfefa02d52d07b6706161eebafe4fab0b",
+        "original_merge": "e5ea279952dc4f54da70ab27b4c8811906f39aff",
+        "production_source": "807aa455fa420473fe52da4f4d1b8de70d0ff31b",
+        "production_source_ci": 48846397054,
+        "recovered_pages": 48846393373,
+        "import_dry": 49218997366,
+        "import_apply": 49219641792,
+        "import_postapply": 49219881910,
+        "import_scope": [
+          "humanoids",
+          "software",
+          "other-robots",
+          "deployments",
+          "entities",
+          "evidence-links"
+        ],
+        "import_snapshot": "2026-12-14T05:28:43.000Z",
+        "estimated_rows_written": 8631,
+        "worker_version": "2060dbbc-8743-4991-8b09-9c968a040aa5",
+        "worker_deployment": "d3fbb8de-f826-4a60-8adb-2c0bdd1c3698",
+        "verification": {
+          "public_files": 22,
+          "browser_views": 32,
+          "api_tables": 17,
+          "api_source_fields": 123941,
+          "atlases": 19,
+          "company_search_documents": 5,
+          "news_searches_with_exact_ids": 5,
+          "all_previous_api_ids_preserved": true,
+          "unjustified_removals": 0,
+          "stored_deployment_full_rows": 321,
+          "stored_deployment_fields": 47,
+          "native_live_formula_cache_rounding_checks": 1,
+          "subscriber_ui_access_claimed": false,
+          "runtime_assets_and46bindings_preserved": true
+        }
       }
     }
   ]
