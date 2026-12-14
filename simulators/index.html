@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Simulators: run and compare robot physics · Why Humanoid?</title>
-<meta name="description" content="Run published Asimov locomotion policies, test articulated robot physics and G1 object handling, inspect source models and compare simulator requirements.">
+<title>Simulators: run and compare robot physics · whyhumanoid</title>
+<meta name="description" content="Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.">
 <link rel="canonical" href="https://whyhumanoid.com/simulators/">
 <meta name="theme-color" content="#0B0C0E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Why Humanoid?">
 <meta property="og:url" content="https://whyhumanoid.com/simulators/">
-<meta property="og:title" content="Simulators: run and compare robot physics · Why Humanoid?">
-<meta property="og:description" content="Run published Asimov locomotion policies, test articulated robot physics and G1 object handling, inspect source models and compare simulator requirements.">
+<meta property="og:title" content="Simulators: run and compare robot physics · whyhumanoid">
+<meta property="og:description" content="Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.">
 <meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
 <meta property="og:image:type" content="image/png">
@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/workcell-feature.css?v=77cd72a6a0">
 <link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=9d0694b8ae"><link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=be930324bb">
 <link rel="stylesheet" href="/simulators/assets/task-lab.css?v=d49eba4138">
 <link rel="stylesheet" href="/simulators/assets/task-engine-picker.css?v=8b0ec1a437"><script type="module" src="/simulators/assets/locomotion-lab.js?v=9954ee9abb"></script>
@@ -44,9 +45,15 @@
 </nav></div></header>
 <main class="wide">
 <div class="page simulators-lab">
-<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Run our Asimov walking lab, then explore all 21 simulators.</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All 21 simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a><a href="#workcell-planning">Workcell planner</a></nav>
-<section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">Why Humanoid? lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
+<header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Plan a Unitree G1 workcell, make Asimov walk, then explore all 21 simulators.</p></div></header>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All 21 simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<section id="workcell-planning" class="featured-lab workcell-feature" aria-labelledby="workcell-feature-title">
+<header><p class="eyebrow">01 / Geometric planning</p><h2 id="workcell-feature-title">Unitree G1 workcell planner</h2></header>
+<div class="workcell-feature-body">
+<a class="workcell-feature-preview" href="/simulators/labs/humanoid-workcell/" aria-label="Open the Unitree G1 workcell planner"><img src="/simulators/assets/workcell/overview.webp?v=2.0.0" alt="The official Unitree G1 model arranging connectors at the workbench, rendered in Blender" width="1440" height="1000" fetchpriority="high" decoding="async"><span>Official G1 geometry · Dex1-1 grippers</span></a>
+<div class="workcell-feature-copy"><p>Arrange a connector-potting workcell around the Unitree G1. Move the fixtures and inspect arm motion within the model's dimensions and joint limits.</p><p class="workcell-feature-mode">Kinematic planning · runs in your browser</p><p class="workcell-feature-actions"><a class="simulator-launch" href="/simulators/labs/humanoid-workcell/">Open the Unitree G1 planner <span aria-hidden="true">→</span></a><a href="/simulators/assets/workcell/humanoid-workcell.blend?v=2.0.0" download>Download Blender scene</a></p><p class="featured-footnote">Editable Blender scene included. Collisions, grasp and balance remain unverified.</p></div>
+</div></section>
+<section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 <section class="locomotion-lab" data-locomotion-lab data-state="idle" aria-label="Asimov locomotion experiment">
   <div class="locomotion-scene">
     <div data-loco-preview class="locomotion-preview" aria-busy="false">
@@ -118,7 +125,7 @@
 <article class="engine" data-simulator="unity-robotics" data-access="external"><p class="mode simulator-access-label">Engine setup</p><h3><a href="/simulators/unity-robotics/">Unity Robotics / Simulation Pro</a></h3><p class="simulator-description">Import robots, connect ROS and build robot simulation scenes in Unity.</p><div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://github.com/Unity-Technologies/Unity-Robotics-Hub" target="_blank" rel="noopener noreferrer">Open Unity robotics setup <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Requires a compatible Unity installation and the packages specified by the official robotics project.</p><details class="simulator-requirements"><summary>Before you start</summary><ul><li>Current Hub documentation specifies Unity 6.3 or newer and Simulation Pro; ROS setup is separate. Access and package terms need checking.</li></ul><p><a href="/simulators/unity-robotics/#licence-and-access">Licence and access details</a></p></details></div><p class="simulator-profile-link"><a href="/simulators/unity-robotics/">Full profile and sources</a></p></article>
 <article class="engine" data-simulator="unreal-engine" data-access="external"><p class="mode simulator-access-label">Engine setup</p><h3><a href="/simulators/unreal-engine/">Unreal Engine for robotics simulation</a></h3><p class="simulator-description">Build rendered robot environments with an engine and robotics integration.</p><div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://dev.epicgames.com/documentation/en-us/unreal-engine/installing-unreal-engine" target="_blank" rel="noopener noreferrer">Open Unreal Engine setup <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">Install Unreal Engine through the official setup guide. Robotics simulation also needs an appropriate robot integration and assets.</p><details class="simulator-requirements"><summary>Before you start</summary><ul><li>Requires an engine installation and a task-specific robotics integration. Engine version, physics backend, assets and commercial terms must be specified.</li></ul><p><a href="/simulators/unreal-engine/#licence-and-access">Licence and access details</a></p></details></div><p class="simulator-profile-link"><a href="/simulators/unreal-engine/">Full profile and sources</a></p></article>
 <article class="engine" data-simulator="physx" data-access="external"><p class="mode simulator-access-label">SDK setup</p><h3><a href="/simulators/physx/">NVIDIA PhysX</a></h3><p class="simulator-description">Develop rigid-body and articulation simulations with NVIDIA’s physics SDK.</p><div class="simulator-access"><p class="simulator-launch-row"><a class="simulator-launch" data-simulator-launch href="https://developer.nvidia.com/physx-sdk" target="_blank" rel="noopener noreferrer">Open PhysX SDK access <span aria-label="opens in a new tab">↗</span></a></p><p class="simulator-access-note">PhysX is an SDK. Use the official implementation and examples in a compatible development environment.</p><details class="simulator-requirements"><summary>Before you start</summary><ul><li>Integrate the SDK or a compatible application and select a supported CPU/GPU backend and release. A realistic scene is not physical validation.</li></ul><p><a href="/simulators/physx/#licence-and-access">Licence and access details</a></p></details></div><p class="simulator-profile-link"><a href="/simulators/physx/">Full profile and sources</a></p></article></div><div class="simulator-empty" data-library-empty hidden><p>No simulators match these filters.</p><button type="button" data-library-reset>Show all simulators</button></div><noscript><p>All simulator profiles and access links are shown above. Enable JavaScript for search and filters.</p></noscript></section>
-<section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More Why Humanoid? labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>
+<section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More whyhumanoid labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>
 <details class="secondary-labs" data-physical-details><summary>MuJoCo &amp; Bullet · physical robot laboratory</summary>
 <section class="experiment physical-lab simulator-workbench" id="task-lab" data-physical-lab aria-labelledby="physical-title">
   <header class="experiment-header"><div><p class="eyebrow">Articulated bodies · motor control · physical contact</p><h2 id="physical-title">Physical robot laboratory</h2></div><p class="status" data-phy-status role="status">Preparing the physical model…</p></header>
@@ -147,7 +154,6 @@
   <noscript><p class="phy-intro">This laboratory needs JavaScript and WebGL. Source model availability and simulator profiles remain available elsewhere on this page.</p></noscript>
 </section>
 </details>
-<details class="secondary-labs" id="workcell-planning"><summary>Unitree G1 workcell planner · geometric layout</summary><p>Arrange a connector-potting cell around the official Unitree G1 with Dex1-1 grippers. Inspect arm motion with OEM geometry and joint limits, and download the editable Blender scene. Collisions, grasp and balance remain unverified.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
 <details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p><section id="guided-task-lab" class="experiment task-lab" data-task-lab aria-labelledby="task-lab-title">
   <div class="experiment-header">
     <div><p class="eyebrow">Explore a task, one condition at a time</p><h2 id="task-lab-title">Humanoid task laboratory</h2></div>

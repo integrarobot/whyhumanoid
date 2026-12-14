@@ -6,9 +6,17 @@ import { simulatorsAtlas, simulatorLanding, simulatorProfile, experimentPaths } 
 import { simulatorAccess, renderSimulatorLibrary } from './simulator-access-view.mjs';
 const atlas = simulatorsAtlas();
 
-test('the first interactive lab is the real Asimov lab and the complete library follows it', () => {
+test('the G1 planner is visible first, followed by the real Asimov lab and the complete library', () => {
   const { window } = new JSDOM(simulatorLanding(atlas));
   const d = window.document, labs = d.querySelectorAll('[data-locomotion-lab]');
+  const g1 = d.querySelector('#workcell-planning');
+  assert.equal(g1.tagName, 'SECTION');
+  assert.equal(d.querySelectorAll('#workcell-planning').length, 1);
+  assert.equal(g1.closest('details'), null, 'The planner is visible without opening a disclosure.');
+  assert.ok(g1.querySelector('img[src*="workcell/overview.webp"]'));
+  assert.ok(g1.querySelector('a[href="/simulators/labs/humanoid-workcell/"]'));
+  assert.ok(g1.compareDocumentPosition(d.querySelector('#robot-labs')) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.deepEqual([...d.querySelectorAll('.simulator-jumps a')].slice(0, 2).map(a => a.hash), ['#workcell-planning', '#robot-labs']);
   assert.equal(labs.length, 1);
   assert.ok(d.querySelector('#robot-labs').contains(labs[0]));
   const library = d.querySelector('#engines'), physical = d.querySelector('[data-physical-lab]');
