@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261214-1455-daily-enviada-y-publicada",
+  "tarea": "Comprobar el envío del diario del 14 de diciembre y publicar la misma edición íntegra en News",
+  "origen": "Tarea programada comprobar-why-humanoid-daily; autorización permanente de Javier",
+  "fecha": "2026-12-14T14:55:11+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "13 noticias confirmadas sent por Resend y conciliadas en la cola compartida.",
+    "Publicada la misma copia completa arriba de News; la edición del 11 pasa al archivo conservando todas las direcciones."
+  ],
+  "urls": [
+    {
+      "etiqueta": "News",
+      "url": "https://whyhumanoid.com/news/"
+    },
+    {
+      "etiqueta": "Edición permanente",
+      "url": "https://whyhumanoid.com/news/daily/2026-12-14/"
+    },
+    {
+      "etiqueta": "PR de publicación",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/836"
+    }
+  ],
+  "despliegue": [
+    "PR 836, head 27e769cb8e0ffa76e2e60c5ee2c9615a3aea344c, fusión aa9a025ffed8feaad8f5c0c7eea960c90dc9c893.",
+    "CI 49298196246 y Pages 49301609821 correctos; producción verificada."
+  ],
+  "verificaciones": [
+    "Identidad, integridad, segmento y tema de producción coincidentes con recibo real sent. Entrega individual sin acreditar.",
+    "125 pruebas focalizadas y controles editoriales, empresas, CSP, datos públicos y páginas correctos.",
+    "390/1440 px con y sin JavaScript: 13 noticias con textos, orden, fecha y fuentes exactos; 902 direcciones anteriores y 17 URLs HTTP 200 conservados.",
+    "El bloque de novedades de producto se conserva para una edición elegible desde el 15; no se añade a la copia ya enviada."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Mantener las comprobaciones y publicar próximas ediciones realmente enviadas, sin reenviar para corregir la web."
+}
