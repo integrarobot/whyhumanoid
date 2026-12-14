@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261214-1106-datasets-movil",
+  "tarea": "Corregir el desbordamiento de Datasets en móvil",
+  "origen": "Petición de Javier del 2026-12-14 tras detectar la incidencia en la revisión de portada",
+  "fecha": "2026-12-14T11:06:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Las etiquetas de cantidades ajustan identificadores largos conservando el texto completo.",
+    "Actualizada la versión del CSS en el HTML generado de Datasets.",
+    "Eliminado el ensanchamiento de la página a 320 px; tablas y comparación conservan desplazamiento interno."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Datasets",
+      "url": "https://whyhumanoid.com/datasets/"
+    },
+    {
+      "etiqueta": "Implementación revisada",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/800"
+    },
+    {
+      "etiqueta": "CI de la cabeza exacta",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49258106199"
+    },
+    {
+      "etiqueta": "Pages verificado",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49260775794"
+    }
+  ],
+  "despliegue": [
+    "PR800 fusionada desde 9e50910b767304b71664ca8af77444768a7e6ab9 tras CI49258106199 correcto.",
+    "Main 807fd7721c898ee2a1626a6c182ac06e7ea969ae y Pages49260775794 correctos.",
+    "HTTP200 de página y CSS público. CSS servido idéntico al revisado, SHA256 42688c9a9e7f200e9a50c97e959bbb1cf750f984f0bc44f9193c748419daa16e."
+  ],
+  "verificaciones": [
+    "136 comprobaciones públicas y 136 locales sin fallos a 320, 390, 430, 768 y 1440 px; móvil también sin JavaScript.",
+    "Página inicial, filtros, escala logarítmica, comparación, ficha seleccionada y todos los detalles abiertos sin ensanchar el documento.",
+    "Identificador completo visible y tablas anchas desplazables dentro de sus contenedores.",
+    "Instantánea de Datasets, generación y paridad de páginas, guardias pública/CSP y CI completa correctas.",
+    "Solo cambiaron assets/datasets.css y su URL versionada en datasets/index.html; catálogo y datos conservados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Datasets listo para consultar en móvil. No queda ninguna acción pendiente para esta corrección."
+}
