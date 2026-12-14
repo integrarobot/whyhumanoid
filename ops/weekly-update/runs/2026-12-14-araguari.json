@@ -1,6 +1,6 @@
 {
   "plan_id": "WP-20261213-araguari-nutrimotion",
-  "status": "written_pending_publication",
+  "status": "published_verified",
   "plan_pr": 787,
   "new_cases": 1,
   "new_evidence_records": 2,
@@ -8,5 +8,33 @@
   "readback_differences": 0,
   "unexpected_changes": 0,
   "classification": "Hospital meal-transport test; E2, testing. Unknown hardware and autonomy; no permanent adoption established.",
-  "public_case_url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/"
+  "public_case_url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/",
+  "publication": {
+    "status": "published_verified",
+    "checked_at": "2026-12-14T08:27:11.192251+00:00",
+    "case_url": "https://whyhumanoid.com/deployments/cgworks-nutrimotion-upa-araguari-2026/",
+    "content_pr": 789,
+    "plan_pr": 787,
+    "reviewed_head": "5936a3c4d458956c8aff1c381d35e917b06f9727",
+    "merge_commit": "47ce923392fa6d82eb376c9253842b9fb6c1f9c6",
+    "ci": 49240403613,
+    "pages": 49243384577,
+    "dry_run": 49243672856,
+    "apply_run": 49243851287,
+    "postapply_run": 49243962178,
+    "new_cases": 1,
+    "new_records": 2,
+    "previous_records_unchanged": 324,
+    "total_records": 326,
+    "stored_fields_per_record": 47,
+    "postapply_differences": 0,
+    "all18_public_fields_exact": true,
+    "mcp_new_records": 2,
+    "browser_views": 4,
+    "classification": "E2 hospital test, testing",
+    "limits": [
+      "Manufacturer, model and demonstration autonomy remain unconfirmed.",
+      "Permanent adoption and operational/clinical results are not established."
+    ]
+  }
 }
