@@ -172,7 +172,8 @@ test('Deployments: #safety sits between AGENTE and economics; the ROI guide and 
   const order = ['agente', 'safety', 'economics', 'cases'].map((id) => d.getElementById(id));
   assert.ok(order.every(Boolean));
   for (let i = 1; i < order.length; i++) assert.ok(order[i - 1].compareDocumentPosition(order[i]) & 4, `${order[i - 1].id} before ${order[i].id}`);
-  assert.deepEqual([...d.querySelectorAll('.dc-jump a')].map((a) => a.getAttribute('href')), ['#programmes', '#deployment-data', '#what-changed', '#cases', '#agente', '#safety', '#economics', '#adoption', '#offer']);
+  assert.deepEqual([...d.querySelectorAll('.dc-jump a')].map((a) => a.getAttribute('href')), ['#programmes', '#deployment-data', '#what-changed', '#cases', '#agente', '#safety', '#economics', '#adoption', '#offer', '#document-a-deployment']);
+  assert.equal(d.querySelector('#document-a-deployment a').getAttribute('href'), '/deployments/document-a-deployment/', 'the documentation entry resolves to its dedicated service');
   const guide = d.querySelector('.econ-guide');
   assert.equal(guide.querySelectorAll(':scope > article').length, 5);
   assert.ok(guide.querySelector(':scope > details#economics-calculator'));
