@@ -2047,6 +2047,33 @@
         "basis_modified_time": "2026-12-14T07:46:57.879Z"
       },
       "source_dependency": "Motion1 source correction also updates eight existing Deployment Scope rows (source/date/review provenance only). Full local import now passes against authentic prior revisions. Use the existing deployment-scope workflow separately after Deployments source is served; preserve subscriber-only access and validate TEST before production under its existing contract. No full import or new selector."
+    },
+    {
+      "plan_id": "WP-20261213-araguari-unitree-g1-identity",
+      "plan": "ops/weekly-update/plans/WP-20261213-araguari-unitree-g1-identity.json",
+      "editions": [
+        "source:2026-12-13:araguari-g1-video-identity"
+      ],
+      "status": "written",
+      "operations": 2,
+      "cells": 6,
+      "private_cells": 6,
+      "private_payload": {
+        "delivery": "Private local payload retained with native writer receipt",
+        "cells": 6,
+        "sha256": "6d821bb4e89ef4ae27064352998d04068e7dee4f92cc8ba70d5c4a7f5ca03a9c"
+      },
+      "write_receipt": "Plan PR793 merged after successful CI. Native writer updated six planned cells in two existing evidence records; no new record. Fresh native and complete workbook readback: zero differences or unexpected changes; formats, validation and table extent preserved. Hardware identity is editorial visual identification from the linked g1 video; variant/revision and autonomy remain unestablished.",
+      "independent_readback": {
+        "cells_checked": 6,
+        "neighbour_cells_checked": 88,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "prior_other_records_preserved": 324
+      },
+      "publication": {
+        "status": "awaiting_reviewed_publication"
+      }
     }
   ]
 }

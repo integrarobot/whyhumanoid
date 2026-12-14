@@ -4,7 +4,7 @@
  "tabs": [
   {
    "id": "deployments",
-   "snapshot": "2026-12-14T08:00:14.914Z",
+   "snapshot": "2026-12-14T09:16:57.948Z",
    "title": "Deployments",
    "description": "One claim per row about a humanoid robot deployment, with evidence level, source and dates.",
    "entries_total": 326,
