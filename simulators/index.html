@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/simulators/assets/task-lab.css?v=d49eba4138">
 <link rel="stylesheet" href="/simulators/assets/task-engine-picker.css?v=8b0ec1a437"><script type="module" src="/simulators/assets/locomotion-lab.js?v=9954ee9abb"></script>
 <script type="module" src="/simulators/assets/simulator-library.js?v=28be5dcc5f"></script>
-<script type="module" src="/simulators/assets/legacy-labs.js?v=cb4fdf61f9"></script>
+<script type="module" src="/simulators/assets/legacy-labs.js?v=24cf84d345"></script>
 <link rel="stylesheet" href="/simulators/assets/calvin.css?v=be45e547f5"></head>
 <body>
 <header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
@@ -147,7 +147,7 @@
   <noscript><p class="phy-intro">This laboratory needs JavaScript and WebGL. Source model availability and simulator profiles remain available elsewhere on this page.</p></noscript>
 </section>
 </details>
-<details class="secondary-labs" id="workcell-planning"><summary>Humanoid workcell planner · geometric layout</summary><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
+<details class="secondary-labs" id="workcell-planning"><summary>Unitree G1 workcell planner · geometric layout</summary><p>Arrange a connector-potting cell around the official Unitree G1 with Dex1-1 grippers. Inspect arm motion with OEM geometry and joint limits, and download the editable Blender scene. Collisions, grasp and balance remain unverified.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
 <details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p><section id="guided-task-lab" class="experiment task-lab" data-task-lab aria-labelledby="task-lab-title">
   <div class="experiment-header">
     <div><p class="eyebrow">Explore a task, one condition at a time</p><h2 id="task-lab-title">Humanoid task laboratory</h2></div>
@@ -370,7 +370,7 @@
 </div>
 <details class="task-plan"><summary>Inspect the task configuration</summary><p>Generic scene and controller inputs plus simulator workflow choices. This JSON is an implementation brief; it is not an executable robot model or a completed native-engine test.</p><pre data-engine-plan></pre><button type="button" data-engine-export>Export task plan</button></details>
 </section></details>
-<details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary>
+<details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary><p data-legacy-loading role="status">Preparing the additional experiments…</p>
 <section id="humanoid" class="experiment humanoid" aria-labelledby="humanoid-title">
       <div class="experiment-header">
         <div><p class="eyebrow">Articulated dynamics</p><h2 id="humanoid-title">Perturb Calvin</h2></div>
@@ -409,8 +409,8 @@
           <label for="humanoid-duration"><span>Time per push</span><output id="humanoid-duration-value" for="humanoid-duration">80 ms</output></label>
           <input type="range" id="humanoid-duration" min="40" max="240" step="20" value="80">
           <label for="humanoid-hold" class="check"><input type="checkbox" id="humanoid-hold" checked> Hold initial joint angles</label>
-          <button id="humanoid-run" class="primary" type="button">Run experiment</button>
-          <button id="humanoid-compare" type="button">Compare motor inputs</button>
+          <button id="humanoid-run" class="primary" type="button" data-legacy-start disabled>Run experiment</button>
+          <button id="humanoid-compare" type="button" data-legacy-start disabled>Compare motor inputs</button>
           <p class="threshold">The joint controller holds angles. Both modes can fall with zero push.</p>
         </div>
       </div>
@@ -462,7 +462,7 @@
           <label for="angle"><span>Ramp angle</span><output id="angle-value" for="angle">20°</output></label>
           <input type="range" id="angle" min="5" max="35" step="1" value="20">
           <p class="threshold" id="threshold">Ideal sticking threshold μ ≈ 0.36</p>
-          <button id="run" class="primary" type="button">Run physics</button>
+          <button id="run" class="primary" type="button" data-legacy-start disabled>Run physics</button>
           <div class="transport">
             <button id="pause" type="button" disabled>Pause</button>
             <button id="reset" type="button" disabled>Reset</button>
@@ -509,7 +509,7 @@
         <div class="controls">
           <p class="eyebrow">Verified trace</p>
           <p>Same starting speed and drop height. Four measured outcomes, changing only the friction setting in the recorded scene.</p>
-          <button id="load-newton" class="primary" type="button">Load Newton traces</button>
+          <button id="load-newton" class="primary" type="button" data-legacy-start disabled>Load Newton traces</button>
           <div id="newton-controls" hidden>
             <label for="newton-preset">Friction preset</label>
             <select id="newton-preset"></select>

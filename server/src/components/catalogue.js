@@ -73,6 +73,14 @@ export const COMPONENT_CLASSES = Object.freeze({
   // shown with their own conditions only.
   material: { prefix: 'MAT', label: 'Material', metrics: [] },
   thermal_material: { prefix: 'THM', label: 'Thermal-interface material', metrics: [] },
+  // Identifiable industrial parts remain distinct from materials, motor controllers and force sensors.
+  // Application-specific designs retain their conditions; no cross-design performance is inferred.
+  connector: { prefix: 'CON', label: 'Electrical connector', metrics: [] },
+  strain_sensor: { prefix: 'STR', label: 'Strain sensor', metrics: [] },
+  temperature_sensor: { prefix: 'TMP', label: 'Temperature sensor', metrics: [] },
+  heater: { prefix: 'HTR', label: 'Heater', metrics: [] },
+  industrial_gateway: { prefix: 'GWY', label: 'Industrial gateway', metrics: [] },
+  fluid_component: { prefix: 'FLD', label: 'Fluid-handling component', metrics: [] },
 });
 // Optional eighth and ninth fields of a specification line (30 Nov 2026): the variant the figure belongs to (an exact
 // ratio, size or configuration, or "base model" as the maker lists it) and the regime it is stated for. Figures with

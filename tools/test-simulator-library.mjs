@@ -17,6 +17,7 @@ test('the first interactive lab is the real Asimov lab and the complete library 
   assert.equal(physical.closest('details').open, false);
   assert.equal(d.querySelectorAll('#task-lab').length, 1);
   assert.ok(d.querySelector('[data-loco-run]') && d.querySelector('[data-loco-viewport]'));
+  assert.equal(d.querySelectorAll('[data-legacy-start][disabled]').length, 4, 'Deferred legacy actions cannot be clicked before their handlers are loaded.');
   window.close();
 });
 

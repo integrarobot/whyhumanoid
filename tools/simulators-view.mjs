@@ -100,7 +100,8 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   if (!featured) throw new Error('The featured Asimov laboratory is missing.');
   const extraRobots = robotLabs().experiments.filter((lab) => lab.id !== 'asimov-1').map((lab) => `<p><a href="${escape(lab.path)}">${escape(lab.name)}</a> · ${escape(lab.description)}</p>`).join('');
   const oldExperiments = hero.slice(hero.indexOf('<section id="humanoid"')).replace(/<section id="engines"[\s\S]*?<\/section>/, '')
-    .replace('<section id="method"', '</details>\n<section id="method"');
+    .replace('<section id="method"', '</details>\n<section id="method"')
+    .replace(/(<button id="(?:humanoid-run|humanoid-compare|run|load-newton)"[^>]*)(>)/g, '$1 data-legacy-start disabled$2');
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Run our Asimov walking lab, then explore all ${atlas.simulators.length} simulators.</p></div></header>
 <nav class="simulator-jumps" aria-label="Simulation sections"><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All ${atlas.simulators.length} simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a><a href="#workcell-planning">Workcell planner</a></nav>
@@ -110,9 +111,9 @@ ${featured}
 ${library}
 <section class="more-labs" aria-labelledby="more-labs-title"><p class="eyebrow">Keep experimenting</p><h2 id="more-labs-title">More Why Humanoid? labs</h2><p>Open the experiment you want to use. Each lab describes what it calculates.</p>
 <details class="secondary-labs" data-physical-details><summary>MuJoCo &amp; Bullet · physical robot laboratory</summary>${physical}</details>
-<details class="secondary-labs" id="workcell-planning"><summary>Humanoid workcell planner · geometric layout</summary><p>Arrange a connector-potting cell, inspect simplified arm reach and replay a two-arm sequence. Download the editable Blender scene. Joint limits, collisions, grasp and balance are not validated.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
+<details class="secondary-labs" id="workcell-planning"><summary>Unitree G1 workcell planner · geometric layout</summary><p>Arrange a connector-potting cell around the official Unitree G1 with Dex1-1 grippers. Inspect arm motion with OEM geometry and joint limits, and download the editable Blender scene. Collisions, grasp and balance remain unverified.</p><p><a href="/simulators/labs/humanoid-workcell/">Open the humanoid workcell planner</a></p></details>
 <details class="secondary-labs"><summary>Earlier guided task demo · object physics and recorded PyBullet runs</summary><p>The illustrated robot follows a prescribed path. This earlier demo does not calculate the selected robot's body dynamics.</p>${taskLab}${renderTaskEngineDescription(atlas)}</details>
-<details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary>
+<details class="secondary-labs" id="more-experiments"><summary>Contact and perturbation experiments · live physics and labelled recordings</summary><p data-legacy-loading role="status">Preparing the additional experiments…</p>
 ${oldExperiments}</section>
 `.replaceAll('./assets/', '/simulators/assets/')
     .replaceAll('./native/', '/simulators/labs/native/').replace(/[ \t]+\n/g, '\n').trim();

@@ -207,7 +207,7 @@ export const EXPLORER_AREAS = Object.freeze([
 // a block without entries is shown as not yet catalogued, never with a number. Icons are decorative outline drawings.
 export const SUPPLY_BLOCKS = Object.freeze([
   { key: 'perception', label: 'Perception & feedback', purpose: 'See the scene. Sense contact. Measure motion.',
-    families: { vision_sensor: 'Vision & depth', tactile_sensor: 'Tactile sensors', force_torque_sensor: 'Force & torque', encoder: 'Encoders' },
+    families: { vision_sensor: 'Vision & depth', tactile_sensor: 'Tactile sensors', force_torque_sensor: 'Force & torque', encoder: 'Encoders', strain_sensor: 'Strain sensors', temperature_sensor: 'Temperature sensors' },
     icon: '<path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16Z"/><circle cx="16" cy="16" r="4"/>' },
   { key: 'manipulation', label: 'Hands & manipulation', purpose: 'Turn contact into a useful grasp.',
     families: { dexterous_hand: 'Dexterous hands', tactile_hand: 'Tactile robotic hands', gripper: 'Grippers & fingers' },
@@ -216,13 +216,13 @@ export const SUPPLY_BLOCKS = Object.freeze([
     families: { actuator: 'Actuators', motor_drive: 'Motors & drives', reducer: 'Reducers', screw: 'Screw drives', bearing: 'Bearings', motion_controller: 'Controllers' },
     icon: '<circle cx="16" cy="16" r="5"/><path d="m13 3 6 0 1 4 3 2 4-1 3 6-3 3v3l2 3-4 5-4-1-3 2-1 3h-6l-1-4-3-1-4 1-3-6 3-3v-3L1 13l4-5 4 1 3-2Z" transform="translate(1 0) scale(.93)"/>' },
   { key: 'compute', label: 'Compute', purpose: 'Run perception, policies and control software, on the robot or beside it.',
-    families: { compute_module: 'Compute, processors & development kits' },
+    families: { compute_module: 'Compute, processors & development kits', industrial_gateway: 'Industrial gateways' },
     icon: '<rect x="7" y="7" width="18" height="18" rx="2"/><rect x="12" y="12" width="8" height="8"/><path d="M11 2v5m5-5v5m5-5v5M11 25v5m5-5v5m5-5v5M2 11h5m-5 5h5m-5 5h5m18-10h5m-5 5h5m-5 5h5"/>' },
   { key: 'energy', label: 'Energy & power', purpose: 'Store energy. Distribute it. Monitor the pack.',
-    families: { power_battery: 'Cells, packs & power electronics' },
+    families: { power_battery: 'Cells, packs & power electronics', connector: 'Electrical connectors' },
     icon: '<rect x="4" y="8" width="23" height="16" rx="3"/><path d="M28 13h2v6h-2M12 12l-3 5h5l-2 4m7-8v7"/>' },
-  { key: 'materials', label: 'Materials & thermal interfaces', purpose: 'Composites, engineering polymers, metals and thermal-interface materials.',
-    families: { material: 'Materials', thermal_material: 'Thermal-interface materials' },
+  { key: 'materials', label: 'Materials & thermal systems', purpose: 'Materials, thermal interfaces, heaters and fluid-handling parts.',
+    families: { material: 'Materials', thermal_material: 'Thermal-interface materials', heater: 'Heaters', fluid_component: 'Fluid-handling parts' },
     icon: '<path d="m16 3 12 7-12 7L4 10l12-7Zm-12 14 12 7 12-7M4 23l12 7 12-7"/>' },
 ]);
 {

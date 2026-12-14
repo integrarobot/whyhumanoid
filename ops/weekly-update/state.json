@@ -2649,6 +2649,23 @@
           "reason": "Available Humanoids addition scopes would also publish other records whose D1 import remains explicitly deferred. Preserve that boundary."
         }
       ]
+    },
+    {
+      "plan_id": "WP-20261214-anima-component-products",
+      "plan": "ops/weekly-update/plans/WP-20261214-anima-component-products.json",
+      "editions": [
+        "source:undated:anima-component-products"
+      ],
+      "status": "awaiting_write",
+      "public_plan_sha256": "99615f189bd0bc73af755ae3b33071c06b0d6cdb8e9d85db495bb900caabb7ec",
+      "scope": "28 product additions, three passport enrichments and supplier product links/research gaps; per-ID publication/import only",
+      "preparation": {
+        "status": "verified",
+        "list": "Components A:AS",
+        "slots": 28,
+        "table_range": "A1:AS156",
+        "trailing_block_metadata_differences": 0
+      }
     }
   ]
 }
