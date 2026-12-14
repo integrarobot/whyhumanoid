@@ -1,0 +1,41 @@
+{
+  "id": "WH-20261214-1523-d1-cuota-lecturas-agotada",
+  "tarea": "Revisión diaria completa del maestro y comprobación del catálogo",
+  "origen": "Tarea programada de Javier,15:00 Europe/Madrid",
+  "fecha": "2026-12-14T15:23:10+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "codex/gpt-6",
+  "cambios": [
+    "Maestro completo de74 pestañas/cabeceras contrastado; publicaciones anteriores reutilizadas sin nuevas escrituras ni importaciones.",
+    "Seis recursos estáticos comprobados; dos noticias antiguas conciliadas por hechos/campos, sin nueva publicación acreditada.",
+    "Bloqueo de mantenimiento antes de nuevas operaciones D1 y reserva de lecturas incorporados al procedimiento."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Límite y reinicio del proveedor",
+      "url": "https://developers.cloudflare.com/d1/platform/pricing/"
+    },
+    {
+      "etiqueta": "Catálogo público de componentes",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Resultado RoboColosseum publicado",
+      "url": "https://whyhumanoid.com/benchmarks/robocolosseum/"
+    }
+  ],
+  "despliegue": [
+    "No hay publicación de producto en esta ejecución: se reutilizan main y la aplicación49296744772 de Components. No se repiten datos."
+  ],
+  "verificaciones": [
+    "Dos llamadas del conector real MCP devuelven el error de límite diario de lecturas D1; analytics confirma agotamiento.",
+    "La web estática responde200 en los seis recursos comprobados y coincide con la fuente salvo metadatos exactos/comentarios del proveedor.",
+    "Las retenciones expresas de publicación permanecen separadas de la incidencia de cuota; estados editoriales y envíos preservados."
+  ],
+  "pendientes": [
+    "Recuperación real de API/MCP por comprobar tras el reinicio de cuota a las00:00UTC del15 de diciembre,01:00 Madrid.",
+    "Conservar los lotes expresamente aplazados; no pedir otra aprobación diaria ni interpretar la cuota nueva como autorización."
+  ],
+  "siguiente_accion": "Codex: comprobar cuota fresca y una respuesta mínima después del reinicio; continuar por diferencias justificadas, reservar lecturas para usuarios y no repetir operaciones terminadas. No se cambian planes, precios, permisos o credenciales."
+}
