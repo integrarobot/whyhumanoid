@@ -1,16 +1,16 @@
 {
  "version": 1,
- "snapshot": "2026-12-14T09:52:27.005Z",
+ "snapshot": "2026-12-14T10:31:34.132Z",
  "totals": {
-  "records": 326,
-  "deployments": 180,
+  "records": 328,
+  "deployments": 181,
   "organisations": 127
  },
  "aggregates": {
   "min_cell": 3,
   "by_status": {
    "op": 35,
-   "pilot": 149,
+   "pilot": 151,
    "ann": 56,
    "unc": 86
   },
@@ -36,12 +36,12 @@
     "records": 16
    },
    {
-    "key": "healthcare",
-    "records": 13
+    "key": "retail",
+    "records": 14
    },
    {
-    "key": "retail",
-    "records": 12
+    "key": "healthcare",
+    "records": 13
    },
    {
     "key": "electronics_manufacturing",
@@ -115,7 +115,7 @@
   "by_country": [
    {
     "key": "China",
-    "records": 110
+    "records": 112
    },
    {
     "key": "United States",
@@ -185,7 +185,7 @@
    },
    {
     "key": "2026",
-    "records": 223
+    "records": 225
    },
    {
     "key": "other",
@@ -3458,6 +3458,39 @@
    "years": [
     2024,
     2024
+   ]
+  },
+  {
+   "stage": "pilot",
+   "dated": true,
+   "tie": false,
+   "status": {
+    "op": 0,
+    "pilot": 2,
+    "ann": 0,
+    "unc": 0
+   },
+   "records": 2,
+   "organisation": {
+    "company": "mfr_xpeng",
+    "name": "XPeng"
+   },
+   "maker": {
+    "company": "mfr_xpeng",
+    "name": "XPeng"
+   },
+   "robot_recorded": "XPeng IRON",
+   "robot": null,
+   "level": null,
+   "sector": "retail",
+   "countries": [
+    "China"
+   ],
+   "country_notes": [],
+   "country_multiple": false,
+   "years": [
+    2026,
+    2026
    ]
   },
   {
@@ -11077,8 +11110,9 @@
    "name": "XPeng",
    "identity": "catalogue_lab",
    "roles": {
-    "maker": 3,
-    "customer_operator": 3
+    "maker": 5,
+    "customer_operator": 3,
+    "manufacturer_operator": 2
    },
    "countries": [
     "China"
@@ -11091,10 +11125,10 @@
    ],
    "entity": null,
    "as_maker": {
-    "records": 3,
+    "records": 5,
     "status": {
      "op": 0,
-     "pilot": 1,
+     "pilot": 3,
      "ann": 2,
      "unc": 0
     },
@@ -11118,7 +11152,7 @@
       "level": null,
       "status": {
        "op": 0,
-       "pilot": 0,
+       "pilot": 2,
        "ann": 2,
        "unc": 0
       },
@@ -11126,7 +11160,7 @@
        2026,
        2026
       ],
-      "records": 2
+      "records": 4
      },
      {
       "name": "XPeng",
@@ -11151,13 +11185,13 @@
    "as_organisation": null,
    "evidence": {
     "organization_name": "XPeng",
-    "robot_recorded": "Xpeng IRON",
+    "robot_recorded": "XPeng IRON",
     "country": "China",
     "status": "pilot",
     "verification_status": "vendor_reported",
-    "source_publisher": "Interesting Engineering",
-    "source_url": "https://interestingengineering.com/innovation/china-xpeng-iron-humanoid-robot",
-    "publication_date": "2024-11"
+    "source_publisher": "XPeng",
+    "source_url": "https://www.youtube.com/watch?v=v4_X_7jFZcY",
+    "publication_date": "2026-12-09"
    }
   },
   {
