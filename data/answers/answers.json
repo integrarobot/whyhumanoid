@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-a1c7c3ba5c7f",
+ "snapshot_id": "answers-503c579461a3",
  "inputs": [
   {
    "id": "humanoids",
@@ -2112,16 +2112,16 @@
     "records_total": 326,
     "customer_records_all": 86,
     "customer_cases_all": 61,
-    "humanoid_cases": 34,
-    "humanoid_cases_exact": 19,
+    "humanoid_cases": 35,
+    "humanoid_cases_exact": 20,
     "humanoid_cases_family": 15,
-    "humanoid_customer_records": 43,
+    "humanoid_customer_records": 44,
     "humanoid_records_publisher_is_org": 28,
-    "unresolved_cases": 27,
-    "unresolved_records": 43,
+    "unresolved_cases": 26,
+    "unresolved_records": 42,
     "humanoid_status": {
      "op": 5,
-     "pilot": 19,
+     "pilot": 20,
      "ann": 8,
      "unc": 2
     },
@@ -4675,6 +4675,79 @@
       ]
      ],
      "latest_customer_date": "2023-10-18"
+    },
+    {
+     "id": "dep_cgworks_nutrimotion_upa_araguari_2026",
+     "path": "/deployments/cgworks-nutrimotion-upa-araguari-2026/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+       "role": "customer_operator",
+       "path": "/companies/ahbb/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-13",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-13",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 138,
+       "name": "G1 by Unitree",
+       "path": "/humanoids/unitree-g1-138/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Unitree",
+       "model": "G1",
+       "version": "Not disclosed",
+       "text": "Unitree G1",
+       "catalogue_reference": {
+        "id": 138,
+        "name": "G1 by Unitree",
+        "path": "/humanoids/unitree-g1-138/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_cgworks_upa_araguari_001",
+       "publisher": "AHBB | Rede Santa Casa",
+       "title": "Projeto NutriMotion testa robótica na UPA AHBB de Araguari para inovação na saúde pública",
+       "url": "https://pt.linkedin.com/posts/ahbb_inova%C3%A7%C3%A3o-e-tecnologia-na-sa%C3%BAde-p%C3%BAblica-activity-7536052917036998656-9eEN",
+       "date": null,
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "AHBB (Associação Hospitalar Beneficente do Brasil)",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": null
     }
    ],
    "unresolved": [
@@ -6363,69 +6436,6 @@
      "latest_customer_date": "2024-08-07"
     },
     {
-     "id": "dep_cgworks_nutrimotion_upa_araguari_2026",
-     "path": "/deployments/cgworks-nutrimotion-upa-araguari-2026/",
-     "records": 2,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "AHBB (Associação Hospitalar Beneficente do Brasil)",
-       "role": "customer_operator",
-       "path": "/companies/ahbb/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Testing or demonstration",
-      "as_of": "2026-12-13",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-12-13",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": null,
-       "model": "Unspecified humanoid",
-       "version": "Not disclosed",
-       "text": "Unspecified humanoid",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "maker_not_disclosed"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_cgworks_upa_araguari_001",
-       "publisher": "AHBB | Rede Santa Casa",
-       "title": "Projeto NutriMotion testa robótica na UPA AHBB de Araguari para inovação na saúde pública",
-       "url": "https://pt.linkedin.com/posts/ahbb_inova%C3%A7%C3%A3o-e-tecnologia-na-sa%C3%BAde-p%C3%BAblica-activity-7536052917036998656-9eEN",
-       "date": null,
-       "status_recorded": "testing",
-       "publisher_is_organisation": false,
-       "organisation": "AHBB (Associação Hospitalar Beneficente do Brasil)",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "media_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": null
-    },
-    {
      "id": "dep_humanoid_schaeffler_erlangen_poc_2025",
      "path": "/deployments/humanoid-schaeffler-erlangen-poc-2025/",
      "records": 2,
@@ -6553,7 +6563,7 @@
      "latest_customer_date": null
     }
    ],
-   "short": "34 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 19 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 19 pilot or trial, 8 announced, 2 unconfirmed. Another 27 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "35 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 20 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 20 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
     "Universe: all 326 public Deployments records in 180 cases (one case per deployment id). 86 records in 61 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
