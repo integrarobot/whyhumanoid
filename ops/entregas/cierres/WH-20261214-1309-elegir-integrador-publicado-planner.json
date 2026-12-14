@@ -1,0 +1,40 @@
+{
+  "id": "WH-20261214-1309-elegir-integrador-publicado-planner",
+  "tarea": "Publicar Elegir integrador dentro del Planner",
+  "origen": "Javier Martín; publicación dentro del Planner confirmada después del borrador",
+  "fecha": "2026-12-14T13:09:28+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Codex",
+  "cambios": [
+    "Herramienta disponible en Planner → caso → Options → Integrator selection, con confirmación antes de guardar.",
+    "Publicación del frontend mediante PR817; API, permisos, datos y programación existentes conservados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Planner",
+      "url": "https://whyhumanoid.com/app/#planner"
+    },
+    {
+      "etiqueta": "Publicación PR817",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/817"
+    },
+    {
+      "etiqueta": "CI de la versión publicada",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49277734955"
+    }
+  ],
+  "despliegue": [
+    "PR817 fusionado en f14287aad181edb7783b842b2f6b05b31616a90c después de CI correcta.",
+    "Pages construido y releído, incluido el sucesor d734ae9d70b10a4470a97d1a020a7dc8b65abc1b que contiene la publicación."
+  ],
+  "verificaciones": [
+    "Ocho archivos públicos contrastados: seis idénticos y dos HTML equivalentes sólo tras las transformaciones identificadas de Cloudflare.",
+    "25 controles de la interfaz real y su CSP, con todos los accesos API aislados en casos ficticios locales; cero escrituras en expedientes reales.",
+    "121 pruebas locales, veinte escenarios reservados técnicos y CI completa correctos; vistas de 320/390/1440 px."
+  ],
+  "pendientes": [
+    "Persistencia con cuenta y expediente reales, piloto paralelo, métricas de utilidad/coste y aceptación de uso siguen separados de esta publicación."
+  ],
+  "siguiente_accion": "Javier puede abrir un caso de Planner y utilizar Options → Integrator selection; el guardado exige su confirmación y los permisos existentes."
+}

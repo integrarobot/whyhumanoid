@@ -13,7 +13,7 @@ The four adapted original blocks are:
 
 [Procedure records A–E](records.md), [evaluation](evaluation.md), [freeze](technical-freeze.json), [technical results](technical-results.json) and [browser result](browser-results.json) complete the evidence trail. Original design sources remain unchanged outside the repository. Their content was read, not treated as an installed dependency. Inbox 0 was a method example only.
 
-Status: publication authorised as a manual supervised prototype; fictional local software tested; real-account persistence and owner-accepted operational use remain separate checks. No real business savings or completed training is claimed. The Spanish palletising reference abstained against the 68-provider snapshot used for the initial review. Later catalogue updates are evaluated from the dated published evidence, without assuming the same result.
+Status: published as a manual supervised prototype in **Planner → an accessible case → Options → Integrator selection**. [Publication receipt](publication-receipt.json) records CI, Pages, served-file readback and 25 browser checks against the live frontend with isolated fictional API calls. Real-account persistence and owner-accepted operational use remain separate checks. No real business savings or completed training is claimed. The Spanish palletising reference abstained against the 68-provider snapshot used for the initial review. Later catalogue updates are evaluated from the dated published evidence, without assuming the same result.
 
 Reproduce with existing project dependencies:
 
