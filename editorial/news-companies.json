@@ -4107,7 +4107,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "platform_used",
           "note": "Meta testing ABB robots in its data centres"
@@ -4173,7 +4173,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "ABB Robotics (division of ABB at publication)"
@@ -4528,7 +4528,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "ABB Robotics (division of ABB at publication)"
@@ -4764,7 +4764,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "Named as ABB Robotics, ABB's robotics division"
@@ -5926,7 +5926,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "Named as ABB Robotics, ABB's robotics division"
@@ -8377,7 +8377,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "ABB Robotics, ABB GoFa arm"
@@ -9277,7 +9277,7 @@
       "disposition": "matched",
       "relations": [
         {
-          "company": "lst_abb",
+          "company": "mfr_abb",
           "company_path": "/companies/abb/",
           "relation": "subject",
           "note": "ABB Robotics"

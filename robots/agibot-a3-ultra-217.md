@@ -46,6 +46,10 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 - [X](<https://x.com/AgiBot_zhiyuan>)
 - [LinkedIn](<https://www.linkedin.com/company/agibot/>)
 
+## Public deployment cases
+
+- [Mitsubishi Estate Co., Ltd.](https://whyhumanoid.com/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-01

@@ -146,6 +146,181 @@
    "limitations": "Factory Reachy 2 as documented in its hardware guide; exact hardware revision is not specified. Earlier Reachy versions are not covered.",
    "robot_path": "/humanoids/pollen-reachy-2-67/",
    "component_path": "/components/cmp-act-005/"
+  },
+  {
+   "relation_id": "CRR-004",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-VIS-001",
+   "component_name": "RealSense D455",
+   "robot_model_id": "14",
+   "robot_name": "Booster T1",
+   "robot_version": "T1 used by the Tsinghua Hephaestus team, 2026",
+   "configuration_kind": "unknown",
+   "joint_or_subsystem": "Camera",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://hsl.robocup.org/wp-content/uploads/2026/03/large_Tsinghua_Hephaestus-specs-6976f58650c5a.pdf",
+     "locator": "Team specification sheet"
+    }
+   ],
+   "evidence_date": "2026",
+   "checked_at": "2026-12-15",
+   "limitations": "Source is a RoboCup team specification, not Booster Robotics. It does not say whether the camera was factory fitted. Another T1 team lists a ZED 2i.",
+   "robot_path": "/humanoids/booster-t1-14/",
+   "component_path": "/components/cmp-vis-001/"
+  },
+  {
+   "relation_id": "CRR-005",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-CMU-001",
+   "component_name": "Jetson T5000 module",
+   "robot_model_id": "146",
+   "robot_name": "Agibot G2",
+   "robot_version": "G2",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "Main computing board",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://cdn.robotshop.com/media/A/Agb/RB-Agb-09/pdf/AgiBot-G2-Specification.pdf",
+     "locator": "AGIBOT G2 Specs, Intelligent Control"
+    }
+   ],
+   "evidence_date": "2025",
+   "checked_at": "2026-12-15",
+   "limitations": "AGIBOT document read from a copy on a distributor server. It does not show the module part number, carrier board or number of units built.",
+   "robot_path": "/humanoids/agibot-g2-146/",
+   "component_path": "/components/cmp-cmu-001/"
+  },
+  {
+   "relation_id": "CRR-006",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-CMU-003",
+   "component_name": "Jetson AGX Orin 64GB module",
+   "robot_model_id": "143",
+   "robot_name": "Agibot A2 (A2 Ultra / A2 Lite)",
+   "robot_version": "A2 Ultra",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "Development board for perception and high-level computing",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://open.agibot.com/docs/en/aimdk/a2/v1_3/dev_guide/01-a2_overview",
+     "locator": "Section 1.3 Industrial PC Specifications"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-15",
+   "limitations": "Stated for the A2 Ultra only, not the A2 Lite. The document does not say whether the board uses the production module or a developer kit.",
+   "robot_path": "/humanoids/agibot-a2-a2-ultra-a2-lite-143/",
+   "component_path": "/components/cmp-cmu-003/"
+  },
+  {
+   "relation_id": "CRR-007",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-VIS-009",
+   "component_name": "ZED 2i (wide 2.1 mm lens configuration)",
+   "robot_model_id": "14",
+   "robot_name": "Booster T1",
+   "robot_version": "T1 used by the BahiaRT team, stated as unmodified",
+   "configuration_kind": "unknown",
+   "joint_or_subsystem": "Camera",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://hsl.robocup.org/wp-content/uploads/2026/03/large_Bahia_Robotics_Team-specs-697e2e508ef16.pdf",
+     "locator": "Section 5 Sensors"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-15",
+   "limitations": "Source is a RoboCup team specification that cites the robot manual; Booster Robotics was not checked directly. The lens version is not stated and another T1 team lists a RealSense D455.",
+   "robot_path": "/humanoids/booster-t1-14/",
+   "component_path": "/components/cmp-vis-009/"
+  },
+  {
+   "relation_id": "CRR-008",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-CMU-004",
+   "component_name": "Jetson Orin NX 16GB module (Super mode capable)",
+   "robot_model_id": "51",
+   "robot_name": "LimX Oli",
+   "robot_version": "Oli, both columns of the specification table",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "Perception computer",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/oli/spec",
+     "locator": "Spec page, Computing Configuration"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-15",
+   "limitations": "Identified as Orin NX with 16 GB and 157 TOPS; module part number and carrier board not stated.",
+   "robot_path": "/humanoids/limx-oli-51/",
+   "component_path": "/components/cmp-cmu-004/"
+  },
+  {
+   "relation_id": "CRR-009",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-CMU-004",
+   "component_name": "Jetson Orin NX 16GB module (Super mode capable)",
+   "robot_model_id": "145",
+   "robot_name": "Agibot X2 (X2 Neo / X2 Ultra)",
+   "robot_version": "X2 Ultra",
+   "configuration_kind": "factory_default",
+   "joint_or_subsystem": "High-performance and secondary development board",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html",
+     "locator": "Section 1.2.1 X2 Series Parameters"
+    }
+   ],
+   "evidence_date": null,
+   "checked_at": "2026-12-15",
+   "limitations": "Listed for both X2 Ultra versions; the X2 EDU column shows N/A.",
+   "robot_path": "/humanoids/agibot-x2-x2-neo-x2-ultra-145/",
+   "component_path": "/components/cmp-cmu-004/"
+  },
+  {
+   "relation_id": "CRR-010",
+   "evidence_status": "documented_use",
+   "component_id": "CMP-HND-008",
+   "component_name": "RH56DFX series (left/right variants)",
+   "robot_model_id": "93",
+   "robot_name": "Unitree H1",
+   "robot_version": "H1 modified by the HumanPlus authors",
+   "configuration_kind": "research_custom",
+   "joint_or_subsystem": "Both hands, on a customized one-DoF wrist",
+   "transmission_mechanism": null,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2406.10454",
+     "locator": "Section 3, HumanPlus Hardware"
+    }
+   ],
+   "evidence_date": "2024-06",
+   "checked_at": "2026-12-15",
+   "limitations": "Research build with a custom wrist and Dynamixel servo; not a Unitree factory configuration.",
+   "robot_path": "/humanoids/unitree-h1-93/",
+   "component_path": "/components/cmp-hnd-008/"
+  }
+ ],
+ "additions": [
+  {
+   "ids": [
+    "CRR-004",
+    "CRR-005",
+    "CRR-006",
+    "CRR-007",
+    "CRR-008",
+    "CRR-009",
+    "CRR-010"
+   ],
+   "exported_at": "2026-12-15T11:28:22.779Z"
   }
  ]
 }

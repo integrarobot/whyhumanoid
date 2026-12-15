@@ -43,6 +43,10 @@ Specs not verified
 - [Website](<https://www.x-humanoid.com/detail/tianyi.html>)
 - [LinkedIn](<https://www.linkedin.com/company/beijing-innovation-center-of-humanoid-robotics/>)
 
+## Public deployment cases
+
+- [Beijing Foton Cummins Engine](https://whyhumanoid.com/deployments/xhumanoid-foton-cummins-beijing/)
+
 ## Sources and checks
 
 - **Last checked**: 2026-11-19

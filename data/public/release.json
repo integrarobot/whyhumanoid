@@ -1,25 +1,25 @@
 {
  "version": 1,
- "release_id": "828925a929c3daf8ade8ed3a6d69a601e883da0be9b28eefc4a382e6209cc18d",
+ "release_id": "ff7bb1046da239ff170a0b304e1b86bf8f16f68d9c4d80f4688af9d723b70d28",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
   "humanoids": "90040ae717b4bfc42fad9bba6e6b514c3616f4717b6c8cd7553fa3c95969070f",
-  "deployments": "abc3352835112be70c793089af2d02d43b8de14c2060e0602ef0b57f67c076a2",
-  "hardware": "1bc4380dcfb9cd442c79476b2c0f0d8ce58703ca6ecd86ae46719c258b999ff0",
+  "deployments": "1b74abe9d58745241c29414a477419f5b91ca2ccb0a20d6f88ab1e806b81bc40",
+  "hardware": "873fb02fbe2e874562b8f37fbeba96e5bea03fcbe1bb80d0d506290a5ec71ed3",
   "integrators": "fd3fadf223f63a38d56b1a7ccc7b299dc0dd255734db4c066258a2fb79a6fc2f",
   "datasets": "41f62618c8c1e5cfb1f2ebc584623e15c29d4b24304156b6b83690bd41b807d5",
   "benchmarks": "49ace7b8a4fdd4aa9d71f80c7575ca962f4de9e0d3c05580a08efb58c6ca0e4e",
   "reports": "472787eaf5c4835565c7b429e318b59668fa9ba1e9c7f72c8304500faf93d38c",
   "software": "0d156bff2a8357a4073bd38616780789054385c48a3f9398002950c10d5abfa4",
   "simulators": "562865cc158e568d710f08a1116316a7088a6521a43824fad4f8d2cb6e9572ec",
-  "index": "50868cc9dfc4a512400666e0eff76e18252d9feb27f85d03d1af3483a61774fb",
+  "index": "44c8aa6271fbc9921f2836a51f47d3b8b284ab19aa6ad33b11b42a055f1e7c4b",
   "otherRobots": "ed797566e6da591c550aff04e95e9fca3d6674ea4f94211cd17a6cdcefa1c1bc",
   "offers": "12ffb86ac21a949281f9602462fe4e61f0ce90891d45974c1659d25023c0444f"
  },
  "counts": {
   "humanoids": 260,
-  "deployments": 181,
+  "deployments": 195,
   "components": 213,
   "integrators": 70,
   "software": 195,
@@ -31,15 +31,15 @@
   "reports": 21
  },
  "deployments": {
-  "cases": 181,
-  "records": 328,
-  "dated_cases": 176,
-  "undated_cases": 5,
+  "cases": 195,
+  "records": 593,
+  "dated_cases": 192,
+  "undated_cases": 3,
   "status": {
-   "op": 18,
-   "pilot": 81,
-   "ann": 42,
-   "unc": 35
+   "op": 15,
+   "pilot": 89,
+   "ann": 37,
+   "unc": 51
   }
  },
  "introductions": {

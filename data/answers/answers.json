@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-5402bdffaed3",
+ "snapshot_id": "answers-a9d7585de428",
  "inputs": [
   {
    "id": "humanoids",
@@ -13,7 +13,7 @@
   {
    "id": "deployments",
    "label": "Deployments public records",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "meaning": "public preview export date"
   },
   {
@@ -2103,31 +2103,225 @@
     {
      "id": "deployments",
      "label": "Deployments public records",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "public preview export date"
     }
    ],
    "counts": {
-    "cases_total": 181,
-    "records_total": 328,
-    "customer_records_all": 86,
-    "customer_cases_all": 61,
-    "humanoid_cases": 35,
-    "humanoid_cases_exact": 20,
+    "cases_total": 195,
+    "records_total": 593,
+    "customer_records_all": 138,
+    "customer_cases_all": 81,
+    "humanoid_cases": 41,
+    "humanoid_cases_exact": 26,
     "humanoid_cases_family": 15,
-    "humanoid_customer_records": 44,
-    "humanoid_records_publisher_is_org": 28,
-    "unresolved_cases": 26,
-    "unresolved_records": 42,
+    "humanoid_customer_records": 65,
+    "humanoid_records_publisher_is_org": 39,
+    "unresolved_cases": 40,
+    "unresolved_records": 70,
     "humanoid_status": {
-     "op": 5,
-     "pilot": 20,
-     "ann": 8,
-     "unc": 2
+     "op": 4,
+     "pilot": 23,
+     "ann": 9,
+     "unc": 5
     },
     "humanoid_undated_status": 0
    },
    "cases": [
+    {
+     "id": "dep_lg_cloid_clarksville_laundry_poc",
+     "path": "/deployments/lg-cloid-clarksville-laundry-poc/",
+     "records": 4,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "LG Electronics",
+       "role": "manufacturer_operator",
+       "path": "/companies/lg/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-14",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-14",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 136,
+       "name": "CLOiD by LG",
+       "path": "/humanoids/lg-cloid-136/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "LG Electronics",
+       "model": "CLOiD",
+       "version": "Not disclosed",
+       "text": "LG Electronics CLOiD",
+       "catalogue_reference": {
+        "id": 136,
+        "name": "CLOiD by LG",
+        "path": "/humanoids/lg-cloid-136/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_lg_cloid_clarksville_004",
+       "publisher": "LG Electronics",
+       "title": "LG Electronics Earns World’s First UL 3115 Certification for Robot AI Software",
+       "url": "https://www.lg.com/global/newsroom/news/corporate/lg-electronics-earns-world-s-first-ul-3115-certification-for-rob/",
+       "date": "2026-12-14",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "LG Electronics",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_lg_cloid_clarksville_001",
+       "publisher": "LG Electronics",
+       "title": "LG Electronics’ Tennessee Plant Surpasses 10 Million Units in Laundry Appliance Production",
+       "url": "https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-tennessee-plant-surpasses-10-million-units-in-laundry-appliance-production/",
+       "date": "2026-11-16",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "LG Electronics",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_lg_cloid_clarksville_003",
+       "publisher": "LG Electronics",
+       "title": "LG전자 테네시 공장, 누적 생산 1천만 대 돌파… 북미 가전 1위 거점으로 자리매김",
+       "url": "https://www.lge.co.kr/story/newsroom/236240",
+       "date": "2026-11-16",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "LG Electronics",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "partner_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-12-14"
+    },
+    {
+     "id": "dep_agibot_longcheer_nanchang_2026",
+     "path": "/deployments/agibot-longcheer-nanchang-2026/",
+     "records": 17,
+     "records_customer": 3,
+     "organisations": [
+      {
+       "name": "Longcheer Technology",
+       "role": "customer_operator",
+       "path": "/companies/longcheer/"
+      }
+     ],
+     "status": {
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
+      "as_of": "2026-12-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-11",
+        "key": "op"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 146,
+       "name": "G2 by Agibot",
+       "path": "/humanoids/agibot-g2-146/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "AgiBot",
+       "model": "G2",
+       "version": "Not disclosed",
+       "text": "AgiBot G2",
+       "catalogue_reference": {
+        "id": 146,
+        "name": "G2 by Agibot",
+        "path": "/humanoids/agibot-g2-146/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_agibot_longcheer_010",
+       "publisher": "Longcheer Technology",
+       "title": "Longcheer × AGIBOT G2 Genie: Production Line Collaboration Wins UNIDO Deployable Solutions Award",
+       "url": "https://www.longcheer.com/en/col76/303.html",
+       "date": "2026-12-11",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Longcheer Technology",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_agibot_longcheer_009",
+       "publisher": "Longcheer Technology",
+       "title": "Longcheer Technology × AgiBot On the Job Livestream Wraps Up: 6 Days, 64 Hours of Real-World Validation of Deployment-State Capabilities",
+       "url": "https://www.longcheer.com/en/col76/281.html",
+       "date": "2026-07-11",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Longcheer Technology",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_agibot_longcheer_011",
+       "publisher": "Longcheer Technology",
+       "title": "Longcheer Technology × AgiBot On the Job Livestream Wraps Up: 6 Days, 64 Hours of Real-World Validation of Deployment-State Capabilities",
+       "url": "https://www.longcheer.com/en/col76/281.html",
+       "date": "2026-07-11",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Longcheer Technology",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       5
+      ],
+      [
+       "vendor_reported",
+       9
+      ]
+     ],
+     "latest_customer_date": "2026-12-11"
+    },
     {
      "id": "dep_ubtech_cruzr_s2_loxxess_bor_2026",
      "path": "/deployments/ubtech-cruzr-s2-loxxess-bor-2026/",
@@ -2206,9 +2400,131 @@
      "latest_customer_date": "2026-12-08"
     },
     {
+     "id": "dep_mitsubishi_estate_tokyo_agibot_hq_cargo_poc",
+     "path": "/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/",
+     "records": 4,
+     "records_customer": 4,
+     "organisations": [
+      {
+       "name": "Mitsubishi Estate Co., Ltd.",
+       "role": "customer_operator",
+       "path": "/companies/mitsubishi-estate/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-12-02",
+      "dated": true,
+      "order": "same_day",
+      "tie": true,
+      "latest": [
+       {
+        "date": "2026-12-02",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-02",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-02",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-02",
+        "key": "ann"
+       }
+      ],
+      "caveat": "The latest sources disagree (2026-12-02: pilot or trial; 2026-12-02: pilot or trial; 2026-12-02: pilot or trial; 2026-12-02: announced); the most advanced is shown. This is a reading rule, not new evidence."
+     },
+     "catalogue_references": [
+      {
+       "id": 217,
+       "name": "A3 Ultra by Agibot",
+       "path": "/humanoids/agibot-a3-ultra-217/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "AGIBOT",
+       "model": "A3 Ultra; G2",
+       "version": "Not disclosed",
+       "text": "AGIBOT A3 Ultra; G2",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "AGIBOT",
+       "model": "A3 Ultra",
+       "version": "Not disclosed",
+       "text": "AGIBOT A3 Ultra",
+       "catalogue_reference": {
+        "id": 217,
+        "name": "A3 Ultra by Agibot",
+        "path": "/humanoids/agibot-a3-ultra-217/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_agibot_mitsubishi_estate_001",
+       "publisher": "Mitsubishi Estate",
+       "title": "Start of initial verification of cargo handling using humanoid robots (translated title)",
+       "url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
+       "date": "2026-12-02",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Mitsubishi Estate Co., Ltd.",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_agibot_mitsubishi_estate_002",
+       "publisher": "Mitsubishi Estate",
+       "title": "Start of initial verification of cargo handling using humanoid robots (translated title)",
+       "url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
+       "date": "2026-12-02",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Mitsubishi Estate Co., Ltd.",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_agibot_mitsubishi_estate_003",
+       "publisher": "Mitsubishi Estate",
+       "title": "Start of initial verification of cargo handling using humanoid robots (translated title)",
+       "url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
+       "date": "2026-12-02",
+       "status_recorded": "testing",
+       "publisher_is_organisation": true,
+       "organisation": "Mitsubishi Estate Co., Ltd.",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_agibot_mitsubishi_estate_004",
+       "publisher": "Mitsubishi Estate",
+       "title": "Start of initial verification of cargo handling using humanoid robots (translated title)",
+       "url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
+       "date": "2026-12-02",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "Mitsubishi Estate Co., Ltd.",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-12-02"
+    },
+    {
      "id": "dep_hexagon_aeon_volvo_ghent_2026",
      "path": "/deployments/hexagon-aeon-volvo-ghent-2026/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -2223,9 +2539,13 @@
       "detail": "Testing or demonstration",
       "as_of": "2026-11-26",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
+       {
+        "date": "2026-11-26",
+        "key": "pilot"
+       },
        {
         "date": "2026-11-26",
         "key": "pilot"
@@ -2270,56 +2590,69 @@
        "robot_level": "model"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-11-26"
     },
     {
-     "id": "dep_lg_cloid_clarksville_laundry_poc",
-     "path": "/deployments/lg-cloid-clarksville-laundry-poc/",
-     "records": 2,
-     "records_customer": 1,
+     "id": "dep_unitree_g1_idlogistics_griesheim_2026",
+     "path": "/deployments/unitree-g1-idlogistics-griesheim-2026/",
+     "records": 4,
+     "records_customer": 3,
      "organisations": [
       {
-       "name": "LG Electronics",
-       "role": "manufacturer_operator",
-       "path": "/companies/lg/"
+       "name": "ID Logistics",
+       "role": "customer_operator",
+       "path": "/companies/id-logistics/"
       }
      ],
      "status": {
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2026-12-01",
+      "as_of": "2026-11",
       "dated": true,
-      "order": "clear",
+      "order": "ambiguous",
       "tie": false,
       "latest": [
        {
-        "date": "2026-12-01",
+        "date": "2026-11",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-24",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-11-24",
         "key": "pilot"
        }
       ],
-      "caveat": null
+      "caveat": "The latest sources' dates overlap (a year or month and a day inside it), so their order is not known; they agree on this status."
      },
      "catalogue_references": [
       {
-       "id": 136,
-       "name": "CLOiD by LG",
-       "path": "/humanoids/lg-cloid-136/",
+       "id": 138,
+       "name": "G1 by Unitree",
+       "path": "/humanoids/unitree-g1-138/",
        "level": "model"
       }
      ],
      "scope": "model",
      "recorded_robots": [
       {
-       "manufacturer": "LG Electronics",
-       "model": "CLOiD",
-       "version": "Not disclosed",
-       "text": "LG Electronics CLOiD",
+       "manufacturer": "Unitree",
+       "model": "G1",
+       "version": "G1 EDU6 (IDA)",
+       "text": "Unitree G1",
        "catalogue_reference": {
-        "id": 136,
-        "name": "CLOiD by LG",
-        "path": "/humanoids/lg-cloid-136/",
+        "id": 138,
+        "name": "G1 by Unitree",
+        "path": "/humanoids/unitree-g1-138/",
         "level": "model"
        }
       }
@@ -2327,24 +2660,138 @@
      "unresolved_reasons": [],
      "customer_sources": [
       {
-       "record_id": "rec_lg_cloid_clarksville_001",
-       "publisher": "LG Electronics",
-       "title": "LG Electronics’ Tennessee Plant Surpasses 10 Million Units in Laundry Appliance Production",
-       "url": "https://www.lg.com/global/newsroom/news/home-appliance-solution/lg-electronics-tennessee-plant-surpasses-10-million-units-in-laundry-appliance-production/",
-       "date": "2026-11-16",
+       "record_id": "rec_unitree_idlogistics_griesheim_002",
+       "publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
+       "title": "Humanoide Roboter: Die Zukunft der Kontraktlogistik?",
+       "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
+       "date": "2026-11-24",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "ID Logistics",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_unitree_idlogistics_griesheim_003",
+       "publisher": "VerkehrsRundschau, article by Robin Otto, CEO of ID Logistics Germany",
+       "title": "Humanoide Roboter: Die Zukunft der Kontraktlogistik?",
+       "url": "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/was-humanoide-leisten-3936525",
+       "date": "2026-11-24",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "ID Logistics",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_unitree_idlogistics_griesheim_001",
+       "publisher": "ID Logistics",
+       "title": "ID Logistics and Terra Robotics test humanoid robots for warehouse sorting",
+       "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
+       "date": "2026-11",
        "status_recorded": "testing",
        "publisher_is_organisation": true,
-       "organisation": "LG Electronics",
+       "organisation": "ID Logistics",
        "robot_level": "model"
       }
      ],
      "other_classifications": [
       [
-       "partner_reported",
+       "media_reported",
        1
       ]
      ],
-     "latest_customer_date": "2026-11-16"
+     "latest_customer_date": "2026-11-24"
+    },
+    {
+     "id": "dep_bd_atlas_gf_2027",
+     "path": "/deployments/bd-atlas-gf-2027/",
+     "records": 3,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "GlobalFoundries",
+       "role": "customer_operator",
+       "path": "/companies/globalfoundries/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-11-17",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 16,
+       "name": "Atlas by Boston Dynamics",
+       "path": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Atlas",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Atlas",
+       "catalogue_reference": {
+        "id": 16,
+        "name": "Atlas by Boston Dynamics",
+        "path": "/humanoids/boston-dynamics-atlas-industrial-electric-16/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_bd_gf_atlas_002",
+       "publisher": "GlobalFoundries",
+       "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+       "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+       "date": "2026-11-17",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "GlobalFoundries",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_bd_gf_atlas_003",
+       "publisher": "GlobalFoundries",
+       "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+       "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+       "date": "2026-11-17",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "GlobalFoundries",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-17"
     },
     {
      "id": "dep_apptronik_gxo_loi_rollout_2027",
@@ -2417,7 +2864,7 @@
     {
      "id": "dep_apptronik_gxo_robot_park",
      "path": "/deployments/apptronik-gxo-robot-park/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -2479,7 +2926,12 @@
        "robot_level": "family"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-11-12"
     },
     {
@@ -2551,28 +3003,28 @@
      "latest_customer_date": "2026-11-12"
     },
     {
-     "id": "dep_unitree_g1_idlogistics_griesheim_2026",
-     "path": "/deployments/unitree-g1-idlogistics-griesheim-2026/",
-     "records": 1,
+     "id": "dep_ubtech_hitachi_elevator_2026",
+     "path": "/deployments/ubtech-hitachi-elevator-2026/",
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
-       "name": "ID Logistics",
+       "name": "Hitachi",
        "role": "customer_operator",
-       "path": "/companies/id-logistics/"
+       "path": "/companies/hitachi/"
       }
      ],
      "status": {
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2026-11",
+      "as_of": "2026-11-07",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-11",
+        "date": "2026-11-07",
         "key": "pilot"
        }
       ],
@@ -2580,23 +3032,23 @@
      },
      "catalogue_references": [
       {
-       "id": 138,
-       "name": "G1 by Unitree",
-       "path": "/humanoids/unitree-g1-138/",
+       "id": 142,
+       "name": "Walker S2 by Ubtech",
+       "path": "/humanoids/ubtech-walker-s2-142/",
        "level": "model"
       }
      ],
      "scope": "model",
      "recorded_robots": [
       {
-       "manufacturer": "Unitree",
-       "model": "G1",
-       "version": "G1 EDU6 (IDA)",
-       "text": "Unitree G1",
+       "manufacturer": "UBTech",
+       "model": "Walker S2",
+       "version": "Not disclosed",
+       "text": "UBTech Walker S2",
        "catalogue_reference": {
-        "id": 138,
-        "name": "G1 by Unitree",
-        "path": "/humanoids/unitree-g1-138/",
+        "id": 142,
+        "name": "Walker S2 by Ubtech",
+        "path": "/humanoids/ubtech-walker-s2-142/",
         "level": "model"
        }
       }
@@ -2604,19 +3056,24 @@
      "unresolved_reasons": [],
      "customer_sources": [
       {
-       "record_id": "rec_unitree_idlogistics_griesheim_001",
-       "publisher": "ID Logistics",
-       "title": "ID Logistics and Terra Robotics test humanoid robots for warehouse sorting",
-       "url": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf",
-       "date": "2026-11",
+       "record_id": "rec_ubtech_hitachi_002",
+       "publisher": "Time Weekly, republished by 10jqka",
+       "title": "九赴进博，日立中国总代表汤次善麿谈物理AI：自家工厂先当“零号客户”，从人形机器人搬料做起",
+       "url": "https://news.10jqka.com.cn/20261107/c681579499.shtml",
+       "date": "2026-11-07",
        "status_recorded": "testing",
-       "publisher_is_organisation": true,
-       "organisation": "ID Logistics",
+       "publisher_is_organisation": false,
+       "organisation": "Hitachi",
        "robot_level": "model"
       }
      ],
-     "other_classifications": [],
-     "latest_customer_date": "2026-11"
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-07"
     },
     {
      "id": "dep_agility_digit_gxo_lebanon_2027",
@@ -2689,7 +3146,7 @@
     {
      "id": "dep_agility_digit_gxo_spanx",
      "path": "/deployments/agility-digit-gxo-spanx/",
-     "records": 6,
+     "records": 8,
      "records_customer": 3,
      "organisations": [
       {
@@ -2775,8 +3232,12 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       1
+      ],
+      [
        "vendor_reported",
-       3
+       4
       ]
      ],
      "latest_customer_date": "2026-10-26"
@@ -2850,6 +3311,79 @@
      "latest_customer_date": "2026-10-26"
     },
     {
+     "id": "dep_neura_tum_robogym_gen4_2026",
+     "path": "/deployments/neura-tum-robogym-gen4-2026/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Technical University of Munich (TUM)",
+       "role": "customer_operator",
+       "path": "/companies/tum/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-10-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-22",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 58,
+       "name": "4NE1 by Neura",
+       "path": "/humanoids/neura-4ne1-gen-4-announced-58/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "NEURA Robotics",
+       "model": "4NE1",
+       "version": "Not disclosed",
+       "text": "NEURA Robotics 4NE1",
+       "catalogue_reference": {
+        "id": 58,
+        "name": "4NE1 by Neura",
+        "path": "/humanoids/neura-4ne1-gen-4-announced-58/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_neura_tum_gen4_002",
+       "publisher": "Technical University of Munich",
+       "title": "TUM opens RoboGym robotics center",
+       "url": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/making-robots-smarter",
+       "date": "2026-10-21",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "Technical University of Munich (TUM)",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-10-21"
+    },
+    {
      "id": "dep_agility_digit_agco_hesston",
      "path": "/deployments/agility-digit-agco-hesston/",
      "records": 1,
@@ -2920,7 +3454,7 @@
     {
      "id": "dep_leju_kuavo_zhaofeng_hangzhou",
      "path": "/deployments/leju-kuavo-zhaofeng-hangzhou/",
-     "records": 2,
+     "records": 4,
      "records_customer": 1,
      "organisations": [
       {
@@ -2930,24 +3464,20 @@
       }
      ],
      "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": "2026-10-16",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-10-18",
       "dated": true,
-      "order": "same_day",
-      "tie": true,
+      "order": "clear",
+      "tie": false,
       "latest": [
        {
-        "date": "2026-10-16",
+        "date": "2026-10-18",
         "key": "unc"
-       },
-       {
-        "date": "2026-10-16",
-        "key": "op"
        }
       ],
-      "caveat": "The latest sources disagree (2026-10-16: unconfirmed; 2026-10-16: in operation); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": null
      },
      "catalogue_references": [
       {
@@ -2988,6 +3518,10 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       2
+      ],
+      [
        "partner_reported",
        1
       ]
@@ -2997,7 +3531,7 @@
     {
      "id": "dep_hexagon_aeon_pilatus_pilot_2025",
      "path": "/deployments/hexagon-aeon-pilatus-pilot-2025/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -3010,13 +3544,13 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2026-10-01",
+      "as_of": "2026-11-05",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-10-01",
+        "date": "2026-11-05",
         "key": "pilot"
        }
       ],
@@ -3061,6 +3595,10 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       1
+      ],
+      [
        "vendor_reported",
        1
       ]
@@ -3070,7 +3608,7 @@
     {
      "id": "dep_unitree_g1_ncstate_howl",
      "path": "/deployments/unitree-g1-ncstate-howl/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -3083,13 +3621,13 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2026-11-17",
+      "as_of": "2026-11-22",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-11-17",
+        "date": "2026-11-22",
         "key": "pilot"
        }
       ],
@@ -3135,88 +3673,15 @@
      "other_classifications": [
       [
        "media_reported",
-       1
+       2
       ]
      ],
      "latest_customer_date": "2026-08-25"
     },
     {
-     "id": "dep_agibot_longcheer_nanchang_2026",
-     "path": "/deployments/agibot-longcheer-nanchang-2026/",
-     "records": 9,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "Longcheer Technology",
-       "role": "customer_operator",
-       "path": "/companies/longcheer/"
-      }
-     ],
-     "status": {
-      "key": "unc",
-      "label": "Unconfirmed",
-      "detail": "Operation claimed by the vendor, unconfirmed",
-      "as_of": "2026-11-27",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-11-27",
-        "key": "unc"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [
-      {
-       "id": 146,
-       "name": "G2 by Agibot",
-       "path": "/humanoids/agibot-g2-146/",
-       "level": "model"
-      }
-     ],
-     "scope": "model",
-     "recorded_robots": [
-      {
-       "manufacturer": "AgiBot",
-       "model": "G2",
-       "version": "Not disclosed",
-       "text": "AgiBot G2",
-       "catalogue_reference": {
-        "id": 146,
-        "name": "G2 by Agibot",
-        "path": "/humanoids/agibot-g2-146/",
-        "level": "model"
-       }
-      }
-     ],
-     "unresolved_reasons": [],
-     "customer_sources": [
-      {
-       "record_id": "rec_agibot_longcheer_009",
-       "publisher": "Longcheer Technology",
-       "title": "Longcheer Technology × AgiBot On the Job Livestream Wraps Up: 6 Days, 64 Hours of Real-World Validation of Deployment-State Capabilities",
-       "url": "https://www.longcheer.com/en/col76/281.html",
-       "date": "2026-07-11",
-       "status_recorded": "operational",
-       "publisher_is_organisation": true,
-       "organisation": "Longcheer Technology",
-       "robot_level": "model"
-      }
-     ],
-     "other_classifications": [
-      [
-       "vendor_reported",
-       8
-      ]
-     ],
-     "latest_customer_date": "2026-07-11"
-    },
-    {
      "id": "dep_wandercraft_calvin_renault_douai",
      "path": "/deployments/wandercraft-calvin-renault-douai/",
-     "records": 1,
+     "records": 7,
      "records_customer": 1,
      "organisations": [
       {
@@ -3278,7 +3743,12 @@
        "robot_level": "family"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       6
+      ]
+     ],
      "latest_customer_date": "2026-06-26"
     },
     {
@@ -3363,9 +3833,262 @@
      "latest_customer_date": "2026-06-25"
     },
     {
+     "id": "dep_humanoid_siemens_erlangen_2026",
+     "path": "/deployments/humanoid-siemens-erlangen-2026/",
+     "records": 9,
+     "records_customer": 7,
+     "organisations": [
+      {
+       "name": "Siemens",
+       "role": "customer_operator",
+       "path": "/companies/siemens/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-06-24",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-24",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-06-24",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-06-24",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 88,
+       "name": "HMND 01 by The Humanoid",
+       "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Humanoid",
+       "model": "HMND 01 Alpha Wheeled",
+       "version": "Alpha",
+       "text": "Humanoid HMND 01 Alpha Wheeled",
+       "catalogue_reference": {
+        "id": 88,
+        "name": "HMND 01 by The Humanoid",
+        "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_humanoid_siemens_006",
+       "publisher": "Siemens",
+       "title": "Humanoids loading crates and robot dogs sniffing out gas leaks",
+       "url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
+       "date": "2026-06-24",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_007",
+       "publisher": "Siemens",
+       "title": "Humanoids loading crates and robot dogs sniffing out gas leaks",
+       "url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
+       "date": "2026-06-24",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_008",
+       "publisher": "Siemens",
+       "title": "Humanoids loading crates and robot dogs sniffing out gas leaks",
+       "url": "https://news.siemens.com/en-us/humanoids-loading-crates-robot-dogs-sniffing-out-gas-leaks/",
+       "date": "2026-06-24",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_001",
+       "publisher": "Siemens",
+       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
+       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
+       "date": "2026-04-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_002",
+       "publisher": "Siemens",
+       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
+       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
+       "date": "2026-04-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_003",
+       "publisher": "Siemens",
+       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
+       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
+       "date": "2026-04-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_humanoid_siemens_004",
+       "publisher": "Siemens",
+       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
+       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
+       "date": "2026-04-16",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Siemens",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       2
+      ]
+     ],
+     "latest_customer_date": "2026-06-24"
+    },
+    {
+     "id": "dep_ubtech_walker_s2_rossmann_burgwedel_2026",
+     "path": "/deployments/ubtech-walker-s2-rossmann-burgwedel-2026/",
+     "records": 5,
+     "records_customer": 4,
+     "organisations": [
+      {
+       "name": "ROSSMANN (Dirk Rossmann GmbH)",
+       "role": "customer_operator",
+       "path": "/companies/rossmann/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-07-13",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-07-13",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 142,
+       "name": "Walker S2 by Ubtech",
+       "path": "/humanoids/ubtech-walker-s2-142/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "UBTECH Robotics",
+       "model": "Walker S2",
+       "version": "Not disclosed",
+       "text": "UBTECH Robotics Walker S2",
+       "catalogue_reference": {
+        "id": 142,
+        "name": "Walker S2 by Ubtech",
+        "path": "/humanoids/ubtech-walker-s2-142/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ubtech_walker_s2_rossmann_burgwedel_2026_002",
+       "publisher": "LOGISTIK HEUTE",
+       "title": "Nachgefragt bei Hendrik van Duuren, Rossmann: „Humanoide Roboter sind heute keine Plug-and-Play-Systeme“",
+       "url": "https://logistik-heute.de/news/nachgefragt-bei-hendrik-van-duuren-rossmann-humanoide-roboter-sind-heute-keine-plug-and-play-systeme-261747.html",
+       "date": "2026-05-13",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "ROSSMANN (Dirk Rossmann GmbH)",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_ubtech_walker_s2_rossmann_burgwedel_2026_003",
+       "publisher": "LOGISTIK HEUTE",
+       "title": "Nachgefragt bei Hendrik van Duuren, Rossmann: „Humanoide Roboter sind heute keine Plug-and-Play-Systeme“",
+       "url": "https://logistik-heute.de/news/nachgefragt-bei-hendrik-van-duuren-rossmann-humanoide-roboter-sind-heute-keine-plug-and-play-systeme-261747.html",
+       "date": "2026-05-13",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "ROSSMANN (Dirk Rossmann GmbH)",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_ubtech_walker_s2_rossmann_burgwedel_2026_004",
+       "publisher": "LOGISTIK HEUTE",
+       "title": "Nachgefragt bei Hendrik van Duuren, Rossmann: „Humanoide Roboter sind heute keine Plug-and-Play-Systeme“",
+       "url": "https://logistik-heute.de/news/nachgefragt-bei-hendrik-van-duuren-rossmann-humanoide-roboter-sind-heute-keine-plug-and-play-systeme-261747.html",
+       "date": "2026-05-13",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "ROSSMANN (Dirk Rossmann GmbH)",
+       "robot_level": "model"
+      },
+      {
+       "record_id": "rec_ubtech_walker_s2_rossmann_burgwedel_2026_001",
+       "publisher": "Dirk Rossmann GmbH",
+       "title": "ROSSMANN testet humanoiden Roboter in der Logistik",
+       "url": "https://unternehmen.rossmann.de/presse/pressemeldung/rossmann-testet-ersten-humanoiden-roboter.html",
+       "date": "2026-03-26",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "ROSSMANN (Dirk Rossmann GmbH)",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-05-13"
+    },
+    {
      "id": "dep_hexagon_aeon_fill_gurten_2026",
      "path": "/deployments/hexagon-aeon-fill-gurten-2026/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -3375,17 +4098,17 @@
       }
      ],
      "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Testing or demonstration",
-      "as_of": "2026-04-30",
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-05-21",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-04-30",
-        "key": "pilot"
+        "date": "2026-05-21",
+        "key": "ann"
        }
       ],
       "caveat": null
@@ -3427,7 +4150,12 @@
        "robot_level": "model"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-04-30"
     },
     {
@@ -3516,127 +4244,9 @@
      "latest_customer_date": "2026-04-30"
     },
     {
-     "id": "dep_humanoid_siemens_erlangen_2026",
-     "path": "/deployments/humanoid-siemens-erlangen-2026/",
-     "records": 5,
-     "records_customer": 4,
-     "organisations": [
-      {
-       "name": "Siemens",
-       "role": "customer_operator",
-       "path": "/companies/siemens/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-04-16",
-      "dated": true,
-      "order": "same_day",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-04-16",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-04-16",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-04-16",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-04-16",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [
-      {
-       "id": 88,
-       "name": "HMND 01 by The Humanoid",
-       "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
-       "level": "model"
-      }
-     ],
-     "scope": "model",
-     "recorded_robots": [
-      {
-       "manufacturer": "Humanoid",
-       "model": "HMND 01 Alpha Wheeled",
-       "version": "Alpha",
-       "text": "Humanoid HMND 01 Alpha Wheeled",
-       "catalogue_reference": {
-        "id": 88,
-        "name": "HMND 01 by The Humanoid",
-        "path": "/humanoids/the-humanoid-hmnd-01-alpha-wheeled-bipedal-88/",
-        "level": "model"
-       }
-      }
-     ],
-     "unresolved_reasons": [],
-     "customer_sources": [
-      {
-       "record_id": "rec_humanoid_siemens_001",
-       "publisher": "Siemens",
-       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
-       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
-       "date": "2026-04-16",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "Siemens",
-       "robot_level": "model"
-      },
-      {
-       "record_id": "rec_humanoid_siemens_002",
-       "publisher": "Siemens",
-       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
-       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
-       "date": "2026-04-16",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "Siemens",
-       "robot_level": "model"
-      },
-      {
-       "record_id": "rec_humanoid_siemens_003",
-       "publisher": "Siemens",
-       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
-       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
-       "date": "2026-04-16",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "Siemens",
-       "robot_level": "model"
-      },
-      {
-       "record_id": "rec_humanoid_siemens_004",
-       "publisher": "Siemens",
-       "title": "Siemens and Humanoid bring Physical AI to the factory floor",
-       "url": "https://press.siemens.com/jp/en/pressrelease/pr-20260416",
-       "date": "2026-04-16",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": true,
-       "organisation": "Siemens",
-       "robot_level": "model"
-      }
-     ],
-     "other_classifications": [
-      [
-       "vendor_reported",
-       1
-      ]
-     ],
-     "latest_customer_date": "2026-04-16"
-    },
-    {
      "id": "dep_hexagon_aeon_bmw_leipzig_2025",
      "path": "/deployments/hexagon-aeon-bmw-leipzig-2025/",
-     "records": 3,
+     "records": 5,
      "records_customer": 1,
      "organisations": [
       {
@@ -3701,7 +4311,7 @@
      "other_classifications": [
       [
        "media_reported",
-       1
+       3
       ],
       [
        "vendor_reported",
@@ -3711,10 +4321,87 @@
      "latest_customer_date": "2026-02-27"
     },
     {
+     "id": "dep_ubtech_walker_s2_zigong",
+     "path": "/deployments/ubtech-walker-s2-zigong/",
+     "records": 5,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Not disclosed (company in Zigong, Sichuan)",
+       "role": "customer_operator",
+       "path": "/companies/ubtech-zigong-customer/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-08-22",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-08-22",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [
+      {
+       "id": 142,
+       "name": "Walker S2 by Ubtech",
+       "path": "/humanoids/ubtech-walker-s2-142/",
+       "level": "model"
+      }
+     ],
+     "scope": "model",
+     "recorded_robots": [
+      {
+       "manufacturer": "Ubtech",
+       "model": "Walker S2",
+       "version": "Not disclosed",
+       "text": "Ubtech Walker S2",
+       "catalogue_reference": {
+        "id": 142,
+        "name": "Walker S2 by Ubtech",
+        "path": "/humanoids/ubtech-walker-s2-142/",
+        "level": "model"
+       }
+      }
+     ],
+     "unresolved_reasons": [],
+     "customer_sources": [
+      {
+       "record_id": "rec_ubtech_zigong_003",
+       "publisher": "Sichuan Daily (Cbgc)",
+       "title": "C视觉｜150台机器人就位 四川人形机器人数采中心3月将全面达产",
+       "url": "https://cbgc.scol.com.cn/news/7319897",
+       "date": "2026-02-26",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "Zigong Shutou humanoid robot data collection centre project (自贡数投)",
+       "robot_level": "model"
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       3
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-02-26"
+    },
+    {
      "id": "dep_ubtech_walker_s2_airbus_2026",
      "path": "/deployments/ubtech-walker-s2-airbus-2026/",
-     "records": 1,
-     "records_customer": 1,
+     "records": 3,
+     "records_customer": 2,
      "organisations": [
       {
        "name": "Airbus",
@@ -3728,9 +4415,13 @@
       "detail": "Testing or demonstration",
       "as_of": "2026-01-21",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
+       {
+        "date": "2026-01-21",
+        "key": "pilot"
+       },
        {
         "date": "2026-01-21",
         "key": "pilot"
@@ -3773,15 +4464,31 @@
        "publisher_is_organisation": false,
        "organisation": "Airbus",
        "robot_level": "model"
+      },
+      {
+       "record_id": "rec_ubtech_airbus_002",
+       "publisher": "ingenieur.de",
+       "title": "Airbus prüft Einsatz von chinesischen Ubtech-Humanoiden",
+       "url": "https://www.ingenieur.de/technik/fachbereiche/automation/chinesische-ubtech-humanoiden-bei-airbus-im-einsatz/",
+       "date": "2026-01-21",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "Airbus",
+       "robot_level": "model"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-01-21"
     },
     {
      "id": "dep_agility_digit_schaeffler_cheraw",
      "path": "/deployments/agility-digit-schaeffler-cheraw/",
-     "records": 3,
+     "records": 5,
      "records_customer": 2,
      "organisations": [
       {
@@ -3796,15 +4503,19 @@
       "detail": "In operation",
       "as_of": "2026",
       "dated": true,
-      "order": "clear",
-      "tie": false,
+      "order": "ambiguous",
+      "tie": true,
       "latest": [
        {
         "date": "2026",
         "key": "op"
+       },
+       {
+        "date": "2026-04-24",
+        "key": "unc"
        }
       ],
-      "caveat": null
+      "caveat": "The latest sources disagree (2026: in operation; 2026-04-24: unconfirmed) and their dates overlap, so their order is not known; the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [
       {
@@ -3856,6 +4567,10 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       2
+      ],
+      [
        "vendor_reported",
        1
       ]
@@ -3865,7 +4580,7 @@
     {
      "id": "dep_oversonic_robee_st",
      "path": "/deployments/oversonic-robee-st/",
-     "records": 2,
+     "records": 5,
      "records_customer": 1,
      "organisations": [
       {
@@ -3875,24 +4590,20 @@
       }
      ],
      "status": {
-      "key": "unc",
-      "label": "Unconfirmed",
-      "detail": "Operation claimed by the vendor, unconfirmed",
-      "as_of": "2025-12-22",
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-07-01",
       "dated": true,
-      "order": "same_day",
-      "tie": true,
+      "order": "clear",
+      "tie": false,
       "latest": [
        {
-        "date": "2025-12-22",
+        "date": "2026-07-01",
         "key": "ann"
-       },
-       {
-        "date": "2025-12-22",
-        "key": "unc"
        }
       ],
-      "caveat": "The latest sources disagree (2025-12-22: announced; 2025-12-22: unconfirmed); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": null
      },
      "catalogue_references": [
       {
@@ -3933,6 +4644,14 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       2
+      ],
+      [
+       "unresolved",
+       1
+      ],
+      [
        "vendor_reported",
        1
       ]
@@ -3942,7 +4661,7 @@
     {
      "id": "dep_agility_digit_mercadolibre_sanantonio",
      "path": "/deployments/agility-digit-mercadolibre-sanantonio/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -3952,17 +4671,17 @@
       }
      ],
      "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
-      "as_of": "2025-12-10",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-06-24",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2025-12-10",
-        "key": "ann"
+        "date": "2026-06-24",
+        "key": "unc"
        }
       ],
       "caveat": null
@@ -4004,13 +4723,18 @@
        "robot_level": "family"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2025-12-10"
     },
     {
      "id": "dep_neura_schaeffler_global_2025",
      "path": "/deployments/neura-schaeffler-global-2025/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -4023,13 +4747,13 @@
       "key": "ann",
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
-      "as_of": "2025-11-04",
+      "as_of": "2025-11-06",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2025-11-04",
+        "date": "2025-11-06",
         "key": "ann"
        }
       ],
@@ -4072,13 +4796,18 @@
        "robot_level": "family"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2025-11-04"
     },
     {
      "id": "dep_ubtech_walker_s1_dongfeng_liuzhou",
      "path": "/deployments/ubtech-walker-s1-dongfeng-liuzhou/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -4088,17 +4817,17 @@
       }
      ],
      "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
-      "as_of": "2025-05-14",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2025-12-26",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2025-05-14",
-        "key": "ann"
+        "date": "2025-12-26",
+        "key": "unc"
        }
       ],
       "caveat": null
@@ -4140,13 +4869,18 @@
        "robot_level": "model"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2025-05-14"
     },
     {
      "id": "dep_diligent_moxi_chla",
      "path": "/deployments/diligent-moxi-chla/",
-     "records": 5,
+     "records": 11,
      "records_customer": 3,
      "organisations": [
       {
@@ -4156,20 +4890,36 @@
       }
      ],
      "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": "2025-04-25",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-08-17",
       "dated": true,
-      "order": "clear",
-      "tie": false,
+      "order": "same_day",
+      "tie": true,
       "latest": [
        {
-        "date": "2025-04-25",
-        "key": "op"
+        "date": "2026-08-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-08-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-08-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-08-17",
+        "key": "unc"
+       },
+       {
+        "date": "2026-08-17",
+        "key": "ann"
        }
       ],
-      "caveat": null
+      "caveat": "The latest sources disagree (2026-08-17: unconfirmed; 2026-08-17: unconfirmed; 2026-08-17: unconfirmed; 2026-08-17: unconfirmed; 2026-08-17: announced); the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [
       {
@@ -4232,8 +4982,12 @@
      ],
      "other_classifications": [
       [
+       "media_reported",
+       1
+      ],
+      [
        "vendor_reported",
-       2
+       7
       ]
      ],
      "latest_customer_date": "2025-04-25"
@@ -4386,8 +5140,8 @@
     {
      "id": "dep_diligent_moxi_northwestern_memorial",
      "path": "/deployments/diligent-moxi-northwestern-memorial/",
-     "records": 3,
-     "records_customer": 2,
+     "records": 4,
+     "records_customer": 3,
      "organisations": [
       {
        "name": "Northwestern Medicine",
@@ -4457,6 +5211,17 @@
        "publisher_is_organisation": true,
        "organisation": "Northwestern Medicine",
        "robot_level": "model"
+      },
+      {
+       "record_id": "rec_diligent_northwestern_004",
+       "publisher": "Northwestern Medicine",
+       "title": "Moxi the Robot Delivers Valentines and Medications to Staff at Northwestern Memorial Hospital",
+       "url": "https://news.nm.org/moxi-the-robot-delivers-valentines-and-medications-to-staff-at-northwestern-memorial-hospital/",
+       "date": "2023-02-14",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Northwestern Medicine",
+       "robot_level": "model"
       }
      ],
      "other_classifications": [
@@ -4470,7 +5235,7 @@
     {
      "id": "dep_reflex_gxo_raas_pilot",
      "path": "/deployments/reflex-gxo-raas-pilot/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -4483,13 +5248,13 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Pilot",
-      "as_of": "2024-09-18",
+      "as_of": "2025-04-08",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2024-09-18",
+        "date": "2025-04-08",
         "key": "pilot"
        }
       ],
@@ -4532,7 +5297,12 @@
        "robot_level": "model"
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2024-09-18"
     },
     {
@@ -4606,7 +5376,7 @@
     {
      "id": "dep_agility_digit_amazon_rd",
      "path": "/deployments/agility-digit-amazon-rd/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -4619,13 +5389,13 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2023-10-18",
+      "as_of": "2026-10-19",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2023-10-18",
+        "date": "2026-10-19",
         "key": "pilot"
        }
       ],
@@ -4672,6 +5442,10 @@
       [
        "unresolved",
        1
+      ],
+      [
+       "vendor_reported",
+       1
       ]
      ],
      "latest_customer_date": "2023-10-18"
@@ -4679,7 +5453,7 @@
     {
      "id": "dep_cgworks_nutrimotion_upa_araguari_2026",
      "path": "/deployments/cgworks-nutrimotion-upa-araguari-2026/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -4694,9 +5468,13 @@
       "detail": "Testing or demonstration",
       "as_of": "2026-12-13",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
+       {
+        "date": "2026-12-13",
+        "key": "pilot"
+       },
        {
         "date": "2026-12-13",
         "key": "pilot"
@@ -4744,7 +5522,7 @@
      "other_classifications": [
       [
        "media_reported",
-       1
+       2
       ]
      ],
      "latest_customer_date": null
@@ -4754,7 +5532,7 @@
     {
      "id": "dep_amazon_rivr_austin_delivery_field_test_2026",
      "path": "/deployments/amazon-rivr-austin-delivery-field-test-2026/",
-     "records": 1,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -4767,13 +5545,17 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Testing or demonstration",
-      "as_of": "2026-12-07",
+      "as_of": "2026-12-09",
       "dated": true,
-      "order": "clear",
+      "order": "same_day",
       "tie": false,
       "latest": [
        {
-        "date": "2026-12-07",
+        "date": "2026-12-09",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-12-09",
         "key": "pilot"
        }
       ],
@@ -4806,71 +5588,18 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       2
+      ]
+     ],
      "latest_customer_date": "2026-12-07"
-    },
-    {
-     "id": "dep_mitsubishi_estate_tokyo_agibot_hq_cargo_poc",
-     "path": "/deployments/mitsubishi-estate-tokyo-agibot-hq-cargo-poc/",
-     "records": 1,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "Mitsubishi Estate Co., Ltd.",
-       "role": "customer_operator",
-       "path": "/companies/mitsubishi-estate/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Testing or demonstration",
-      "as_of": "2026-12-02",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-12-02",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "AGIBOT",
-       "model": "A3 Ultra; G2",
-       "version": "Not disclosed",
-       "text": "AGIBOT A3 Ultra; G2",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_agibot_mitsubishi_estate_001",
-       "publisher": "Mitsubishi Estate",
-       "title": "Start of initial verification of cargo handling using humanoid robots (translated title)",
-       "url": "https://www.mec.co.jp/news/detail/2026/12/02_mec261202_humanoidrobot",
-       "date": "2026-12-02",
-       "status_recorded": "testing",
-       "publisher_is_organisation": true,
-       "organisation": "Mitsubishi Estate Co., Ltd.",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [],
-     "latest_customer_date": "2026-12-02"
     },
     {
      "id": "dep_xpeng_iron_stores_plan_2027",
      "path": "/deployments/xpeng-iron-stores-plan-2027/",
-     "records": 2,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -4883,13 +5612,13 @@
       "key": "ann",
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
-      "as_of": "2026-11-25",
+      "as_of": "2026-11-27",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-11-25",
+        "date": "2026-11-27",
         "key": "ann"
        }
       ],
@@ -4925,6 +5654,10 @@
      "other_classifications": [
       [
        "media_reported",
+       1
+      ],
+      [
+       "vendor_reported",
        1
       ]
      ],
@@ -4989,10 +5722,81 @@
      "latest_customer_date": "2026-11-24"
     },
     {
+     "id": "dep_aitu_peacebird_ningbo",
+     "path": "/deployments/aitu-peacebird-ningbo/",
+     "records": 12,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "PEACEBIRD",
+       "role": "customer_operator",
+       "path": "/companies/peacebird/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-11-30",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-30",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Aitu Technology",
+       "model": "AiNi (艾妮)",
+       "version": "Not disclosed",
+       "text": "Aitu Technology AiNi (艾妮)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_aitu_peacebird_011",
+       "publisher": "10jqka",
+       "title": "时装厂来了机器人裁缝",
+       "url": "https://stock.10jqka.com.cn/20261120/c682019765.shtml",
+       "date": "2026-11-20",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "PEACEBIRD",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       5
+      ],
+      [
+       "unresolved",
+       5
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-20"
+    },
+    {
      "id": "dep_bd_spot_gf_burlington",
      "path": "/deployments/bd-spot-gf-burlington/",
-     "records": 3,
-     "records_customer": 1,
+     "records": 7,
+     "records_customer": 4,
      "organisations": [
       {
        "name": "GlobalFoundries",
@@ -5016,9 +5820,13 @@
        {
         "date": "2026-11-17",
         "key": "op"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "ann"
        }
       ],
-      "caveat": "The latest sources disagree (2026-11-17: unconfirmed; 2026-11-17: in operation); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": "The latest sources disagree (2026-11-17: unconfirmed; 2026-11-17: in operation; 2026-11-17: announced); the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [],
      "scope": null,
@@ -5027,6 +5835,13 @@
        "manufacturer": "Boston Dynamics",
        "model": "Spot",
        "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Spot with Spot CAM+IR payload (software version not disclosed)",
        "text": "Boston Dynamics Spot",
        "catalogue_reference": null
       }
@@ -5045,12 +5860,112 @@
        "publisher_is_organisation": true,
        "organisation": "GlobalFoundries",
        "robot_level": null
+      },
+      {
+       "record_id": "rec_bd_gf_spot_burlington_006",
+       "publisher": "GlobalFoundries",
+       "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+       "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+       "date": "2026-11-17",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "GlobalFoundries",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_bd_gf_spot_burlington_003",
+       "publisher": "Plant Engineering (author: Samantha Garrison, GlobalFoundries)",
+       "title": "How working with robots helps a team increase efficiency",
+       "url": "https://www.plantengineering.com/articles/how-working-with-robots-helps-a-team-increase-efficiency",
+       "date": "2023-05-25",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "GlobalFoundries",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_bd_gf_spot_burlington_004",
+       "publisher": "Plant Engineering (author: Samantha Garrison, GlobalFoundries)",
+       "title": "How working with robots helps a team increase efficiency",
+       "url": "https://www.plantengineering.com/articles/how-working-with-robots-helps-a-team-increase-efficiency",
+       "date": "2023-05-25",
+       "status_recorded": "operational",
+       "publisher_is_organisation": false,
+       "organisation": "GlobalFoundries",
+       "robot_level": null
       }
      ],
      "other_classifications": [
       [
        "vendor_reported",
-       2
+       3
+      ]
+     ],
+     "latest_customer_date": "2026-11-17"
+    },
+    {
+     "id": "dep_bd_spot_gf_dresden",
+     "path": "/deployments/bd-spot-gf-dresden/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GlobalFoundries",
+       "role": "customer_operator",
+       "path": "/companies/globalfoundries/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-11-17",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_bd_gf_spot_dresden_002",
+       "publisher": "GlobalFoundries",
+       "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+       "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+       "date": "2026-11-17",
+       "status_recorded": "planned",
+       "publisher_is_organisation": true,
+       "organisation": "GlobalFoundries",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
       ]
      ],
      "latest_customer_date": "2026-11-17"
@@ -5109,6 +6024,73 @@
        "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
        "date": "2026-11-17",
        "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "GlobalFoundries",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-17"
+    },
+    {
+     "id": "dep_bd_spot_gf_malta",
+     "path": "/deployments/bd-spot-gf-malta/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "GlobalFoundries",
+       "role": "customer_operator",
+       "path": "/companies/globalfoundries/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-11-17",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       },
+       {
+        "date": "2026-11-17",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Boston Dynamics",
+       "model": "Spot",
+       "version": "Not disclosed",
+       "text": "Boston Dynamics Spot",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_bd_gf_spot_malta_002",
+       "publisher": "GlobalFoundries",
+       "title": "Boston Dynamics and GlobalFoundries Expand Robotics Collaboration",
+       "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+       "date": "2026-11-17",
+       "status_recorded": "planned",
        "publisher_is_organisation": true,
        "organisation": "GlobalFoundries",
        "robot_level": null
@@ -5230,7 +6212,7 @@
     {
      "id": "dep_unitree_novares_sesena_poc_2026",
      "path": "/deployments/unitree-novares-sesena-poc-2026/",
-     "records": 9,
+     "records": 13,
      "records_customer": 8,
      "organisations": [
       {
@@ -5243,45 +6225,25 @@
       "key": "pilot",
       "label": "Pilot or trial",
       "detail": "Pilot",
-      "as_of": "2026-11-17",
+      "as_of": "2026-11-20",
       "dated": true,
       "order": "same_day",
       "tie": false,
       "latest": [
        {
-        "date": "2026-11-17",
+        "date": "2026-11-20",
         "key": "pilot"
        },
        {
-        "date": "2026-11-17",
+        "date": "2026-11-20",
         "key": "pilot"
        },
        {
-        "date": "2026-11-17",
+        "date": "2026-11-20",
         "key": "pilot"
        },
        {
-        "date": "2026-11-17",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-11-17",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-11-17",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-11-17",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-11-17",
-        "key": "pilot"
-       },
-       {
-        "date": "2026-11-17",
+        "date": "2026-11-20",
         "key": "pilot"
        }
       ],
@@ -5394,10 +6356,155 @@
      "other_classifications": [
       [
        "partner_reported",
-       1
+       5
       ]
      ],
      "latest_customer_date": "2026-11-17"
+    },
+    {
+     "id": "dep_tarsbot_aptiv_shanghai",
+     "path": "/deployments/tarsbot-aptiv-shanghai/",
+     "records": 5,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Aptiv",
+       "role": "technology_partner",
+       "path": "/companies/aptiv/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-12-13",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-13",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "TARSBOT",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "TARSBOT",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_tarsbot_aptiv_003",
+       "publisher": "Shanghai Observer (Jiading)",
+       "title": "具身机器人在嘉定“上岗”！",
+       "url": "https://www.shobserver.cn/sgh/detail?id=4089730",
+       "date": "2026-11-07",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Aptiv",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_tarsbot_aptiv_004",
+       "publisher": "Shanghai Observer (Jiading)",
+       "title": "具身机器人在嘉定“上岗”！",
+       "url": "https://www.shobserver.cn/sgh/detail?id=4089730",
+       "date": "2026-11-07",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Aptiv",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ],
+      [
+       "partner_reported",
+       1
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-07"
+    },
+    {
+     "id": "dep_toyota_eley_global_plan_2028",
+     "path": "/deployments/toyota-eley-global-plan-2028/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Toyota",
+       "role": "customer_operator",
+       "path": "/companies/toyota/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-11-05",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-11-05",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Toyota (in-house)",
+       "model": "Robots of all types (models not disclosed)",
+       "version": "Not disclosed",
+       "text": "Toyota (in-house) Robots of all types (models not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_toyota_eley_002",
+       "publisher": "Toyota Motor Corporation",
+       "title": "FY2027 Second Quarter Financial Results",
+       "url": "https://global.toyota/pages/global_toyota/ir/financial-results/2027_2q_presentation_en.pdf",
+       "date": "2026-11-05",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Toyota",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-11-05"
     },
     {
      "id": "dep_agile_audi_ingolstadt_production_lab",
@@ -5460,7 +6567,7 @@
     {
      "id": "dep_schaeffler_taicang_lighthouse_2026",
      "path": "/deployments/schaeffler-taicang-lighthouse-2026/",
-     "records": 4,
+     "records": 5,
      "records_customer": 4,
      "organisations": [
       {
@@ -5493,9 +6600,13 @@
        {
         "date": "2026-10-20",
         "key": "pilot"
+       },
+       {
+        "date": "2026-10-20",
+        "key": "pilot"
        }
       ],
-      "caveat": "The latest sources disagree (2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: pilot or trial); the most advanced is shown. This is a reading rule, not new evidence."
+      "caveat": "The latest sources disagree (2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: in operation; 2026-10-20: pilot or trial; 2026-10-20: pilot or trial); the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [],
      "scope": null,
@@ -5557,14 +6668,19 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-10-20"
     },
     {
      "id": "dep_jrwest_multifunctional_railway_machinery",
      "path": "/deployments/jrwest-multifunctional-railway-machinery/",
-     "records": 2,
-     "records_customer": 2,
+     "records": 5,
+     "records_customer": 4,
      "organisations": [
       {
        "name": "Nishinihon Electric System (JR-West Group)",
@@ -5583,15 +6699,23 @@
       "detail": "In operation",
       "as_of": "2026-10-16",
       "dated": true,
-      "order": "clear",
-      "tie": false,
+      "order": "same_day",
+      "tie": true,
       "latest": [
        {
         "date": "2026-10-16",
         "key": "op"
+       },
+       {
+        "date": "2026-10-16",
+        "key": "ann"
+       },
+       {
+        "date": "2026-10-16",
+        "key": "ann"
        }
       ],
-      "caveat": null
+      "caveat": "The latest sources disagree (2026-10-16: in operation; 2026-10-16: announced; 2026-10-16: announced); the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [],
      "scope": null,
@@ -5608,6 +6732,20 @@
        "model": "ZIZAI multifunctional railway heavy machinery",
        "version": "Original introduced in July 2024; not the new 2026 models",
        "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) ZIZAI multifunctional railway heavy machinery",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+       "model": "Single-arm heavy-duty railway work robot",
+       "version": "Heavy-work single-arm type announced October 2026",
+       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Single-arm heavy-duty railway work robot",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development)",
+       "model": "Mass-production humanoid railway work robot",
+       "version": "Mass-production humanoid type announced October 2026",
+       "text": "JR-West; Man-Machine Synergy Effectors; Nippon Signal (joint development) Mass-production humanoid railway work robot",
        "catalogue_reference": null
       }
      ],
@@ -5627,6 +6765,28 @@
        "robot_level": null
       },
       {
+       "record_id": "rec_jrwest_railway_machinery_003",
+       "publisher": "West Japan Railway Company",
+       "title": "新たな多機能鉄道重機２機種を営業線へ導入",
+       "url": "https://www.westjr.co.jp/press/article/2026/10/16/items/261016_00_press_takinoutetsudoujuki.pdf",
+       "date": "2026-10-16",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "West Japan Railway Company (JR-West)",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_jrwest_railway_machinery_004",
+       "publisher": "West Japan Railway Company",
+       "title": "新たな多機能鉄道重機２機種を営業線へ導入",
+       "url": "https://www.westjr.co.jp/press/article/2026/10/16/items/261016_00_press_takinoutetsudoujuki.pdf",
+       "date": "2026-10-16",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "West Japan Railway Company (JR-West)",
+       "robot_level": null
+      },
+      {
        "record_id": "rec_jrwest_railway_machinery_001",
        "publisher": "JR-West Group",
        "title": "JR-West Group Integrated Report 2024, pages 47-48",
@@ -5638,12 +6798,320 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-10-16"
     },
     {
-     "id": "dep_dexterity_fedex_hagerstown",
-     "path": "/deployments/dexterity-fedex-hagerstown/",
+     "id": "dep_robros_lotte_global_logistics_2026",
+     "path": "/deployments/robros-lotte-global-logistics-2026/",
+     "records": 3,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Lotte Global Logistics",
+       "role": "customer_operator",
+       "path": "/companies/lotte-global-logistics/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-10-07",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-07",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "ROBROS",
+       "model": "IGRIS-C",
+       "version": "Not disclosed",
+       "text": "ROBROS IGRIS-C",
+       "catalogue_reference": null
+      },
+      {
+       "manufacturer": "ROBROS",
+       "model": "AI bipedal humanoid (model not named in this source)",
+       "version": "Not disclosed",
+       "text": "ROBROS AI bipedal humanoid (model not named in this source)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_robros_lotte_global_logistics_2026_003",
+       "publisher": "Byline Network",
+       "title": "롯데글로벌로지스, 휴머노이드 로봇 국책과제 선정…“완전자율 연속공정 가능성 검증”",
+       "url": "https://byline.network/?p=9004111222622495",
+       "date": "2026-10-07",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Lotte Global Logistics",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_robros_lotte_global_logistics_2026_001",
+       "publisher": "Byline Network",
+       "title": "롯데글로벌로지스, 업계 첫 ‘AI 이족보행 휴머노이드 로봇’ 물류현장 실증",
+       "url": "https://byline.network/2026/01/14_9128737/",
+       "date": "2026-01-14",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Lotte Global Logistics",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-10-07"
+    },
+    {
+     "id": "dep_sereact_zalando_ceva_greven_swiebodzin_2026",
+     "path": "/deployments/sereact-zalando-ceva-greven-swiebodzin-2026/",
+     "records": 2,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Zalando",
+       "role": "customer_operator",
+       "path": "/companies/zalando/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-10-07",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-07",
+        "key": "unc"
+       },
+       {
+        "date": "2026-10-07",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Sereact",
+       "model": "Dual-arm robotic system with Cortex (model not disclosed)",
+       "version": "Not disclosed",
+       "text": "Sereact Dual-arm robotic system with Cortex (model not disclosed)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_sereact_zalando_ceva_greven_swiebodzin_2026_001",
+       "publisher": "Sereact via GlobeNewswire (republished by Via Ritzau)",
+       "title": "Sereact, Zalando and CEVA Logistics start AI-powered, automated returns handling in Germany and Poland",
+       "url": "https://via.ritzau.dk/pressemeddelelse/15211824/sereact?publisherId=90446",
+       "date": "2026-10-07",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Zalando",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_sereact_zalando_ceva_greven_swiebodzin_2026_002",
+       "publisher": "Sereact via GlobeNewswire (republished by Via Ritzau)",
+       "title": "Sereact, Zalando and CEVA Logistics start AI-powered, automated returns handling in Germany and Poland",
+       "url": "https://via.ritzau.dk/pressemeddelelse/15211824/sereact?publisherId=90446",
+       "date": "2026-10-07",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Zalando",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-10-07"
+    },
+    {
+     "id": "dep_agibot_chimelong_spaceship_2026",
+     "path": "/deployments/agibot-chimelong-spaceship-2026/",
+     "records": 4,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Chimelong Group",
+       "role": "customer_operator",
+       "path": "/companies/chimelong/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-12-04",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-12-04",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "AgiBot",
+       "model": "Mixed robot fleet (model-specific scope not established)",
+       "version": "Not disclosed",
+       "text": "AgiBot Mixed robot fleet (model-specific scope not established)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_agibot_chimelong_003",
+       "publisher": "Securities Daily, republished by Eastmoney",
+       "title": "超300台机器人“上岗”长隆飞船乐园具身智能探索文旅场景",
+       "url": "https://finance.eastmoney.com/a/202609283884542274.html",
+       "date": "2026-09-28",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Chimelong Group",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ],
+      [
+       "vendor_reported",
+       2
+      ]
+     ],
+     "latest_customer_date": "2026-09-28"
+    },
+    {
+     "id": "dep_agibot_a2w_fulin_mianyang",
+     "path": "/deployments/agibot-a2w-fulin-mianyang/",
+     "records": 6,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "Fulin Precision (富临精工)",
+       "role": "customer_operator",
+       "path": "/companies/fulin-precision/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-09-20",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-09-20",
+        "key": "unc"
+       },
+       {
+        "date": "2026-09-20",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Agibot",
+       "model": "A2-W",
+       "version": "Expedition A2-W (wheeled)",
+       "text": "Agibot A2-W",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_agibot_fulin_004",
+       "publisher": "Xinhua Finance",
+       "title": "【高端访谈】精密制造的“二次创业” 产业化逻辑“应变于新”: 专访富临精工股份有限公司总经理王军",
+       "url": "https://www.cnfin.com/gs-lb/detail/20260920/4472295_1.html",
+       "date": "2026-09-20",
+       "status_recorded": "not_disclosed",
+       "publisher_is_organisation": false,
+       "organisation": "Fulin Precision (富临精工)",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_agibot_fulin_006",
+       "publisher": "Ifeng Tech",
+       "title": "智元机器人与富临精工千万级合作落地 远征A2-W实现规模化应用",
+       "url": "https://tech.ifeng.com/c/8lj1FeeV3To",
+       "date": "2025-08-11",
+       "status_recorded": "vendor_claimed_operational",
+       "publisher_is_organisation": false,
+       "organisation": "Fulin Precision (富临精工)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       3
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-09-20"
+    },
+    {
+     "id": "dep_dexterity_fedex_tracy",
+     "path": "/deployments/dexterity-fedex-tracy/",
      "records": 1,
      "records_customer": 1,
      "organisations": [
@@ -5654,17 +7122,75 @@
       }
      ],
      "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": "2026-07-30",
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2026-07-31",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-07-30",
-        "key": "op"
+        "date": "2026-07-31",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Dexterity",
+       "model": "Dexterity trailer loader (Mech not named for this site)",
+       "version": "Not disclosed",
+       "text": "Dexterity Dexterity trailer loader (Mech not named for this site)",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_dexterity_fedex_tracy_001",
+       "publisher": "FreightWaves",
+       "title": "FedEx moves closer to deploying robots that can load trailers",
+       "url": "https://www.freightwaves.com/news/fedex-moves-closer-to-deploying-robots-that-can-load-trailers",
+       "date": "2026-07-31",
+       "status_recorded": "unresolved",
+       "publisher_is_organisation": false,
+       "organisation": "FedEx",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [],
+     "latest_customer_date": "2026-07-31"
+    },
+    {
+     "id": "dep_dexterity_fedex_hagerstown",
+     "path": "/deployments/dexterity-fedex-hagerstown/",
+     "records": 3,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "FedEx",
+       "role": "customer_operator",
+       "path": "/companies/fedex/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Operation claimed by the vendor, unconfirmed",
+      "as_of": "2026-07-31",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-07-31",
+        "key": "unc"
        }
       ],
       "caveat": null
@@ -5694,10 +7220,104 @@
        "publisher_is_organisation": true,
        "organisation": "FedEx",
        "robot_level": null
+      },
+      {
+       "record_id": "rec_dexterity_fedex_003",
+       "publisher": "FedEx",
+       "title": "FedEx and Dexterity Expand Physical AI Deployment for Autonomous Trailer Loading at Hagerstown Hub",
+       "url": "https://newsroom.fedex.com/newsroom/global-english/fedex-and-dexterity-expand-physical-ai-deployment-for-autonomous-trailer-loading-at-hagerstown-hub",
+       "date": "2026-07-30",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "FedEx",
+       "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-07-30"
+    },
+    {
+     "id": "dep_figure_bmw_spartanburg_2025",
+     "path": "/deployments/figure-bmw-spartanburg-2025/",
+     "records": 7,
+     "records_customer": 2,
+     "organisations": [
+      {
+       "name": "BMW Group (Plant Spartanburg)",
+       "role": "customer_operator",
+       "path": "/companies/bmw-group/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-06-25",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-06-25",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Figure AI",
+       "model": "Figure 02",
+       "version": "Not disclosed",
+       "text": "Figure AI Figure 02",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_figure_bmw2025_006",
+       "publisher": "BMW Group",
+       "title": "BMW Group advances the use of Physical AI in production with Figure 03 project in Spartanburg",
+       "url": "https://newsroom.bmwgroup.com/global/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg",
+       "date": "2026-06-25",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "BMW Group (Plant Spartanburg)",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_figure_bmw2025_005",
+       "publisher": "BMW Group",
+       "title": "Humanoid robot in Leipzig",
+       "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
+       "date": "2026-02-27",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "BMW Group (Plant Spartanburg)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ],
+      [
+       "vendor_reported",
+       4
+      ]
+     ],
+     "latest_customer_date": "2026-06-25"
     },
     {
      "id": "dep_figure_catalyst_reno",
@@ -5760,7 +7380,7 @@
     {
      "id": "dep_accenture_vodafone_duisburg",
      "path": "/deployments/accenture-vodafone-duisburg/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -5812,14 +7432,82 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "partner_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-04-24"
+    },
+    {
+     "id": "dep_toyota_eley_japan_plants",
+     "path": "/deployments/toyota-eley-japan-plants/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Toyota",
+       "role": "customer_operator",
+       "path": "/companies/toyota/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2026-10-19",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-10-19",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Toyota (in-house)",
+       "model": "ELEY",
+       "version": "Not disclosed",
+       "text": "Toyota (in-house) ELEY",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_toyota_eley_trial_002",
+       "publisher": "Toyota Motor Corporation, Frontier Research Center",
+       "title": "やさしく触れることで未来を変える",
+       "url": "https://global.toyota/jp/mobility/frontier-research/44105139.html",
+       "date": "2026-03-31",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Toyota",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2026-03-31"
     },
     {
      "id": "dep_nomagic_zalando_europe_rollout",
      "path": "/deployments/nomagic-zalando-europe-rollout/",
-     "records": 2,
-     "records_customer": 2,
+     "records": 6,
+     "records_customer": 5,
      "organisations": [
       {
        "name": "Zalando",
@@ -5828,13 +7516,13 @@
       }
      ],
      "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
+      "key": "op",
+      "label": "In operation",
+      "detail": "In operation",
       "as_of": "2026-03-19",
       "dated": true,
       "order": "same_day",
-      "tie": false,
+      "tie": true,
       "latest": [
        {
         "date": "2026-03-19",
@@ -5843,9 +7531,21 @@
        {
         "date": "2026-03-19",
         "key": "ann"
+       },
+       {
+        "date": "2026-03-19",
+        "key": "op"
+       },
+       {
+        "date": "2026-03-19",
+        "key": "pilot"
+       },
+       {
+        "date": "2026-03-19",
+        "key": "op"
        }
       ],
-      "caveat": null
+      "caveat": "The latest sources disagree (2026-03-19: announced; 2026-03-19: announced; 2026-03-19: in operation; 2026-03-19: pilot or trial; 2026-03-19: in operation); the most advanced is shown. This is a reading rule, not new evidence."
      },
      "catalogue_references": [],
      "scope": null,
@@ -5883,9 +7583,47 @@
        "publisher_is_organisation": true,
        "organisation": "Zalando",
        "robot_level": null
+      },
+      {
+       "record_id": "rec_nomagic_zalando_rollout_003",
+       "publisher": "Zalando",
+       "title": "Zalando to install up to 50 AI-powered Nomagic robots in its European fulfilment centres",
+       "url": "https://corporate.zalando.com/en/node/10970",
+       "date": "2026-03-19",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Zalando",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_nomagic_zalando_rollout_004",
+       "publisher": "Zalando",
+       "title": "Zalando to install up to 50 AI-powered Nomagic robots in its European fulfilment centres",
+       "url": "https://corporate.zalando.com/en/node/10970",
+       "date": "2026-03-19",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": true,
+       "organisation": "Zalando",
+       "robot_level": null
+      },
+      {
+       "record_id": "rec_nomagic_zalando_rollout_006",
+       "publisher": "Zalando",
+       "title": "Zalando to install up to 50 AI-powered Nomagic robots in its European fulfilment centres",
+       "url": "https://corporate.zalando.com/en/node/10970",
+       "date": "2026-03-19",
+       "status_recorded": "operational",
+       "publisher_is_organisation": true,
+       "organisation": "Zalando",
+       "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-03-19"
     },
     {
@@ -6063,72 +7801,9 @@
      "latest_customer_date": "2026-03-19"
     },
     {
-     "id": "dep_figure_bmw_spartanburg_2025",
-     "path": "/deployments/figure-bmw-spartanburg-2025/",
-     "records": 5,
-     "records_customer": 1,
-     "organisations": [
-      {
-       "name": "BMW Group (Plant Spartanburg)",
-       "role": "customer_operator",
-       "path": "/companies/bmw-group/"
-      }
-     ],
-     "status": {
-      "key": "pilot",
-      "label": "Pilot or trial",
-      "detail": "Pilot",
-      "as_of": "2026-02-27",
-      "dated": true,
-      "order": "clear",
-      "tie": false,
-      "latest": [
-       {
-        "date": "2026-02-27",
-        "key": "pilot"
-       }
-      ],
-      "caveat": null
-     },
-     "catalogue_references": [],
-     "scope": null,
-     "recorded_robots": [
-      {
-       "manufacturer": "Figure AI",
-       "model": "Figure 02",
-       "version": "Not disclosed",
-       "text": "Figure AI Figure 02",
-       "catalogue_reference": null
-      }
-     ],
-     "unresolved_reasons": [
-      "model_not_in_catalogue"
-     ],
-     "customer_sources": [
-      {
-       "record_id": "rec_figure_bmw2025_005",
-       "publisher": "BMW Group",
-       "title": "Humanoid robot in Leipzig",
-       "url": "https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html",
-       "date": "2026-02-27",
-       "status_recorded": "pilot",
-       "publisher_is_organisation": false,
-       "organisation": "BMW Group (Plant Spartanburg)",
-       "robot_level": null
-      }
-     ],
-     "other_classifications": [
-      [
-       "vendor_reported",
-       4
-      ]
-     ],
-     "latest_customer_date": "2026-02-27"
-    },
-    {
      "id": "dep_persona_posco_steelworks",
      "path": "/deployments/persona-posco-steelworks/",
-     "records": 1,
+     "records": 3,
      "records_customer": 1,
      "organisations": [
       {
@@ -6138,17 +7813,17 @@
       }
      ],
      "status": {
-      "key": "ann",
-      "label": "Announced",
-      "detail": "Announced (planned or agreed)",
-      "as_of": "2026-02-05",
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-09-23",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2026-02-05",
-        "key": "ann"
+        "date": "2026-09-23",
+        "key": "pilot"
        }
       ],
       "caveat": null
@@ -6180,13 +7855,18 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       2
+      ]
+     ],
      "latest_customer_date": "2026-02-05"
     },
     {
      "id": "dep_persona_sse_steel_louisiana",
      "path": "/deployments/persona-sse-steel-louisiana/",
-     "records": 1,
+     "records": 2,
      "records_customer": 1,
      "organisations": [
       {
@@ -6238,13 +7918,211 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
      "latest_customer_date": "2026-01-22"
+    },
+    {
+     "id": "dep_bedrock_sundt_southwest_manufacturing_2025",
+     "path": "/deployments/bedrock-sundt-southwest-manufacturing-2025/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Sundt Construction",
+       "role": "customer_operator",
+       "path": "/companies/sundt/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Testing or demonstration",
+      "as_of": "2025-11-18",
+      "dated": true,
+      "order": "same_day",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2025-11-18",
+        "key": "pilot"
+       },
+       {
+        "date": "2025-11-18",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "Bedrock Robotics",
+       "model": "Bedrock Operator-equipped excavator",
+       "version": "Not disclosed",
+       "text": "Bedrock Robotics Bedrock Operator-equipped excavator",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "maker_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_bedrock_sundt_southwest_manufacturing_2025_002",
+       "publisher": "Engineering News-Record",
+       "title": "Bedrock Robotics Excavators Remove 65,000 Cubic Yards of Dirt on Southwest Project",
+       "url": "https://www.enr.com/articles/61982-bedrock-robotics-excavators-remove-65-000-cubic-yards-of-dirt-on-southwest-project",
+       "date": "2025-11-18",
+       "status_recorded": "testing",
+       "publisher_is_organisation": false,
+       "organisation": "Sundt Construction",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2025-11-18"
+    },
+    {
+     "id": "dep_xhumanoid_bayer_pharma",
+     "path": "/deployments/xhumanoid-bayer-pharma/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Bayer",
+       "role": "customer_operator",
+       "path": "/companies/bayer/"
+      }
+     ],
+     "status": {
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-01-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-09",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "X-Humanoid",
+       "model": null,
+       "version": "Not disclosed",
+       "text": "X-Humanoid",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_disclosed"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_xhumanoid_bayer_002",
+       "publisher": "Bayer China",
+       "title": "Bayer and X-Humanoid to explore humanoid robots in pharmaceutical production (Chinese)",
+       "url": "https://www.bayer.com.cn/en/bayer-and-x-humanoid-to-advance-humanoid-robots-and-embodied-intelligence-technologies-in",
+       "date": "2025-11-06",
+       "status_recorded": "planned",
+       "publisher_is_organisation": false,
+       "organisation": "Bayer Healthcare Company Ltd. (拜耳医药保健有限公司)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2025-11-06"
+    },
+    {
+     "id": "dep_xhumanoid_lining_shoe_testing",
+     "path": "/deployments/xhumanoid-lining-shoe-testing/",
+     "records": 2,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Li-Ning (Sports Science Laboratory)",
+       "role": "customer_operator",
+       "path": "/companies/lining/"
+      }
+     ],
+     "status": {
+      "key": "pilot",
+      "label": "Pilot or trial",
+      "detail": "Pilot",
+      "as_of": "2026-01-09",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2026-01-09",
+        "key": "pilot"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "X-Humanoid",
+       "model": "Tien Kung",
+       "version": "Not disclosed",
+       "text": "X-Humanoid Tien Kung",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_xhumanoid_lining_002",
+       "publisher": "China Daily",
+       "title": "Sportswear firms, robot makers team up for growth",
+       "url": "https://www.chinadaily.com.cn/a/202509/17/WS68ca0c56a3108622abca1278.html",
+       "date": "2025-09-17",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Li-Ning (Sports Science Laboratory)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2025-09-17"
     },
     {
      "id": "dep_persona_hdhyundai_shipyards",
      "path": "/deployments/persona-hdhyundai-shipyards/",
-     "records": 2,
+     "records": 4,
      "records_customer": 1,
      "organisations": [
       {
@@ -6257,13 +8135,13 @@
       "key": "ann",
       "label": "Announced",
       "detail": "Announced (planned or agreed)",
-      "as_of": "2025-05-14",
+      "as_of": "2026-09-23",
       "dated": true,
       "order": "clear",
       "tie": false,
       "latest": [
        {
-        "date": "2025-05-14",
+        "date": "2026-09-23",
         "key": "ann"
        }
       ],
@@ -6297,6 +8175,10 @@
       }
      ],
      "other_classifications": [
+      [
+       "media_reported",
+       2
+      ],
       [
        "vendor_reported",
        1
@@ -6436,6 +8318,73 @@
      "latest_customer_date": "2024-08-07"
     },
     {
+     "id": "dep_1x_eve_everon_security",
+     "path": "/deployments/1x-eve-everon-security/",
+     "records": 3,
+     "records_customer": 1,
+     "organisations": [
+      {
+       "name": "Everon (formerly ADT Commercial)",
+       "role": "customer_operator",
+       "path": "/companies/everon/"
+      }
+     ],
+     "status": {
+      "key": "unc",
+      "label": "Unconfirmed",
+      "detail": "Unresolved",
+      "as_of": "2024-01-11",
+      "dated": true,
+      "order": "clear",
+      "tie": false,
+      "latest": [
+       {
+        "date": "2024-01-11",
+        "key": "unc"
+       }
+      ],
+      "caveat": null
+     },
+     "catalogue_references": [],
+     "scope": null,
+     "recorded_robots": [
+      {
+       "manufacturer": "1X",
+       "model": "EVE",
+       "version": "Not disclosed",
+       "text": "1X EVE",
+       "catalogue_reference": null
+      }
+     ],
+     "unresolved_reasons": [
+      "model_not_in_catalogue"
+     ],
+     "customer_sources": [
+      {
+       "record_id": "rec_1x_everon_002",
+       "publisher": "ADT",
+       "title": "ADT Commercial unveils EvoGuard intelligent autonomous security solutions brand at CES 2023",
+       "url": "https://news.adt.com/ces/adt-commercial-unveils-evoguard-intelligent-autonomous-security-solutions-brand-at-ces-2023",
+       "date": "2023-01-05",
+       "status_recorded": "pilot",
+       "publisher_is_organisation": false,
+       "organisation": "Everon (formerly ADT Commercial)",
+       "robot_level": null
+      }
+     ],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ],
+      [
+       "vendor_reported",
+       1
+      ]
+     ],
+     "latest_customer_date": "2023-01-05"
+    },
+    {
      "id": "dep_humanoid_schaeffler_erlangen_poc_2025",
      "path": "/deployments/humanoid-schaeffler-erlangen-poc-2025/",
      "records": 2,
@@ -6501,7 +8450,7 @@
     {
      "id": "dep_schaeffler_multi_oem_factories",
      "path": "/deployments/schaeffler-multi-oem-factories/",
-     "records": 2,
+     "records": 3,
      "records_customer": 2,
      "organisations": [
       {
@@ -6511,15 +8460,20 @@
       }
      ],
      "status": {
-      "key": "op",
-      "label": "In operation",
-      "detail": "In operation",
-      "as_of": null,
-      "dated": false,
-      "order": "undated",
+      "key": "ann",
+      "label": "Announced",
+      "detail": "Announced (planned or agreed)",
+      "as_of": "2026-07-28",
+      "dated": true,
+      "order": "clear",
       "tie": false,
-      "latest": [],
-      "caveat": "Every source of this case is undated: its status is the most advanced one recorded, not a current status by date."
+      "latest": [
+       {
+        "date": "2026-07-28",
+        "key": "ann"
+       }
+      ],
+      "caveat": null
      },
      "catalogue_references": [],
      "scope": null,
@@ -6559,13 +8513,18 @@
        "robot_level": null
       }
      ],
-     "other_classifications": [],
+     "other_classifications": [
+      [
+       "media_reported",
+       1
+      ]
+     ],
      "latest_customer_date": null
     }
    ],
-   "short": "35 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 20 to an exact model and 15 to a model line only. Their current status as recorded: 5 in operation, 20 pilot or trial, 8 announced, 2 unconfirmed. Another 26 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
+   "short": "41 deployment cases have at least one public record classified as “reported by the customer or operator” that resolves to a robot in the Humanoids catalogue: 26 to an exact model and 15 to a model line only. Their current status as recorded: 4 in operation, 23 pilot or trial, 9 announced, 5 unconfirmed. Another 40 cases carry that classification but their robot does not resolve to a catalogue humanoid; they include quadrupeds and other automation and are listed separately, not counted. This is not an exhaustive list of commercial humanoid deployments, and a customer report of a pilot does not establish payment, autonomy, throughput or reliability.",
    "filters": [
-    "Universe: all 328 public Deployments records in 181 cases (one case per deployment id). 86 records in 61 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
+    "Universe: all 593 public Deployments records in 195 cases (one case per deployment id). 138 records in 81 cases carry the classification “customer_confirmed”, shown as “Reported by the customer or operator”. That unfiltered universe includes quadrupeds, conventional systems and unresolved robots and is not a humanoid total.",
     "Humanoid filter: a case is counted when at least one of its customer-classified records resolves, through the public relations graph, to a robot listed in the Humanoids catalogue (records the catalogue flags as an unnamed or uncertain model excluded). Each robot is shown as its source records it (manufacturer, model and version); the catalogue page is linked as a reference: an exact model page when the record names that model, otherwise a model-line page that may describe another generation.",
     "Case status: read with the same rule as Deployments, from the most recent dated source of the case. When the latest sources disagree, or their dates overlap so their order is not known, the same caveat is shown.",
     "Classification as recorded: the label comes from the catalogue and is not an audit. The source publisher is shown as recorded; it is the named organisation itself only when the names match exactly, otherwise another party (media, maker or partner) that reports or quotes it.",
@@ -6574,7 +8533,7 @@
    "dates": {
     "sources": {
      "from": "2023",
-     "to": "2026-12-08"
+     "to": "2026-12-14"
     }
    },
    "url": "https://whyhumanoid.com/answers/humanoid-deployments-with-customer-reported-evidence/",
