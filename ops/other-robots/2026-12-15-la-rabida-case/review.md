@@ -49,14 +49,13 @@ Claude opened all four public pages on 15 December 2026.
 | Case against the current Other Robots validator, in memory, as if published | Pass: no problems; the other 25 published cases unchanged |
 | Same case as `internal`, in memory | Kept out: 25 published cases and the same content hash |
 | Headers, existing keys and row 29 empty | From Codex's read-only native check, based on the workbook as modified at 16:22:54 UTC on 15 December |
-| Preflight against a native export | Pending, Codex |
+| Codex's read-only preflight against bounded native values of Other Robot Cases | Pass: 19 cells to write, 0 already written, 0 conflicts. It does not compare the whole workbook, and it is neither a write nor a readback |
 | Native write, both readbacks, comparison of earlier cases, visual check | Not done |
 | Fresh six-tab export | Not done; the in-memory check used the published snapshot |
 
 ## To finish
 
-1. Codex runs the read-only preflight with the private payload.
-2. Claude gets an approved native write channel, or Javier decides again who writes.
-3. Refresh headers, duplicates and vacancy; write row 29 and the hold note; read back all 19 cells in two ways; confirm that earlier cases are unchanged.
+1. Claude gets an approved native write channel, or Javier decides again who writes.
+2. Refresh headers, duplicates and vacancy; write row 29 and the hold note; read back all 19 cells in two ways; confirm that earlier cases are unchanged.
 
 This change touches no public data, page, API, MCP, D1 or production setting. Publication needs a separate decision by Javier.

@@ -7865,7 +7865,16 @@
         "reason": "Claude's session has no native Google Sheets write tool: its Drive connector is read-only on this workbook (canEdit false), and no paid or retired service or new connector is approved.",
         "needs": "An approved native Sheets write channel for Claude, or a new decision by Javier on who writes."
       },
-      "release_hold": "REVIEW STATUS internal. D1 import and publication deferred by Javier."
+      "release_hold": "REVIEW STATUS internal. D1 import and publication deferred by Javier.",
+      "preflight": {
+        "by": "Codex, read-only",
+        "scope": "Bounded native values of Other Robot Cases; no whole-workbook comparison",
+        "cells": 19,
+        "pending": 19,
+        "applied": 0,
+        "conflicts": 0,
+        "native_writes": 0
+      }
     }
   ]
 }
