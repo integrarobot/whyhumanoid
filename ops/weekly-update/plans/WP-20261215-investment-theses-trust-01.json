@@ -1,0 +1,4984 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-investment-theses-trust-01",
+  "created_at": "2026-12-15T15:07:00Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T12:57:45.385Z"
+  },
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 182,
+    "sha256": "1f21428b1ddff6e6555e133a7f1c856063e1f41dc53f531cc2141abcdbbf4ca1"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2023-04-20:investment-theses-2-tesla",
+      "url": "https://research.ark-invest.com/hubfs/1_Nikko_JPN_Content/ARK%E2%80%99s%20Expected%20Value%20For%20Tesla%20In%202027%20$2%2c000%20Per%20Share_JP.pdf",
+      "title": "ARK's Expected Value For Tesla In 2027: $2,000 Per Share (Japanese edition hosted by ARK)",
+      "published": "2023-04-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-06-12:investment-theses-3-tesla",
+      "url": "https://teslanorth.com/2024/06/12/arks-2029-expected-value-for-tesla-2600-per-share",
+      "title": "ARK's 2029 Expected Value for Tesla: $2,600 per Share",
+      "published": "2024-06-12",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-20:investment-theses-4-tesla",
+      "url": "https://teslanorth.com/2026/10/20/ark-tesla-2031-model/",
+      "title": "ARK's New Tesla Model Puts the Stock at $4,400 by 2031",
+      "published": "2026-10-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-5-tesla",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-partners-fund-q1-2024",
+      "title": "Baron Partners Fund | Q1 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-6-tesla",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "title": "Baron Technology ETF | Q1 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-7-tesla",
+      "url": "https://www.edgewood.com/documents/Q22026__Edgewood_Update_Book_MRCv2.pdf",
+      "title": "Quarterly Book: 2nd Quarter 2026 Update",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-01-07:investment-theses-8-tesla",
+      "url": "https://www.im.natixis.com/en-sg/insights/equities/2026/why-aziz-backs-amazon-oracle-and-tesla",
+      "title": "Why Aziz backs Amazon, Oracle and Tesla | Natixis Investment Managers",
+      "published": "2026-01-07",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-10-08:investment-theses-9-intuitive-surgical",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q3-reflections-flying-under-the-radar-10050457/",
+      "title": "LTGG Reflections: Flying under the radar",
+      "published": "2024-10-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-10-intuitive-surgical",
+      "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-12-nvidia",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2023.pdf",
+      "title": "JPMorgan American Investment Trust: Annual Report 2023",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-13-nvidia",
+      "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-14-schaeffler",
+      "url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-focus-a/2017/20170131_skagen-focus-january.pdf",
+      "title": "SKAGEN Focus Status Report January 2017",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-09-08:investment-theses-17-yaskawa-electric",
+      "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+      "title": "Japan Trust: Japan through a new lens",
+      "published": "2026-09-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-08:investment-theses-18-harmonic-drive-systems",
+      "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+      "title": "Japan Trust: Japan through a new lens",
+      "published": "2026-09-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-19-harmonic-drive-systems",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/2017%20half%20year%20report.pdf",
+      "title": "JPMorgan Japan Smaller Companies Trust: Half Year Report September 2017",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2015-01-06:investment-theses-20-nabtesco",
+      "url": "https://silvercross-im.com/uploads/downloads/SilverBullet/SilverBullet_nr.3_-_Kicking_the_Tires.pdf",
+      "title": "The SilverBullet: Kicking the Tires, Nabtesco",
+      "published": "2015-01-06",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-22-hyundai-motor",
+      "url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-global-a/2017/20170131_skagen-global-january.pdf",
+      "title": "SKAGEN Global Status Report January 2017",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2024-04-18:investment-theses-23-symbotic",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q1-ltgg-reflections-a-robotic-reality-10046681/",
+      "title": "LTGG Reflections: A robotic reality",
+      "published": "2024-04-18",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-24-autostore",
+      "url": "https://media.bailliegifford.com/mws/qiohsnxk/639040074020316721baillie20gifford20european20fund20report20q425.pdf",
+      "title": "Baillie Gifford European Fund: 31 December 2025",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-07-10:investment-theses-25-autostore",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+      "title": "International Growth quarterly insights",
+      "published": "2025-07-10",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-26-estun-automation",
+      "url": "https://media.bailliegifford.com/mws/5nkllrht/639119345048271215worldwide20china20fund20quarterly20report20-20march202026.pdf",
+      "title": "Baillie Gifford Worldwide China Fund: 31 March 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-28-zhejiang-shuanghuan-driveline",
+      "url": "https://www.troweprice.com/content/dam/gdx/images/campaigns/uk-investment-conference/China-Evolution-Equity-Presentation.pdf",
+      "title": "China Evolution Equity Fund: Going beyond the obvious",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-29-zhejiang-shuanghuan-driveline",
+      "url": "https://www.aberdeeninvestments.com/docs?documentId=AA-041124-185376-11",
+      "title": "abrdn Asia Focus: Annual Report 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-30-hexagon",
+      "url": "https://oakmark.com/wp-content/uploads/sites/3/2025/09/Oakmark-International-Fund-Commentary-09-30-2025.pdf",
+      "title": "Oakmark International Fund: Third Quarter 2025",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-31-hexagon",
+      "url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+      "title": "The Rise of Metrology: From World Cup to Factory",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-32-texas-instruments",
+      "url": "https://media.bailliegifford.com/mws/jfnj1nxt/20250702092355_texas-instruments-jun-25.pdf",
+      "title": "Texas Instruments Group: Sustainable Growth Hypothesis",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-33-shenzhen-inovance-technology",
+      "url": "https://www.arielinvestments.com/wp-content/uploads/2026/07/2Q26-Ariel-International-Fund-Quarterly-Commentary-1.pdf",
+      "title": "Ariel International Fund: Quarter Ended June 30, 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2022-10-13:investment-theses-34-analog-devices",
+      "url": "https://www.alliancebernstein.com/content/dam/alliancebernstein/emea/emea-campaigns/banca-generali/ab_low_volatility_equity_portfolio_banca_generali_sammy_suzuki.pdf",
+      "title": "AB Low Volatility Equity Portfolio: 13 October 2022",
+      "published": "2022-10-13",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-35-novanta",
+      "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-36-novanta",
+      "url": "https://punchinvest.com/institutions/wp-content/uploads/sites/4/2021/10/Q3-2021-Small-Cap-commentary_FINAL.pdf",
+      "title": "Punch Small Cap Commentary: Third Quarter 2021",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-37-keyence",
+      "url": "https://media.bailliegifford.com/mws/kazpfqho/639040789222390210baillie20gifford20japanese20income20growth20fund20q4202025.pdf",
+      "title": "Baillie Gifford Japanese Income Growth Fund: 31 December 2025",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-38-keyence",
+      "url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+      "title": "The Rise of Metrology: From World Cup to Factory",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-39-keyence",
+      "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-41-zhejiang-sanhua-intelligent-controls",
+      "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-43-aptiv",
+      "url": "https://www.tweedyfunds.com/article/fund-commentary-q3-2026/",
+      "title": "Fund Commentary Q3 2026 - US Funds",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-44-rbc-bearings",
+      "url": "https://media.bailliegifford.com/mws/qckfax3e/639117690401045563worldwide20us20equity20growth20fund20quarterly20report20-20march202026.pdf",
+      "title": "Baillie Gifford Worldwide US Equity Growth Fund: 31 March 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2024-11-30:investment-theses-45-horizon-robotics",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q4-ltgg-reflection-nov-2024-10051759/?printversion=true",
+      "title": "LTGG Reflections: Private eyes",
+      "published": "2024-11-30",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-46-amphenol",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-durable-advantage-fund-q2-2025",
+      "title": "Baron Durable Advantage Fund | Q2 2025",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-47-amphenol",
+      "url": "https://www.edgewood.com/documents/Q42025_Edgewood_Update_Book_MRC_vF.pdf",
+      "title": "Edgewood: 4th Quarter 2025 Update",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-08:investment-theses-48-monolithic-power-systems",
+      "url": "https://www.brownadvisory.com/us/insights/energy-expansion-and-economics-constraint-how-rising-demand-infrastructure-limits-and",
+      "title": "Energy Expansion and the Economics of Constraint",
+      "published": "2026-10-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-50-nidec",
+      "url": "https://media.bailliegifford.com/mws/vdwfsswo/baillie-gifford-webinar-international-all-cap-inflection-points-feb-2024.pdf",
+      "title": "Baillie Gifford International All Cap: February 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-52-hyundai-mobis",
+      "url": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+      "title": "SKAGEN Focus: Third Quarter 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-53-renishaw",
+      "url": "https://www.lazardassetmanagement.com/docs/57279/LazardPanEuropeanEquityFundCommentary_201909_en.pdf",
+      "title": "Lazard Pan European Equity Fund: Third Quarter 2019",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-07-06:investment-theses-54-abb",
+      "url": "https://am.jpmorgan.com/gb/en/asset-management/per/insights/portfolio-insights/investment-trust-insights/uk/european-equities-macro-catalysts-and-compelling-valuations/",
+      "title": "European equities: Macro catalysts and compelling valuations",
+      "published": "2026-07-06",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-55-daifuku",
+      "url": "https://www.arielinvestments.com/wp-content/uploads/2026/04/1Q26-Ariel-Global-Fund-Quarterly-Commentary.pdf",
+      "title": "Ariel Global Fund: Quarter Ended March 31, 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-57-alphabet",
+      "url": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+      "title": "Brown Advisory U.S. Sustainable Growth Fund: September 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-58-alphabet",
+      "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-59-deere-co",
+      "url": "https://media.bailliegifford.com/mws/jmrfspms/baillie-gifford-investing-in-a-sustainability-revolution-april-2023.pdf",
+      "title": "Investing in a sustainability revolution, April 2023",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-61-pony-ai",
+      "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-62-pony-ai",
+      "url": "https://www.platinum.com.au/the-journal/asia-tech-the-future-is-taking-passengers/",
+      "title": "Asia Tech: The Future Is Taking Passengers | Platinum",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2023-12-31:investment-theses-63-illumina",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2023-q4-reflections-illumina-10043520/",
+      "title": "LTGG Reflections: Illumina",
+      "published": "2023-12-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-64-samsara",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "title": "Baron Technology ETF | Q1 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-65-cadence-design-systems",
+      "url": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+      "title": "Brown Advisory U.S. Sustainable Growth Fund: September 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-66-jenoptik",
+      "url": "https://oakmark.com/wp-content/uploads/sites/3/documents/Oakmark-International-Small-Cap-Fund-Commentary-06-30-2025_v3F.pdf",
+      "title": "Oakmark International Small Cap Fund: Second Quarter 2025",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2024-06-12:investment-theses-69-global-unichip",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q2-why-smaller-companies-matter-to-us-10047613/?printversion=true",
+      "title": "Unlocking the potential of small cap investments",
+      "published": "2024-06-12",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-70-kalmar-corporation",
+      "url": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+      "title": "SKAGEN Focus: Third Quarter 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-20:investment-theses-72-schneider-electric-se",
+      "url": "https://www.nordea.lu/en/professional/insights/when-the-tap-runs-dry-the-long-term-investment-case-for-energy-efficiency/",
+      "title": "When the tap runs dry: the long-term investment case for Energy Efficiency",
+      "published": "2026-10-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-74-coherent",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-smid-cap-etf-q2-2026",
+      "title": "Baron SMID Cap ETF | Q2 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-75-coherent",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "title": "Baron Technology ETF | Q1 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-04-20:investment-theses-76-softbank-group",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q1-intl-future-focus-sonrise-again-10061945/",
+      "title": "Sonrise again",
+      "published": "2026-04-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-31:investment-theses-81-advantest",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+      "title": "Advantest: the rising value of avoiding failure",
+      "published": "2026-08-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-08-01:investment-theses-82-constellation-software",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q3-nibblers-and-gobblers-10056803/",
+      "title": "Nibblers and gobblers: the art of acquisitive growth",
+      "published": "2025-08-01",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-16:investment-theses-83-constellation-software",
+      "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q4-core-growth-dark-horses-in-the-ai-race-10066741/",
+      "title": "Core growth: dark horses in the AI race",
+      "published": "2026-11-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-84-astera-labs",
+      "url": "https://media.bailliegifford.com/mws/3dana1ec/20261020154930-baillie-gifford-global-alpha-equities-fund-investor-report-q3-2026.pdf",
+      "title": "Baillie Gifford Global Alpha Equities Fund: Third Quarter 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-08-31:investment-theses-85-lasertec",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+      "title": "Advantest: the rising value of avoiding failure",
+      "published": "2026-08-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-07-10:investment-theses-89-elastic",
+      "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+      "title": "International Growth quarterly insights",
+      "published": "2025-07-10",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2020-10-13:investment-theses-90-konecranes",
+      "url": "https://www.skagenfondene.no/en/topic/investment-philosophy/skagen-focus-continues-strong-performance-in-third-quarter/",
+      "title": "SKAGEN Focus continues strong performance in third quarter",
+      "published": "2020-10-13",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-94-allegro-microsystems",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+      "title": "Baron Discovery Fund | Q2 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-08-05:investment-theses-96-obic-business-consultants",
+      "url": "https://www.royceinvest.com/insights/commentary/semiannual/royce-international-premier-fund",
+      "title": "Royce International Premier Fund Manager Commentary",
+      "published": "2026-08-05",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:investment-theses-98-indie-semiconductor-inc",
+      "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+      "title": "Baron Discovery Fund | Q2 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:investment-theses-99-indie-semiconductor-inc",
+      "url": "https://www.baroncapitalgroup.com/article/strategy-letter-baron-global-advantage-strategy-q1-2024",
+      "title": "Baron Global Advantage Strategy | Q1 2024",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "investment-theses-2-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2023-04-20:investment-theses-2-tesla",
+      "title": "ARK's Expected Value For Tesla In 2027: $2,000 Per Share (Japanese edition hosted by ARK)",
+      "link": "https://research.ark-invest.com/hubfs/1_Nikko_JPN_Content/ARK%E2%80%99s%20Expected%20Value%20For%20Tesla%20In%202027%20$2%2c000%20Per%20Share_JP.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "investment-theses-3-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-06-12:investment-theses-3-tesla",
+      "title": "ARK's 2029 Expected Value for Tesla: $2,600 per Share",
+      "link": "https://teslanorth.com/2024/06/12/arks-2029-expected-value-for-tesla-2600-per-share",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "investment-theses-4-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-20:investment-theses-4-tesla",
+      "title": "ARK's New Tesla Model Puts the Stock at $4,400 by 2031",
+      "link": "https://teslanorth.com/2026/10/20/ark-tesla-2031-model/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "investment-theses-5-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-5-tesla",
+      "title": "Baron Partners Fund | Q1 2024",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-partners-fund-q1-2024",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "investment-theses-6-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-6-tesla",
+      "title": "Baron Technology ETF | Q1 2026",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "investment-theses-7-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-7-tesla",
+      "title": "Quarterly Book: 2nd Quarter 2026 Update",
+      "link": "https://www.edgewood.com/documents/Q22026__Edgewood_Update_Book_MRCv2.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "investment-theses-8-tesla",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-01-07:investment-theses-8-tesla",
+      "title": "Why Aziz backs Amazon, Oracle and Tesla | Natixis Investment Managers",
+      "link": "https://www.im.natixis.com/en-sg/insights/equities/2026/why-aziz-backs-amazon-oracle-and-tesla",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "investment-theses-9-intuitive-surgical",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-10-08:investment-theses-9-intuitive-surgical",
+      "title": "LTGG Reflections: Flying under the radar",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q3-reflections-flying-under-the-radar-10050457/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "investment-theses-10-intuitive-surgical",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-10-intuitive-surgical",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "link": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "investment-theses-12-nvidia",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-12-nvidia",
+      "title": "JPMorgan American Investment Trust: Annual Report 2023",
+      "link": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2023.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "investment-theses-13-nvidia",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-13-nvidia",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "link": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "investment-theses-14-schaeffler",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-14-schaeffler",
+      "title": "SKAGEN Focus Status Report January 2017",
+      "link": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-focus-a/2017/20170131_skagen-focus-january.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "investment-theses-17-yaskawa-electric",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-08:investment-theses-17-yaskawa-electric",
+      "title": "Japan Trust: Japan through a new lens",
+      "link": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "investment-theses-18-harmonic-drive-systems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-08:investment-theses-18-harmonic-drive-systems",
+      "title": "Japan Trust: Japan through a new lens",
+      "link": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "investment-theses-19-harmonic-drive-systems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-19-harmonic-drive-systems",
+      "title": "JPMorgan Japan Smaller Companies Trust: Half Year Report September 2017",
+      "link": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/2017%20half%20year%20report.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "investment-theses-20-nabtesco",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2015-01-06:investment-theses-20-nabtesco",
+      "title": "The SilverBullet: Kicking the Tires, Nabtesco",
+      "link": "https://silvercross-im.com/uploads/downloads/SilverBullet/SilverBullet_nr.3_-_Kicking_the_Tires.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "investment-theses-22-hyundai-motor",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-22-hyundai-motor",
+      "title": "SKAGEN Global Status Report January 2017",
+      "link": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-global-a/2017/20170131_skagen-global-january.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "investment-theses-23-symbotic",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-04-18:investment-theses-23-symbotic",
+      "title": "LTGG Reflections: A robotic reality",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q1-ltgg-reflections-a-robotic-reality-10046681/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "investment-theses-24-autostore",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-24-autostore",
+      "title": "Baillie Gifford European Fund: 31 December 2025",
+      "link": "https://media.bailliegifford.com/mws/qiohsnxk/639040074020316721baillie20gifford20european20fund20report20q425.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "investment-theses-25-autostore",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-07-10:investment-theses-25-autostore",
+      "title": "International Growth quarterly insights",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "investment-theses-26-estun-automation",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-26-estun-automation",
+      "title": "Baillie Gifford Worldwide China Fund: 31 March 2026",
+      "link": "https://media.bailliegifford.com/mws/5nkllrht/639119345048271215worldwide20china20fund20quarterly20report20-20march202026.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "investment-theses-28-zhejiang-shuanghuan-driveline",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-28-zhejiang-shuanghuan-driveline",
+      "title": "China Evolution Equity Fund: Going beyond the obvious",
+      "link": "https://www.troweprice.com/content/dam/gdx/images/campaigns/uk-investment-conference/China-Evolution-Equity-Presentation.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "investment-theses-29-zhejiang-shuanghuan-driveline",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-29-zhejiang-shuanghuan-driveline",
+      "title": "abrdn Asia Focus: Annual Report 2024",
+      "link": "https://www.aberdeeninvestments.com/docs?documentId=AA-041124-185376-11",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "investment-theses-30-hexagon",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-30-hexagon",
+      "title": "Oakmark International Fund: Third Quarter 2025",
+      "link": "https://oakmark.com/wp-content/uploads/sites/3/2025/09/Oakmark-International-Fund-Commentary-09-30-2025.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "investment-theses-31-hexagon",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-31-hexagon",
+      "title": "The Rise of Metrology: From World Cup to Factory",
+      "link": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "investment-theses-32-texas-instruments",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-32-texas-instruments",
+      "title": "Texas Instruments Group: Sustainable Growth Hypothesis",
+      "link": "https://media.bailliegifford.com/mws/jfnj1nxt/20250702092355_texas-instruments-jun-25.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-026"
+      ]
+    },
+    {
+      "item_id": "investment-theses-33-shenzhen-inovance-technology",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-33-shenzhen-inovance-technology",
+      "title": "Ariel International Fund: Quarter Ended June 30, 2026",
+      "link": "https://www.arielinvestments.com/wp-content/uploads/2026/07/2Q26-Ariel-International-Fund-Quarterly-Commentary-1.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-027"
+      ]
+    },
+    {
+      "item_id": "investment-theses-34-analog-devices",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2022-10-13:investment-theses-34-analog-devices",
+      "title": "AB Low Volatility Equity Portfolio: 13 October 2022",
+      "link": "https://www.alliancebernstein.com/content/dam/alliancebernstein/emea/emea-campaigns/banca-generali/ab_low_volatility_equity_portfolio_banca_generali_sammy_suzuki.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-028"
+      ]
+    },
+    {
+      "item_id": "investment-theses-35-novanta",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-35-novanta",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "link": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-029"
+      ]
+    },
+    {
+      "item_id": "investment-theses-36-novanta",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-36-novanta",
+      "title": "Punch Small Cap Commentary: Third Quarter 2021",
+      "link": "https://punchinvest.com/institutions/wp-content/uploads/sites/4/2021/10/Q3-2021-Small-Cap-commentary_FINAL.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-030"
+      ]
+    },
+    {
+      "item_id": "investment-theses-37-keyence",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-37-keyence",
+      "title": "Baillie Gifford Japanese Income Growth Fund: 31 December 2025",
+      "link": "https://media.bailliegifford.com/mws/kazpfqho/639040789222390210baillie20gifford20japanese20income20growth20fund20q4202025.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-031"
+      ]
+    },
+    {
+      "item_id": "investment-theses-38-keyence",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-38-keyence",
+      "title": "The Rise of Metrology: From World Cup to Factory",
+      "link": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-032"
+      ]
+    },
+    {
+      "item_id": "investment-theses-39-keyence",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-39-keyence",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "link": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-033"
+      ]
+    },
+    {
+      "item_id": "investment-theses-41-zhejiang-sanhua-intelligent-controls",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-41-zhejiang-sanhua-intelligent-controls",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "link": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-034"
+      ]
+    },
+    {
+      "item_id": "investment-theses-43-aptiv",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-43-aptiv",
+      "title": "Fund Commentary Q3 2026 - US Funds",
+      "link": "https://www.tweedyfunds.com/article/fund-commentary-q3-2026/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-035"
+      ]
+    },
+    {
+      "item_id": "investment-theses-44-rbc-bearings",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-44-rbc-bearings",
+      "title": "Baillie Gifford Worldwide US Equity Growth Fund: 31 March 2026",
+      "link": "https://media.bailliegifford.com/mws/qckfax3e/639117690401045563worldwide20us20equity20growth20fund20quarterly20report20-20march202026.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-036"
+      ]
+    },
+    {
+      "item_id": "investment-theses-45-horizon-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-11-30:investment-theses-45-horizon-robotics",
+      "title": "LTGG Reflections: Private eyes",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q4-ltgg-reflection-nov-2024-10051759/?printversion=true",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-037"
+      ]
+    },
+    {
+      "item_id": "investment-theses-46-amphenol",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-46-amphenol",
+      "title": "Baron Durable Advantage Fund | Q2 2025",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-durable-advantage-fund-q2-2025",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-038"
+      ]
+    },
+    {
+      "item_id": "investment-theses-47-amphenol",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-47-amphenol",
+      "title": "Edgewood: 4th Quarter 2025 Update",
+      "link": "https://www.edgewood.com/documents/Q42025_Edgewood_Update_Book_MRC_vF.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-039"
+      ]
+    },
+    {
+      "item_id": "investment-theses-48-monolithic-power-systems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-08:investment-theses-48-monolithic-power-systems",
+      "title": "Energy Expansion and the Economics of Constraint",
+      "link": "https://www.brownadvisory.com/us/insights/energy-expansion-and-economics-constraint-how-rising-demand-infrastructure-limits-and",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-040"
+      ]
+    },
+    {
+      "item_id": "investment-theses-50-nidec",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-50-nidec",
+      "title": "Baillie Gifford International All Cap: February 2024",
+      "link": "https://media.bailliegifford.com/mws/vdwfsswo/baillie-gifford-webinar-international-all-cap-inflection-points-feb-2024.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-041"
+      ]
+    },
+    {
+      "item_id": "investment-theses-52-hyundai-mobis",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-52-hyundai-mobis",
+      "title": "SKAGEN Focus: Third Quarter 2024",
+      "link": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-042"
+      ]
+    },
+    {
+      "item_id": "investment-theses-53-renishaw",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-53-renishaw",
+      "title": "Lazard Pan European Equity Fund: Third Quarter 2019",
+      "link": "https://www.lazardassetmanagement.com/docs/57279/LazardPanEuropeanEquityFundCommentary_201909_en.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-043"
+      ]
+    },
+    {
+      "item_id": "investment-theses-54-abb",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-06:investment-theses-54-abb",
+      "title": "European equities: Macro catalysts and compelling valuations",
+      "link": "https://am.jpmorgan.com/gb/en/asset-management/per/insights/portfolio-insights/investment-trust-insights/uk/european-equities-macro-catalysts-and-compelling-valuations/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-044"
+      ]
+    },
+    {
+      "item_id": "investment-theses-55-daifuku",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-55-daifuku",
+      "title": "Ariel Global Fund: Quarter Ended March 31, 2026",
+      "link": "https://www.arielinvestments.com/wp-content/uploads/2026/04/1Q26-Ariel-Global-Fund-Quarterly-Commentary.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-045"
+      ]
+    },
+    {
+      "item_id": "investment-theses-57-alphabet",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-57-alphabet",
+      "title": "Brown Advisory U.S. Sustainable Growth Fund: September 2026",
+      "link": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-046"
+      ]
+    },
+    {
+      "item_id": "investment-theses-58-alphabet",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-58-alphabet",
+      "title": "Investor Centre | Portfolio Holdings | Marlin Global Limited",
+      "link": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-047"
+      ]
+    },
+    {
+      "item_id": "investment-theses-59-deere-co",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-59-deere-co",
+      "title": "Investing in a sustainability revolution, April 2023",
+      "link": "https://media.bailliegifford.com/mws/jmrfspms/baillie-gifford-investing-in-a-sustainability-revolution-april-2023.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-048"
+      ]
+    },
+    {
+      "item_id": "investment-theses-61-pony-ai",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-61-pony-ai",
+      "title": "Baron Funds: September 30, 2025 Quarterly Report",
+      "link": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-049"
+      ]
+    },
+    {
+      "item_id": "investment-theses-62-pony-ai",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-62-pony-ai",
+      "title": "Asia Tech: The Future Is Taking Passengers | Platinum",
+      "link": "https://www.platinum.com.au/the-journal/asia-tech-the-future-is-taking-passengers/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-050"
+      ]
+    },
+    {
+      "item_id": "investment-theses-63-illumina",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2023-12-31:investment-theses-63-illumina",
+      "title": "LTGG Reflections: Illumina",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2023-q4-reflections-illumina-10043520/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-051"
+      ]
+    },
+    {
+      "item_id": "investment-theses-64-samsara",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-64-samsara",
+      "title": "Baron Technology ETF | Q1 2026",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-052"
+      ]
+    },
+    {
+      "item_id": "investment-theses-65-cadence-design-systems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-65-cadence-design-systems",
+      "title": "Brown Advisory U.S. Sustainable Growth Fund: September 2026",
+      "link": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-053"
+      ]
+    },
+    {
+      "item_id": "investment-theses-66-jenoptik",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-66-jenoptik",
+      "title": "Oakmark International Small Cap Fund: Second Quarter 2025",
+      "link": "https://oakmark.com/wp-content/uploads/sites/3/documents/Oakmark-International-Small-Cap-Fund-Commentary-06-30-2025_v3F.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-054"
+      ]
+    },
+    {
+      "item_id": "investment-theses-69-global-unichip",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-06-12:investment-theses-69-global-unichip",
+      "title": "Unlocking the potential of small cap investments",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q2-why-smaller-companies-matter-to-us-10047613/?printversion=true",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-055"
+      ]
+    },
+    {
+      "item_id": "investment-theses-70-kalmar-corporation",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-70-kalmar-corporation",
+      "title": "SKAGEN Focus: Third Quarter 2024",
+      "link": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-056"
+      ]
+    },
+    {
+      "item_id": "investment-theses-72-schneider-electric-se",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-20:investment-theses-72-schneider-electric-se",
+      "title": "When the tap runs dry: the long-term investment case for Energy Efficiency",
+      "link": "https://www.nordea.lu/en/professional/insights/when-the-tap-runs-dry-the-long-term-investment-case-for-energy-efficiency/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-057"
+      ]
+    },
+    {
+      "item_id": "investment-theses-74-coherent",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-74-coherent",
+      "title": "Baron SMID Cap ETF | Q2 2026",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-smid-cap-etf-q2-2026",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-058"
+      ]
+    },
+    {
+      "item_id": "investment-theses-75-coherent",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-75-coherent",
+      "title": "Baron Technology ETF | Q1 2026",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-059"
+      ]
+    },
+    {
+      "item_id": "investment-theses-76-softbank-group",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-04-20:investment-theses-76-softbank-group",
+      "title": "Sonrise again",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q1-intl-future-focus-sonrise-again-10061945/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-060"
+      ]
+    },
+    {
+      "item_id": "investment-theses-81-advantest",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-31:investment-theses-81-advantest",
+      "title": "Advantest: the rising value of avoiding failure",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-061"
+      ]
+    },
+    {
+      "item_id": "investment-theses-82-constellation-software",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-08-01:investment-theses-82-constellation-software",
+      "title": "Nibblers and gobblers: the art of acquisitive growth",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q3-nibblers-and-gobblers-10056803/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-062"
+      ]
+    },
+    {
+      "item_id": "investment-theses-83-constellation-software",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-16:investment-theses-83-constellation-software",
+      "title": "Core growth: dark horses in the AI race",
+      "link": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q4-core-growth-dark-horses-in-the-ai-race-10066741/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-063"
+      ]
+    },
+    {
+      "item_id": "investment-theses-84-astera-labs",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-84-astera-labs",
+      "title": "Baillie Gifford Global Alpha Equities Fund: Third Quarter 2026",
+      "link": "https://media.bailliegifford.com/mws/3dana1ec/20261020154930-baillie-gifford-global-alpha-equities-fund-investor-report-q3-2026.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-064"
+      ]
+    },
+    {
+      "item_id": "investment-theses-85-lasertec",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-31:investment-theses-85-lasertec",
+      "title": "Advantest: the rising value of avoiding failure",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-065"
+      ]
+    },
+    {
+      "item_id": "investment-theses-89-elastic",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-07-10:investment-theses-89-elastic",
+      "title": "International Growth quarterly insights",
+      "link": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-066"
+      ]
+    },
+    {
+      "item_id": "investment-theses-90-konecranes",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2020-10-13:investment-theses-90-konecranes",
+      "title": "SKAGEN Focus continues strong performance in third quarter",
+      "link": "https://www.skagenfondene.no/en/topic/investment-philosophy/skagen-focus-continues-strong-performance-in-third-quarter/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-067"
+      ]
+    },
+    {
+      "item_id": "investment-theses-94-allegro-microsystems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-94-allegro-microsystems",
+      "title": "Baron Discovery Fund | Q2 2024",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-068"
+      ]
+    },
+    {
+      "item_id": "investment-theses-96-obic-business-consultants",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-05:investment-theses-96-obic-business-consultants",
+      "title": "Royce International Premier Fund Manager Commentary",
+      "link": "https://www.royceinvest.com/insights/commentary/semiannual/royce-international-premier-fund",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-069"
+      ]
+    },
+    {
+      "item_id": "investment-theses-98-indie-semiconductor-inc",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-98-indie-semiconductor-inc",
+      "title": "Baron Discovery Fund | Q2 2024",
+      "link": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-070"
+      ]
+    },
+    {
+      "item_id": "investment-theses-99-indie-semiconductor-inc",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:investment-theses-99-indie-semiconductor-inc",
+      "title": "Baron Global Advantage Strategy | Q1 2024",
+      "link": "https://www.baroncapitalgroup.com/article/strategy-letter-baron-global-advantage-strategy-q1-2024",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-071"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "investment-theses-2-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "237eab236e5de65602efa617857e7e8bfabc8393e7e65a57452adebd6a4efc47"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "5f8e3d7c37f9844689c0bc07e757ef928aeeb6f17cd782ae8d853dd5252b610d",
+          "expected_previous_hmac": "995f0f645a6ef80aaefe93d05a4a4a5228ad12d9397ef03ba426533f2fac70a9"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "1f1033d418408f6c14febf58f6ff49d686695d0def9b0ec256cc94648f7b79f8",
+          "expected_previous_hmac": "d35847c5c7249f1102925ae7b8e1e0837f36d4ff89091f110d53215c3200b25d"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "b46ac2d561c0b24b7ea00b9da9ef4c7590d0663db444a460be4a57909cd33ea0",
+          "expected_previous_hmac": "e3b14f94178ce6bc31fb464f7f1476b1b7fff1d47b1255fb09931dd82f75c555"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "53b34ea10aca8d45103c571e5d1201a7e71ab208f95fc24f6d84847c544a25b7",
+          "expected_previous_hmac": "d63f4b12c2085b094b1cb8ad5516455d9a214a3c14b5ec02595aae3b528bf2a7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://research.ark-invest.com/hubfs/1_Nikko_JPN_Content/ARK%E2%80%99s%20Expected%20Value%20For%20Tesla%20In%202027%20$2%2c000%20Per%20Share_JP.pdf",
+          "publisher": "ARK Investment Management",
+          "published": "2023-04-20",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://cleantechnica.com/2023/04/29/why-ark-predicts-tesla-stock-to-hit-2000-by-2027/",
+          "publisher": "CleanTechnica (press report of the ARK model)",
+          "published": "2023-04-29",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "investment-theses-3-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "0e5a2b55edfbc29bae75c387810d8848c736c48745d0d581d6ecd2bd5845878f"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "35f63f959d3f0ad5d9ab74086ced00292f24adf0ad91311acebd5fe83b99cd4b",
+          "expected_previous_hmac": "721d1e867d44c4dd00551ad16a0cc0f4924bfc3ed414699e176b856b51ab5fcf"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "b57697e9cdd46cae037b7ac9ab0934baf387b211dd888b3f352f3028323aab2b",
+          "expected_previous_hmac": "ce6642700471633719280960f0f6dc3040474e380b6beadcba5f592dfd901cca"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teslanorth.com/2024/06/12/arks-2029-expected-value-for-tesla-2600-per-share",
+          "publisher": "Tesla North (press report of the ARK model)",
+          "published": "2024-06-12",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "investment-theses-4-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "cc7479aca9cc67f38b8e82fa186092315e6e33bd37243127c3daa59882f15215"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "6ffde4340c03764f69a23db476343c3b0b4497b2e3043adf4f4d8029d991c6ab",
+          "expected_previous_hmac": "e00e5b3f63e30c6939562e8967fc59f2f5786869f756e40dda882e5f55cb18d4"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "265a7c1e4bed97f6416c9769155c09cc1a1b8cdfe1c0fec85e5a7883fc64aea5",
+          "expected_previous_hmac": "baabee5228c1d1f98f7540e4458c85468263109229ab22f1d315ecf81897e3ea"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "4b612d03c00aac0325f8e82c76958a03dd4e0230e79f0d50afd777743c1020aa",
+          "expected_previous_hmac": "234071edf83b78e8983e76f9710d61474aa66f3aca996b131b6f93d5b0fec8d0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://teslanorth.com/2026/10/20/ark-tesla-2031-model/",
+          "publisher": "Tesla North (press report of the ARK model)",
+          "published": "2026-10-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "investment-theses-5-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "609d4f7acca56904f431e9ac6ea946cb0fee9fb3d06728a4ecdaac7c3faedc68"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "2b2088df04d9a3566e04c3b9c49a86a9e6c6e81a95cf94ccf359d3e63d469dac",
+          "expected_previous_hmac": "1870872f982dc51597dc53499dec0ac87780a465d9b7cca53d8e8f3dffea2018"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "3491795714c7c98771593be721165c8c7114a85564dc4bdb15f785354ed20c11",
+          "expected_previous_hmac": "410be309929e05d8e0d4408a68a263fd4876cc4922cca21fec4da84746908430"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-partners-fund-q1-2024",
+          "publisher": "Baron Partners Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "investment-theses-6-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "edd2de7351c0d1556dd0929b9fd6d133c8f1e4057a809d54d7de4cf1161b7d8f"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "210b288b2189225ab43b03786e8c82f606d166ee9b864b45a24134ffe0f6c03e",
+          "expected_previous_hmac": "e8fe6b28c04d895e90915c97cbf9f90ea1fb0eeeff3177c7c97c7be9cdd37049"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "ad9bd3d99c596d81d8485475db2a72885f769f968b2b2db711eb39ef5e93f00e",
+          "expected_previous_hmac": "e25fa0d7e4914905607689edb5ce151daab98075692b9ab512fbb4766b488e48"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+          "publisher": "Baron Technology ETF",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "investment-theses-7-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "1d3b2143292c11483f797bd2a544668e0990104fbb03c8f51055662c0dc2900a"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "964ee9be0b5cee9a0bce06fbd918ff7e77402cdb611676eeb704846aa3ecfff9",
+          "expected_previous_hmac": "efe899e16faa6756811cd78d661240d842b00d518fd93b9633fef4c88c183210"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "23c1a0bea8aed0e74ae10af7035e23ad2148453676bdd5157fcd6ae0fc46dd32",
+          "expected_previous_hmac": "75fdeecbd23267e066fe0d54295a8873bc9621276fad99b7538f4250d6dfe304"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "068cf5c1240a82eb04de672b69e03e40e582073670952a307a9b8559af328763",
+          "expected_previous_hmac": "30205e835c08204bd32b490ba6d51f3944918688623fc83ea38b4688b8554534"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.edgewood.com/documents/Q22026__Edgewood_Update_Book_MRCv2.pdf",
+          "publisher": "Edgewood Management",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "investment-theses-8-tesla",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 8,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "dafe490d42126ac728ff540215514e3ff82e36e58316f021a2c63526b4126073"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "eff07f87b2e2acf800d6bc820825a4c3ac8c415477159af335d02f0f8e38bf69",
+          "expected_previous_hmac": "e148d77502d3791dbc9b6d780ad2d06bc70dccac64c532e307f422145351c047"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "d98562999f3d5023b1239bdd10381663b65aadff637d7e46d31f5ba8f669e121",
+          "expected_previous_hmac": "8d1e6d7d3d7247b6003622894e37f1e565a7dfdc1b2228f450b54bfac80a27d4"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "3c12d515f127b6f16145f3fce123c19012209edbb8501c2adb1d3443e73a0515",
+          "expected_previous_hmac": "3dd359441014247d8571c819f0761205cfb72d7b73287e50835298f0a7aa8c10"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.im.natixis.com/en-sg/insights/equities/2026/why-aziz-backs-amazon-oracle-and-tesla",
+          "publisher": "Loomis Sayles (published by Natixis IM)",
+          "published": "2026-01-07",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "investment-theses-9-intuitive-surgical",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 9,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "45c289c9c3d9c2411b1d6a0abd40324f235dbd47099db6c59791a84e41eb61b7"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "9659bcce69044a695fd51d7bc562e305b357baa36904fdf15d0c0ec86e83ee3b",
+          "expected_previous_hmac": "22dd1c06f8d5fc68f8fc593a044506855613b5e40d40029fc184afd6639a69f9"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "b55198c38af381e5ef3bc23c69f4b7b32e8b6eaf89bba2a7cb17c47c1753b5e7",
+          "expected_previous_hmac": "ea8b7b448d7323ae1a996a7124d21942afad5577f758901048a245c1211734db"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "47ba394f70a75b99098195ab9e6a88a00519871ef676a9e4be8ae59522cf128b",
+          "expected_previous_hmac": "f1272c9c586e3992a4b6ba0d1539ee30002dad714d14fea73860832288a238d8"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "6fe9db9e02b5fe801eec42136ab2b9f3d69eae33c45edc055085d5147038f8fe",
+          "expected_previous_hmac": "91c18d9a7ac817e7599cd51094156b96568183ecec1fc6d009061054bf7760bc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q3-reflections-flying-under-the-radar-10050457/",
+          "publisher": "Baillie Gifford (Long Term Global Growth)",
+          "published": "2024-10-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "investment-theses-10-intuitive-surgical",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 10,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "a6da4483962e945a5e2e7c1760cb061135659d13f286cfd87e39a33975042ea2"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "7e9b5054d458f0d9943269a71dd1227992b620bdda83bcd872fb7eec64871af6",
+          "expected_previous_hmac": "312c8cb72403d25f3991d1eef3d148d86eb7f5aa009a24143f759640d4ca4268"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "5ca4f21cfd288380b5687b525d13cb26ff8725ba4c0e0425d2b93b75a912d1ed",
+          "expected_previous_hmac": "116b4efb60879661e3c543385d8d58b4dd31e9caee96bc6b9f9702694f9731b7"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "5da9657b8cfb7aefca0b6bfa28b6386c09098f5d0ecd711c0c59ca8d525ed6ae",
+          "expected_previous_hmac": "856be4193dca222a30bcc42050f0a515d9b26db441f450e8468261092975055a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+          "publisher": "Marlin Global / Fisher Funds",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "investment-theses-12-nvidia",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "9ddd5328d30294b51c3e8e3702baf4e61f5731808210ddb6b5c928be61f3051d"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "ca994cd4f5e9e4435284ae063cb6d5db619ce90c883ad920b1437fc8578490b1",
+          "expected_previous_hmac": "4e2ddee7fca440173fa0b336e84701e4f8b42d9dd3e0db70bf24b97b675486c9"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "9df96a7247c94cab2fc7cd8b9b897620b15a3ebf70cc485b977b36a04b5a74c8",
+          "expected_previous_hmac": "41c9695f78d38e9d3ddbf420781acd5691b73d0c9cd72d35485ba6e5628e8a41"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "6210db840990700071a03e388ae44d4133ac4560c6e3b923e87e2be964fa3b00",
+          "expected_previous_hmac": "8b907763647bdc8a5b9d44ad9cfe5e86776a470e91221684ffcc4a5c044e3a80"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/annual-report/jpm-american-ar-web-2023.pdf",
+          "publisher": "J.P. Morgan Asset Management",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "investment-theses-13-nvidia",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "11a7128913487ad3dd4cf56044a2895dac84feb026b3ccc352a165008c4935d2"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "5d1e7a68dfc58309ddbe0c56529b81ba47045d4a1f2e3feca9974d861df23e8a",
+          "expected_previous_hmac": "3acc48aeab67a2e18441980d8f6db6c76bfa92de82ebd028133ed5ab5262a4fc"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0e73536eeb3b937d075b7350fc6d2009073bcacfa19b5c1ba7c1eaea404266cb",
+          "expected_previous_hmac": "b42715a0b20f7f072d777c92af8864cd791ca4ef53aa81973e74ff4c6d0c2d2a"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "0dc28f6e33ade958ea9dac58865aaa1b5bd93c080e2acbf5f4551554365625fe",
+          "expected_previous_hmac": "fdb0062f9522a8c7d374e743016ca12d6a2e16c5657119708d15a880761dfc4b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+          "publisher": "Marlin Global / Fisher Funds",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "investment-theses-14-schaeffler",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "85a0d50f4c558e57079a68021e0857003b61c368e1ce508e8d950df3c79ebb1f"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "ac67fcadd828f2effbe661569981e85f80f7376489abb968fa2b71407f5e6ef4",
+          "expected_previous_hmac": "996ed5521aff3bbe546db1ba9b2d27f1f977bae0a95b4e80a48ac058d051d726"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "d6e6c43afb0c1a78580db1908624fae426ff482bc1aee733c3fd7f8821820389",
+          "expected_previous_hmac": "dc3b78e2a22c64f492ee80df5b187d61628a403f32be5612be10d9b49117e94b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-focus-a/2017/20170131_skagen-focus-january.pdf",
+          "publisher": "SKAGEN Focus",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "investment-theses-17-yaskawa-electric",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 17,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "72f7f4a68fbf4d4cba77ac0f54e7086998b9869341d3e299300de25c7533c1b7"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "40d7154f23565fa8b346884cb3e934e0b2ff8182b7f132e5d808ecebdeb56be4",
+          "expected_previous_hmac": "d94445259c03981267cd699905a6240faceacbf1f48b4b92f5ea34aa4d7395d8"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "ef25d531084e44a18f8bc593537f1d357a6586d4d90c42dbb29aa95eea53a048",
+          "expected_previous_hmac": "db83f559436f9611e1e4ec8b0363b2d65bc4bef10ac71193237845e6084deb89"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "cb639fa630240d452219d9dee8c3027c10677cc3ac5ae4fc755b0a0e958bed9a",
+          "expected_previous_hmac": "a3394001eb9bd433f5b0e3cf0f979179eca36b6608c12a34b841d0169986c71f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+          "publisher": "Baillie Gifford Japan Trust",
+          "published": "2026-09-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "investment-theses-18-harmonic-drive-systems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "8b06afb83e65e81bad2bafce950bd2e10bcdec0c2f15704998fe84482c7666a0"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "60914c38d5480c4456bfd9ec886ed4993aab651ec2327f64bc4fb6f7fcdf6d05",
+          "expected_previous_hmac": "07031f18f7e15781fcd7cad85f26210af68124a434402c6df11830ae8687368a"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "f02664aa530bd7371a65312235033743aedc334392efd102cd6cab7532567ac4",
+          "expected_previous_hmac": "6e72d42a3f91d219d6e7bd52415f4400e8593f04abe5623e8955bf91b4ff318d"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "346b7e83d03abc2673960065de0d56586dae799784170bc6cf824cd209f7c4bc",
+          "expected_previous_hmac": "3151c5b88b1aaea162cadc14e532408d646f7d1d6d491b27ad6757466d0e4e76"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-video/2026-q3-citywire-japan-trust-japan-through-a-new-lens-10064749/",
+          "publisher": "Baillie Gifford Japan Trust",
+          "published": "2026-09-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "investment-theses-19-harmonic-drive-systems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "7d005a0abd4557a0de4979fb355b2230894e5d3ea822413622fac81b6f346bd6"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0401fee042cd76ef9ae2868aeec6c83ad03fe25a45674c1aa7749db0fb90bc15",
+          "expected_previous_hmac": "539deef67c1af6b9a0efebdb4c7fcaccbd1144de5efe1d53cb04d872dde7f30c"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "fb45ccfbe913cf9fb42a1b48830f62b6b8ad43eece75a15b4785bd74b7a0092f",
+          "expected_previous_hmac": "fdd88c2e3551565bdcb6b5fb2ffe6de0f6a2415b42cef788d02104dd760225ca"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/emea/gb/en/regulatory/semi-annual-report/2017%20half%20year%20report.pdf",
+          "publisher": "J.P. Morgan Japan Smaller Companies Trust",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "investment-theses-20-nabtesco",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "afc4aeb8b1aeb4744e03a311099668628b5e4c818364d86f340a096d0838a5ee"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "873a624359fd5963dbdc3c64a89609c4d0630fe13452469d1346788083341300",
+          "expected_previous_hmac": "d832ffb6519259221ea9853846f0b99a780f8262a4432cd1f9d225d819eff9b1"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "366646c525dfc3a8be774701d4352fd8917feafc9f3d9f054123fdde12307b75",
+          "expected_previous_hmac": "701fa71a35edeb1d205d03ae2f80368d1867ce439186260b84bf93753bcdad99"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://silvercross-im.com/uploads/downloads/SilverBullet/SilverBullet_nr.3_-_Kicking_the_Tires.pdf",
+          "publisher": "SilverCross Investment Management",
+          "published": "2015-01-06",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "investment-theses-22-hyundai-motor",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "f3d8f9d35cbb48e5ad45c335b76bb06e22eac08fd93891f68c88813fbea9ae13"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "c0ebf86a79b3af214ea2e651d6fedf1d1a7025b91781ff93eb1c13a9ff04ea1d",
+          "expected_previous_hmac": "72c87e6c50fc60cf3a673805cd492fc53f259aa878a57b3b6039fa034b242c0b"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "b12f0b57fe56ca30ff1393d96bfb8e670cbcf9d7d836b47e6a9fa4af7f3d8499",
+          "expected_previous_hmac": "609aacfe01e27ec5089ef96216a664c6343d535bf5273ad0923488a41129aef6"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skagenfunds.ie/globalassets/pdfs/status-reports/international/skagen-global-a/2017/20170131_skagen-global-january.pdf",
+          "publisher": "SKAGEN Global",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "investment-theses-23-symbotic",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "02c980f62377c6b22c610a132a9270d533db042ae735b87a4372b1acf8d38093"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "943ae24afcc6ed0a0448a4abbd483a0ae1855112e4a2bcc42e7edd2ef7033f80",
+          "expected_previous_hmac": "b7d60793bc6dbbf64a794b38e443dedb9ae0f2eec401c79753c6b6ad903f0a97"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "c88dba9e261002c0438db223622042db593aad71203fc629ca6d2dc55338b00e",
+          "expected_previous_hmac": "7ab7d40c728132b33e191b171875eb6b42fac77c902de0b2f12e2434459603e7"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "1f3c2e6a735e00b3c37d6aa395151a32c59c541e5f9719f19d4b2e3e3e60558e",
+          "expected_previous_hmac": "7845d0afb86f2e6aa28e213ef22fe3c24c0be0c41d7e5dfb8c06175908458929"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "af68a741d9d64b7e9c857973cae78a46affdd8ff715fdb131daeb48efa396b06",
+          "expected_previous_hmac": "930d3184a06be50ede16ba5beeae71621028c65ed1c3d5c3810dd2f23d1f8c09"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q1-ltgg-reflections-a-robotic-reality-10046681/",
+          "publisher": "Baillie Gifford (Long Term Global Growth)",
+          "published": "2024-04-18",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "investment-theses-24-autostore",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "12d910ea7a2c69bd6be3592e691c5f5fb88811cfb44126b97e9e1402b75b9b87"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "7f58f1b3f62b8ce94d4cb1db2c62b7dd004e14e6a9e7b870f1b50b808171235e",
+          "expected_previous_hmac": "4550f5522f53950ee845c066a9f365f26b7e99ef848cd1c738884ff3e32bfe98"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "f382da79bb2df5e2643573ef0993a6c571f8d7eb0086e257ae343a119cdec786",
+          "expected_previous_hmac": "d52140ab7e452cade0a46dbca88befe6d5233e4ab6b8125f1b13b6f553bdb5fe"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/qiohsnxk/639040074020316721baillie20gifford20european20fund20report20q425.pdf",
+          "publisher": "Baillie Gifford European Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "investment-theses-25-autostore",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "2a57c11c91a5b4d244865cd141e5bc50a8f4c0dd5caf9c146ac0324429eaf8b0"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "95d0c1d8d080760352976cc94fa7b20db9888320e31646fbd96ad2763ac1d428",
+          "expected_previous_hmac": "25459d4cf4898c3a45566ee60442e985aeefaf3cc9504a9c0e9246f681548588"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "79d99bdf1f49db1296ffc8e2280597f912d37647488ba3769ee200094b800ab6",
+          "expected_previous_hmac": "15392a9c1d9bd8cd50e28c179c91fb94a86adf4b7b173f199a0c3c3dbcd4ebc4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+          "publisher": "Baillie Gifford International Growth",
+          "published": "2025-07-10",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "investment-theses-26-estun-automation",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 26,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "cea095b37abef8f3857285151e131e2370e08287f70e589531ee72fe1b5c4a90"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "ab522c27e14121edda887646121c37d0b054cc5f8cb5bd84cb9b46ee9a007973",
+          "expected_previous_hmac": "6ff1d238b7a8350cf9741164f13c665e7a2e7a516fe698af3db2c14f4f741082"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "5295dcf4f17b9a10909ef18449cdb9fb8298508a20d849792edfd11a6263b553",
+          "expected_previous_hmac": "19bb1962b18ca7ef5568408c199f0a74a13d2b383aa44adafb3f56a943d558a8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/5nkllrht/639119345048271215worldwide20china20fund20quarterly20report20-20march202026.pdf",
+          "publisher": "Baillie Gifford Worldwide China Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "investment-theses-28-zhejiang-shuanghuan-driveline",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 28,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "4cce007a6ee644aca285da361f6247886da94f46074b0d68c7cca2ebb86b113b"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "097c35d7b61531467bdf63496e8248e2943316ec1c14e0ae6698698d5098c710",
+          "expected_previous_hmac": "06e3ec089ab4f80fa67c465d404d19bc36bed092fcc812bde9999cd1c2e79598"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "d8c45242befa52414b4d58e6d4ff80f881eb9642c3e82d4c7b2bc195fd349de2",
+          "expected_previous_hmac": "91ff93862fcf7d7b3379958ff461eefcf9da1f59a44e8fd95613f3f83facb568"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.troweprice.com/content/dam/gdx/images/campaigns/uk-investment-conference/China-Evolution-Equity-Presentation.pdf",
+          "publisher": "T. Rowe Price China Evolution Equity Fund",
+          "published": "2022-09",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "investment-theses-29-zhejiang-shuanghuan-driveline",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 29,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "fa0866196f1890f5641516fe7b8de33d0a6c9d19dce4d3512f61acc81e10e3e2"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "50e15328905063a2782208e1351bc8c1c43127d41df3679161ff5c8cc64b2cb2",
+          "expected_previous_hmac": "d795978ff63c7311669b027515bac7a2dae1e427f7294ca6a0ad33b76c849abe"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "e1cc128151ee0651893bca7d4eb431884fc52121ef6ed1a913a52748adc3ddcd",
+          "expected_previous_hmac": "fb14e5afde5e39d425b5e147f0a85f5694198076751222527ff03afb52569c03"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "16e5d17dbc007407a4f6d4b7c89dda5e9cfbcb54e42c5b0ad388b3bc01f4db9e",
+          "expected_previous_hmac": "7dd34115091bbc755d31490fe467a197aef8edaa7c45b23ab4ca8bea5862fe03"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aberdeeninvestments.com/docs?documentId=AA-041124-185376-11",
+          "publisher": "abrdn Asia Focus",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "investment-theses-30-hexagon",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 30,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "a9faacc3cb565134f62cde90959395ad3f4480253358ac977d3f60e0f7c25217"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0d2be39c6d4febdedb41cc860ef777e43ddb7fdede5deb09baf9abb2a4b173eb",
+          "expected_previous_hmac": "31a2958d6abdab8278f023a62c467680e04dbd01ad61fb8af431bb71fcaf30e9"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "8980be573c1848f57fec72e5a3ee1d364e4cb2205800e941743a1fc4a9c0b6c7",
+          "expected_previous_hmac": "b299c1aa03531fad88a5513a6930f6ca7dec956f4fe756679be69689e3834077"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "4ae7f18fbf36c63e125df07de7dfb58ceca64c4f2fe243fdea75514f0d853351",
+          "expected_previous_hmac": "90e1b1755b395156886f65fa720c48b29cdd268a651131e27c7119ee3f2c2f72"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oakmark.com/wp-content/uploads/sites/3/2025/09/Oakmark-International-Fund-Commentary-09-30-2025.pdf",
+          "publisher": "Harris Associates / Oakmark International Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "investment-theses-31-hexagon",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 31,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "a3670f2c04888419316c70fa4f46917fba42880d2ba5864172691f36ef85b791"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "3eb1c936f615d6fa68ec60432ad6bf3d16034dd812611a1c9fe92fba223d1348",
+          "expected_previous_hmac": "843588a81dcf8cf1a6499d09e5a7fc5077bb3f2d10f8034d93ea77b7c22817ed"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "feafd2fe74e97a1cceae6f52c1138270cb70df3799ecc8ad08846bc4f93a45bf",
+          "expected_previous_hmac": "916f941fecff36db777c1ff92bb40138482688c1275f6323b96986713f09dd95"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+          "publisher": "Lazard Asset Management / Mid Wynd",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "investment-theses-32-texas-instruments",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 32,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "92b6173bbf778aa4c3468aa0c2d87c4c69fcf29c38b3b71c96ea2bed20375b7c"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "d2c30c237e22d9b7f5ef5039c4705578c243983aa969c060e3c42c2ab18d43a7",
+          "expected_previous_hmac": "40dc94af5d3a8778ba53e924324dbd496d72bf3d578b6298cd5b039116bbff4d"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "c133c1520ed048e74ff5b60e3f3e17bcf6ba999de986ae6e52671b5b63bc97eb",
+          "expected_previous_hmac": "1a1813096928756ced6b8bb225797f1aac84085410009183c78602bdc041ca85"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "21e18284e56f3384578b2b56662a0f53756a55890984f73cc04a398e17e66459",
+          "expected_previous_hmac": "3e04f649ce61394d0691e64a20077adfe672c7ca3525439d9b2d13fd07151694"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/jfnj1nxt/20250702092355_texas-instruments-jun-25.pdf",
+          "publisher": "Baillie Gifford Sustainable Growth",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-027",
+      "item_id": "investment-theses-33-shenzhen-inovance-technology",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 33,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "1f378a2dfb4aeb1904bc0ed89a4f5e21c1ea8497dfaa13e8a24d75fbaa9ebd37"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "d4158aa8283224bd7aab8844cb2047137000e35b9fae596775caf5656931fbab",
+          "expected_previous_hmac": "06796237309370a00397b88a89155033865a467372333e532d8a9a9213a1d3db"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "f4155e3d5390990f02dc5a8f73a15fcc15515dc81dc8920d7ed17ca3db0d9459",
+          "expected_previous_hmac": "2cdbc754201de88ae6a4defd4d52e35fbd7ed21724e33f2af625536d91bdee6a"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "e3b79f1ac32d6799a1873973a6d55a30b23e4886c1ae4ec90218f902b47f826c",
+          "expected_previous_hmac": "e490887aebf8a45c6e25f8bca4c2864e3d3a973311ceeeabfe2a2c8348bfcdd3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.arielinvestments.com/wp-content/uploads/2026/07/2Q26-Ariel-International-Fund-Quarterly-Commentary-1.pdf",
+          "publisher": "Ariel International Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-028",
+      "item_id": "investment-theses-34-analog-devices",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 34,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "4b83f248bb3087727026abe7c28d8f032e0bf29f59cf63136ab312dd681a0314"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "3f77e83ffd11dbf134a7160815d971a67dd5c93415508ffda444a812b7c322e2",
+          "expected_previous_hmac": "491e33df5b0672975e04783dd68defcb2c06f46c80c8c7e0442b8f491dd8b5e2"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "ed6bfa528da6ad50d6631f763bc6f63f0480cd043b8595c42b9a79b5e9f8da75",
+          "expected_previous_hmac": "54f6a7ac140aad1d76ede779cd1ba86f964d6193d1505411a2c65ba883ecf055"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.alliancebernstein.com/content/dam/alliancebernstein/emea/emea-campaigns/banca-generali/ab_low_volatility_equity_portfolio_banca_generali_sammy_suzuki.pdf",
+          "publisher": "AllianceBernstein Low Volatility Equity Portfolio",
+          "published": "2022-10-13",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-029",
+      "item_id": "investment-theses-35-novanta",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 35,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "68e0f5e5faf8d96e69e141fd38e51aefcd2f6b3a58fe9d0c1a1459aab9051075"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "b942a670d98eb28b18ac87ec380b55fb42273d5854e83a570fde3fdba5fa3fb5",
+          "expected_previous_hmac": "c81d8e26ad94703ba28f393749cb01ebbb546d89c665ba3397f095383d1dd518"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "9b13149bc0532a27af35b5c1264fcbd0b6a2f4bea6bbd6fc3e5a61d369dd63a6",
+          "expected_previous_hmac": "5ede151c34b290d9d164aa2d7098ea5ad9020a049081d790cfdee37f3da34203"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+          "publisher": "Baron Small Cap Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-030",
+      "item_id": "investment-theses-36-novanta",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "c0c5ea50f092c32c3748e0d26dcfed47e220971f00919a597a308ef1d22b24c1"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "41126e25fe99e62d16810f8fd24c307a4697cc6a65253fa8926c748da5e2c3c0",
+          "expected_previous_hmac": "1f04cdd97e604342cc118e03e138784b5820df77fd44a42dbbcdeedf16165c61"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "71411d291be7c005767a68b322a4df9fc10dea84004d9ebea54054919d08090e",
+          "expected_previous_hmac": "a9d0bb772c58351e37909e69936f6b6f65afa6dd8703fc3934527e9f188848c0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://punchinvest.com/institutions/wp-content/uploads/sites/4/2021/10/Q3-2021-Small-Cap-commentary_FINAL.pdf",
+          "publisher": "Punch & Associates Small Cap",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-031",
+      "item_id": "investment-theses-37-keyence",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "e03be68e3da1262fc5414dd521cf7a2450bd31cb9705b1a9f276e62dd713e456"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "cd36afe554437ca73e7d25933aeec922f737ddb396da200431d2fa2bd277ba32",
+          "expected_previous_hmac": "1a471b56e32d4c2df258b39357f480d9e2deab1e5a80afbcf81408024fbd36f7"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "517513a8372fc58e761a3733edfedba7eab5435c949d67029400c851d53f03d7",
+          "expected_previous_hmac": "1bb8bee0f2be0e9de9cfa2244d9ba025368e2d9859d01ab0062c822702346cd5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/kazpfqho/639040789222390210baillie20gifford20japanese20income20growth20fund20q4202025.pdf",
+          "publisher": "Baillie Gifford Japanese Income Growth Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-032",
+      "item_id": "investment-theses-38-keyence",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "fa722a06f1811493cc29e3b7ea15f8a265b17e66bf2f9e87ff07f1c73a874a2a"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "def9ecefbdcb62f8219012c8fbd81f87bab9a3f8b86212286d3f4873db1b2bd0",
+          "expected_previous_hmac": "232f07a3dc08d6057f6495b9c7fbc4650795db4e8bccfd1d030d15a1275961e2"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "daacf82723b50b0cd529cbc860a635e681016f226dfa906f3444487082a3b017",
+          "expected_previous_hmac": "92822bac029391e1784e4768b62dc6c5ce966d0b0e43d3c0d1037a6e51e11d0b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lazardassetmanagement.com/uk/en_gb/investment-solutions/how-to-invest/mid-wynd-international-investment-trust-plc/related-articles/smart-world-cup-pitches-smart-factories",
+          "publisher": "Lazard Asset Management / Mid Wynd",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-033",
+      "item_id": "investment-theses-39-keyence",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 39,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "8093e4c00a4d5d533d8a5385997e3b6b17dace91c5194be35806d8b9e85f5ee1"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "99d6354b6de1cd2a0ce00947a1e308d7e8f806dd3f3201ae2218c63aaa8da2a7",
+          "expected_previous_hmac": "2f3826f075e0ae1592725394dcf5698b346230964260f5b90424d5acef9f90d5"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "2acaa82fccbd2e0ed93b7276872f3816a209f916d4f9c789eb0c6f05a769a62a",
+          "expected_previous_hmac": "47d363c2d1518aec9fcb9daa996f6bf77b08408a76d7bfd72d9fdd1ca5dd5442"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+          "publisher": "Marlin Global / Fisher Funds",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-034",
+      "item_id": "investment-theses-41-zhejiang-sanhua-intelligent-controls",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 41,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "98643fc77f03c7e50368a83077af23c14407db3f878c9445eda01d881dd36fe5"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "7a31cd287d2b9707182449f4b6735b9c84c5cfed65ab9c7de7e3f9a824515df5",
+          "expected_previous_hmac": "c81dda4f2ffa040a1c6be248ec5e1c3dad6757837f5f9c54d70505dd52272494"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "e5e3ba5aeb655912337bb32b91b7df213881e3f183951f115a1e2a001d89fd63",
+          "expected_previous_hmac": "65c5590680194b8b7470d6b9f12f182975f3c2c30a8bdcb82f262341252f6ad0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+          "publisher": "Baron Emerging Markets Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-035",
+      "item_id": "investment-theses-43-aptiv",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 43,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "681424db3d5ecb728b1783015d47cc8b317ffc6b8cfec3f841c019572f84152c"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "50ae8861add52648b14d42a9c100dded42700e37ad143477dc1fa55aa950b0f9",
+          "expected_previous_hmac": "eb6bd9019e8bc7ab4f923b78c3978f0292ff83abe4ac9db527adbab1fbc8e7eb"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "68a287d42e1255ab1fbc62c4b68b89a617e17165fb99addefb352b5786acded1",
+          "expected_previous_hmac": "d5757380bf4afe416ac85d2beab8dde57967ccfaaeb941257f6044bfab1b6bef"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tweedyfunds.com/article/fund-commentary-q3-2026/",
+          "publisher": "Tweedy, Browne",
+          "published": "2026-10",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-036",
+      "item_id": "investment-theses-44-rbc-bearings",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 44,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "f12b788923abfc946abe4aac8fe7e4f4c86a2a3341342f0b79d82870cce557ca"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "4251770866de441d798043d5f257aeb2297351ea440752ac95b5c70d73353269",
+          "expected_previous_hmac": "faeb58cac950c10d53b7f3c58029f244c254ceba26a53fa06ee14a0af3f4dd1c"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "8caa04b01bba523dddcfd2365732b9973b1acd69578334a83a1778e5043c2e0b",
+          "expected_previous_hmac": "5c3963b0c6817e314a42c2026ed02fa2a04c6674d1225743713f480da465fe99"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "d001e20fbe6d0577597f2276bd57268a7a8a5653ee0991647619eb979b562f8d",
+          "expected_previous_hmac": "5a0c74f8257ec18564d07b80306958acb65f840ed4f6501ad3a7fe6691796db1"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "c7fc5286d9d4af170c77c54b0dbe70527ce3e766a03dcc262d93f4809f72db39",
+          "expected_previous_hmac": "9563cb2acfb97154fb6cb3f63636669c822c37a8a5d7b016118a7b57cb455633"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/qckfax3e/639117690401045563worldwide20us20equity20growth20fund20quarterly20report20-20march202026.pdf",
+          "publisher": "Baillie Gifford Worldwide US Equity Growth Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-037",
+      "item_id": "investment-theses-45-horizon-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 45,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "c2e10411945b7019700d52226f4aedb633371b3fc85ef6ac45a944b037373676"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "7e6142d98d2bfbccd0564c66ec04463f6cc57928615037f5c4a21c548caad97a",
+          "expected_previous_hmac": "751fb86d0c373909422c28c0fcbebcb22ff7ed602d628edd8a4fd8a6e58a1741"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "ffee8674fc97d02b2b943fd6495189807689ff93fe10781eab3bff6f90fc03fb",
+          "expected_previous_hmac": "5806e6aa989afb54be7e1ebc3f9eb6fb41159d3612c333ba86884b2070c5bf56"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "bf315ac6d208675c22ddc368e2cf858cc688cabbc1df77c9f146b42665a8b911",
+          "expected_previous_hmac": "4c70c8f67a535f7bb13a1038d5d1a5109a619063013e4c3ea0b46630083df2c7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q4-ltgg-reflection-nov-2024-10051759/?printversion=true",
+          "publisher": "Baillie Gifford Long Term Global Growth",
+          "published": "2024-11-30",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-038",
+      "item_id": "investment-theses-46-amphenol",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 46,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "f623f65e3d19a438d0a9efe28bb1c18128e36f51fd70509eab118c6d36912f49"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "aa0aa0d5fa107e3ef54824dd337ec9eb888750ffbaa2a4a474d4cff1caed542f",
+          "expected_previous_hmac": "4e535db9583e23c0c426b2899c4c8dee99742e859e7863554e631faa36a4150e"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "5f1d9b1748a92d51113bc3b4e88d0bda88aa027737a67c95c25364d0d7822d27",
+          "expected_previous_hmac": "857be0e11c1e4d4092b4683b26863ee9334abe3147e63b27a9f870a017beebf4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-durable-advantage-fund-q2-2025",
+          "publisher": "Baron Durable Advantage Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-039",
+      "item_id": "investment-theses-47-amphenol",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 47,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "869cffff686244490e95a493e636d351701d7df12e8b730d663bbf49917c9075"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0025792cd04472cbc1bb215b6bf47f814402b3d80eb29c51f7487cb008401661",
+          "expected_previous_hmac": "b7ac6a814f1ce5084228b9e09b4182a77c41ed0a9fa622dd474354a7230ece1a"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "340d26de2de36897f71aca40e48938e30fcb5205b8bd4379984a060585dc0a84",
+          "expected_previous_hmac": "c3a6d7c24a441ea4dc885cc623cdd653b3ffd4bbebcc99d0f9354b9e7042b6ca"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "2cffcd86e157b8770a74f3c15c7d19b86444e4b88b8edb416efc6e5f7a8cb85f",
+          "expected_previous_hmac": "e4cefe1cec735c43f454efafbcb64da715dbaf3d2b47ac8ba3e127ffbfd28402"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.edgewood.com/documents/Q42025_Edgewood_Update_Book_MRC_vF.pdf",
+          "publisher": "Edgewood Management",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-040",
+      "item_id": "investment-theses-48-monolithic-power-systems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 48,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "bf65a7a5e4968e547e43e43415f86179e479cfcf353a9819802c69592a360174"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "a16ab6a55f15864455a60020040cf95fe854d6962ce67a725dfdd36264f32919",
+          "expected_previous_hmac": "328515369cdc719aa13e69bfb2fe2a9a063a822575140250bd8e68eaeee1e7a2"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "018008b107abc2a1eae3c6cc0d60efc8a68ab709220ea3827580bda0912a3096",
+          "expected_previous_hmac": "8f3f0192cbb9fc403afc24a79c9329de28b1fa33f28e7bf135c195ea859fac67"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.brownadvisory.com/us/insights/energy-expansion-and-economics-constraint-how-rising-demand-infrastructure-limits-and",
+          "publisher": "Brown Advisory Large-Cap Sustainable Growth",
+          "published": "2026-10-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-041",
+      "item_id": "investment-theses-50-nidec",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 50,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "2323bcdf4bcd69de7dfbdc959849320601427e3a777c07164a35fde2f455b32f"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "d8dbe1085d2c615959f293b6daa373c71d8c98fcdf3342920e696b26db12ec7d",
+          "expected_previous_hmac": "43838b2b486432585fd9cb75629329e9dda6ed311912720662fedc81143b0543"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "670d97f73ee4cfcb3e5aeb69e62e3d34bdc02374ae94b564e72f350f8add663a",
+          "expected_previous_hmac": "a1bf3a10fbd63c155f60756b27c5a290c2ad496af8f5c0ddd1b8f09487ddbf43"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/vdwfsswo/baillie-gifford-webinar-international-all-cap-inflection-points-feb-2024.pdf",
+          "publisher": "Baillie Gifford International All Cap",
+          "published": "2024-02",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-042",
+      "item_id": "investment-theses-52-hyundai-mobis",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 52,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "b31a4b41bd3602d8aab50c5bb94e95191166e399296e8a7ffe938bbb925cf0a9"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0c8d016a0ea935aeeda06a521526dde7b3c36da647801af03ec9b21b5de883f1",
+          "expected_previous_hmac": "e94a552bbc436cf84c27a4558ca2c1eef7e27619951579d392b59b5d1fe625d3"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "31e269e68935837d647b7a9804e3f8639bf3947494a33d6d19050461f6475d28",
+          "expected_previous_hmac": "46dea98da7dc15fddf2018ca8f34aa2c07f37f41b0fbe59d4a483bc1386a513a"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "93e671e8b60f2397d4ba4068eff4e198c39527aa2f5c5dee13c73c11ab17ab02",
+          "expected_previous_hmac": "27974ecfbc06e6531346a4a6b5bc199bcfe7b5dd4186fa6406a7cfe2fb440e8a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+          "publisher": "SKAGEN Focus",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-043",
+      "item_id": "investment-theses-53-renishaw",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 53,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "5d9b66dbc3308d8e0f20e8269a188093c753f236e6800e073083b91c921c5b4c"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "e943548cabcde63da09223911f14b617ff05fd23ddef2c389c906cf6d7a7ef26",
+          "expected_previous_hmac": "6d56f48a8ab1e6e4c3903971a5aa4a96a7fabb968f8a9cf6c3db1fbaea617f9f"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "97c801a235f0e515fb899b57353cad015998735f8f19c32fa3b144445808273c",
+          "expected_previous_hmac": "e3335aea19ac2f7d17719160e4a5854182a90380dfc3696969bcf122ce7ad66c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lazardassetmanagement.com/docs/57279/LazardPanEuropeanEquityFundCommentary_201909_en.pdf",
+          "publisher": "Lazard Pan European Equity Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-044",
+      "item_id": "investment-theses-54-abb",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 54,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "55267bf696ad68b7aec9071f25b286c260b81c03626050aeb2f0a1f86fc63d57"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "cd9c3d757c6489803a53e6349a4831bc4de271b2e3918f7fdeae0d8afd182e84",
+          "expected_previous_hmac": "b08bef5c61949bcb46138f892c20d6a108d2720abb6d5a5d470a6914fd325850"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "505cb463b7b2ed9b3efebe5d19b6153425240f3d90b9cde51337c618942203a6",
+          "expected_previous_hmac": "13e080e6788ac8e94285c38b76d82e38746e139ee43576446138fd4f25e6671c"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "2ab21d563b51aed36176ec7124a1a331f37136bed72981ecc0aa1615fa6282a5",
+          "expected_previous_hmac": "813e4fbebaf6d545a218940a5eb587f3826629f34d206d2970f3d1bb08934359"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://am.jpmorgan.com/gb/en/asset-management/per/insights/portfolio-insights/investment-trust-insights/uk/european-equities-macro-catalysts-and-compelling-valuations/",
+          "publisher": "J.P. Morgan Asset Management / European Growth & Income",
+          "published": "2026-07-06",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-045",
+      "item_id": "investment-theses-55-daifuku",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 55,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "3c078fbeea1f2ad3e58eda0291c41ac756ad8597b9e5eb10028b4078ce58cee1"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "ad3229e71e70705cbd2c0057e7337bba3e5a22aa34e347f296babc4d658675a3",
+          "expected_previous_hmac": "fed277f12306ef8e12dd2d8cf4be2742ffc68888fab1fa97a25aee01e78c90f6"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "0f869f61780f599d94f64b65171e88dfa0096ca960af8401b05926e4d638584f",
+          "expected_previous_hmac": "6b5fd4791eeddb598423cc023bfbcaac48d16704687adf3bcec107dbe75cc632"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "2eec57a9dea7733713b4a192671815a9bcda6f15d84006fc827e43663b2d64f8",
+          "expected_previous_hmac": "85275023c96845bffe226066bb1f12cf9cb5e3da904eeb0d77744dab8cbd8364"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.arielinvestments.com/wp-content/uploads/2026/04/1Q26-Ariel-Global-Fund-Quarterly-Commentary.pdf",
+          "publisher": "Ariel Global Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-046",
+      "item_id": "investment-theses-57-alphabet",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 57,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "f124f88af1f74abe43f3cab400ee02a8f2aedd6a05d2d0e73830e3cfb05fea04"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "c40489650a0b733122a972fc40fefb041d5ad3ea56fef5fa77bba54535969f97",
+          "expected_previous_hmac": "9d8974f5e7bff6b12b677eedd753279f9a9c9d92e8bfe24493d350a36ce3e52a"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "0ba08a84cc8dd011f87e9d99bed58b73b1393a9205d0c7f56db406c0dacf212f",
+          "expected_previous_hmac": "f4a00eafbb4800c6bc42d149803b76674daecc3971b6e3f37b490b036bf3787c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+          "publisher": "Brown Advisory Large-Cap Sustainable Growth",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-047",
+      "item_id": "investment-theses-58-alphabet",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 58,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "7479470776cabef94302e8fdc452b2d1a62ee7ae81c25f2031b5b1480a553827"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "d665c816057f39cfdd3b744283bea85ede3afea9741636a518c39959484dc961",
+          "expected_previous_hmac": "cb6536415f8bb3b0372e9823925306c6795f1fed8c93f1256102837b1f756aff"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "c4b46759827d7232961e617889980bd7f777f4a11af097a5c7fc9f018659123a",
+          "expected_previous_hmac": "c9dcae8510bb9176df0a0a2a3a994fdd0b95ff550a13e8e150fe5193a1b9757b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://marlin.co.nz/investor-centre/portfolio-holdings/?url=%2Fmarlin-portfolio%2F",
+          "publisher": "Marlin Global / Fisher Funds",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-048",
+      "item_id": "investment-theses-59-deere-co",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 59,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "9ddf69168ffba24b7ef385e39845782a57f4f8899d9ab64c6955c1281f19e265"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "1a285505af4e967834c35b122d2d86c7358a8a6a27d779059638362e292a9335",
+          "expected_previous_hmac": "f3b5015760363f512b72b4de7863ceb49b4835b43efa26661bcc6c70bf828eec"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "85d05dee2dcff5f5c1cd351f4a8f7ee62bd414c1caf6804bc65b7fa383dd2c27",
+          "expected_previous_hmac": "5b00a106940055e3c4d9b5171b88093ff683cfa3748906b45ebe50c1e512d170"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/jmrfspms/baillie-gifford-investing-in-a-sustainability-revolution-april-2023.pdf",
+          "publisher": "Baillie Gifford Positive Change",
+          "published": "2023-04",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-049",
+      "item_id": "investment-theses-61-pony-ai",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 61,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "d3ce9809aa742201230e36e3ed06b9c32e0d9b9f8e891ff6f03bd4f8e51ed103"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "dc5485335d213da19d2385d18f736930a1d6ae2fe7901f1b137a0c1b161a1873",
+          "expected_previous_hmac": "524037a4295d455f87f94a643a8eeec9a6d28746ba93fc59231b603a7d309ae1"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "c5d6a1907c14b0ce91f2ecb374f12d71c8633ab651b945e977636196c85bceac",
+          "expected_previous_hmac": "062cda32110b4e7296519d141beb721913f13056214b9a85bd43fec54980e060"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/sites/default/files/2025-11/baron-funds-quarterly-report-9.30.2025.pdf",
+          "publisher": "Baron International Growth Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-050",
+      "item_id": "investment-theses-62-pony-ai",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 62,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "97ee16ceece81997426de76478174c78161a69b7c954b88edb27366352c41d3f"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "2318d22d788c5116f7722f8fd523d25e5de71f023825ae193a1c3114ad63b94b",
+          "expected_previous_hmac": "83ccab55984cc4d01968b6c22fb5c1c8e68d134ff5ee0ffbf699b52faac86428"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "362d5c56d8f75ee0991caaa579073a97da63d3e77acc306ca8d8ba03a174c0f6",
+          "expected_previous_hmac": "f00c927edb5e6c8af437e6c425b4961cf454a70a81cd1198145cb4ab611c32c1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.platinum.com.au/the-journal/asia-tech-the-future-is-taking-passengers/",
+          "publisher": "Platinum Asset Management",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-051",
+      "item_id": "investment-theses-63-illumina",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 63,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "95b3f840ff274e4af51ad0c6a7f07a14ae8206db51572420e4522f03b9f55304"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "c4e4b9165c06561b28336cf1a3e9e04b659bf7920c6ffe30cd80d48acffb193a",
+          "expected_previous_hmac": "6e03b2b02351a80b1b86e6e2360eaf12a0eeb749a77250fd02d2c01405df033f"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "af44d454dc70471e1b06f96742004b9c0e9176c2073be0ead00b6c63f3a4a079",
+          "expected_previous_hmac": "c697d210d8042dff66688c4e1da999c8ba3706a7a1dfb22460c7e03ef1022a6d"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "55cf7f8b84e8e4d16593ffd9b6bfbdb389ef31d58a0580ff627c35e45852e52c",
+          "expected_previous_hmac": "101f94847ceed2f9b7bf027c3f9dfd683a4c8275929b5db8ffee25d60f977453"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "84e5157cd98c8e7e92dc00e11e20861da699b7c57421991f30cb4128977c84e5",
+          "expected_previous_hmac": "e9906a29309d777222816c096840e207b99de50cad2574729f7e07bdc9598bf8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2023-q4-reflections-illumina-10043520/",
+          "publisher": "Baillie Gifford Long Term Global Growth",
+          "published": "2023-12-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-052",
+      "item_id": "investment-theses-64-samsara",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 64,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "41588ca8c9fc7dc27ed41c5d3fabb5d98511703a27095b617cd6aec3dc1bce1b"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "520ba3e6885c8f84dbe8cb1fc7d8edbf4297a975eb65dafe942a453ca191377b",
+          "expected_previous_hmac": "d0c1c640e1247766b2c3ebb03ac97e5efafade6118d9d3b7bcee4df8c19bcaff"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "0fc6db8f9f45c55535cf3b520816662aa1e6c907572037d8a2809fe7fc8f4ca8",
+          "expected_previous_hmac": "5a9f1cb2a5cc37555b5b74642ebc93572c751070eedf4415dda93104825236b0"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+          "publisher": "Baron Technology ETF",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-053",
+      "item_id": "investment-theses-65-cadence-design-systems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 65,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "73014b4aff926212b8330d8a3e5d0befd758d00d6624d23e713188d74fab4a2b"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "8117099de45ba424d2592d6b15a12a1a1cc3d1bb555ffac5ffda09d4dffd2bd8",
+          "expected_previous_hmac": "5fcd1204f532dc8644a6d4e43caa736a2e8c482e930b19c7c3c21ddcb7c53c11"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "f55828d71bfd419fa6158a930e5be192b3d67b16850f037575a0e558ab14e1fe",
+          "expected_previous_hmac": "605887ccc6cef3663f367f90a3ddea760fdb52f31b91cdbdee2615ba441742f7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.brownadvisory.com/sites/default/files/Brown_Advisory_US_Sustainable_Growth_UCITS_Fund_Presentation_Extended.pdf",
+          "publisher": "Brown Advisory Large-Cap Sustainable Growth",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-054",
+      "item_id": "investment-theses-66-jenoptik",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 66,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "a0afa6985fdc325aa6aa421d4695b8c949f6744ee001260189368434e45e50d7"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "a885d14ca798a70400797f64607533e93de34b93a137da0053bd4ebf7baa1c09",
+          "expected_previous_hmac": "478c576daf68e614894d17d8fb0e0c569ea8306bd6aafb8e46ec3402519fb9f4"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "a2a221b02cc026d7694eab553f185bced02e54ebd6882efc750b05b72df50be6",
+          "expected_previous_hmac": "9d0d0753c263fcfa79a5e261dfc5f8c567c9f3b3cba7c742d09c328aadf5d862"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://oakmark.com/wp-content/uploads/sites/3/documents/Oakmark-International-Small-Cap-Fund-Commentary-06-30-2025_v3F.pdf",
+          "publisher": "Harris Associates / Oakmark International Small Cap",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-055",
+      "item_id": "investment-theses-69-global-unichip",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 69,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "fdc9655fa559ffa52a8a869e87ef282284ada81278ff256f029f11a32f49a143"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "9a0344d885dc0e13552a30b728127fa2643a50f776bfafc9c86fb0412438044d",
+          "expected_previous_hmac": "ea48e91c8fc712ef554470d0a440d9a75b7fdea807505cafd6d6faac7ca9ec21"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "e900a2c39dca0b566b6ea04d7e614585e13458f9c6fbfc7e5967daa277ffa269",
+          "expected_previous_hmac": "5ad96990e3e4b2cd96738b5451ea06e00c7d167280ec370c7eab755d896441f9"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "f420a28a74a961263d1e64334d2336cee9a0315b0cb6dfc9a9dc8f95c44941c4",
+          "expected_previous_hmac": "aaaf00d776f4447dd4de65470f4e0a5016b484e565e6222d0eb19b3596ad5384"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2024-q2-why-smaller-companies-matter-to-us-10047613/?printversion=true",
+          "publisher": "Baillie Gifford International Smaller Companies",
+          "published": "2024-06-12",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-056",
+      "item_id": "investment-theses-70-kalmar-corporation",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 70,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "6b841466af1874af62cd15b6940f4189263f74e8d42b5f2ebee3dd7731284c8d"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "bce589b137a4cd1a7c1bcd9165c46b1c26a7ba6bd5dd0981278f282f859cd753",
+          "expected_previous_hmac": "4f97fc758aacf975b57536c831a8571236c147567b69f600b29bcf732fb4a7da"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "52f966cd63d9a2559ad9da594f7a87d4b025d103c4e1db66c7e47d5b6fb9331e",
+          "expected_previous_hmac": "c92cf1d705e3592345a2588ff448e51e549ec466ab1c3fddcd972490ebb29ca5"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "85e299d681bf93cb7cd376c8ecbacf38800da25ebce4288f110f442bdde54610",
+          "expected_previous_hmac": "265f692dbd4f65d485b5b303e0530ed2d60e8a3eb9254bd34350c220729fa38a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skagenfonder.se/globalassets/pdfs/lux-market-reports/skagen-focus-lux-b-eur/skagen-focus-lux-b-eur-factsheet---q3-2024-eng.pdf",
+          "publisher": "SKAGEN Focus",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-057",
+      "item_id": "investment-theses-72-schneider-electric-se",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 72,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "c64a63bd962e14036b1c6b19a48c7a8b5f6afad2a2f7ff443f22d887aa817588"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "9d03594c3a74aff0a78a72052af39f0b5d15d07cde2385c986253920cd47b6b4",
+          "expected_previous_hmac": "f25c8d912cce95586832ddf5ecd12acf8ba4099b5ecc531705a34e0393ac68b2"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "9faf3b261b704e2e17d7195994b90dfb7c974ecef1226555e22a996e557bc0e9",
+          "expected_previous_hmac": "ecd89caaed655447a48423b861f12a4f1d8adf9209a342f23e9c9a635019b068"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "71f02a54ed329c091ae8c21ef4934bffb857047498a219200e9e205c53d2631c",
+          "expected_previous_hmac": "eca9c77b24e22ee4790f5b7b751b623a62471a31bc923d15623ea9208c508da1"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.nordea.lu/en/professional/insights/when-the-tap-runs-dry-the-long-term-investment-case-for-energy-efficiency/",
+          "publisher": "Nordea Global Climate and Environment Strategy",
+          "published": "2026-10-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-058",
+      "item_id": "investment-theses-74-coherent",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 74,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "c4eb1af36395820d41fad0cd1d91b4694824a449fe040596061e85b25bcf3b85"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "0a6e700cd3ab632f579a724a5a36ee2397cb4f21f357f5debbd7841f258e956f",
+          "expected_previous_hmac": "5c8064f8e6c68f9108f3c9545be91c2b11381ac6c96b6e24ba951debab7f7417"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "ee1373fea30a73ee4f201a901cc12ef2ab1dbd49ec28d9e43ae68aa709225c77",
+          "expected_previous_hmac": "082f552296d47259a1508bfc89b2ea8fc05120ce10f1714b38476302081ef527"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-smid-cap-etf-q2-2026",
+          "publisher": "Baron SMID Cap ETF",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-059",
+      "item_id": "investment-theses-75-coherent",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 75,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "42071e8c954d65b058e911133cb2f0052c4b0feadbea7a569675596cd5ba6ede"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "5c4a0ea00ecaec66b1b948bb3b164d941618926b9c92776d4a1aea13f2e6ae79",
+          "expected_previous_hmac": "26151b6353c411954904ebabc8901d131aa8f232ece85b2e5db5ea029ca72e33"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "e0b2794cf9836e6c8e0428d8b55687cc957b8f29da4eaa2f6df88e1ce63e9a52",
+          "expected_previous_hmac": "8d7b220bd1776d944176b9e2efac11ac83d32b3fa85184230269bfd3b66c45e6"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-technology-etf-q1-2026",
+          "publisher": "Baron Technology ETF",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-060",
+      "item_id": "investment-theses-76-softbank-group",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 76,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "26903c4b3c0f7c1d73eb982803bbc999a223382128dffbf7c011ad1d0b6ecb3b"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "665b178bdd4b98dbc015607d92e5926d3334c58ed47c3e51f6702837eb1f5fe7",
+          "expected_previous_hmac": "2372810ca578d45d3936b796de64d9b868bae97a8f63f152dc9f5a6d65bec2c3"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "a63be39dffc070aa70931a27b4c01850ee2531fe7b7842d59c68a19db319b109",
+          "expected_previous_hmac": "9c1f34af687dc51b125e0cc32fa7c6dba137bb2617aa1906f524344ff018631e"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "d10fd8ad04b8f63a1ade5e19c27aa2f3779902d1655105215fe3c6f89beb847c",
+          "expected_previous_hmac": "814b7be9e273dddb63825f0905306d2f82a33a9de57bcba666171c4d10a3a71c"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "647c811bc273adee38ab4fd208975f2c37dd0f26dbe7d657c042268e9cd70b6b",
+          "expected_previous_hmac": "999e8f5e67d7eb9e05b61fd7beed06016798570456f1dcd6678e5835eaedd6a9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q1-intl-future-focus-sonrise-again-10061945/",
+          "publisher": "Baillie Gifford Japan Trust",
+          "published": "2026-04-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-061",
+      "item_id": "investment-theses-81-advantest",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 81,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "7699de5f79accd6c273659d64c6af8f67c2a4fefac306a15f28345a76e665a52"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "02ce562bc3d3111d8b4ed20b1e718397a9c75b869d79f19431ec1983d312845c",
+          "expected_previous_hmac": "b8c38cf18007756fbdc2e8da6089994ec5df76654f2bc441f567664898332fdc"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "2543f9cb75a5b2a58ee843e8ba1ac680046a012e70e29b45ae7109fc809bfa51",
+          "expected_previous_hmac": "0053e50be5078aac03d7ae4b613e6bbcb99dfb9757238440fcb58eab322bd049"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "500a59164fa11f846d5188e33a18c1af7e11f9757b0696a551982577bf9bbe1d",
+          "expected_previous_hmac": "0d78c1af2eb47602caf55e24ad272255aa61f271b328c5b88c5ab5c640bfeef3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+          "publisher": "Baillie Gifford International Growth",
+          "published": "2026-08-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-062",
+      "item_id": "investment-theses-82-constellation-software",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 82,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "495bb7ef646a94a24bc80381870948debb9d9bbaa3534a1aedd30598ec3f49c2"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "3ed5d8d88afdf3255f5881b4147dcafd22cf5f448db5a432d42cb7e03c897d89",
+          "expected_previous_hmac": "67a8c5936b1af1e8c52e23efb9f34540092e921478a5d630c3fbc3366400c1c2"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "549663ac6bf35278a55dc9723f379d5332c47847160947c5cdf64056c820e60f",
+          "expected_previous_hmac": "cf8437d9f6f3ad79e1baee220d067509a5a6c3cc78378cd5f12305ec40971a7f"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "dedb5071c24f9a880fecf7fbe8071e91cefaf12cdb33cb9347be5e693ced4b29",
+          "expected_previous_hmac": "0c57299f15f52522ab24a77c282db2d37f97fee6bb7a539ee0a97c9552149190"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q3-nibblers-and-gobblers-10056803/",
+          "publisher": "Baillie Gifford",
+          "published": "2025-08-01",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-063",
+      "item_id": "investment-theses-83-constellation-software",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 83,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "d733f529108ded396a9b39ec190a225a4be02e8ef3362688368779ef92afb82f"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "a786030c4d47d792cbecc6ba4b3a20e382790ebb67a09a78997a91f362da5ad8",
+          "expected_previous_hmac": "1403ec19c9e9cadcf8db47e4289e9bf580178c7278e6ce03592c113d1cdc009e"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "9842ab858a25e090b499496df679817f7624bf986ac7849a0849ac4dcd8ed946",
+          "expected_previous_hmac": "01fb16f5792b82f8364149841c4fc8f5cc6ff908e6160a44a0385e0f19a179e3"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "7aef8ab5c899df9d7ad3dcc565702e0a69178914b95f2c8afe17fffc4299aa3c",
+          "expected_previous_hmac": "e2c8cc8cecbf56d0968bee35471d61600b958c9fe90a5860a5e24cf000790cea"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/uk/individual-investors/insights/ic-article/2026-q4-core-growth-dark-horses-in-the-ai-race-10066741/",
+          "publisher": "Baillie Gifford Core Growth",
+          "published": "2026-11-16",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-064",
+      "item_id": "investment-theses-84-astera-labs",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 84,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "640215c5ba6152548ed133dcf8d66bace6d2ea39fe6cdf5674a6e8bbe4274b69"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "c020d7877b9bf6da98bd965ed1fa04737bfbc8df323f8bf5fba48bc85672f95b",
+          "expected_previous_hmac": "129cb66db03da923a44e503761d52620ebfd77c015f1f3cebeaa68f08104e493"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "623765b3c7f7b960a180df963a0538ab41d4f7fd947bb63de0ff794c3eba1299",
+          "expected_previous_hmac": "894b588f05154f8b3bec11c4b65c3194c75d480163da6778c3c454d34f3b07ce"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://media.bailliegifford.com/mws/3dana1ec/20261020154930-baillie-gifford-global-alpha-equities-fund-investor-report-q3-2026.pdf",
+          "publisher": "Baillie Gifford Global Alpha Equities Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-065",
+      "item_id": "investment-theses-85-lasertec",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 85,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "b4727638e91739a84e85679e67e5b1bf061bcad129e6bec2a49c02aef4ecb250"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "dcc116fed0ef6d59fa449466b015812f7426f443d25c600031264574fdf0e50d",
+          "expected_previous_hmac": "6e871ec5231d40d768c5155a846284111d989691584003c2181b41fadc5fb5de"
+        },
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "1bdf53beadbdab73b808ffefa554c38daa1645c3d5117dde34d77b1ec746484a",
+          "expected_previous_hmac": "b48b2e936f24afe07a1668ea20f3fe6ff5eee50c263504420fd002d4b26e5730"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "c617e172881d387969a1a5a460b3c6f6a7d845c45d1006bcec974d045b2c1e2d",
+          "expected_previous_hmac": "4039169c2981bf439ffcf6b6454f6581fa63ab7d3ea341ddab0fddbf7438ff71"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2026-q3-advantest-where-complexity-creates-value-10065060/",
+          "publisher": "Baillie Gifford International Growth",
+          "published": "2026-08-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-066",
+      "item_id": "investment-theses-89-elastic",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 89,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "177df4004fef28052b9e5fb0b140d4b48303568d153226939e8ec512766b8f19"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "3f3190e608bbfcf99378505c363ffec2375905fb7f3b018cb259afbb5caa6ec6",
+          "expected_previous_hmac": "0daa89a77c8ad21df79726843b191d6d6549f6bc44307d2baaaa359c13c53259"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "899d091cc6f141975e1edf1e0c37e267dd1cd98828ef405f5b5a4f5c3676ba18",
+          "expected_previous_hmac": "1102e3403ad1adc77846527c6f2ba220cdd715c2d2e6b235e1865d5385fdf705"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bailliegifford.com/en/ireland/professional-investor/insights/ic-article/2025-q2-quarterly-letters-q225-international-growth-quarterly-insights-10056114/",
+          "publisher": "Baillie Gifford International Growth",
+          "published": "2025-07-10",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-067",
+      "item_id": "investment-theses-90-konecranes",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 90,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "5fce7bd18ae9776e1e77f9d66deb1d97f32216ee380511b109cbb6091f8a832c"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Publication date",
+          "private": true,
+          "proposed_hmac": "dc776df6e8aeb8f9f827d5e77d5d4d2024ddcd725f3e5a2215ead8c94ae62b92",
+          "expected_previous_hmac": "81597504a8b9d8072186756876ca3f5362c74de605aacfec20764a0f84920897"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "fe8d48dd4989214ae393f2864e4ecae61891dd65f468ad6f40468948b628dc59",
+          "expected_previous_hmac": "d76569c5bd4bb474186629cfa2e981221b631dbf4f942b320d44a2284592fcd6"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "dc4226940e363273ab76c2b89303d71722f6e6acc2ee6d27ea67945bdd713b17",
+          "expected_previous_hmac": "c5dabb00a04e89572bee3d5f7a8d3fe214bc0ad200fc22fefc418555657d04db"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skagenfondene.no/en/topic/investment-philosophy/skagen-focus-continues-strong-performance-in-third-quarter/",
+          "publisher": "SKAGEN Focus",
+          "published": "2020-10-13",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-068",
+      "item_id": "investment-theses-94-allegro-microsystems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 94,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "29b7d2be90b82d387bbf9a1c7022f0d6f6b0f0f4f31df802257e69222276afbb"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "1fa8d92ca5dc2f10f2cee1cc4ad511375046da35e49b867fa0fc1134d337c195",
+          "expected_previous_hmac": "82caacca047d5838d7ec5c82941621c304b6d6b0b0b88f128a7b31151d0b469a"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "c02cc51acddcf7cc3e5bdaf4e72511f9b710840b7d1eb0d464bff26ab3380a85",
+          "expected_previous_hmac": "899de75930a12ba71cc538e0524698a79d7c15f40e439bd3ef5658dcf34c7c2f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+          "publisher": "Baron Discovery Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-069",
+      "item_id": "investment-theses-96-obic-business-consultants",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 96,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "314b7760d089c8b51fdb19ad04fcd029ea3b72d7ee588811ae91cc2078d9fe4c"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "32cd60f76edb05716708620749c0ae4b9a0adec917b6b1269d5e27fee8c56e1d",
+          "expected_previous_hmac": "3d75e866f71d3b569656e364082db5a4ed5d7f5c8ec8f20ad49fc0394a8dcc31"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "42fc679f345479eebca5c69994655bd8f51d9ba2828707fb10554d60ad247685",
+          "expected_previous_hmac": "d77a7443ca196f1f419a0685a4ed86dbef78a0bc1e709a36f0fa7210a915d458"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "7dcfc50bc4346b4afa711677b4ce6e3fffe59aac37b3ec6d8cec627f910dbb10",
+          "expected_previous_hmac": "cda896efa1e298bdaadb102d03435326b7a1e1cc6cabe4c6f99feca164da5df5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.royceinvest.com/insights/commentary/semiannual/royce-international-premier-fund",
+          "publisher": "Royce International Premier Fund",
+          "published": "2026-08-05",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-070",
+      "item_id": "investment-theses-98-indie-semiconductor-inc",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 98,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "14b5001f4d7b44e6957f9f5ade009e21f07897f10fbfa7920c36849cbe6dfdf3"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "e45854640a23dcc549f15e69c412947effba1a68b7cbfa2dbbb80fe3087fde89",
+          "expected_previous_hmac": "c5b66df23a3b328365fb1368f93ed69c5d2d6f388e811d0da16d67619ba70f49"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "89636288e120a0596cad57331f29d78f37baca7be345f227b90e7626a53a7cdc",
+          "expected_previous_hmac": "6941b13a6fd97bb5d49297a6de495ba7dc8d5ff8e3a1669b57e893788a0f36f3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/quarterly-letter-baron-discovery-fund-q2-2024",
+          "publisher": "Baron Discovery Fund",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-071",
+      "item_id": "investment-theses-99-indie-semiconductor-inc",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Investment Theses",
+      "row": 99,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Company",
+          "value_hmac": "2b1c9103138993ed39507ad8db45a2725c5602fa98c65f4b2516a0b3a25809ff"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Valuation / investment rationale",
+          "private": true,
+          "proposed_hmac": "55c89f108c51535d576b04780336817fdba65c1d16aa69ddff8c504299847602",
+          "expected_previous_hmac": "5c738bfb4001f19f57cadfd690c2da3f1b5ba4cabbbadc71d662c82cc1b47e91"
+        },
+        {
+          "column": "J",
+          "header": "Limits and evidence status",
+          "private": true,
+          "proposed_hmac": "59d56cfdd947a8f64e0d04425e3f151ccef11975d0a40a07b2678e00666a19e3",
+          "expected_previous_hmac": "e4e8951ea477a865b03526d8c9ee3fafa3b70baf6d922e4fb1268473f3e32eed"
+        },
+        {
+          "column": "R",
+          "header": "Position / stance",
+          "private": true,
+          "proposed_hmac": "4dc41f988723b44a43167d1f3d4e5a9735fb7b8df28b9abc991d42bddf1bf04c",
+          "expected_previous_hmac": "8aeaedfc0fa4177ae24a7b3fb5420b4a238c74e3e15179f852a4c33b062abdf5"
+        },
+        {
+          "column": "L",
+          "header": "Verified on",
+          "private": true,
+          "proposed_hmac": "262006f474e7fbb1eefd7c2c153804f647b008ca20298f45b522ececb714e7c4",
+          "expected_previous_hmac": "3b255f6dc1ccc7fc1ba97d6d6f58bbe5bf0596d208a2ab9cee3c3c34731d9e3c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.baroncapitalgroup.com/article/strategy-letter-baron-global-advantage-strategy-q1-2024",
+          "publisher": "Baron Global Advantage Strategy",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}
