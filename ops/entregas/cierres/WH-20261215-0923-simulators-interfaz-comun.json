@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261215-0923-simulators-interfaz-comun",
+  "tarea": "Integrar el planificador G1 en la portada y unificar los controles y el ajuste de pantalla de Simulators.",
+  "origen": "Javier, petición expresa en este chat; zoom confirmado al 100 %",
+  "fecha": "2026-12-15T09:23:39+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Unitree G1 interactivo directamente en la portada, seguido de Asimov; catálogo completo y direcciones anteriores conservados.",
+    "Trece laboratorios propios con cámara de ratón, pestañas compactas y barra común de ejecución, pausa, paso, reinicio, velocidad y exportación según sus capacidades.",
+    "Revisadas las 21 fichas; contrato compartido para futuros laboratorios. Dimensiones, límites, políticas y motores originales conservados; tipos de ejecución identificados."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulators",
+      "url": "https://whyhumanoid.com/simulators/"
+    },
+    {
+      "etiqueta": "PR849",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/849"
+    },
+    {
+      "etiqueta": "CI completa",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49492099121"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49496272787"
+    }
+  ],
+  "despliegue": [
+    "PR849 fusionado en e9501808011287e0e126af1ef62f16a03c818806 tras CI correcta del head 6e743906e120ba623a392345c7b61a91c6638b8b.",
+    "Pages 49496272787 correcto; 42 recursos públicos cotejados con la versión publicada.",
+    "Producción verificada el 2026-12-15T08:23:15.546Z; 110 comprobaciones de navegador correctas, sin errores JavaScript."
+  ],
+  "verificaciones": [
+    "Escena y transporte G1 completos al 100 % en 1280×720, 1366×768, 1440×900 y 1464×856; controles primarios accesibles por pestañas sin desplazar la página.",
+    "Ejecución, pausa, pasos, cámara, exportaciones, teclado y pantalla completa probados en los trece laboratorios. Asimov: 32 comprobaciones con ambas políticas; paletizado: 47 con resultados originales conservados.",
+    "Cinemática y límites G1, identidad del motor privado del Planner, generación, protección de datos públicos, enlaces y CSP correctos. El ZIP coincide con las fuentes; Blender y geometría OEM conservados."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Aplicar el mismo contrato y sus verificaciones a cada nuevo laboratorio."
+}
