@@ -67,3 +67,14 @@ Criteria kept in the records and left out of the global filters:
 `WP-20261215-actuators-components`: 178 new Components rows, three enriched rows and 180 Component Classification rows (CMP-ACT-001 already had one); 9,456 cells, none private. It needs 178 free rows between the last product (row 213) and the CATALOGUE NOTES block (row 215): insert them at row 214, so the plan fills rows 214 to 391. The plan already names those final rows. Its preflight passes against a simulated prepared workbook with no conflicts.
 
 The parallel enrichment plans of the same day (`WP-20261215-components-trust-01` and `-02`) update other existing rows and Component Robot Relations, and share no cell with this plan. Preflight also passes after simulating both, so the order of the writes does not matter. Component Classification needs a grid and table that reach row 186.
+
+## Import order
+
+The product import takes up to 50 IDs per run and checks the whole Component Classification tab against the products already stored. The classifications must therefore reach the workbook after the products are in D1:
+
+1. Write the 181 Components operations of the plan (9,456 cells less the 1,440 of Component Classification: 8,016).
+2. Run `component-links-products` in four batches: CMP-ACT-001 to 003 with 019 to 065; 066 to 115; 116 to 165; 166 to 196. Do a dry run first and check the D1 budget.
+3. Write the 180 Component Classification operations of the same plan (1,440 cells) and run the full readback.
+4. Run `component-links` once.
+
+The change to `server/src/components/catalogue.js` only extends the list of metric names kept in step with the browser file. No Worker code reads that list, so the import does not need a new deployment for it.
