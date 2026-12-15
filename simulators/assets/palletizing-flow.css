@@ -56,3 +56,15 @@
 .simulator-palletizing-flow nav{margin-bottom:1rem}
 .simulator-palletizing-flow .scene text{font-size:23px}
 .simulator-palletizing-flow .scene .small{font-size:21px}}
+
+/* Shared transport and parameter panels; the SVG remains an illustrative 2D process model. */
+.simulator-palletizing-flow .swb-panel #controls{grid-template-columns:1fr;gap:0}
+.simulator-palletizing-flow .swb-panel thead th{font:inherit;white-space:normal;letter-spacing:0}
+.simulator-palletizing-flow .swb-panel tbody th{white-space:normal}
+.simulator-palletizing-flow > :is(.eyebrow,.lede,.hint){font-size:13px;margin:5px 0}
+.simulator-palletizing-flow > h1{font-size:26px;margin:5px 0}
+
+.simulator-palletizing-flow{padding:8px 0 16px}
+.simulator-palletizing-flow > .lede{max-width:none}
+.simulator-palletizing-flow .swb-panel #controls label{margin:4px 0!important}
+.simulator-palletizing-flow .swb-view{user-select:none}

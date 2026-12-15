@@ -23,5 +23,7 @@ export const workbenchProfiles = [
     panels:[['task','Task',['.presets','.controls > label','.controls > input','#threshold','#run-error']],['metrics','Results',['.telemetry']],['info','Info',['#engine-status']]]},
   {id:'newton',root:'#newton',title:'Newton · Contact replay',mode:'Recorded CPU output · no fresh physics',view:'#newton-view',status:'#newton-state',time:'#newton-time-value',play:'#newton-play',toggle:true,timeline:'#newton-time',
     panels:[['task','Task',['label[for="newton-preset"]','#newton-preset','#load-newton']],['metrics','Results',['#newton-metrics']]]},
+  {id:'palletizing',root:'.simulator-palletizing-flow [data-palletizing-lab]',title:'Palletizing · Flow',mode:'Illustrated process model · invented timings',view:'svg.scene',status:'#scene-stage',time:'[data-pallet-time]',play:'#replay',pause:'#pause',stepLabel:'Step 1 s',
+    panels:[['task','Task',['.presets','#controls','#compare']],['metrics','Results',['section.card:has(#results-title)']],['info','Info',['section.card:has(#sources-title)','#settings-help','#try']]]},
 ];
-export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1'];
+export const workbenchLabPages = ['native','uaibot','bambot','reachy','rwm-lite','humanoid-workcell','asimov-1','palletizing-flow'];
