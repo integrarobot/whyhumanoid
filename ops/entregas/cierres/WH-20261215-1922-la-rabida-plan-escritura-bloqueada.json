@@ -1,0 +1,39 @@
+{
+  "id": "WH-20261215-1922-la-rabida-plan-escritura-bloqueada",
+  "tarea": "Incorporar el caso histórico de La Rábida al maestro (Other Robots, Cases), con el enlace a UR5e pendiente, relectura y PR para revisión",
+  "origen": "Javier, con encargo expreso a Claude (WH-20261215-GMV-LA-RABIDA-MASTER-CLAUDE), coordinado por Codex",
+  "fecha": "2026-12-15T19:22:40+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "bloqueado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Plan de escritura WP-20261215-la-rabida-historical-case-01: una fila nueva y 19 celdas, con los valores en un fichero privado fuera de Git.",
+    "Revisión del caso en inglés, con las cuatro fuentes públicas abiertas y cuatro puntos por comprobar.",
+    "Traspaso añadido a ops/weekly-update/state.json como awaiting_write, con el bloqueo. El libro maestro no se ha modificado."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR #896, en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/896"
+    },
+    {
+      "etiqueta": "Rama",
+      "url": "https://github.com/integrarobot/whyhumanoid/tree/claude/la-rabida-master-review-2026-12-15"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin escritura en el libro, D1, publicación ni fusión."
+  ],
+  "verificaciones": [
+    "El plan y su carga privada cumplen el contrato.",
+    "En memoria, el caso pasa el validador de Other Robots. Como internal queda fuera: 25 casos publicados y el mismo hash de contenido.",
+    "Comprobación previa de Codex, en solo lectura y sobre los valores nativos acotados de la pestaña: 19 celdas por escribir, 0 ya escritas y 0 conflictos. No es una escritura ni una relectura."
+  ],
+  "pendientes": [
+    "Bloqueo: la sesión de Claude no tiene una herramienta nativa para escribir en Google Sheets. Su conector de Drive es de solo lectura en este libro y no hay aprobado ningún servicio de pago ni conector nuevo.",
+    "Escritura, doble relectura, comparación de los casos anteriores y revisión visual.",
+    "Enlace al modelo exacto UR5e, en una revisión aparte.",
+    "D1 y publicación, aplazados por Javier."
+  ],
+  "siguiente_accion": "Javier decide qué canal nativo de escritura aprueba para Claude o quién escribe. El PR sigue en borrador hasta entonces."
+}

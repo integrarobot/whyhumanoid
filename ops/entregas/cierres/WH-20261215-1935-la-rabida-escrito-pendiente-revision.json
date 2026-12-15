@@ -1,0 +1,36 @@
+{
+  "id": "WH-20261215-1935-la-rabida-escrito-pendiente-revision",
+  "tarea": "Incorporar el caso histórico de La Rábida al maestro (Other Robots, Cases), con el enlace a UR5e pendiente, relectura y PR para revisión",
+  "origen": "Javier. Encargo a Claude (WH-20261215-GMV-LA-RABIDA-MASTER-CLAUDE) y autorización posterior a Codex para aplicar y releer solo este plan",
+  "fecha": "2026-12-15T19:35:15+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Claude preparó el plan WP-20261215-la-rabida-historical-case-01 y la revisión del caso en inglés.",
+    "Codex escribió el plan en el maestro sin cambios: una fila nueva y 19 celdas en Other Robot Cases, con estado internal.",
+    "El traspaso pasa a written en ops/weekly-update/state.json. El PR queda en borrador, pendiente de revisión."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR #896, en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/896"
+    }
+  ],
+  "despliegue": [
+    "No aplica: sin D1, publicación ni fusión. El caso no es público."
+  ],
+  "verificaciones": [
+    "Según el resumen de Codex: 19 celdas comprobadas en cada una de las dos relecturas nativas, 0 diferencias y 0 cambios ajenos en la pestaña de casos. El resto del libro no se comparó.",
+    "Según el mismo resumen: tabla, validaciones, fecha como texto, nota de retención y revisión visual, correctas.",
+    "Claude no ha leído el maestro directamente ni ha visto el recibo completo.",
+    "En memoria, el caso pasa el validador de Other Robots y, como internal, queda fuera de los 25 casos publicados."
+  ],
+  "pendientes": [
+    "Revisión del PR #896.",
+    "Enlace al modelo exacto UR5e, en una revisión aparte.",
+    "Paso a publicado, D1 y publicación, aplazados por Javier."
+  ],
+  "siguiente_accion": "Javier o Codex revisan el PR #896. D1 y publicación esperan una decisión aparte de Javier.",
+  "corrige": "WH-20261215-1922-la-rabida-plan-escritura-bloqueada"
+}
