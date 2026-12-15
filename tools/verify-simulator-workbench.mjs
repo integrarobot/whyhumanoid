@@ -11,7 +11,7 @@ const {chromium}=createRequire(join(repo,'tools/package.json'))('playwright');
 const policy=JSON.parse(readFileSync(join(repo,'ops/security/csp-policy.json'))).simulators.policy;
 const server=createServer((req,res)=>{let p=resolve(repo,'.'+new URL(req.url,'http://local.invalid').pathname);if(!p.startsWith(repo+'/')||!existsSync(p)){res.writeHead(404).end();return;}if(statSync(p).isDirectory())p=join(p,'index.html');const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'}[extname(p)]||'application/octet-stream';res.writeHead(200,{'content-type':mime,'content-security-policy':policy});createReadStream(p).pipe(res);});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=process.argv.includes('--base')?process.argv[process.argv.indexOf('--base')+1]:`http://127.0.0.1:${server.address().port}`;
-const browser=await chromium.launch({args:process.platform==='darwin'?['--use-angle=metal']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const errors=[],checks=[],panels=[];mkdirSync(out+'/checks-shots',{recursive:true});
+const browser=await chromium.launch({args:process.platform==='darwin'&&!process.argv.includes('--software')?['--use-angle=metal']:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const errors=[],checks=[],panels=[];mkdirSync(out+'/checks-shots',{recursive:true});
 let page;
 function check(value,label,detail){checks.push({passed:!!value,label,detail});console.log(value?'PASS':'FAIL',label,detail?JSON.stringify(detail):'');}
 async function open(path){if(page)await page.close();page=await browser.newPage({viewport:{width:1280,height:720},acceptDownloads:true});page.setDefaultTimeout(15000);page.on('pageerror',e=>{errors.push({path,message:e.message});console.log('APP ERROR',path,e.message);});await page.route('https://static.cloudflareinsights.com/**',r=>r.fulfill({status:200,body:'',headers:{'access-control-allow-origin':'*'}}));await page.goto(base+path,{waitUntil:'domcontentloaded'});}
@@ -41,7 +41,8 @@ async function inspect(id,{run=true}={}){
  await action('fullscreen').click();await page.waitForFunction(()=>Boolean(document.querySelector('.swb-expanded')),null,{timeout:5000});check(await shell.evaluate(el=>document.fullscreenElement===el||el.classList.contains('swb-expanded')),'G1: full screen opens');await page.keyboard.press('Escape');await page.waitForTimeout(150);if(await shell.evaluate(el=>document.fullscreenElement===el||el.classList.contains('swb-expanded')))await action('fullscreen').click();
  await shell.locator('.swb-view').focus();await page.keyboard.press('Space');await page.waitForTimeout(150);await page.keyboard.press('Space');check(!await shell.evaluate(el=>el.simulatorWorkbench.getState().running),'G1: viewer-scoped keyboard playback');
  }
- await page.screenshot({path:`${out}/checks-shots/${id}.png`});
+ // Software WebGL on shared CI runners can take longer to capture two live canvases.
+ await page.screenshot({path:`${out}/checks-shots/${id}.png`,timeout:60000,animations:'disabled'});
 }
 try{
  await open('/simulators/');await page.waitForFunction(()=>document.querySelector('[data-wc-play]')?.disabled===false,null,{timeout:90000});for(const [width,height]of [[1280,720],[1366,768],[1440,900],[1464,856]]){await page.setViewportSize({width,height});await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(250);const box=await page.locator('[data-sim-workbench=g1]').boundingBox();check(box.y+box.height<=height&&box.y>=0,`${width}×${height}: G1 fits at 100%`,box);}
