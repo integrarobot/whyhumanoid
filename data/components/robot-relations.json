@@ -1,6 +1,6 @@
 {
  "note": "Documented relations between a Components product and a catalogue robot (documented_use), or a robot and a technology without a named part (mechanism_only), as the cited sources state them. A relation covers what its sources show and nothing more: a robot version or subsystem the sources do not state is null.",
- "snapshot": "2026-12-15T15:07:30Z",
+ "snapshot": "2026-12-10T08:38:31.015Z",
  "vocabulary": {
   "evidence_status": [
    {
@@ -307,6 +307,20 @@
    "limitations": "Research build with a custom wrist and Dynamixel servo; not a Unitree factory configuration.",
    "robot_path": "/humanoids/unitree-h1-93/",
    "component_path": "/components/cmp-hnd-008/"
+  }
+ ],
+ "additions": [
+  {
+   "ids": [
+    "CRR-004",
+    "CRR-005",
+    "CRR-006",
+    "CRR-007",
+    "CRR-008",
+    "CRR-009",
+    "CRR-010"
+   ],
+   "exported_at": "2026-12-15T11:28:22.779Z"
   }
  ]
 }
