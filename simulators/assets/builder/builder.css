@@ -1,0 +1,16 @@
+/* Robot Simulator Builder: landing entry and download page. Uses the catalogue tokens. */
+.simulators-lab .builder-entry { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:24px 40px; align-items:center; }
+.builder-entry img, .builder-hero img, .builder-diagram { display:block; width:100%; height:auto; border:1px solid var(--line-2); }
+.builder-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
+.builder-actions > a:not(.simulator-launch) { display:inline-flex; align-items:center; min-height:44px; }
+.builder-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px); gap:28px 48px; align-items:center; }
+.builder-hash { color:var(--bone-2); font-size:var(--fs-small); overflow-wrap:anywhere; }
+.builder-hash > a, .simulator-builder li > a { display:inline-flex; align-items:center; min-height:32px; }
+.simulator-builder section { margin-top:40px; }
+.simulator-builder li { margin:8px 0; line-height:1.6; }
+.simulator-builder section > :is(p, ul, ol) { max-width:75ch; }
+.builder-table { overflow-x:auto; margin:16px 0; }
+.builder-table:focus-visible { outline:2px solid var(--amber-hi); outline-offset:3px; }
+.builder-table table { width:100%; min-width:480px; border-collapse:collapse; }
+.builder-table :is(th, td) { padding:10px 14px 10px 0; border-bottom:1px solid var(--line-2); text-align:left; vertical-align:top; font-size:var(--fs-small); line-height:1.5; }
+@media(max-width:850px) { .simulators-lab .builder-entry, .builder-hero { grid-template-columns:minmax(0,1fr); } }

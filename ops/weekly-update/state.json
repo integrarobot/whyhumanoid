@@ -4829,6 +4829,20 @@
       "private_cells": 0,
       "public_plan_sha256": "6c6fb9051f9249dcdf101672b28333571b90aab235ee2fc7c2bf7ee3d3d22947",
       "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-04",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-04.json",
+      "editions": [
+        "source:undated:humanoids-45-nadia",
+        "source:undated:humanoids-174-xialan-r03"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
     }
   ]
 }
