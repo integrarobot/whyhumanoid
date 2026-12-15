@@ -46,6 +46,10 @@ span.cls.cls-discontinued{opacity:1;background:color-mix(in srgb,var(--bone-3) 4
 
 /* filters and catalogue */
 .cx-filters{display:grid;grid-template-columns:2fr repeat(6,minmax(0,1fr)) auto;gap:8px;align-items:end;margin:0 0 8px}
+.cx-act{grid-column:1 / -1;border:1px solid var(--line,#d8dee6);border-radius:8px;padding:8px 12px}
+.cx-act summary{cursor:pointer;font-weight:600}
+.cx-act .dim{margin:6px 0 8px}
+.cx-act-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .fsel{display:grid;gap:3px;min-width:0}
 .fsel select,.fsel input,.pick select{width:100%;min-height:40px;background:var(--ink-1);color:var(--bone);border:1px solid var(--line-2);padding:0 8px;font:inherit;font-size:var(--fs-control)}
 .fsel select.on,.fsel input.on{border-color:var(--amber-hi)}

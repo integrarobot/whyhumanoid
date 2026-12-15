@@ -50,7 +50,7 @@ export const COMMON_METRICS = Object.freeze(['mass', 'dimensions', 'operating_vo
 export const COMPONENT_CLASSES = Object.freeze({
   tactile_sensor: { prefix: 'TAC', label: 'Tactile sensor', tactile: true, metrics: [] },
   tactile_hand: { prefix: 'TAC', label: 'Tactile robotic hand', tactile: true, metrics: [] },
-  actuator: { prefix: 'ACT', label: 'Actuator', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'max_speed', 'gear_ratio', 'backlash', 'torque_density', 'encoder_resolution', 'continuous_current', 'peak_current', 'backdrivability'] },
+  actuator: { prefix: 'ACT', label: 'Actuator', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'max_speed', 'gear_ratio', 'backlash', 'torque_density', 'encoder_resolution', 'continuous_current', 'peak_current', 'backdrivability', 'supply_voltage_range', 'encoder_count', 'driver_integrated', 'hollow_shaft', 'hollow_bore', 'emergency_torque', 'outer_diameter', 'axial_length'] },
   reducer: { prefix: 'RED', label: 'Reducer', metrics: ['gear_ratio', 'rated_torque', 'peak_torque', 'momentary_torque', 'backlash', 'torsional_stiffness', 'efficiency', 'max_input_speed', 'rated_life'] },
   motor_drive: { prefix: 'DRV', label: 'Motor or drive', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'continuous_current', 'peak_current', 'torque_constant', 'speed_constant', 'control_modes'] },
   dexterous_hand: { prefix: 'HND', label: 'Dexterous hand', metrics: ['degrees_of_freedom', 'actuated_dof', 'fingertip_force', 'grip_force', 'payload', 'closing_time', 'tactile_sensing'] },

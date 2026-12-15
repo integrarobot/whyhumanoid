@@ -20,7 +20,7 @@
     var params = new URLSearchParams(location.search);
     var save = function () { var q = params.toString(); try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) { /* sandboxed */ } };
     var setParam = function (k, v) { if (!v) params.delete(k); else params.set(k, v); save(); };
-    var F = ['compute', 'fam', 'grp', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'];
+    var F = ['compute', 'fam', 'grp', 'class', 'principle', 'q2', 'if', 'ros', 'licence', 'pt', 'mech'].concat(W.ACTUATOR_FILTERS.map(function (f) { return f.key; }));
     // grp: one of the page's functional blocks (7 Dec 2026), the families it groups as rendered by the generator.
     var groups = data.groups || {};
     // Mechanical facets travel with the public data: merged again into the complete rows a subscriber loads.
@@ -59,11 +59,13 @@
           && (!state.ros || el.getAttribute('data-ros') === state.ros)
           && (!state.licence || el.getAttribute('data-licence') === state.licence)
           && (!state.pt || el.getAttribute('data-pt') === state.pt)
-          && (!state.mech || el.getAttribute('data-mech') === state.mech);
+          && (!state.mech || el.getAttribute('data-mech') === state.mech)
+          && W.ACTUATOR_FILTERS.every(function (f) { return !state[f.key] || (el.getAttribute('data-' + f.key) || '').split(' ').indexOf(state[f.key]) >= 0; });
         el.hidden = !ok;
         if (ok) shown += 1;
       });
       F.forEach(function (k) { var s = $('#f-' + k); if (s) { s.value = state[k]; s.classList.toggle('on', Boolean(state[k])); } });
+      var act = $('#cx-act'); if (act && W.ACTUATOR_FILTERS.some(function (f) { return state[f.key]; })) act.open = true;
       var qi = $('#f-q'); if (qi && qi.value !== state.q) qi.value = state.q; if (qi) qi.classList.toggle('on', Boolean(state.q));
       var any = state.q || F.some(function (k) { return state[k]; });
       var locked = data.total - products.length;
