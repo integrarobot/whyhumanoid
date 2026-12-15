@@ -1,0 +1,5645 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-datasets-benchmarks-trust-01",
+  "created_at": "2026-12-15T12:46:06Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T11:32:15.633Z"
+  },
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 1,
+    "sha256": "40422e5ad5bc9ed5ff6bdc3ee56975a1a26ae4787858b370891c1fc65291e391"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:datasets-2-phuma",
+      "url": "https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA",
+      "title": "DAVIAN-Robotics/PHUMA · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-3-egocentrik-10k",
+      "url": "https://huggingface.co/datasets/builddotai/Egocentric-10K",
+      "title": "builddotai/Egocentric-10K · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-4-lafan1",
+      "url": "https://github.com/ubisoft/ubisoft-laforge-animation-dataset",
+      "title": "GitHub - ubisoft/ubisoft-laforge-animation-dataset: Ubisoft La Forge Animation Dataset",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-5-motiontrans",
+      "url": "https://huggingface.co/datasets/michaelyuanqwq/motiontrans",
+      "title": "michaelyuanqwq/motiontrans · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-6-galaxea",
+      "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+      "title": "OpenGalaxea/Galaxea-Open-World-Dataset · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-7-open-x-embodiment",
+      "url": "https://github.com/google-deepmind/open_x_embodiment",
+      "title": "GitHub - google-deepmind/open_x_embodiment",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-8-droid",
+      "url": "https://arxiv.org/html/2403.12945",
+      "title": "arxiv.org/html/2403.12945",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-9-openego",
+      "url": "https://github.com/ahadjawaid/openego",
+      "title": "GitHub - ahadjawaid/openego",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-10-sharerobot",
+      "url": "https://arxiv.org/html/2502.21257",
+      "title": "arxiv.org/html/2502.21257",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-11-humoto",
+      "url": "https://github.com/adobe-research/humoto",
+      "title": "GitHub - adobe-research/humoto",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-12-libero-demonstrations",
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "title": "GitHub - Lifelong-Robot-Learning/LIBERO: Benchmarking Knowledge Transfer in Lifelong Robot Learning",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-13-calvin-play-dataset",
+      "url": "https://github.com/mees/calvin",
+      "title": "GitHub - mees/calvin: CALVIN - A benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-14-roboeval-demonstrations",
+      "url": "https://github.com/Robo-Eval/RoboEval",
+      "title": "GitHub - Robo-Eval/RoboEval: Code",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-15-physics-iq-evaluation-dataset",
+      "url": "https://github.com/google-deepmind/physics-IQ-benchmark",
+      "title": "GitHub - google-deepmind/physics-IQ-benchmark: Benchmarking physical understanding in generative video models",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-16-egoscale",
+      "url": "https://www.egoscale.ai/",
+      "title": "EgoScale | Egocentric Data for Robotics and Embodied AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-17-human-archive",
+      "url": "https://www.humanarchive.ai/",
+      "title": "www.humanarchive.ai",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-18-molmospaces-environments-and-assets",
+      "url": "https://huggingface.co/datasets/allenai/molmospaces",
+      "title": "allenai/molmospaces · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-19-lda-1b",
+      "url": "https://github.com/jiangranlv/latent-dynamics-action",
+      "title": "GitHub - jiangranlv/LDA-1B: [RSS 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-20-unifolm-wbt-dataset-unitree",
+      "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts",
+      "title": "unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-21-humannet",
+      "url": "https://huggingface.co/datasets/DAGroup-PKU/HumanNet",
+      "title": "DAGroup-PKU/HumanNet · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-24-robocolosseum-rollout-data",
+      "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+      "title": "RoboColosseum/RoboColosseum-25K · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-25-hubego-100k",
+      "url": "https://huggingface.co/datasets/HubLabs/HubEgo-100K",
+      "title": "HubLabs/HubEgo-100K · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-26-agibot-world-colosseo",
+      "url": "https://github.com/OpenDriveLab/AgiBot-World",
+      "title": "GitHub - OpenDriveLab/AgiBot-World: [IROS 2025 Best Paper Award Finalist & IEEE TRO 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-27-bridgedata-v2",
+      "url": "https://rail-berkeley.github.io/bridgedata/",
+      "title": "rail-berkeley.github.io/bridgedata",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-28-rh20t",
+      "url": "https://rh20t.github.io/",
+      "title": "rh20t.github.io",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-29-robomind-2-0",
+      "url": "https://log2r.github.io/RoboMIND2.0",
+      "title": "log2r.github.io/RoboMIND2.0",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-31-robocoin",
+      "url": "https://huggingface.co/datasets/RoboCOIN/RMC-AIDA-L_fold_shorts",
+      "title": "RoboCOIN/RMC-AIDA-L_fold_shorts · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-34-egodex",
+      "url": "https://github.com/apple-aiml-research/ml-egodex",
+      "title": "GitHub - apple-aiml-research/ml-egodex: EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-35-ego4d",
+      "url": "https://ego4d-data.org/docs/start-here/",
+      "title": "Start Here | Ego4D",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-36-ego-exo4d",
+      "url": "https://ego-exo4d-data.org/",
+      "title": "ego-exo4d-data.org",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-37-axis-skills-atlas",
+      "url": "https://huggingface.co/datasets/axisrobotics/Franka-Datasets-v2",
+      "title": "axisrobotics/Franka-Datasets-v2 · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-38-humyn-labs",
+      "url": "https://humynlabs.ai/",
+      "title": "Humyn Labs | AI Training Data for Robotics & Physical AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-40-nvidia-physicalai-human-1m-100k",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+      "title": "nvidia/PhysicalAI-Human-1M-100K · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-41-nvidia-physicalai-robotics-manipulation-augmente",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Augmented",
+      "title": "nvidia/PhysicalAI-Robotics-Manipulation-Augmented · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-42-nvidia-physicalai-worldmodel-synthetic-embodied-",
+      "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+      "title": "nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-11-18:datasets-44-robobuilder",
+      "url": "https://arxiv.org/abs/2611.23855",
+      "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+      "published": "2026-11-18",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:datasets-46-kairos-data",
+      "url": "https://huggingface.co/datasets/ACERobotics/Kairos-Data",
+      "title": "ACERobotics/Kairos-Data · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:datasets-47-robocodeverse-assets",
+      "url": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets",
+      "title": "RoboCodeVerse/RoboCodeVerse-assets · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-2-libero",
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "title": "GitHub - Lifelong-Robot-Learning/LIBERO: Benchmarking Knowledge Transfer in Lifelong Robot Learning",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-3-calvin",
+      "url": "https://github.com/mees/calvin",
+      "title": "GitHub - mees/calvin: CALVIN - A benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-4-roboeval",
+      "url": "https://github.com/Robo-Eval/RoboEval",
+      "title": "GitHub - Robo-Eval/RoboEval: Code",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-5-roboarena",
+      "url": "https://arxiv.org/html/2506.18123",
+      "title": "arxiv.org/html/2506.18123",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-6-polaris",
+      "url": "https://github.com/arhanjain/polaris",
+      "title": "GitHub - arhanjain/polaris: A real2sim evaluation framework for generalist policies",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-7-realm",
+      "url": "https://github.com/martin-sedlacek/REALM",
+      "title": "GitHub - martin-sedlacek/REALM: [IEEE RA-L 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-8-physics-iq",
+      "url": "https://github.com/google-deepmind/physics-IQ-benchmark",
+      "title": "GitHub - google-deepmind/physics-IQ-benchmark: Benchmarking physical understanding in generative video models",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-9-robodojo",
+      "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+      "title": "RoboDojo-Benchmark/RoboDojo · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-11-robocolosseum",
+      "url": "https://robocolosseum.ai/",
+      "title": "RoboColosseum · The proving ground for physical AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-12-molmospaces-bench",
+      "url": "https://github.com/allenai/molmospaces",
+      "title": "GitHub - allenai/molmospaces: An end-to-end open ecosystem for robot learning",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-13-spatialbench",
+      "url": "https://github.com/spicylemonade/spatialbench",
+      "title": "GitHub - spicylemonade/spatialbench",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-15-simpler",
+      "url": "https://github.com/simpler-env/SimplerEnv",
+      "title": "GitHub - simpler-env/SimplerEnv: Evaluating and reproducing real-world robot manipulation policies (e.g., RT-1, RT-1-X, Octo) in simulation under common setups (e.g., Google Robot, WidowX+Bridge) (CoRL 2024)",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-16-maniskill3",
+      "url": "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+      "title": "haosulab/ManiSkill_Demonstrations · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-17-vlabench",
+      "url": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video",
+      "title": "VLABench/vlabench_primitive_ft_lerobot_video · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-18-robotwin-2-0",
+      "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+      "title": "TianxingChen/RoboTwin2.0 · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-19-behavior-1k",
+      "url": "https://behavior.stanford.edu/challenge/dataset.html",
+      "title": "behavior.stanford.edu/challenge/dataset.html",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-20-gensim2",
+      "url": "https://github.com/GenSim2/GenSim2",
+      "title": "GitHub - GenSim2/GenSim2",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-21-openeqa",
+      "url": "https://github.com/facebookresearch/open-eqa",
+      "title": "GitHub - facebookresearch/open-eqa: OpenEQA Embodied Question Answering in the Era of Foundation Models",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-22-humanoidbench",
+      "url": "https://github.com/carlosferrazza/humanoid-bench",
+      "title": "GitHub - carlosferrazza/humanoid-bench",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-23-arnold",
+      "url": "https://github.com/arnold-benchmark/arnold",
+      "title": "GitHub - arnold-benchmark/arnold: [ICCV 2023",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-04-10:benchmarks-28-nvidia-robolab-robolab-120",
+      "url": "https://arxiv.org/abs/2604.09860",
+      "title": "RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies",
+      "published": "2026-04-10",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-22:benchmarks-29-robodojo-rc-tier-1",
+      "url": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+      "title": "Why is Astra better on Codex for robotics?",
+      "published": "2026-11-22",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-06-18:benchmarks-31-nvidia-enpire-pass-8-evaluation",
+      "url": "https://arxiv.org/abs/2606.19980",
+      "title": "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World",
+      "published": "2026-06-18",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-18:benchmarks-32-robobuilder",
+      "url": "https://arxiv.org/abs/2611.23855",
+      "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+      "published": "2026-11-18",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:benchmarks-33-aa-robotics-v0-1-physical-arm",
+      "url": "https://artificialanalysis.ai/articles/aa-robotics",
+      "title": "Welcome to the era of embodied AI: Introducing AA-Robotics v0.1",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-34-fraunhofer-ipa-humanoid-benchmark-g1-edu-4",
+      "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+      "title": "Fraunhofer IPA develops standardized analyses for application-relevant criteria of humanoid robots",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-35-vla-replica-paper-v2",
+      "url": "https://github.com/IRVLUTD/VLAReplica",
+      "title": "GitHub - IRVLUTD/VLAReplica",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-36-robochallenge-table30-paper-v1",
+      "url": "https://huggingface.co/datasets/RoboChallenge/Table30",
+      "title": "RoboChallenge/Table30 · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-37-humanoiddojo",
+      "url": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo",
+      "title": "HumanoidLab/HumanoidDojo · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-38-currentdojo",
+      "url": "https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings",
+      "title": "JeffChen2001/currentdojo-recordings · Datasets at Hugging Face",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-19:benchmarks-39-embodied-first-exam-efe",
+      "url": "https://github.com/mll-lab-nu/embodied-first-exam",
+      "title": "GitHub - mll-lab-nu/embodied-first-exam: An agentic robotics benchmark for coding agents: 1,156 robot tasks in 35 suites on 47 robots, each answered with a program and verified in a separate sandbox. Runs on Harbor.",
+      "published": "2026-10-19",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:benchmarks-40-efe-98-playground-short-form",
+      "url": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+      "title": "EFE-98 | Leaderboard, tasks and rubrics | Robot Intelligence Index",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:benchmarks-30-six-easy-tasks-set",
+      "url": "https://robocurve.org/blog/six-easy-tasks/",
+      "title": "Six Easy Tasks",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "datasets-2-phuma",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-2-phuma",
+      "title": "DAVIAN-Robotics/PHUMA · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "datasets-3-egocentrik-10k",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-3-egocentrik-10k",
+      "title": "builddotai/Egocentric-10K · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/builddotai/Egocentric-10K",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "datasets-4-lafan1",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-4-lafan1",
+      "title": "GitHub - ubisoft/ubisoft-laforge-animation-dataset: Ubisoft La Forge Animation Dataset",
+      "link": "https://github.com/ubisoft/ubisoft-laforge-animation-dataset",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "datasets-5-motiontrans",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-5-motiontrans",
+      "title": "michaelyuanqwq/motiontrans · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/michaelyuanqwq/motiontrans",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "datasets-6-galaxea",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-6-galaxea",
+      "title": "OpenGalaxea/Galaxea-Open-World-Dataset · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "datasets-7-open-x-embodiment",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-7-open-x-embodiment",
+      "title": "GitHub - google-deepmind/open_x_embodiment",
+      "link": "https://github.com/google-deepmind/open_x_embodiment",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "datasets-8-droid",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-8-droid",
+      "title": "arxiv.org/html/2403.12945",
+      "link": "https://arxiv.org/html/2403.12945",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "datasets-9-openego",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-9-openego",
+      "title": "GitHub - ahadjawaid/openego",
+      "link": "https://github.com/ahadjawaid/openego",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "datasets-10-sharerobot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-10-sharerobot",
+      "title": "arxiv.org/html/2502.21257",
+      "link": "https://arxiv.org/html/2502.21257",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "datasets-11-humoto",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-11-humoto",
+      "title": "GitHub - adobe-research/humoto",
+      "link": "https://github.com/adobe-research/humoto",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "datasets-12-libero-demonstrations",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-12-libero-demonstrations",
+      "title": "GitHub - Lifelong-Robot-Learning/LIBERO: Benchmarking Knowledge Transfer in Lifelong Robot Learning",
+      "link": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "datasets-13-calvin-play-dataset",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-13-calvin-play-dataset",
+      "title": "GitHub - mees/calvin: CALVIN - A benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "link": "https://github.com/mees/calvin",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "datasets-14-roboeval-demonstrations",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-14-roboeval-demonstrations",
+      "title": "GitHub - Robo-Eval/RoboEval: Code",
+      "link": "https://github.com/Robo-Eval/RoboEval",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "datasets-15-physics-iq-evaluation-dataset",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-15-physics-iq-evaluation-dataset",
+      "title": "GitHub - google-deepmind/physics-IQ-benchmark: Benchmarking physical understanding in generative video models",
+      "link": "https://github.com/google-deepmind/physics-IQ-benchmark",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "datasets-16-egoscale",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-16-egoscale",
+      "title": "EgoScale | Egocentric Data for Robotics and Embodied AI",
+      "link": "https://www.egoscale.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "datasets-17-human-archive",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-17-human-archive",
+      "title": "www.humanarchive.ai",
+      "link": "https://www.humanarchive.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "datasets-18-molmospaces-environments-and-assets",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-18-molmospaces-environments-and-assets",
+      "title": "allenai/molmospaces · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/allenai/molmospaces",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "datasets-19-lda-1b",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-19-lda-1b",
+      "title": "GitHub - jiangranlv/LDA-1B: [RSS 2026",
+      "link": "https://github.com/jiangranlv/latent-dynamics-action",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "datasets-20-unifolm-wbt-dataset-unitree",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-20-unifolm-wbt-dataset-unitree",
+      "title": "unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "datasets-21-humannet",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-21-humannet",
+      "title": "DAGroup-PKU/HumanNet · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/DAGroup-PKU/HumanNet",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "datasets-24-robocolosseum-rollout-data",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-24-robocolosseum-rollout-data",
+      "title": "RoboColosseum/RoboColosseum-25K · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "datasets-25-hubego-100k",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-25-hubego-100k",
+      "title": "HubLabs/HubEgo-100K · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/HubLabs/HubEgo-100K",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "datasets-26-agibot-world-colosseo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-26-agibot-world-colosseo",
+      "title": "GitHub - OpenDriveLab/AgiBot-World: [IROS 2025 Best Paper Award Finalist & IEEE TRO 2026",
+      "link": "https://github.com/OpenDriveLab/AgiBot-World",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "datasets-27-bridgedata-v2",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-27-bridgedata-v2",
+      "title": "rail-berkeley.github.io/bridgedata",
+      "link": "https://rail-berkeley.github.io/bridgedata/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "datasets-28-rh20t",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-28-rh20t",
+      "title": "rh20t.github.io",
+      "link": "https://rh20t.github.io/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "datasets-29-robomind-2-0",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-29-robomind-2-0",
+      "title": "log2r.github.io/RoboMIND2.0",
+      "link": "https://log2r.github.io/RoboMIND2.0",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-026"
+      ]
+    },
+    {
+      "item_id": "datasets-31-robocoin",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-31-robocoin",
+      "title": "RoboCOIN/RMC-AIDA-L_fold_shorts · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/RoboCOIN/RMC-AIDA-L_fold_shorts",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-027"
+      ]
+    },
+    {
+      "item_id": "datasets-34-egodex",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-34-egodex",
+      "title": "GitHub - apple-aiml-research/ml-egodex: EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video",
+      "link": "https://github.com/apple-aiml-research/ml-egodex",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-028"
+      ]
+    },
+    {
+      "item_id": "datasets-35-ego4d",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-35-ego4d",
+      "title": "Start Here | Ego4D",
+      "link": "https://ego4d-data.org/docs/start-here/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-029"
+      ]
+    },
+    {
+      "item_id": "datasets-36-ego-exo4d",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-36-ego-exo4d",
+      "title": "ego-exo4d-data.org",
+      "link": "https://ego-exo4d-data.org/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-030"
+      ]
+    },
+    {
+      "item_id": "datasets-37-axis-skills-atlas",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-37-axis-skills-atlas",
+      "title": "axisrobotics/Franka-Datasets-v2 · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/axisrobotics/Franka-Datasets-v2",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-031"
+      ]
+    },
+    {
+      "item_id": "datasets-38-humyn-labs",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-38-humyn-labs",
+      "title": "Humyn Labs | AI Training Data for Robotics & Physical AI",
+      "link": "https://humynlabs.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-032"
+      ]
+    },
+    {
+      "item_id": "datasets-40-nvidia-physicalai-human-1m-100k",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-40-nvidia-physicalai-human-1m-100k",
+      "title": "nvidia/PhysicalAI-Human-1M-100K · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-033"
+      ]
+    },
+    {
+      "item_id": "datasets-41-nvidia-physicalai-robotics-manipulation-augmente",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-41-nvidia-physicalai-robotics-manipulation-augmente",
+      "title": "nvidia/PhysicalAI-Robotics-Manipulation-Augmented · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Augmented",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-034"
+      ]
+    },
+    {
+      "item_id": "datasets-42-nvidia-physicalai-worldmodel-synthetic-embodied-",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-42-nvidia-physicalai-worldmodel-synthetic-embodied-",
+      "title": "nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-035"
+      ]
+    },
+    {
+      "item_id": "datasets-44-robobuilder",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-18:datasets-44-robobuilder",
+      "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+      "link": "https://arxiv.org/abs/2611.23855",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-036"
+      ]
+    },
+    {
+      "item_id": "datasets-46-kairos-data",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-46-kairos-data",
+      "title": "ACERobotics/Kairos-Data · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/ACERobotics/Kairos-Data",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-037"
+      ]
+    },
+    {
+      "item_id": "datasets-47-robocodeverse-assets",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:datasets-47-robocodeverse-assets",
+      "title": "RoboCodeVerse/RoboCodeVerse-assets · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-038"
+      ]
+    },
+    {
+      "item_id": "benchmarks-2-libero",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-2-libero",
+      "title": "GitHub - Lifelong-Robot-Learning/LIBERO: Benchmarking Knowledge Transfer in Lifelong Robot Learning",
+      "link": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-039"
+      ]
+    },
+    {
+      "item_id": "benchmarks-3-calvin",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-3-calvin",
+      "title": "GitHub - mees/calvin: CALVIN - A benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "link": "https://github.com/mees/calvin",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-040"
+      ]
+    },
+    {
+      "item_id": "benchmarks-4-roboeval",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-4-roboeval",
+      "title": "GitHub - Robo-Eval/RoboEval: Code",
+      "link": "https://github.com/Robo-Eval/RoboEval",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-041"
+      ]
+    },
+    {
+      "item_id": "benchmarks-5-roboarena",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-5-roboarena",
+      "title": "arxiv.org/html/2506.18123",
+      "link": "https://arxiv.org/html/2506.18123",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-042"
+      ]
+    },
+    {
+      "item_id": "benchmarks-6-polaris",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-6-polaris",
+      "title": "GitHub - arhanjain/polaris: A real2sim evaluation framework for generalist policies",
+      "link": "https://github.com/arhanjain/polaris",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-043"
+      ]
+    },
+    {
+      "item_id": "benchmarks-7-realm",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-7-realm",
+      "title": "GitHub - martin-sedlacek/REALM: [IEEE RA-L 2026",
+      "link": "https://github.com/martin-sedlacek/REALM",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-044"
+      ]
+    },
+    {
+      "item_id": "benchmarks-8-physics-iq",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-8-physics-iq",
+      "title": "GitHub - google-deepmind/physics-IQ-benchmark: Benchmarking physical understanding in generative video models",
+      "link": "https://github.com/google-deepmind/physics-IQ-benchmark",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-045"
+      ]
+    },
+    {
+      "item_id": "benchmarks-9-robodojo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-9-robodojo",
+      "title": "RoboDojo-Benchmark/RoboDojo · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-046"
+      ]
+    },
+    {
+      "item_id": "benchmarks-11-robocolosseum",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-11-robocolosseum",
+      "title": "RoboColosseum · The proving ground for physical AI",
+      "link": "https://robocolosseum.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-047"
+      ]
+    },
+    {
+      "item_id": "benchmarks-12-molmospaces-bench",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-12-molmospaces-bench",
+      "title": "GitHub - allenai/molmospaces: An end-to-end open ecosystem for robot learning",
+      "link": "https://github.com/allenai/molmospaces",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-048"
+      ]
+    },
+    {
+      "item_id": "benchmarks-13-spatialbench",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-13-spatialbench",
+      "title": "GitHub - spicylemonade/spatialbench",
+      "link": "https://github.com/spicylemonade/spatialbench",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-049"
+      ]
+    },
+    {
+      "item_id": "benchmarks-15-simpler",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-15-simpler",
+      "title": "GitHub - simpler-env/SimplerEnv: Evaluating and reproducing real-world robot manipulation policies (e.g., RT-1, RT-1-X, Octo) in simulation under common setups (e.g., Google Robot, WidowX+Bridge) (CoRL 2024)",
+      "link": "https://github.com/simpler-env/SimplerEnv",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-050"
+      ]
+    },
+    {
+      "item_id": "benchmarks-16-maniskill3",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-16-maniskill3",
+      "title": "haosulab/ManiSkill_Demonstrations · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-051"
+      ]
+    },
+    {
+      "item_id": "benchmarks-17-vlabench",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-17-vlabench",
+      "title": "VLABench/vlabench_primitive_ft_lerobot_video · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-052"
+      ]
+    },
+    {
+      "item_id": "benchmarks-18-robotwin-2-0",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-18-robotwin-2-0",
+      "title": "TianxingChen/RoboTwin2.0 · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-053"
+      ]
+    },
+    {
+      "item_id": "benchmarks-19-behavior-1k",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-19-behavior-1k",
+      "title": "behavior.stanford.edu/challenge/dataset.html",
+      "link": "https://behavior.stanford.edu/challenge/dataset.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-054"
+      ]
+    },
+    {
+      "item_id": "benchmarks-20-gensim2",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-20-gensim2",
+      "title": "GitHub - GenSim2/GenSim2",
+      "link": "https://github.com/GenSim2/GenSim2",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-055"
+      ]
+    },
+    {
+      "item_id": "benchmarks-21-openeqa",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-21-openeqa",
+      "title": "GitHub - facebookresearch/open-eqa: OpenEQA Embodied Question Answering in the Era of Foundation Models",
+      "link": "https://github.com/facebookresearch/open-eqa",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-056"
+      ]
+    },
+    {
+      "item_id": "benchmarks-22-humanoidbench",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-22-humanoidbench",
+      "title": "GitHub - carlosferrazza/humanoid-bench",
+      "link": "https://github.com/carlosferrazza/humanoid-bench",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-057"
+      ]
+    },
+    {
+      "item_id": "benchmarks-23-arnold",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-23-arnold",
+      "title": "GitHub - arnold-benchmark/arnold: [ICCV 2023",
+      "link": "https://github.com/arnold-benchmark/arnold",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-058"
+      ]
+    },
+    {
+      "item_id": "benchmarks-28-nvidia-robolab-robolab-120",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-04-10:benchmarks-28-nvidia-robolab-robolab-120",
+      "title": "RoboLab: A High-Fidelity Simulation Benchmark for Analysis of Task Generalist Policies",
+      "link": "https://arxiv.org/abs/2604.09860",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-059"
+      ]
+    },
+    {
+      "item_id": "benchmarks-29-robodojo-rc-tier-1",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-22:benchmarks-29-robodojo-rc-tier-1",
+      "title": "Why is Astra better on Codex for robotics?",
+      "link": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-060"
+      ]
+    },
+    {
+      "item_id": "benchmarks-31-nvidia-enpire-pass-8-evaluation",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-06-18:benchmarks-31-nvidia-enpire-pass-8-evaluation",
+      "title": "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World",
+      "link": "https://arxiv.org/abs/2606.19980",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-061"
+      ]
+    },
+    {
+      "item_id": "benchmarks-32-robobuilder",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-18:benchmarks-32-robobuilder",
+      "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+      "link": "https://arxiv.org/abs/2611.23855",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-062"
+      ]
+    },
+    {
+      "item_id": "benchmarks-33-aa-robotics-v0-1-physical-arm",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-33-aa-robotics-v0-1-physical-arm",
+      "title": "Welcome to the era of embodied AI: Introducing AA-Robotics v0.1",
+      "link": "https://artificialanalysis.ai/articles/aa-robotics",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-063"
+      ]
+    },
+    {
+      "item_id": "benchmarks-34-fraunhofer-ipa-humanoid-benchmark-g1-edu-4",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-34-fraunhofer-ipa-humanoid-benchmark-g1-edu-4",
+      "title": "Fraunhofer IPA develops standardized analyses for application-relevant criteria of humanoid robots",
+      "link": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-064"
+      ]
+    },
+    {
+      "item_id": "benchmarks-35-vla-replica-paper-v2",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-35-vla-replica-paper-v2",
+      "title": "GitHub - IRVLUTD/VLAReplica",
+      "link": "https://github.com/IRVLUTD/VLAReplica",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-065"
+      ]
+    },
+    {
+      "item_id": "benchmarks-36-robochallenge-table30-paper-v1",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-36-robochallenge-table30-paper-v1",
+      "title": "RoboChallenge/Table30 · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/RoboChallenge/Table30",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-066"
+      ]
+    },
+    {
+      "item_id": "benchmarks-37-humanoiddojo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-37-humanoiddojo",
+      "title": "HumanoidLab/HumanoidDojo · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-067"
+      ]
+    },
+    {
+      "item_id": "benchmarks-38-currentdojo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-38-currentdojo",
+      "title": "JeffChen2001/currentdojo-recordings · Datasets at Hugging Face",
+      "link": "https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-068"
+      ]
+    },
+    {
+      "item_id": "benchmarks-39-embodied-first-exam-efe",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-19:benchmarks-39-embodied-first-exam-efe",
+      "title": "GitHub - mll-lab-nu/embodied-first-exam: An agentic robotics benchmark for coding agents: 1,156 robot tasks in 35 suites on 47 robots, each answered with a program and verified in a separate sandbox. Runs on Harbor.",
+      "link": "https://github.com/mll-lab-nu/embodied-first-exam",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-069"
+      ]
+    },
+    {
+      "item_id": "benchmarks-40-efe-98-playground-short-form",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-40-efe-98-playground-short-form",
+      "title": "EFE-98 | Leaderboard, tasks and rubrics | Robot Intelligence Index",
+      "link": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-070"
+      ]
+    },
+    {
+      "item_id": "benchmarks-30-six-easy-tasks-set",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:benchmarks-30-six-easy-tasks-set",
+      "title": "Six Easy Tasks",
+      "link": "https://robocurve.org/blog/six-easy-tasks/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-071"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "datasets-2-phuma",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "PHUMA"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Apache-2.0 on the Hugging Face dataset card and on the code repository. The Hugging Face release leaves out motions derived from LAFAN1 and LocoMuJoCo because of licensing restrictions; LAFAN1 has its own CC BY-NC-ND 4.0 terms."
+        },
+        {
+          "column": "X",
+          "header": "PARENT_DATASET_IDS",
+          "expected_previous": "",
+          "proposed": "ds-lafan1"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Code and pre-built motion data for PHUMA: Physically Reliable Humanoid Locomotion Dataset; human motion curated and retargeted to humanoids.",
+          "proposed": "Code and pre-built motion data for PHUMA: Physically Reliable Humanoid Locomotion Dataset; human motion curated and retargeted to humanoids. The project page reports a 73-hour corpus built from motion capture and internet video."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/DAVIAN-Robotics/PHUMA",
+          "publisher": "DAVIAN-Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://davian-robotics.github.io/PHUMA/",
+          "publisher": "davian-robotics.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "datasets-3-egocentrik-10k",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Egocentrik 10K"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Apache 2.0, as stated in the dataset card. Access on Hugging Face requires signing in and accepting the conditions."
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "dataset_card",
+          "proposed": "gated_download"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Publisher-reported industrial egocentric human video collection: 10,000 hours and 192,900 clips in the current dataset card; not robot-action demonstrations.",
+          "proposed": "Publisher-reported industrial egocentric human video collection: 10,000 hours and 192,900 clips in the current dataset card; not robot-action demonstrations. The card also reports 1.08 billion frames, 1080p at 30 fps, 16.4 TB and no audio."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/builddotai/Egocentric-10K",
+          "publisher": "builddotai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "datasets-4-lafan1",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "LAFAN1"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "CC BY-NC-ND 4.0 (non-commercial, no derivatives), as stated in the repository README and license.txt. Retargeted or modified versions need a check against the no-derivatives term."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Ubisoft La Forge Animation Dataset",
+          "proposed": "Ubisoft La Forge Animation Dataset. The README reports 5 subjects, 77 sequences and 496,672 motion frames at 30 fps (about 4.6 hours)."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ubisoft/ubisoft-laforge-animation-dataset",
+          "publisher": "ubisoft",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "datasets-5-motiontrans",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Motiontrans"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Human VR Data Enable Motion-Level Learning for Robotic Manipulation Policies",
+          "proposed": "Human VR Data Enable Motion-Level Learning for Robotic Manipulation Policies. The dataset card reports 15 human tasks and 15 robot tasks with 3,213 demonstrations for cotraining, plus 20 robot demonstrations for each of the 13 evaluated human tasks."
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Code repository: MIT. The Hugging Face dataset card (michaelyuanqwq/motiontrans) states no dataset licence on 2026-12-15; ask the authors before reuse."
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "human_capture",
+          "proposed": "mixed"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/michaelyuanqwq/motiontrans",
+          "publisher": "michaelyuanqwq",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/michaelyuancb/motiontrans",
+          "publisher": "michaelyuancb",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "datasets-6-galaxea",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Galaxea"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Dataset: CC BY-NC-SA 4.0 (non-commercial) under the Galaxea Community License Agreement on the Hugging Face card; access requires accepting conditions. Code repository: licence depends on commit date (Apache-2.0 before 2026-01-04, non-commercial community licences afterwards)."
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "See dataset release",
+          "proposed": "LeRobot v2.1 format; 227 task-level tar.gz archives"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "dataset_link",
+          "proposed": "gated_download"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
+          "proposed": "Galaxea Open-World Dataset and G0 Dual-System VLA Model. The dataset card reports more than 500 hours of real-world mobile manipulation data on one embodiment, R1 Lite."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+          "publisher": "OpenGalaxea",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "datasets-7-open-x-embodiment",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Open X-Embodiment"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Repository: software under Apache 2.0, all other materials under CC BY 4.0. The pooled datasets come from many laboratories; check the terms of each constituent dataset."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Robotic Learning Datasets and RT-X Models",
+          "proposed": "Robotic Learning Datasets and RT-X Models. The project page reports more than 1 million real robot trajectories, 22 embodiments and 60 pooled datasets from 34 laboratories."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/open_x_embodiment",
+          "publisher": "google-deepmind",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://robotics-transformer-x.github.io/",
+          "publisher": "robotics-transformer-x.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "datasets-8-droid",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 8,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Droid"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Full dataset under CC BY 4.0, as stated by the authors in the paper."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "A Large-Scale In-the-Wild Robot Manipulation Dataset",
+          "proposed": "A Large-Scale In-the-Wild Robot Manipulation Dataset. The project reports 76k demonstration trajectories or 350 hours, 564 scenes and 86 tasks."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2403.12945",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://droid-dataset.github.io/",
+          "publisher": "droid-dataset.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "datasets-9-openego",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 9,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "OpenEgo"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "A Multimodal Egocentric Dataset for Dexterous Manipulation",
+          "proposed": "A Multimodal Egocentric Dataset for Dexterous Manipulation. The README reports 1,107 hours, 119.6M frames, 290 manipulation tasks, 600+ environments and 344.5k recordings, all pooled from existing datasets."
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Code MIT; constituent datasets retain their own licences",
+          "proposed": "Code MIT; constituent datasets retain their own licences. For EgoDex (CC BY-NC-ND), only annotation files are provided and users must get the underlying data from the official source."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ahadjawaid/openego",
+          "publisher": "ahadjawaid",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "datasets-10-sharerobot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 10,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "ShareRobot"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "A high-quality heterogeneous dataset that labels multi-dimensional information, including task planning, object affordance, and end-effector trajectory, effectively enhancing various robotic capabilities.",
+          "proposed": "A high-quality heterogeneous dataset that labels multi-dimensional information, including task planning, object affordance, and end-effector trajectory, effectively enhancing various robotic capabilities. The paper reports 1,027,990 question-answer pairs built from 51,403 instances selected from Open X-Embodiment (23 original datasets, 12 embodiments)."
+        },
+        {
+          "column": "X",
+          "header": "PARENT_DATASET_IDS",
+          "expected_previous": "",
+          "proposed": "ds-open-x-embodiment"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2502.21257",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "datasets-11-humoto",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 11,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HUMOTO"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Adobe Research License (v1.1 file in the repository). The public repository holds a 10% subset. The complete dataset needs a research licence request by form; commercial licences are handled separately by Adobe."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/adobe-research/humoto",
+          "publisher": "adobe-research",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "datasets-12-libero-demonstrations",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "LIBERO demonstrations"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Datasets: CC BY 4.0. Codebase: MIT. Both stated in the repository README."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+          "publisher": "Lifelong-Robot-Learning",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "datasets-13-calvin-play-dataset",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "CALVIN play dataset"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Code repository: MIT. The README does not state separate terms for the downloadable dataset."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Recorded robot interaction data with language annotations and environment splits for policy learning; CALVIN evaluation is a linked benchmark.",
+          "proposed": "Recorded robot interaction data with language annotations and environment splits for policy learning; CALVIN evaluation is a linked benchmark. Download options are splits D, ABC and ABCD, plus a 1.3 GB debug set."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/mees/calvin",
+          "publisher": "mees",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "datasets-14-roboeval-demonstrations",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboEval demonstrations"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Code repository: Apache-2.0. A separate licence for the downloadable demonstrations was not found in the README."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Human demonstration data accompanying the bimanual manipulation tasks; benchmark stages and diagnostic metrics are in the linked benchmark record.",
+          "proposed": "Human demonstration data accompanying the bimanual manipulation tasks; benchmark stages and diagnostic metrics are in the linked benchmark record. The project reports more than 3,000 human demonstrations for 8 base tasks with 30 variations."
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "project_link",
+          "proposed": "download_instructions"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Robo-Eval/RoboEval",
+          "publisher": "Robo-Eval",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://robo-eval.github.io/",
+          "publisher": "robo-eval.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "datasets-15-physics-iq-evaluation-dataset",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Physics IQ evaluation dataset"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Software under Apache 2.0; all other materials under CC BY 4.0, as stated in the benchmark repository."
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "See benchmark release",
+          "proposed": "Video at 3840 x 2160 and 30 fps; three camera angles per scenario; see benchmark release"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "Evaluation data must not be treated as training data for improving test scores.",
+          "proposed": "Evaluation data must not be treated as training data for improving test scores. The repository recommends the newer Physics-IQ Verified variant; its results are not interchangeable with the original."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/physics-IQ-benchmark",
+          "publisher": "google-deepmind",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "datasets-16-egoscale",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 16,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Egoscale"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "The Egocentric Data Engine for Robotics. Scaled real-world egocentric demonstrations for high-quality VLA training",
+          "proposed": "The Egocentric Data Engine for Robotics. Scaled real-world egocentric demonstrations for high-quality VLA training. The provider claims 140,000+ egocentric hours, 9,200+ distinct tasks and 10,300+ contributors."
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "Provider volume claims are not downloadable open-corpus size.",
+          "proposed": "Provider volume claims are not downloadable open-corpus size. The provider states that it is independent from the NVIDIA EgoScale research project."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.egoscale.ai/",
+          "publisher": "egoscale.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "datasets-17-human-archive",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 17,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Human Archive"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "unknown",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "unknown",
+          "proposed": "human_video"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Archiving the physical world for embodied intelligence.",
+          "proposed": "Archiving the physical world for embodied intelligence. The homepage lists three offers: human video and sensor data, commercial deployment, and Real2Sim and RL."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humanarchive.ai/",
+          "publisher": "humanarchive.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "datasets-18-molmospaces-environments-and-assets",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "MolmoSpaces environments and assets"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Objaverse subset: ODC-BY 1.0. All other data subsets: CC BY 4.0. Code: Apache 2.0. Some Objaverse assets are non-commercial; the code offers a commercial_safe filter that excludes them."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Open environment and object-asset ecosystem for data generation and policy training; MolmoSpaces-Bench leaderboard and evaluation are catalogued separately.",
+          "proposed": "Open environment and object-asset ecosystem for data generation and policy training; MolmoSpaces-Bench leaderboard and evaluation are catalogued separately. The Hugging Face repository reports 13.1 TB of files."
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "project_link",
+          "proposed": "download_instructions"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/allenai/molmospaces",
+          "publisher": "allenai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/allenai/molmospaces",
+          "publisher": "allenai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "datasets-19-lda-1b",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "LDA -1B"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "CC BY-NC 4.0 for the work and the dataset, as stated in the official code repository. A download of the full EI-30k mixture was not found there."
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "Not established for full training mix",
+          "proposed": "Not established for full training mix; the repository expects real robot datasets in LeRobot v2.1 format"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/jiangranlv/latent-dynamics-action",
+          "publisher": "jiangranlv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "datasets-20-unifolm-wbt-dataset-unitree",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "UnifoLM WBT Dataset (Unitree)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Set per dataset in the collection. The card checked on 2026-12-15 (G1_WBT_Brainco_Plastic_Box_Parts) states Apache-2.0; check the card of each selected dataset."
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "Unitree humanoids; subdataset-specific",
+          "proposed": "Unitree G1 in the listed WBT datasets checked 2026-12-15; end effector varies by dataset (Brainco, Inspire, Dex1)"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "UnifoLM_WBT_Dataset",
+          "proposed": "UnifoLM_WBT_Dataset. Collection of separate Unitree G1 task datasets; one checked example has 400 episodes at 30 fps with 4 cameras."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_Brainco_Plastic_Box_Parts",
+          "publisher": "unitreerobotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset",
+          "publisher": "unitreerobotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "datasets-21-humannet",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HumanNet"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "HumanNet aims to provide a comprehensive human-centric dataset, designed as scalable data infrastructure for training, evaluating, and advancing embodied learning models.",
+          "proposed": "HumanNet aims to provide a comprehensive human-centric dataset, designed as scalable data infrastructure for training, evaluating, and advancing embodied learning models. The paper scope is about 1,000,000 hours of first-person and third-person video. The released HumanNet Ego subset is about 200,000 hours on ModelScope; Hugging Face hosts about 10,000 of those hours."
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "unknown",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "unknown",
+          "proposed": "human_video; language; motion; hand_pose; body_pose"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "Scalable human-data infrastructure",
+          "proposed": "Crawled web video, open-source datasets and self-collection, then filtering and annotation (paper)"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "project_link",
+          "proposed": "partial_release"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "No licence stated on the Hugging Face card on 2026-12-15; it refers to the data-use terms of each platform. Check the ModelScope page before reuse."
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "Current page is JS-rendered; detailed scope and quantities remain unverified.",
+          "proposed": "Paper scope, the released Ego subset and the Hugging Face subset are three different sizes. Part of the source video is crawled from the web, so rights and privacy need a check. Quantities are author claims and were not counted."
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "Not a dataset availability or collection date; current quantities are not backdated.",
+          "proposed": "Not a dataset availability or collection date; current quantities are not backdated. The HumanNet Ego subset was released later, on 2026-11-11, according to the project repository."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/DAGroup-PKU/HumanNet",
+          "publisher": "DAGroup-PKU",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arxiv.org/html/2605.06747",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/DAGroup-PKU/HumanNet",
+          "publisher": "DAGroup-PKU",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "datasets-24-robocolosseum-rollout-data",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboColosseum rollout data"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Set per dataset. RoboColosseum-25K, the main trial release, states Apache-2.0; check the card of every other dataset."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Portal to rollout datasets accompanying distributed real-world robot evaluations. Individual datasets and licences differ; benchmark protocol is linked separately.",
+          "proposed": "Portal to rollout datasets accompanying distributed real-world robot evaluations. Individual datasets and licences differ; benchmark protocol is linked separately. RoboColosseum-25K contains 26,472 real-world evaluation trials: 23,996 in the Open track and 2,476 in the Fine-tune track (276 GB)."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+          "publisher": "RoboColosseum",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "datasets-25-hubego-100k",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HubEgo-100K"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "dataset_card",
+          "proposed": "gated_download"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "CC BY 4.0 as stated in dataset card",
+          "proposed": "CC BY 4.0 as stated in dataset card, including commercial use with credit. Access on Hugging Face requires a short form."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/HubLabs/HubEgo-100K",
+          "publisher": "HubLabs",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "datasets-26-agibot-world-colosseo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 26,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "AgiBot World (Colosseo)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "CC BY-NC-SA 4.0 (non-commercial) for data and code, as stated in the official repository. The Hugging Face downloads require accepting a community licence agreement."
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "paper_and_release_links",
+          "proposed": "gated_download"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Large-scale real-robot manipulation collection; scope varies across releases and sensor configurations.",
+          "proposed": "Large-scale real-robot manipulation collection; scope varies across releases and sensor configurations. Releases: Beta, the complete dataset, with 1,003,672 trajectories (about 43.8T); Alpha, a curated subset of Beta, with 92,214 trajectories (about 8.5T)."
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "Not a dataset availability or collection date; current quantities are not backdated.",
+          "proposed": "Not a dataset availability or collection date; current quantities are not backdated. The repository lists the Alpha release on 2024-12-30 and the Beta release on 2025-03-01, both before the paper."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/OpenDriveLab/AgiBot-World",
+          "publisher": "OpenDriveLab",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta",
+          "publisher": "agibot-world",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "datasets-27-bridgedata-v2",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 27,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "BridgeData V2"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Data: CC BY 4.0, as stated on the project page. Code repository: MIT."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rail-berkeley.github.io/bridgedata/",
+          "publisher": "rail-berkeley.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "datasets-28-rh20t",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 28,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RH20T"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Two licences by scene. RH20T-C (scene_0001 to scene_0005): CC BY-SA 4.0. RH20T-NC (scene_0006 to scene_0010): CC BY-NC 4.0; commercial use of that subset or of models trained on it is not allowed."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Contact-rich robot manipulation sequences paired with human demonstration videos and multimodal sensor data.",
+          "proposed": "Contact-rich robot manipulation sequences paired with human demonstration videos and multimodal sensor data. The resized download is about 5 TB for RGB and about 10 TB for RGBD; the original is 40 TB."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rh20t.github.io/",
+          "publisher": "rh20t.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "datasets-29-robomind-2-0",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 29,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboMIND 2.0"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Bimanual robot data collection with tactile, mobile and separate simulated subsets.",
+          "proposed": "Bimanual robot data collection with tactile, mobile and separate simulated subsets. The paper reports over 310K dual-arm trajectories and 739 tasks, with a public release on ModelScope (X-Humanoid/RoboMIND2.0)."
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "paper_and_release_links",
+          "proposed": "dataset_link"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://log2r.github.io/RoboMIND2.0",
+          "publisher": "log2r.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arxiv.org/html/2512.24653",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-027",
+      "item_id": "datasets-31-robocoin",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 31,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboCOIN"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Code repository: Apache-2.0. The dataset card checked on 2026-12-15 (RoboCOIN/RMC-AIDA-L_fold_shorts) also states Apache-2.0 and is gated; check the card of each selected dataset."
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Multi-platform bimanual data collection with LeRobot tooling and access-controlled downloads.",
+          "proposed": "Multi-platform bimanual data collection with LeRobot tooling and access-controlled downloads. The paper reports over 180,000 demonstrations, 15 robotic platforms, 16 environments and 421 bimanual tasks."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/RoboCOIN/RMC-AIDA-L_fold_shorts",
+          "publisher": "RoboCOIN",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arxiv.org/abs/2511.17441",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-028",
+      "item_id": "datasets-34-egodex",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 34,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "EgoDex"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset-specific Apple terms; do not infer code licence as data licence",
+          "proposed": "Dataset under CC BY-NC-ND terms (non-commercial, no derivatives), as stated in the README. The code has separate terms in its LICENSE file, which do not cover the data."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/apple-aiml-research/ml-egodex",
+          "publisher": "apple-aiml-research",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-029",
+      "item_id": "datasets-35-ego4d",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 35,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Ego4D"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Ego4D licence agreement, signed by an individual or an institution. Approval takes about 48 hours and the access credentials expire after 14 days."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ego4d-data.org/docs/start-here/",
+          "publisher": "ego4d-data.org",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-030",
+      "item_id": "datasets-36-ego-exo4d",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Ego-Exo4D"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Dataset licence not established in this pass; check original terms",
+          "proposed": "Ego-Exo4D licence agreement, separate from the Ego4D one. It must be signed before download and approval takes about 2 days."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ego-exo4d-data.org/",
+          "publisher": "ego-exo4d-data.org",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-031",
+      "item_id": "datasets-37-axis-skills-atlas",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "AXIS Skills Atlas"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "Licence not stated on the atlas; check each Hugging Face dataset card",
+          "proposed": "Licence not stated on the atlas; check each Hugging Face dataset card. The main linked dataset, axisrobotics/Franka-Datasets-v2, says that no dataset licence has been specified yet and asks users to contact Axis Robotics."
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "Simulation (public data); per-task capture not stated",
+          "proposed": "Simulation (public data); the Franka v2 card describes human demonstrations through browser-based teleoperation, then automated validation and simulation rendering"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "Task IDs, not hours or episodes. 8,925 is the PICK-tag count, not the total. 392 robot labels are model-inferred. Some source links may need AXIS Hub access. 14.6 TB is storage size, not comparable with hours.",
+          "proposed": "Task IDs, not hours or episodes. 8,925 is the PICK-tag count, not the total. 392 robot labels are model-inferred. Some source links may need AXIS Hub access. 14.6 TB is storage size, not comparable with hours. Camera replicas are extra rendered views of the same source trajectories, so they must not be counted as new demonstrations."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-25",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/axisrobotics/Franka-Datasets-v2",
+          "publisher": "axisrobotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-032",
+      "item_id": "datasets-38-humyn-labs",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Humyn Labs"
+        }
+      },
+      "cells": [
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "No public corpus, volume, sensor specification or named customer. Revenue and scale figures are company claims. Modalities are as the company names them (sight, sound, motion, touch).",
+          "proposed": "No public corpus, volume, sensor specification or named customer. Revenue and scale figures are company claims. Modalities are as the company names them (sight, sound, motion, touch). On 2026-12-15 the homepage lists a 200,000+ hour egocentric video corpus for humanoid systems; this is a provider claim, with no public download or card found."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-25",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://humynlabs.ai/",
+          "publisher": "humynlabs.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-033",
+      "item_id": "datasets-40-nvidia-physicalai-human-1m-100k",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 40,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "NVIDIA PhysicalAI Human-1M-100K"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "CC BY 4.0, according to the dataset card.",
+          "proposed": "CC BY 4.0, according to the dataset card, which also says it is ready for commercial and non-commercial use."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Human-1M-100K",
+          "publisher": "nvidia",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-034",
+      "item_id": "datasets-41-nvidia-physicalai-robotics-manipulation-augmente",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 41,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "NVIDIA PhysicalAI Robotics Manipulation Augmented"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "See the dataset card License/Terms of Use; no licence is inferred from Isaac source code.",
+          "proposed": "CC BY 4.0, according to the dataset card (License/Terms of Use); no licence is inferred from Isaac source code."
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "See dataset card and download files",
+          "proposed": "Two HDF5 files: mimic_dataset_1k.hdf5 and cosmos_dataset_1k.hdf5, 1,000 demonstrations each"
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+          "proposed": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments. The card gives 2025-05-14 as the dataset creation date; it does not state a publication date."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Manipulation-Augmented",
+          "publisher": "nvidia",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-035",
+      "item_id": "datasets-42-nvidia-physicalai-worldmodel-synthetic-embodied-",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 42,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "NVIDIA PhysicalAI WorldModel Synthetic Embodied Robot Scenes"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Synthetic videos for world-model learning across collision, manipulation and humanoid motion.",
+          "proposed": "Synthetic videos for world-model learning across collision, manipulation and humanoid motion. Version 1.0 contains 373,703 RGB MP4 clips in three task families."
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "See dataset card and download files",
+          "proposed": "RGB MP4 video clips with simulator metadata and generated captions"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "Multiple robot embodiments: humanoids, arms, bimanual systems and mobile robots",
+          "proposed": "Multiple robot embodiments: humanoids (Unitree G1, Unitree H2 and AgiBot A3 in the motion set), arms, bimanual systems, quadrupeds and mobile robots"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "OpenMDW-1.1 terms listed by the dataset card.",
+          "proposed": "OpenMDW-1.1 terms listed by the dataset card, which says the dataset is ready for commercial or non-commercial uses."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments.",
+          "proposed": "Resource card reviewed 2026-12-07; exact download revision must be pinned for experiments. Version 1.0; the card gives 2026-05-26 as the dataset creation date, not a publication date."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-WorldModel-Synthetic-Embodied-Robot-Scenes",
+          "publisher": "nvidia",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-036",
+      "item_id": "datasets-44-robobuilder",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 44,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboBuilder"
+        }
+      },
+      "cells": [
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-11-18"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2611.23855"
+        },
+        {
+          "column": "AF",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Submission history [v1]"
+        },
+        {
+          "column": "AG",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Paper date, not a dataset release date; paper and dataset counts differ."
+        },
+        {
+          "column": "G",
+          "header": "RELATED_BENCHMARK_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "793ade6de6e640ae9c1e0976ef5b27ef47e12a6f1ffecccb015a177e3929e9f2"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-09",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.23855",
+          "publisher": "arXiv",
+          "published": "2026-11-18",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://ghadinehme.com/robobuilder.github.io/",
+          "publisher": "ghadinehme.com",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-037",
+      "item_id": "datasets-46-kairos-data",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 46,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Kairos-Data"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "The release reports more than 26,000 video hours from 16 source datasets, paired with Instruction Tree annotations. Clips overlap upstream corpora and are not new independent robot experience.",
+          "proposed": "The release reports more than 26,000 video hours from 16 source datasets, paired with Instruction Tree annotations. Clips overlap upstream corpora and are not new independent robot experience. The card counts 6.6M clips."
+        },
+        {
+          "column": "X",
+          "header": "PARENT_DATASET_IDS",
+          "expected_previous": "",
+          "proposed": "ds-agibot-world; ds-galaxea"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-10",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/ACERobotics/Kairos-Data",
+          "publisher": "ACERobotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-038",
+      "item_id": "datasets-47-robocodeverse-assets",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Datasets",
+      "row": 47,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboCodeVerse assets"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "Downloadable articulated environment assets; verification flags are per asset, not a guarantee of robot task success.",
+          "proposed": "Downloadable articulated environment assets; verification flags are per asset, not a guarantee of robot task success. The repository reports 16.6 GB of files."
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-10",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/RoboCodeVerse/RoboCodeVerse-assets",
+          "publisher": "RoboCodeVerse",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-039",
+      "item_id": "benchmarks-2-libero",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "LIBERO"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Simulation performance is not proof of full-body humanoid or commercial performance.",
+          "proposed": "Simulation performance is not proof of full-body humanoid or commercial performance. Code licence MIT; datasets CC BY 4.0."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+          "publisher": "Lifelong-Robot-Learning",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-040",
+      "item_id": "benchmarks-3-calvin",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "CALVIN"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Environment/control/version changes affect comparison; not a whole-body humanoid test.",
+          "proposed": "Environment/control/version changes affect comparison; not a whole-body humanoid test. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/mees/calvin",
+          "publisher": "mees",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-041",
+      "item_id": "benchmarks-4-roboeval",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboEval"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "Not recorded",
+          "proposed": "https://github.com/Robo-Eval/RoboEval"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Binary success alone hides coordination failures; claims attributed to project.",
+          "proposed": "Binary success alone hides coordination failures; claims attributed to project. Code licence Apache-2.0."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Robo-Eval/RoboEval",
+          "publisher": "Robo-Eval",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-042",
+      "item_id": "benchmarks-5-roboarena",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboArena"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "Not independently rechecked",
+          "proposed": "Open set: each evaluator chooses the scene and the task; instantiated on the DROID robot platform"
+        },
+        {
+          "column": "I",
+          "header": "METRICS",
+          "expected_previous": "Not independently rechecked",
+          "proposed": "Pairwise preference between two policies, aggregated into a global ranking"
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "Detailed protocol review pending.",
+          "proposed": "Double-blind A/B comparison: an evaluator runs two policies on the same self-chosen task, states a preference and adds a free-form explanation. Compare ranks only within the same snapshot."
+        },
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "No benchmark-specific dataset record retained until a reusable corpus is verified.",
+          "proposed": "The latest data snapshot found (2026-07-17, MIT) has 3,883 evaluation sessions and 10,783 policy episodes, with task-success scores and preference annotations. Evaluators choose tasks and scenes, so ranks depend on that mix."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2506.18123",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/RoboArena/DataDump_07-17-2026",
+          "publisher": "RoboArena",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-043",
+      "item_id": "benchmarks-6-polaris",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Polaris"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "Not recorded",
+          "proposed": "https://github.com/arhanjain/polaris"
+        },
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/owhan/PolaRiS-Hub"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "Reconstructed real scenes and task-policy pairs",
+          "proposed": "Reconstructed real scenes and task-policy pairs; the hub lists six DROID environments: BlockStackKitchen, FoodBussing, PanClean, MoveLatteCup, OrganizeTools and TapeIntoContainer"
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/arhanjain/polaris",
+          "publisher": "arhanjain",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/owhan/PolaRiS-Hub",
+          "publisher": "owhan",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-044",
+      "item_id": "benchmarks-7-realm",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "REALM"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "Not recorded",
+          "proposed": "https://github.com/martin-sedlacek/REALM"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Release changes and revised leaderboards must be versioned; no new cross-model scores imported.",
+          "proposed": "Release changes and revised leaderboards must be versioned; no new cross-model scores imported. REALM code is MIT, but it builds on BEHAVIOR-1K tooling and data, whose terms the authors describe as prohibiting commercial usage."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/martin-sedlacek/REALM",
+          "publisher": "martin-sedlacek",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-045",
+      "item_id": "benchmarks-8-physics-iq",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 8,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Physics IQ"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "Not recorded",
+          "proposed": "https://github.com/google-deepmind/physics-IQ-benchmark"
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "Use the published benchmark videos and scoring implementation.",
+          "proposed": "Use the published benchmark videos and scoring implementation. The repository recommends Physics-IQ Verified over the original and forbids using the test data to improve a score."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/google-deepmind/physics-IQ-benchmark",
+          "publisher": "google-deepmind",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-046",
+      "item_id": "benchmarks-9-robodojo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 9,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboDojo"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Humanoid whole-body extensions are listed as future extensions, not current measured capability. Dataset availability not established in this pass.",
+          "proposed": "Humanoid whole-body extensions are listed as future extensions, not current measured capability. The official Hugging Face repository holds 3.71 TB under an Apache-2.0 tag, but its card is empty, so contents need a check. Code licence MIT."
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "Use the same sim/real task suite, embodiment and track; remote real-world evaluation is separate.",
+          "proposed": "Use the same sim/real task suite, embodiment and track; remote real-world evaluation is separate. The authors later released RoboDojo Verified with code fixes; record which commit and assets were used."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+          "publisher": "RoboDojo-Benchmark",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/robodojo-benchmark/RoboDojo",
+          "publisher": "robodojo-benchmark",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-047",
+      "item_id": "benchmarks-11-robocolosseum",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 11,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboColosseum"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "METRICS",
+          "expected_previous": "Per-track metrics; detailed protocol review pending",
+          "proposed": "Fine-tune track: full successes and milestone progress over about 25 attempts per model and task. Open track: ratings fitted from pairwise comparisons on each robot, shown with their uncertainty."
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "Keep robot embodiment, task and track explicit.",
+          "proposed": "Keep robot embodiment, task and track explicit. Open track: two policies run the same prompt, written on the spot by an evaluator. Fine-tune track: models are fine-tuned on the same 100 demonstrations of a task."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robocolosseum.ai/",
+          "publisher": "robocolosseum.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/RoboColosseum/RoboColosseum-25K",
+          "publisher": "RoboColosseum",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-048",
+      "item_id": "benchmarks-12-molmospaces-bench",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "MolmoSpaces-Bench"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "Not recorded",
+          "proposed": "https://github.com/allenai/molmospaces"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Reported sim-to-real correlation is project evidence, not universal validation.",
+          "proposed": "Reported sim-to-real correlation is project evidence, not universal validation. Code licence Apache 2.0; asset licences differ and some Objaverse assets are non-commercial."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/allenai/molmospaces",
+          "publisher": "allenai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-049",
+      "item_id": "benchmarks-13-spatialbench",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "SpatialBench"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Not a robot benchmark. Small sample; site gives random-run interval about 0.5%-12.3%. Human baseline and scores are project-reported; tool-enabled and no-tool runs differ.",
+          "proposed": "Not a robot benchmark. Small sample; site gives random-run interval about 0.5%-12.3%. Human baseline and scores are project-reported; tool-enabled and no-tool runs differ. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/spicylemonade/spatialbench",
+          "publisher": "spicylemonade",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-050",
+      "item_id": "benchmarks-15-simpler",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "SIMPLER"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/simpler-env/SimplerEnv",
+          "publisher": "simpler-env",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-051",
+      "item_id": "benchmarks-16-maniskill3",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 16,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "ManiSkill3"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence Apache-2.0; assets CC BY-NC 4.0 (non-commercial)."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations",
+          "publisher": "haosulab",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/mani-skill/ManiSkill",
+          "publisher": "mani-skill",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-052",
+      "item_id": "benchmarks-17-vlabench",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 17,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "VLABench"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/VLABench/vlabench_primitive_ft_lerobot_video",
+          "publisher": "VLABench",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/OpenMOSS/VLABench",
+          "publisher": "OpenMOSS",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-053",
+      "item_id": "benchmarks-18-robotwin-2-0",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboTwin 2.0"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+          "publisher": "TianxingChen",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://github.com/RoboTwin-Platform/RoboTwin",
+          "publisher": "RoboTwin-Platform",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-054",
+      "item_id": "benchmarks-19-behavior-1k",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "BEHAVIOR-1K"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://behavior.stanford.edu/challenge/dataset.html"
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "https://behavior.stanford.edu/",
+          "proposed": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "1,000 activities; 50 scenes; 10,000+ objects (project scope)",
+          "proposed": "1,000 activities; 50 scenes; 10,000+ objects (project scope). The 2026 challenge data covers 100 of these tasks with 20,000 teleoperated demonstrations."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://behavior.stanford.edu/challenge/dataset.html",
+          "publisher": "behavior.stanford.edu",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard",
+          "publisher": "behavior-1k",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-055",
+      "item_id": "benchmarks-20-gensim2",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "GenSim2"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence MIT."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/GenSim2/GenSim2",
+          "publisher": "GenSim2",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-056",
+      "item_id": "benchmarks-21-openeqa",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "OpenEQA"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/facebookresearch/open-eqa"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Released under the MIT License."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/facebookresearch/open-eqa",
+          "publisher": "facebookresearch",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-057",
+      "item_id": "benchmarks-22-humanoidbench",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HumanoidBench"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "27 whole-body control tasks",
+          "proposed": "27 whole-body control tasks: 15 whole-body manipulation and 12 locomotion"
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/carlosferrazza/humanoid-bench",
+          "publisher": "carlosferrazza",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-058",
+      "item_id": "benchmarks-23-arnold",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "ARNOLD"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Project-reported scope; not independent replication. Conditions and versions limit comparisons.",
+          "proposed": "Project-reported scope; not independent replication. Conditions and versions limit comparisons. Code licence MIT. The benchmark provides 10k expert demonstrations with template-generated language instructions."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-11-23",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/arnold-benchmark/arnold",
+          "publisher": "arnold-benchmark",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arnold-benchmark.github.io/",
+          "publisher": "arnold-benchmark.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-059",
+      "item_id": "benchmarks-28-nvidia-robolab-robolab-120",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 28,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "NVIDIA RoboLab / RoboLab-120"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-04-10"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2604.09860"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Submission history [v1]"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of associated paper, not of a leaderboard result or of the current protocol version."
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Simulation outcomes can change with simulator version and contacts. No physical deployment, safety approval or independent success rate is inferred.",
+          "proposed": "Simulation outcomes can change with simulator version and contacts. No physical deployment, safety approval or independent success rate is inferred. Code licence Apache-2.0."
+        },
+        {
+          "column": "J",
+          "header": "PROTOCOL",
+          "expected_previous": "Use the documented Isaac Sim/Isaac Lab environment and matching assets; pin the task set and initial-state/evaluation settings.",
+          "proposed": "Use the documented Isaac Sim/Isaac Lab environment and matching assets; pin the task set and initial-state/evaluation settings. The official leaderboard shows 10 episodes per task over the 120 tasks."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2604.09860",
+          "publisher": "arXiv",
+          "published": "2026-04-10",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/NVlabs/RoboLab",
+          "publisher": "NVlabs",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html",
+          "publisher": "research.nvidia.com",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-060",
+      "item_id": "benchmarks-29-robodojo-rc-tier-1",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 29,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboDojo-RC Tier 1"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-11-22"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "official_announcement"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://robocurve.org/blog/codex-vs-inspect-robots/"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Article header: November 22, 2026"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of the comparison article, not of the original RoboDojo benchmark."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+          "publisher": "robocurve.org",
+          "published": "2026-11-22",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-061",
+      "item_id": "benchmarks-31-nvidia-enpire-pass-8-evaluation",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 31,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "NVIDIA ENPIRE (pass@8 evaluation)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-06-18"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2606.19980"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Submission history [v1]"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of associated paper, not of a later result or protocol version."
+        },
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/NVlabs/ENPIRE"
+        },
+        {
+          "column": "H",
+          "header": "TASKS",
+          "expected_previous": "Bounded manipulation tasks with subtasks, as defined by the project",
+          "proposed": "Bounded manipulation tasks with subtasks, as defined by the project: Push-T, pin insertion, zip-tie work and GPU insertion"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Bounded research tasks on an engineered setup with reset, safety, verification and logging. The number of evaluations is not stated in the selected section. Not first-attempt success, production yield or availability.",
+          "proposed": "Bounded research tasks on an engineered setup with reset, safety, verification and logging. The number of evaluations is not stated in the selected section. Not first-attempt success, production yield or availability. Code licence Apache-2.0."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-08",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2606.19980",
+          "publisher": "arXiv",
+          "published": "2026-06-18",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://github.com/NVlabs/ENPIRE",
+          "publisher": "NVlabs",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://research.nvidia.com/labs/gear/enpire/",
+          "publisher": "research.nvidia.com",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-062",
+      "item_id": "benchmarks-32-robobuilder",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 32,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboBuilder"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-11-18"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2611.23855"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Submission history [v1]"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Date of associated paper, not of a later result or protocol version."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-09",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.23855",
+          "publisher": "arXiv",
+          "published": "2026-11-18",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-063",
+      "item_id": "benchmarks-33-aa-robotics-v0-1-physical-arm",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 33,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "AA-Robotics v0.1 (physical arm)"
+        }
+      },
+      "cells": [
+        {
+          "column": "W",
+          "header": "KEY_FINDING",
+          "expected_previous": "",
+          "proposed": "GPT-6 Astra places first with a score of 69 out of 100 and GPT-6.1 Sol scores 65; mean model cost per task is $16.36 and $1.93."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://artificialanalysis.ai/articles/aa-robotics",
+          "publisher": "artificialanalysis.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-064",
+      "item_id": "benchmarks-34-fraunhofer-ipa-humanoid-benchmark-g1-edu-4",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 34,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Fraunhofer IPA humanoid benchmark (G1 EDU-4)"
+        }
+      },
+      "cells": [
+        {
+          "column": "W",
+          "header": "KEY_FINDING",
+          "expected_previous": "",
+          "proposed": "On this unit, collision forces can exceed 500 N, far above the limits in the standard, and one battery charge lasted 2 h 49 min standing and 1 h 49 min in a typical standing and walking scenario."
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "One version-specific laboratory report. Exact run counts, battery state and full cycle durations not disclosed. No fleet-wide safety or current-firmware conclusion.",
+          "proposed": "One version-specific laboratory report. Exact run counts, battery state and full cycle durations not disclosed. No fleet-wide safety or current-firmware conclusion. The release also reports a critical Bluetooth vulnerability in the software of that time, since resolved."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+          "publisher": "ipa.fraunhofer.de",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-065",
+      "item_id": "benchmarks-35-vla-replica-paper-v2",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 35,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "VLA-REPLICA (paper v2)"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/IRVLUTD/VLAReplica"
+        },
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/HenryZhang/VLAReplica_SFT_data"
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "",
+          "proposed": "https://irvlutd.github.io/VLAReplica/"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Author-run research evaluation. Three rounds are not independent training seeds; SD is not a confidence interval. Some rounded table cells conflict with the stated fixed trial count; values are preserved and flagged.",
+          "proposed": "Author-run research evaluation. Three rounds are not independent training seeds; SD is not a confidence interval. Some rounded table cells conflict with the stated fixed trial count; values are preserved and flagged. Code licence MIT; demonstration data CC BY 4.0. The dataset page shows 501 episodes, against 500 demonstrations in the protocol."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/IRVLUTD/VLAReplica",
+          "publisher": "IRVLUTD",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/HenryZhang/VLAReplica_SFT_data",
+          "publisher": "HenryZhang",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://irvlutd.github.io/VLAReplica/",
+          "publisher": "irvlutd.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-066",
+      "item_id": "benchmarks-36-robochallenge-table30-paper-v1",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboChallenge Table30 (paper v1)"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/RoboChallenge/Table30"
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "",
+          "proposed": "https://robochallenge.ai/"
+        },
+        {
+          "column": "W",
+          "header": "KEY_FINDING",
+          "expected_previous": "",
+          "proposed": "Results vary with the person who runs the test: with the same props, task and model, the authors saw success rates change even from 0% to 100%, so setup must be controlled."
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Static paper v1 results, not the current live leaderboard. Model labels represent separate task-trained checkpoints or machine-specific generalists. Success and progress are different measures; no cross-track ranking.",
+          "proposed": "Static paper v1 results, not the current live leaderboard. Model labels represent separate task-trained checkpoints or machine-specific generalists. Success and progress are different measures; no cross-track ranking. The dataset card lists 4 embodiments (ARX5, UR5, Franka, ALOHA) and states no licence. Table30v2 is a later, separate dataset."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/RoboChallenge/Table30",
+          "publisher": "RoboChallenge",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://arxiv.org/html/2510.17950v1",
+          "publisher": "arXiv",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-067",
+      "item_id": "benchmarks-37-humanoiddojo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HumanoidDojo"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo"
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "",
+          "proposed": "https://humanoiddojo.github.io/leaderboard"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Preprint results are protocol-specific; no field reliability, customer operation or pooled simulation-to-real ranking established. No benchmark results imported in this addition.",
+          "proposed": "Preprint results are protocol-specific; no field reliability, customer operation or pooled simulation-to-real ranking established. No benchmark results imported in this addition. Code licence MIT; dataset v1.0 Apache-2.0."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/HumanoidLab/HumanoidDojo",
+          "publisher": "HumanoidLab",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://humanoiddojo.github.io/leaderboard",
+          "publisher": "humanoiddojo.github.io",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-068",
+      "item_id": "benchmarks-38-currentdojo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "CurrentDojo"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings"
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "The detailed blog latency table differs from the original X announcement. Blog values are retained. The public recording dataset is partial and is not treated as a full trial census. No confidence intervals or production cycle times are established.",
+          "proposed": "The detailed blog latency table differs from the original X announcement. Blog values are retained. The public recording dataset is partial and is not treated as a full trial census. No confidence intervals or production cycle times are established. The recordings dataset calls itself partial and shows 860 rows; its licence tag is other."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings",
+          "publisher": "JeffChen2001",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-069",
+      "item_id": "benchmarks-39-embodied-first-exam-efe",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 39,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Embodied First Exam (EFE)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-10-19"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "benchmark_release"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/mll-lab-nu/embodied-first-exam"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "README: News, 2026-10-19"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Release date given by the project. The associated paper (arXiv 2611.12177) was submitted later, on 2026-11-09."
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "",
+          "proposed": "https://www.embodied-first-exam.ai/leaderboard/"
+        },
+        {
+          "column": "L",
+          "header": "RELATED_DATASETS_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public"
+        },
+        {
+          "column": "W",
+          "header": "KEY_FINDING",
+          "expected_previous": "",
+          "proposed": "The best listed agent, GPT-6.2 Astra in Codex, solved 260 of 481 core tasks (54%) in the results updated on 2026-11-24."
+        },
+        {
+          "column": "S",
+          "header": "LIMITATIONS",
+          "expected_previous": "Suite, task and robot totals vary by source version. Recorded results use the explicit 481-task official overall population. No GPT-6.3 full exam result was found in that source on 2026-12-14. Runtime supplies a selected seven-task subset, not a random sample or safety certification.",
+          "proposed": "Suite, task and robot totals vary by source version. Recorded results use the explicit 481-task official overall population. No GPT-6.3 full exam result was found in that source on 2026-12-14. Runtime supplies a selected seven-task subset, not a random sample or safety certification. Code licence MIT; the public task files carry a licence per folder."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/mll-lab-nu/embodied-first-exam",
+          "publisher": "mll-lab-nu",
+          "published": "2026-10-19",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.embodied-first-exam.ai/leaderboard/",
+          "publisher": "embodied-first-exam.ai",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://huggingface.co/datasets/MLL-Lab/embodied-first-exam-public",
+          "publisher": "MLL-Lab",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-070",
+      "item_id": "benchmarks-40-efe-98-playground-short-form",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 40,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "EFE-98 (Playground short form)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Y",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-11"
+        },
+        {
+          "column": "Z",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "month"
+        },
+        {
+          "column": "AA",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "benchmark_release"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Benchmark header: Released Nov 2026"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "The page gives the month only."
+        },
+        {
+          "column": "M",
+          "header": "LEADERBOARD_URL",
+          "expected_previous": "",
+          "proposed": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98"
+        },
+        {
+          "column": "N",
+          "header": "CODE_URL",
+          "expected_previous": "",
+          "proposed": "https://github.com/mll-lab-nu/embodied-first-exam"
+        },
+        {
+          "column": "W",
+          "header": "KEY_FINDING",
+          "expected_previous": "",
+          "proposed": "As of 2026-12-13, GPT-6.3 Astra leads with 86.7, ahead of GPT-6.2 Astra with 76.5 and GPT-6.2 Sol with 59.2."
+        },
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+          "publisher": "withplayground.ai",
+          "published": "2026-11",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-071",
+      "item_id": "benchmarks-30-six-easy-tasks-set",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Benchmarks",
+      "row": 30,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Six Easy Tasks (SET)"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "CHECKED_AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robocurve.org/blog/six-easy-tasks/",
+          "publisher": "robocurve.org",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}
