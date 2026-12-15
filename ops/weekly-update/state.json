@@ -7847,7 +7847,7 @@
       "editions": [
         "gmv:2022-11-07:cobot-laboratorios-cepsa"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 19,
       "private_cells": 19,
@@ -7859,12 +7859,7 @@
         "cells": 19,
         "sha256": "94bc7091b5c042b75cd259701f50d268093cdb5fc7491cd2a8c6518b74bbacc1"
       },
-      "assigned_writer": "Claude (assigned by Javier for this one case)",
-      "blocked": {
-        "since": "2026-12-15",
-        "reason": "Claude's session has no native Google Sheets write tool: its Drive connector is read-only on this workbook (canEdit false), and no paid or retired service or new connector is approved.",
-        "needs": "An approved native Sheets write channel for Claude, or a new decision by Javier on who writes."
-      },
+      "assigned_writer": "Claude at first; Javier later authorised Codex to apply and read back only this frozen plan",
       "release_hold": "REVIEW STATUS internal. D1 import and publication deferred by Javier.",
       "preflight": {
         "by": "Codex, read-only",
@@ -7874,7 +7869,21 @@
         "applied": 0,
         "conflicts": 0,
         "native_writes": 0
-      }
+      },
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_by": "Codex",
+        "cells_written": 19,
+        "plain_values_checked": 19,
+        "native_cells_checked": 19,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "comparison_scope": "Other Robot Cases tab only",
+        "basis": "Codex's summary without cell contents; the full receipt stays private"
+      },
+      "independent_readback": null,
+      "independent_readback_note": "Claude has not read the master directly. Both readbacks are Codex's.",
+      "review": "Awaiting review in PR #896"
     }
   ]
 }
