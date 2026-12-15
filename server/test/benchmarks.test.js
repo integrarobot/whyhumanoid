@@ -225,10 +225,16 @@ test('dated benchmark additions preserve the historical measurements and keep la
   assert.ok(Date.parse(atlas.snapshot.exported_at) >= Date.parse('2026-12-02T00:00:00.000Z'));
   // First public dates (25 Nov 2026): 21 of the first 22, SpatialBench undated; the three of the Qualia batch and
   // AA-Robotics-Sim dated; each with its meaning and source. WH-EVAL3 pilot: SET dated by its announcement, RoboDojo-RC
-  // Tier 1 left undated by the source check (no date invented).
+  // Tier 1 was left undated then and is dated below by its own article.
   const dated = atlas.benchmarks.filter((b) => b.public_date);
-  assert.equal(dated.length, 26);
-  assert.equal(atlas.benchmarks.find((b) => b.id === 'bm-robodojo-rc-tier1').public_date, null);
+  // 15 Dec 2026: four of these benchmarks gained a sourced first public date, each with the meaning its source supports.
+  assert.equal(dated.length, 30);
+  assert.deepEqual(['bm-nvidia-robolab-120', 'bm-robodojo-rc-tier1', 'bm-enpire', 'bm-robobuilder'].map((id) => { const b = atlas.benchmarks.find((x) => x.id === id); return [b.public_date, b.public_date_meaning, b.public_date_source_url]; }), [
+    ['2026-04-10', 'associated_paper_first_arxiv_submission', 'https://arxiv.org/abs/2604.09860'],
+    ['2026-11-22', 'official_announcement', 'https://robocurve.org/blog/codex-vs-inspect-robots/'],
+    ['2026-06-18', 'associated_paper_first_arxiv_submission', 'https://arxiv.org/abs/2606.19980'],
+    ['2026-11-18', 'associated_paper_first_arxiv_submission', 'https://arxiv.org/abs/2611.23855'],
+  ]);
   assert.equal(atlas.benchmarks.find((b) => b.id === 'bm-spatialbench').public_date, null);
   assert.ok(dated.every((b) => b.public_date_meaning && b.public_date_source_url && b.public_date_checked_at));
   assert.deepEqual([atlas.benchmarks.find((b) => b.id === 'bm-openeqa').public_date_precision, atlas.benchmarks.find((b) => b.id === 'bm-paw').public_date_meaning], ['year', 'official_announcement']);

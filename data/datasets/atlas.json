@@ -4,7 +4,7 @@
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
   "exported_at": "2026-12-15T12:57:45.385Z",
-  "built_at": "2026-12-15T12:59:18.890Z"
+  "built_at": "2026-12-15T13:25:07.730Z"
  },
  "vocabulary": {
   "lanes": [
@@ -460,7 +460,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": false,
+   "licence_stated": true,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
@@ -808,7 +808,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": true,
+   "licence_stated": false,
    "parents": [
     "ds-egodex"
    ],
@@ -929,7 +929,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": false,
+   "licence_stated": true,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
@@ -1054,7 +1054,7 @@
    "body_families": [
     "arm"
    ],
-   "licence_stated": true,
+   "licence_stated": false,
    "parents": [],
    "children": [],
    "related_benchmarks": [
@@ -1502,7 +1502,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": true,
+   "licence_stated": false,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
@@ -2347,7 +2347,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": false,
+   "licence_stated": true,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
@@ -2411,7 +2411,7 @@
    "body_families": [
     "human"
    ],
-   "licence_stated": false,
+   "licence_stated": true,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
@@ -2597,7 +2597,7 @@
    "body_families": [
     "dual_arm"
    ],
-   "licence_stated": false,
+   "licence_stated": true,
    "parents": [],
    "children": [],
    "related_benchmarks": [],
