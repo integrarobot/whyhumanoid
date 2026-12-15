@@ -331,11 +331,13 @@ if (existsSync(new URL('data/commercial-offers/atlas.json', root))) {
 // rows (every product and the related software at their public fields) never carry the research workbook link, the
 // import history or the compilation's prompt notes.
 const { coverageProblems } = await import('./export-components.mjs');
+const { privateNotes } = await import('./components-prose.mjs');
 for (const problem of coverageProblems(JSON.parse(read('data/components/coverage.json')))) fail('data/components/coverage.json', problem);
 for (const f of ['data/preview/hardware.json', 'data/preview/component-software.json']) {
   const t = read(f);
   if (/"(no|source_workbook)":/.test(t)) fail(f, 'publishes a withheld Components column');
-  if (/\bGrok\b|the query asked|check periodically|manufacturer verified/i.test(t)) fail(f, 'publishes import history or a prompt note');
+  // Addresses are not prose: a cited source keeps its real URL (tools/components-prose.mjs, with its own tests).
+  if (privateNotes(t).length) fail(f, 'publishes import history or a prompt note');
 }
 
 // Rule 12 (Deployment case history, 1 Dec 2026): the snapshot holds exactly the public projection of reviewed milestones

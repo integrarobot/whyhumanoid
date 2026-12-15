@@ -1,4 +1,5 @@
 // Components (23 Nov 2026): the product catalogue contract, its blocks, public allowlists and access.
+import { privateNotes } from '../../tools/components-prose.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -238,7 +239,7 @@ test('the committed public data: product ids in preserved order (touch first, TA
   }
   const text = JSON.stringify([hw, sw, c]);
   assert.doesNotMatch(text, /docs\.google|drive\.google|spreadsheets\/d\//, 'no workbook link');
-  assert.doesNotMatch(text, /\bGrok\b|the query asked|check periodically|manufacturer verified/i, 'no import history or prompt notes');
+  assert.deepEqual(privateNotes(text), [], 'no import history or prompt notes outside the cited addresses');
   assert.doesNotMatch(text, /"undefined"/);
 });
 
@@ -319,7 +320,8 @@ test('a public summary names every paid field as with the subscription, never as
       if (!(f in r)) assert.match(cell, /With the subscription/, `${r.component_id}.${f}`);
     }
     assert.doesNotMatch(pp, /class="srcs"/, `${r.component_id}: field-level sources are paid`);
-    assert.match(pp, /Main source/);
+    // A product with no maker or distributor source says so instead of naming one.
+    assert.match(pp, r.main_source_url ? /Main source/ : /No main source recorded/, r.component_id);
     // Cautions that cite paid values stay out of the public summary.
     if (W.PRODUCT_CAUTIONS[r.component_id] && !W.PUBLIC_CAUTIONS[r.component_id]) assert.doesNotMatch(pp, /Read with care/);
   }
