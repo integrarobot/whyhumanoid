@@ -12,7 +12,7 @@ The source holds one table of 181 entries from 19 makers. Every entry has a targ
 | New records (CMP-ACT-019 to CMP-ACT-196) | 178 |
 | Total | 181 |
 
-No entry is excluded or merged with another: each one is a distinct model or reduction variant as its maker names it. The catalogue goes from 212 to 390 products. Existing IDs, URLs and records are kept.
+No entry is excluded or merged with another: each one is a distinct model or reduction variant as its maker names it. The workbook list goes from 212 to 390 products and the public catalogue from 213 to 391. The difference of one existed before: CMP-TAC-005 is published but is no longer in the workbook list, and this work leaves it as it is. Existing IDs, URLs and records are kept.
 
 Per maker: Steadywin 25, CubeMars 24, HighTorque Robotics 22, LKMTech 19, MyActuator 17, DAMIAO 13, ENCOS 11, RobStride 10, EYOU Robot 9, Daran 8, PHYBOT 5, LinkDynamics 4, AgiBot 3, Lumos Robotics 3, Unitree 3, DEEP Robotics 2, ENVO 1, Xiaomi 1, mjbots 1.
 
@@ -66,4 +66,4 @@ Criteria kept in the records and left out of the global filters:
 
 `WP-20261215-actuators-components`: 178 new Components rows, three enriched rows and 180 Component Classification rows (CMP-ACT-001 already had one); 9,456 cells, none private. It needs 178 free rows between the last product (row 213) and the CATALOGUE NOTES block (row 215): insert them at row 214, so the plan fills rows 214 to 391. The plan already names those final rows. Its preflight passes against a simulated prepared workbook with no conflicts.
 
-The parallel enrichment plans of the same day update other existing rows and Component Robot Relations, and do not overlap with this plan.
+The parallel enrichment plans of the same day (`WP-20261215-components-trust-01` and `-02`) update other existing rows and Component Robot Relations, and share no cell with this plan. Preflight also passes after simulating both, so the order of the writes does not matter. Component Classification needs a grid and table that reach row 186.
