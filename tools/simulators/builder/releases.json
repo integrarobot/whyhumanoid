@@ -1,6 +1,55 @@
 {
   "releases": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-15",
+      "file": "robot-simulator-builder-0.1.1.zip",
+      "bytes": 4198086,
+      "sha256": "7621fbcb65d459de1613d592a361ab78e6ae4f49b6d1beab893648544b26f434",
+      "source": {
+        "repository": "integrarobot/robotics-agents",
+        "commit": "d5dc902d1ac0803799579857f79141d643046fb6",
+        "run": "49557138154"
+      },
+      "tested": [
+        [
+          "Ubuntu 26.04, x64",
+          "Node.js 20 and 22, Blender 4.2.23 and 5.2.5",
+          "Not tested"
+        ],
+        [
+          "Windows Server 2025, x64",
+          "Node.js 22, Blender 5.2.5",
+          "Not tested"
+        ],
+        [
+          "macOS 26, Apple silicon",
+          "Node.js 22, Blender 5.2.5",
+          "Not tested"
+        ],
+        [
+          "macOS 27, Apple silicon",
+          "Node.js 22, Blender 5.2.5",
+          "Claude Code 2.1.341 and Codex 0.177.4, fictional trials"
+        ]
+      ],
+      "evidence": "The program was installed from the ZIP on clean automatic machines. It was tested with a fictional arm, a Unitree G1 and a Kinova Gen3, and each Blender scene was reopened and compared with the calculation. In Claude Code and in Codex, one trial each in Spanish, with a fictional company, went through a new project, a change, a new session, acceptance and delivery. The author wrote the messages and, in Claude Code, recorded the acceptance by hand. In Codex, the sandbox on macOS blocked Blender, so only the browser simulator was made. The assistant can still word a result wrongly: in one answer it claimed a speed margin that the report did not show. Rely on the report of each version. No company has used it yet.",
+      "status": [
+        [
+          "Package available",
+          "Yes. The independent review accepted the package. It does not cover every answer of the AI or any real cell"
+        ],
+        [
+          "Installation verified on a company computer",
+          "Pending"
+        ],
+        [
+          "Use validated in a company pilot",
+          "Pending"
+        ]
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-15",
       "file": "robot-simulator-builder-0.1.0.zip",
@@ -50,6 +99,7 @@
       ],
       "notice": {
         "title": "Known defect in version 0.1.0",
+        "short": "its joint speed check can pass when it should fail. Not approved by the independent review. Use a later version.",
         "text": "The joint speed check can pass when it should fail. It does not check joints that copy the movement of another joint, such as some gripper fingers, so one of them can exceed its speed limit without a warning. Do not rely on the speed result of this version. An independent review found the defect and has not approved this version. A corrected version is in preparation."
       }
     }
