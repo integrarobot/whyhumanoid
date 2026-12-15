@@ -1,0 +1,74 @@
+{
+  "id": "WH-20261215-1615-constructor-simuladores-0-1-1",
+  "tarea": "WH-SIMULATOR-BUILDER-20261215-01: corregir los defectos por los que Codex no aprobó Robot Simulator Builder 0.1.0 y publicar la corrección como versión 0.1.1.",
+  "origen": "Javier, encargo coordinado y revisado por Codex",
+  "fecha": "2026-12-15T16:15:12+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Robot Simulator Builder 0.1.1: corrige la comprobación de velocidad, que en la 0.1.0 podía dar por buena una articulación que copia a otra aunque superase su límite; rechaza al importar los valores que no son números finitos; y la parada de un proyecto bloquea ahora todos los cambios.",
+    "Instrucciones más firmes para la conversación: los tiempos son datos de la empresa, un rechazo parcial no termina el proyecto, una compilación fallida no tiene resultado y nunca se resume como «sin colisiones». Aviso claro cuando el aislamiento de Codex en macOS bloquea Blender.",
+    "La página /simulators/builder/ y la entrada de Simulators ofrecen la 0.1.1. El ZIP de la 0.1.0 sigue en su dirección, sin cambios, con su defecto y la no aprobación a la vista.",
+    "Antes de la corrección se publicó un aviso del defecto conocido de la 0.1.0 (PR 876)."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Página pública",
+      "url": "https://whyhumanoid.com/simulators/builder/"
+    },
+    {
+      "etiqueta": "Descarga 0.1.1",
+      "url": "https://whyhumanoid.com/simulators/builder/robot-simulator-builder-0.1.1.zip"
+    },
+    {
+      "etiqueta": "PR de la web",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/881"
+    },
+    {
+      "etiqueta": "PR del aviso",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/876"
+    },
+    {
+      "etiqueta": "PR del agente",
+      "url": "https://github.com/integrarobot/robotics-agents/pull/2"
+    },
+    {
+      "etiqueta": "CI del agente",
+      "url": "https://github.com/integrarobot/robotics-agents/actions/runs/49557138154"
+    },
+    {
+      "etiqueta": "CI del PR de la web",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49563661425"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49569131161"
+    },
+    {
+      "etiqueta": "CI de main",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49569135179"
+    }
+  ],
+  "despliegue": [
+    "PR 881, commit 5976f575d056956bbea647b5b70c79e936a46723 con CI 49563661425 correcta, fusionado en 7b73f9d9141a95228f67e2d97ceb9687f6eb556e.",
+    "Pages 49569131161 correcto. CI de main 49569135179 correcta.",
+    "El paquete procede del commit d5dc902d1ac0803799579857f79141d643046fb6 de robotics-agents. Su CI 49557138154 terminó con los 10 trabajos correctos en el cuarto intento: en los anteriores GitHub canceló un trabajo de macOS por falta de equipos, sin llegar a ejecutarlo. El PR 2 de ese repositorio sigue abierto."
+  ],
+  "verificaciones": [
+    "Descarga pública de la 0.1.1: 200, 4.198.086 bytes, SHA-256 7621fbcb65d459de1613d592a361ab78e6ae4f49b6d1beab893648544b26f434, idéntica al ZIP revisado y a su archivo de suma. Descomprimida desde la web en un Mac, en una carpeta con espacio y tildes: 38 pruebas correctas.",
+    "Descarga pública de la 0.1.0: 200, 4.159.207 bytes y el mismo SHA-256 de su publicación.",
+    "Codex aceptó el paquete para su distribución técnica y el PR 881, con la condición de las dos CI completas en esos commits. La aceptación no cubre todo el comportamiento del modelo ni una célula industrial.",
+    "Las tres pruebas con las que Codex demostró los defectos de la 0.1.0 ya no los reproducen en el ZIP final.",
+    "Conversaciones completas con el ZIP exacto en Claude Code 2.1.341 y Codex 0.177.4: proyecto nuevo, cambio, otra sesión, aceptación y entrega. Son ensayos ficticios con mensajes escritos por Claude; ninguna empresa ni usuario real ha participado. En Claude Code el permiso detuvo la orden de aceptación y Claude la ejecutó a mano en el papel de la persona ficticia.",
+    "Simulators en público: G1 primero, Asimov después y a continuación «Create your own». Ejecutados sin errores de consola: G1, Asimov, paletizado, BamBot, Reachy 2, RWM-U Lite y las tareas físicas con MuJoCo y con Bullet. Abiertos sin errores: UAIbot y las reproducciones de Genesis, Gazebo y Newton. El navegador estaba en segundo plano, a un fotograma por segundo, así que esta prueba no mide fluidez."
+  ],
+  "pendientes": [
+    "Instalación en el ordenador de una empresa: pendiente. Uso validado en un piloto: pendiente.",
+    "En un ensayo, Claude Code dijo una vez que quedaba margen de velocidad cuando la pinza estaba al 100 % de su límite. El informe del programa era correcto. Conviene leer el informe.",
+    "En macOS, Codex ejecuta las órdenes en un entorno aislado que impide abrir Blender. El programa lo avisa; hay que dar permiso para ejecutarlo fuera o quedarse con el simulador del navegador, que es lo que se entregó en el ensayo con Codex.",
+    "El PR 2 de robotics-agents sigue abierto sobre la rama del agente CAD, que es un trabajo aparte."
+  ],
+  "siguiente_accion": "Javier elige una empresa para probar la instalación y un primer caso real. Codex decide cuándo se fusiona el PR 2 de robotics-agents.",
+  "corrige": "WH-20261215-1353-constructor-simuladores"
+}
