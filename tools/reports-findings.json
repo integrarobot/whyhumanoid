@@ -560,6 +560,90 @@
     "locator": "Sections named by each finding",
     "checked_on": "2026-12-10"
    }
+  },
+  {
+   "id": "RPT-022",
+   "page_id": "rpt_ifr_2026_world-robotics-service-robots",
+   "slug": "ifr-world-robotics-service-robots-2026",
+   "title": "World Robotics 2026: Service Robots",
+   "short": "IFR · Service robots 2026",
+   "publisher": "International Federation of Robotics (IFR)",
+   "authors": null,
+   "published": "2026-09-30",
+   "published_note": null,
+   "format": "Press release on a paid report",
+   "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+   "host_note": null,
+   "access": "public-summary-of-paid-report",
+   "scope": "Public press release on the annual service robot statistics, reference year 2025: professional, medical and consumer service robots, with a humanoid chapter. The full report is paid and was not read.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "date",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-15"
+   }
+  },
+  {
+   "id": "RPT-023",
+   "page_id": "rpt_eurostat_enterprise_ai_use_2026",
+   "slug": "eurostat-enterprise-ai-use-2026",
+   "title": "Use of AI technologies in EU enterprises, 2026",
+   "short": "Eurostat / Enterprise AI use 2026",
+   "publisher": "Eurostat",
+   "authors": null,
+   "published": null,
+   "published_note": "The article states that its data were extracted in December 2026; it gives no day of publication.",
+   "format": "Official statistics article",
+   "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+   "host_note": null,
+   "access": "public",
+   "scope": "Official enterprise ICT survey, reference year 2026: 173,000 of 1.55 million EU enterprises with ten or more employees and self-employed persons. Broad AI use, not robot adoption.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "date",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-15"
+   }
+  },
+  {
+   "id": "RPT-024",
+   "page_id": "rpt_morgan_stanley_2025_humanoids-5-trillion-market",
+   "slug": "morgan-stanley-humanoids-5-trillion-market-2025",
+   "title": "Humanoids: A $5 Trillion Market",
+   "short": "Morgan Stanley · $5 trillion market",
+   "publisher": "Morgan Stanley",
+   "authors": null,
+   "published": "2025-05-14",
+   "published_note": null,
+   "format": "Public web summary of a research report",
+   "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+   "host_note": null,
+   "access": "public",
+   "scope": "Public summary of the bank's long-range humanoid forecast to 2050. The full research model is not public and was not read.",
+   "check": {
+    "status": "verified",
+    "checked": [
+     "title",
+     "publisher",
+     "date",
+     "scope",
+     "selected findings"
+    ],
+    "locator": "Sections named by each finding",
+    "checked_on": "2026-12-15"
+   }
   }
  ],
  "findings": [
@@ -5827,6 +5911,473 @@
     "page": null
    },
    "constraint": "safety_regulation"
+  },
+  {
+   "id": "ifr-humanoids-sold-2025",
+   "report": "RPT-022",
+   "theme": "market",
+   "metric": "shipments_annual",
+   "kind": "observed",
+   "statement": "About 7,000 full-size humanoids, above 140 cm, were sold worldwide in 2025.",
+   "attribution": "International Federation of Robotics",
+   "locator": "Press release, section on humanoid robots",
+   "cell": {
+    "column": "Humanoid unit sales / shipments forecast",
+    "excerpt": "About 7,000 full-size humanoids (above 140 cm) were sold worldwide in 2025."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "about 7,000 units of full-size humanoids (above 140 cm) were sold globally",
+    "page": null
+   },
+   "value": 7000,
+   "unit": "units",
+   "qualifier": "about",
+   "geography": "Worldwide",
+   "scope": "Full-size humanoids above 140 cm, intended for commercial and professional use",
+   "target_year": 2025,
+   "limits": "Smaller humanoids are outside this count, so it is not comparable with trackers that count every size."
+  },
+  {
+   "id": "ifr-transport-logistics-2025",
+   "report": "RPT-022",
+   "theme": "adoption",
+   "metric": "sector_share",
+   "kind": "observed",
+   "statement": "Transport and logistics was the largest professional application in 2025, with 117,500 service robots sold, 47% of the total.",
+   "attribution": "International Federation of Robotics",
+   "locator": "Press release, top applications",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "transport and logistics lead with 117,500 units (47%)"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "with 117,500 units sold in 2025",
+    "page": null
+   },
+   "value": 47,
+   "unit": "%",
+   "denominator": "Professional service robots sold in 2025",
+   "geography": "Worldwide",
+   "scope": "Professional service robots, not humanoids",
+   "reference_year": 2025
+  },
+  {
+   "id": "ifr-humanoid-teleoperation",
+   "report": "RPT-022",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "Most current humanoid applications are specialised and often need a person to teleoperate the robot.",
+   "attribution": "International Federation of Robotics",
+   "locator": "Press release, section on humanoid robots",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "Most current humanoid applications are specialized and often need human teleoperation."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "most current applications remain specialized and often require human teleoperation",
+    "page": null
+   },
+   "geography": "Worldwide",
+   "scope": "Humanoid robots",
+   "constraint": "autonomy_ai"
+  },
+  {
+   "id": "ifr-humanoid-business-case",
+   "report": "RPT-022",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "The IFR names the lack of a strong business case among the limits to humanoid adoption, particularly in industry.",
+   "attribution": "International Federation of Robotics",
+   "locator": "Press release, section on humanoid robots",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "the lack of a strong business case limit adoption"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "lack of a strong business case, particularly in industrial settings, continue to limit widespread adoption",
+    "page": null
+   },
+   "geography": "Worldwide",
+   "scope": "Humanoid robots",
+   "constraint": "economics"
+  },
+  {
+   "id": "ifr-service-headline",
+   "report": "RPT-022",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "Humanoid sales remained small in 2025 next to almost 250,000 professional service robots.",
+   "attribution": "International Federation of Robotics",
+   "locator": "Press release, opening and humanoid section",
+   "cell": {
+    "column": "Headline conclusion",
+    "excerpt": "Humanoid sales remained small in 2025 next to professional service robots"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "increased by 24% to almost 250,000 units in 2025",
+    "page": null
+   },
+   "geography": "Worldwide",
+   "limits": "The comparison between the two figures is ours; the release gives each of them separately."
+  },
+  {
+   "id": "eurostat-eu-enterprise-ai-2026",
+   "report": "RPT-023",
+   "theme": "adoption",
+   "metric": "survey_stage",
+   "kind": "observed",
+   "statement": "Eurostat reports that 32.5% of in-scope EU enterprises used AI technologies in 2026.",
+   "attribution": "Eurostat",
+   "locator": "Section \"Enterprises using AI technologies\"",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "In 2026, 32.46% of in-scope EU enterprises used AI technologies"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "In 2026, 32.5% of enterprises in the EU",
+    "page": null
+   },
+   "value": 32.5,
+   "unit": "%",
+   "denominator": "EU enterprises with ten or more employees and self-employed persons",
+   "geography": "European Union",
+   "scope": "Enterprise ICT survey, reference year 2026",
+   "reference_year": 2026,
+   "limits": "Broad AI use, not humanoid use or the readiness of any particular factory."
+  },
+  {
+   "id": "eurostat-eu-ai-machines-2026",
+   "report": "RPT-023",
+   "theme": "adoption",
+   "metric": "survey_stage",
+   "kind": "observed",
+   "statement": "AI that lets machines move by taking autonomous decisions was used by 1.7% of in-scope EU enterprises in 2026.",
+   "attribution": "Eurostat",
+   "locator": "Eurostat dataset isoc_e_aits, EU, 2026",
+   "cell": {
+    "column": "Other key figures",
+    "excerpt": "AI enabling machines to move autonomously was used by 1.69% of enterprises."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "technologies enabling machines to physically move by observing their surroundings and taking autonomous decisions",
+    "page": null
+   },
+   "value": 1.7,
+   "unit": "%",
+   "denominator": "EU enterprises with ten or more employees and self-employed persons",
+   "geography": "European Union",
+   "scope": "Autonomous robots, self-driving vehicles and drones together, reference year 2026",
+   "reference_year": 2026,
+   "limits": "Not a count of humanoids or of robots in use."
+  },
+  {
+   "id": "eurostat-eu-ai-expertise-2026",
+   "report": "RPT-023",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "survey",
+   "statement": "Among EU enterprises that had considered AI, lack of relevant expertise was the most common reason for not using it (67.4%).",
+   "attribution": "Eurostat",
+   "locator": "Section \"Reasons for not using AI technologies\"",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "lack of expertise (67.43%)"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "was the lack of relevant expertise (67.4%)",
+    "page": null
+   },
+   "value": 67.4,
+   "unit": "%",
+   "denominator": "EU enterprises that had considered using AI technologies",
+   "geography": "European Union",
+   "scope": "AI technologies in general, reference year 2026",
+   "reference_year": 2026,
+   "constraint": "integration",
+   "limits": "About AI in general; robots were not asked about separately."
+  },
+  {
+   "id": "eurostat-ai-2026-headline",
+   "report": "RPT-023",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "AI use among EU enterprises grew quickly in 2026, while AI that moves machines autonomously stayed rare.",
+   "attribution": "Eurostat",
+   "locator": "Section \"Enterprises using AI technologies\"; dataset isoc_e_aits",
+   "cell": {
+    "column": "Headline conclusion",
+    "excerpt": "General AI use grew quickly in 2026, while AI that moves machines autonomously stayed at 1.69% of enterprises."
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "the use of AI technologies increased by 12.6 percentage points",
+    "page": null
+   },
+   "geography": "European Union",
+   "limits": "Broad AI use, not humanoid use or the readiness of any particular factory."
+  },
+  {
+   "id": "ms5t-in-use-2050",
+   "report": "RPT-024",
+   "theme": "market",
+   "metric": "installed_base",
+   "kind": "forecast",
+   "statement": "More than 1 billion humanoids could be in use by 2050, about 90% of them in industrial and commercial work.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Opening section",
+   "cell": {
+    "column": "Installed base / units in operation",
+    "excerpt": "more than 1 billion humanoids in use by 2050"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "There could be more than 1 billion humanoids in use by 2050",
+    "page": null
+   },
+   "value": 1000000000.0,
+   "unit": "units",
+   "qualifier": "more than",
+   "geography": "Global",
+   "scope": "Humanoid robots in use",
+   "target_year": 2050,
+   "estimate": "ms-2025-in-use-2050",
+   "limits": "A forecast 25 years ahead from a model that is not public."
+  },
+  {
+   "id": "ms5t-market-2050",
+   "report": "RPT-024",
+   "theme": "market",
+   "metric": "broad_opportunity",
+   "kind": "forecast",
+   "statement": "The humanoid market could reach US$5 trillion by 2050.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Opening section and Key Takeaways",
+   "cell": {
+    "column": "Market size / revenue forecast",
+    "excerpt": "$5 trillion by 2050, plus related supply chains, repair, maintenance and support"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "the humanoids market is likely to reach $5 trillion by 2050",
+    "page": null
+   },
+   "value": 5000000000000.0,
+   "unit": "USD",
+   "currency": "USD",
+   "geography": "Global",
+   "scope": "Humanoid market and related services",
+   "target_year": 2050,
+   "estimate": "ms-2025-ecosystem-2050",
+   "limits": "The page is not consistent: its key takeaways include supply chains and maintenance in the figure, while the text adds them on top."
+  },
+  {
+   "id": "ms5t-cost-2024",
+   "report": "RPT-024",
+   "theme": "costs",
+   "metric": "selling_price",
+   "kind": "estimate",
+   "statement": "One humanoid cost about US$200,000 in 2024 in high-income countries.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on cost",
+   "cell": {
+    "column": "Unit cost / BOM & price trajectory",
+    "excerpt": "About $200,000 per humanoid in 2024 in high-income countries"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "the cost of one humanoid was around $200,000 in 2024",
+    "page": null
+   },
+   "value": 200000,
+   "unit": "USD per unit",
+   "currency": "USD",
+   "qualifier": "about",
+   "geography": "High-income countries",
+   "scope": "Humanoid robots, cost to the buyer as stated",
+   "target_year": 2024,
+   "estimate": "ms-2025-unit-price-high-income"
+  },
+  {
+   "id": "ms5t-price-2028",
+   "report": "RPT-024",
+   "theme": "costs",
+   "metric": "selling_price",
+   "kind": "forecast",
+   "statement": "The price in high-income countries could fall to about US$150,000 by 2028.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on cost",
+   "cell": {
+    "column": "Unit cost / BOM & price trajectory",
+    "excerpt": "$150,000 by 2028"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "prices are likely to fall to about $150,000 by 2028 and $50,000 by 2050",
+    "page": null
+   },
+   "value": 150000,
+   "unit": "USD per unit",
+   "currency": "USD",
+   "qualifier": "about",
+   "geography": "High-income countries",
+   "scope": "Humanoid robots, price as stated",
+   "target_year": 2028,
+   "estimate": "ms-2025-unit-price-high-income"
+  },
+  {
+   "id": "ms5t-price-2050",
+   "report": "RPT-024",
+   "theme": "costs",
+   "metric": "selling_price",
+   "kind": "forecast",
+   "statement": "The price in high-income countries could fall to about US$50,000 by 2050.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on cost",
+   "cell": {
+    "column": "Unit cost / BOM & price trajectory",
+    "excerpt": "$50,000 by 2050"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "prices are likely to fall to about $150,000 by 2028 and $50,000 by 2050",
+    "page": null
+   },
+   "value": 50000,
+   "unit": "USD per unit",
+   "currency": "USD",
+   "qualifier": "about",
+   "geography": "High-income countries",
+   "scope": "Humanoid robots, price as stated",
+   "target_year": 2050,
+   "estimate": "ms-2025-unit-price-high-income"
+  },
+  {
+   "id": "ms5t-price-low-income-2050",
+   "report": "RPT-024",
+   "theme": "costs",
+   "metric": "selling_price",
+   "kind": "forecast",
+   "statement": "In lower-income countries the price could fall to as little as US$15,000 by 2050.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on cost",
+   "cell": {
+    "column": "Unit cost / BOM & price trajectory",
+    "excerpt": "as low as $15,000 by 2050 in lower-income countries"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "prices could fall to as low as $15,000 by 2050",
+    "page": null
+   },
+   "value": 15000,
+   "unit": "USD per unit",
+   "currency": "USD",
+   "qualifier": "as low as",
+   "geography": "Lower-income countries",
+   "scope": "Humanoid robots, price as stated",
+   "target_year": 2050,
+   "estimate": "ms-2025-unit-price-lower-income"
+  },
+  {
+   "id": "ms5t-adoption-pace",
+   "report": "RPT-024",
+   "theme": "adoption",
+   "metric": "sequence",
+   "kind": "qualitative",
+   "statement": "Adoption would be relatively slow until the mid-2030s and accelerate in the late 2030s and 2040s.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Opening section",
+   "cell": {
+    "column": "Key adoption sectors & timeline",
+    "excerpt": "Relatively slow adoption until the mid-2030s, accelerating in the late 2030s and 2040s"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "Adoption should be relatively slow until the mid-2030s",
+    "page": null
+   },
+   "geography": "Global",
+   "scope": "Humanoid robots"
+  },
+  {
+   "id": "ms5t-china-us-2050",
+   "report": "RPT-024",
+   "theme": "regions",
+   "metric": "installed_base",
+   "kind": "forecast",
+   "statement": "China would have 302.3 million humanoids in use by 2050 and the United States 77.7 million.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on commercial and industrial use",
+   "cell": {
+    "column": "China vs US / regional view",
+    "excerpt": "China 302.3 million, United States 77.7 million"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "in use by 2050, at 302.3 million, trailed by the U.S. at 77.7 million",
+    "page": null
+   },
+   "geography": "China and United States",
+   "scope": "Humanoid robots in use",
+   "target_year": 2050,
+   "limits": "The earlier Morgan Stanley forecast for the United States was 63 million."
+  },
+  {
+   "id": "ms5t-home-barriers",
+   "report": "RPT-024",
+   "theme": "risks",
+   "metric": "constraint",
+   "kind": "qualitative",
+   "statement": "Use at home would need much lower prices and regulatory and social acceptance.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Section on household use",
+   "cell": {
+    "column": "Key bottlenecks / risks",
+    "excerpt": "much lower prices and regulatory and social acceptance"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "prices need to decline significantly, in parallel with regulatory and societal acceptance",
+    "page": null
+   },
+   "geography": "Global",
+   "scope": "Humanoid robots in homes",
+   "constraint": "economics",
+   "constraints_also": [
+    "safety_regulation"
+   ]
+  },
+  {
+   "id": "ms5t-headline",
+   "report": "RPT-024",
+   "theme": "headline",
+   "metric": "headline",
+   "kind": "qualitative",
+   "statement": "A long-range bank forecast to 2050 in which most humanoids work in industry and commerce, not in homes.",
+   "attribution": "Morgan Stanley (May 2025)",
+   "locator": "Opening section",
+   "cell": {
+    "column": "Headline conclusion",
+    "excerpt": "most humanoids work in industry and commerce, not in homes"
+   },
+   "check": {
+    "status": "verified",
+    "phrase": "with 90% used for industrial and commercial purposes",
+    "page": null
+   },
+   "geography": "Global"
   }
  ]
 }
