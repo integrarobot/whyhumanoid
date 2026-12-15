@@ -1,5 +1,5 @@
 // Palletizing flow lab in a real browser under the published Simulators CSP: the three reference scenarios, the
-// controls, playback, reduced motion, the page without JavaScript, two widths and the entry links.
+// controls, playback, early animation frames, reduced motion, the page without JavaScript, two widths and the entry links.
 //   node tools/verify-palletizing.mjs [--base <url>] [--shots <dir>]
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
@@ -96,6 +96,31 @@ try {
   await calm.click('[data-sim-workbench=palletizing] [data-swb-action=play]');
   check((await calm.locator('#scene-stage').textContent()).startsWith('10 / 120 s') && await calm.locator('#replay').textContent() === 'Step 10 seconds', 'reduced motion advances in steps');
   await calm.close();
+  // A browser may stamp the first animation frame before the click that started playback. Force it on every frame.
+  const early = await browser.newPage();
+  const earlyErrors = [];
+  early.on('pageerror', (e) => earlyErrors.push(e.message));
+  await early.addInitScript(() => {
+    const request = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => request((now) => callback(now - 60));
+  });
+  await early.goto(base + ROUTE);
+  const second = () => early.evaluate(() => parseInt(document.getElementById('scene-stage').textContent, 10));
+  const reaches = (from) => early.waitForFunction((n) => parseInt(document.getElementById('scene-stage').textContent, 10) >= n, from, { timeout: 5000 }).then(() => true, () => false);
+  const play = '[data-sim-workbench=palletizing] [data-swb-action=play]';
+  await early.click(play);
+  check(await reaches(5), 'playback starts when the first frame is stamped before the click');
+  await early.click(play);
+  const held = await second();
+  await early.evaluate(() => {
+    const stage = document.getElementById('scene-stage');
+    window.lowestSecond = Infinity;
+    new MutationObserver(() => { window.lowestSecond = Math.min(window.lowestSecond, parseInt(stage.textContent, 10)); }).observe(stage, { childList: true });
+  });
+  await early.click(play);
+  check(await reaches(held + 3) && await early.evaluate(() => window.lowestSecond) >= held, 'resuming never steps back');
+  check(earlyErrors.length === 0, `early frames raise no errors ${earlyErrors.join(' | ')}`);
+  await early.close();
   const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await plain.goto(base + ROUTE);
   check(await plain.locator('.simulator-palletizing-flow noscript p').isVisible() && await plain.locator('#controls').isHidden(), 'without JavaScript the page explains itself and hides dead controls');
