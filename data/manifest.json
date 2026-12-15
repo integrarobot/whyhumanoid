@@ -4,7 +4,7 @@
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
   "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-15T12:57:45.385Z (every current customer row; records moved out of the tab kept apart)",
   "snapshot": "2026-12-15T12:57:45.385Z",
-  "record_count": 261,
+  "record_count": 262,
   "verified_import": {
     "environment": "workbook export",
     "snapshot": "2026-12-15T12:57:45.385Z",
@@ -5483,6 +5483,10 @@
       {
         "id": 264,
         "sheet_row": 267
+      },
+      {
+        "id": 265,
+        "sheet_row": 268
       }
     ],
     "moved": [
@@ -5501,7 +5505,7 @@
     ]
   },
   "full_database": {
-    "humanoid_records": 261,
+    "humanoid_records": 262,
     "other_datasets": 12,
     "other_datasets_public_rule": "free tabs: every row and field; Deployments and Components: every row at its public fields (server/src/access/fields.js); claim-to-evidence links and tabs outside the offer: counted, not listed",
     "access": "data subscription, US$100 per year, billed annually, no free trial: every field of complete Deployments and complete Components, with search and agent API keys over them; every other category is free"
@@ -5602,12 +5606,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "2baae0e9e99b3b3baaa0a563de8f0bb0c2d4ae1b9a82913c1071afdb10c22a1f",
-      "bytes": 755436
+      "sha256": "5aeda7f2ed16476e3f5b44fb5a698c6fcd213d67a444f6be4c5d827976c0ac09",
+      "bytes": 757977
     },
     "humanoids-catalogue.csv": {
-      "sha256": "10e62c2cb0049a62bcab38ef0dbab520b7de6b7872da286210ef84d4914c96c7",
-      "bytes": 569979
+      "sha256": "e5e0024e1baa712cd35ee00899c533bdcf50d5b04cc5c1a45dd805cb104507a3",
+      "bytes": 571800
     }
   }
 }

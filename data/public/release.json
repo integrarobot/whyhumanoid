@@ -1,10 +1,10 @@
 {
  "version": 1,
- "release_id": "57a3b240c25cdf7ac05a5b2839f8b279a9a7b5adfe3b4eb45899f485cdb45744",
+ "release_id": "e65a8da04888008beb383639af74b79ed673113d8a744e8cc5f984019bf77d40",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "718f4042d72f0cd95a69ab164caa07a94f80644400e147eefbad4fd9bfe8644c",
+  "humanoids": "cb04771a195724679ffebd96338fd38a9bb94fad94359a6b6a5f5da74bf3a081",
   "deployments": "1b74abe9d58745241c29414a477419f5b91ca2ccb0a20d6f88ab1e806b81bc40",
   "hardware": "873fb02fbe2e874562b8f37fbeba96e5bea03fcbe1bb80d0d506290a5ec71ed3",
   "integrators": "f268e43a0da0751e8ff9283385efc079f88fd5669db5d00fb96210714fbe1a2d",
@@ -18,7 +18,7 @@
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
-  "humanoids": 260,
+  "humanoids": 261,
   "deployments": 195,
   "components": 213,
   "integrators": 70,
@@ -44,8 +44,8 @@
  },
  "introductions": {
   "dated": 234,
-  "undated": 26,
-  "total": 260,
+  "undated": 27,
+  "total": 261,
   "by_year": {
    "2004": 1,
    "2005": 0,

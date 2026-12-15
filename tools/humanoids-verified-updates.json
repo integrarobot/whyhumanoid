@@ -11170,6 +11170,44 @@
         "Buyer checks": "Obtain a package-specific quotation, scope, integration requirements and delivery commitment. Louisville manufacturing is not evidence of headquarters or a customer deployment.",
         "Sources / checked": "https://www.workfar.com/product/syntro/; https://www.workfar.com/manufacturing; checked 2026-12-14."
       }
+    },
+    {
+      "id": 265,
+      "sheet_row": 268,
+      "values": {
+        "Lab": "Primus Robotics (Spain)",
+        "Robot": "Primus P1",
+        "Web": "https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/",
+        "X": null,
+        "Linkedin": null,
+        "Youtube": null,
+        "Country": "Spain",
+        "Careers": null,
+        "B2B Client": null,
+        "Stock": null,
+        "Valuation": null,
+        "Investors": "Fagor Arrasate 50%; Funditec Intelligence 50% (announced joint-venture ownership, not a financing round)",
+        "Rounds": null,
+        "Release": "2026-03-25 development announcement; first functional prototype targeted for late 2027",
+        "Height (cm)": null,
+        "Weight (kg)": null,
+        "Walk (km/h)": null,
+        "Run (km/h)": null,
+        "Payload/carry (kg)": null,
+        "Power (hours)": null,
+        "Software": "Primus OS (announced proprietary edge-AI software; no public implementation or independent evaluation established)",
+        "Voice": null,
+        "Clothed?": null,
+        "Model checked": "Primus P1 development programme; identity and announcement scope reviewed 2026-12-14",
+        "Platform / mobility": "Announced industrial humanoid; detailed mobility architecture not established in the reviewed announcement",
+        "DoF / grippers": null,
+        "Sensors / compute": null,
+        "Battery / charging": null,
+        "Price / availability": "Development programme; functional prototype planned for late 2027. Price, order availability and commercial deliveries not established.",
+        "Autonomy / supervision": "Autonomous-system goals announced; operating autonomy and supervision requirements not demonstrated in reviewed sources.",
+        "Buyer checks": "Distinguish the Spanish joint venture from US Primus Robotics. Prototype dates and production capacity are targets. No operating units, rated specifications or customer deployments established.",
+        "Sources / checked": "2026-12-14 | Fagor Arrasate announcement dated 2026-03-25; Primus Robotics S.L. is a 50/50 joint venture with Funditec Intelligence. Primus P1 and Primus OS are announced. A first functional prototype is targeted for late 2027; initial 200 units/year and later 3,000-plus capacity are plans, not reported production. Technical and performance attributes remain unknown. | https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/\nÁNIMA membership/profile only: https://anima-humanoides.es/asociados/primus-robotics"
+      }
     }
   ],
   "moved": [

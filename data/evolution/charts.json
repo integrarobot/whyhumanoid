@@ -18,7 +18,7 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "260 catalogue robot entries: 234 dated + 26 date unknown. Each entry counts once.",
+   "subtitle": "261 catalogue robot entries: 234 dated + 27 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
@@ -461,7 +461,7 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "models": 26,
+    "models": 27,
     "items": [
      "Agibot A3",
      "Anigon FA-L Series",
@@ -480,6 +480,7 @@
      "Perceptyne PR-OMNI",
      "Persona Inc Not disclosed",
      "Physical Robotics Pi (π)",
+     "Primus Robotics (Spain) Primus P1",
      "PsiBot PsiBot V1",
      "Rapid Not disclosed",
      "Rhoda Not disclosed",
@@ -493,8 +494,8 @@
    },
    "final": {
     "dated": 234,
-    "undated": 26,
-    "total": 260,
+    "undated": 27,
+    "total": 261,
     "by_year": {
      "2004": 1,
      "2005": 0,
@@ -521,10 +522,10 @@
      "2026": 84
     }
    },
-   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 26 date unknown = 260 catalogue entries. 2026 counts to 2026-12-15.",
+   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 27 date unknown = 261 catalogue entries. 2026 counts to 2026-12-15.",
    "coverage": {
     "included": 234,
-    "total": 260,
+    "total": 261,
     "unit": "catalogue entries",
     "excluded": [
      {
@@ -541,6 +542,10 @@
      },
      {
       "reason": "Noble Machines Moby: a plan or target, not a release",
+      "count": 1
+     },
+     {
+      "reason": "Primus Robotics (Spain) Primus P1: a plan or target, not a release",
       "count": 1
      },
      {
@@ -563,7 +568,7 @@
     "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 81 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "234 of 260 entries have a documented introduction date (90%). 26 remain undated and are shown separately, outside the timeline.",
+   "status_note": "234 of 261 entries have a documented introduction date (90%). 27 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
      "label": "Free Humanoids catalogue, snapshot 2026-12-15",
@@ -644,12 +649,12 @@
      ],
      [
       "Date unknown",
-      "26",
-      "Agibot A3; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; StarBot StarBot Flex; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
+      "27",
+      "Agibot A3; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); Primus Robotics (Spain) Primus P1; PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; StarBot StarBot Flex; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
      ],
      [
       "Total",
-      "260",
+      "261",
       "Dated entries plus date unknown; each catalogue entry counted once."
      ]
     ]
