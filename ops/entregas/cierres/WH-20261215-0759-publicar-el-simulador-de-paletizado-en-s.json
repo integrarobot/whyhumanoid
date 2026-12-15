@@ -1,0 +1,46 @@
+{
+  "id": "WH-20261215-0759-publicar-el-simulador-de-paletizado-en-s",
+  "tarea": "Publicar el simulador de paletizado en Simulators y verificarlo en producción (encargo WH-20261215-PUBLISH-PALLETIZING).",
+  "origen": "Javier, autorización expresa en el hilo del proyecto el 15/12/2026",
+  "fecha": "2026-12-15T07:59:37+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Ruta nueva /simulators/labs/palletizing-flow/ con la última visualización aprobada (Unitree G1), sus controles y sus tiempos didácticos.",
+    "Enlaces desde Simulators y desde el caso LOXXESS Bor, con canónica y sitemap.",
+    "Columna Waiting visible en móvil, que la plantilla del sitio ocultaba.",
+    "Verificador de navegador tools/verify-palletizing.mjs, incorporado a la CI."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulador de paletizado",
+      "url": "https://whyhumanoid.com/simulators/labs/palletizing-flow/"
+    },
+    {
+      "etiqueta": "PR 848",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/848"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49480582768"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49483566595"
+    }
+  ],
+  "despliegue": [
+    "PR 848, head 92dab0a3ade226cc2b8899cfd1650c21e022b9c5, revisado por Codex y fusionado en 903fea47fc97d61fbbfbc8d3e0fbd38a1fb862d0.",
+    "CI 49480582768 y Pages 49483566595 correctas."
+  ],
+  "verificaciones": [
+    "Producción: 47 de 47 comprobaciones de navegador a 1365 y 390 px, con teclado, reproducción y pausa, movimiento reducido y sin JavaScript.",
+    "Resultados a 120 s (llenos/en expedición/segundos de espera): base 3/2/36, apilado rápido 4/2/72, AMR rápido 5/4/0.",
+    "CSS, JS, seis imágenes, licencia y sitemap públicos idénticos byte a byte; CSP servida igual a la registrada, sin cambios.",
+    "El HTML público solo difiere en una línea de metadatos agent:* ajena al repositorio, presente también en otras páginas.",
+    "Canónica correcta y enlaces a las fuentes con respuesta 200."
+  ],
+  "pendientes": [],
+  "siguiente_accion": "Codex ejecuta su verificación independiente de producción. Al integrar la interfaz común de Simulators, conservar el enlace y la ruta del laboratorio."
+}
