@@ -726,7 +726,10 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
         // An id-selected Humanoids import names its catalogue ids in "humanoid_ids" (server/src/import/scoped.js).
         if ('humanoid_ids' in body && !('datasets' in body)) throw new HttpError(400, 'humanoid_ids_require_scope');
         if ('humanoid_ids' in body && (!Array.isArray(body.humanoid_ids) || !body.humanoid_ids.length || body.humanoid_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_humanoid_ids');
-        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null, ...('humanoid_ids' in body ? { humanoidIds: body.humanoid_ids } : {}) } : null;
+        // An id-selected Datasets import names its datasets in "dataset_ids" (server/src/import/scoped.js).
+        if ('dataset_ids' in body && !('datasets' in body)) throw new HttpError(400, 'dataset_ids_require_scope');
+        if ('dataset_ids' in body && (!Array.isArray(body.dataset_ids) || !body.dataset_ids.length || body.dataset_ids.some((x) => typeof x !== 'string' || !x))) throw new HttpError(400, 'invalid_dataset_ids');
+        const scoped = 'datasets' in body ? { datasets: body.datasets, dryRun: body.dry_run === true, componentIds: 'component_ids' in body ? body.component_ids : null, benchmarkIds: 'benchmark_ids' in body ? body.benchmark_ids : null, ...('humanoid_ids' in body ? { humanoidIds: body.humanoid_ids } : {}), ...('dataset_ids' in body ? { datasetIds: body.dataset_ids } : {}) } : null;
         const result = await importNow(accessToken, body.relations_config ?? null, scoped);
         return json(result.ok ? 200 : 422, {
           ok: result.ok,
@@ -739,7 +742,7 @@ export function createApp({ db, config, gateway, mailer, importNow, importAuth =
           // public), so the release PR can append data/deployments/update-receipts.json from this log.
           ...(result.runId ? { run_id: result.runId } : {}),
           ...(result.history ? { history: result.history, publications: result.publications ?? [] } : {}),
-          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), ...(scoped.humanoidIds ? { humanoid_ids: scoped.humanoidIds, humanoid_rows: result.humanoid_rows ?? null } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
+          ...(scoped ? { scope: result.scope ?? scoped.datasets, ...(scoped.componentIds ? { component_ids: scoped.componentIds } : {}), ...(scoped.benchmarkIds ? { benchmark_ids: scoped.benchmarkIds } : {}), ...(scoped.humanoidIds ? { humanoid_ids: scoped.humanoidIds, humanoid_rows: result.humanoid_rows ?? null } : {}), ...(scoped.datasetIds ? { dataset_ids: scoped.datasetIds } : {}), dry_run: Boolean(result.dryRun), changes: result.changes, identities: result.identities, estimated_rows_written: result.estimated_rows_written, snapshot: result.snapshotId } : {}),
         });
       },
     ],

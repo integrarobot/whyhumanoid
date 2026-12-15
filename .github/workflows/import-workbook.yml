@@ -13,7 +13,7 @@ on:
       scope:
         description: 'all = full import of every tab; datasets = Datasets and Dataset Metrics together, validating links against stored benchmarks and preserving every other table; deployments = only the Deployments graph tabs (Deployments, Clean Entities, Evidence Relations); entities = only Clean Entities, rebuilding its graph from the Deployments rows already stored, without importing deployment rows; stocks = only the Investment tab of listed companies; stocks-humanoids = the Investment and Humanoids tabs; integrators = only the Integrators tab; stocks-humanoids-integrators = Investment, Humanoids and Integrators in one import; components = only the Components tab (product table and related software); benchmarks = Benchmarks and Benchmark Results together; benchmarks-datasets = those two tabs plus Datasets and Dataset Metrics atomically, for new reciprocal links; component-links = only the Component Classification and Component Robot Relations tabs; component-links-products = those two tabs plus the Components products named in component_ids (added or replaced, nothing else of the product table read, nothing removed); software = only the Software directory (its enrichment block validated, not stored); software-other-robots = the Software directory and the legacy Other Robots directory together, nothing else; software-benchmarks = Software, Benchmarks and Benchmark Results in one import; newsletter-catalogue = Humanoids, Software, the legacy Other Robots directory and the Deployments graph tabs together, leaving Components and all other categories untouched; deployment-updates = only the optional Deployment Updates tab (the Deployments tab is read only to check that the records it references match what D1 serves; run deployments first if they differ; needs migration 0007 and the Worker that reads it); deployment-scope = only the optional Deployment Scope tab (validated against the Deployments rows D1 serves; ops/deployments/scope-contract.md); humanoids-ids = only the Humanoids rows named in humanoid_ids, replaced in place from the workbook (required; no row added, removed or given a new id; every other row, search document, graph and identity kept); the scoped ones write only what changed'
         type: choice
-        options: [all, datasets, benchmarks-datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids]
+        options: [all, datasets, benchmarks-datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, newsletter-catalogue, humanoids-ids, datasets-ids]
         default: all
         required: true
       operation:
@@ -40,6 +40,10 @@ on:
         default: ''
       humanoid_ids:
         description: 'humanoids-ids only, required: Humanoids catalogue ids already served, to replace in place from the workbook, comma-separated (hum_xxxxxxxxxxxxxxxx)'
+        type: string
+        default: ''
+      dataset_ids:
+        description: 'datasets-ids only, required: ids of datasets already served, to refresh with their metrics from the workbook, comma-separated (ds-example,ds-other); any other dataset stays as D1 holds it and none is added'
         type: string
         default: ''
       benchmark_ids:
@@ -85,6 +89,7 @@ jobs:
           COMPONENT_IDS: ${{ inputs.component_ids }}
           BENCHMARK_IDS: ${{ inputs.benchmark_ids }}
           HUMANOID_IDS: ${{ inputs.humanoid_ids }}
+          DATASET_IDS: ${{ inputs.dataset_ids }}
         run: |
           if [ "$PLANNER_PREVIEW" = true ] && { [ "$TARGET" != test ] || [ "$OPERATION" != schema-0016 ]; }; then
             echo 'planner_preview only permits schema-0016 in TEST; nothing was run'; exit 1
@@ -97,8 +102,8 @@ jobs:
           case "${OPERATION:-import}" in
             import) ;;
             schema-0007|schema-0010|schema-0011|schema-0012|schema-0015|schema-0016|schema-0017|schema-0018)
-              if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ] || [ -n "$HUMANOID_IDS" ]; then
-                echo "$OPERATION takes only dry_run (scope all, no component_ids, benchmark_ids or humanoid_ids); nothing was run"; exit 1
+              if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ] || [ -n "$HUMANOID_IDS" ] || [ -n "$DATASET_IDS" ]; then
+                echo "$OPERATION takes only dry_run (scope all, no component_ids, benchmark_ids, humanoid_ids or dataset_ids); nothing was run"; exit 1
               fi
               case "$DRY_RUN" in true|false) ;; *) echo "dry_run must be true or false; nothing was run"; exit 1 ;; esac
               jq -n -c --arg op "$OPERATION" --argjson dry "$DRY_RUN" '{operation: $op, dry_run: $dry}' > relations-body.json
@@ -132,12 +137,13 @@ jobs:
             deployment-updates) datasets='["deployment-updates"]' ;;
             deployment-scope) datasets='["deployment-scope"]' ;;
             humanoids-ids) datasets='["humanoids"]' ;;
+            datasets-ids) datasets='["datasets", "dataset-metrics"]' ;;
             *) echo "unknown scope '$SCOPE'; nothing was imported"; exit 1 ;;
           esac
           case "$DRY_RUN" in true|false) ;; *) echo "dry_run must be true or false; nothing was imported"; exit 1 ;; esac
           # A dry run exists only for the scoped import: never let it become a full import that writes.
           if [ "$DRY_RUN" = true ] && [ -z "$datasets" ]; then
-            echo "dry_run needs a scoped import (datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope or humanoids-ids); nothing was imported"; exit 1
+            echo "dry_run needs a scoped import (datasets, deployments, entities, stocks, stocks-humanoids, integrators, stocks-humanoids-integrators, components, benchmarks, component-links, component-links-products, software, software-other-robots, software-benchmarks, deployment-updates, deployment-scope, humanoids-ids or datasets-ids); nothing was imported"; exit 1
           fi
           node tools/relations.mjs --config | jq -c '{relations_config: .}' > relations-body.json
           if [ -n "$datasets" ]; then
@@ -175,10 +181,22 @@ jobs:
           elif [ -n "$HUMANOID_IDS" ]; then
             echo "humanoid_ids are only for humanoids-ids; nothing was imported"; exit 1
           fi
+          # Dataset ids: required by datasets-ids and refused by every other scope, so a missing or malformed selector
+          # never becomes an import of the whole Datasets tab (server/src/import/scoped.js, validDatasetIds).
+          if [ "$SCOPE" = datasets-ids ]; then
+            dids=$(printf '%s' "$DATASET_IDS" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
+            echo "$dids" | jq -e 'length > 0 and length <= 50 and all(test("^ds-[a-z0-9]+(-[a-z0-9]+)*$")) and (unique | length) == length' > /dev/null \
+              || { echo "dataset_ids must be 1 to 50 distinct dataset ids (ds-example), comma-separated; nothing was imported"; exit 1; }
+            jq -c --argjson ids "$dids" '. + {dataset_ids: $ids}' relations-body.json > body.tmp && mv body.tmp relations-body.json
+            jq -e '.datasets == ["datasets", "dataset-metrics"] and (.dataset_ids | type == "array" and length > 0) and (has("component_ids") | not) and (has("benchmark_ids") | not) and (has("humanoid_ids") | not)' relations-body.json > /dev/null \
+              || { echo "datasets-ids request body is not an id-selected Datasets import; nothing was imported"; exit 1; }
+          elif [ -n "$DATASET_IDS" ]; then
+            echo "dataset_ids are only for datasets-ids; nothing was imported"; exit 1
+          fi
           # The request body must say what was asked: a scoped body for a scoped scope, and never a dry run without one.
           jq -e --arg scope "$SCOPE" --argjson dry "$DRY_RUN" 'if $scope == "all" then (has("datasets") | not) and (has("dry_run") | not) else (.datasets | type == "array" and length > 0) and .dry_run == $dry end' relations-body.json > /dev/null \
             || { echo "request body does not match scope '$SCOPE'; nothing was imported"; exit 1; }
-          jq -c '{datasets, dry_run, component_ids, benchmark_ids, humanoid_ids}' relations-body.json
+          jq -c '{datasets, dry_run, component_ids, benchmark_ids, humanoid_ids, dataset_ids}' relations-body.json
           jq -r '"aliases: \(.relations_config.aliases.makers | length) makers, \(.relations_config.aliases.robots | length) robots; catalogue: \(.relations_config.catalogue | length) robots"' relations-body.json
       - name: Show the identity claims presented to Google (no token)
         run: |
@@ -274,6 +292,23 @@ jobs:
             fi
             echo "the ${worker} Worker reads humanoid_ids (probe refused the empty selector)"
           fi
+          # The same proof for an id-selected Datasets import: an earlier Worker would ignore dataset_ids and plan both whole
+          # Datasets tabs, adding what is held back. The probe is a dry run with an empty selector,
+          # which a reading Worker refuses (400 invalid_dataset_ids) before touching anything; any other answer stops here.
+          if jq -e 'has("dataset_ids")' relations-body.json > /dev/null; then
+            jq -c '.dataset_ids = [] | .dry_run = true' relations-body.json > probe-body.json
+            probe=$(curl --silent --show-error --max-time 180 --output probe.json --write-out '%{http_code}' \
+              --header "Authorization: Bearer $id_token" \
+              --header "X-Google-Access-Token: $GOOGLE_ACCESS_TOKEN" \
+              --header "Content-Type: application/json" --data @probe-body.json \
+              --request POST "https://${worker}.javier-198.workers.dev/v1/admin/import")
+            perr=$(jq -r '.error // empty' probe.json 2>/dev/null || true)
+            rm -f probe.json probe-body.json
+            if [ "$probe" != 400 ] || [ "$perr" != invalid_dataset_ids ]; then
+              echo "the ${worker} Worker does not read dataset_ids (probe HTTP $probe ${perr}); deploy it first. Nothing was imported"; exit 1
+            fi
+            echo "the ${worker} Worker reads dataset_ids (probe refused the empty selector)"
+          fi
           status=$(curl --silent --show-error --max-time 180 --output result.json --write-out '%{http_code}' \
             --header "Authorization: Bearer $id_token" \
             --header "X-Google-Access-Token: $GOOGLE_ACCESS_TOKEN" \
@@ -282,6 +317,6 @@ jobs:
           echo "HTTP $status"
           # run_id and publications (update_id, first_published_at, import_run) are public receipts: the release PR appends
           # them to data/deployments/update-receipts.json (node tools/export-deployment-updates.mjs --add-receipts).
-          jq '{ok, error, warnings, counts, relations, search, scope, benchmark_ids, humanoid_ids, humanoid_rows, dry_run, changes, identities, estimated_rows_written, snapshot, run_id, history, publications}' result.json || true
+          jq '{ok, error, warnings, counts, relations, search, scope, benchmark_ids, humanoid_ids, humanoid_rows, dataset_ids, dry_run, changes, identities, estimated_rows_written, snapshot, run_id, history, publications}' result.json || true
           rm -f result.json
           test "$status" = 200
