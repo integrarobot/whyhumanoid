@@ -6039,7 +6039,7 @@
    "locator": "Section \"Enterprises using AI technologies\"",
    "cell": {
     "column": "Key adoption sectors & timeline",
-    "excerpt": "In 2026, 32.46% of in-scope EU enterprises used AI technologies"
+    "excerpt": "In 2026, 32.5% of in-scope EU enterprises used AI technologies"
    },
    "check": {
     "status": "verified",
@@ -6065,7 +6065,7 @@
    "locator": "Eurostat dataset isoc_e_aits, EU, 2026",
    "cell": {
     "column": "Other key figures",
-    "excerpt": "AI enabling machines to move autonomously was used by 1.69% of enterprises."
+    "excerpt": "AI enabling machines to move autonomously was used by 1.7% of enterprises."
    },
    "check": {
     "status": "verified",
@@ -6091,7 +6091,7 @@
    "locator": "Section \"Reasons for not using AI technologies\"",
    "cell": {
     "column": "Key bottlenecks / risks",
-    "excerpt": "lack of expertise (67.43%)"
+    "excerpt": "lack of expertise (67.4%)"
    },
    "check": {
     "status": "verified",
@@ -6118,7 +6118,7 @@
    "locator": "Section \"Enterprises using AI technologies\"; dataset isoc_e_aits",
    "cell": {
     "column": "Headline conclusion",
-    "excerpt": "General AI use grew quickly in 2026, while AI that moves machines autonomously stayed at 1.69% of enterprises."
+    "excerpt": "General AI use grew quickly in 2026, while AI that moves machines autonomously stayed at 1.7% of enterprises."
    },
    "check": {
     "status": "verified",

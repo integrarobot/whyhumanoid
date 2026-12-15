@@ -1441,7 +1441,7 @@
     },
     {
      "id": "CMP-TAC-005",
-     "label": "PX-6AX GEN4 (PX6AX GEN4)",
+     "label": "PX6AX GEN4",
      "row": "other",
      "date": "2026-08",
      "precision": "month",
@@ -1604,7 +1604,7 @@
      ],
      [
       "2026-08",
-      "PX-6AX GEN4 (PX6AX GEN4)",
+      "PX6AX GEN4",
       "Multimodal or not stated",
       "commercial launch (GEN4)"
      ]

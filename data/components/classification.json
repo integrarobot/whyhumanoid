@@ -1,6 +1,6 @@
 {
  "note": "Mechanical classification of reviewed Components products: product type, dominant transmission mechanism and output motion, three independent facets. \"unknown\" means the source does not say; \"not_applicable\" that the facet does not apply. Ordered stages, sources and check dates are public passport detail. A product without a row is not classified, not unknown.",
- "snapshot": "2026-12-15T15:07:30Z",
+ "snapshot": "2026-12-15T16:23:00.000Z",
  "vocabulary": {
   "product_type": [
    {
@@ -1279,7 +1279,7 @@
    "output_motion": "rotary",
    "transmission_stages": null,
    "source_url": "https://www.linkdynamics.cn/HT52",
-   "source_locator": "Product menu: XM planetary joint modules",
+   "source_locator": "Product page: XM52-02-MC planetary module",
    "checked_at": "2026-12-15"
   },
   {
@@ -1289,7 +1289,7 @@
    "output_motion": "rotary",
    "transmission_stages": null,
    "source_url": "https://www.linkdynamics.cn/PA43",
-   "source_locator": "Product menu: XM planetary joint modules",
+   "source_locator": "Product page: XM53-05-MCF planetary module",
    "checked_at": "2026-12-15"
   },
   {
@@ -1299,7 +1299,7 @@
    "output_motion": "rotary",
    "transmission_stages": null,
    "source_url": "https://www.linkdynamics.cn/P50",
-   "source_locator": "Product menu: XM planetary joint modules",
+   "source_locator": "Product page: XM56-12-MCF planetary module",
    "checked_at": "2026-12-15"
   },
   {
@@ -1308,8 +1308,8 @@
    "transmission_mechanism": "planetary_gear",
    "output_motion": "rotary",
    "transmission_stages": null,
-   "source_url": "https://www.linkdynamics.cn/",
-   "source_locator": "Product menu: XM planetary joint modules",
+   "source_url": "https://www.linkdynamics.cn/xqp80hxmz",
+   "source_locator": "Product page: XM86-30-MCF planetary module",
    "checked_at": "2026-12-15"
   },
   {
@@ -1715,11 +1715,11 @@
   {
    "component_id": "CMP-ACT-175",
    "product_type": "integrated_actuator",
-   "transmission_mechanism": "unknown",
+   "transmission_mechanism": "planetary_gear",
    "output_motion": "rotary",
    "transmission_stages": null,
-   "source_url": "https://actuators.apps.grok.bot/",
-   "source_locator": "No source read states the gear type",
+   "source_url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "source_locator": "SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10: gear type Planetary",
    "checked_at": "2026-12-15"
   },
   {
@@ -1795,11 +1795,11 @@
   {
    "component_id": "CMP-ACT-183",
    "product_type": "integrated_actuator",
-   "transmission_mechanism": "unknown",
+   "transmission_mechanism": "planetary_gear",
    "output_motion": "rotary",
    "transmission_stages": null,
-   "source_url": "https://actuators.apps.grok.bot/",
-   "source_locator": "No source read states the gear type",
+   "source_url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "source_locator": "SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36: gear type Planetary",
    "checked_at": "2026-12-15"
   },
   {
@@ -1815,11 +1815,11 @@
   {
    "component_id": "CMP-ACT-185",
    "product_type": "integrated_actuator",
-   "transmission_mechanism": "unknown",
+   "transmission_mechanism": "planetary_gear",
    "output_motion": "rotary",
    "transmission_stages": null,
-   "source_url": "https://actuators.apps.grok.bot/",
-   "source_locator": "No source read states the gear type",
+   "source_url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "source_locator": "SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9: gear type Planetary",
    "checked_at": "2026-12-15"
   },
   {

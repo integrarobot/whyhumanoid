@@ -7755,13 +7755,28 @@
       "editions": [
         "source:undated:paxini-px6ax-gen4"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 44,
       "private_cells": 0,
       "public_plan_sha256": "8c20ff9caeca4a95e0449f4e5c1c38cb304d2764a9accf0531bff25476d1a661",
       "request": "WH-20261215-CATALOGUE-TRUST-01",
-      "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md)."
+      "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md).",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T16:21:40.697Z",
+        "cells_checked": 44,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "c36d7ed7d012838222b92e8a1644eaf9d32e4d73e4e48c4035af89c481df567d"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export downloaded 2026-12-15T16:23Z",
+        "cells_checked": 44,
+        "differences": 0,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-eurostat-rpt023-01",
@@ -7769,7 +7784,7 @@
       "editions": [
         "source:undated:eurostat-ai-enterprises-2026"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 5,
       "private_cells": 5,
@@ -7779,6 +7794,21 @@
         "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
         "cells": 5,
         "sha256": "1711f68877b81d22a2faafa328b430809b18122f80428f45eb80848efc971d81"
+      },
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T16:21:40.697Z",
+        "cells_checked": 5,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "5b0886ef81556212ea8236b98305b5a23b323a00f1326ea4ef460833d4af15b0"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export downloaded 2026-12-15T16:23Z",
+        "cells_checked": 5,
+        "differences": 0,
+        "unexpected_changes": 0
       }
     },
     {
@@ -7787,14 +7817,29 @@
       "editions": [
         "source:undated:actuators-maker-sources-second-pass"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 16,
       "cells": 144,
       "private_cells": 0,
       "public_plan_sha256": "a0a4866846732685c937d1041c4a95d1feaf792e6462bda485c1f7069052bf08",
       "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215",
       "scope": "Nine existing actuator passports gain maker figures (9 Components updates) and 7 Component Classification updates. No new record, no row insertion, no robot relation. Eleven models stay pending in the plan.",
-      "content": "Published with the aggregate catalogue content after the write receipt and the readback."
+      "content": "Published with the aggregate catalogue content after the write receipt and the readback.",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T16:22:58.067Z",
+        "cells_checked": 144,
+        "differences": 0,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "c3ee38de7bce66dbe6c09afd4624508291d535b9985775287390600da3c79224"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export downloaded 2026-12-15T16:23Z",
+        "cells_checked": 144,
+        "differences": 0,
+        "unexpected_changes": 0
+      }
     }
   ]
 }

@@ -649,13 +649,28 @@
      "CMP-ACT-003"
     ],
     "exported_at": "2026-12-15T15:07:30.000Z"
+   },
+   {
+    "ids": [
+     "CMP-TAC-005",
+     "CMP-ACT-077",
+     "CMP-ACT-131",
+     "CMP-ACT-132",
+     "CMP-ACT-133",
+     "CMP-ACT-134",
+     "CMP-ACT-175",
+     "CMP-ACT-183",
+     "CMP-ACT-185",
+     "CMP-ACT-196"
+    ],
+    "exported_at": "2026-12-15T16:23:00.000Z"
    }
   ]
  },
  "counts": {
   "products": 391,
   "software": 1,
-  "references": 959,
+  "references": 962,
   "by_class": {
    "commercial": 375,
    "early_access": 1,
@@ -666,12 +681,11 @@
    "optical_camera": 10,
    "multimodal": 1,
    "magnetic": 4,
-   "not_stated": 1,
+   "unclassified": 2,
    "optical_photodiode": 1,
    "capacitive": 2,
    "fluid": 1,
-   "not_applicable": 370,
-   "unclassified": 1
+   "not_applicable": 370
   },
   "by_family": {
    "Tactile sensor": 19,
@@ -798,9 +812,9 @@
    "structural_part": 1
   },
   "by_review": {
-   "partial": 31,
-   "pending": 7,
-   "checked": 353
+   "partial": 24,
+   "checked": 363,
+   "pending": 4
   },
   "notes_rows": 24
  },

@@ -1217,6 +1217,21 @@
       "CMP-ACT-003"
      ],
      "snapshot": "2026-12-15T15:07:30.000Z"
+    },
+    {
+     "ids": [
+      "CMP-TAC-005",
+      "CMP-ACT-077",
+      "CMP-ACT-131",
+      "CMP-ACT-132",
+      "CMP-ACT-133",
+      "CMP-ACT-134",
+      "CMP-ACT-175",
+      "CMP-ACT-183",
+      "CMP-ACT-185",
+      "CMP-ACT-196"
+     ],
+     "snapshot": "2026-12-15T16:23:00.000Z"
     }
    ]
   },

@@ -3,8 +3,8 @@
  "question": "What do the reports agree on, where do they diverge, and what assumptions drive the numbers?",
  "note": "Findings from the Reports tab of the Why Humanoid? workbook, reviewed one claim at a time. Checked findings were compared with the public original on the page given; only those are drawn. A figure repeated in several reports is one original estimate. Ranges across publishers show dispersion, not uncertainty. Reports are summarised and linked, never rehosted.",
  "snapshot": {
-  "exported_at": "2026-12-15T15:35:59.881Z",
-  "built_at": "2026-12-15T16:16:54.399Z",
+  "exported_at": "2026-12-15T16:23:00.000Z",
+  "built_at": "2026-12-15T16:24:14.957Z",
   "checked_on": "2026-11-24"
  },
  "vocabulary": {
@@ -12724,7 +12724,7 @@
     "row": 24,
     "column": "L",
     "header": "Key adoption sectors & timeline",
-    "excerpt": "In 2026, 32.46% of in-scope EU enterprises used AI technologies"
+    "excerpt": "In 2026, 32.5% of in-scope EU enterprises used AI technologies"
    },
    "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
    "numeric": true,
@@ -12775,7 +12775,7 @@
     "row": 24,
     "column": "Q",
     "header": "Other key figures",
-    "excerpt": "AI enabling machines to move autonomously was used by 1.69% of enterprises."
+    "excerpt": "AI enabling machines to move autonomously was used by 1.7% of enterprises."
    },
    "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
    "numeric": true,
@@ -12826,7 +12826,7 @@
     "row": 24,
     "column": "N",
     "header": "Key bottlenecks / risks",
-    "excerpt": "lack of expertise (67.43%)"
+    "excerpt": "lack of expertise (67.4%)"
    },
    "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
    "numeric": true,
@@ -12877,7 +12877,7 @@
     "row": 24,
     "column": "P",
     "header": "Headline conclusion",
-    "excerpt": "General AI use grew quickly in 2026, while AI that moves machines autonomously stayed at 1.69% of enterprises."
+    "excerpt": "General AI use grew quickly in 2026, while AI that moves machines autonomously stayed at 1.7% of enterprises."
    },
    "source_url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
    "numeric": false,

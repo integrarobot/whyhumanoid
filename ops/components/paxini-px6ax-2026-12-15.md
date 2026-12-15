@@ -34,3 +34,7 @@ The eight cited pages were read at 2026-12-15T16:10:55Z. The copies stay outside
 | Launch article | `1a07fe95a7b2fc09` | 18 August 2026 and 1.9 mm |
 | DexH13 page | `45d71646bbdb28cc` | 1,140 units; it names ITPU GEN2, so no use of GEN4 is inferred |
 | Community driver | `0d4a872225707bce` | GEN3 only |
+
+## Written and read back
+
+Codex wrote the 44 cells on 15 December 2026 after inserting one row at 392. A separate export at 16:23Z shows 391 products with 391 distinct IDs, an empty row 393 and the notes from row 394, with no difference from the plan. The product page and `data/preview/hardware.json` now come from that row.
