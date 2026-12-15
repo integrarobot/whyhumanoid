@@ -40,10 +40,12 @@
     "Maestro releído por separado: 9.456 celdas del plan, 0 diferencias y 0 cambios inesperados.",
     "API: 391 productos, 196 de ellos actuadores, y 185 clasificaciones, con 0 diferencias. MCP comprobado.",
     "218 ficheros públicos iguales que los del commit, incluidas las 181 fichas.",
-    "Filtros comprobados en la web a 1280 px; catálogo, fichas y página de empresa sin desbordamiento a 375 px y sin errores de consola."
+    "Filtros comprobados en la web a 1280 px; catálogo, fichas y página de empresa sin desbordamiento a 375 px y sin errores de consola.",
+    "Comprobación independiente de Codex: 212 ficheros públicos iguales, 391 productos y 185 clasificaciones sin diferencias en API y MCP. Recibos actuators-public-pages-verification.json y actuators-final-api-mcp-verification.json."
   ],
   "pendientes": [
-    "20 actuadores siguen sin especificaciones completas contrastadas con el fabricante: 6 sin original, 7 con fuente de distribuidor, 6 con solo la identidad y 1 con traducción no oficial del manual."
+    "20 actuadores siguen sin especificaciones completas contrastadas con el fabricante: 6 sin original, 7 con fuente de distribuidor, 6 con solo la identidad y 1 con traducción no oficial del manual.",
+    "La sección de especificaciones dice que ningún valor se convierte, pero algunas masas del fabricante en kg constan en g con su original anotado. El texto se corrige en el PR 890, que lleva el catálogo."
   ],
   "siguiente_accion": "Presentar la segunda pasada sobre esos 20 actuadores como propuesta aparte, para revisarla antes de escribir en el maestro."
 }
