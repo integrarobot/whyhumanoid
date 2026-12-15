@@ -33,7 +33,11 @@ export const PLANS_DIR = new URL('../ops/weekly-update/plans/', import.meta.url)
 // Values may be written in clear only in the free tabs, and there never in internal columns. Every other tab (paid,
 // counted-only or not imported: Deployments, Components, Clean Entities, Reports...) travels as HMACs only.
 export const PUBLIC_SHEETS = new Set(DATASETS.filter((d) => d.access === 'free').map((d) => d.tab));
-export const PRIVATE_COLUMNS = { Datasets: new Set(['RELATED_BENCHMARK_URL', 'CLASSIFICATION_NOTE', 'ATTACHMENT_REF']) };
+// The thesis columns of Investment repeat the text of Investment Theses and are in no approved view (server/src/datasets.js).
+export const PRIVATE_COLUMNS = {
+  Datasets: new Set(['RELATED_BENCHMARK_URL', 'CLASSIFICATION_NOTE', 'ATTACHMENT_REF']),
+  Investment: new Set(['THESIS_COUNT', 'INVESTMENT_THESES', 'THESIS_PUBLISHERS', 'THESIS_DATES', 'THESIS_SOURCES', 'THESIS_RECORDS', 'THESIS_VERIFIED_AT', 'THESIS_COVERAGE']),
+};
 export const isPrivateCell = (sheet, header) => !PUBLIC_SHEETS.has(sheet) || Boolean(PRIVATE_COLUMNS[sheet]?.has(header));
 // Cells that change on their own (live market formulas). A readback accepts their changes outside the plan only while
 // both values are formatted numbers; any other change outside the plan is reported and fails the readback.

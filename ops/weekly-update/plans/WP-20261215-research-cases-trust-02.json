@@ -1,15 +1,15 @@
 {
   "contract": "whyhumanoid/workbook-plan@1",
-  "plan_id": "WP-20261215-research-cases-trust-01",
-  "created_at": "2026-12-15T15:01:18Z",
+  "plan_id": "WP-20261215-research-cases-trust-02",
+  "created_at": "2026-12-15T15:18:02Z",
   "created_by": "Claude",
   "basis": {
     "workbook_modified_time": "2026-12-15T12:57:45.385Z"
   },
   "private_payload": {
     "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
-    "cells": 201,
-    "sha256": "dad47f8692e12a371bb5955ed2696d7ece5c758bf49004ed0dfc1174cbbeb7c0"
+    "cells": 196,
+    "sha256": "e2fea421081df4e55e3c11def331fee96f32e1e8618f6cea8d88e6816500697b"
   },
   "editions": [
     {
@@ -95,14 +95,6 @@
       "observed_at": "2026-12-15"
     },
     {
-      "edition_id": "source:2026-10-26:other-robot-cases-2-or-c-gxo-spanx-digit-amr",
-      "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
-      "published": "2026-10-26",
-      "section": "source",
-      "item_count": 1
-    },
-    {
       "edition_id": "source:2026-05-28:other-robot-cases-3-or-c-fermator-falset-mir1200",
       "url": "https://mobile-industrial-robots.com/cases/fermator",
       "title": "Fermator upgrades intralogistics with MiR1200 Pallet Jack",
@@ -127,14 +119,6 @@
       "item_count": 1,
       "publication_date_status": "not_stated",
       "observed_at": "2026-12-15"
-    },
-    {
-      "edition_id": "source:2026-11-17:other-robot-cases-6-or-c-gf-spot-inspection",
-      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
-      "title": "Boston Dynamics and GlobalFoundries expand robotics collaboration",
-      "published": "2026-11-17",
-      "section": "source",
-      "item_count": 1
     },
     {
       "edition_id": "source:2026-11-05:other-robot-cases-9-or-c-walmart-zipline-home-delivery",
@@ -720,23 +704,6 @@
       ]
     },
     {
-      "item_id": "other-robot-cases-2-or-c-gxo-spanx-digit-amr",
-      "number": 1,
-      "order": 1,
-      "edition_id": "source:2026-10-26:other-robot-cases-2-or-c-gxo-spanx-digit-amr",
-      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
-      "link": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-      "new_information": "Completes or updates sourced fields of an existing row.",
-      "outcome": "planned",
-      "entity": {
-        "exists": true,
-        "where": "Existing catalogue row."
-      },
-      "ops": [
-        "op-010"
-      ]
-    },
-    {
       "item_id": "other-robot-cases-3-or-c-fermator-falset-mir1200",
       "number": 1,
       "order": 1,
@@ -750,7 +717,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-011"
+        "op-010"
       ]
     },
     {
@@ -767,7 +734,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-012"
+        "op-011"
       ]
     },
     {
@@ -784,24 +751,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-013"
-      ]
-    },
-    {
-      "item_id": "other-robot-cases-6-or-c-gf-spot-inspection",
-      "number": 1,
-      "order": 1,
-      "edition_id": "source:2026-11-17:other-robot-cases-6-or-c-gf-spot-inspection",
-      "title": "Boston Dynamics and GlobalFoundries expand robotics collaboration",
-      "link": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
-      "new_information": "Completes or updates sourced fields of an existing row.",
-      "outcome": "planned",
-      "entity": {
-        "exists": true,
-        "where": "Existing catalogue row."
-      },
-      "ops": [
-        "op-014"
+        "op-012"
       ]
     },
     {
@@ -818,7 +768,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-015"
+        "op-013"
       ]
     },
     {
@@ -835,7 +785,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-016"
+        "op-014"
       ]
     },
     {
@@ -852,7 +802,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-017"
+        "op-015"
       ]
     },
     {
@@ -869,7 +819,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-018"
+        "op-016"
       ]
     },
     {
@@ -886,7 +836,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-019"
+        "op-017"
       ]
     },
     {
@@ -903,7 +853,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-020"
+        "op-018"
       ]
     },
     {
@@ -920,7 +870,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-021"
+        "op-019"
       ]
     },
     {
@@ -937,7 +887,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-022"
+        "op-020"
       ]
     },
     {
@@ -954,7 +904,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-023"
+        "op-021"
       ]
     },
     {
@@ -971,7 +921,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-024"
+        "op-022"
       ]
     },
     {
@@ -988,7 +938,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-025"
+        "op-023"
       ]
     },
     {
@@ -1005,7 +955,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-026"
+        "op-024"
       ]
     },
     {
@@ -1022,7 +972,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-027"
+        "op-025"
       ]
     },
     {
@@ -1039,7 +989,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-028"
+        "op-026"
       ]
     },
     {
@@ -1056,7 +1006,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-029"
+        "op-027"
       ]
     },
     {
@@ -1073,7 +1023,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-030"
+        "op-028"
       ]
     },
     {
@@ -1090,7 +1040,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-031"
+        "op-029"
       ]
     },
     {
@@ -1107,7 +1057,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-032"
+        "op-030"
       ]
     },
     {
@@ -1124,7 +1074,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-033"
+        "op-031"
       ]
     },
     {
@@ -1141,7 +1091,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-034"
+        "op-032"
       ]
     },
     {
@@ -1158,7 +1108,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-035"
+        "op-033"
       ]
     },
     {
@@ -1175,7 +1125,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-036"
+        "op-034"
       ]
     },
     {
@@ -1192,7 +1142,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-037"
+        "op-035"
       ]
     },
     {
@@ -1209,7 +1159,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-038"
+        "op-036"
       ]
     },
     {
@@ -1226,7 +1176,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-039"
+        "op-037"
       ]
     },
     {
@@ -1243,7 +1193,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-040"
+        "op-038"
       ]
     },
     {
@@ -1260,7 +1210,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-041"
+        "op-039"
       ]
     },
     {
@@ -1277,7 +1227,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-042"
+        "op-040"
       ]
     },
     {
@@ -1294,7 +1244,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-043"
+        "op-041"
       ]
     },
     {
@@ -1311,7 +1261,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-044"
+        "op-042"
       ]
     },
     {
@@ -1328,7 +1278,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-045"
+        "op-043"
       ]
     },
     {
@@ -1345,7 +1295,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-046"
+        "op-044"
       ]
     },
     {
@@ -1362,7 +1312,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-047"
+        "op-045"
       ]
     },
     {
@@ -1379,7 +1329,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-048"
+        "op-046"
       ]
     },
     {
@@ -1396,7 +1346,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-049"
+        "op-047"
       ]
     },
     {
@@ -1413,7 +1363,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-050"
+        "op-048"
       ]
     },
     {
@@ -1430,7 +1380,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-051"
+        "op-049"
       ]
     },
     {
@@ -1447,7 +1397,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-052"
+        "op-050"
       ]
     },
     {
@@ -1464,7 +1414,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-053"
+        "op-051"
       ]
     },
     {
@@ -1481,7 +1431,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-054"
+        "op-052"
       ]
     },
     {
@@ -1498,7 +1448,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-055"
+        "op-053"
       ]
     },
     {
@@ -1515,7 +1465,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-056"
+        "op-054"
       ]
     },
     {
@@ -1532,7 +1482,7 @@
         "where": "Existing catalogue row."
       },
       "ops": [
-        "op-057"
+        "op-055"
       ]
     },
     {
@@ -1549,7 +1499,7 @@
         "where": "New catalogue row."
       },
       "ops": [
-        "op-058"
+        "op-056"
       ]
     },
     {
@@ -1566,7 +1516,7 @@
         "where": "New catalogue row."
       },
       "ops": [
-        "op-059"
+        "op-057"
       ]
     },
     {
@@ -1583,7 +1533,7 @@
         "where": "New catalogue row."
       },
       "ops": [
-        "op-060"
+        "op-058"
       ]
     }
   ],
@@ -1599,7 +1549,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "9e521b5e6bcf32fc9e09e8f4913334ead04965a9b77c79bd0769473de342ecf1"
+          "value_hmac": "f5b0ed17383fd13b4d2802bbf3ffdde68e039bc9f2ea5a777e71159693f6d0c1"
         }
       },
       "cells": [
@@ -1607,22 +1557,22 @@
           "column": "D",
           "header": "Scope & methodology",
           "private": true,
-          "proposed_hmac": "ed2968958834045cf8c138594ac4d01c7f2bf6e0992038b7ecf6936f37b864a5",
-          "expected_previous_hmac": "0f823913dee10284c02ef92d606d186ea92419c7727f5d0a5c4f22c0b8984152"
+          "proposed_hmac": "b9aa75808eb00e5f2d8ba78959052c1aa6ba12f51f9d1f4eb3fc42bfe7ac8880",
+          "expected_previous_hmac": "9c604e314e2603f4f95bc9108d27c5b5c55dd45abf353d238512e1daf3e39e07"
         },
         {
           "column": "M",
           "header": "China vs US / regional view",
           "private": true,
-          "proposed_hmac": "6ee475d4588e021c528e3aa40618e2c8cada1d04fb6295db05fb440bb42f4766",
-          "expected_previous_hmac": "e6dbec41aad1b840bd4d6d8e28640c225e1fa849bbf68411199577007e40cbd6"
+          "proposed_hmac": "da74282445dd1dcde9876e2808d59447ce1bf522af65ead6965b789adc8fc167",
+          "expected_previous_hmac": "2b73a147e7b75d8b5ce5e3764f38d160254c52f3fb98132bfea4106717e7cbfd"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "private": true,
-          "proposed_hmac": "27a224eccf36d0b7c4f43fcaf9c68049ff8058d9e8dc058e050d264c9695f641",
-          "expected_previous_hmac": "0da684bd7b87e50e7eca5823365273599e685c57a140c064a8f4cabb9b5b8c73"
+          "proposed_hmac": "9adab46e34dffeb7b2e0b4e2d6cb93d672a85ac4bcda08081efe6e6876309fcf",
+          "expected_previous_hmac": "0868a060d8b888ffa20fe08153cc602c6db4c189fcc4f79570d05404c9c086eb"
         }
       ],
       "sources": [
@@ -1645,7 +1595,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "8ae8e70c6f1a75f5aa93fce9c3b54d8fb8d0b81e53299b1f379e8c8591909086"
+          "value_hmac": "75c4d43fcd0edf06e1c8916341f115ecd5cdaceda4466944f79d1ebd86dff4bd"
         }
       },
       "cells": [
@@ -1653,15 +1603,15 @@
           "column": "C",
           "header": "Year of publication (month)",
           "private": true,
-          "proposed_hmac": "b943c6160c79ada624f61148cb64b5a6355dd69eeaf3f33429162875e7c44d8c",
-          "expected_previous_hmac": "0548a92319a7124f2d19a49e08a2c2a3fd4647c76811f6c43733acc71d421e79"
+          "proposed_hmac": "c5285f9716dc646c602d727d91b4d52243765282da0466e12b7800aad5401ec6",
+          "expected_previous_hmac": "9832e68d76dcc63a0a0c21ec9adb7f5908bad6655eede3a4969339d648f29738"
         },
         {
           "column": "D",
           "header": "Scope & methodology",
           "private": true,
-          "proposed_hmac": "2d7ab25d75f5805b092862eef4945d3d3f1f54c9a3730fe43760f9dd1a6c2dc8",
-          "expected_previous_hmac": "814f41c36ae228c4e24a7a4f7f07a41a03e080bd1a263fac403eb0daf1c0fa1b"
+          "proposed_hmac": "3468182011f40f123277007e8b47b38fd9a4123f600a2c9cf1d424e0c1ea334e",
+          "expected_previous_hmac": "30d2c64281cacfda8b28fb9b9dd974ac5c26b62c51bd2c7c47f35dcfc8995324"
         }
       ],
       "sources": [
@@ -1684,7 +1634,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "0a40c2dd9435a15d3b2f12fad6423ba250d29d4433ceeaf0e98902ea9ee0b98c"
+          "value_hmac": "69a576111cd5422786d83d85d8321c83097163ddaf8a45abedaf3836c3546ef7"
         }
       },
       "cells": [
@@ -1692,15 +1642,15 @@
           "column": "C",
           "header": "Year of publication (month)",
           "private": true,
-          "proposed_hmac": "6c151aebb501c6cf55a6cc5b7e67ec733a9021a38fcc9a682eec34160af1caed",
-          "expected_previous_hmac": "f2846d06cfd6c6f0067636ccc2f51c4de1eb93b3e6d0539a96d8fcef8282f2af"
+          "proposed_hmac": "2db6968e85e3c328383972f42405e08492165d092c6fc31809209723728b4e73",
+          "expected_previous_hmac": "b1768a6faead5afeb0160c4cc44a698ab45178f20f0c99f9bdca07dfed5c25b7"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "private": true,
-          "proposed_hmac": "b4707f619fb27f5f7da4db5eee4ecc51342a33f222041c6a3d59a6caf1e8f2e8",
-          "expected_previous_hmac": "afa0c8e0027bd3a5f32264ac29ac6cda8a8a3893dc4a9f2ca6770446b7b6c137"
+          "proposed_hmac": "233a5f646be186f3f95155894e59f70afb12e93d8d1fe9b093963605a12c8b43",
+          "expected_previous_hmac": "99f953a24b8a7cafe9f76bacb5eaac696e860919299b3caac7d30b1c433387e8"
         }
       ],
       "sources": [
@@ -1729,7 +1679,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "0efd6ffd40fdbe12baf5fbce0ca2a94f9ac232deede7dc69c32dc680e7167c89"
+          "value_hmac": "d9843832a7e1b6ab318f4c26b526de0c865a05f9907174bd93f94e2143f84f51"
         }
       },
       "cells": [
@@ -1737,8 +1687,8 @@
           "column": "I",
           "header": "Unit cost / BOM & price trajectory",
           "private": true,
-          "proposed_hmac": "5c9752a7b9c8f69a34579d834863aac0b9526c420e4b5b0eaa685170e269f191",
-          "expected_previous_hmac": "82af97fd40c448574c951cf707b314616e86781df3a27fcfaf7cd3429533fe59"
+          "proposed_hmac": "47f4045f7e73e492c4fb41db81e62140401c13733c982e118c9182f9afa13c03",
+          "expected_previous_hmac": "9b3aa0cac6482874c3ee38212e6eebe06a1622867aa1917f580bbea5eeaa9c62"
         }
       ],
       "sources": [
@@ -1762,7 +1712,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "ec020e8a58522189db8480f6e11be43bd7eb2e4fe6bb071a384d5934eff9405c"
+          "value_hmac": "39dbf39bda7a4cdc8263c18e6546a5e0d5b2ec2bc9917e0aa8e24ddd141e7782"
         }
       },
       "cells": [
@@ -1770,8 +1720,8 @@
           "column": "K",
           "header": "Investment / funding",
           "private": true,
-          "proposed_hmac": "1fe6535788a5263ce24a110b29701e2c91bda3606f72ce650d5e5a1438ac2ce8",
-          "expected_previous_hmac": "3371cc7ced2ae70fee60bbda9a9b7c8fa80ada97972398946820e85ba6b9337e"
+          "proposed_hmac": "451c3890d7b5129dfa9aed90fdf3c119b6f310fe4d7454bba767efaed05b96bc",
+          "expected_previous_hmac": "28227adda615dab42ba641c7343d0b05602c7d199b7c1ebf5956ec945fe633b3"
         }
       ],
       "sources": [
@@ -1795,7 +1745,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "a25636784ff1f86b302779febf1ccde2a1acf4e29f2951bbdba0633bfc13eb11"
+          "value_hmac": "38275b261c1a7a38e1151284bdd54fbe8d77de969dd1d170a1abfd2be6e8efa8"
         }
       },
       "cells": [
@@ -1803,15 +1753,15 @@
           "column": "O",
           "header": "Key companies highlighted",
           "private": true,
-          "proposed_hmac": "8b3db5a7ac103693cf5e72f5150dfc71dc47fdda12cc10590c642de21486ed1c",
-          "expected_previous_hmac": "4df55bd77b94647085e32a828599f1460f1b6206535493681fd07e703383c51a"
+          "proposed_hmac": "065bfb5613388d8b3dee044127588cad3c3e85142448cfa3ebab59d078408b62",
+          "expected_previous_hmac": "083e8ab441624bdffa1bf5f802ce8b1c3b313ac491cddb6d4950004770282d17"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "private": true,
-          "proposed_hmac": "7e5d3e3655270c2a4abd01542c3beb735dbe6752b01dc43850dc0ba8c1f9edc8",
-          "expected_previous_hmac": "bff7b4dab563926c65cb583749fe4a9fc15a8d8fe8027358ceb12d07185bb16b"
+          "proposed_hmac": "98e262e0c9d98dc0b971ed0c1988707872750b3235da4b846b11f52e3487bf27",
+          "expected_previous_hmac": "05ba113c6c828c94dc51bcdf29dd0a9097992c27fb2004938814257b410a19d3"
         }
       ],
       "sources": [
@@ -1834,7 +1784,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "4eca6a2eac958473a31212201190e08b7884215777d34dd01b96e8d0c94671bd"
+          "value_hmac": "9e4a0de96ec025913702464ffe9ba0b7f2e1c7ed6a5e0ca98771a6f3e1121e28"
         }
       },
       "cells": [
@@ -1842,15 +1792,15 @@
           "column": "L",
           "header": "Key adoption sectors & timeline",
           "private": true,
-          "proposed_hmac": "d1ba1b903a31964a540e7cff6677bda4b8aa9a2055e40cc69e1e161c8d6832b2",
-          "expected_previous_hmac": "1cfd08f515ceeb0b38a5c0470f171f2d16c66984c9277c00020e96b83fd56757"
+          "proposed_hmac": "c5b2aa9e418523fd66e40eaed89398519dd481133cee865901aada4e975feb64",
+          "expected_previous_hmac": "5b4978947fa9d2eb07972e0d8d38aa264d745dcd95a1328e69c683a8a45bc499"
         },
         {
           "column": "O",
           "header": "Key companies highlighted",
           "private": true,
-          "proposed_hmac": "11bed81aff77a6359ed2b594e784a71e43a6d34587de181475d3d2e75b4273eb",
-          "expected_previous_hmac": "c725dd11e63fea52556b272f21071534cc14501b68f7d8033da38d08dd0239f5"
+          "proposed_hmac": "8876bf43c10d92214b26473149f8b7922e0115f024febf91ea343790698713da",
+          "expected_previous_hmac": "50a97cf75b7a0c7a446bd22339d0a82d7d2fb602cd7e4a86542f8938f4b08b06"
         }
       ],
       "sources": [
@@ -1873,7 +1823,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "d70f152db792ded5f5faacb722ef5399090d1ffe5c5f438af556b8ee4e9a207e"
+          "value_hmac": "8887c7f5ba05d15a99a28a5419de10f7160488d05af96c0d74e27571203d1b17"
         }
       },
       "cells": [
@@ -1881,22 +1831,22 @@
           "column": "C",
           "header": "Year of publication (month)",
           "private": true,
-          "proposed_hmac": "0c6c9f7ee3cac34a630dc47d5c91c41f290ad50cb542bca8207f78bb577e27ea",
-          "expected_previous_hmac": "2cad906892598f99584f8fc2aed39d2c61e71a82d1f053d695d2d5ab6cb2beb6"
+          "proposed_hmac": "c331da12a2a09795403e9f4d8fb4c6197cae8d28e396db20e907bce7154c2fe6",
+          "expected_previous_hmac": "8e3b74cd498db10deb2950c0e88a83896cdbd825b3f2f44fc7e1869684bf2897"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "private": true,
-          "proposed_hmac": "5a87a5972657f3b77fa9336ce7c41f5919282ae760bd381dd5a73780fedd4336",
-          "expected_previous_hmac": "d4200ada903cbb183f6ec06241be16cae51f12f977fc392c51f138c1993110bc"
+          "proposed_hmac": "c10cf2bb0a6c31f31ed7c869ac6f090a36185c223dd378dbec4b03892193d1ab",
+          "expected_previous_hmac": "5919d283e456f51bcdb5e23c94804eff2414b3463b11ddebe38c3b2037db978e"
         },
         {
           "column": "M",
           "header": "China vs US / regional view",
           "private": true,
-          "proposed_hmac": "e0c47d74c0c4603ba632ab187a195ada8be07f03af737571f827d05767ca1f40",
-          "expected_previous_hmac": "5d26aaf5208be76b0bd4f87ae10cb5766d03723a7a7d65ecc9c7d746559e49b5"
+          "proposed_hmac": "1835bb38d65aa09ace8c609391db87a511e92cd6e5d0247229d77874e1601dbd",
+          "expected_previous_hmac": "6e7f95ab0473fa4b4879d0f36197cac3009a1a4488dcec6640c168d54dc9fd16"
         }
       ],
       "sources": [
@@ -1919,7 +1869,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "bd9a79ba1488910774c10f0505e055c5264b5720735bafe4a4a45a4a958f6f36"
+          "value_hmac": "f19268d3af9104afaafa259419f490664e2905547a72159558be2d1694bf5798"
         }
       },
       "cells": [
@@ -1927,8 +1877,8 @@
           "column": "L",
           "header": "Key adoption sectors & timeline",
           "private": true,
-          "proposed_hmac": "b5011954133446d267d2e0239e86e0620d0586baff48a5717f4a88c96e643c4e",
-          "expected_previous_hmac": "b71300d25897f3a49eab6558bc22ee2a9a0f3c5e6b34537ff1a65f6524634cb7"
+          "proposed_hmac": "9e7ff430f6cd498acf6d115f8bdf0a2bcb2a4fb6aa8ca1c87c81ad81e7503af4",
+          "expected_previous_hmac": "f93f5b7d98eb1c19bf5155d7fbfa81cddac7c166e7f7c7e6635510a68346c8ca"
         }
       ],
       "sources": [
@@ -1943,45 +1893,6 @@
     },
     {
       "op_id": "op-010",
-      "item_id": "other-robot-cases-2-or-c-gxo-spanx-digit-amr",
-      "header_row": 1,
-      "kind": "update_cells",
-      "sheet": "Other Robot Cases",
-      "row": 2,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "CASE ID",
-          "value_hmac": "0deb4a5f2045781a85784501f576b75a827f61eaaf36500aed57c63d104179a0"
-        }
-      },
-      "cells": [
-        {
-          "column": "D",
-          "header": "SITE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "1644877499ffd1ab39daa5be297df972c461dc2320eeeadd2ceb8a311e73bcb4"
-        },
-        {
-          "column": "O",
-          "header": "DESCRIPTION",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "d91e7b005112b38e9ba64d8476129157d33eb7b44f6faef50b743f4260c98953"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
-          "publisher": "GXO Logistics",
-          "published": "2026-10-26",
-          "reviewed": "2026-12-15"
-        }
-      ]
-    },
-    {
-      "op_id": "op-011",
       "item_id": "other-robot-cases-3-or-c-fermator-falset-mir1200",
       "header_row": 1,
       "kind": "update_cells",
@@ -1991,7 +1902,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "6679d5f421594ce981db8810aa23db058e12d65142db4c955fc2adfd09180262"
+          "value_hmac": "5e7bc87ced33b19e8db6a97aea58336afc248d9eb23d57a7eb0cd18902c7c136"
         }
       },
       "cells": [
@@ -2000,21 +1911,21 @@
           "header": "REPORTED DATE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2071dc2b2cbf71de5f3cf2738a929f8f229afbcd5df8f124be18d73b19daa787"
+          "proposed_hmac": "d6be5f00cdc00f5e968e058a2a78d07e34087b29647264b3ee729820cb84ecad"
         },
         {
           "column": "R",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "b22b65d4524ed76f567f3e3a4d7c299cc7de06944a82622a3ee7dd953b01f49f",
-          "expected_previous_hmac": "ac5a98d545b04f960df34ee1f664851c1bee6b0cb5bf91f632e8c1e366be6aa0"
+          "proposed_hmac": "20b58be58c6eaf3f47ac395595fa24cacd045d424ce20bbbcfc6b0502ca85ba2",
+          "expected_previous_hmac": "284a824a78e0d37725b38aa88d14538ea481996e627d61b7ab580732824a3542"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "38167ef27831be54367796be447d51f41c5e7e9641670eb178439a241a771ab9",
-          "expected_previous_hmac": "5d0fdbb13fbd7a40d3e5d4c7431b7be70876e913f63a7e220c3fe229189bf11b"
+          "proposed_hmac": "896546a04aa78ca8f988a2035904cb4e77e4f432a91a8c80ebbfd1911eb2f1c8",
+          "expected_previous_hmac": "b513d53755f8a7d029900b35c9c0fb35bb720704ae4296afd4a5424fdc493bb7"
         }
       ],
       "sources": [
@@ -2027,7 +1938,7 @@
       ]
     },
     {
-      "op_id": "op-012",
+      "op_id": "op-011",
       "item_id": "other-robot-cases-4-or-c-dhl-stretch-unloading",
       "header_row": 1,
       "kind": "update_cells",
@@ -2037,7 +1948,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "787e85fae1489fd75df498d04821491480d7e70d013b578d8c6995a2a3afec07"
+          "value_hmac": "9227f9c16f441e51a0fbe610dc452de241af36c32599a2c0f301d1e662a58ad3"
         }
       },
       "cells": [
@@ -2045,22 +1956,22 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "24839fc1fdd7e780abf8bc5018dd2b5e9e50e48f9d8c64229a0c12d9b38a33f7",
-          "expected_previous_hmac": "a144f7b294bf0a6fd464c729cda8bc7623c03dc1a6e2765cd0d3080cda559d9d"
+          "proposed_hmac": "5548da421b65f61e96479065e8efbf6954d7f0108072a7b1d7b551a4ff989016",
+          "expected_previous_hmac": "2c892bb9ae7b9af11f82fa09f3a05f91abe043c2175b4471714b276e37b7a540"
         },
         {
           "column": "R",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "b8ec82afe85d1ee4f13f727fb03545417e0564e6ffd44272a14da041cd86b7e9",
-          "expected_previous_hmac": "69a4ecdc1095d5448f6388d252d870c0fb545a1c5832ec8778a86d0f019dc3a7"
+          "proposed_hmac": "8e88f65ac491232c4b9ee6036039d95eda7de06b742e50f6818312e7d32fcf64",
+          "expected_previous_hmac": "082eb3e742e783e5a60fc4de5d4b79c1cc245ae132dd3d1f1404b4e110d78554"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "13a861f60422dc88eda721e4ebbd401ed62b28e11b0d84d2bb5511017df8fdd5",
-          "expected_previous_hmac": "db6e0a0d18ed99e9fc148a4e6f85285ce9fb17b490a3e9c16df30977b8f002ba"
+          "proposed_hmac": "657e172e52a4e3ec8e7b3980747133d70b62a93d44c7402cd2fc7e9e7ca38614",
+          "expected_previous_hmac": "cc661b8acc1ec1d6036d6854c5baa92fd5b19de813d490f62f4c1bce4d24d2a4"
         }
       ],
       "sources": [
@@ -2073,7 +1984,7 @@
       ]
     },
     {
-      "op_id": "op-013",
+      "op_id": "op-012",
       "item_id": "other-robot-cases-5-or-c-bobs-red-mill-ur20",
       "header_row": 1,
       "kind": "update_cells",
@@ -2083,7 +1994,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "296e1278b89a5b934f6ed92fc03aaf99b54e875712fc0d397fe567d9dd7b89be"
+          "value_hmac": "ea533207b2eaa998f98d74adfc27bb0ad10250bcfd2b382a1e99211a1e6a5f6c"
         }
       },
       "cells": [
@@ -2091,8 +2002,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "6002597952c9c9701a7ea98bb805c20271f472d975451458e5b735dc81b6bd19",
-          "expected_previous_hmac": "3712c0510fea91cc8f949a0d7c420b678bfb45eaab8d3572bfc8eeb0c7752999"
+          "proposed_hmac": "efceb6b2708a76d8982e2b732a1f7c95490a25d8622a8e95a900ed1e17d3fe00",
+          "expected_previous_hmac": "09129d905eb1cb4cdf397378e5d1f75f28222a1ae9d99eb239dca2e0bb31d53c"
         }
       ],
       "sources": [
@@ -2106,46 +2017,7 @@
       ]
     },
     {
-      "op_id": "op-014",
-      "item_id": "other-robot-cases-6-or-c-gf-spot-inspection",
-      "header_row": 1,
-      "kind": "update_cells",
-      "sheet": "Other Robot Cases",
-      "row": 6,
-      "record": {
-        "key": {
-          "column": "A",
-          "header": "CASE ID",
-          "value_hmac": "545bab593053995537f01b8010b1beee328daa403f821d87b9b6e4f3c3df70a8"
-        }
-      },
-      "cells": [
-        {
-          "column": "D",
-          "header": "SITE",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "c63d79d3739967b40db5b49b0b3477935b3de54e2dde434a66ebd34098097910"
-        },
-        {
-          "column": "O",
-          "header": "DESCRIPTION",
-          "expected_previous": "",
-          "private": true,
-          "proposed_hmac": "6b1069a358c73cad4255f803d9c3465d2e3e0c1b3ee9d251c9c75b40818b6fd7"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
-          "publisher": "GlobalFoundries",
-          "published": "2026-11-17",
-          "reviewed": "2026-12-15"
-        }
-      ]
-    },
-    {
-      "op_id": "op-015",
+      "op_id": "op-013",
       "item_id": "other-robot-cases-9-or-c-walmart-zipline-home-delivery",
       "header_row": 1,
       "kind": "update_cells",
@@ -2155,7 +2027,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "2be95a5af1a6922da23e2d40d63a97452d36ad993525e47a9ccce1277364567d"
+          "value_hmac": "377a8f26a04da3d7ee99d013d6232efef784b97ee8a171fa9b96e5868566b43a"
         }
       },
       "cells": [
@@ -2163,8 +2035,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "07e468b1b1e85507af8b69ff7695825b7d8e7475a92bef64e3bc88825397863b",
-          "expected_previous_hmac": "b3056583d37b89eab92c7bac8603b9ee784995f1c84d845f4a68f3cde7e119ed"
+          "proposed_hmac": "ee396f7df982969c16d0f43ef5e9da767a1488e3e9b23ae6fb2b8e2c508cf9a8",
+          "expected_previous_hmac": "cb750ccbe7980d79813218c7abde943a3d682608fda05ec7061542149016ec03"
         }
       ],
       "sources": [
@@ -2177,7 +2049,7 @@
       ]
     },
     {
-      "op_id": "op-016",
+      "op_id": "op-014",
       "item_id": "other-robot-cases-10-or-c-stretch3-accessible-teleop-home",
       "header_row": 1,
       "kind": "update_cells",
@@ -2187,7 +2059,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "c38b753cf45f6f70bbcf72fd9af2b7e559fdba4d40a4f2334c14bd5038bc740a"
+          "value_hmac": "1aba41fa4f9c379c747219fc80a8a3d0c5ab922e1d1851d0bf48a2c200044ccd"
         }
       },
       "cells": [
@@ -2195,8 +2067,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "860be9327b896b510a1d42042426283c131e340d7ea7b14dc3d2f80808d45ab6",
-          "expected_previous_hmac": "3b2fcea73887bb3627ea2f70e3886c6613e4c39915974409cb0b551573aee8d4"
+          "proposed_hmac": "892a471256650fbcd6e874f790510c71b4a13d75444c79087c120a559544f2df",
+          "expected_previous_hmac": "843d3e4e17de88851b79ea5b6eb8537f2936fa3dc17f888ccd357f8d8caf3312"
         }
       ],
       "sources": [
@@ -2209,7 +2081,7 @@
       ]
     },
     {
-      "op_id": "op-017",
+      "op_id": "op-015",
       "item_id": "other-robot-cases-11-or-c-raumland-ur20-palletizing",
       "header_row": 1,
       "kind": "update_cells",
@@ -2219,7 +2091,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "fd48d46378095c5f21532857511dbab877e87cdb4f4a2f0969c7138364587526"
+          "value_hmac": "c26e58422cb553ef4085a4073a4d403ec51a8fc2b8d1ed2fa4201b20a8bd1718"
         }
       },
       "cells": [
@@ -2227,8 +2099,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "2036e1a417e25cf9586b759cfb65a7d5912ca1a17b65deae1d0a507180c3f51e",
-          "expected_previous_hmac": "a3655437c74cbdbfbb247b881f7b0db4cb435c328767e32590b8127155ee726f"
+          "proposed_hmac": "fccf7f98e8cc63452f3fc7c6a446afe6248f34c4cdd7fdc01076da1ad37762a3",
+          "expected_previous_hmac": "0548badefd27877e0adc629ef9d1131840208d00ae4055bc4923d49668243baf"
         }
       ],
       "sources": [
@@ -2242,7 +2114,7 @@
       ]
     },
     {
-      "op_id": "op-018",
+      "op_id": "op-016",
       "item_id": "other-robot-cases-12-or-c-skh-mir250-hospital-logistics",
       "header_row": 1,
       "kind": "update_cells",
@@ -2252,7 +2124,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "98c06ac7297973d56f7dccda431284c472e331b22d08dceecd45abacd31f3938"
+          "value_hmac": "65a884d545c152e6de20fb594c31a6114451894f052a100f9748159bccffc2f1"
         }
       },
       "cells": [
@@ -2261,28 +2133,28 @@
           "header": "REPORTED DATE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0fcbf3a9db90541f66d135896031f0ca106f9aab2b710e20ee3ecc4c7b557fba"
+          "proposed_hmac": "4735418a53dd459146590648db5ca112eabfb57adad752396fdf335fcf6b962b"
         },
         {
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "c7d985d2934452e95d029dfe2d8813c94dd2fdcc69dcfc2817cd3e9e06d494b4",
-          "expected_previous_hmac": "94a19ca4ca965f21a7e9cc3735e816e96be16f893ced8b3dc47279b6ee547fc5"
+          "proposed_hmac": "cdad5f17f2b7cb076f329e7c8a062a414c405ffed94796f801ff0630a1235628",
+          "expected_previous_hmac": "b3dd0a4e07c38a000a95e466560452c3a2c0ae512da42f805cfa62966769aa3d"
         },
         {
           "column": "R",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "c26edba17f559b09cba37cdbf367ab42f58d07c58934ce3b8ec8b9725c56236f",
-          "expected_previous_hmac": "58303d2257899dd4cdea667daca0523dc84f2407e2fed5abe73750595ab0b07f"
+          "proposed_hmac": "b7c8760b278370be3ed3c566faed4a3565871d265af34d65cd150c039b00659d",
+          "expected_previous_hmac": "7b185fad3c7d075c2cbcf92c3ef6553290ea7505c79a643946b090d1cb074235"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "037c76b7f441c280f828dfc6c1c847ac4854f1f4d27d7d0949e649140686e591",
-          "expected_previous_hmac": "37b6b16ec6b587cc0edd93dfd30a52c7abb47530b4c1c519857532a979248e3b"
+          "proposed_hmac": "a2c7c294b0a256dda2a96d0c7faa1706f7a4ce1100c167cd5d53aa91466f6746",
+          "expected_previous_hmac": "22fa5b97f1a90f9643b81c6210d82f3fa52d8ffea7dbdc4ce4c245c7a25a113b"
         }
       ],
       "sources": [
@@ -2295,7 +2167,7 @@
       ]
     },
     {
-      "op_id": "op-019",
+      "op_id": "op-017",
       "item_id": "other-robot-cases-13-or-c-otto-group-haldensleben-stretch",
       "header_row": 1,
       "kind": "update_cells",
@@ -2305,7 +2177,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "428f90fdfa2dac2bfdf8643a94de6e233f4b2d7e3a8f4602d87b47e50ee15ee4"
+          "value_hmac": "ad55ee46eb0dd2247645be0393ee01f4a7873b8b1355a5d12ff55304bcaa9e92"
         }
       },
       "cells": [
@@ -2313,8 +2185,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "789e4ae1266cefbff00e3e2ec8fabd63900a48b6a3c61c684b72739b40e87d4f",
-          "expected_previous_hmac": "7c3db263e87647eb64729c8d1dbe5bde5213776c21df2da3e3773e36066eecf5"
+          "proposed_hmac": "8e953920533075555ba38681367bc716a0e762241285a1d8b6a148d81decc3ee",
+          "expected_previous_hmac": "a4e7a8234980dbea62940db204fed8dabb919c66d73ad978ab2c2fcd3b31c003"
         }
       ],
       "sources": [
@@ -2327,7 +2199,7 @@
       ]
     },
     {
-      "op_id": "op-020",
+      "op_id": "op-018",
       "item_id": "other-robot-cases-14-or-c-napco-ur10e-palletizing",
       "header_row": 1,
       "kind": "update_cells",
@@ -2337,7 +2209,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "d429ce3c517260bb85a38155042793fa50b219941bbf579273de4597d8c74798"
+          "value_hmac": "fbbc538b0d4c5476ce8d71491c4abc7271a6d3dd866ea8635024c1be13d2b43e"
         }
       },
       "cells": [
@@ -2345,15 +2217,15 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "c5ef81058acbbaf082af9d1b551f3b8888580a68fc6168218853484ed2d8e242",
-          "expected_previous_hmac": "29765c15b2b0ef5f1e728e125e8336f18097386ebebeff0103f8121af241f456"
+          "proposed_hmac": "d3c38c6b6e1bda23fd45facacb999bf3ca6b4d9985e08f0b64a8891093f1ce65",
+          "expected_previous_hmac": "7a2d76bc50dcf360291e159baf0f1deb82b5b6caf343b4e9e1f100abd0f89093"
         },
         {
           "column": "R",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "6235135a2fe5660e2ecd9f839c1f097e2950eba5df3c3b498154a7dc37e9b2f7",
-          "expected_previous_hmac": "dff90462d896b40ced07834353cf764a1d5483a4c7cd8b2a6288005023db656a"
+          "proposed_hmac": "2e511ccdec6059422860a8acc37916fbbe7ac839c0fef28413026d0f11141a2a",
+          "expected_previous_hmac": "4f5bdebc8f018cdcf7294834f26c1e64f689c4a495c7c603a0b9335b68697fc3"
         }
       ],
       "sources": [
@@ -2367,7 +2239,7 @@
       ]
     },
     {
-      "op_id": "op-021",
+      "op_id": "op-019",
       "item_id": "other-robot-cases-17-or-c-shell-rheinland-mixed-fleet",
       "header_row": 1,
       "kind": "update_cells",
@@ -2377,7 +2249,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "33920895efc1b41214b1f406b1cecd630449413286d25b36dade109c8a86ad79"
+          "value_hmac": "314a086a4a514a9f570204f3c92ae7bb2f60e465062f5a41b15a0f7bf77a245d"
         }
       },
       "cells": [
@@ -2385,8 +2257,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "34b89f136fb43100b9d56b27089847a183d763a1a9dbcbb454ad19dae1871eee",
-          "expected_previous_hmac": "be4e0526ed724a7a953383590f6a0f41d847ff4751d83cb3acba3170a1517832"
+          "proposed_hmac": "639510ec11e7fcfd7e71f05208c859aa680d382af48429ae3e8d555f32d478b4",
+          "expected_previous_hmac": "e30b2186d0f981be69ef3bfb34ffa0a57d8309d6451fabc380e0011cc20e9907"
         }
       ],
       "sources": [
@@ -2400,7 +2272,7 @@
       ]
     },
     {
-      "op_id": "op-022",
+      "op_id": "op-020",
       "item_id": "other-robot-cases-18-or-c-wpb-skydio-x10-dfr",
       "header_row": 1,
       "kind": "update_cells",
@@ -2410,7 +2282,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "a132a7cdb7d420d34aa36bc4f7bb54ef1cc2eac3873a403bd227db33c6382b68"
+          "value_hmac": "74e64bcd9d69a9a190cbcc64bb935505a4cb5868e09acd1571dd87f36bad0be2"
         }
       },
       "cells": [
@@ -2418,15 +2290,15 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "c252887716fc1fd42c1c58ce5cccb3497c31c71361a838ad7e4c29fe6f160f9d",
-          "expected_previous_hmac": "2c8a1dd6722d963df38bf92e956b569a209cfdf26329ba2a405148f0c2fbfd2b"
+          "proposed_hmac": "796d2f8970b6827dfd5582fdc2a2253a6cebe2ce1a6b23744ab82da651d4dd32",
+          "expected_previous_hmac": "48436fa2819770716b3840415760fe098197d6c2edec00446f57bd32a7e600d1"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "ba2859297a22e6f435fd0d0f041a10529ad899f1193b8dff8f10e661e6efda90",
-          "expected_previous_hmac": "eac4c065a22a4822ca97129686cd991142644fa038b5c832fa26701a9f312271"
+          "proposed_hmac": "76167e72adcb94952d685ec7f75a4749ee23021b8be8b192a2b3ae93d00e935c",
+          "expected_previous_hmac": "9648d7091968b113d25693a3a50957515fcfb391763647aaf5f7e9e4af69eb03"
         }
       ],
       "sources": [
@@ -2440,7 +2312,7 @@
       ]
     },
     {
-      "op_id": "op-023",
+      "op_id": "op-021",
       "item_id": "other-robot-cases-19-or-c-albert-tennant-amr-scrubbers",
       "header_row": 1,
       "kind": "update_cells",
@@ -2450,7 +2322,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "92ecb1bcf9d31ebadd2f132063da3ac0a13d1c5ed539f37b3d3d4ddba7e54926"
+          "value_hmac": "3ae97880eda62a29ec053ae06e9bf5d58bde8b4b71cdbfa4c6485d8b1d492e37"
         }
       },
       "cells": [
@@ -2458,8 +2330,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "79d9a6a84a7d3bc6eb1d177133e3b26119278b0599f89655f14e7f2665da1450",
-          "expected_previous_hmac": "7715c78132d354133dc0248d6ac92ef4fc411de75f931d5beaa9edd723a71c06"
+          "proposed_hmac": "0f8d4c1b0c417d00b3d6c7a1b8bda25a0865fc4d22b884f927e509a02fe73215",
+          "expected_previous_hmac": "a5e78e2f6e3795d873a5df70fb57be6fe26a761736e02f0e96fb0bfee2d813a7"
         }
       ],
       "sources": [
@@ -2473,7 +2345,7 @@
       ]
     },
     {
-      "op_id": "op-024",
+      "op_id": "op-022",
       "item_id": "other-robot-cases-20-or-c-skylark-bellabot",
       "header_row": 1,
       "kind": "update_cells",
@@ -2483,7 +2355,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "f8f170703192d71a58f1b8752afa85f884c0cb67a73ccf9dd39cb089bac2f7a1"
+          "value_hmac": "effc02c9b7704932a7aa2799277a3a388fe96f8a95a536650a74f577aa69b9fb"
         }
       },
       "cells": [
@@ -2491,8 +2363,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "01d55817bd7f67e33f11d74630e04a11361a1414fad6095bcdd1de83b0ebab17",
-          "expected_previous_hmac": "378b0d716c4ab3e0f9e22d99fb515c3f77a38d379456b35f42e92d7097e28a0c"
+          "proposed_hmac": "8e7e6b3e6c68e9843e2ed159a5117e0979be14cfd7039ea395cca6cd66b23ec3",
+          "expected_previous_hmac": "00b63b34c6154bdce762c8d2a6e49d5f0dfada4ec6530ae2031a47f68b6e4f58"
         }
       ],
       "sources": [
@@ -2505,7 +2377,7 @@
       ]
     },
     {
-      "op_id": "op-025",
+      "op_id": "op-023",
       "item_id": "other-robot-cases-21-or-c-emerson-sissach-crx",
       "header_row": 1,
       "kind": "update_cells",
@@ -2515,7 +2387,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "9d20f3b84568fd613671eab4e60e82184c4926d50e81b8de9b020ed6330b5216"
+          "value_hmac": "94e5ca79b4b96ba66ad7d84d1a6174d97ef165a917b329a99baeebc3f6abef78"
         }
       },
       "cells": [
@@ -2523,8 +2395,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "d9472e59feaa4769a1527301775752e9723ef1461b074d0e0dcafd06fca84b85",
-          "expected_previous_hmac": "79b9772ea95eb4bcbce5d71d432ce2daeec2ab47397676ad8972c8946a381791"
+          "proposed_hmac": "e7ee55bb754c9d01890d6d6fd68d34a646ffd44e6b1a05cf1fb00cbe747be50b",
+          "expected_previous_hmac": "a1e96d25ebb60bb225d7161a450da0a9d6adec5fd0d5988e103790aa8c383ef4"
         }
       ],
       "sources": [
@@ -2538,7 +2410,7 @@
       ]
     },
     {
-      "op_id": "op-026",
+      "op_id": "op-024",
       "item_id": "other-robot-cases-22-or-c-mauser-otto-1500",
       "header_row": 1,
       "kind": "update_cells",
@@ -2548,7 +2420,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "54a0ca8e929050dfff0ac540e230a9031d95b2d624899f060e4867cd14a1bb7a"
+          "value_hmac": "147cdc9f568d252d2feaf85cfdc1b26fd250476b72be497c0a35321c86507919"
         }
       },
       "cells": [
@@ -2556,8 +2428,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "232a8dbcc422e1b972dd90c00243ae5fe633e165c3ea4c4df240ffd0611079c6",
-          "expected_previous_hmac": "02040c01949c3fcb01007d0a8685ea5deb8ccb44493d18951a089dc6aaa823c2"
+          "proposed_hmac": "462d0e49065638253c5a4e9a3fcd652226c3bac6080399d18873ab4c8f94e61b",
+          "expected_previous_hmac": "ff27423cb669f51b43174274a41b28b366596f5cd55175091ef849d3a28dccad"
         }
       ],
       "sources": [
@@ -2571,7 +2443,7 @@
       ]
     },
     {
-      "op_id": "op-027",
+      "op_id": "op-025",
       "item_id": "other-robot-cases-23-or-c-elblag-chasing-m2-pro",
       "header_row": 1,
       "kind": "update_cells",
@@ -2581,7 +2453,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "4eb0f786427a532c4c5f9088683d7c98146cb95d1537e0bfee7014c3e30ea77a"
+          "value_hmac": "f7d3b6d0182b14ac834c12a6cc507f12f97063b92eac9991de7bee705deb22e6"
         }
       },
       "cells": [
@@ -2590,7 +2462,7 @@
           "header": "CONTROL MODE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5a9fb4ec9e25fa12c4282f830bc3791647b6b08055390c855c932a7f30c2e769"
+          "proposed_hmac": "1e3c10a0fd7440004570639d9e7c22cf53be37c653aed1560817381e381d1dda"
         }
       ],
       "sources": [
@@ -2603,7 +2475,7 @@
       ]
     },
     {
-      "op_id": "op-028",
+      "op_id": "op-026",
       "item_id": "other-robot-cases-24-or-c-kari-out-formic-palletizing",
       "header_row": 1,
       "kind": "update_cells",
@@ -2613,7 +2485,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "8c119d14376c195d1d92252c92b3d8fa7980e95b219feeb7747d41dd60b1231b"
+          "value_hmac": "6342d783f5eafbb6a08cd9d49d4ef271f38359dbea843a3d017c67854fed10e7"
         }
       },
       "cells": [
@@ -2621,8 +2493,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "4ccc79b334fdf529e5dc5ce93705f4209d3e6460c330c81911ad073aaef5b8f9",
-          "expected_previous_hmac": "46d7c0e2828e076fadfbb378cd5b2bc6ed06af7b5f2df8a980086ca0e941f57f"
+          "proposed_hmac": "5fa5639b16e89a45250ffcbb7413ee025da77ef7b19bd3cae7199ebd356425c0",
+          "expected_previous_hmac": "f93a90f8c5609b451dea343d63094ae8b648cb7bd95d62ae0c6308750921425c"
         }
       ],
       "sources": [
@@ -2635,7 +2507,7 @@
       ]
     },
     {
-      "op_id": "op-029",
+      "op_id": "op-027",
       "item_id": "other-robot-cases-25-or-c-desigual-kivnon-twister",
       "header_row": 1,
       "kind": "update_cells",
@@ -2645,7 +2517,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "cae4897869e8c9484c6a9063b764d9e6db98684276c2e7315db1dfb20ecd9ba4"
+          "value_hmac": "7ee0c2b53e01dbca642b99575e6de1ca4baba46af0edbcda0a8acd2e93130add"
         }
       },
       "cells": [
@@ -2653,8 +2525,8 @@
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "c9d8057be54099c2b0288671b1b22c59d3f83ca67e5c694af5e7787535019b9b",
-          "expected_previous_hmac": "08657cd37f73ae4f27d8a235480d359086644971ee3ea70e28de3deb75a7a033"
+          "proposed_hmac": "77c2ce0282dda4768b56167916230452eeaef8d877546a7639fd5fee46819027",
+          "expected_previous_hmac": "eb10f7d89053470bf96a63ba003716daffb21393b469f315cdd56a94907d05dd"
         }
       ],
       "sources": [
@@ -2668,7 +2540,7 @@
       ]
     },
     {
-      "op_id": "op-030",
+      "op_id": "op-028",
       "item_id": "other-robot-cases-26-or-c-hitachi-vacarisses-vicosystems",
       "header_row": 1,
       "kind": "update_cells",
@@ -2678,7 +2550,7 @@
         "key": {
           "column": "A",
           "header": "CASE ID",
-          "value_hmac": "342e749e4011b084eb1e7a10c8662dfe96754f21a6212ef74624fff06ebc9de6"
+          "value_hmac": "1a7d9e34d29cc4e0270efb686d5a8fccb45c9e945fb85038ab4d80d6a64f9124"
         }
       },
       "cells": [
@@ -2687,21 +2559,21 @@
           "header": "REPORTED DATE",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "55480a0b96baf46d8e41770f58846359b87925430f0b7282067ff528cdf44d3f"
+          "proposed_hmac": "65b74fce4d1d02d77f28dabb855e25a2d4c189c165973995b34b0dbf282f20a1"
         },
         {
           "column": "O",
           "header": "DESCRIPTION",
           "private": true,
-          "proposed_hmac": "b9b8f7e5372d880965068f364aef2e8c83012d2a3f97cd188d9add15081dcf73",
-          "expected_previous_hmac": "8d3847aaf04228a0c7a3b8644a22b38ec8f4023eeac7fd4b4a87e9b35e66c365"
+          "proposed_hmac": "dc58157aad3b7e3e609055f42ade70f15cdf8cc87e4174a8afa808723892fa7b",
+          "expected_previous_hmac": "cb47b31f35a8ab52d644937a1a11407cf75318233048910122b979c7012c7af9"
         },
         {
           "column": "Q",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "2b35f038a4fd7bac37145216fd26f3264e462406e7e7c5dbe855827d1c382f02",
-          "expected_previous_hmac": "0af3a0c598939aa613c61924c3c888c1bc371a499f99f413b9544e372daf3538"
+          "proposed_hmac": "6e1755ce4b3fe57a2f2ebcbd3da714998ac42443c85b4d4bf2f0dbb3b7cdb203",
+          "expected_previous_hmac": "e95a2d624b407e8f8d59eaaf63c8acca7d2963d11df91872188b17b75327029d"
         }
       ],
       "sources": [
@@ -2714,7 +2586,7 @@
       ]
     },
     {
-      "op_id": "op-031",
+      "op_id": "op-029",
       "item_id": "other-robot-providers-2-or-p-locus-robotics",
       "header_row": 1,
       "kind": "update_cells",
@@ -2724,7 +2596,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "c40cb1aee47b72dccad7ceb4387cc8156603ab4e50b03d5912c57243f69506c5"
+          "value_hmac": "68afedb44d50a2f2815ef7110ab9a0141e6abb4cb98440a260affb3660f9eedf"
         }
       },
       "cells": [
@@ -2732,36 +2604,36 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "4debce8fe9f23074d0914856e19189f491f9f5bb344f7aa1e5b8c9e53482960e",
-          "expected_previous_hmac": "dd861882ccde3567b794f97854a50d9b5aea0fc6bbcc06dc069157d9abcb64eb"
+          "proposed_hmac": "529a7cec200a4f92d13a9b6b81822ef89318b27aa837e892a7439fbd78ec50d1",
+          "expected_previous_hmac": "ff52947d4ef966241137c7d13a3841f8396bbb91ce39459bf36bd29f8cedd7eb"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "367f6134265105aead9a9b4f5876985ee210c22910b4cf0d7c7b6c0f4642ed74",
-          "expected_previous_hmac": "1acb23266a87897ddc2046300d96e81d08a5f49121559357e38c3351a65547cc"
+          "proposed_hmac": "00e0a0eaa4f6aa85c04361d9fda26ca0f4817164804057c11ad5d7e5e5628d0a",
+          "expected_previous_hmac": "2f23905025719899f957f7e68af00e87eaa839d602e46fa13928945eaabaa107"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "3c20ff090cf31fde0a0c0615183c17a30a413ac210b00430ebffccec08ac6860",
-          "expected_previous_hmac": "946389cf873d975045e244399518e61865d0e6996ac7aae6541b7fdd5659198f"
+          "proposed_hmac": "9515f09db2c62a3af3580f4e93583bd902b8bcbd19ddbd9e9722950b914a53fd",
+          "expected_previous_hmac": "902714e755702e2de7076f49bf115c92a178c60abb8e552c3550c18ba674cd76"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "75ad20cf20badacbe5b5fef8745fff47f2515065b8fea9d9bbaebbbc72211af7",
-          "expected_previous_hmac": "13c2d62393009b37994fdedc9e5ba0b40feba108eac727bbefea016b0b021086"
+          "proposed_hmac": "16476e9a3b72b540fbd37ce4f5598bbba06dbf3e405b4af49cab903038c5bdb1",
+          "expected_previous_hmac": "beb91fd25fb6fa7102917ebb841a94ab65c79fb32a1f851227042e4040c712a9"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "c8ff75d04cd595aea69d9a4120ef067f40beb7dd5afcdccf9460444b6ce3df82",
-          "expected_previous_hmac": "a0ff59a4da3db31f04afb4c62294d7d83b22bab5ea5ff59687b9705c45d2b659"
+          "proposed_hmac": "471d9559cc4b413d9d7f0efb5e9636ca68b9e2b4a7259c14249951e79b0f24d1",
+          "expected_previous_hmac": "52c33d72e68d50e907700ce4bc106d4db798a54f3735df8ccb07fac9aab2c8ef"
         }
       ],
       "sources": [
@@ -2775,7 +2647,7 @@
       ]
     },
     {
-      "op_id": "op-032",
+      "op_id": "op-030",
       "item_id": "other-robot-providers-3-or-p-boston-dynamics",
       "header_row": 1,
       "kind": "update_cells",
@@ -2785,7 +2657,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "cab765477463a8ff4207ebcfe81250df446661169577c4aa534abb3ee340aaa5"
+          "value_hmac": "76d156d10fb173791c628eedd416d581afde5d25a4a562dcc5c819b7e4e8cc32"
         }
       },
       "cells": [
@@ -2793,15 +2665,15 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "354699e03dc03558c163c9cb7e0081aca12ee852675bac119b1010ae41e5c5fa",
-          "expected_previous_hmac": "26207ebf9c20d8dfc1ca0b82370898a62651786a238770ff1a6952f4bac7735b"
+          "proposed_hmac": "b189f984b84f3b351879a2ab4df81dac0a4668b9615469dc9c3305ce8fed76a1",
+          "expected_previous_hmac": "277f6a74d651c63751028399d871669f620fecaa585122b69e2e21a66d0b19a4"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "3274b85187cf9128e0ad2b5c24100a6d3698bc6c93c11c7d5f1caed96e2bea61",
-          "expected_previous_hmac": "579521ae3d7c85c2ef9b9a3c4e05af6d50f24f536950a0bb6049c27dbfe8188c"
+          "proposed_hmac": "c98216d7610cbc9d496a9f47dd06df60280265aabe4c156ec408233a7818cc8f",
+          "expected_previous_hmac": "f02270c0da393f34db2a991b9eeb5f2317b42b12f87167660ddc6541702be1a3"
         }
       ],
       "sources": [
@@ -2814,7 +2686,7 @@
       ]
     },
     {
-      "op_id": "op-033",
+      "op_id": "op-031",
       "item_id": "other-robot-providers-5-or-p-mir",
       "header_row": 1,
       "kind": "update_cells",
@@ -2824,7 +2696,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "80d96db756fe8d0b8b84602ae24166d7efaa49851415de8199d3efe222f4ae19"
+          "value_hmac": "4e34cee4632f1070bcd94f5c782cb9b2f01aaf5061102fe5e7827c3c95a9f41a"
         }
       },
       "cells": [
@@ -2832,29 +2704,29 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "523e504bcb8c4e16fc29adcf0b8db7956dd7bd929191f3f3739c1ceebbeaddc9",
-          "expected_previous_hmac": "f69fa1288adfbfdb02146fe4cc559f08de49e1e8c52e8ec33c5f632331023601"
+          "proposed_hmac": "fa968ab9e0f7337b9dd4cf21880f7f8e5638e6dcef7733afd5e6d969670f46a7",
+          "expected_previous_hmac": "d92c47469406f3610319d4a19e404e7fbf70416c5269abcb393ec1aff6e18802"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "75a0e09238ffe6e01662e07648f778231a828916928407844405b859d9a478cd",
-          "expected_previous_hmac": "61022baf232fec26a631d797cd7501e07e6a5a813811dd809f931a9716ece836"
+          "proposed_hmac": "96e366de803c7889fed5d524111041b54f786f221618ce6abeaf47b076fdfdc6",
+          "expected_previous_hmac": "137ea17b3ca7f9e8a8b603cd6e5905b7cb009710ce7a809f4575b6e4f4215932"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "b5f5beb3a26b8bd8f432496f22da27ef9ad20a3152d1c0c568823c8037634e60",
-          "expected_previous_hmac": "0d526741c2c523684e87daca2d6eba9b62ea748d1a83bf7207cd8a674adb011f"
+          "proposed_hmac": "6c0e8247696b9c129cb1bcd84cabfe24459bcc96898cc19cf0e490157e603313",
+          "expected_previous_hmac": "ea49da5ac0687c74781bab807bff236ac9131bc5cd44933ea4efb7b66c5630bc"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "c8d0fbefa738482542d45042fa608833af325268fe949f092fffbfd336a9fc6a",
-          "expected_previous_hmac": "2974bcd447ec71e8c92060f7e5d5e32b057df5e5e952e032d92320d750edba4e"
+          "proposed_hmac": "5dbe31be8bb9033c6201293593cb02347531e015c2b34d2bb575cd17478159c3",
+          "expected_previous_hmac": "508ffd8d41d299e35edf81ea06b3aaaf5ce5043684a38539d4b9e15639a99e6c"
         }
       ],
       "sources": [
@@ -2867,7 +2739,7 @@
       ]
     },
     {
-      "op_id": "op-034",
+      "op_id": "op-032",
       "item_id": "other-robot-providers-6-or-p-mts-tech",
       "header_row": 1,
       "kind": "update_cells",
@@ -2877,7 +2749,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "a3bc8eceeffad09ae89d57f09bb8c3af7ab772dd5a16319d2cd6a6b92f54a43b"
+          "value_hmac": "b2725b1672d9a047d2337617335a689d3bce79e7cd434c5effe8e9ac09ef883b"
         }
       },
       "cells": [
@@ -2885,29 +2757,29 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "c4d2a576564523f5b216a23c5ecc9b8c26b5616bcfe3efc5eef43425810b7234",
-          "expected_previous_hmac": "0188317ba20651924c420bf2b50e8fb8ff06c535a26637ff908ed85878eacf24"
+          "proposed_hmac": "05fa205913182258ca73140f9436f97c10b7a1bb58ca96db209e557f4e024e58",
+          "expected_previous_hmac": "2fb43150bfd8b3b489b35dd2596463da2cfbd8bb9ed51359f84996745072c3d3"
         },
         {
           "column": "C",
           "header": "ROLES",
           "private": true,
-          "proposed_hmac": "19248afa0fcb40795bebc6d2315f53f5a053644a25bce684a65643196781a1f4",
-          "expected_previous_hmac": "c2d977bfde5f8dda3eebdeba5ff77a17b9fba7b6de8ad010b01bdd47e8e0edcb"
+          "proposed_hmac": "a9d6090f45050413aa755e61d40c69d2890980cee834f49a2e918bbbd05bc8a5",
+          "expected_previous_hmac": "db9e2ec46184763cbd6de8f54eb66df274d555ab22a23ba06e0a016c70dca339"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "8fe87f0631c6c32ed5638c74408e1b3fa5caea8300b335683a6d983f7551f153",
-          "expected_previous_hmac": "04e5cbbf28b18bfa9a87809fba13d70d46df0c71bdda8fe49b27833cfac60612"
+          "proposed_hmac": "accca2dd376dae7da3dceb80cfc326493bc975020e23ee0cdf0829a609e8d7ff",
+          "expected_previous_hmac": "3f37d49807f6c54fc1d23874ca69528b3081e85712434a2e2ab210366bea69ed"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "112368a4578c0bb9200138939c72ca79e4e5d866136f9c56b3c6335145480160",
-          "expected_previous_hmac": "f5f8ddd3bd9577ad22d5bfeedd854fb8f814e61f6dd382da97ca33bffa8d20c5"
+          "proposed_hmac": "3783ffe71fe0697a327f7585e5c18eec98d35036d0b60504de9436b52c7869d4",
+          "expected_previous_hmac": "80d9a1e8faa78eca66a957d00e2e85ca36459d1e6b2e0234f0d17bf63a4c330f"
         }
       ],
       "sources": [
@@ -2920,7 +2792,7 @@
       ]
     },
     {
-      "op_id": "op-035",
+      "op_id": "op-033",
       "item_id": "other-robot-providers-7-or-p-universal-robots",
       "header_row": 1,
       "kind": "update_cells",
@@ -2930,7 +2802,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "4aaf4bca2acf5ea5749429ca6a91c1dfad6795c7e4f5157f9ae4291348fd9f9e"
+          "value_hmac": "5d412e986a4c6769788dfb7058c13f71574cbe69cd5dc2fb3cf26352b4d18c25"
         }
       },
       "cells": [
@@ -2938,22 +2810,22 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "91caf80b6818016aa83b49a30d5fba203912c6bdcbb14eda3b6eb0050e74f300",
-          "expected_previous_hmac": "bf503c59797748faa601bce08b95a90b642f69b29bd3058c0d127a7891a9129f"
+          "proposed_hmac": "8b30752b4c8eaf105bc32410ada160d0c86f8590e56981fae48c5665f9d7521c",
+          "expected_previous_hmac": "c6c1f8f3ce4a8a479584531c90302e7141fa6f9a8869dc16cf7a065ff155c7db"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "065e106a94f9f154916b4b83b0d4f2d40bc3cf3e419b6b935257c10d4795646c",
-          "expected_previous_hmac": "21757c8294f9a92f200c832b34e2c13b06a2a0da2f58e36d9791e214a2f6658a"
+          "proposed_hmac": "9a49c848d44b390489db5e7e32255b692031a4668cb187271a955711b84b06fa",
+          "expected_previous_hmac": "b9d0253145bd34abd942d02da2c2ba0784bc2be98beb0fc116d5b5e1ef9b6c2b"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "6b5cadabe874de73cb522d188ab686744caf714dd405c431591634c3264e6acd",
-          "expected_previous_hmac": "7195f50651800dbdc0ea3afa510da5c8c2d22c88e30bc3c916c2ea4d8ed7a0f8"
+          "proposed_hmac": "c514f097d26e274a88f27309fc347ec426fcf1504a3871e7cd4aec4f5759c0fc",
+          "expected_previous_hmac": "143905f03a010c4223887ea22f647ceeb3ff22c829998274995b4405eba4affe"
         }
       ],
       "sources": [
@@ -2967,7 +2839,7 @@
       ]
     },
     {
-      "op_id": "op-036",
+      "op_id": "op-034",
       "item_id": "other-robot-providers-8-or-p-columbia-okura",
       "header_row": 1,
       "kind": "update_cells",
@@ -2977,7 +2849,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "8fee1c037e47bd0d6e450d97276fc86338a990a44db2987166daa151cdd24146"
+          "value_hmac": "49096529bb4ebdb3c312d9ce138e3ab66aab54a6615aa4c1ae4b6bc3ec41b174"
         }
       },
       "cells": [
@@ -2986,21 +2858,21 @@
           "header": "OFFICIAL URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5136b3264c43cd38b0f119167c3405ee59d542533959cbaf39f1c56356f59ca4"
+          "proposed_hmac": "2b6e34296dd7e67ae5c886c70ccf013da6e5d1cbf529d7c1ac22867abce33ebb"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "7ae0b79bae2a6c1292c59f5b7844579f1595cf582c5cea6ff542194532cbbc26",
-          "expected_previous_hmac": "cf84fad39a427facba8aa1550e80870719ea9672aafa4ce18985243bf3ff2789"
+          "proposed_hmac": "d9c2268d3631ca323d998f2d69034fc3a5fea3392b22163a8851aec964668736",
+          "expected_previous_hmac": "3cd9214e3849463166105d8ebf7555c20b5cafaeb217c1281454bf58bed2d669"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "8f4650f58dd86042de1b878878fb3cdd11f4b236ae847ed00259f20f426c3d05",
-          "expected_previous_hmac": "2c7c0caafabe763dd21e1221fc39c623e4e33be8dcb1e49c4081b752651a8181"
+          "proposed_hmac": "34046d6d4f50ee11b8c5a470df0ea5f6ad45b0339165ae0f20e1c100b2d86978",
+          "expected_previous_hmac": "6d17e9361d7c34dae850404047a5bd8c02c259a5ac3be65ea3cd85f9d6ca22e5"
         }
       ],
       "sources": [
@@ -3014,7 +2886,7 @@
       ]
     },
     {
-      "op_id": "op-037",
+      "op_id": "op-035",
       "item_id": "other-robot-providers-9-or-p-zipline",
       "header_row": 1,
       "kind": "update_cells",
@@ -3024,7 +2896,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "addda8f42cab824572cb7c16eb3f6b6fb796f91e80b8051ddeec9933ba583cc8"
+          "value_hmac": "edf21cb0860e09a8eb4b834b28998eaf95ec95079c8d8927aab5ed7c4b71cb8a"
         }
       },
       "cells": [
@@ -3032,22 +2904,15 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "08d931bc3bc87114cf3fd663e9a16c506d045945da1186df975472e44b0d4fbd",
-          "expected_previous_hmac": "2423625b8dbee21c3aa224c31996f065d6b5609aa26eb31414ced5cfbaa96acd"
-        },
-        {
-          "column": "G",
-          "header": "SERVICE TERRITORIES",
-          "private": true,
-          "proposed_hmac": "92001096655a5f735bfb086f222031e5dd4039a2604315832beb78fc6174c468",
-          "expected_previous_hmac": "6edb784557e7aec68730fe80214fa7a7eca8c9fd2fcfe95e4545b5245a6669ae"
+          "proposed_hmac": "820784cd4404f208037b91ca85474092456a8f7d7a1e749f116514a1e043b977",
+          "expected_previous_hmac": "3bba9cdbe4f38e5b8570a271e66ad8b9f1cd282657be7ae8bed1bec34246194c"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "c221dfb1ab74d15fbc0b0781de690ddb044ab3bf4bc8c60f65b7cd60529c108a",
-          "expected_previous_hmac": "d8d98096e7b3e3539cb2e05aa1ea5815c415e8243dc44dcc5044666b93fad560"
+          "proposed_hmac": "86e05ae6e7a60e429f75bba991d618a4a743709e004af2dc7e8f8b05b033ebe5",
+          "expected_previous_hmac": "1558d782b61565e4ff601149d7f3b109d5330a2bf0462e64d150d1f85a3392fa"
         }
       ],
       "sources": [
@@ -3061,7 +2926,7 @@
       ]
     },
     {
-      "op_id": "op-038",
+      "op_id": "op-036",
       "item_id": "other-robot-providers-15-or-p-fpe-automation",
       "header_row": 1,
       "kind": "update_cells",
@@ -3071,7 +2936,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "4ae8ee9b0c9305de0fdd8eb26815e0f3ef5cf0e6799651c9e853b488315fb242"
+          "value_hmac": "0c2e2f8f51d9273924f304280d6f40f469f294aec1d81b3711a2f17f66f5df96"
         }
       },
       "cells": [
@@ -3080,14 +2945,14 @@
           "header": "OFFICIAL URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f6e22c6d9080989fb89e336fe4260705e5217800dac5a8a5432586afe50ec6b8"
+          "proposed_hmac": "0e133dff439be13a43e91e266e649905e653427d2eb36fe0a2eef034266383e1"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "8301579356b68bcd88b2cc0a5d6309fa0a5b0bef2b6f927b948fb2a8c871d6c6",
-          "expected_previous_hmac": "c388ff9045da5cc500026b8c27d00887f85baeb32711abe7541bc82b5d6a8270"
+          "proposed_hmac": "31d61bb7771745876e7910f95626a880009f7fe16f108053af8eb7aa35a2b78a",
+          "expected_previous_hmac": "08d1ac10bab7f853761c12b42456c0f018fab6f424bdc5865092cb93f009257d"
         }
       ],
       "sources": [
@@ -3101,7 +2966,7 @@
       ]
     },
     {
-      "op_id": "op-039",
+      "op_id": "op-037",
       "item_id": "other-robot-providers-17-or-p-wick",
       "header_row": 1,
       "kind": "update_cells",
@@ -3111,7 +2976,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "7a1d188409814290bd517839fc63666039ee4726d4e3bcce13d05fb28a1dc31a"
+          "value_hmac": "d45d935238a2cdef2339cbe6c318a3c101af899fbab3a1fdd17b7a9616086e14"
         }
       },
       "cells": [
@@ -3120,14 +2985,14 @@
           "header": "OFFICIAL URL",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "09282af03de9aebdbe8cf405a19e2683bb93964825306b97271d0f4f13ce7918"
+          "proposed_hmac": "95f50d9bab44f0af11f1c07a12b6565acde25430ea325e0faf4ebe3f1e5c9528"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "c3055bcad9111e74ff16c146f68d7be671c9d68205a6ba7d478864c5562d65b3",
-          "expected_previous_hmac": "27e4f629eac522ce3353f010ff5f6d7bb838db40294334fbce07a0185e471fbb"
+          "proposed_hmac": "1ba627e771ab6e82043481b50bb358ebf19157c7558d1850885a601910d04cf9",
+          "expected_previous_hmac": "6ccd9d4fafed6179e8d3864cd03d494b8f502bbe9d842c687a678581853b9b6f"
         }
       ],
       "sources": [
@@ -3141,7 +3006,7 @@
       ]
     },
     {
-      "op_id": "op-040",
+      "op_id": "op-038",
       "item_id": "other-robot-providers-18-or-p-formic",
       "header_row": 1,
       "kind": "update_cells",
@@ -3151,7 +3016,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "63edd0e0fcc29cffc20c3015449589b1da45629c8585b6057a4f0fd5870426a7"
+          "value_hmac": "cc141c7ff01504b36bf63475b93888f928e02dd34ad90966b9fda9ce7384380f"
         }
       },
       "cells": [
@@ -3159,15 +3024,15 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "59b2d5316366c617a90dad34711e07d0681db8d51f978ec41e899b821a3ce893",
-          "expected_previous_hmac": "3c21aa035dff9f3f5f779250a926406d9b16ef99ec8d1f86800f195e78c5d13d"
+          "proposed_hmac": "e0f162aeaafa8ba81923199b822f4448d85a4beb018021b9329ee6ff06b9db3f",
+          "expected_previous_hmac": "9be129bcb011e90e2f7873ca8a6e3ccb5c027361f2d7b295db5097556549d6b9"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "57a9b694c89f2cce733b4badd73ea55180dbfb3e3697c6aef8b64e6c943aee71",
-          "expected_previous_hmac": "8be9181f2b4cada96da99b94b068de094e1ee92711a12b470331aaee90d26195"
+          "proposed_hmac": "901f2e6a15e31b16ec8bbda2d2a11af08dde28db276aa152f2ec00b0d03d2d71",
+          "expected_previous_hmac": "346b2755ed0d9714d675c3f3386a4e3eefe05df58ca420d1a088d6a9d404c415"
         }
       ],
       "sources": [
@@ -3181,7 +3046,7 @@
       ]
     },
     {
-      "op_id": "op-041",
+      "op_id": "op-039",
       "item_id": "other-robot-providers-21-or-p-skydio",
       "header_row": 1,
       "kind": "update_cells",
@@ -3191,7 +3056,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "64fcad470721e0d2dd35e645ebe555782d731fb0beb812aa0ebadc6b78578f6f"
+          "value_hmac": "a0821b4cc67af222b2733f780e50c03466a4e4ce060d204a90fa28f8f76b43a0"
         }
       },
       "cells": [
@@ -3199,15 +3064,15 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "6b7a7fb75d4b263e34062ee92574ee3f857b885e39d4eef72b09b874556bb626",
-          "expected_previous_hmac": "7148d7b222adcb55be4a2e6d4dcd448a38e68f3bd53f5d3c9a1c7f11cf2bee59"
+          "proposed_hmac": "f95fc0edcc1b0b24e6102e3cc90cb9a67ec6c05844cda82ef8da6289ea92da12",
+          "expected_previous_hmac": "4ca831e911aa3e266c19f27109c24e204c86f33173142864c10e19be160f10ca"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "2e6bcfc108313e6b9bace92986a42ab16afb7bee55234225fa9fea74fde2f474",
-          "expected_previous_hmac": "dd03f6142bae479c7d19674e2a280c21f7ebf84cab9373e18a2a6f6f1c46b6b7"
+          "proposed_hmac": "c97a950a4abeb0a2b9b3d68800e415475e61895182fcbea752270003d7dfb77f",
+          "expected_previous_hmac": "54e60d2d17e0faca5f710b157f870ac93c3e6647d00bc607aed44e5ed671c90b"
         }
       ],
       "sources": [
@@ -3221,7 +3086,7 @@
       ]
     },
     {
-      "op_id": "op-042",
+      "op_id": "op-040",
       "item_id": "other-robot-providers-23-or-p-deep-robotics",
       "header_row": 1,
       "kind": "update_cells",
@@ -3231,7 +3096,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "a3390fc866731a244afa3254e10a38b66c0244e2574da0a224d3705a6f1d4b6e"
+          "value_hmac": "910af38c94a9bdd9beaf5e8f12cc2cdeaf35913c46d9d9c425c037ee00377802"
         }
       },
       "cells": [
@@ -3239,36 +3104,36 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "b46d54dae40514603b514f675ee18afa2bfaff0dff83b0d79eb36455557b6919",
-          "expected_previous_hmac": "80f094f922ea650237c905e8458a775322d551980aa9117de77b8df2a698b0e7"
+          "proposed_hmac": "45dbb536a53f230be93bb1c29fd16431736db1b4c4471772c5c67fe2f66bc4d8",
+          "expected_previous_hmac": "d3113135fbcdd89b4167e1d26885615b73ae1f29bac3f7403e9963c884e43ffc"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "d187f4de1c728b047e9f98d38d2ffd00c585f02a7d5c1d9cbb3873cde7a45d0a",
-          "expected_previous_hmac": "278cb26220ec12b8fc79afaf974097d7fee11ee56b5dbca8a0e00141e6bffa20"
+          "proposed_hmac": "b227bbcec6207de6f45397ab46cdb89c4cd14039d05e60f5989ce4e5c9a3f7ee",
+          "expected_previous_hmac": "2c88b40d01bfa5c346dd2d4b3994565e1777cb5fc27ff1aed162e46fb33a1bfd"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "e70ec3d4e09c52640b155450da5e3ba5451d8902f2dd403bc3bb07301847af51",
-          "expected_previous_hmac": "aeda547838eaccc8385a4b8b06087c9e14d1648e4b55c6f8c090531d1c2cf94c"
+          "proposed_hmac": "7d21571c0d46b023553664ca690790c06e35ab70d7016aaee711fad9e3fd021f",
+          "expected_previous_hmac": "53c0af6fefb8b6513b228518fcd29d1d58f3bfe6b3caacecc904c0ab98a3074d"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "9bc73e1b7528b35704a4ebed6b6e7881f0ea69f5841bfb226f991980f0ffc434",
-          "expected_previous_hmac": "4f2b1af4fb8ab3b4980c43baf88961c7cc5e66c02bd51577c712741f365a09ae"
+          "proposed_hmac": "08b30cc47f72fbc41209ec899f17f576a23b9e4a6ace2215a2d7d510051480a9",
+          "expected_previous_hmac": "9b8776afd50605202fd90210f64cacd41c88a11253d50f2f13c14272dda42d08"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "e20776828c554dbb38e18d676b5ff4fe5a654b7eeacb9d8fee3009f55731e029",
-          "expected_previous_hmac": "f88f1638bb6953bcad3f459a962b716982067b78406526641d942bb1b155568d"
+          "proposed_hmac": "c5d9b5bde36effec4ce3412b6a7585d41fedc70a4731d9c79ba8424b499bef69",
+          "expected_previous_hmac": "eb44f2a7284f87adecad6d8c8bc964902117f73d1e61ca33345f1b88f838ff81"
         }
       ],
       "sources": [
@@ -3282,7 +3147,7 @@
       ]
     },
     {
-      "op_id": "op-043",
+      "op_id": "op-041",
       "item_id": "other-robot-providers-28-or-p-rainbow",
       "header_row": 1,
       "kind": "update_cells",
@@ -3292,7 +3157,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "e606a3234b70101610de17c4649e6b7069ce5cfeed14eea99520e4e230c2d534"
+          "value_hmac": "6f5a6f301bf116e61ca99be4da2ebce327e34399eaf810b138a148bd08a86fbe"
         }
       },
       "cells": [
@@ -3300,15 +3165,15 @@
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "ca36015a889e57776ae64f940e1c62bfca5680ba915654b959d73c3c4a4bcc90",
-          "expected_previous_hmac": "f472ebb7354de6a2b2fbd657e355f73a38989a66563c14d1e063d69b0c723102"
+          "proposed_hmac": "4b3e24327b8fbc5911bc436155ed3b0dd5ddddb899d573d61b214e63ee201135",
+          "expected_previous_hmac": "d30760b9327a97b81a4487aa5cf47f9f83a02ef5039eb1f3439b098813fc2193"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "fcf6a6433122b5aa910bc385d66e8fcea25eb77d32d3f3abb3da2468ce8cc075",
-          "expected_previous_hmac": "8967ddeeb39d21ce742a6efdb86058456bf360d2d9413ff93e9cbdc2002a1c77"
+          "proposed_hmac": "a81fba482537ebcfd3fb2efb56430255a783f9d9d5efbdd3ffedb1d558934b98",
+          "expected_previous_hmac": "f043422ee9cd48b4730e24b635c88785c4d08a5ede9b449aa5cf10a2bdb0bb8a"
         }
       ],
       "sources": [
@@ -3322,7 +3187,7 @@
       ]
     },
     {
-      "op_id": "op-044",
+      "op_id": "op-042",
       "item_id": "other-robot-providers-30-or-p-pudu",
       "header_row": 1,
       "kind": "update_cells",
@@ -3332,7 +3197,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "a0f068c753cf2599083ee11c0a8360333320f7a5360a3ed1f9e4168dfc9747d3"
+          "value_hmac": "947275bbf29f13cf3d031333c97832a4704ee96abfef6c7e36194986b3c05438"
         }
       },
       "cells": [
@@ -3340,36 +3205,36 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "904f0bc531f2894923a75d080ac289e7b0455883986ff60954f7b3cdf7c8aa6f",
-          "expected_previous_hmac": "69d5f56d64ceb28286e9ba4731a071f375a4a68f7967c604e2ca6ddcca4d6a7c"
+          "proposed_hmac": "f547a6572b1b1b7725e8348d4633450f55f5430b59e10191a2872f053d9e30b2",
+          "expected_previous_hmac": "c7b2d7eb2b038a355ad9a0d8679b3355043e14860c24ad2a6a7725d07192f506"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "2e82e57bfee1ffa69bc35664b1d0fa164cf7dbf1ee30f118d2a39297174f0c74",
-          "expected_previous_hmac": "da2e8278d8b8fae8a6b23cb83788e2ab3b3ac3c121ab472d3474756e20d9097e"
+          "proposed_hmac": "eaab895c8dec5ae71d942539a663d53f381b611f5fafbc697ee3d4ed8d5a3bc7",
+          "expected_previous_hmac": "15dfb6212f3f57e4af4fd189080c7d4789f2e841b2c17d947252ee3d83c66b10"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "18442f6e1737551973c207ae7a86adc8ffd78e2da637a570e60b76ed1f0d131d",
-          "expected_previous_hmac": "2c073e893b220afe333bd417be2fc203f9aa78cd395d7afac5a43effda9c2f8f"
+          "proposed_hmac": "e683c9a6b4596d4d923b78cde87bc184e7fdaebbb1767f47be84f97763223aa5",
+          "expected_previous_hmac": "94de98f427d105f9b99685f0792a33b366b9eb32353a95140157be97286e002e"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "793f9d3abd6ce2b626dd4bf8c94efc6e666a858484c3f72e68ea505b01e8fc83",
-          "expected_previous_hmac": "0e3f085ed95ba5fb9c67f1ef4e1a668ba23a4d22cea88c65e57439817315cd1d"
+          "proposed_hmac": "e0737104eb4f4ea8e41ec6d347fd7615e7e882906910c89c8ce0cbb069336772",
+          "expected_previous_hmac": "683119dd30d8d2654d03ef0d51eec344e5bf3b859c04517b2b7b22c8c509be54"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "49a13d34095289d7770bb40ef51193320ae079d48ded461a12b3dd12321c9405",
-          "expected_previous_hmac": "2ccb1f8bb2097970f0ecb4a7e052385ce5ddd7549d37c4c55b45de88ab60f97a"
+          "proposed_hmac": "236145e1e181f6662797c95af050fafc1551a18d36a08625061fa3c439a19c7c",
+          "expected_previous_hmac": "145cd3ee487d6cb0c0f9f6ccf21b52fcab4591e2034fd2e548b15b5d6123fce9"
         }
       ],
       "sources": [
@@ -3382,7 +3247,7 @@
       ]
     },
     {
-      "op_id": "op-045",
+      "op_id": "op-043",
       "item_id": "other-robot-providers-36-or-p-keybotic",
       "header_row": 1,
       "kind": "update_cells",
@@ -3392,7 +3257,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "2cd40fc5e3365c924aaacc9c593f844c31f639747c2f1ee4aa687d0d5820400f"
+          "value_hmac": "91118a2f73f2dcb1c967a6460246232ae243910c04e1d041fb85f567c3556028"
         }
       },
       "cells": [
@@ -3400,36 +3265,36 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "a592467fc4ba934264354b509d09240e640bdc22b2c97c86a769fe86290ce407",
-          "expected_previous_hmac": "f4513407907b3254c25008907eaa32d2b2790f1794c97a0eb48e3659ad4ba4c8"
+          "proposed_hmac": "140811560df56cdc5d3f5fdcc5b74b7581f6b2adcfd2e54709b25390221fa399",
+          "expected_previous_hmac": "1c3a9c9eae08048e7e63f52422c3ffb4a268ff53012dda00273322bb25844b95"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "78ff70cddd39ce87b8e7449566106ca2e6b9e25f2b2cd7fe8529230bd653b6c1",
-          "expected_previous_hmac": "838b39d4d0a016d9dbaceac884a38194826ffcf6129d28cf1ca2343522cc4531"
+          "proposed_hmac": "4b72df123d193e9f296c246542d4639cb4752a4f6b5caae2f630810cb00734be",
+          "expected_previous_hmac": "8e35ca082243e5383f398f01da0b0f0133492e996f94b1290e39886507ed965a"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "5f839b0f41b70d64125d98a98d253c385c21b9245c254c65cbca8efa096e1d09",
-          "expected_previous_hmac": "e09f14340144a72c3895b85cf7897f532da39e303841bfa99d07d2897c1b7074"
+          "proposed_hmac": "5155ea2a22da0cbf1fb38182d924bf91adc6df98ef261386b422ccadcd318a40",
+          "expected_previous_hmac": "1dbd26a8b31b4ec54c3a2746efaa1b973ed8b7fc6d925d616ec590a769ea1928"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "81351d9a67c87daaf797c97113fefa8e3e4b8e784620f0333b6db417aca9d539",
-          "expected_previous_hmac": "e1644a40281f17f566f7046a50994a1c3fafb741cd0522b0333a3f71339d39f2"
+          "proposed_hmac": "ffa19c0d25594a6d4ab527dfa799c0a12521adbac781538a35cab97d25a3856f",
+          "expected_previous_hmac": "4eaaa5a27b0b232abd067ce527975b6b5e65e8bd9d4c97f7b83e1a0505810a8c"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "fd8e2a236e554c3aded2de2464e67740e9d1b464ce3a3b47e688d17268569dff",
-          "expected_previous_hmac": "d179c969a0ffabd382bcc8110ce1f8c4092cba7a3a3e91b5ed25b4c300e3c56f"
+          "proposed_hmac": "4ad527a4f5fe5532b4819221b8b8112f621994bf7275c91edc4aa75fb05dca66",
+          "expected_previous_hmac": "3336ed646529bf72e37f6f561e7b88ae43d7010c60062bfeb9ce0e0479f034a2"
         }
       ],
       "sources": [
@@ -3448,7 +3313,7 @@
       ]
     },
     {
-      "op_id": "op-046",
+      "op_id": "op-044",
       "item_id": "other-robot-providers-49-or-p-kivnon",
       "header_row": 1,
       "kind": "update_cells",
@@ -3458,7 +3323,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "91fc77c4baeb28a4f6652b9b1c12e2e92a61829ec557bbfa7f2a4dc1c73824c8"
+          "value_hmac": "2ba0309b4f6acf982bcd5c64f29f6f167b0887ee046236a99ba65f8da8bbe63d"
         }
       },
       "cells": [
@@ -3466,8 +3331,8 @@
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "d48d7aff19020e4851e9513b6b5d802370fd0044c545da5c1ce5123cb6da9f75",
-          "expected_previous_hmac": "058ff83733f66f0e3a17f6fe09ce59f80f1d8f94abec64491eb81d9e7de59180"
+          "proposed_hmac": "e3b67e4575deb8f7b67453721413023c3590ab8e4c644f41867595353af7dd1c",
+          "expected_previous_hmac": "74756a5b96e330ba4a95d24f240cfddb220529a9643bd5e995395f2a74e5f9b4"
         }
       ],
       "sources": [
@@ -3481,7 +3346,7 @@
       ]
     },
     {
-      "op_id": "op-047",
+      "op_id": "op-045",
       "item_id": "other-robot-providers-50-or-p-mecalux",
       "header_row": 1,
       "kind": "update_cells",
@@ -3491,7 +3356,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "07d8aeb2a001b67eada62ad2a38e55cf8f99060e96b5904c745fce96ee655e90"
+          "value_hmac": "b10b07b1c3a8abada76fad3181551e9efc2c63900ad8ca11cf43c1245d4c1328"
         }
       },
       "cells": [
@@ -3499,15 +3364,15 @@
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "7e55fd09422f3c1d38dacb127df10ba9fd1e81178010d9f0a18812b9257b2fcb",
-          "expected_previous_hmac": "771aee2227b603c260971bedcdf43efa4b20cfa2045ff25896b89bd1bf40c588"
+          "proposed_hmac": "ca24a279d96548b4bb72a7672a3faf764b349c13295b959bdb33d831af17ece8",
+          "expected_previous_hmac": "211c32c5e347306f8488fa548109b269dd36f24cf999159d3b01c84f866cbe1a"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "2509a5b8477fd5a16b4aba44fbc2a71c1ce5abaf2ecf6741c347e6f5aa738ecb",
-          "expected_previous_hmac": "b3a706e84265350108eb625bbe053bc7926240791c07d5f6bf6da6782f789f09"
+          "proposed_hmac": "077f23078e28b54f4ab4f96fe5ad1ffca0cca5661af5d40d99e8264db7fa3a90",
+          "expected_previous_hmac": "023f8641982929fd738dc900e0522b768bf4d5c51ef8bacdc08b493b0f195dc6"
         }
       ],
       "sources": [
@@ -3521,7 +3386,7 @@
       ]
     },
     {
-      "op_id": "op-048",
+      "op_id": "op-046",
       "item_id": "other-robot-providers-54-or-p-robokind",
       "header_row": 1,
       "kind": "update_cells",
@@ -3531,7 +3396,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "0b7296b1b94e34f438801a3070ef1dce402214b64f494e1dbbf9885e071e8e2e"
+          "value_hmac": "5dae4e9cff557c78527fc9626bb03612c0f7aafe5d8bdeb0522b26fa6daba55f"
         }
       },
       "cells": [
@@ -3539,29 +3404,29 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "7d032218f9bee829dd20b0dd146eafae51dde3c8771f762affc791e5f8091dfd",
-          "expected_previous_hmac": "815d5e2df3472991f5bb0ee89396a85703bcdaf157318e1f12e8365718fd02fe"
+          "proposed_hmac": "cd2653715fdb88c1dacefb2f21892c7225800109b3e230078f4c2289bc3035bf",
+          "expected_previous_hmac": "4f7ac4f63247efb170e67805ffb512e9e8792306aac3c947dc53bc8ca883f80c"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "656c97f1764e15b5db0e403aa14ec9075968fff1fd73693714b02894ef1a0061",
-          "expected_previous_hmac": "3a615198258e7c0d8a1f6718c9e4570b198565a34ab1f3e56f735d9192870a16"
+          "proposed_hmac": "04b0b3f2fe4009a8e91f7a435569db99d0240ef20012339fb578c7f7c77bf7d6",
+          "expected_previous_hmac": "738f85fca606139f204dc58715dc3ca7a910e9af463b74d9c1623c8ee9ff62d8"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "f2e57d15385cd95c3ba01fae9de8ec1df41b7c58a9be362f4fe025069fd50802",
-          "expected_previous_hmac": "de3757a69e0c0396841570a9e98f95abb48e7ad916901e4efbdfba08fb038640"
+          "proposed_hmac": "986d8f63adc63b3e55e365f6a6af04d408c61ef03793e04986f2e3c110545ffd",
+          "expected_previous_hmac": "bba59a91de167f015c7cb3bd315f0962d4bdc73dba5c6b7e4e1b7bedf439f707"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "21646b1692fc2c6a5093166780e2fb0cecb0e2067c1302ab1c83b028128ec963",
-          "expected_previous_hmac": "e8e8cd54a9bb4a09a7640c297a8647b5063413e90ea8476f82168dfd5cb28f0f"
+          "proposed_hmac": "c25e5545cb3df81df4d87f9263c83c2f767dea0a416792dd9a0f5cc5bbae8e1a",
+          "expected_previous_hmac": "79c88c97d59a16e8ed7c264a1275cd3120443e00713a506e1e0e79cb4a9c01b1"
         }
       ],
       "sources": [
@@ -3581,7 +3446,7 @@
       ]
     },
     {
-      "op_id": "op-049",
+      "op_id": "op-047",
       "item_id": "dataset-providers-2-dsp-egoscale",
       "header_row": 1,
       "kind": "update_cells",
@@ -3591,7 +3456,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "ffe40263a313f1f0e625f0345e3de7deb0ee100cac00b00e2d5ffcd95463df71"
+          "value_hmac": "255a975436c6cd9240fddfbc9ccf5a342d9cdc91c1f7855adfeb0c4c6df57acd"
         }
       },
       "cells": [
@@ -3600,21 +3465,21 @@
           "header": "PRICING",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e67f0a2f3d00d9e54e5e4c19fe8223bfd1223c7003bcdcfd857b20a9d61ef864"
+          "proposed_hmac": "5c3c8423e8ae2eb998fa701aa79220540d0b12ab7ed91777610d8ecd96106366"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "25e474548c4883571b4c88bec19d4b4d11c162bb17f09f0bff4232f71a92c8ed",
-          "expected_previous_hmac": "020d85d6487e8a2fa653a14c88efa682fd9e413b0afcaa8c81e5cb48420bc609"
+          "proposed_hmac": "23ebe8bb6492087010807a195327f2228d334ca9d32a6bb57c412af90022fd2c",
+          "expected_previous_hmac": "b74e86eeb29932099af1946ee05e69fd058f6746908ef3949176834a61c9f275"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "142ae1ffae1a420ee45e667fb08a3c912d0a70886a4ece8efbf806a281a6d1e7",
-          "expected_previous_hmac": "e8219ea3d265ce4ae2993aad7176a56f549a1b966bd4e9f2b9d27cd130b20465"
+          "proposed_hmac": "0d31b95d935e45c5889c9defd7a6549dc32af496a2c6f08b58076facfda62dd7",
+          "expected_previous_hmac": "2ff700386a89ce3e5a9073b689ac0fc4f03b14978bb5af037ae2645b0f54b3d1"
         }
       ],
       "sources": [
@@ -3628,7 +3493,7 @@
       ]
     },
     {
-      "op_id": "op-050",
+      "op_id": "op-048",
       "item_id": "dataset-providers-3-dsp-human-archive",
       "header_row": 1,
       "kind": "update_cells",
@@ -3638,7 +3503,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "a680b86f16b2ea5de5e0a75240b7f4c4d9ae0ce6f480faa2fb8963ff524c242b"
+          "value_hmac": "13c0339473741935d7a58ba08d5e76c408ff178dce56b3e90e31e87dbf914aa6"
         }
       },
       "cells": [
@@ -3647,21 +3512,21 @@
           "header": "SAMPLE_ACCESS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "7bab364b3160ecf388aa2ae00f7bc782d8729c2d3cadd8a2951a065e150c3ad3"
+          "proposed_hmac": "523f83b83cd2cd8e63abef5af152972b1c813d3ac1474cdb6e789baa2041f4c4"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "7ac68ded315778747c436f17a40404706c346a0bc42b0559f90acd91628bb9ed",
-          "expected_previous_hmac": "f422609d3ee0eda59ac620518206d74a5d0e2577769d1a236c0d9d5ba7da441f"
+          "proposed_hmac": "b4e543d2329c4ad68b9b5ef2abde64662e0e308697937ea54ffb5976c4a9b25b",
+          "expected_previous_hmac": "cccc73e1aa633a8e02632bcf66e3f95198d82e27a1f0dfdbb58bef6e0a4e9914"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "ad0f71fa225bafe3701555bc06fddff259113270d3b432cb810c0bf452002f28",
-          "expected_previous_hmac": "edefab54fe29b06f5fb00e5c66bbff10ebd61194b7774a7ea6ebb4489a88e2bb"
+          "proposed_hmac": "eb36fc48c196c0a31b58d0f4b0ae6358df924ebe0dcec043b8bf945de0c26503",
+          "expected_previous_hmac": "c85db2d2c2e6369ca32d117e0817668003283059802490d5304a0c70f658af2b"
         }
       ],
       "sources": [
@@ -3675,7 +3540,7 @@
       ]
     },
     {
-      "op_id": "op-051",
+      "op_id": "op-049",
       "item_id": "dataset-providers-4-dsp-humyn-labs",
       "header_row": 1,
       "kind": "update_cells",
@@ -3685,7 +3550,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "10d8fa42e9bd44fe0bf401f7b05bc66e35260c71235d008f710baf0ccdaacdc5"
+          "value_hmac": "6f763550a3d978e01779ebec6dfeffdd9d257e2ac4e4f8fbb906f0ee2edbbc59"
         }
       },
       "cells": [
@@ -3693,29 +3558,29 @@
           "column": "L",
           "header": "DELIVERY_FORMATS",
           "private": true,
-          "proposed_hmac": "ca12804668f6fc78c876b38f22d94128a495f1e8af40512aa4c45ea8cb0b6540",
-          "expected_previous_hmac": "61dbec1767a5605ca6da8d6562edc4fc895486300c3ded9960a7336b7118b0dd"
+          "proposed_hmac": "1bdb59ab15b064213c30a0254e281cbaa9d49256a2974dda55d5a6402365f446",
+          "expected_previous_hmac": "7ca842fa061b611fbc3072cc516d4c83fb939d91cdbfb26ef7ab9d4fd2450fc5"
         },
         {
           "column": "P",
           "header": "PRIVACY_TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "420dfe57bd047fad159697f819677dba65987df08edbadfe03dafa08f933a646"
+          "proposed_hmac": "041f8b7467f5db911d26e136c8dc90474f5fbb243550207413b81f8dec0b51fb"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "01ef8e201a9a7def2fa733408acce6f1cb78d8706dd1b9bec68a12367d2da5b9",
-          "expected_previous_hmac": "6e95fdd621de7563f188046ce85feedfa91d0092bb21989a68fd9719a194d07f"
+          "proposed_hmac": "c475d9f6d8f0e8f4cff6972763b23f7b295061a395bf46f04fe0a0e21e2ac451",
+          "expected_previous_hmac": "76b8cdd4be3c3d16be8c2ee7e1327ff36de26b7c7703aee933931dc2b43f8830"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "e58214a9a0c581c7436157bba671e80bed5ce07420b7e1d717c2d664048c3c18",
-          "expected_previous_hmac": "f1b2978f5a4c0131bb193a16777922f068bbc32e184aa389bd529485e8bed62f"
+          "proposed_hmac": "44f325c30b02337192ae5f97a3237239996b78b00d18a6326c393d8af1a8f353",
+          "expected_previous_hmac": "46cfe0ccaa5a8f62bc3defea25dd5bcf3b2abf5ce77537dce891e26b18d17a82"
         }
       ],
       "sources": [
@@ -3729,7 +3594,7 @@
       ]
     },
     {
-      "op_id": "op-052",
+      "op_id": "op-050",
       "item_id": "dataset-providers-5-dsp-toloka",
       "header_row": 1,
       "kind": "update_cells",
@@ -3739,7 +3604,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "84ec0e4d6f23f28e7cefe6ef1141c1662c6b689fc0cc4651f745a5e1b3949729"
+          "value_hmac": "44c4a6d22f0c729ec638e76df6fe77a826ecdf2dca6b219f5f6d438c26b18d2a"
         }
       },
       "cells": [
@@ -3748,35 +3613,35 @@
           "header": "COLLECTION_GEOGRAPHY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9eab2c6cd8df3b2c6d0fbe41e27d84797b290a9f48602a4f99f87e1d3d8d2ffc"
+          "proposed_hmac": "17e0a37e844eae3ebca8b3a5d4910c6b0129f7b9c753444da737445c4b796d23"
         },
         {
           "column": "R",
           "header": "SAMPLE_ACCESS",
           "private": true,
-          "proposed_hmac": "180a0db4b0ba1b6b6fa7a46a2de9a18360908446ea4ad373ffc5c341fded34da",
-          "expected_previous_hmac": "704ee99152cb18974894691a122940896c5b0bc9310b863de65917387d8b2b1a"
+          "proposed_hmac": "1a1b593c73029712de85f494f49afead1da8b91d933448bac207315403b464c3",
+          "expected_previous_hmac": "12fd587193110f581d1a21982144c9e8a1d420203781d920b233b77414b0639d"
         },
         {
           "column": "P",
           "header": "PRIVACY_TERMS",
           "private": true,
-          "proposed_hmac": "6d63ee0719adb29c9948db92a020e65dedc95dc817d56cdb2cbc96d92b6669a5",
-          "expected_previous_hmac": "e4459ab247c780662409ccddee51359f66af10e8ef02cfaf0ea6dad9e2dde53c"
+          "proposed_hmac": "31ab3ef0b4baebae99d4fd7673d153adbfdb411c4ea3f97d2bcbff7db9093a43",
+          "expected_previous_hmac": "f1fa7ad674b7bfdd9f83db799d61e0be2f82786233332917baf410e76e55c379"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "628a6c81cf66858767699ba210cfa226a63a5dc1b993861ee053c0fff84909d8",
-          "expected_previous_hmac": "3d406a23d3fa3badf0eb55f9ae9f1cc3ed02bf70a15089beaf939341fd4f551a"
+          "proposed_hmac": "7476e9b4047dc29801821d99efc34e032e780abf1fc52d0a238eafc9b12fa95f",
+          "expected_previous_hmac": "ccdd2f503d16045508bcd8dbc3fe48e21aafb6437f1dd3f245233ceccd091023"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "bf6e6066717e3e6bda7695f9a714a3895af9a6bf072a7707b968418cb7be0677",
-          "expected_previous_hmac": "4d36f24808d300887cd7c5e07314741d2153f57d739cd925a7c40255d098ee4a"
+          "proposed_hmac": "1df99e5616349ad675a288f25b312a4b64414f9c5f29c711fc3d5caef75b46f8",
+          "expected_previous_hmac": "79531a40d1717b8f3064190e387e4cd6d695cf4236f6c0b94493578f0fbcf98d"
         }
       ],
       "sources": [
@@ -3797,7 +3662,7 @@
       ]
     },
     {
-      "op_id": "op-053",
+      "op_id": "op-051",
       "item_id": "dataset-providers-6-dsp-build-ai",
       "header_row": 1,
       "kind": "update_cells",
@@ -3807,7 +3672,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "102bc623afbf0a5326e3bb8989f82c448094aaa1310c94313f31f0574afe7c45"
+          "value_hmac": "9040fdd2e4cb8075f35738f25cb1be2a20206a547cb5b0f03382b4af09d59444"
         }
       },
       "cells": [
@@ -3816,28 +3681,28 @@
           "header": "COLLECTION_GEOGRAPHY",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8fbe8730243c3677d922cf00c87219d076b2843dfe53d49c5a9a9faf1d852bcc"
+          "proposed_hmac": "14639f31adab579e1cb75ee02f06debd8eb442c43f4bd5fee2a15539072dbd80"
         },
         {
           "column": "M",
           "header": "ACCESS_TERMS",
           "private": true,
-          "proposed_hmac": "48e120a7c29250c7ca67383cd6b5dacd8b06a92ed282ce28016dc46d8cf44bbb",
-          "expected_previous_hmac": "192cada0eb59281d28e1d19b273ff566fad1f691a2858ec9dbc84eb759ae3ef8"
+          "proposed_hmac": "91ad46eb1c9ac229234ca7b015983e930e7d11a8fd24e93ed707d05b57297527",
+          "expected_previous_hmac": "00567a078dc0a6862ec19fe2976dc0e1f3ba5e038fabbd2b1438e07230c38251"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "80696a4f6d4a79ea255f12cb8f0cff925edcf83be3d0142d34e1b877e283a54c",
-          "expected_previous_hmac": "48137581fd69baf235c7ae69e9491f215f5583a39ceb1154e25ecbddda68fa40"
+          "proposed_hmac": "98335b3f2d0b35c4616ba038f12fbccbb869414060bad4353fbd514bd8c06df7",
+          "expected_previous_hmac": "697c07d794f05dd6c988db706835c35543dce9f3a2aa345a034f351339bab30c"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "611ceb44404399b552113b169bd4667a44ca352e2ffa009e274438095fbb9982",
-          "expected_previous_hmac": "09919ccf7770d533a33bfdcfaea0010dbeee63613b0e73c2a7d6d1a9abc70c34"
+          "proposed_hmac": "1ae428a17af1e7fa22350750caf45dc9c05cc595af30c61b2a835cb06b51b32d",
+          "expected_previous_hmac": "bca4ef15b8ff2e2dd817f637c995a2711b09217f769298ecc3ecc20f5fed2eab"
         }
       ],
       "sources": [
@@ -3851,7 +3716,7 @@
       ]
     },
     {
-      "op_id": "op-054",
+      "op_id": "op-052",
       "item_id": "dataset-providers-7-dsp-mecka",
       "header_row": 1,
       "kind": "update_cells",
@@ -3861,7 +3726,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "dbf89a74099a216d741b2d924dbb5dd5a8f103d0b22d19c07b8f631e200e6fe1"
+          "value_hmac": "f3c743db8f4752342401792635de4a246b3b71c76af5276708b7a221618822d6"
         }
       },
       "cells": [
@@ -3870,21 +3735,21 @@
           "header": "SAMPLE_ACCESS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "da04b954abb7665b5f36d2d6bbb5471045a0a9ef7a4d0feb5b1ccafd579bf347"
+          "proposed_hmac": "bb01c55660cec8143690b6d9e228a02fd9f0a9faacebcb4d8a14cea8273edeba"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "f997746a5d3d04d1085762edd00c5d5adf498496508a5dcbc195e38282137ee1",
-          "expected_previous_hmac": "2ef7cdcda2b2021175dc2cefb0471d191c7c704f1e6b731987daaae4b4a7087a"
+          "proposed_hmac": "fa779433e7f66eb9dfa107e206a0be2c6fde88317ea9a78788c58f47a8828e09",
+          "expected_previous_hmac": "689d7ecc9594cba5ac56abf0bb9feecdc2ea06f31c1c7413431b1c2daf1a4f5e"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "c4531a0ff486e52aa873f0a692b5e03484fc0f8541dd5ac0515afb5728b43c4a",
-          "expected_previous_hmac": "d2cc3552988541e6ba18a3eaf9ddb0c757e734e80f7a8a5228b4c0cb18ca80e7"
+          "proposed_hmac": "01beb08689db411529d32729007f0d95b5d80c3a9202c02e21391eba893a2e62",
+          "expected_previous_hmac": "fd5fc40b9c21fa2c45a1d5015275f22ce209890610533459708ee43a666e6b79"
         }
       ],
       "sources": [
@@ -3898,7 +3763,7 @@
       ]
     },
     {
-      "op_id": "op-055",
+      "op_id": "op-053",
       "item_id": "dataset-providers-8-dsp-dexset",
       "header_row": 1,
       "kind": "update_cells",
@@ -3908,7 +3773,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER_ID",
-          "value_hmac": "336603a8b8ce433c12eb0560f58c655d47c9d4d79ccb7b7de977ef43fec74f79"
+          "value_hmac": "ce8d87e4d6987eedc270888c9f42563889aa495c94f9ef527b864a77f4fb4c30"
         }
       },
       "cells": [
@@ -3917,35 +3782,35 @@
           "header": "EXCLUSIVITY_TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0c6d833bff3714d7bb32d86b514bdc2fb8e50fd457b47f14c1abcb7109483796"
+          "proposed_hmac": "dccbe46320dbe4372180c732d5f64e3312c7a349c78262aecbf3b7accab6404b"
         },
         {
           "column": "N",
           "header": "LICENSE_TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0f4f6d56c228016c42f025b2f7401ccebda531fd0b9c05cb8b97697d89af7223"
+          "proposed_hmac": "b91176422754e0f8459d72474b1317f5bb3a94cd63f0a0487f8ab6014aa3bf00"
         },
         {
           "column": "P",
           "header": "PRIVACY_TERMS",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "61c0295c022c5b1feb305aa00d52925e22a0047df1ecd69679633aca7e5bdc46"
+          "proposed_hmac": "5a9d8550d73b317215e20eb960b68320ede0843ccaf1665cb55bec8dd5839874"
         },
         {
           "column": "V",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "64a85d77caf2da767795407b15b5eaa65a5b65517c61c3cfa5593a37e77996a3",
-          "expected_previous_hmac": "6c2dd090f082aeca521d50f8894da85c7a23ecdc0fa0a01f24c903c37835b4cb"
+          "proposed_hmac": "adb6412815481f8a5d288453a9b814d344fb286695c963449863cc6458726c86",
+          "expected_previous_hmac": "dc3f517a05c0c92f030b602bea8a9faefbcd90a512b533f61780fea444014a51"
         },
         {
           "column": "U",
           "header": "REVIEWED_AT",
           "private": true,
-          "proposed_hmac": "bf1f1c9b88aa38919f15dc9a91aed76ffe0f09bbfb199d2450b6e51fe0a66d7b",
-          "expected_previous_hmac": "9567f03be6a89928670f35f52e0494e31304b36bf008207bfe466c5f548b751e"
+          "proposed_hmac": "64efaee0cf7e2e60a1e9f808e7fa9c1227cffe0268de65b691595998f0022145",
+          "expected_previous_hmac": "4932d516d129c29854d31ae02df9841ef447911128ba0d0fc09d0d93b6856a04"
         }
       ],
       "sources": [
@@ -3959,7 +3824,7 @@
       ]
     },
     {
-      "op_id": "op-056",
+      "op_id": "op-054",
       "item_id": "other-robot-providers-38-or-p-glroad",
       "header_row": 1,
       "kind": "update_cells",
@@ -3969,7 +3834,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "ff6ec14808b9e51fa4209bcd3464d0b225e7f7292f4c28184930e9a8e2669ef4"
+          "value_hmac": "2ccc32bd3aa2b6b68905a10c0a8bc80e8fa3bc89a476ddfe411fd7d7a23858fb"
         }
       },
       "cells": [
@@ -3977,36 +3842,36 @@
           "column": "K",
           "header": "PROJECT EVIDENCE",
           "private": true,
-          "proposed_hmac": "40fcc549ccddf5f7fc0b38e63c76996474dd57c6f13278bf01e63a38c906b5bc",
-          "expected_previous_hmac": "bd316aabc42b1d7add2104450731fb3faf130a5969ed261e77fe72af64216036"
+          "proposed_hmac": "ba01e04ae05f66eae3210539e5d45d2184d583af02f183c1e5534f75424eb818",
+          "expected_previous_hmac": "7aa9749d29e28a28767f64915b8520ec556afd7729884de8c743d9222750934d"
         },
         {
           "column": "G",
           "header": "SERVICE TERRITORIES",
           "private": true,
-          "proposed_hmac": "568b9d4dc86002245a04c21d6e2fd68fc285d04ffcd45950341d9f6a88de5e11",
-          "expected_previous_hmac": "44c4986877656fb5facaffeb9ed0164f96485937c06efe3729bd9a39c9e174ab"
+          "proposed_hmac": "24b838dcb8a9a89a0cf205a013fa57ae58c1427767b077170f11b81a81009cbb",
+          "expected_previous_hmac": "7776b61bee90c11272de43f585db3df1417ffe14e8d257c44d0a40c400c0dc52"
         },
         {
           "column": "H",
           "header": "TERRITORY BASIS",
           "private": true,
-          "proposed_hmac": "6326f849e7d4dce729e31904e6fdfb180084e6452fd0f8b1449b22204c3a3d8a",
-          "expected_previous_hmac": "eeb545ad1b01c0ecf24d9cdced3d13df0cfd0b14964978e12b0adc37f94fa2d5"
+          "proposed_hmac": "d3be638ce3f55279dfbbfb4ba585c1bdf33a1cfd27b01f4bdf0339aafc9cc8ac",
+          "expected_previous_hmac": "27770ec756d0a4f2eff2d91859c283722995da02a63cb2bed7580dcae3a2e7c0"
         },
         {
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "cc3c35148ce9bf5da4909d908c7ffe60e8b48129a03bd43dd2bff963f6c52b71",
-          "expected_previous_hmac": "2752aef5c38b4bb6a5c3e2e55dc7b3fe9fb7fb3358424fa3f2fdb83ddf39f77b"
+          "proposed_hmac": "5d05180d5d9eda810b1631e10ab5f60a547b6a49756ea17ce870a485769ef640",
+          "expected_previous_hmac": "9f56e0759e8933a2d20908c84e195dfe9d15e93a29005efe13bf0f0294bc1f3b"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "74404c4b1936ea05a8bfa5bc291a4e4a3ff39045e793d85caac4bb75ebbdacca",
-          "expected_previous_hmac": "50b91e3caef97800ce2fd42a13088f4f89ce40f581564b14ddef670db8355f5c"
+          "proposed_hmac": "11209d9597ddb8a81941958d47094723e761a3d6189202f25b065c9fc59c95ad",
+          "expected_previous_hmac": "7e8f1c634e933611f96c2c465348f62a95d21a66425b94bfc3e9d83d603eec15"
         }
       ],
       "sources": [
@@ -4019,7 +3884,7 @@
       ]
     },
     {
-      "op_id": "op-057",
+      "op_id": "op-055",
       "item_id": "other-robot-providers-43-or-p-vbot",
       "header_row": 1,
       "kind": "update_cells",
@@ -4029,7 +3894,7 @@
         "key": {
           "column": "A",
           "header": "PROVIDER ID",
-          "value_hmac": "fe38ed643cc3aa2b940fa735b763dfdce57fcffa5e83e2bcf0946649282df954"
+          "value_hmac": "5075590842acf415ded8cdd479640ebbb53504e3bae89da9f17d089781ae8f9c"
         }
       },
       "cells": [
@@ -4037,15 +3902,15 @@
           "column": "M",
           "header": "LIMITATIONS",
           "private": true,
-          "proposed_hmac": "51c4bd89927051925445d0df18d4b996c67a50f5a5860cc8a704d3060e282f17",
-          "expected_previous_hmac": "0781cbc9c8f2b8a91cd3d9fb9ec558dd4a98c6c2bbadbc98482a8638fd1cdf03"
+          "proposed_hmac": "b9b427dae69a54d0f8cf1c7ffce54a85d3f27a5ccc3b30f79c17138ad0d56fe1",
+          "expected_previous_hmac": "ea6bf0b53a00f7233938a4f695abd0b734dd1ac840a2d622f02c6a941b7898f0"
         },
         {
           "column": "L",
           "header": "SOURCES",
           "private": true,
-          "proposed_hmac": "6bc9bdc655d850ccb638edf3586a5a385054c564a1115929d0c7072e2001157a",
-          "expected_previous_hmac": "c7233ba10a290363b0aed7a97fe7185ff157a0737126b4164f91cf87de473d30"
+          "proposed_hmac": "6610f5eda19bde7f3aea2f0ad981fdee4a745a234ab791d0fbb051f498ef1122",
+          "expected_previous_hmac": "41252c0872d4e83a49121313303d2900f9286ff6eefa07dfac2405336c8fc48a"
         }
       ],
       "sources": [
@@ -4058,7 +3923,7 @@
       ]
     },
     {
-      "op_id": "op-058",
+      "op_id": "op-056",
       "item_id": "new-reports-world-robotics-2026-service-robots",
       "header_row": 1,
       "kind": "append_row",
@@ -4068,7 +3933,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "159fe6dbd57e0a6005925669c141eb7dd295d355a4c01a1b47035d6e2e27e2d3"
+          "value_hmac": "7232ebaa7eef3c85872bbe97a954736525df6aacaaefb808f5f20b29fde813aa"
         }
       },
       "cells": [
@@ -4077,140 +3942,140 @@
           "header": "Report name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1a05e720d6af3b6d2e8f1a3073c8abdfd0fd14433e7f56fa673eaa9bb9baaa39"
+          "proposed_hmac": "f80b2ad0233dc919789c9c37963b7327c7b83c013b7def890c5199ef173d1ebc"
         },
         {
           "column": "B",
           "header": "Publishing entity",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cbed63657ecc946365c2c344ec277eefa648d9b461d9489f96b836112ef986d1"
+          "proposed_hmac": "e7653363bcde7c48ec2ea1348d38eb7e110b0b3641b95752875fbcab59ff1a3c"
         },
         {
           "column": "C",
           "header": "Year of publication (month)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e3ffb804b67d87549b775710263fa0137f0ec2fe13754ceb9322f3a83be89fe5"
+          "proposed_hmac": "55a8598da05f5a9a9cadbe7f727ddcbaffb2bd9bb2493e3e7eb89ba94946a906"
         },
         {
           "column": "D",
           "header": "Scope & methodology",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ab4b73f98173d4f8141511fa630fd9bc989671714c1a5bbaa957f19dac3b4275"
+          "proposed_hmac": "a9114a4d10dc568fc025218c020a9a43c3df265ad3cb278c385cdbc7208a6651"
         },
         {
           "column": "E",
           "header": "Humanoid unit sales / shipments forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e77a57db6d419930f5453406e80eb1971f7fac8872c811539d0ecc55824bb2a1"
+          "proposed_hmac": "e4ea04dfa276ac964b5b9e7844fba7b3f19f4ae08db96bed7f4671c65cf558e9"
         },
         {
           "column": "F",
           "header": "Installed base / units in operation",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "25aa3d7e3d1eda615d73443772f36bdb60d058effe8fcfdf42dd822301f7a4bb"
+          "proposed_hmac": "1cbac95f18f17cbcb5fbf3c49ccee389f7d884dc2bc64e213efe0ff5471a1db6"
         },
         {
           "column": "G",
           "header": "Market size / revenue forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c36f91c2d6889cad60d523563ad61888f430de30a30bf321d419a3710ed784a4"
+          "proposed_hmac": "add7101cde0bdd56b1d4e46b4b5d90b341232a3a0b335dff97f7c6f05140c209"
         },
         {
           "column": "H",
           "header": "Scenarios (base / bull / bear)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "86be57a0a9337ab9800370b123bf55f03c42e77252cae48eee680d537d4339f2"
+          "proposed_hmac": "f5abbe7987051e00af7d5d8789cfdfa6aeb8c0c6ecefddd80a920830874121ef"
         },
         {
           "column": "I",
           "header": "Unit cost / BOM & price trajectory",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1d6cc705c0137bdbaf59ab911ab2fb7bc7cfcc650332f82c8d588a32830feb04"
+          "proposed_hmac": "e0e48075a7efe437bb371a1c904c456faaf2d5b41335eae1216ddba487e501b3"
         },
         {
           "column": "J",
           "header": "Labor impact (jobs, tasks, labor shortage)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "10bbf737eff5c9282d423d722870e6163420f95ac5c766ae28da7329c3fc68d3"
+          "proposed_hmac": "1da6f9b918cd10dd726ce3424abc10ac1aaf8c4da35031da79c238ad20bd37a2"
         },
         {
           "column": "K",
           "header": "Investment / funding",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a88e60ef9edb9cf10c8f3cc73c30cc7fc3f5607b4f4063fbc2ed77a38355c949"
+          "proposed_hmac": "983cc8482ad2f3a9387a82805f5b6b4d96d9eb0f56bbf2bb0c592d747f37d74c"
         },
         {
           "column": "L",
           "header": "Key adoption sectors & timeline",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cd8a10f8a0f4294660626a1d06e38e8c1c6935e3cb3bd407b69a87a3b7ae3a2a"
+          "proposed_hmac": "94f4baf7f51504fcab15f6c94fe9e2f03e1a3446675f1662d48881bb922eef87"
         },
         {
           "column": "M",
           "header": "China vs US / regional view",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "91a8172b2eb2b272ac1d5cc19403c0a7ac81fff571c1a8b30bb22ff121889b78"
+          "proposed_hmac": "158157d4cb340fa99836e3a5e02571bf6d5b4d08ae8bb5fcf9c188cb01eb948f"
         },
         {
           "column": "N",
           "header": "Key bottlenecks / risks",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "54b1e289d8d02a083134f1cfccb20fc310d3eec801e4cd42a6abc15b390c3e4d"
+          "proposed_hmac": "311ecda5e387643123f596258a91d405ee23b661ce4925939954f962ba058943"
         },
         {
           "column": "O",
           "header": "Key companies highlighted",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "4437699c2d74a79408ba633c62321a990c7784976b1c6ada14f13e3f72807e37"
+          "proposed_hmac": "b3be34638d87772fddc965aecc86dd02c1bcd1ac380af5810a096597513c4882"
         },
         {
           "column": "P",
           "header": "Headline conclusion",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "191f153e28aca4df1e661a1b10c183d79a0c9c52ec70ec269e621294fe60b4b0"
+          "proposed_hmac": "c0aa80db270658edb8e140e532e61c1dbb38aa424fd7d5393d77d0fc6dbcc617"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "088559a0716a9ddbca2408def1d58c5a7dbd5dec61789d71c85187e294ac78e4"
+          "proposed_hmac": "eba8ecd432614a78dc32a15bc656f9012eb18313a9f1af844aad57135e970ba4"
         },
         {
           "column": "R",
           "header": "Source link",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8e932fc7d729b7aa6c82dbf623ba89fe9f7bf307b1efdca0df44108e2d8b9d04"
+          "proposed_hmac": "5f959a3eee3ee24229d32664844897dc2df6efb3c45eec205cb957ff456d3e4f"
         },
         {
           "column": "S",
           "header": "Report ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6ecc9caa646521db68f41521826583e0943c2c15c0081e22b531112fd5b22d3a"
+          "proposed_hmac": "622d465f617cf1f4697096999b75b3f813bc5163465432f4270254e45fcc206c"
         },
         {
           "column": "T",
           "header": "Review status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "00325feb6bb6441bea3c8d6b01510de6edb7ca933d30018f153e96749b88cece"
+          "proposed_hmac": "c292e609d51e90d2097385e158ed61782bf572b7b17ee9bbf66b4ddbab02eed5"
         }
       ],
       "sources": [
@@ -4223,7 +4088,7 @@
       ]
     },
     {
-      "op_id": "op-059",
+      "op_id": "op-057",
       "item_id": "new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
       "header_row": 1,
       "kind": "append_row",
@@ -4233,7 +4098,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "03d07a979436a45b474379b8cf0d6ea91bd00f1cfe99cc9b8e9a5a3e5a38416a"
+          "value_hmac": "a6d343e3094d9fa1db562b738b639a344f47bfaebdc15b6913443e98dc2a3fdd"
         }
       },
       "cells": [
@@ -4242,140 +4107,140 @@
           "header": "Report name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "f52ecb0202eb62943ae8777aab15716a5852a4b573a7651d0b7bb2b9a9f34b3e"
+          "proposed_hmac": "4820d633e13b670918e972a0f57318a1f8899fd0131a5112e98acabe02afa049"
         },
         {
           "column": "B",
           "header": "Publishing entity",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8e7ba38948fd079084da73a974bfd9e56077b7151926bc7224c304fd0d52f78c"
+          "proposed_hmac": "53af92378ff9f56ccb20a8cb063b90f9223768fc77ce7494af12a83db8fca592"
         },
         {
           "column": "C",
           "header": "Year of publication (month)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3fc3fca086aa565445b57e2afd2315553233746cdd72775affe634e0c58bf586"
+          "proposed_hmac": "f7a7828d4054c80618f70501c6704b93039e3559a55debf1987999d5903bf794"
         },
         {
           "column": "D",
           "header": "Scope & methodology",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cbbf6089775922f3eedd72996cceb00aba5d803aba5e6f5585b860205c603f5b"
+          "proposed_hmac": "875981e3b3171f28679fca8f5dd5e0d9dd93e8ea0fe982f6ec7c7c2b2831c37a"
         },
         {
           "column": "E",
           "header": "Humanoid unit sales / shipments forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "acb456465283a30d9cb4595b741c06a3f465e4c5b9daecc608b67d8aa829f1e3"
+          "proposed_hmac": "7a5a4534a08d7fe61964bbe1f5daa0199b01b1d2aa37d5606bfaa9d8c0cacef4"
         },
         {
           "column": "F",
           "header": "Installed base / units in operation",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "bb48b15964f7f88cf3868083ca3eb5e1c3ff49774c13e618aa4225f7d0eb8f13"
+          "proposed_hmac": "e9cffcb7d7c65f695e70a5b59b71c7c6c1f3663a273848d7c87bb81133118327"
         },
         {
           "column": "G",
           "header": "Market size / revenue forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "bf17672219f9f235cc8adacc64bd830b09953b619bbc96db2fda5413849511c1"
+          "proposed_hmac": "846993fff887d1b9108d622c049d6070d3c48a8d35bf5e587c890e3c6013cc0b"
         },
         {
           "column": "H",
           "header": "Scenarios (base / bull / bear)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "089f5bed179cf408ee6988b10086baa0667715427b6f22ddc15215fde61abdfb"
+          "proposed_hmac": "74acd61a214bbb02d5e0409a292b2c6278c97058883aca3a3c8da7a9317da2de"
         },
         {
           "column": "I",
           "header": "Unit cost / BOM & price trajectory",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "9369492458724693cc6f6553c93a0d6a433a4231964b3a9aea2e6f5f405b96ea"
+          "proposed_hmac": "e88f331db06aee418d04bdfb0a1fa3eca74afd4644b45057269adc1cb9fa7605"
         },
         {
           "column": "J",
           "header": "Labor impact (jobs, tasks, labor shortage)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8ceee0478b6f51b05331e87e2617dc37451658ae6079346104594067355d6413"
+          "proposed_hmac": "8d78fa8d985bbf347c4b55f909af584852b28a3176372e2e585e323e5e98384a"
         },
         {
           "column": "K",
           "header": "Investment / funding",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "549f2d6aa046647658a1dc8029ad469497d1db740ac7ed420ada3b607ac24e75"
+          "proposed_hmac": "df002e20fe8ae2287fce0b2faf8501eaa89335ba60fac86c4ba816d769d11782"
         },
         {
           "column": "L",
           "header": "Key adoption sectors & timeline",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "51a3ec72cc9587bb8d97df17db1abb35fd8d6fea2e10505da3cbaefdbf726bdf"
+          "proposed_hmac": "524478b7323c29a6824abe7560e9867ce0cb4340122a0048ad21071038c9bcf9"
         },
         {
           "column": "M",
           "header": "China vs US / regional view",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1e32c25718e5265520666e319b99012c07e991c1c7f8cbc92d27d4e901b77c08"
+          "proposed_hmac": "2b63f5b0273dc333fa55ca123621e419793f19cc70d880f5e4c417215be49321"
         },
         {
           "column": "N",
           "header": "Key bottlenecks / risks",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "79700416829e7b3fb57923b1bd730d2ae108a0996ae8605844c48705fb94744c"
+          "proposed_hmac": "f45de20f5cd92217cef7ebede5d1bb686efaada408eef4377e50c0a4875639f7"
         },
         {
           "column": "O",
           "header": "Key companies highlighted",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3dc6ddcce5d7abed73cc6504ed531f5c9b34c62f053a4a48f65363204469509d"
+          "proposed_hmac": "914f449368089e00ed5e9d81078ddbe25fcf42315bdb075c69347cf4835dc446"
         },
         {
           "column": "P",
           "header": "Headline conclusion",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8146e5a58b7da2b08866ac8bdb6f6507e5f3fccb48e74fb088907a19ff868286"
+          "proposed_hmac": "846a878d8b586cb112adabdeaf0d2904cfc2488206ec128d208e251035045c0e"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "242383ec05439451420daf3d00bfaf450926c038450f2ea1022d8fc951de9ae4"
+          "proposed_hmac": "48525110feda8d2f199b68f922dd9e1ae7c79b19ebeb7a29bbabe63f4bb70644"
         },
         {
           "column": "R",
           "header": "Source link",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3166999d628ac0650973826a87d7989a32211f9fa920afef69e5dae82c1c5a84"
+          "proposed_hmac": "748c1890289c80f77805784e734152bf2bba1b41ffae458ff4fb3dafdefea8ee"
         },
         {
           "column": "S",
           "header": "Report ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1d239602fb8cdc6a424dc6e4a664fdb1ae2fc18b7b14457d5b4260f86e6eb274"
+          "proposed_hmac": "cb3791c0f1e57c49a31ce29295da6f1074a7a32f6718476433ab7bf37c4d37aa"
         },
         {
           "column": "T",
           "header": "Review status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "3b130c8ac651890583675d2369aff87ce93290c9923e6418416d6165ecc2feac"
+          "proposed_hmac": "05ffd945f1c21e24619527e986aa4a6263aa3babb3787d35f48b9c6cb46b5f56"
         }
       ],
       "sources": [
@@ -4388,7 +4253,7 @@
       ]
     },
     {
-      "op_id": "op-060",
+      "op_id": "op-058",
       "item_id": "new-reports-humanoids-a-5-trillion-market",
       "header_row": 1,
       "kind": "append_row",
@@ -4398,7 +4263,7 @@
         "key": {
           "column": "A",
           "header": "Report name",
-          "value_hmac": "cdd2495955a705036e4482e6d09e70797a1fd9242163a4b5605a80b6a35cb8ef"
+          "value_hmac": "0ccbde30948661a3c8d90c0ca5c25b77abc0779d8e4ab486907c3e45edf9ace0"
         }
       },
       "cells": [
@@ -4407,140 +4272,140 @@
           "header": "Report name",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "06c86296aa48edfdf91464c50b18eee1b819e431f92fbd8d6d1890c9b07b55e0"
+          "proposed_hmac": "dc5a413a233a14f967060b59ffc0dee4d6ceb824dd0168d982ef60d8c28f61f2"
         },
         {
           "column": "B",
           "header": "Publishing entity",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "1bca6b06bfa267a222b955d71ce02415fd9effddb6f1abd28d999eacfeaf8938"
+          "proposed_hmac": "9079a9f427be96037955e32d66ae8886679932a3e3829e19ccf7a034a87c229a"
         },
         {
           "column": "C",
           "header": "Year of publication (month)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8858eb50aa81135e9dfd39a6ac9cdc84619fd7aba9c545bb439a54e4fc2f9267"
+          "proposed_hmac": "2315ab7a8df0b8b03094cc76feb1a10921a7b59d3c6fdbcafa0c464d1aba05db"
         },
         {
           "column": "D",
           "header": "Scope & methodology",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "6e5524ddf120a428f800b3bb4f2afd25be7e202b37a8251a088eaa27dd4c1d60"
+          "proposed_hmac": "05ee6266ad9aa0dc44a0949e13ff566f69a973758962556cc333cd4fb5bd47d8"
         },
         {
           "column": "E",
           "header": "Humanoid unit sales / shipments forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0ced3d75c287736d71c03383a60887ab67665e3f98d8badb8cb277fed5165ec3"
+          "proposed_hmac": "03294be290d71e71663938234a8e7562cd9dd51f715190ffa68623616b9495ac"
         },
         {
           "column": "F",
           "header": "Installed base / units in operation",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "ca83b120329f2842b462dfc48d62cb1c416f3abcefb992e12ee54a826dbf158e"
+          "proposed_hmac": "76d19b3e41ad0a6645659ca1253d131ceb5d998e25626b1ca3927a852a4cfa96"
         },
         {
           "column": "G",
           "header": "Market size / revenue forecast",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8c2ab19419f9c4a99029eecfe454e094e0b8b318b38768980fb979f63db52340"
+          "proposed_hmac": "587a99cb1ab8f54f7a5cd958a023da9cfd917d2f98fee6b7b8bf0f31aae2efea"
         },
         {
           "column": "H",
           "header": "Scenarios (base / bull / bear)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "70ac616d237cc0ecca5459e685eca77835eefb145e097bab350ccf274a2208bb"
+          "proposed_hmac": "4d7a3d3612b09548d11efdbf14415e95df93395ae5a77157437c6944ff1cfe43"
         },
         {
           "column": "I",
           "header": "Unit cost / BOM & price trajectory",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "5855c9dd3935c561892ef8200dc88972f7b3fb82864676193ee4839022ef781f"
+          "proposed_hmac": "f4516f9c9b030b91cd57af606751a6a0bdd4d4cb5799246dbddb287f2355b14c"
         },
         {
           "column": "J",
           "header": "Labor impact (jobs, tasks, labor shortage)",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "8a1aaab788872723cbf4a67a15df4d56e533006eaa68768afd72d388e0db949c"
+          "proposed_hmac": "0a20536b74b130a6a0cef89a442fcc1c82d718491d5aeea03e4487975a5678f8"
         },
         {
           "column": "K",
           "header": "Investment / funding",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "cb74ee2c8100a20c7cca4472fdcf1bc42475f8c85bc2be11de6cce8c0598fd70"
+          "proposed_hmac": "311cd250b694f270bbc7ad6229fba0bdf438b73204f52b3bdd756187fde43fa5"
         },
         {
           "column": "L",
           "header": "Key adoption sectors & timeline",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "a050d7c26d6f3cc6e0df7221601b45a417a3bd4b9b4ba7876a36fa47f5d67a17"
+          "proposed_hmac": "b91cf044581ab2a05e75f9631296c7abbbf713ae021c8be0c33650c9ee8e6d7c"
         },
         {
           "column": "M",
           "header": "China vs US / regional view",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2a4d7617298a9510d9bcdf8066cec6886a12795b619e20ee7ed97fd02e153749"
+          "proposed_hmac": "a772babf390b5463a1d65dc62aab268a4e65bbb17f9794609d5c4f97ca128e9d"
         },
         {
           "column": "N",
           "header": "Key bottlenecks / risks",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2d5269a033d207bb9b7c7f0f1fcfd2021a2db3ff0168b14c1ceb351135769202"
+          "proposed_hmac": "20b970c6727381ba84dd3f5b36d67552ceebe0201e1fd4b1c4820f4f22bcda35"
         },
         {
           "column": "O",
           "header": "Key companies highlighted",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "c7e2ea858e3a8fa3fe92b84a32966fa7a4c737b1139224b1cbb02283ca2c2295"
+          "proposed_hmac": "037a6f9c9dd7a2ca712637eb8ff51daa5c46fcebbac74c9ae2773af13ca80b28"
         },
         {
           "column": "P",
           "header": "Headline conclusion",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "fc1713ded65eb65ca84705dd56d6d4d831ddefc98a86893e3c328fccbb9f127c"
+          "proposed_hmac": "c1e6258161677507608a78b4a8f59ba64c20d8e015bc139941ecaf93b2e43f05"
         },
         {
           "column": "Q",
           "header": "Other key figures",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "2a09ca5edd38bb0519e5b5b5f40c3afd1567df4b0e70720ca5bfdf6efd92365a"
+          "proposed_hmac": "8605493bc016a7fdaa50b7daa61e8f86e942665a589e310798bef8f78d965fde"
         },
         {
           "column": "R",
           "header": "Source link",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "823bb5b094749f3f99d89aaa6fd602de8517c6f1acb2222c83b382a9d9825bb0"
+          "proposed_hmac": "d5562effce47a607c50f9b12748e903de480aa06334927731f62fe707875386e"
         },
         {
           "column": "S",
           "header": "Report ID",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "0a12c820c98a0c87d79dc97771f5c35a1b56cadfd5c7e35865de499312b9170b"
+          "proposed_hmac": "cdd3d9755e90df60bda81fdf0e0e3c19a68936f6150c8c714d7c5f9bdc22552d"
         },
         {
           "column": "T",
           "header": "Review status",
           "expected_previous": "",
           "private": true,
-          "proposed_hmac": "e4efc85718a5bc3519592d8f4dda2a32eeda4192c87abbca25e3bd94c8b1c90f"
+          "proposed_hmac": "ede8da91926250562d734defdd0bfe84cd6ac2d5d1459a148cc1715a2a9ed82b"
         }
       ],
       "sources": [

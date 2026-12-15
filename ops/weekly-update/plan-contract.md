@@ -48,7 +48,7 @@ The plan is immutable once written to the workbook. `node tools/workbook-plan.mj
 
 Private values:
 
-- Values travel in clear only in the free tabs (`access: 'free'` in `server/src/datasets.js`), and never in internal columns: Datasets `RELATED_BENCHMARK_URL`, `CLASSIFICATION_NOTE` and `ATTACHMENT_REF`.
+- Values travel in clear only in the free tabs (`access: 'free'` in `server/src/datasets.js`), and never in internal columns: Datasets `RELATED_BENCHMARK_URL`, `CLASSIFICATION_NOTE` and `ATTACHMENT_REF`, and the thesis columns of Investment (`INVESTMENT_THESES` and every `THESIS_*`).
 - Every other tab travels as HMACs only, even where a field is public on the site. That covers Deployments, Components, Clean Entities, Evidence Relations, Product - Container Handling, Data Space, Reports and any new tab. The plan carries `proposed_hmac`, `expected_previous_hmac` and `value_hmac` (for `record.key` and `record.unique` alike) with `private: true`.
 - The public plan never carries Google Docs, Sheets or Drive links or IDs, email addresses, or paid record identifiers.
 

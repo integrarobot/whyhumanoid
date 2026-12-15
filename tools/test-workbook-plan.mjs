@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
+import { isPrivateCell, preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
 
 const exportBefore = () => ({
   Software: [['SOFTWARE', 'URL', 'DESCRIPTION', '', 'WORLD MODEL', 'URL'], ['Fx Existing', 'https://example.com/existing', 'An existing entry'], ['', '', '', '', 'Fx World', 'https://example.com/world']],
@@ -255,4 +255,9 @@ test('the CLI runs from a path with spaces and a question mark, and fails on a m
   assert.notEqual(noPrevious.status, 0);
   assert.match(noPrevious.stderr, /--previous/);
   assert.equal(execFileSync(process.execPath, [cli, 'hash', 'plan.json'], { cwd: dir, encoding: 'utf8' }).trim().length, 64);
+});
+
+test('the thesis columns of Investment travel as HMACs, its other columns in clear', () => {
+  for (const h of ['THESIS_COUNT', 'INVESTMENT_THESES', 'THESIS_PUBLISHERS', 'THESIS_DATES', 'THESIS_SOURCES', 'THESIS_RECORDS', 'THESIS_VERIFIED_AT', 'THESIS_COVERAGE']) assert.equal(isPrivateCell('Investment', h), true, h);
+  assert.equal(isPrivateCell('Investment', 'NAME'), false);
 });
