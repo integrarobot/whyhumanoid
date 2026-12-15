@@ -4563,6 +4563,20 @@
       },
       "next": "Wait for the enrichment D1 import to finish. Then Codex: prepare the slots, run preflight on a fresh export, write, read back and leave the receipt. Then Claude runs the independent readback and publishes with one bounded import.",
       "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215"
+    },
+    {
+      "plan_id": "WP-20261215-humanoids-trust-04",
+      "plan": "ops/weekly-update/plans/WP-20261215-humanoids-trust-04.json",
+      "editions": [
+        "source:undated:humanoids-45-nadia",
+        "source:undated:humanoids-174-xialan-r03"
+      ],
+      "status": "awaiting_write",
+      "operations": 2,
+      "cells": 2,
+      "private_cells": 0,
+      "public_plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
     }
   ]
 }
