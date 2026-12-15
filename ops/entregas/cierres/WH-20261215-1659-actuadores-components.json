@@ -1,0 +1,51 @@
+{
+  "id": "WH-20261215-1659-actuadores-components",
+  "tarea": "Incorporar las 181 entradas de actuadores de la recopilación de Grok a Components, con clasificación y filtros técnicos.",
+  "origen": "Encargo WH-COMPONENTS-ACTUATORS-GROK-20261215 de Javier.",
+  "fecha": "2026-12-15T16:59:29+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude, con la escritura nativa y la revisión de Codex",
+  "cambios": [
+    "181 filas conciliadas: 178 fichas nuevas, de CMP-ACT-019 a CMP-ACT-196, y 3 enriquecidas, de CMP-ACT-001 a CMP-ACT-003. Ningún ID ni dirección anterior cambia.",
+    "180 clasificaciones nuevas, 185 en total, y filtros de par, masa, tensión, reducción, encoder, driver, eje hueco, protección y mecanismo.",
+    "11 páginas de empresa nuevas para los fabricantes.",
+    "Los valores de la recopilación constan como dato de terceros sin verificar; el par continuo y el de pico van separados y no se infiere ningún uso en robots.",
+    "La guarda pública excluye las direcciones citadas y sigue bloqueando las notas internas en el texto."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Actuadores en Components",
+      "url": "https://whyhumanoid.com/components/?fam=actuator"
+    },
+    {
+      "etiqueta": "Ejemplo de ficha nueva",
+      "url": "https://whyhumanoid.com/components/cmp-act-120/"
+    },
+    {
+      "etiqueta": "PR 885, contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/885"
+    },
+    {
+      "etiqueta": "PR 858, filtros",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/858"
+    }
+  ],
+  "despliegue": [
+    "PR 858 fusionado en 05c6f081e91f3a89e3dc3dc2740caf87c001cb1c.",
+    "PR 885, head revisado fa130540084881da58ade5205b501fd550693fc3, CI 49576385672 correcta, fusión 01abf829cba0aa03ccb42e539d1ab2564c53f4de y Pages 49582289169 correcto.",
+    "Cinco importaciones acotadas en D1 sin bajas: products-1 49570349402, products-2 49570703717, products-3 49571049787, products-4 49571460465, links 49572522131. Sin despliegue del Worker."
+  ],
+  "verificaciones": [
+    "Maestro releído por separado: 9.456 celdas del plan, 0 diferencias y 0 cambios inesperados.",
+    "API: 391 productos, 196 de ellos actuadores, y 185 clasificaciones, con 0 diferencias. MCP comprobado.",
+    "218 ficheros públicos iguales que los del commit, incluidas las 181 fichas.",
+    "Filtros comprobados en la web a 1280 px; catálogo, fichas y página de empresa sin desbordamiento a 375 px y sin errores de consola.",
+    "Comprobación independiente de Codex: 212 ficheros públicos iguales, 391 productos y 185 clasificaciones sin diferencias en API y MCP. Recibos actuators-public-pages-verification.json y actuators-final-api-mcp-verification.json."
+  ],
+  "pendientes": [
+    "20 actuadores siguen sin especificaciones completas contrastadas con el fabricante: 6 sin original, 7 con fuente de distribuidor, 6 con solo la identidad y 1 con traducción no oficial del manual.",
+    "La sección de especificaciones dice que ningún valor se convierte, pero algunas masas del fabricante en kg constan en g con su original anotado. El texto se corrige en el PR 890, que lleva el catálogo."
+  ],
+  "siguiente_accion": "Presentar la segunda pasada sobre esos 20 actuadores como propuesta aparte, para revisarla antes de escribir en el maestro."
+}
