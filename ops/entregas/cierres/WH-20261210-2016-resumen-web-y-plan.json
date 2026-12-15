@@ -1,0 +1,32 @@
+{
+  "id": "WH-20261210-2016-resumen-web-y-plan",
+  "tarea": "Analizar whyhumanoid.com y el plan de Javier y dejar un resumen de contexto en la memoria OKF del proyecto.",
+  "origen": "Petición de Javier en el hilo del proyecto «Resumir web y plan de Why Humanoid», 10/12/2026.",
+  "fecha": "2026-12-10T20:16:29+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Creado el concepto OKF proyecto/whyhumanoid-resumen.md en los ficheros del proyecto (fuera de este repositorio): secciones, cifras de portada, oferta, agentes, plan de Javier, pendientes ya publicados, huecos e incoherencias.",
+    "Actualizados el índice proyecto/index.md y log.md del bundle; validador OKF conforme, 0 errores y 0 avisos.",
+    "Sin cambios en la web, el maestro, D1 ni el Worker."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Web analizada",
+      "url": "https://whyhumanoid.com/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: documento de contexto en los ficheros del proyecto, sin cambios en la web."
+  ],
+  "verificaciones": [
+    "Portada leída en directo el 10/12/2026; resto de secciones inventariadas desde main en el commit 16bdbe47 (sitemap con 3.309 direcciones).",
+    "python3 herramientas/validar_okf.py okf: conforme."
+  ],
+  "pendientes": [
+    "Javier: confirmar si los 44 «paid subscribers» de la portada son clientes de pago o invitados del regalo de comunidad.",
+    "Javier: actualizar el plan (Components ya es gratis) y decidir si se registra una decisión OKF que sustituya d-0002 y d-0008."
+  ],
+  "siguiente_accion": "Revisión del resumen por Javier. (Javier)."
+}
