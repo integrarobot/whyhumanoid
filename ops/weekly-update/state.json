@@ -2979,6 +2979,48 @@
         "Verify all published hardware rows and free public fields across API/MCP, with unchanged old products and related tables.",
         "Five research gaps remain: Alterity, COORYC, LEMAR, RPK and UMEC."
       ]
+    },
+    {
+      "plan_id": "WP-20261215-deployments-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-deployments-trust-01.json",
+      "editions": [
+        "source:2026-01-21:ingenieur-de-04f902",
+        "source:2026-01-20:solutions-num-riques-84ee35",
+        "source:2026-11-27:xpeng-7b307b",
+        "source:2025-01-15:ithome-35cd0a",
+        "source:2026-07-14:china-securities-journal-ce772f",
+        "source:2026-07-14:southern-finance-sfccn-c-bde433",
+        "source:2025-04-23:people-s-daily-878a5f",
+        "source:2025-12-26:jiemian-news-relaying-li-5278d2",
+        "source:2026-10-17:xinhua-502fb9",
+        "source:2025-11-25:jiemian-news-24af88",
+        "source:2025-11-05:cailianshe-5aeff4",
+        "source:2026-02-26:sichuan-daily-cbgc-d5f8ea",
+        "source:2026-01-16:sichuan-daily-cbgc-690983",
+        "source:2026-08-22:sichuan-daily-cbgc-2c80ef",
+        "source:2026-09-17:phoenix-new-media-ifeng-2beb27",
+        "source:2026-11-11:securities-daily-republi-71c55a",
+        "source:2026-11-07:shanghai-observer-jiadin-cb2d32",
+        "source:2026-12-13:shanghai-municipal-gover-a72e15",
+        "source:2026-08-21:xinhuanet-4ba762",
+        "source:2026-10-13:guangzhou-daily-republis-f08d0c",
+        "source:2026-11-07:time-weekly-republished-5b2478",
+        "source:2026-11-04:electrek-56a2e3",
+        "source:2026-08-19:yangcheng-evening-news-r-fbf004",
+        "source:2026-12-08:loxxess-76f774",
+        "source:2026-12-14:dajiangliu-river-changji-a130a1"
+      ],
+      "status": "awaiting_write",
+      "operations": 39,
+      "cells": 1058,
+      "private_cells": 1058,
+      "public_plan_sha256": "96806a78625bd28d75f69438d4aa19daf094105b1d400f2253d72030dd726a66",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 1058,
+        "sha256": "8054be38c35e960c5d15b1fc90d20bf621262213d33b9c152357c96ddc26341d"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
     }
   ]
 }
