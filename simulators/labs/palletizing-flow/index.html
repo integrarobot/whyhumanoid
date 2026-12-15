@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Humanoid palletizing simulator: stacking vs. transport · whyhumanoid</title>
+<meta name="description" content="Change the stacking time or AMR cycle and compare how many pallets reach dispatch. A free learning exercise inspired by a real logistics pilot.">
+<link rel="canonical" href="https://whyhumanoid.com/simulators/labs/palletizing-flow/">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Why Humanoid?">
+<meta property="og:url" content="https://whyhumanoid.com/simulators/labs/palletizing-flow/">
+<meta property="og:title" content="Humanoid palletizing simulator: stacking vs. transport · whyhumanoid">
+<meta property="og:description" content="Change the stacking time or AMR cycle and compare how many pallets reach dispatch. A free learning exercise inspired by a real logistics pilot.">
+<meta property="og:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:secure_url" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://whyhumanoid.com/assets/og/whyhumanoid-og-v2.png">
+<meta name="twitter:image:alt" content="Why Humanoid? Humanoid robots &amp; their ecosystem. Robots, software, deployments and companies. whyhumanoid.com">
+<link rel="icon" type="image/svg+xml" href="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b">
+<style id="wh-brand-style">.brand .wh-logo{display:block;width:32px;height:32px;max-width:none;flex:0 0 32px;object-fit:contain}</style>
+<link id="wh-service-nav-style" rel="stylesheet" href="/assets/service-nav.css?v=093328a83d92">
+<script id="wh-service-nav-script" src="/assets/service-nav.js?v=f2dad3b1cd44" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
+<link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/palletizing-flow.css?v=c7fff7bee4">
+<script src="/simulators/assets/palletizing-flow.js?v=e1755eccc8" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Why Humanoid?","item":"https://whyhumanoid.com/"},{"@type":"ListItem","position":2,"name":"Simulators","item":"https://whyhumanoid.com/simulators/"},{"@type":"ListItem","position":3,"name":"Humanoid palletizing simulator: stacking vs. transport"}]}</script>
+</head>
+<body>
+<header class="top"><div class="site-primary"><a class="brand" href="/"><img class="wh-logo" src="/assets/whyhumanoid-logo.svg?v=0b1e73e54c9b" width="32" height="32" alt="" aria-hidden="true">Why Humanoid?</a><button class="cat-toggle" id="cat-toggle" type="button" aria-expanded="false" aria-controls="cat-menu" hidden>Categories<span class="chev" aria-hidden="true"></span></button><nav class="cats" id="cat-menu" aria-label="Categories"><a href="/humanoids/">Humanoids</a><a href="/deployments/">Deployments<span class="nav-lock" aria-label=" (subscription)" title="Complete data with the subscription"></span></a><a href="/components/">Components</a><a href="/integrators/">Integrators</a><a href="/software/">Software</a><a href="/simulators/" aria-current="page">Simulators</a><a href="/datasets/">Datasets</a><a href="/benchmarks/">Benchmarks</a><a href="/investment/">Investment</a><a href="/other-robots/">Other Robots</a><a href="/research/">Research</a></nav></div><div class="subscriber-bar"><nav class="service-nav" aria-label="Subscriber area">
+  <a href="/planner/">Planner</a><a href="/reports/">Reports</a>
+  <a class="session-link" href="/app/">Sign in</a><button type="button" class="session-exit" hidden>Sign out</button>
+  <span class="session-status" role="status" hidden></span>
+</nav></div></header>
+<main class="wide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Why Humanoid?</a> <span aria-hidden="true">/</span> <a href="/simulators/">Simulators</a> <span aria-hidden="true">/</span> <span aria-current="page">Humanoid palletizing simulator: stacking vs. transport</span></nav>
+<div class="simulator-workbench simulator-palletizing-flow"><p class="eyebrow">Deployment lab · Process simulation</p>
+<h1>What slows down palletizing?</h1>
+<p class="lede">A humanoid stacks boxes from a conveyor. A mobile robot takes full pallets to dispatch. Change one step at a time and see how many pallets make it out.</p>
+<p class="hint">An illustrative 2D process model with invented timings. The Blender G1 is a visual aid. It does not simulate robot physics, measure performance, or validate safety or ROI.</p>
+<section class="card" aria-labelledby="try">
+<h2 id="try">Run a two-minute shift</h2>
+<p class="hint" id="settings-help">Four boxes fill a pallet. One loading position, one AMR, continuous box supply. Dispatch is reached at 70% of the AMR cycle, rounded up to a whole second. The rest is the return trip.</p>
+<div class="presets" role="group" aria-label="Scenarios" hidden>
+<button type="button" data-preset="baseline" aria-pressed="true">Baseline</button>
+<button type="button" data-preset="stack" aria-pressed="false">Stack faster</button>
+<button type="button" data-preset="move" aria-pressed="false">Move pallets faster</button>
+</div>
+<div class="grid" id="controls" hidden>
+<label class="field" for="stack">Stacking time per box: <output id="stack-out" for="stack">6 s</output><input id="stack" type="range" min="2" max="18" value="6" aria-describedby="settings-help"></label>
+<label class="field" for="move">AMR cycle: <output id="move-out" for="move">42 s</output><input id="move" type="range" min="10" max="80" value="42" aria-describedby="settings-help"></label>
+</div>
+<div class="actions" hidden><button class="primary" type="button" id="compare">Compare outcomes</button><button type="button" id="replay">Play sequence</button><button type="button" id="pause" disabled>Pause</button></div>
+<svg class="scene" viewBox="0 0 740 270" aria-hidden="true">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#262525"/></pattern><g id="box-symbol"><rect width="32" height="22" rx="3" fill="#F0A23B" stroke="#52320D"/><path d="M15 0v9m-4-9v7" stroke="#84521F"/></g></defs>
+<rect width="740" height="270" fill="url(#grid)"/>
+<path d="M425 218H666" stroke="#79694E" stroke-width="2.5" stroke-dasharray="7 7"/><path d="m658 212 8 6-8 6" fill="none" stroke="#79694E" stroke-width="2.5"/>
+<g><rect x="34" y="152" width="194" height="24" rx="10" class="base"/><path d="M51 176v40m157-40v40" class="wire"/><path d="M49 162h163" stroke="#9C9385" stroke-width="5" stroke-dasharray="3 13"/><use href="#box-symbol" x="48" y="129"/><use href="#box-symbol" x="117" y="129"/><use href="#box-symbol" x="183" y="129"/></g>
+<g id="g1-illustration"><ellipse cx="288" cy="214" rx="33" ry="6" fill="#060607" opacity=".8"/><image id="g1-pose" x="213" y="46" width="132" height="174" href="/simulators/assets/palletizing-g1/ready.webp"/></g>
+<use id="transfer-box" href="#box-symbol" x="0" y="0" visibility="hidden"/>
+<g><rect x="352" y="185" width="90" height="12" rx="2" fill="#9B7651"/><path d="M364 194v8m64-8v8" stroke="#9B7651" stroke-width="5"/><g id="stacking-boxes"><use href="#box-symbol" x="361" y="162"/><use href="#box-symbol" x="399" y="162"/><use href="#box-symbol" x="361" y="139"/><use href="#box-symbol" x="399" y="139"/></g></g>
+<g id="amr-scene"><rect x="470" y="180" width="78" height="20" rx="8" fill="#9B9E99" stroke="#EAE6DD" stroke-width="2"/><circle cx="485" cy="201" r="5" fill="#323439"/><circle cx="535" cy="201" r="5" fill="#323439"/><circle cx="535" cy="187" r="2.5" fill="#F0A23B"/><g id="amr-load" visibility="hidden"><use href="#box-symbol" x="475" y="157"/><use href="#box-symbol" x="512" y="157"/><use href="#box-symbol" x="475" y="134"/><use href="#box-symbol" x="512" y="134"/></g></g>
+<g><path d="M612 175v-43h82v43m-70 0v-30h50v30" stroke-width="3" stroke="#8E8576" fill="#111316"/><path d="M611 175h86" stroke="#8E8576" stroke-width="3"/></g>
+<text x="34" y="43">01 Conveyor</text><text x="239" y="43">02 Stack · G1</text><text x="470" y="43">03 Move</text><text class="small" x="600" y="43">Dispatch</text>
+<text class="small" x="34" y="250">Unitree G1 rendered in Blender · invented timings</text>
+</svg>
+<p id="scene-stage">Compare the scenarios below. Playback shows where a finished pallet waits and when it reaches dispatch.</p>
+</section>
+<section class="card" aria-labelledby="results-title">
+<h2 id="results-title">What reaches dispatch?</h2>
+<p class="hint">“Full pallets” counts all completed stacks, including pallets still at the cell or in transit. “Waiting” is time the loading position is blocked by a full pallet awaiting pickup.</p>
+<div class="table-wrap">
+<table aria-label="Simulation outcomes in 120 seconds">
+<thead><tr><th scope="col">Scenario</th><th scope="col">Full pallets</th><th scope="col">At dispatch</th><th scope="col">Waiting</th></tr></thead>
+<tbody><tr><th scope="row">Baseline</th><td id="baseline-full">–</td><td class="key" id="baseline-delivered">–</td><td id="baseline-wait">–</td></tr><tr><th scope="row">Your scenario</th><td id="current-full">–</td><td class="key" id="current-delivered">–</td><td id="current-wait">–</td></tr></tbody>
+</table>
+</div>
+<p role="status" id="conclusion"></p>
+<noscript><p>JavaScript is required for the interactive model. Try the concept on paper: if stacking fills a pallet before the carrier returns, a faster arm alone may leave dispatch unchanged. Read the pilot below for the documented workflow.</p></noscript>
+</section>
+<section class="card" aria-labelledby="sources-title">
+<p class="eyebrow">Real cases, separate from the model</p><h2 id="sources-title">Where the idea comes from</h2>
+<ul class="sources">
+<li><a href="https://whyhumanoid.com/simulators/labs/humanoid-workcell/">Explore the Unitree G1 in the Blender workcell lab</a>. The animation here reuses that geometry (mode 15, Dex1-1). The motion is illustrative; it does not demonstrate a real G1 grasping or palletizing.</li>
+<li><a href="https://www.youtube.com/watch?v=kxhAXFFbtZE">Watch Renault Group’s Calvin video</a>. Renault and Wandercraft show Calvin handling tyres at Douai. A reference for the conveyor setup, not the robot shown in the lab or a palletizing performance test.</li>
+<li><a href="https://whyhumanoid.com/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the LOXXESS pilot in Bor</a>. LOXXESS says the UBTECH Cruzr S2 stacks filled small load carriers at a transfer station and the PUDU MP2000 brings empty pallets and takes full ones to dispatch. <a href="https://www.loxxess.com/en/press-releases/loxxess-is-testing-humanoid-robotics-for-palletizing-tasks/">Operator’s announcement</a>.</li>
+</ul>
+<p>For a real pilot, measure time to fill a pallet, the wait for pickup, arrivals at dispatch and when someone has to step in. <a href="https://whyhumanoid.com/planner/">Plan a robot deployment</a>.</p>
+</section></div>
+</main>
+<script src="/assets/nav.js?v=b04ddeb126" defer></script>
+<script>(function(){var a=document.querySelector('nav.cats [aria-current]');if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-16;})();</script>
+<footer class="foot"><nav class="site-foot" aria-label="Site"><a href="/about/">About</a><a href="/answers/">Answers</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/news/">News</a><a href="/wiki/">Wiki</a><a href="/agents/">For agents</a><a href="/method/">Method</a><a href="https://integrarobot.com">Integrarobot</a></nav><nav class="more" aria-label="More"><a href="/companies/">Companies</a><a href="/reports/deployment-records/">Deployment records</a><a href="/planner/">Planner</a><a href="/reports/">Reports</a><a href="/app/">Your account</a><a href="/privacy/">Privacy</a></nav><p>Why Humanoid? by Integrarobot. Public values as recorded in the database, with their sources. Data snapshot and method on <a href="/">whyhumanoid.com</a>.</p></footer>
+<!-- Cloudflare Web Analytics: visit counts without cookies (approved split, phase 3) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "76de8d3b4a534b91bd808e724f9c1594"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

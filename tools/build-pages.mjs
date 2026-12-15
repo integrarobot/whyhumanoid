@@ -1307,7 +1307,7 @@ export const softwarePaths = () => (softwareAtlasExists() ? (() => {
 // Robot model explorer (1 Dec 2026): the reviewed list of third-party models, read once (tools/robot-model-explorer.json).
 let explorerCache = null;
 const explorerData = () => (explorerCache ??= readExplorer());
-const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite', 'humanoid-workcell', 'asimov-1'];
+const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite', 'humanoid-workcell', 'asimov-1', 'palletizing-flow'];
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
@@ -1341,7 +1341,7 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
   for (const name of simulatorLabs) {
     const { title, description, head, body } = simulatorLabPage(name);
     const path = `/simulators/labs/${name}/`;
-    const labHead = head.replace(/(href|src)="(\/simulators\/assets\/locomotion-lab\.(?:css|js))"/g,
+    const labHead = head.replace(/(href|src)="(\/simulators\/assets\/(?:locomotion-lab|palletizing-flow)\.(?:css|js))"/g,
       (_, attr, url) => `${attr}="${url}?v=${assetVersion(url.slice(1))}"`);
     files.set(`simulators/labs/${name}/index.html`, page({
       title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + '\n',

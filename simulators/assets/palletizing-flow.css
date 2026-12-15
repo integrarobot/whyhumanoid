@@ -1,0 +1,58 @@
+.simulator-palletizing-flow{color-scheme:dark;--bg:#0B0C0E;--panel:#111316;--ink:#EAE6DD;--muted:#BCB7AD;--accent:#F0A23B;--line:#39342B}
+.simulator-palletizing-flow *{box-sizing:border-box}
+.simulator-palletizing-flow [hidden]{display:none!important}
+.simulator-palletizing-flow{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.53 "Instrument Sans",system-ui,sans-serif}
+.simulator-palletizing-flow{width:min(100% - 2rem,1000px);margin:0 auto;padding:1.75rem 0 3rem}
+.simulator-palletizing-flow a{color:var(--accent);text-underline-offset:.2em}
+.simulator-palletizing-flow a:focus-visible,.simulator-palletizing-flow button:focus-visible,.simulator-palletizing-flow input:focus-visible{outline:2px solid #FFBA5E;outline-offset:4px}
+.simulator-palletizing-flow .brand{display:inline-flex;align-items:center;gap:.45rem;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:700}
+.simulator-palletizing-flow .brand img{width:32px;height:32px;border-radius:6px;vertical-align:middle}
+.simulator-palletizing-flow nav{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;margin-bottom:1.4rem}
+.simulator-palletizing-flow .eyebrow{font:700 .78rem/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.simulator-palletizing-flow h1,.simulator-palletizing-flow h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:.25rem 0 .65rem}
+.simulator-palletizing-flow h1{font-size:clamp(2.4rem,5vw,4.2rem);max-width:21ch}
+.simulator-palletizing-flow h2{font-size:clamp(1.65rem,3vw,2.1rem)}
+.simulator-palletizing-flow p{margin:.45rem 0 .85rem}
+.simulator-palletizing-flow .lede{color:var(--muted);max-width:69ch;font-size:1.1rem}
+.simulator-palletizing-flow .hint{color:var(--muted);font-size:.92rem}
+.simulator-palletizing-flow .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(.85rem,2.1vw,1.4rem);margin:.9rem 0}
+.simulator-palletizing-flow .presets,.simulator-palletizing-flow .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.simulator-palletizing-flow .presets{margin:.5rem 0 .75rem}
+.simulator-palletizing-flow .actions{margin:.3rem 0 .7rem}
+.simulator-palletizing-flow button{color:var(--ink);background:#191A1E;border:1px solid #514733;border-radius:8px;padding:.62rem .8rem;font:inherit;min-height:44px;cursor:pointer}
+.simulator-palletizing-flow button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.simulator-palletizing-flow button.primary{background:var(--accent);border-color:var(--accent);color:#121212;font-weight:750}
+.simulator-palletizing-flow button:disabled{opacity:.55;cursor:default}
+.simulator-palletizing-flow .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem 1.4rem}
+.simulator-palletizing-flow .field{display:block;color:var(--ink);font-weight:600}
+.simulator-palletizing-flow .field output{color:var(--accent);display:inline-block}
+.simulator-palletizing-flow input[type=range]{width:100%;margin:.5rem 0 .8rem;accent-color:var(--accent);min-height:26px}
+.simulator-palletizing-flow .scene{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.simulator-palletizing-flow .scene text{font:700 19px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+.simulator-palletizing-flow .scene .small{font-size:16px;fill:var(--muted)}
+.simulator-palletizing-flow .scene .base{stroke:#716858;stroke-width:3;fill:#202226}
+.simulator-palletizing-flow .scene .wire{stroke:#9C9385;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.simulator-palletizing-flow #scene-stage{margin-bottom:0;font:500 .92rem/1.5 ui-monospace,monospace;color:var(--muted);min-height:2.76em}
+.simulator-palletizing-flow .table-wrap{width:100%;overflow-x:auto}
+.simulator-palletizing-flow table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.simulator-palletizing-flow th,.simulator-palletizing-flow td{text-align:right;border-top:1px solid var(--line);padding:.55rem .35rem}
+.simulator-palletizing-flow thead th{font-size:.85rem;color:var(--muted)}
+.simulator-palletizing-flow th:first-child{text-align:left}
+.simulator-palletizing-flow tbody th{font-weight:550}
+.simulator-palletizing-flow .key{color:var(--accent);font-weight:750}
+.simulator-palletizing-flow .sources{padding-left:1.25rem}
+.simulator-palletizing-flow .sources li{padding:.15rem 0}
+/* The site template hides fourth columns on phones; here that column is the waiting time. */
+.simulator-workbench.simulator-palletizing-flow :is(th,td):nth-child(4){display:table-cell}
+/* Keep the approved look inside the site template: no section rules above card titles, readable row labels. */
+.simulator-workbench.simulator-palletizing-flow .card h2{border-top:0;padding-top:0}
+.simulator-workbench.simulator-palletizing-flow tbody th{color:var(--ink);font-family:inherit}
+@media(max-width:500px){
+.simulator-workbench.simulator-palletizing-flow table{font-size:.88rem}
+.simulator-workbench.simulator-palletizing-flow th,.simulator-workbench.simulator-palletizing-flow td{padding:.55rem .2rem;letter-spacing:0}
+.simulator-workbench.simulator-palletizing-flow thead th{font-family:inherit;font-size:.78rem}
+.simulator-palletizing-flow{width:calc(100% - 1.1rem);padding-top:.95rem}
+.simulator-palletizing-flow .grid{grid-template-columns:1fr;gap:0}
+.simulator-palletizing-flow nav{margin-bottom:1rem}
+.simulator-palletizing-flow .scene text{font-size:23px}
+.simulator-palletizing-flow .scene .small{font-size:21px}}
