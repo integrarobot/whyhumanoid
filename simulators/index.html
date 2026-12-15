@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300..600&display=swap">
 <link rel="stylesheet" href="/assets/pages.css?v=a6367a0ab9">
 <link rel="stylesheet" href="/simulators/assets/lab.css?v=62ece4b4f8">
+<link rel="stylesheet" href="/simulators/assets/builder/builder.css?v=d72cbb7040">
 <link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">
 <script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>
 <link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=9d0694b8ae"><link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=be930324bb">
@@ -49,7 +50,7 @@
 <main class="wide">
 <div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Plan a Unitree G1 workcell, make Asimov walk, then explore all 21 simulators.</p></div></header>
-<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All 21 simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
+<nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#create-your-own">Create your own</a><a href="#engines">All 21 simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
 <section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
 
 <article class="workcell" data-workcell>
@@ -152,6 +153,11 @@
   </div>
 </section>
 <p class="featured-footnote">The model loads automatically (about 45 MB); physics waits for Run policy. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p></section>
+<section class="method builder-entry" id="create-your-own" aria-labelledby="create-your-own-title"><div><p class="eyebrow">For your own robot and cell · Free download</p><h2 id="create-your-own-title">Create your own robot simulator</h2>
+<p>An agent for Claude Code and Codex. Describe your robot, your layout and your task. It builds an editable Blender scene and a simulator that runs in your browser, and shows which steps the robot reaches.</p>
+<p>It checks reach, joint limits and joint speeds. It does not simulate forces or grasping.</p>
+<p class="builder-actions"><a class="simulator-launch" data-builder-download href="/simulators/builder/robot-simulator-builder-0.1.0.zip" download>Download version 0.1.0</a> <a href="/simulators/builder/">What you need and how it works</a></p></div>
+<img src="/simulators/assets/builder/example-cell.jpg" alt="Example cell made with the agent: a fictional six-joint arm moves lenses between two trays and an inspection station" width="960" height="640" loading="lazy"></section>
 <section class="method" id="deployment-labs" aria-labelledby="deployment-labs-title"><p class="eyebrow">From deployments to exercises</p><h2 id="deployment-labs-title">What slows down palletizing?</h2><p>Change how quickly a humanoid stacks boxes and how quickly a mobile robot removes pallets. See which step changes deliveries to dispatch in an illustrative two-minute shift.</p><p><a href="/simulators/labs/palletizing-flow/">Run the palletizing flow lab</a> · <a href="/deployments/ubtech-cruzr-s2-loxxess-bor-2026/">Read the pilot in Bor</a></p></section>
 <section id="engines" class="library simulator-library" aria-labelledby="library-title"><header><p class="eyebrow">Explore the simulators</p><h2 id="library-title">Choose your next experiment</h2><p>Try a working browser lab, inspect a recorded experiment or open the official environment. Check the access label before you start.</p></header>
 <div class="simulator-library-tools" data-library-tools hidden><div class="simulator-filters" role="group" aria-label="Filter simulators by access"><button type="button" data-library-filter="all" aria-pressed="true" aria-controls="engine-grid">All simulators <span>21</span></button><button type="button" data-library-filter="browser" aria-pressed="false" aria-controls="engine-grid">Try here <span>6</span></button><button type="button" data-library-filter="recorded" aria-pressed="false" aria-controls="engine-grid">Recorded experiments <span>3</span></button><button type="button" data-library-filter="external" aria-pressed="false" aria-controls="engine-grid">Official setup <span>12</span></button></div><label class="simulator-search" for="simulator-search">Find a simulator<input id="simulator-search" type="search" placeholder="Name, task or engine…" data-library-search></label></div>
