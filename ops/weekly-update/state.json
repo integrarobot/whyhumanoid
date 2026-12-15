@@ -528,6 +528,88 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261215-asumo-fuencarral-pilot",
+      "plan": "ops/weekly-update/plans/WP-20261215-asumo-fuencarral-pilot.json",
+      "editions": [
+        "source:2024-09-20:gmv-asumo-fuencarral"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 19,
+      "private_cells": 19,
+      "private_payload": {
+        "delivery": "Private payload retained by the authorised native writer outside Git and reviewed in this project.",
+        "cells": 19,
+        "sha256": "4498a808d0874489be0a1c9f9279ae15918955494c5005c39a5cfcfc5f884b94"
+      },
+      "write_receipt": "One case written under direct user authorisation; final native and independent plain readback agree on all 19 cells. Internal gate holds publication.",
+      "independent_readback": {
+        "cells_checked": 19,
+        "differences": 0,
+        "previous_case_records_unchanged": 26,
+        "unexpected_content_changes_in_six_tab_read_scope": 0,
+        "native_google_sheets_visual_check": true,
+        "fresh_six_tab_export_public_snapshot_unchanged": true
+      },
+      "publication": {
+        "status": "held_by_user",
+        "native_review_status": "internal",
+        "case_id": "OR-C-ASUMO-FUENCARRAL-ANYMAL",
+        "model_ids": [],
+        "family_ids": [
+          "legged-inspection"
+        ],
+        "review": "ops/other-robots/2026-12-15-asumo-fuencarral/review.md",
+        "receipt": "ops/other-robots/2026-12-15-asumo-fuencarral/native-readback-summary.json",
+        "reason": "User authorised master incorporation, readback and a review PR; D1 and publication are explicitly deferred.",
+        "merge_authorized": false,
+        "pages_authorized": false,
+        "worker_authorized": false,
+        "d1_authorized": false
+      }
+    },
+    {
+      "plan_id": "WP-20261215-asumo-fuencarral-source-limits",
+      "plan": "ops/weekly-update/plans/WP-20261215-asumo-fuencarral-source-limits.json",
+      "editions": [
+        "source:2024-09-20:gmv-asumo-fuencarral"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 1,
+      "private_cells": 1,
+      "private_payload": {
+        "delivery": "Private payload retained by the authorised native writer outside Git and reviewed in this project.",
+        "cells": 1,
+        "sha256": "7b5fb5db45edb71a2134604356b8eb377714fc634d17f3f446ff917bedd3469f"
+      },
+      "write_receipt": "One SOURCES cell clarified after final review, under a separate frozen plan; explicit exclusions reread with zero differences, other 18 target cells preserved.",
+      "independent_readback": {
+        "cells_checked": 1,
+        "differences": 0,
+        "previous_case_records_unchanged": 26,
+        "unexpected_content_changes_in_six_tab_read_scope": 0,
+        "native_google_sheets_visual_check": true,
+        "fresh_six_tab_export_public_snapshot_unchanged": true
+      },
+      "publication": {
+        "status": "held_by_user",
+        "native_review_status": "internal",
+        "case_id": "OR-C-ASUMO-FUENCARRAL-ANYMAL",
+        "model_ids": [],
+        "family_ids": [
+          "legged-inspection"
+        ],
+        "review": "ops/other-robots/2026-12-15-asumo-fuencarral/review.md",
+        "receipt": "ops/other-robots/2026-12-15-asumo-fuencarral/native-readback-summary.json",
+        "reason": "User authorised master incorporation, readback and a review PR; D1 and publication are explicitly deferred.",
+        "merge_authorized": false,
+        "pages_authorized": false,
+        "worker_authorized": false,
+        "d1_authorized": false
+      }
+    },
+    {
       "plan_id": "WP-20261214-robotics-data-supply",
       "plan": "ops/weekly-update/plans/WP-20261214-robotics-data-supply.json",
       "editions": [

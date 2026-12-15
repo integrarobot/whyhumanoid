@@ -1,0 +1,44 @@
+{
+  "id": "WH-20261215-1234-incorporar-asumo-fuencarral-como-piloto",
+  "tarea": "Incorporar ASUMO Fuencarral como piloto en Other Robot Cases, sin variante de ANYmal, con relectura y PR de revisión",
+  "origen": "Javier, autorización expresa del 15 de diciembre de 2026 en el chat del proyecto",
+  "fecha": "2026-12-15T12:34:53+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "codex",
+  "cambios": [
+    "Añadido OR-C-ASUMO-FUENCARRAL-ANYMAL en la fila 28 de Other Robot Cases, con fase pilot, familia legged-inspection y lista de modelos concretos vacía.",
+    "Separados los papeles de Elewit/Red Eléctrica, GMV y ANYbotics y los alcances de las fuentes de 2023 y 2024. Variante, continuidad, intervención humana y resultados medidos siguen sin acreditar.",
+    "Estado internal mantiene aplazada la publicación; dos planes inmutables, revisión inglesa y recibo sin datos privados preparados para el PR."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Elewit | fuente primaria de ASUMO",
+      "url": "https://www.elewit.ventures/es/actualidad/elewit-red-electrica-desarrollan-un-proyecto-para-optimizar-gestion-en-remoto-subestaciones-a-traves-de-ia-iot-analitica-de-datos"
+    },
+    {
+      "etiqueta": "GMV | fuente primaria de ASUMO",
+      "url": "https://www.gmv.com/es/comunicacion/noticias/gmv-presenta-anybotics-industry-forum-proyecto-asumo-robotica-movil-autonoma"
+    },
+    {
+      "etiqueta": "ANYbotics | fuente primaria de ASUMO",
+      "url": "https://www.anybotics.com/news/anymal-robots-transform-power-industry-with-gmv-and-elewit-collaboration/"
+    }
+  ],
+  "despliegue": [
+    "No aplica: D1 y publicación aplazados expresamente. Sin fusión, Pages, Worker ni consultas o importaciones D1; el caso sigue interno."
+  ],
+  "verificaciones": [
+    "Relectura final nativa e independiente: 19 celdas, 17 valores no vacíos, dos desconocidos conservados, cero diferencias.",
+    "Corrección de una celda SOURCES mediante plan separado: exclusiones expresas y cero diferencias, otras 18 celdas de la ficha intactas.",
+    "Veintiséis casos anteriores y 513 valores con sus metadatos almacenados conservados. Se registra el desplazamiento del borde inferior derivado de la tabla al ampliar a A1:S28.",
+    "Vista real de Google Sheets comprobada a 100% en navegador oculto: identidad, lista de modelos vacía, fase piloto, texto, límites y estado interno.",
+    "Exportación de seis pestañas mantiene idéntico el Atlas público con 25 casos. Proyección aislada de revisión válida con 26, sin archivos públicos ni promoción de estado.",
+    "Pasan 45 pruebas existentes de planes y Other Robots con acceso HTTP/MCP sintético, sin consultas D1 productivas.",
+    "Conservados 30 traspasos anteriores y todos los demás campos de estado."
+  ],
+  "pendientes": [
+    "Revisión del PR; D1 y publicación siguen aplazados por el usuario."
+  ],
+  "siguiente_accion": "Revisar el PR preparado. Una futura publicación requiere autorización propia, relectura del mismo ID y promoción acotada del estado interno antes de exportar."
+}
