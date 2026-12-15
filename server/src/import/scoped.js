@@ -112,7 +112,7 @@ export function validDatasetIds(datasets, componentIds, benchmarkIds, humanoidId
 // An id-selected Humanoids import (7 Dec 2026, Optimus history, Codex): a non-empty list of distinct catalogue ids, only
 // with the Humanoids tab alone in scope and never with component or benchmark ids. Every selected id must already be
 // registered and served: its row is replaced in place from the workbook (id, position, preview rank and order kept), and
-// nothing is added, removed or reallocated. Every unselected stored row keeps its stored bytes, and the identity registry
+// nothing is removed or reallocated. Only a row selected by its page (NEW_HUMANOID, below) is ever added. Every unselected stored row keeps its stored bytes, and the identity registry
 // is written only for the selected rows (their aliases and last_seen, as a full import would). Without humanoid_ids the
 // humanoids scope behaves exactly as before.
 // Catalogue ids are newId('hum'): 12 random bytes in base64url.
@@ -120,10 +120,13 @@ export function validDatasetIds(datasets, componentIds, benchmarkIds, humanoidId
 // from its sheet row. Since 15 Dec 2026 it can be selected too, under stricter conditions (unresolvedHumanoid, below).
 const HUMANOID_ID = /^(?:hum_[A-Za-z0-9_-]{16}|pending_humanoids_r[1-9][0-9]{0,4})$/;
 const PENDING_HUMANOID = /^pending_humanoids_r(\d+)$/;
+// A new robot (15 Dec 2026) is selected by its natural key, the page of its workbook row ("web|example.com/robot"), never
+// by a sheet row, which moves. It is appended under the conditions of newHumanoid (below) with a newly allocated id.
+const NEW_HUMANOID = /^web\|[^\s,|]+$/;
 export function validHumanoidIds(datasets, componentIds, benchmarkIds, humanoidIds) {
   if (humanoidIds === null || humanoidIds === undefined) return true;
   return Array.isArray(humanoidIds) && humanoidIds.length > 0 && humanoidIds.length <= 20
-    && humanoidIds.every((id) => typeof id === 'string' && HUMANOID_ID.test(id))
+    && humanoidIds.every((id) => typeof id === 'string' && (HUMANOID_ID.test(id) || NEW_HUMANOID.test(id)))
     && new Set(humanoidIds).size === humanoidIds.length
     && datasets.length === 1 && datasets[0] === 'humanoids'
     && (componentIds === null || componentIds === undefined) && (benchmarkIds === null || benchmarkIds === undefined);
@@ -143,6 +146,19 @@ function unresolvedHumanoid(hid, served, incomingRows, storedNames, keyCount, re
   if (!row || humanoidName(row.data) !== own) return { problem: `${hid}: sheet row ${sheetRow} no longer holds ${own}; an unresolved row is never matched by position alone` };
   if (incomingRows.filter((r) => humanoidName(r.data) === own).length > 1 || storedNames.filter((n) => n === own).length > 1) return { problem: `${hid}: ${own} repeats; identity unresolved` };
   if (row.naturalKey && (keyCount.get(row.naturalKey) ?? 0) === 1 && registeredKeys.has(row.naturalKey)) return { problem: `${hid}: the page of ${own} already identifies another Humanoids id; identity decision needed` };
+  return { row };
+}
+// A workbook row to append: its page is that row's alone and identifies no registered id or served row, and its Lab and
+// Robot name one workbook row and no served one. Anything else is a correction of a served robot, or needs a decision.
+function newHumanoid(key, incomingRows, storedNames, storedKeys, keyCount, registeredKeys) {
+  const n = keyCount.get(key) ?? 0;
+  if (n !== 1) return { problem: `${key}: ${n ? `the page repeats in ${n} rows of` : 'no row of'} the workbook's Humanoids tab${n ? '' : ' has that page'}; nothing is added` };
+  const row = incomingRows.find((r) => r.naturalKey === key);
+  const own = humanoidName(row.data);
+  if (registeredKeys.has(key) || storedKeys.has(key)) return { problem: `${key}: the page already identifies a Humanoids row; select that row by its id` };
+  if (!String(row.data.Lab ?? '').trim() || !String(row.data.Robot ?? '').trim()) return { problem: `${key}: sheet row ${row.sheetRow} has no Lab or no Robot` };
+  if (storedNames.includes(own) || incomingRows.filter((r) => humanoidName(r.data) === own).length > 1) return { problem: `${key}: ${own} is already served or repeats in the workbook; identity decision needed` };
+  if (row.visibility !== 'customer') return { problem: `${key}: sheet row ${row.sheetRow} is not a published row` };
   return { row };
 }
 // A registered robot whose page changed in the workbook: the page is its natural key, so a full import would give it a new
@@ -172,7 +188,14 @@ async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
   const chosen = new Map();
   const registeredKeys = new Set(registry.map((r) => r.natural_key));
   const storedNames = stored.map((r) => humanoidName(JSON.parse(r.data)));
+  const storedKeys = new Set(stored.map((r) => DATASETS_BY_ID.get('humanoids').naturalKey(JSON.parse(r.data))).filter(Boolean));
+  const additions = [];
   for (const hid of humanoidIds) {
+    if (NEW_HUMANOID.test(hid)) {
+      const { row, problem } = newHumanoid(hid, incomingRows, storedNames, storedKeys, keyCount, registeredKeys);
+      if (problem) problems.push(problem); else additions.push(row);
+      continue;
+    }
     if (PENDING_HUMANOID.test(hid)) {
       if (!storedById.has(hid)) { problems.push(`${hid} is not served in Humanoids; an id-selected import never adds a row`); continue; }
       const { row, problem } = unresolvedHumanoid(hid, storedById.get(hid), incomingRows, storedNames, keyCount, registeredKeys);
@@ -213,7 +236,19 @@ async function overlayHumanoids(db, incomingRows, humanoidIds, now) {
     selected.push({ id: s.row_id, position: s.position, sheet_row: row.sheetRow, stored_sheet_row: s.sheet_row, ...(moved ? { page_changed: true } : {}), fields_changed: fields });
     return { ...row, position: s.position, previewRank: s.preview_rank };
   });
-  return { rows, statements, selected, sheetRows: new Set([...chosen.values()].map((c) => c.row.sheetRow)) };
+  const updated = statements.length;
+  // New robots go after every served row, in sheet order; the registry's unique key refuses a concurrent allocation.
+  let position = Math.max(-1, ...stored.map((r) => r.position));
+  let rank = Math.max(0, ...stored.map((r) => r.preview_rank ?? 0));
+  for (const row of additions.sort((a, b) => a.sheetRow - b.sheetRow)) {
+    const id = newId(DATASETS_BY_ID.get('humanoids').idPrefix);
+    statements.push(db.prepare('INSERT INTO identity_registry (namespace, natural_key, id, aliases, first_seen, last_seen) VALUES (?, ?, ?, ?, ?, ?)')
+      .bind('humanoids', row.naturalKey, id, JSON.stringify(row.alias ? [row.alias] : []), now, now));
+    position += 1;
+    rows.push({ ...row, id, data: { ...row.data, identity_status: 'resolved' }, position, previewRank: row.previewRank === null ? null : (rank += 1) });
+    selected.push({ id, added: true, natural_key: row.naturalKey, lab: row.data.Lab, robot: row.data.Robot, position, sheet_row: row.sheetRow });
+  }
+  return { rows, statements, selected, updated, inserted: additions.length, sheetRows: new Set([...[...chosen.values()].map((c) => c.row), ...additions].map((r) => r.sheetRow)) };
 }
 // A benchmark-scoped import (30 Nov 2026, Qualia batch, Codex): a non-empty list of distinct benchmark ids, only with
 // both Benchmarks tabs in scope and never with component_ids. Those benchmarks and all their results are taken from
@@ -306,7 +341,8 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
       if (id === 'humanoids' && humanoidIds) {
         const o = await overlayHumanoids(db, result.rows, humanoidIds, now);
         identityStatements.push(...o.statements);
-        planned.updated += o.statements.length;
+        planned.inserted += o.inserted;
+        planned.updated += o.updated;
         humanoidSelection = o.selected;
         imported.set(id, { spec, rows: o.rows });
         review.push(...result.review.filter((r) => o.sheetRows.has(r.sheetRow)).map((r) => ({ dataset: id, ...r })));
@@ -573,7 +609,7 @@ export async function runScopedImport(db, valuesByTab, now, { datasets, relation
   const humanoidExtra = humanoidAliases(aliasConfig);
   const docSets = [...(graphInScope ? ['companies'] : []), ...ids];
   // An id-selected import builds, compares and deletes only the documents of its selected rows.
-  const inSelection = (id, rowId) => (id === 'humanoids' && humanoidIds ? humanoidIds.includes(rowId) : benchmarkSelection.has(id) ? benchmarkSelection.get(id).has(rowId) : true);
+  const inSelection = (id, rowId) => (id === 'humanoids' && humanoidIds ? humanoidSelection.some((r) => r.id === rowId) : benchmarkSelection.has(id) ? benchmarkSelection.get(id).has(rowId) : true);
   const docs = { full: [], preview: [] };
   const unmapped = [];
   for (const scope of ['full', 'preview']) {
