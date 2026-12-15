@@ -376,6 +376,16 @@ ${sel('f-mech', 'Transmission mechanism', 'Any mechanism', opts('transmission_me
 `;
 }
 
+// Actuator filters (15 Dec 2026): derived from the structured figures (assets/components-core.js, ACTUATOR_FILTERS). An
+// option appears only when a published product has it; choosing one leaves the actuators whose record states it.
+function actuatorFilters(cm, sel, opt) {
+  const facets = cm.products.filter((p) => W.familyOf(p) === 'actuator').map((p) => W.actuatorFacets(p));
+  return W.ACTUATOR_FILTERS.map((f) => {
+    const opts = f.options.map(([id, label]) => [id, label, facets.filter((x) => x[f.key].includes(id)).length]).filter(([, , n]) => n);
+    return opts.length ? sel(`f-${f.key}`, f.label, f.all, opts.map(([id, label, n]) => opt(id, `${label} (${n})`)).join('')) : '';
+  }).filter(Boolean).join('\n');
+}
+
 function catalogue(cm, companyPath) {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   const sel = (id, label, all, opts) => `<label class="fsel"><span class="fl">${label}</span><select id="${id}" data-f="${id.slice(2)}"><option value="">${all}</option>${opts}</select></label>`;
@@ -397,6 +407,9 @@ ${sel('f-q2', 'Mentions', 'Any quantity', W.QUANTITIES.map((q) => opt(q.key, q.l
 ${mechFilters(cm, sel, opt)}${adv(sel('f-if', 'Interface', 'Any interface', W.INTERFACES.filter((i) => i.key !== 'library').map((i) => opt(i.key, i.label)).join('')))}
 ${adv(sel('f-ros', 'ROS', 'Any', Object.entries(W.ROS_LABEL).map(([k, l]) => opt(k, l)).join('')))}
 ${adv(sel('f-licence', 'Licence', 'Any licence', Object.entries(W.LICENCE_LABEL).map(([k, l]) => opt(k, l)).join('')))}
+<details class="cx-act" id="cx-act"><summary>Actuator filters</summary>
+<p class="dim">For actuators only, from each record's structured figures. A product with no recorded figure never matches; peak torque keeps the maker's own definition (peak, maximum or stall) in its passport. Supply voltage matches a rated value or a stated range.</p>
+<div class="cx-act-g">${actuatorFilters(cm, sel, opt)}</div></details>
 <button type="button" class="clear-f" id="f-clear">Clear</button>
 </div>
 <p class="fstat" id="f-stat" role="status" aria-live="polite">${cm.products.length} public products${locked > 0 ? `; ${locked} public product details not yet available` : ''}.</p>

@@ -40,7 +40,7 @@
   var FAMILIES = {
     tactile_sensor: { label: 'Tactile sensor', plural: 'Tactile sensors', tactile: true, metrics: [] },
     tactile_hand: { label: 'Tactile robotic hand', plural: 'Tactile robotic hands', tactile: true, metrics: [] },
-    actuator: { label: 'Actuator', plural: 'Actuators', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'max_speed', 'gear_ratio', 'backlash', 'torque_density', 'encoder_resolution', 'continuous_current', 'peak_current', 'backdrivability'] },
+    actuator: { label: 'Actuator', plural: 'Actuators', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'max_speed', 'gear_ratio', 'backlash', 'torque_density', 'encoder_resolution', 'continuous_current', 'peak_current', 'backdrivability', 'supply_voltage_range', 'encoder_count', 'driver_integrated', 'hollow_shaft', 'hollow_bore', 'emergency_torque', 'outer_diameter', 'axial_length'] },
     reducer: { label: 'Reducer', plural: 'Reducers', metrics: ['gear_ratio', 'rated_torque', 'peak_torque', 'momentary_torque', 'backlash', 'torsional_stiffness', 'efficiency', 'max_input_speed', 'rated_life'] },
     motor_drive: { label: 'Motor or drive', plural: 'Motors and drives', metrics: ['rated_torque', 'peak_torque', 'rated_speed', 'continuous_current', 'peak_current', 'torque_constant', 'speed_constant', 'control_modes'] },
     dexterous_hand: { label: 'Dexterous hand', plural: 'Dexterous hands', metrics: ['degrees_of_freedom', 'actuated_dof', 'fingertip_force', 'grip_force', 'payload', 'closing_time', 'tactile_sensing'] },
@@ -92,6 +92,8 @@
     capacity: 'Capacity', nominal_voltage: 'Nominal voltage', chemistry: 'Chemistry', max_discharge_current: 'Maximum discharge current', cycle_life: 'Cycle life',
     resolution: 'Resolution', accuracy: 'Accuracy',
     inner_diameter: 'Inner diameter', outer_diameter: 'Outer diameter', width: 'Width', dynamic_load_rating: 'Basic dynamic load rating', static_load_rating: 'Basic static load rating',
+    supply_voltage_range: 'Supply voltage range', encoder_count: 'Number of encoders', driver_integrated: 'Integrated driver', hollow_shaft: 'Hollow shaft', hollow_bore: 'Hollow bore',
+    emergency_torque: 'Emergency-stop torque', axial_length: 'Axial length',
     lead: 'Lead', stroke: 'Stroke', lost_motion: 'Lost motion', allowable_acceleration_deceleration_torque: 'Allowable acceleration and deceleration torque'
   };
   // Mechanical classification labels (30 Nov 2026), the vocabulary of server/src/components/links.js.
@@ -180,7 +182,8 @@
   var quantitiesOf = function (text) { return QUANTITIES.filter(function (q) { return q.re.test(String(text || '')); }).map(function (q) { return q.key; }); };
 
   var INTERFACES = [
-    { key: 'usb', label: 'USB', re: /\bUSB/i }, { key: 'can', label: 'CAN', re: /\bCAN\b/ }, { key: 'i2c', label: 'I2C', re: /\bI2C\b/i },
+    { key: 'usb', label: 'USB', re: /\bUSB/i }, { key: 'can', label: 'CAN (any)', re: /\bCAN(?:open)?\b/ }, { key: 'canfd', label: 'CAN FD', re: /\bCAN[ -]?FD\b/ },
+    { key: 'ethercat', label: 'EtherCAT', re: /\bEtherCAT\b/i }, { key: 'rs485', label: 'RS485', re: /\bRS-?485\b/i }, { key: 'uart', label: 'UART', re: /\bUART\b/ }, { key: 'i2c', label: 'I2C', re: /\bI2C\b/i },
     { key: 'spi', label: 'SPI', re: /\bSPI\b/i }, { key: 'serial', label: 'Serial', re: /\bserial\b/i }, { key: 'bluetooth', label: 'Bluetooth', re: /bluetooth/i },
     { key: 'library', label: 'Software library', re: /python library|pip install/i }
   ];
@@ -423,6 +426,47 @@
     var s = parseSpecs(r.technical_specifications).filter(function (x) { return x.metric === 'compute_location'; })[0];
     return s && Object.prototype.hasOwnProperty.call(COMPUTE_LOCATIONS, s.value) ? s.value : 'not_recorded';
   };
+  // Actuator filters (15 Dec 2026), derived from the structured figures only: nothing is read from notes, prices or
+  // secondary compilations, and a figure the record lacks is "not recorded", never a guess. A product sold in several
+  // voltages or driver versions can match more than one option. Torque bands use the peak_torque metric whatever the
+  // maker calls it (peak, maximum or stall); the passport keeps the definition next to the figure.
+  var ACTUATOR_FILTERS = [
+    { key: 'ratio', label: 'Reduction ratio', all: 'Any ratio', options: [['r1', 'Up to 12:1 (quasi-direct-drive range)'], ['r2', 'Over 12:1 to 40:1'], ['r3', 'Over 40:1']] },
+    { key: 'torque', label: 'Peak torque', all: 'Any peak torque', options: [['t1', 'Up to 10 N·m'], ['t2', 'Over 10 to 50 N·m'], ['t3', 'Over 50 to 150 N·m'], ['t4', 'Over 150 N·m']] },
+    { key: 'mass', label: 'Actuator mass', all: 'Any mass', options: [['m1', 'Up to 250 g'], ['m2', 'Over 250 to 500 g'], ['m3', 'Over 500 g to 1 kg'], ['m4', 'Over 1 kg']] },
+    { key: 'volt', label: 'Supply voltage', all: 'Any voltage', options: [['v24', '24 V'], ['v36', '36 V'], ['v48', '48 V'], ['v72', '72 V']] },
+    { key: 'enc', label: 'Encoders', all: 'Any number', options: [['e1', 'One encoder'], ['e2', 'Two encoders']] },
+    { key: 'drv', label: 'Driver', all: 'Any', options: [['yes', 'Integrated driver'], ['no', 'Separate driver']] },
+    { key: 'bore', label: 'Hollow shaft', all: 'Any', options: [['yes', 'Hollow shaft stated']] },
+    { key: 'ip', label: 'Ingress protection', all: 'Any', options: [['stated', 'IP rating stated']] }
+  ];
+  var numbersIn = function (v) { return (String(v || '').replace(/\([^)]*\)/g, '').match(/\d+(?:\.\d+)?/g) || []).map(Number); };
+  var bandOf = function (n, limits, prefix) { for (var i = 0; i < limits.length; i += 1) if (n <= limits[i]) return prefix + (i + 1); return prefix + (limits.length + 1); };
+  var actuatorFacets = function (r) {
+    var out = {};
+    ACTUATOR_FILTERS.forEach(function (f) { out[f.key] = []; });
+    if (familyOf(r) !== 'actuator') return out;
+    var specs = parseSpecs(r.technical_specifications);
+    var of = function (k) { return specs.filter(function (x) { return x.metric === k; }); };
+    var put = function (k, v) { if (v && out[k].indexOf(v) < 0) out[k].push(v); };
+    of('gear_ratio').forEach(function (x) { var m = x.value.match(/(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/); if (m && Number(m[2])) put('ratio', bandOf(m[1] / m[2], [12, 40], 'r')); });
+    of('peak_torque').forEach(function (x) { if (/^N·?m$/.test(x.unit || '')) numbersIn(x.value).forEach(function (n) { put('torque', bandOf(n, [10, 50, 150], 't')); }); });
+    of('mass').forEach(function (x) { var k = x.unit === 'g' ? 1 : x.unit === 'kg' ? 1000 : 0; if (k) numbersIn(x.value).forEach(function (n) { put('mass', bandOf(n * k, [250, 500, 1000], 'm')); }); });
+    of('operating_voltage').concat(of('supply_voltage_range')).forEach(function (x) {
+      if (!/^V\b/.test(x.unit || '')) return;
+      String(x.value).replace(/\([^)]*\)/g, '').split(/[;/]/).forEach(function (part) {
+        var n = numbersIn(part);
+        if (!n.length) return;
+        var range = n.length === 2 && /\d\s*(?:to|-|–|~)\s*\d/.test(part);
+        [24, 36, 48, 72].forEach(function (v) { if (range ? v >= n[0] && v <= n[1] : n.indexOf(v) >= 0) put('volt', 'v' + v); });
+      });
+    });
+    of('encoder_count').forEach(function (x) { numbersIn(x.value).forEach(function (n) { if (n === 1 || n === 2) put('enc', 'e' + n); }); });
+    of('driver_integrated').forEach(function (x) { if (x.value === 'yes' || x.value === 'no') put('drv', x.value); });
+    if (of('hollow_shaft').some(function (x) { return x.value === 'yes'; })) put('bore', 'yes');
+    if (of('ip_rating').some(function (x) { return /\bIP\d/.test(x.value); })) put('ip', 'stated');
+    return out;
+  };
   // Facets of one product for the catalogue filters.
   var facetsOf = function (r) {
     var touch = isTactile(r) || familyOf(r) === 'unclassified';
@@ -516,7 +560,9 @@
     // Mechanical facets (30 Nov 2026): only on classified products; "none" otherwise, never a guess.
     var pt = r.product_type || 'none';
     var mech = r.transmission_mechanism || 'none';
-    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-compute="' + esc(f.compute) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '" data-pt="' + esc(pt) + '" data-mech="' + esc(mech) + '">'
+    var act = actuatorFacets(r);
+    var actAttrs = f.fam === 'actuator' ? ACTUATOR_FILTERS.map(function (x) { return ' data-' + x.key + '="' + act[x.key].join(' ') + '"'; }).join('') : '';
+    return '<li class="pc" data-id="' + esc(r.component_id) + '" data-compute="' + esc(f.compute) + '" data-fam="' + f.fam + '" data-class="' + f.cls + '" data-principle="' + f.principle + '" data-q="' + f.quantities.join(' ') + '" data-if="' + f.interfaces.join(' ') + '" data-ros="' + f.ros + '" data-licence="' + f.licence + '" data-pt="' + esc(pt) + '" data-mech="' + esc(mech) + '"' + actAttrs + '>'
       + '<p class="pc-k"><span class="fam-l">' + esc(familyLabel(f.fam)) + '</span><span class="cls cls-' + f.cls + '">' + esc(CLASS_LABEL[f.cls]) + '</span>' + (touch ? '<span>' + esc(principleLabel(f.principle)) + '</span>' : '') + (r.product_type ? '<span class="pc-mech">' + esc(MECH_LABEL[r.product_type] || r.product_type) + ' · ' + esc(MECH_LABEL[r.transmission_mechanism] || r.transmission_mechanism) + '</span>' : '') + '</p>'
       + (f.compute ? '<p class="pc-k">' + esc(COMPUTE_LOCATIONS[f.compute]) + '</p>' : '')
       + '<h3><a href="' + pathOf(r.component_id) + '">' + esc(r.name) + '</a></h3>'
@@ -530,6 +576,7 @@
   };
 
   root.WHComponents = {
+    ACTUATOR_FILTERS: ACTUATOR_FILTERS, actuatorFacets: actuatorFacets,
     COMPUTE_LOCATIONS: COMPUTE_LOCATIONS, computeLocation: computeLocation, pathOf: pathOf, clip: clip, cardHtml: cardHtml,
     esc: esc, linkify: linkify, GROUPS: GROUPS, CLASS_ORDER: CLASS_ORDER, CLASS_LABEL: CLASS_LABEL, classOf: classOf,
     PRINCIPLES: PRINCIPLES, principleOf: principleOf, principleLabel: principleLabel, QUANTITIES: QUANTITIES, quantitiesOf: quantitiesOf,
