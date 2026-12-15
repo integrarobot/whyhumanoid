@@ -528,6 +528,46 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261214-arvato-louisville-stretch",
+      "plan": "ops/weekly-update/plans/WP-20261214-arvato-louisville-stretch.json",
+      "editions": [
+        "source:2024-10-29:arvato-louisville-stretch"
+      ],
+      "status": "written",
+      "operations": 1,
+      "cells": 19,
+      "private_cells": 19,
+      "private_payload": {
+        "sha256": "6710986d414188b55505cbbe153747696cef521f2e508c5276caf6bd3b0f20a4",
+        "cells": 19,
+        "delivery": "Private payload retained by the authorised native writer outside Git."
+      },
+      "write_receipt": "Direct user authorisation covers the native write followed by this review PR. Nineteen planned cells were reread through native CellData and independent plain values with zero differences; 25 prior cases and 154 checked model cells are unchanged. The new row is internal, so the public exporter omits it.",
+      "independent_readback": {
+        "cells_checked": 19,
+        "differences": 0,
+        "previous_case_records_unchanged": 25,
+        "previous_case_cells_unchanged": 494,
+        "model_neighbour_cells_unchanged": 154,
+        "unexpected_changes_in_read_scope": 0,
+        "native_google_sheets_visual_check": true,
+        "fresh_six_tab_export_public_snapshot_unchanged": true
+      },
+      "publication": {
+        "status": "held_by_user",
+        "native_review_status": "internal",
+        "case_id": "OR-C-ARVATO-LOUISVILLE-STRETCH",
+        "model_id": "OR-M-BD-STRETCH",
+        "review": "ops/other-robots/2026-12-14-arvato-louisville/review.md",
+        "receipt": "ops/other-robots/2026-12-14-arvato-louisville/native-readback-summary.json",
+        "reason": "User authorised master incorporation and a review PR; D1 and publication are explicitly deferred.",
+        "merge_authorized": false,
+        "pages_authorized": false,
+        "worker_authorized": false,
+        "d1_authorized": false
+      }
+    },
+    {
       "plan_id": "WP-20261214-robotics-data-supply",
       "plan": "ops/weekly-update/plans/WP-20261214-robotics-data-supply.json",
       "editions": [
