@@ -193,7 +193,7 @@ export function buildAtlas({ evidence, review: reviewOverride } = {}) {
   const count = (list, key, vocab, extra = []) => [...vocab, ...extra].map((v) => ({ id: v.id, label: v.label, count: list.filter((p) => p.tags[key].includes(v.id)).length }));
   const atlas = {
     title: 'Integrators',
-    note: 'Public snapshot of the Integrators tab of the Why Humanoid? master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.',
+    note: 'Public snapshot of the Integrators tab of the whyhumanoid master workbook: every provider with all 26 fields, as the sheet states them, plus tags read from the cells with fixed vocabularies and a reviewed evidence grouping. Records are provider and partner claims as recorded, not independently verified results. Free.',
     snapshot: index.snapshot ?? null,
     source: { tab: 'Integrators', table: 'IntegratorsCatalog', columns: INTEGRATOR_FIELDS.length, rows: rows.length },
     statuses: Object.entries(STATUS_CLASSES).map(([id, s]) => ({ id, ...s, count: providers.filter((p) => p.status === id).length, ids: providers.filter((p) => p.status === id).map((p) => p.id) })),
