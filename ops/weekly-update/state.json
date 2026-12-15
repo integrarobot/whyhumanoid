@@ -3010,7 +3010,7 @@
         "source:2026-12-08:loxxess-76f774",
         "source:2026-12-14:dajiangliu-river-changji-a130a1"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 39,
       "cells": 1058,
       "private_cells": 1058,
@@ -3020,7 +3020,23 @@
         "cells": 1058,
         "sha256": "8054be38c35e960c5d15b1fc90d20bf621262213d33b9c152357c96ddc26341d"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-deployments-trust-01",
+        "public_plan_sha256": "96806a78625bd28d75f69438d4aa19daf094105b1d400f2253d72030dd726a66",
+        "private_payload_sha256": "8054be38c35e960c5d15b1fc90d20bf621262213d33b9c152357c96ddc26341d",
+        "cells_checked": 1058,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 1058,
+        "differences": 0,
+        "neighbour_cells_checked": 269,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-deployments-trust-02",
@@ -3101,7 +3117,7 @@
         "source:2026-09-16:guangming-online-b2db5c",
         "source:2026-11-17:novares-a06fa3"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 161,
       "cells": 4783,
       "private_cells": 4783,
@@ -3111,7 +3127,23 @@
         "cells": 4783,
         "sha256": "48c5163e41ec4cfbc189518d02a7ccab367bdea9bca1fc67ee53bc1e364cf995"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-deployments-trust-02",
+        "public_plan_sha256": "7fc07a83d3895c319fab24ef296ce94f263db6b300e94db5cfc37d74c1dcb9e5",
+        "private_payload_sha256": "48c5163e41ec4cfbc189518d02a7ccab367bdea9bca1fc67ee53bc1e364cf995",
+        "cells_checked": 4783,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 4783,
+        "differences": 0,
+        "neighbour_cells_checked": 854,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-deployments-trust-03",
@@ -3180,7 +3212,7 @@
         "source:2026-03-07:beijing-daily-484bf5",
         "source:2026-04-10:nandu-bay-finance-via-ea-a6981f"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 98,
       "cells": 3073,
       "private_cells": 3073,
@@ -3190,7 +3222,23 @@
         "cells": 3073,
         "sha256": "e030defaf7afffe2c5986a46bc61fa371489811c33df137511e3d30647d09e44"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-deployments-trust-03",
+        "public_plan_sha256": "3677e6ef0baca603b1ffdbd1b30e079f3451639dc38a207f8815c4ae89f82a82",
+        "private_payload_sha256": "e030defaf7afffe2c5986a46bc61fa371489811c33df137511e3d30647d09e44",
+        "cells_checked": 3073,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 3073,
+        "differences": 0,
+        "neighbour_cells_checked": 695,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-deployments-trust-04",
@@ -3243,7 +3291,7 @@
         "source:2026-11-25:huxiu-86b936",
         "source:2026-11-21:xinhua-finance-9b73af"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 117,
       "cells": 3557,
       "private_cells": 3557,
@@ -3253,7 +3301,23 @@
         "cells": 3557,
         "sha256": "142ec688b684e54e21b89691248eae4d6bd8cd056eb0b672990edda84a7efcd0"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-deployments-trust-04",
+        "public_plan_sha256": "d561cc22e55390973968c19f4182bb10f96ec89baf76d87004bfd880522c4cb1",
+        "private_payload_sha256": "142ec688b684e54e21b89691248eae4d6bd8cd056eb0b672990edda84a7efcd0",
+        "cells_checked": 3557,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 3557,
+        "differences": 0,
+        "neighbour_cells_checked": 446,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-components-trust-01",
@@ -3345,12 +3409,28 @@
         "source:undated:cmp-brg-051",
         "source:undated:cmp-brg-052"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 91,
       "cells": 592,
       "private_cells": 0,
       "public_plan_sha256": "8038966ba91feb7fc7efab2ef15a362bba5b8076cbcbad5a0706e15da81f618c",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-components-trust-01",
+        "public_plan_sha256": "8038966ba91feb7fc7efab2ef15a362bba5b8076cbcbad5a0706e15da81f618c",
+        "private_payload_sha256": null,
+        "cells_checked": 592,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 592,
+        "differences": 0,
+        "neighbour_cells_checked": 3311,
+        "unexpected_changes": 0
+      }
     },
     {
       "plan_id": "WP-20261215-components-trust-02",
@@ -3470,12 +3550,28 @@
         "source:undated:cmp-mat-011",
         "source:undated:cmp-stp-001"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 114,
       "cells": 681,
       "private_cells": 0,
       "public_plan_sha256": "dcd1c9b377267c1c7a2ef0162d507b0c36142546420a8f998b6f0fd9c0cb2080",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-components-trust-02",
+        "public_plan_sha256": "dcd1c9b377267c1c7a2ef0162d507b0c36142546420a8f998b6f0fd9c0cb2080",
+        "private_payload_sha256": null,
+        "cells_checked": 681,
+        "differences": 0,
+        "source": "Native Google Sheets connector",
+        "workbook_modified_time": "2026-12-15T11:28:22.779Z"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the six writes, converted with tools/workbook-xlsx-to-json.py; whole workbook compared with the export of 2026-12-14T17:26:01.005Z plus the six plans",
+        "cells_checked": 681,
+        "differences": 0,
+        "neighbour_cells_checked": 4417,
+        "unexpected_changes": 0
+      }
     }
   ]
 }

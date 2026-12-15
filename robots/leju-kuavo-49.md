@@ -42,7 +42,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Public deployment cases
 
-- [Not disclosed](https://whyhumanoid.com/deployments/leju-kuavo-5w-unidentified-wrc/)
+- [Not disclosed and Zhaofeng (named for this solution); other customers not disclosed](https://whyhumanoid.com/deployments/leju-kuavo-5w-unidentified-wrc/)
 - [FAW Hongqi](https://whyhumanoid.com/deployments/leju-faw-hongqi-2025/)
 - [Zhaofeng Mechanical &amp; Electronic (兆丰机电)](https://whyhumanoid.com/deployments/leju-kuavo-zhaofeng-hangzhou/)
 - [BAIC Off-Road Vehicle (北汽越野车)](https://whyhumanoid.com/deployments/leju-kuavo-baic-offroad/)

@@ -655,7 +655,7 @@
    "precision": "quarter",
    "domain": {
     "start": "2022-01-01",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
    "series": [
     {
@@ -681,13 +681,41 @@
    ],
    "columns": [
     {
-     "key": "2022-Q3",
+     "key": "2022-Q1",
      "label": "2022",
+     "long": "Q1 2022",
+     "t": "2022-03-31",
+     "value": 1,
+     "segments": {
+      "ann": 1,
+      "unc": 0,
+      "pilot": 0,
+      "op": 0
+     },
+     "partial": false
+    },
+    {
+     "key": "2022-Q2",
+     "label": "",
+     "long": "Q2 2022",
+     "t": "2022-06-30",
+     "value": 1,
+     "segments": {
+      "ann": 1,
+      "unc": 0,
+      "pilot": 0,
+      "op": 0
+     },
+     "partial": false
+    },
+    {
+     "key": "2022-Q3",
+     "label": "",
      "long": "Q3 2022",
      "t": "2022-09-30",
-     "value": 0,
+     "value": 1,
      "segments": {
-      "ann": 0,
+      "ann": 1,
       "unc": 0,
       "pilot": 0,
       "op": 0
@@ -699,9 +727,9 @@
      "label": "",
      "long": "Q4 2022",
      "t": "2022-12-31",
-     "value": 1,
+     "value": 2,
      "segments": {
-      "ann": 0,
+      "ann": 1,
       "unc": 1,
       "pilot": 0,
       "op": 0
@@ -713,11 +741,11 @@
      "label": "2023",
      "long": "Q1 2023",
      "t": "2023-03-31",
-     "value": 4,
+     "value": 5,
      "segments": {
       "ann": 0,
       "unc": 1,
-      "pilot": 2,
+      "pilot": 3,
       "op": 1
      },
      "partial": false
@@ -727,12 +755,12 @@
      "label": "",
      "long": "Q2 2023",
      "t": "2023-06-30",
-     "value": 6,
+     "value": 7,
      "segments": {
       "ann": 0,
-      "unc": 1,
-      "pilot": 3,
-      "op": 2
+      "unc": 0,
+      "pilot": 4,
+      "op": 3
      },
      "partial": false
     },
@@ -741,12 +769,12 @@
      "label": "",
      "long": "Q3 2023",
      "t": "2023-09-30",
-     "value": 6,
+     "value": 7,
      "segments": {
       "ann": 0,
-      "unc": 3,
-      "pilot": 3,
-      "op": 0
+      "unc": 2,
+      "pilot": 4,
+      "op": 1
      },
      "partial": false
     },
@@ -755,12 +783,12 @@
      "label": "",
      "long": "Q4 2023",
      "t": "2023-12-31",
-     "value": 8,
+     "value": 10,
      "segments": {
       "ann": 0,
-      "unc": 2,
-      "pilot": 6,
-      "op": 0
+      "unc": 1,
+      "pilot": 8,
+      "op": 1
      },
      "partial": false
     },
@@ -769,12 +797,12 @@
      "label": "2024",
      "long": "Q1 2024",
      "t": "2024-03-31",
-     "value": 11,
+     "value": 12,
      "segments": {
       "ann": 1,
-      "unc": 3,
-      "pilot": 7,
-      "op": 0
+      "unc": 2,
+      "pilot": 8,
+      "op": 1
      },
      "partial": false
     },
@@ -783,12 +811,12 @@
      "label": "",
      "long": "Q2 2024",
      "t": "2024-06-30",
-     "value": 13,
+     "value": 14,
      "segments": {
       "ann": 2,
-      "unc": 3,
-      "pilot": 7,
-      "op": 1
+      "unc": 2,
+      "pilot": 8,
+      "op": 2
      },
      "partial": false
     },
@@ -797,12 +825,12 @@
      "label": "",
      "long": "Q3 2024",
      "t": "2024-09-30",
-     "value": 18,
+     "value": 19,
      "segments": {
       "ann": 2,
       "unc": 3,
       "pilot": 12,
-      "op": 1
+      "op": 2
      },
      "partial": false
     },
@@ -811,12 +839,12 @@
      "label": "",
      "long": "Q4 2024",
      "t": "2024-12-31",
-     "value": 22,
+     "value": 23,
      "segments": {
       "ann": 3,
       "unc": 2,
       "pilot": 14,
-      "op": 3
+      "op": 4
      },
      "partial": false
     },
@@ -825,12 +853,12 @@
      "label": "2025",
      "long": "Q1 2025",
      "t": "2025-03-31",
-     "value": 28,
+     "value": 31,
      "segments": {
       "ann": 4,
       "unc": 3,
-      "pilot": 18,
-      "op": 3
+      "pilot": 20,
+      "op": 4
      },
      "partial": false
     },
@@ -839,11 +867,11 @@
      "label": "",
      "long": "Q2 2025",
      "t": "2025-06-30",
-     "value": 35,
+     "value": 39,
      "segments": {
       "ann": 8,
-      "unc": 4,
-      "pilot": 19,
+      "unc": 6,
+      "pilot": 21,
       "op": 4
      },
      "partial": false
@@ -853,12 +881,12 @@
      "label": "",
      "long": "Q3 2025",
      "t": "2025-09-30",
-     "value": 40,
+     "value": 45,
      "segments": {
-      "ann": 12,
-      "unc": 5,
-      "pilot": 19,
-      "op": 4
+      "ann": 11,
+      "unc": 9,
+      "pilot": 22,
+      "op": 3
      },
      "partial": false
     },
@@ -867,11 +895,11 @@
      "label": "",
      "long": "Q4 2025",
      "t": "2025-12-31",
-     "value": 51,
+     "value": 59,
      "segments": {
-      "ann": 17,
-      "unc": 9,
-      "pilot": 21,
+      "ann": 16,
+      "unc": 13,
+      "pilot": 26,
       "op": 4
      },
      "partial": false
@@ -881,11 +909,11 @@
      "label": "2026",
      "long": "Q1 2026",
      "t": "2026-03-31",
-     "value": 71,
+     "value": 79,
      "segments": {
-      "ann": 21,
-      "unc": 11,
-      "pilot": 31,
+      "ann": 18,
+      "unc": 18,
+      "pilot": 35,
       "op": 8
      },
      "partial": false
@@ -895,12 +923,12 @@
      "label": "",
      "long": "Q2 2026",
      "t": "2026-06-30",
-     "value": 87,
+     "value": 101,
      "segments": {
-      "ann": 24,
-      "unc": 16,
-      "pilot": 38,
-      "op": 9
+      "ann": 20,
+      "unc": 27,
+      "pilot": 46,
+      "op": 8
      },
      "partial": false
     },
@@ -909,78 +937,78 @@
      "label": "",
      "long": "Q3 2026",
      "t": "2026-09-30",
-     "value": 112,
+     "value": 132,
      "segments": {
-      "ann": 25,
-      "unc": 30,
-      "pilot": 46,
-      "op": 11
+      "ann": 22,
+      "unc": 44,
+      "pilot": 58,
+      "op": 8
      },
      "partial": false
     },
     {
      "key": "2026-Q4",
      "label": "",
-     "long": "Q4 2026 (to 2026-12-14)",
-     "t": "2026-12-14",
-     "value": 176,
+     "long": "Q4 2026 (to 2026-12-15)",
+     "t": "2026-12-15",
+     "value": 192,
      "segments": {
-      "ann": 42,
-      "unc": 35,
-      "pilot": 81,
-      "op": 18
+      "ann": 37,
+      "unc": 51,
+      "pilot": 89,
+      "op": 15
      },
      "partial": true
     }
    ],
    "undated": {
     "label": "Date unknown",
-    "cases": 5,
-    "records": 14,
+    "cases": 3,
+    "records": 23,
     "segments": {
      "ann": 0,
      "unc": 3,
-     "pilot": 1,
-     "op": 1
+     "pilot": 0,
+     "op": 0
     }
    },
    "final": {
-    "cases": 176,
+    "cases": 192,
     "segments": {
-     "ann": 42,
-     "unc": 35,
-     "pilot": 81,
-     "op": 18
+     "ann": 37,
+     "unc": 51,
+     "pilot": 89,
+     "op": 15
     },
     "all_records_now": {
-     "ann": 42,
-     "unc": 38,
-     "pilot": 82,
-     "op": 19
+     "ann": 37,
+     "unc": 54,
+     "pilot": 89,
+     "op": 15
     }
    },
-   "summary": "By 2026-12-14, 176 of 181 cases have a dated source: 18 in operation, 81 pilot or trial, 35 unconfirmed, 42 announced.",
+   "summary": "By 2026-12-15, 192 of 195 cases have a dated source: 15 in operation, 89 pilot or trial, 51 unconfirmed, 37 announced.",
    "coverage": {
-    "included": 176,
-    "total": 181,
+    "included": 192,
+    "total": 195,
     "unit": "cases",
     "excluded": [
      {
       "reason": "Cases whose records all lack a publication date",
-      "count": 5
+      "count": 3
      },
      {
-      "reason": "Records without a publication date (of 328)",
-      "count": 14
+      "reason": "Records without a publication date (of 593)",
+      "count": 23
      }
     ],
-    "note": "4 records dated only by the current year or month count from the snapshot date. 6 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 18 in operation, 81 pilot or trial, 35 unconfirmed, 42 announced among the 176 dated cases. Undated evidence is kept apart and never assigned a date."
+    "note": "6 records dated only by the current year or month count from the snapshot date. 16 placed cases also have undated records, which are left out of their status. This chart and the case summaries use the same latest-source rule: currently 15 in operation, 89 pilot or trial, 51 unconfirmed, 37 announced among the 192 dated cases. Undated evidence is kept apart and never assigned a date."
    },
    "status": "partial",
-   "status_note": "176 of 181 cases placed in time; 5 cases with no dated record stay in the date-unknown bar, outside the time series.",
+   "status_note": "192 of 195 cases placed in time; 3 cases with no dated record stay in the date-unknown bar, outside the time series.",
    "sources": [
     {
-     "label": "Deployments public summaries, snapshot 2026-12-14",
+     "label": "Deployments public summaries, snapshot 2026-12-15",
      "url": "/data/preview/deployments.json"
     }
    ],
@@ -995,148 +1023,164 @@
     ],
     "rows": [
      [
+      "Q1 2022",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "Q2 2022",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
       "Q3 2022",
       "0",
       "0",
       "0",
-      "0",
-      "0"
+      "1",
+      "1"
      ],
      [
       "Q4 2022",
       "0",
       "0",
       "1",
-      "0",
-      "1"
+      "1",
+      "2"
      ],
      [
       "Q1 2023",
       "1",
-      "2",
+      "3",
       "1",
       "0",
-      "4"
+      "5"
      ],
      [
       "Q2 2023",
-      "2",
       "3",
-      "1",
+      "4",
       "0",
-      "6"
+      "0",
+      "7"
      ],
      [
       "Q3 2023",
+      "1",
+      "4",
+      "2",
       "0",
-      "3",
-      "3",
-      "0",
-      "6"
+      "7"
      ],
      [
       "Q4 2023",
+      "1",
+      "8",
+      "1",
       "0",
-      "6",
-      "2",
-      "0",
-      "8"
+      "10"
      ],
      [
       "Q1 2024",
-      "0",
-      "7",
-      "3",
       "1",
-      "11"
+      "8",
+      "2",
+      "1",
+      "12"
      ],
      [
       "Q2 2024",
-      "1",
-      "7",
-      "3",
       "2",
-      "13"
+      "8",
+      "2",
+      "2",
+      "14"
      ],
      [
       "Q3 2024",
-      "1",
+      "2",
       "12",
       "3",
       "2",
-      "18"
+      "19"
      ],
      [
       "Q4 2024",
-      "3",
+      "4",
       "14",
       "2",
       "3",
-      "22"
+      "23"
      ],
      [
       "Q1 2025",
-      "3",
-      "18",
+      "4",
+      "20",
       "3",
       "4",
-      "28"
+      "31"
      ],
      [
       "Q2 2025",
       "4",
-      "19",
-      "4",
+      "21",
+      "6",
       "8",
-      "35"
+      "39"
      ],
      [
       "Q3 2025",
-      "4",
-      "19",
-      "5",
-      "12",
-      "40"
+      "3",
+      "22",
+      "9",
+      "11",
+      "45"
      ],
      [
       "Q4 2025",
       "4",
-      "21",
-      "9",
-      "17",
-      "51"
+      "26",
+      "13",
+      "16",
+      "59"
      ],
      [
       "Q1 2026",
       "8",
-      "31",
-      "11",
-      "21",
-      "71"
+      "35",
+      "18",
+      "18",
+      "79"
      ],
      [
       "Q2 2026",
-      "9",
-      "38",
-      "16",
-      "24",
-      "87"
+      "8",
+      "46",
+      "27",
+      "20",
+      "101"
      ],
      [
       "Q3 2026",
-      "11",
-      "46",
-      "30",
-      "25",
-      "112"
+      "8",
+      "58",
+      "44",
+      "22",
+      "132"
      ],
      [
-      "Q4 2026 (to 2026-12-14)",
-      "18",
-      "81",
-      "35",
-      "42",
-      "176"
+      "Q4 2026 (to 2026-12-15)",
+      "15",
+      "89",
+      "51",
+      "37",
+      "192"
      ]
     ]
    }

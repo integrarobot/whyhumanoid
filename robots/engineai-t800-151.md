@@ -45,6 +45,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Public deployment cases
 
+- [Luxshare](https://whyhumanoid.com/deployments/engineai-luxshare-suzhou-reported/)
 - [Luxshare Precision](https://whyhumanoid.com/deployments/engineai-t800-luxshare-suzhou/)
 
 ## Sources and checks
