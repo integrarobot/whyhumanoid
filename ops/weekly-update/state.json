@@ -4648,12 +4648,270 @@
         "source:undated:humanoids-130-roboto-01-roboto-origin",
         "source:undated:humanoids-137-darwin-0"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 79,
       "cells": 454,
       "private_cells": 0,
       "public_plan_sha256": "a65e22c6d1944f6ed18f646e72ce479883a157f623e109bd5683db8ec98764c9",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-humanoids-trust-01",
+        "plan_sha256": "a65e22c6d1944f6ed18f646e72ce479883a157f623e109bd5683db8ec98764c9",
+        "private_payload_sha256": null,
+        "cells_checked": 454,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 454,
+        "differences": 0,
+        "superseded_cells": "The Buyer checks text of one row (45 in plan 01, 174 in plan 02) was reworded later by WP-20261215-humanoids-trust-04."
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "humanoids-1",
+            "workflow_run": 49555387423,
+            "run_id": "imp_BQZywErQNmb_GAsC",
+            "snapshot": "2026-12-15T13:50:44.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-2",
+            "workflow_run": 49555775084,
+            "run_id": "imp_jqOZbY2Ct17WmCo-",
+            "snapshot": "2026-12-15T13:52:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-3",
+            "workflow_run": 49556400266,
+            "run_id": "imp_iONjKKb8Fuy6Mxqq",
+            "snapshot": "2026-12-15T13:55:41.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-4",
+            "workflow_run": 49557048638,
+            "run_id": "imp__bHJy7DWP7mApAhE",
+            "snapshot": "2026-12-15T13:58:50.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-5",
+            "workflow_run": 49557315970,
+            "run_id": "imp__md4oUJiDQlnH8or",
+            "snapshot": "2026-12-15T14:01:32.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-6",
+            "workflow_run": 49557903931,
+            "run_id": "imp__hhWjjJhXAKZlKN_",
+            "snapshot": "2026-12-15T14:02:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-7",
+            "workflow_run": 49558189638,
+            "run_id": "imp_5Tt72oaUPZivdOVX",
+            "snapshot": "2026-12-15T14:04:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-8",
+            "workflow_run": 49558481069,
+            "run_id": "imp_ZAQXRq0pWphl-BCZ",
+            "snapshot": "2026-12-15T14:06:03.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-9",
+            "workflow_run": 49558796394,
+            "run_id": "imp_PdltY2RhHbx63WAO",
+            "snapshot": "2026-12-15T14:07:26.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-10",
+            "workflow_run": 49559115105,
+            "run_id": "imp_IQ-YcvlqtP_mg02f",
+            "snapshot": "2026-12-15T14:08:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 16,
+                "removed": 0,
+                "unchanged": 243
+              }
+            },
+            "estimated_rows_written": 453
+          },
+          {
+            "step": "late-1",
+            "workflow_run": 49565986009,
+            "run_id": "imp_CGVbNdtapJk-K-zV",
+            "snapshot": "2026-12-15T14:41:45.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 484
+          },
+          {
+            "step": "late-2",
+            "workflow_run": 49566317515,
+            "run_id": "imp_cviXkpdtTF7XPMnu",
+            "snapshot": "2026-12-15T14:43:21.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 12,
+                "removed": 0,
+                "unchanged": 247
+              }
+            },
+            "estimated_rows_written": 393
+          }
+        ],
+        "api": {
+          "humanoids_rows": 257,
+          "records_imported": 228,
+          "planned_fields_still_old": 0,
+          "fields_changed_by_public_text_cleaning": 46,
+          "not_served_by_api": [
+            "CoPAEI (Unsupervized)",
+            "Honghu home concept (Changhong)",
+            "Roger (Minerva Humanoids)",
+            "Syntro (WorkFar)"
+          ],
+          "not_served_note": "Published on the website. They are new rows for the database and their admission is on hold, so the API and the website do not have the same number of records. Primus P1 is held on both.",
+          "unresolved_identity_records": 29
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-humanoids-trust-02",
@@ -4768,12 +5026,270 @@
         "source:undated:humanoids-238-t1",
         "source:undated:humanoids-264-copaei"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 108,
       "cells": 712,
       "private_cells": 0,
       "public_plan_sha256": "69f6d672a3fae761997d337fabd8530b823bedda4ddab89d4e78b5a598e641fd",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-humanoids-trust-02",
+        "plan_sha256": "69f6d672a3fae761997d337fabd8530b823bedda4ddab89d4e78b5a598e641fd",
+        "private_payload_sha256": null,
+        "cells_checked": 712,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 712,
+        "differences": 0,
+        "superseded_cells": "The Buyer checks text of one row (45 in plan 01, 174 in plan 02) was reworded later by WP-20261215-humanoids-trust-04."
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "humanoids-1",
+            "workflow_run": 49555387423,
+            "run_id": "imp_BQZywErQNmb_GAsC",
+            "snapshot": "2026-12-15T13:50:44.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-2",
+            "workflow_run": 49555775084,
+            "run_id": "imp_jqOZbY2Ct17WmCo-",
+            "snapshot": "2026-12-15T13:52:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-3",
+            "workflow_run": 49556400266,
+            "run_id": "imp_iONjKKb8Fuy6Mxqq",
+            "snapshot": "2026-12-15T13:55:41.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-4",
+            "workflow_run": 49557048638,
+            "run_id": "imp__bHJy7DWP7mApAhE",
+            "snapshot": "2026-12-15T13:58:50.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-5",
+            "workflow_run": 49557315970,
+            "run_id": "imp__md4oUJiDQlnH8or",
+            "snapshot": "2026-12-15T14:01:32.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-6",
+            "workflow_run": 49557903931,
+            "run_id": "imp__hhWjjJhXAKZlKN_",
+            "snapshot": "2026-12-15T14:02:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-7",
+            "workflow_run": 49558189638,
+            "run_id": "imp_5Tt72oaUPZivdOVX",
+            "snapshot": "2026-12-15T14:04:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-8",
+            "workflow_run": 49558481069,
+            "run_id": "imp_ZAQXRq0pWphl-BCZ",
+            "snapshot": "2026-12-15T14:06:03.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-9",
+            "workflow_run": 49558796394,
+            "run_id": "imp_PdltY2RhHbx63WAO",
+            "snapshot": "2026-12-15T14:07:26.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-10",
+            "workflow_run": 49559115105,
+            "run_id": "imp_IQ-YcvlqtP_mg02f",
+            "snapshot": "2026-12-15T14:08:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 16,
+                "removed": 0,
+                "unchanged": 243
+              }
+            },
+            "estimated_rows_written": 453
+          },
+          {
+            "step": "late-1",
+            "workflow_run": 49565986009,
+            "run_id": "imp_CGVbNdtapJk-K-zV",
+            "snapshot": "2026-12-15T14:41:45.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 484
+          },
+          {
+            "step": "late-2",
+            "workflow_run": 49566317515,
+            "run_id": "imp_cviXkpdtTF7XPMnu",
+            "snapshot": "2026-12-15T14:43:21.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 12,
+                "removed": 0,
+                "unchanged": 247
+              }
+            },
+            "estimated_rows_written": 393
+          }
+        ],
+        "api": {
+          "humanoids_rows": 257,
+          "records_imported": 228,
+          "planned_fields_still_old": 0,
+          "fields_changed_by_public_text_cleaning": 46,
+          "not_served_by_api": [
+            "CoPAEI (Unsupervized)",
+            "Honghu home concept (Changhong)",
+            "Roger (Minerva Humanoids)",
+            "Syntro (WorkFar)"
+          ],
+          "not_served_note": "Published on the website. They are new rows for the database and their admission is on hold, so the API and the website do not have the same number of records. Primus P1 is held on both.",
+          "unresolved_identity_records": 29
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-humanoids-trust-03",
@@ -4823,12 +5339,269 @@
         "source:2026-08-07:humanoids-257-atom-w",
         "source:undated:humanoids-258-lumo-l1"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 43,
       "cells": 330,
       "private_cells": 0,
       "public_plan_sha256": "6c6fb9051f9249dcdf101672b28333571b90aab235ee2fc7c2bf7ee3d3d22947",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-humanoids-trust-03",
+        "plan_sha256": "6c6fb9051f9249dcdf101672b28333571b90aab235ee2fc7c2bf7ee3d3d22947",
+        "private_payload_sha256": null,
+        "cells_checked": 330,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 330,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "humanoids-1",
+            "workflow_run": 49555387423,
+            "run_id": "imp_BQZywErQNmb_GAsC",
+            "snapshot": "2026-12-15T13:50:44.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-2",
+            "workflow_run": 49555775084,
+            "run_id": "imp_jqOZbY2Ct17WmCo-",
+            "snapshot": "2026-12-15T13:52:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-3",
+            "workflow_run": 49556400266,
+            "run_id": "imp_iONjKKb8Fuy6Mxqq",
+            "snapshot": "2026-12-15T13:55:41.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-4",
+            "workflow_run": 49557048638,
+            "run_id": "imp__bHJy7DWP7mApAhE",
+            "snapshot": "2026-12-15T13:58:50.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-5",
+            "workflow_run": 49557315970,
+            "run_id": "imp__md4oUJiDQlnH8or",
+            "snapshot": "2026-12-15T14:01:32.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-6",
+            "workflow_run": 49557903931,
+            "run_id": "imp__hhWjjJhXAKZlKN_",
+            "snapshot": "2026-12-15T14:02:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-7",
+            "workflow_run": 49558189638,
+            "run_id": "imp_5Tt72oaUPZivdOVX",
+            "snapshot": "2026-12-15T14:04:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-8",
+            "workflow_run": 49558481069,
+            "run_id": "imp_ZAQXRq0pWphl-BCZ",
+            "snapshot": "2026-12-15T14:06:03.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-9",
+            "workflow_run": 49558796394,
+            "run_id": "imp_PdltY2RhHbx63WAO",
+            "snapshot": "2026-12-15T14:07:26.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-10",
+            "workflow_run": 49559115105,
+            "run_id": "imp_IQ-YcvlqtP_mg02f",
+            "snapshot": "2026-12-15T14:08:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 16,
+                "removed": 0,
+                "unchanged": 243
+              }
+            },
+            "estimated_rows_written": 453
+          },
+          {
+            "step": "late-1",
+            "workflow_run": 49565986009,
+            "run_id": "imp_CGVbNdtapJk-K-zV",
+            "snapshot": "2026-12-15T14:41:45.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 484
+          },
+          {
+            "step": "late-2",
+            "workflow_run": 49566317515,
+            "run_id": "imp_cviXkpdtTF7XPMnu",
+            "snapshot": "2026-12-15T14:43:21.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 12,
+                "removed": 0,
+                "unchanged": 247
+              }
+            },
+            "estimated_rows_written": 393
+          }
+        ],
+        "api": {
+          "humanoids_rows": 257,
+          "records_imported": 228,
+          "planned_fields_still_old": 0,
+          "fields_changed_by_public_text_cleaning": 46,
+          "not_served_by_api": [
+            "CoPAEI (Unsupervized)",
+            "Honghu home concept (Changhong)",
+            "Roger (Minerva Humanoids)",
+            "Syntro (WorkFar)"
+          ],
+          "not_served_note": "Published on the website. They are new rows for the database and their admission is on hold, so the API and the website do not have the same number of records. Primus P1 is held on both.",
+          "unresolved_identity_records": 29
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-humanoids-trust-04",
@@ -4837,12 +5610,269 @@
         "source:undated:humanoids-45-nadia",
         "source:undated:humanoids-174-xialan-r03"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 2,
       "cells": 2,
       "private_cells": 0,
       "public_plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-humanoids-trust-04",
+        "plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
+        "private_payload_sha256": null,
+        "cells_checked": 2,
+        "differences": 0,
+        "verified_at": "2026-12-15T12:54:49.892Z",
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 2,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "humanoids-1",
+            "workflow_run": 49555387423,
+            "run_id": "imp_BQZywErQNmb_GAsC",
+            "snapshot": "2026-12-15T13:50:44.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-2",
+            "workflow_run": 49555775084,
+            "run_id": "imp_jqOZbY2Ct17WmCo-",
+            "snapshot": "2026-12-15T13:52:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-3",
+            "workflow_run": 49556400266,
+            "run_id": "imp_iONjKKb8Fuy6Mxqq",
+            "snapshot": "2026-12-15T13:55:41.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-4",
+            "workflow_run": 49557048638,
+            "run_id": "imp__bHJy7DWP7mApAhE",
+            "snapshot": "2026-12-15T13:58:50.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-5",
+            "workflow_run": 49557315970,
+            "run_id": "imp__md4oUJiDQlnH8or",
+            "snapshot": "2026-12-15T14:01:32.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-6",
+            "workflow_run": 49557903931,
+            "run_id": "imp__hhWjjJhXAKZlKN_",
+            "snapshot": "2026-12-15T14:02:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-7",
+            "workflow_run": 49558189638,
+            "run_id": "imp_5Tt72oaUPZivdOVX",
+            "snapshot": "2026-12-15T14:04:28.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-8",
+            "workflow_run": 49558481069,
+            "run_id": "imp_ZAQXRq0pWphl-BCZ",
+            "snapshot": "2026-12-15T14:06:03.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-9",
+            "workflow_run": 49558796394,
+            "run_id": "imp_PdltY2RhHbx63WAO",
+            "snapshot": "2026-12-15T14:07:26.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 501
+          },
+          {
+            "step": "humanoids-10",
+            "workflow_run": 49559115105,
+            "run_id": "imp_IQ-YcvlqtP_mg02f",
+            "snapshot": "2026-12-15T14:08:58.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 16,
+                "removed": 0,
+                "unchanged": 243
+              }
+            },
+            "estimated_rows_written": 453
+          },
+          {
+            "step": "late-1",
+            "workflow_run": 49565986009,
+            "run_id": "imp_CGVbNdtapJk-K-zV",
+            "snapshot": "2026-12-15T14:41:45.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 20,
+                "removed": 0,
+                "unchanged": 239
+              }
+            },
+            "estimated_rows_written": 484
+          },
+          {
+            "step": "late-2",
+            "workflow_run": 49566317515,
+            "run_id": "imp_cviXkpdtTF7XPMnu",
+            "snapshot": "2026-12-15T14:43:21.000Z",
+            "scope": [
+              "humanoids"
+            ],
+            "changes": {
+              "humanoids": {
+                "added": 0,
+                "changed": 12,
+                "removed": 0,
+                "unchanged": 247
+              }
+            },
+            "estimated_rows_written": 393
+          }
+        ],
+        "api": {
+          "humanoids_rows": 257,
+          "records_imported": 228,
+          "planned_fields_still_old": 0,
+          "fields_changed_by_public_text_cleaning": 46,
+          "not_served_by_api": [
+            "CoPAEI (Unsupervized)",
+            "Honghu home concept (Changhong)",
+            "Roger (Minerva Humanoids)",
+            "Syntro (WorkFar)"
+          ],
+          "not_served_note": "Published on the website. They are new rows for the database and their admission is on hold, so the API and the website do not have the same number of records. Primus P1 is held on both.",
+          "unresolved_identity_records": 29
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-safety-manufacturing-trust-01",
@@ -4879,7 +5909,7 @@
         "source:2026-07-26:new-manufacturing-evidence-mfg-figure-output-1000",
         "source:2026-08-29:new-manufacturing-evidence-mfg-agibot-minth-serbia"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 30,
       "cells": 296,
       "private_cells": 296,
@@ -4889,7 +5919,36 @@
         "cells": 296,
         "sha256": "c4d75db87ca390098581ad7d90d36c381a00c2fa41b532676961a72e897e8cc1"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-safety-manufacturing-trust-01",
+        "plan_sha256": "f61ab785b6425ec99399a7171cd3a15539ec4d671fac2e0db64c10cd7b5e4ef2",
+        "private_payload_sha256": "c4d75db87ca390098581ad7d90d36c381a00c2fa41b532676961a72e897e8cc1",
+        "cells_checked": 296,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 296,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [],
+        "api": {
+          "note": "Published as static snapshots; these tabs have no table in D1."
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-companies-trust-01",
@@ -4963,7 +6022,7 @@
         "source:undated:associations-42-assoc-related-vdma-robotics-automation",
         "source:undated:associations-36-assoc-related-british-automation-robotics-as"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 67,
       "cells": 266,
       "private_cells": 49,
@@ -4973,7 +6032,38 @@
         "cells": 49,
         "sha256": "18f7780770cfa5ea8583443ec8f228ed8b4f095d648ddb082d3d1a070ffb9cd8"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-companies-trust-01",
+        "plan_sha256": "ba589de8b769b58ffda5f637f70e816ad8e91a740b4693b05dea6491cda45dcc",
+        "private_payload_sha256": "18f7780770cfa5ea8583443ec8f228ed8b4f095d648ddb082d3d1a070ffb9cd8",
+        "cells_checked": 266,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 266,
+        "differences": 0
+      },
+      "partial_publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [],
+        "api": {
+          "note": "No import yet."
+        },
+        "scope": "Component Suppliers only"
+      },
+      "next": "Integrators: publish in a separate pull request after the evidence of 50 providers is read again against the new cells, then import. Associations stays internal under the access matrix."
     },
     {
       "plan_id": "WP-20261215-datasets-benchmarks-trust-01",
@@ -5051,7 +6141,7 @@
         "source:undated:benchmarks-40-efe-98-playground-short-form",
         "source:undated:benchmarks-30-six-easy-tasks-set"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 71,
       "cells": 276,
       "private_cells": 1,
@@ -5061,7 +6151,245 @@
         "cells": 1,
         "sha256": "40422e5ad5bc9ed5ff6bdc3ee56975a1a26ae4787858b370891c1fc65291e391"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-datasets-benchmarks-trust-01",
+        "plan_sha256": "f94a236b82372ce33d77174d0c07e639ec47eac6506fc78e43a69ae1f1593c94",
+        "private_payload_sha256": "40422e5ad5bc9ed5ff6bdc3ee56975a1a26ae4787858b370891c1fc65291e391",
+        "cells_checked": 276,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 276,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "benchmarks-1",
+            "workflow_run": 49559975112,
+            "run_id": "imp_xCQDv9Z7hrxi5yV0",
+            "snapshot": "2026-12-15T14:13:17.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 8,
+                "removed": 0,
+                "unchanged": 31
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4289
+          },
+          {
+            "step": "benchmarks-2",
+            "workflow_run": 49560399312,
+            "run_id": "imp_V-NFE8HekxizcAdJ",
+            "snapshot": "2026-12-15T14:15:16.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 8,
+                "removed": 0,
+                "unchanged": 31
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4289
+          },
+          {
+            "step": "benchmarks-3",
+            "workflow_run": 49560739014,
+            "run_id": "imp_bfPWhWpAJNqhAu2i",
+            "snapshot": "2026-12-15T14:16:54.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 5,
+                "removed": 0,
+                "unchanged": 34
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4256
+          },
+          {
+            "step": "benchmarks-4",
+            "workflow_run": 49561069252,
+            "run_id": "imp_GQq--n1i-lvlftdC",
+            "snapshot": "2026-12-15T14:18:28.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 2,
+                "removed": 0,
+                "unchanged": 37
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4223
+          },
+          {
+            "step": "benchmarks-5",
+            "workflow_run": 49561397307,
+            "run_id": "imp_r-Bk8Kymwrej--Xh",
+            "snapshot": "2026-12-15T14:20:04.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 2,
+                "removed": 0,
+                "unchanged": 37
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4223
+          },
+          {
+            "step": "benchmarks-6",
+            "workflow_run": 49561726715,
+            "run_id": null,
+            "snapshot": "2026-12-15T14:21:34.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 2,
+                "removed": 0,
+                "unchanged": 37
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4223,
+            "receipt_note": "GitHub run 49561726715 finished with success, but its log has no output for the import step. Changes are those of the dry run 49561563171. Verified from the API: snapshot 2026-12-15T14:21:34Z, both benchmarks and their 348 results equal the published atlas, 39 benchmarks and 4160 results in total. run_id not recovered."
+          },
+          {
+            "step": "benchmarks-7",
+            "workflow_run": 49562349757,
+            "run_id": "imp_0KGs7HfmGW2BzbKL",
+            "snapshot": "2026-12-15T14:25:06.000Z",
+            "scope": [
+              "benchmarks",
+              "benchmark-results"
+            ],
+            "changes": {
+              "benchmarks": {
+                "added": 0,
+                "changed": 6,
+                "removed": 0,
+                "unchanged": 33
+              },
+              "benchmark-results": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 4160
+              }
+            },
+            "estimated_rows_written": 4267
+          },
+          {
+            "step": "datasets-trust",
+            "workflow_run": 49565513192,
+            "run_id": "imp_4fNzbVN4ybxHOFal",
+            "snapshot": "2026-12-15T14:39:48.000Z",
+            "scope": [
+              "datasets",
+              "dataset-metrics"
+            ],
+            "changes": {
+              "datasets": {
+                "added": 0,
+                "changed": 38,
+                "removed": 0,
+                "unchanged": 8
+              },
+              "dataset-metrics": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 82
+              }
+            },
+            "estimated_rows_written": 548
+          }
+        ],
+        "api": {
+          "benchmarks_rows": 39,
+          "benchmark_results": 4160,
+          "datasets_rows": 46,
+          "dataset_metrics": 82,
+          "content_differences_from_site": 0,
+          "held": [
+            "ds-form-hoi and its 9 metrics"
+          ]
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-offers-evidence-trust-01",
@@ -5146,7 +6474,7 @@
         "source:undated:new-offer-evidence-oev-b5-046",
         "source:undated:new-offer-evidence-oev-b5-047"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 78,
       "cells": 832,
       "private_cells": 832,
@@ -5156,7 +6484,36 @@
         "cells": 832,
         "sha256": "3b3e74c63a7d39a0976e2eb82a3c1406758b56f58389be258972a38917f07b29"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-offers-evidence-trust-01",
+        "plan_sha256": "722a25d9008a4e7aab51a192b42dcfa751a86d04ab9ad6963d116dc1bfaaa0f4",
+        "private_payload_sha256": "3b3e74c63a7d39a0976e2eb82a3c1406758b56f58389be258972a38917f07b29",
+        "cells_checked": 832,
+        "differences": 0,
+        "verified_at": null,
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 832,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [],
+        "api": {
+          "note": "Published as static snapshots; these tabs have no table in D1."
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-software-simulators-trust-01",
@@ -5327,7 +6684,7 @@
         "source:2025-07-14:simulators-8-simulator",
         "source:undated:simulators-19-simulator"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 164,
       "cells": 277,
       "private_cells": 32,
@@ -5337,7 +6694,57 @@
         "cells": 32,
         "sha256": "ce4cbd3e05762701053b95d883531a9eba6e38cf144fdccd8759b299744209d7"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-software-simulators-trust-01",
+        "plan_sha256": "9c0a06256506c1b49e15597233dbf6d38d3f86f7581192f8018d2869501c6c38",
+        "private_payload_sha256": null,
+        "cells_checked": 277,
+        "differences": 0,
+        "verified_at": "2026-12-15T12:56:28.380Z",
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 277,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [
+          {
+            "step": "software",
+            "workflow_run": 49559401172,
+            "run_id": "imp_Laz1LcwuP6_AbzFu",
+            "snapshot": "2026-12-15T14:10:25.000Z",
+            "scope": [
+              "software"
+            ],
+            "changes": {
+              "software": {
+                "added": 0,
+                "changed": 105,
+                "removed": 0,
+                "unchanged": 93
+              }
+            },
+            "estimated_rows_written": 1551
+          }
+        ],
+        "api": {
+          "software_rows": 198,
+          "differences_from_site": 0,
+          "note": "Simulators are published as a static snapshot."
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-other-robots-trust-01",
@@ -5433,7 +6840,7 @@
         "source:undated:other-robot-models-100-or-m-parol6",
         "source:undated:other-robot-models-101-or-m-openbot"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 89,
       "cells": 203,
       "private_cells": 203,
@@ -5443,7 +6850,45 @@
         "cells": 203,
         "sha256": "f90f7509d4f420cc0b7a1e8bd72e2853ce61ed61938ec37762d9cefc88cfda4f"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-other-robots-trust-01",
+        "plan_sha256": "46dae736138549f9e46f8012a5a47898f622f1e084627102f9866c8bff1d0b63",
+        "private_payload_sha256": null,
+        "cells_checked": 203,
+        "differences": 0,
+        "verified_at": "2026-12-15T12:56:28.380Z",
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 203,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [],
+        "api": {
+          "note": "Other Robot Models is published as a static snapshot. The Other Robots table was not changed by this plan.",
+          "other_robots_rows": 577,
+          "site_rows": 581,
+          "differences_in_shared_rows": 0,
+          "not_served_by_api": [
+            "Viscous ROV",
+            "RoboCook",
+            "Rhosie",
+            "Milo"
+          ]
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-other-robots-trust-02",
@@ -5542,7 +6987,7 @@
         "source:undated:other-robot-models-200-or-m-robo-t1",
         "source:2018-04-22:other-robot-models-201-or-m-robokind-milo"
       ],
-      "status": "awaiting_write",
+      "status": "published",
       "operations": 92,
       "cells": 230,
       "private_cells": 230,
@@ -5552,7 +6997,45 @@
         "cells": 230,
         "sha256": "c7e3c2fa62e5048fd660d9a38a24d93fd670c7c93edcd21f5c54961d6bff533b"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "plan_id": "WP-20261215-other-robots-trust-02",
+        "plan_sha256": "6d0261121b955c59cbec007d62422e2558b4f4f31b988e8349eb28d9eb5ba70c",
+        "private_payload_sha256": null,
+        "cells_checked": 230,
+        "differences": 0,
+        "verified_at": "2026-12-15T12:58:00.276Z",
+        "source": "Native Google Sheets connector (Codex)"
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after the eleven writes; every planned cell compared, and the rest of the workbook compared with the previous export",
+        "workbook_modified_time": "2026-12-15T12:57:45.385Z",
+        "cells_checked": 230,
+        "differences": 0
+      },
+      "publication": {
+        "content_pr": 875,
+        "content_head": "d8767d866af2728dfbe4183438997b942f5e7ce6",
+        "merge_commit": "a3b05a8dd75557a2e36003e14e9385846dfd9f2e",
+        "pr_ci_run": 49550761241,
+        "pages_run": 49554524380,
+        "static_files_compared": 1383,
+        "static_content_differences": 0,
+        "comparison_note": "Whitespace, agent meta tags, e-mail protection and analytics added by Cloudflare are ignored in HTML files.",
+        "imports": [],
+        "api": {
+          "note": "Other Robot Models is published as a static snapshot. The Other Robots table was not changed by this plan.",
+          "other_robots_rows": 577,
+          "site_rows": 581,
+          "differences_in_shared_rows": 0,
+          "not_served_by_api": [
+            "Viscous ROV",
+            "RoboCook",
+            "Rhosie",
+            "Milo"
+          ]
+        }
+      }
     }
   ]
 }
