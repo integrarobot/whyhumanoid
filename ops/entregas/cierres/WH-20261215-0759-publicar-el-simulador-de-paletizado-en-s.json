@@ -39,8 +39,9 @@
     "Resultados a 120 s (llenos/en expedición/segundos de espera): base 3/2/36, apilado rápido 4/2/72, AMR rápido 5/4/0.",
     "CSS, JS, seis imágenes, licencia y sitemap públicos idénticos byte a byte; CSP servida igual a la registrada, sin cambios.",
     "El HTML público solo difiere en una línea de metadatos agent:* ajena al repositorio, presente también en otras páginas.",
-    "Canónica correcta y enlaces a las fuentes con respuesta 200."
+    "Canónica correcta y enlaces a las fuentes con respuesta 200.",
+    "Verificación independiente de Codex en producción, comunicada en el hilo: 47 de 47 comprobaciones; su conector confirma la fusión 903fea4 y Pages 49483566595 (build, deploy y report)."
   ],
   "pendientes": [],
-  "siguiente_accion": "Codex ejecuta su verificación independiente de producción. Al integrar la interfaz común de Simulators, conservar el enlace y la ruta del laboratorio."
+  "siguiente_accion": "Al integrar la interfaz común de Simulators, conservar el enlace y la ruta del laboratorio."
 }
