@@ -230,7 +230,7 @@ export function renderCasePage(c, links, { historyLine = '' } = {}) {
 <dt>Latest status</dt><dd>${esc(c.status.detail)} (${esc(c.status.label)}), as of ${esc(dayText(c.status.as_of))}</dd>
 <dt>Reported by</dt><dd>${esc(c.review.label)}</dd>
 <dt>Evidence dates</dt><dd>${esc(c.first_date === c.last_date ? dayText(c.last_date) : `${dayText(c.first_date)} to ${dayText(c.last_date)}`)}</dd>
-${historyLine}</dl></section>
+${historyLine}</dl></section>${c.slug === 'ubtech-cruzr-s2-loxxess-bor-2026' ? '\n<section><h2>Try the workflow</h2><p><a href="/simulators/labs/palletizing-flow/">Palletizing flow lab</a>: compare stacking and transport with invented timings. This exercise is not a reconstruction or a measured result of the LOXXESS pilot.</p></section>' : ''}
 <section><h2>Sources</h2>${sourcesHtml(c)}<p class="key">Each source is a public document as recorded by the research team. Its claims are summarised above as a status, not quoted.</p></section>
 <section><h2>Evidence records</h2>${recordsHtml(c)}</section>
 <section class="dc-paid"><h2>With the data subscription</h2><p>For this case: ${esc(PAID_CASE.join('; '))}. Missing information stays missing.</p></section>`;

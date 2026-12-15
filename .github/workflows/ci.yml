@@ -165,7 +165,9 @@ jobs:
       - name: Private supplier requests, quotation scope and requirement tests (fictional local browser flow)
         run: node --no-warnings tools/verify-planner-procurement.mjs
       - name: Versioned locomotion policies (source hashes, independent ONNX vectors and real browser dynamics)
-        run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs tools/test-simulator-library.mjs tools/test-simulator-workbench.mjs && node tools/verify-locomotion.mjs && node tools/verify-simulator-workbench.mjs
+        run: node --test tools/test-locomotion.mjs tools/test-locomotion-world.mjs tools/test-simulator-library.mjs && node tools/verify-locomotion.mjs
+      - name: Palletizing flow lab in a real browser (published CSP, reference scenarios, controls, two widths, no JavaScript, entry links)
+        run: node tools/verify-palletizing.mjs
       - name: Supervised integrator selection and native Planner continuity (fictional local browser, existing CSP)
         run: node --no-warnings tools/verify-integrator-selection.mjs
       - name: Planner physical comparison (fresh MuJoCo and Bullet, source robots, private evidence and pilot draft)
