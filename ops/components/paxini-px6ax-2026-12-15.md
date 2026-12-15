@@ -15,6 +15,21 @@ The second layout is the one to use: insert one blank row above the current row 
 
 ## What changes in the published record
 
-- The sensing principle is no longer an inference: PaXini describes its tactile range as a 6D Hall-array technology. Its GEN4 page does not repeat that statement.
-- Model sizes, CNY prices, limits and supply voltage come from the maker page, the official store and one distributor.
+- The sensing principle of GEN4 is recorded as not established. PaXini's text about its range mentions a 6D Hall-array technology and names GEN3.
+- No robot or hand is recorded as a confirmed user of GEN4.
+- Model sizes, CNY prices, limits and supply voltage come from the maker page and the official store.
 - All performance figures remain maker claims. No third-party certification was found.
+
+## Sources and dates
+
+The seven cited pages were read at 2026-12-15T16:10:55Z. The copies stay outside Git.
+
+| Source | SHA256, first 16 characters | What it supports |
+|---|---|---|
+| Maker page | `e56d9aaa7b720163` | GEN4 specifications and sizes. It does not state a sensing principle |
+| Official store | `083c93bbad85d799` | Model codes and CNY prices |
+| TorqueMicro, distributor | `a88a77fce66cb955` | Repeats the maker's figures |
+| Growbotics, directory | `2d2dec0146ad3f62` | A "$" range with no currency or model, kept in the notes only |
+| Launch article | `1a07fe95a7b2fc09` | 18 August 2026 and 1.9 mm |
+| DexH13 page | `45d71646bbdb28cc` | 1,140 units; it names ITPU GEN2, so no use of GEN4 is inferred |
+| Community driver | `0d4a872225707bce` | GEN3 only |

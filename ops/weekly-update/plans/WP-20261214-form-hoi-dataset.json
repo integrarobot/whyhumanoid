@@ -1,0 +1,1519 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261214-form-hoi-dataset",
+  "created_at": "2026-12-14T11:25:39Z",
+  "created_by": "Codex",
+  "basis": {
+    "workbook_modified_time": "2026-12-14T10:36:12.198Z",
+    "repository_commit": "a2d3ee201c03e4568b1870db448c295ab4937725"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2026-12-09:form-hoi-paper-v1",
+      "url": "https://arxiv.org/html/2612.15683v1",
+      "title": "FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions",
+      "published": "2026-12-09",
+      "section": "Dataset corpus and simulated policy-learning application",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "form-hoi",
+      "edition_id": "source:2026-12-09:form-hoi-paper-v1",
+      "order": 1,
+      "title": "FORM-HOI",
+      "link": "https://nvidia-isaac.github.io/FORM-HOI/",
+      "new_information": "One human-capture corpus with separately scoped paper and gated cleaned-release quantities; retargeted G1/Dex3 use is simulated.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No matching identity, URL or arXiv id in native Datasets/metrics, the live Datasets Atlas, current code/plans or queried pull requests."
+      },
+      "ops": [
+        "op-001",
+        "op-002",
+        "op-003",
+        "op-004",
+        "op-005",
+        "op-006",
+        "op-007",
+        "op-008",
+        "op-009",
+        "op-010"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Datasets",
+      "row": 48,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "D",
+          "header": "DATASET_ID",
+          "value": "ds-form-hoi"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "URL",
+            "value": "https://nvidia-isaac.github.io/FORM-HOI/"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "NAME",
+          "expected_previous": "",
+          "proposed": "FORM-HOI"
+        },
+        {
+          "column": "B",
+          "header": "URL",
+          "expected_previous": "",
+          "proposed": "https://nvidia-isaac.github.io/FORM-HOI/"
+        },
+        {
+          "column": "C",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "proposed": "Markerless human-object interaction recordings with reconstructed body and object motion. Paper and cleaned-release quantities have separate scopes."
+        },
+        {
+          "column": "D",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "E",
+          "header": "RESOURCE_TYPE",
+          "expected_previous": "",
+          "proposed": "Human demonstration dataset"
+        },
+        {
+          "column": "I",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "J",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "K",
+          "header": "EMBODIMENT",
+          "expected_previous": "",
+          "proposed": "Human participants and manipulated rigid objects"
+        },
+        {
+          "column": "L",
+          "header": "MODALITIES",
+          "expected_previous": "",
+          "proposed": "human_video;rgb;depth;body_pose;object_pose;object_mesh;camera_pose"
+        },
+        {
+          "column": "M",
+          "header": "CAPTURE_METHOD",
+          "expected_previous": "",
+          "proposed": "Four synchronized calibrated views; automatic pose annotation with quality review"
+        },
+        {
+          "column": "N",
+          "header": "LEARNING_USES",
+          "expected_previous": "",
+          "proposed": "human-object interaction;motion;human-to-robot;policy learning"
+        },
+        {
+          "column": "O",
+          "header": "DATA_FORMAT",
+          "expected_previous": "",
+          "proposed": "RGB/depth video, body/object pose arrays, calibration and object meshes"
+        },
+        {
+          "column": "P",
+          "header": "ACCESS_STATUS",
+          "expected_previous": "",
+          "proposed": "gated_download"
+        },
+        {
+          "column": "Q",
+          "header": "LICENSE_NOTE",
+          "expected_previous": "",
+          "proposed": "CC BY 4.0 stated. File access requires accepting Hugging Face conditions; anonymous downloading was not verified."
+        },
+        {
+          "column": "R",
+          "header": "VERSION_SCOPE",
+          "expected_previous": "",
+          "proposed": "Paper arXiv:2612.15683v1 corpus; distinct cleaned release v0.1.0, checked 2026-12-14"
+        },
+        {
+          "column": "S",
+          "header": "KEY_TAKEAWAY",
+          "expected_previous": "",
+          "proposed": "Human demonstrations support reconstruction and robot-learning research."
+        },
+        {
+          "column": "T",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://nvidia-isaac.github.io/FORM-HOI/"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Dataset and robot-retargeting sections; linked paper §5/§6.3 and dataset card"
+        },
+        {
+          "column": "V",
+          "header": "REVIEW_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary sources checked; quantities transcribed, no files accessed"
+        },
+        {
+          "column": "W",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "G1 with Dex3 policy experiments are simulated. CARI4D is a reconstruction method, not another name for this dataset. No physical robot benchmark or customer deployment is established."
+        },
+        {
+          "column": "Y",
+          "header": "RESOURCE_CLASS",
+          "expected_previous": "",
+          "proposed": "corpus"
+        },
+        {
+          "column": "AA",
+          "header": "INCLUDED_IN_ATLAS",
+          "expected_previous": "",
+          "proposed": "true"
+        },
+        {
+          "column": "AB",
+          "header": "PUBLIC_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-09"
+        },
+        {
+          "column": "AC",
+          "header": "PUBLIC_DATE_PRECISION",
+          "expected_previous": "",
+          "proposed": "day"
+        },
+        {
+          "column": "AD",
+          "header": "PUBLIC_DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "associated_paper_first_arxiv_submission"
+        },
+        {
+          "column": "AE",
+          "header": "PUBLIC_DATE_SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/abs/2612.15683"
+        },
+        {
+          "column": "AF",
+          "header": "PUBLIC_DATE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Submission history [v1]: 9 Dec 2026"
+        },
+        {
+          "column": "AG",
+          "header": "PUBLIC_DATE_CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "AH",
+          "header": "PUBLIC_DATE_NOTE",
+          "expected_previous": "",
+          "proposed": "Paper v1 date; not collection, release or preview-availability date."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nvidia-isaac.github.io/FORM-HOI/",
+          "publisher": "NVIDIA FORM-HOI project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15683v1",
+          "publisher": "Daniel Zou et al. / arXiv",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-14"
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi",
+          "publisher": "NVIDIA / Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 84,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-paper-v1-duration-hours"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-paper-v1-duration-hours"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "arXiv:2612.15683v1 paper corpus"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "duration"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "43.6"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "hours"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Full human-interaction corpus described in the paper"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "paper_scope"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/html/2612.15683v1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "§5: dataset statistics"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-09"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Paper v1 first arXiv submission"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "form_hoi_human_duration_hours"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Paper corpus size does not establish available file coverage."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15683v1",
+          "publisher": "Daniel Zou et al. / arXiv",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 85,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-paper-v1-episodes"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-paper-v1-episodes"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "arXiv:2612.15683v1 paper corpus"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "episodes"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "5325"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "episodes"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Full human-interaction corpus described in the paper"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "paper_scope"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/html/2612.15683v1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "§5: dataset statistics"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-09"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Paper v1 first arXiv submission"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "form_hoi_human_episodes_episodes"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Paper corpus size does not establish available file coverage."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15683v1",
+          "publisher": "Daniel Zou et al. / arXiv",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 86,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-paper-v1-participants"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-paper-v1-participants"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "arXiv:2612.15683v1 paper corpus"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "participants"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "50"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "people"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Full human-interaction corpus described in the paper"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "paper_scope"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/html/2612.15683v1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "§5: dataset statistics"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-09"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Paper v1 first arXiv submission"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Paper corpus size does not establish available file coverage."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15683v1",
+          "publisher": "Daniel Zou et al. / arXiv",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 87,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-paper-v1-objects"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-paper-v1-objects"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "arXiv:2612.15683v1 paper corpus"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "objects"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "96"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "objects"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Full human-interaction corpus described in the paper"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "paper_scope"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://arxiv.org/html/2612.15683v1"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "§5: dataset statistics"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "proposed": "2026-12-09"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Paper v1 first arXiv submission"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Paper corpus size does not establish available file coverage."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15683v1",
+          "publisher": "Daniel Zou et al. / arXiv",
+          "published": "2026-12-09",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 88,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-paper-v1-object-categories"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-paper-v1-object-categories"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "arXiv:2612.15683v1 paper corpus"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "object_categories"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "77"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "categories"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Full human-interaction corpus described in the paper"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "paper_scope"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://nvidia-isaac.github.io/FORM-HOI/"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "Dataset: corpus scale"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Project publication date not stated"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Paper corpus size does not establish available file coverage."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nvidia-isaac.github.io/FORM-HOI/",
+          "publisher": "NVIDIA FORM-HOI project",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 89,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-v0-1-0-cleaned-duration-hours"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-v0-1-0-cleaned-duration-hours"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "v0.1.0 cleaned release"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "duration"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "29.144"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "hours"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "approximate"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Cleaned release; held-out object sequences excluded"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/nvidia/form-hoi"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "v0.1.0 / Dataset Quantification"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Release date not stated"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "form_hoi_human_duration_hours_subset"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Gated partial release; category count not stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi",
+          "publisher": "NVIDIA / Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 90,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-v0-1-0-cleaned-episodes"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-v0-1-0-cleaned-episodes"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "v0.1.0 cleaned release"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "episodes"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "4135"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "episodes"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Cleaned release; held-out object sequences excluded"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/nvidia/form-hoi"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "v0.1.0 / Dataset Quantification"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Release date not stated"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "R",
+          "header": "COMPARISON_GROUP",
+          "expected_previous": "",
+          "proposed": "form_hoi_human_episodes_episodes_subset"
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Gated partial release; category count not stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi",
+          "publisher": "NVIDIA / Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 91,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-v0-1-0-cleaned-participants"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-v0-1-0-cleaned-participants"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "v0.1.0 cleaned release"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "participants"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "22"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "people"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Cleaned release; held-out object sequences excluded"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/nvidia/form-hoi"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "v0.1.0 / Dataset Quantification"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Release date not stated"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Gated partial release; category count not stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi",
+          "publisher": "NVIDIA / Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "form-hoi",
+      "kind": "append_row",
+      "sheet": "Dataset Metrics",
+      "row": 92,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "METRIC_ID",
+          "value": "dm-form-hoi-v0-1-0-cleaned-objects"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "METRIC_ID",
+          "expected_previous": "",
+          "proposed": "dm-form-hoi-v0-1-0-cleaned-objects"
+        },
+        {
+          "column": "B",
+          "header": "DATASET_ID",
+          "expected_previous": "",
+          "proposed": "ds-form-hoi"
+        },
+        {
+          "column": "C",
+          "header": "DATA_VERSION",
+          "expected_previous": "",
+          "proposed": "v0.1.0 cleaned release"
+        },
+        {
+          "column": "D",
+          "header": "METRIC",
+          "expected_previous": "",
+          "proposed": "objects"
+        },
+        {
+          "column": "E",
+          "header": "VALUE",
+          "expected_previous": "",
+          "proposed": "61"
+        },
+        {
+          "column": "F",
+          "header": "UNIT",
+          "expected_previous": "",
+          "proposed": "objects"
+        },
+        {
+          "column": "G",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "proposed": "reported"
+        },
+        {
+          "column": "H",
+          "header": "SCOPE",
+          "expected_previous": "",
+          "proposed": "Cleaned release; held-out object sequences excluded"
+        },
+        {
+          "column": "I",
+          "header": "DATA_ORIGIN",
+          "expected_previous": "",
+          "proposed": "human_capture"
+        },
+        {
+          "column": "J",
+          "header": "RELEASE_STATUS",
+          "expected_previous": "",
+          "proposed": "reported_release"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_URL",
+          "expected_previous": "",
+          "proposed": "https://huggingface.co/datasets/nvidia/form-hoi"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_LOCATOR",
+          "expected_previous": "",
+          "proposed": "v0.1.0 / Dataset Quantification"
+        },
+        {
+          "column": "N",
+          "header": "DATE_MEANING",
+          "expected_previous": "",
+          "proposed": "Release date not stated"
+        },
+        {
+          "column": "O",
+          "header": "CHECKED_AT",
+          "expected_previous": "",
+          "proposed": "2026-12-14"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE_STATUS",
+          "expected_previous": "",
+          "proposed": "Primary-source report; not independently counted"
+        },
+        {
+          "column": "Q",
+          "header": "OVERLAP_NOTE",
+          "expected_previous": "",
+          "proposed": "Version scopes overlap; do not sum. Episodes are counted once across views."
+        },
+        {
+          "column": "S",
+          "header": "DISPLAY_STATUS",
+          "expected_previous": "",
+          "proposed": "source_reported"
+        },
+        {
+          "column": "T",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "proposed": "Gated partial release; category count not stated."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/form-hoi",
+          "publisher": "NVIDIA / Hugging Face",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,8 @@
  "subtitle": "Where robot learning data comes from, what it contains, and how it can be used.",
  "note": "Datasets catalogue and reported quantities from the Why Humanoid? master workbook. Quantities are transcribed from public sources as stated, not independently counted. Sizes are compared only within a compatible group and unit; they are not a ranking of quality, and nothing is summed across resources because collections overlap. Aggregates, provider claims and training mixtures are kept apart from open-corpus sizes. Access and licence notes are summaries: check the original terms before use.",
  "snapshot": {
-  "exported_at": "2026-12-15T12:57:45.385Z",
-  "built_at": "2026-12-15T13:25:07.730Z"
+  "exported_at": "2026-12-15T15:35:59.881Z",
+  "built_at": "2026-12-15T15:48:02.402Z"
  },
  "vocabulary": {
   "lanes": [
@@ -334,25 +334,25 @@
   ]
  },
  "counts": {
-  "resources": 46,
+  "resources": 47,
   "resources_outside_atlas": 0,
-  "corpora": 24,
-  "resources_with_quantities": 25,
+  "corpora": 25,
+  "resources_with_quantities": 26,
   "resources_awaiting_quantities": 21,
-  "quantities": 82,
+  "quantities": 91,
   "quantities_withheld": 0,
   "quantities_without_value": 0,
-  "scale_groups": 27,
+  "scale_groups": 31,
   "by_lane": {
    "robot": 11,
-   "human": 15,
+   "human": 16,
    "synthetic": 11,
    "assets": 2,
    "mixed": 6,
    "other": 1
   },
   "by_class": {
-   "corpus": 24,
+   "corpus": 25,
    "synthetic_data_resource": 3,
    "aggregate": 4,
    "collection": 6,
@@ -3099,6 +3099,80 @@
    "related_benchmarks": [],
    "quantities": 0,
    "evaluation": false
+  },
+  {
+   "name": "FORM-HOI",
+   "url": "https://nvidia-isaac.github.io/FORM-HOI/",
+   "description": "Markerless human-object interaction recordings with reconstructed body and object motion. Paper and cleaned-release quantities have separate scopes.",
+   "data_origin": "human_capture",
+   "resource_class": "corpus",
+   "embodiment": "Human participants and manipulated rigid objects",
+   "capture_method": "Four synchronized calibrated views; automatic pose annotation with quality review",
+   "data_format": "RGB/depth video, body/object pose arrays, calibration and object meshes",
+   "access_status": "gated_download",
+   "license_note": "CC BY 4.0 stated. File access requires accepting Hugging Face conditions; anonymous downloading was not verified.",
+   "version_scope": "Paper arXiv:2612.15683v1 corpus; distinct cleaned release v0.1.0, checked 2026-12-14",
+   "key_takeaway": "Human demonstrations support reconstruction and robot-learning research.",
+   "limitations": "G1 with Dex3 policy experiments are simulated. CARI4D is a reconstruction method, not another name for this dataset. No physical robot benchmark or customer deployment is established.",
+   "review_status": "Primary sources checked; quantities transcribed, no files accessed",
+   "checked_at": "2026-12-14",
+   "source_url": "https://nvidia-isaac.github.io/FORM-HOI/",
+   "source_locator": "Dataset and robot-retargeting sections; linked paper §5/§6.3 and dataset card",
+   "public_date": "2026-12-09",
+   "public_date_precision": "day",
+   "public_date_meaning": "associated_paper_first_arxiv_submission",
+   "public_date_source_url": "https://arxiv.org/abs/2612.15683",
+   "public_date_locator": "Submission history [v1]: 9 Dec 2026",
+   "public_date_checked_at": "2026-12-14",
+   "public_date_note": "Paper v1 date; not collection, release or preview-availability date.",
+   "id": "ds-form-hoi",
+   "lane": "human",
+   "modalities": [
+    {
+     "key": "human_video",
+     "partial": false
+    },
+    {
+     "key": "rgb",
+     "partial": false
+    },
+    {
+     "key": "depth",
+     "partial": false
+    },
+    {
+     "key": "body_pose",
+     "partial": false
+    },
+    {
+     "key": "object_pose",
+     "partial": false
+    },
+    {
+     "key": "object_mesh",
+     "partial": false
+    },
+    {
+     "key": "camera_pose",
+     "partial": false
+    }
+   ],
+   "modality_state": null,
+   "learning_uses": [
+    "human-object interaction",
+    "motion",
+    "human-to-robot",
+    "policy learning"
+   ],
+   "body_families": [
+    "human"
+   ],
+   "licence_stated": true,
+   "parents": [],
+   "children": [],
+   "related_benchmarks": [],
+   "quantities": 9,
+   "evaluation": false
   }
  ],
  "quantities": [
@@ -5151,6 +5225,231 @@
    "scale": false,
    "part": false,
    "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "arXiv:2612.15683v1 paper corpus",
+   "metric": "duration",
+   "unit": "hours",
+   "qualifier": "reported",
+   "scope": "Full human-interaction corpus described in the paper",
+   "data_origin": "human_capture",
+   "release_status": "paper_scope",
+   "comparison_group": "form_hoi_human_duration_hours",
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Paper corpus size does not establish available file coverage.",
+   "source_url": "https://arxiv.org/html/2612.15683v1",
+   "source_locator": "§5: dataset statistics",
+   "source_date": "2026-12-09",
+   "date_meaning": "Paper v1 first arXiv submission",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-paper-v1-duration-hours",
+   "value": 43.6,
+   "scale": true,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "arXiv:2612.15683v1 paper corpus",
+   "metric": "episodes",
+   "unit": "episodes",
+   "qualifier": "reported",
+   "scope": "Full human-interaction corpus described in the paper",
+   "data_origin": "human_capture",
+   "release_status": "paper_scope",
+   "comparison_group": "form_hoi_human_episodes_episodes",
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Paper corpus size does not establish available file coverage.",
+   "source_url": "https://arxiv.org/html/2612.15683v1",
+   "source_locator": "§5: dataset statistics",
+   "source_date": "2026-12-09",
+   "date_meaning": "Paper v1 first arXiv submission",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-paper-v1-episodes",
+   "value": 5325,
+   "scale": true,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "arXiv:2612.15683v1 paper corpus",
+   "metric": "participants",
+   "unit": "people",
+   "qualifier": "reported",
+   "scope": "Full human-interaction corpus described in the paper",
+   "data_origin": "human_capture",
+   "release_status": "paper_scope",
+   "comparison_group": null,
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Paper corpus size does not establish available file coverage.",
+   "source_url": "https://arxiv.org/html/2612.15683v1",
+   "source_locator": "§5: dataset statistics",
+   "source_date": "2026-12-09",
+   "date_meaning": "Paper v1 first arXiv submission",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-paper-v1-participants",
+   "value": 50,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "arXiv:2612.15683v1 paper corpus",
+   "metric": "objects",
+   "unit": "objects",
+   "qualifier": "reported",
+   "scope": "Full human-interaction corpus described in the paper",
+   "data_origin": "human_capture",
+   "release_status": "paper_scope",
+   "comparison_group": null,
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Paper corpus size does not establish available file coverage.",
+   "source_url": "https://arxiv.org/html/2612.15683v1",
+   "source_locator": "§5: dataset statistics",
+   "source_date": "2026-12-09",
+   "date_meaning": "Paper v1 first arXiv submission",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-paper-v1-objects",
+   "value": 96,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "arXiv:2612.15683v1 paper corpus",
+   "metric": "object_categories",
+   "unit": "categories",
+   "qualifier": "reported",
+   "scope": "Full human-interaction corpus described in the paper",
+   "data_origin": "human_capture",
+   "release_status": "paper_scope",
+   "comparison_group": null,
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Paper corpus size does not establish available file coverage.",
+   "source_url": "https://nvidia-isaac.github.io/FORM-HOI/",
+   "source_locator": "Dataset: corpus scale",
+   "source_date": null,
+   "date_meaning": "Project publication date not stated",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-paper-v1-object-categories",
+   "value": 77,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "v0.1.0 cleaned release",
+   "metric": "duration",
+   "unit": "hours",
+   "qualifier": "approximate",
+   "scope": "Cleaned release; held-out object sequences excluded",
+   "data_origin": "human_capture",
+   "release_status": "reported_release",
+   "comparison_group": "form_hoi_human_duration_hours_subset",
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Gated partial release; category count not stated.",
+   "source_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+   "source_locator": "v0.1.0 / Dataset Quantification",
+   "source_date": null,
+   "date_meaning": "Release date not stated",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-v0-1-0-cleaned-duration-hours",
+   "value": 29.144,
+   "scale": true,
+   "part": true,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "v0.1.0 cleaned release",
+   "metric": "episodes",
+   "unit": "episodes",
+   "qualifier": "reported",
+   "scope": "Cleaned release; held-out object sequences excluded",
+   "data_origin": "human_capture",
+   "release_status": "reported_release",
+   "comparison_group": "form_hoi_human_episodes_episodes_subset",
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Gated partial release; category count not stated.",
+   "source_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+   "source_locator": "v0.1.0 / Dataset Quantification",
+   "source_date": null,
+   "date_meaning": "Release date not stated",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-v0-1-0-cleaned-episodes",
+   "value": 4135,
+   "scale": true,
+   "part": true,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "v0.1.0 cleaned release",
+   "metric": "participants",
+   "unit": "people",
+   "qualifier": "reported",
+   "scope": "Cleaned release; held-out object sequences excluded",
+   "data_origin": "human_capture",
+   "release_status": "reported_release",
+   "comparison_group": null,
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Gated partial release; category count not stated.",
+   "source_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+   "source_locator": "v0.1.0 / Dataset Quantification",
+   "source_date": null,
+   "date_meaning": "Release date not stated",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-v0-1-0-cleaned-participants",
+   "value": 22,
+   "scale": false,
+   "part": false,
+   "set_apart": null
+  },
+  {
+   "dataset_id": "ds-form-hoi",
+   "data_version": "v0.1.0 cleaned release",
+   "metric": "objects",
+   "unit": "objects",
+   "qualifier": "reported",
+   "scope": "Cleaned release; held-out object sequences excluded",
+   "data_origin": "human_capture",
+   "release_status": "reported_release",
+   "comparison_group": null,
+   "display_status": "source_reported",
+   "evidence_status": "Primary-source report; not independently counted",
+   "overlap_note": "Version scopes overlap; do not sum. Episodes are counted once across views.",
+   "limitations": "Gated partial release; category count not stated.",
+   "source_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+   "source_locator": "v0.1.0 / Dataset Quantification",
+   "source_date": null,
+   "date_meaning": "Release date not stated",
+   "checked_at": "2026-12-14",
+   "id": "dm-form-hoi-v0-1-0-cleaned-objects",
+   "value": 61,
+   "scale": false,
+   "part": false,
+   "set_apart": null
   }
  ],
  "data_supply": {
@@ -5227,13 +5526,13 @@
      "food processing",
      "warehousing"
     ],
-    "collection_geography": null,
+    "collection_geography": "Lists India, Indonesia and Kenya as collection countries. Vietnam, the Philippines, Turkey, Ghana, Brazil, Argentina and Mexico are among those marked as starting for the next release.",
     "service_coverage": null,
     "delivery_formats": [
      "H.265/MP4",
      "WebDataset"
     ],
-    "access_terms": "Contact the provider to establish scope and access.",
+    "access_terms": "Contact the provider to establish scope and access. A data shop offers egocentric data for purchase with a choice of tasks, capture modalities and annotation layers.",
     "license_terms": "Egocentric-10K is marked Apache 2.0; access also requires accepting the repository conditions. Commercial orders need their own terms.",
     "exclusivity_terms": null,
     "privacy_terms": null,
@@ -5241,7 +5540,7 @@
     "sample_access": "Egocentric-10K card is public; files require the repository access process.",
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "company",
@@ -5257,7 +5556,8 @@
        "roles",
        "service_modes",
        "tasks",
-       "access_terms"
+       "access_terms",
+       "collection_geography"
       ]
      },
      {
@@ -5333,14 +5633,14 @@
      "custom schema"
     ],
     "access_terms": "Request a demonstration or agree an existing-data licence or custom collection.",
-    "license_terms": null,
-    "exclusivity_terms": null,
-    "privacy_terms": null,
+    "license_terms": "Existing-library data is offered under license; the license text and permitted uses are not published on the reviewed page. Ownership of custom data is agreed before capture.",
+    "exclusivity_terms": "Custom-captured datasets are delivered under exclusive ownership or exclusive license terms agreed before capture begins.",
+    "privacy_terms": "States that every contributor opts in, rights are recorded per clip, and faces, plates and other identifiers are redacted before delivery. Contributors can withdraw. It names GDPR, UK GDPR, DPDP, LGPD, POPIA and CCPA/CPRA; compliance is a provider claim.",
     "quality_assurance": "Describes batch review, synchronised streams and a staged validation pipeline.",
     "sample_access": null,
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "services",
@@ -5361,7 +5661,10 @@
        "collection_geography",
        "delivery_formats",
        "access_terms",
-       "quality_assurance"
+       "quality_assurance",
+       "exclusivity_terms",
+       "license_terms",
+       "privacy_terms"
       ]
      }
     ],
@@ -5414,9 +5717,9 @@
     "privacy_terms": null,
     "quality_assurance": "Offers segmentation, pose reconstruction and QA; selected-data acceptance thresholds need confirmation.",
     "sample_access": "Public sample browser and sample-pack option; files were not evaluated.",
-    "pricing": null,
+    "pricing": "Capture C1 hardware: USD 599 per unit for 1-99 units, USD 549 for 100-999 and USD 499 for 1,000 or more. Each initial order includes one hour of standard data processing. These are device prices, not dataset prices.",
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "company",
@@ -5446,7 +5749,8 @@
        "service_modes",
        "capture_methods",
        "signals",
-       "quality_assurance"
+       "quality_assurance",
+       "pricing"
       ]
      },
      {
@@ -5490,10 +5794,10 @@
     "exclusivity_terms": null,
     "privacy_terms": null,
     "quality_assurance": null,
-    "sample_access": null,
+    "sample_access": "The provider offers its researcher dashboard and samples on request through the contact page.",
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "overview",
@@ -5519,7 +5823,8 @@
       "published_at": null,
       "locator": "Product enquiry route",
       "fields": [
-       "access_terms"
+       "access_terms",
+       "sample_access"
       ]
      }
     ],
@@ -5574,17 +5879,19 @@
      "RLDS",
      "LeRobot v3",
      "ROS Bag",
-     "JSON"
+     "JSON",
+     "WAV",
+     "FLAC"
     ],
     "access_terms": "Contact the provider to establish scope and access.",
     "license_terms": null,
     "exclusivity_terms": null,
-    "privacy_terms": null,
+    "privacy_terms": "Describes privacy checks at capture validation and a privacy screen during processing; contractual privacy terms are not published on the reviewed page.",
     "quality_assurance": "Describes capture checks, privacy processing, synchronisation and human review.",
     "sample_access": null,
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "platform",
@@ -5605,7 +5912,8 @@
        "delivery_formats",
        "access_terms",
        "quality_assurance",
-       "related_dataset_ids"
+       "related_dataset_ids",
+       "privacy_terms"
       ]
      }
     ],
@@ -5647,10 +5955,10 @@
     "exclusivity_terms": null,
     "privacy_terms": null,
     "quality_assurance": "Describes sensor alignment, reconstruction and quality infrastructure; acceptance thresholds need confirmation.",
-    "sample_access": null,
+    "sample_access": "Offers a web interface for browsing, visualizing and querying data, including its Egoverse dataset; access conditions are not stated.",
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "services",
@@ -5665,7 +5973,8 @@
        "summary",
        "roles",
        "service_modes",
-       "access_terms"
+       "access_terms",
+       "sample_access"
       ]
      },
      {
@@ -5721,7 +6030,7 @@
      "repair",
      "domestic chores"
     ],
-    "collection_geography": null,
+    "collection_geography": "States 200,000+ contributors in 100+ countries for custom egocentric collection; the countries are not listed. Teleoperation data is captured in its own robotics lab.",
     "service_coverage": null,
     "delivery_formats": [
      "MCAP",
@@ -5732,12 +6041,12 @@
     "access_terms": "Contact the provider to establish scope and access.",
     "license_terms": null,
     "exclusivity_terms": null,
-    "privacy_terms": "Partner confidentiality and recording requirements are set in the agreement; this review does not certify permissions.",
+    "privacy_terms": "Partner confidentiality and recording requirements are set in the agreement; this review does not certify permissions. For partner recordings, Toloka says faces, palms, fingerprints and identifying tattoos are blurred before delivery, voices are removed and identifying metadata is stripped.",
     "quality_assurance": "Describes timing, alignment and recording checks, expert review and acceptance criteria agreed before capture.",
-    "sample_access": "Publishes sample descriptions and a HomER dataset link; other sample access is requested.",
+    "sample_access": "Publishes sample descriptions and a HomER dataset link; other sample access is requested. HomER holds 63 episodes (1.7 hours, 17 categories) on Hugging Face. Two samples are available on request: 80 hours with 1,000 episodes and 40 hours with 5,000 episodes.",
     "pricing": null,
     "evidence_status": "provider_claim",
-    "reviewed_at": "2026-12-14",
+    "reviewed_at": "2026-12-15",
     "sources": [
      {
       "id": "services",
@@ -5757,7 +6066,8 @@
        "delivery_formats",
        "access_terms",
        "quality_assurance",
-       "sample_access"
+       "sample_access",
+       "collection_geography"
       ]
      },
      {

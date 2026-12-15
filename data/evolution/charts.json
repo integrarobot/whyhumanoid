@@ -2216,7 +2216,7 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Dated papers and announcements of robot learning data resources",
-   "subtitle": "32 of 46 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
+   "subtitle": "33 of 47 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
    "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions. Each date keeps its own meaning: first arxiv submission (v1) of the associated paper; official announcement or project page.",
    "unit": "resources",
    "precision": "day",
@@ -2758,22 +2758,38 @@
      "href": "https://github.com/kairos-agi/kairos32",
      "external": true,
      "t": "2026-12-07"
+    },
+    {
+     "id": "ds-form-hoi",
+     "label": "FORM-HOI",
+     "row": "human",
+     "date": "2026-12-09",
+     "precision": "day",
+     "x": "2026-12-09",
+     "reveal": "2026-12-09",
+     "note": "arXiv 2612.15683. Paper v1 date; not collection, release or preview-availability date.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-14",
+     "from": "master",
+     "href": "https://arxiv.org/abs/2612.15683",
+     "external": true,
+     "t": "2026-12-09"
     }
    ],
    "final": {
-    "papers": 32,
+    "papers": 33,
     "by_row": {
      "robot": 9,
-     "human": 9,
+     "human": 10,
      "synthetic": 8,
      "assets": 1,
      "mixed": 5
     }
    },
-   "summary": "32 dated resources from 2021 to 2026: 9 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
+   "summary": "33 dated resources from 2021 to 2026: 9 robot-recorded, 10 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
    "coverage": {
-    "included": 32,
-    "total": 46,
+    "included": 33,
+    "total": 47,
     "unit": "resources",
     "excluded": [
      {
@@ -2784,10 +2800,10 @@
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 32 of 46 resources dated; 14 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 33 of 47 resources dated; 14 undated. Release and availability dates are not established.",
    "sources": [
     {
-     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-15",
+     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-14 and 2026-12-15",
      "url": "https://arxiv.org/"
     },
     {
@@ -2994,6 +3010,12 @@
       "Kairos-Data",
       "Mixed origins",
       "Official announcement. Release of annotations, not original capture dates or first model release."
+     ],
+     [
+      "2026-12-09",
+      "FORM-HOI",
+      "Human observation and motion",
+      "arXiv 2612.15683. Paper v1 date; not collection, release or preview-availability date."
      ]
     ]
    }

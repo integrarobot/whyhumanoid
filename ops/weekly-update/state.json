@@ -528,6 +528,43 @@
   ],
   "handoffs": [
     {
+      "plan_id": "WP-20261214-form-hoi-dataset",
+      "plan": "ops/weekly-update/plans/WP-20261214-form-hoi-dataset.json",
+      "editions": [
+        "source:2026-12-09:form-hoi-paper-v1"
+      ],
+      "status": "written",
+      "operations": 10,
+      "cells": 199,
+      "private_cells": 0,
+      "public_plan_sha256": "857e0f6b771c8381417243b0f23d5c31ffa1c47a0217a738db5ebb159a1dc7d5",
+      "written_at": "2026-12-14T11:39:27.193Z",
+      "phase2": {
+        "status": "written_verified",
+        "writer": "Codex native Google Sheets connector",
+        "cells_checked": 199,
+        "unlisted_blank_cells_checked": 15,
+        "neighbour_cells_checked": 3312,
+        "unexpected_changes": 0,
+        "receipt": "ops/datasets/2026-12-14-form-hoi/native-readback-summary.json"
+      },
+      "publication_hold": {
+        "d1_authorised": false,
+        "merge_authorised": false,
+        "pages_authorised": false,
+        "reason": "Current instruction covers native write and PR preparation only."
+      },
+      "next": "Do not write this plan again. Merge with the aggregate publication after the exact-head review and full CI, then import and read the API and MCP.",
+      "scope_2026_12_15": {
+        "basis": "Javier's request of 2026-12-15 for the whole catalogue (WH-20261215-CATALOGUE-TRUST-01), as applied to this record by Codex, its coordinator",
+        "separate_approval_naming_this_record": false,
+        "earlier_hold": "Kept below as the historical record of 2026-12-14",
+        "source_review": "ops/datasets/2026-12-14-form-hoi/source-recheck-2026-12-15.md",
+        "native_cells_reread_by_codex": 214,
+        "differences": 0
+      }
+    },
+    {
       "plan_id": "WP-20261214-robotics-data-supply",
       "plan": "ops/weekly-update/plans/WP-20261214-robotics-data-supply.json",
       "editions": [
@@ -7413,9 +7450,9 @@
       ],
       "status": "awaiting_write",
       "operations": 1,
-      "cells": 43,
+      "cells": 44,
       "private_cells": 0,
-      "public_plan_sha256": "ff85445425e498290e344b9c21692b757882e1946df454cc3eb9d86df811f246",
+      "public_plan_sha256": "9e4ce85da0cae88b010e5f6532f2f1f83e7ae4ad99b2fe2f844f3d85ad2dbdf7",
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md)."
     },
