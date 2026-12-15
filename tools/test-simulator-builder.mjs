@@ -53,3 +53,14 @@ test('Simulators offers the download after the G1 and Asimov labs', () => {
   assert.ok(link.hasAttribute('download'));
   assert.equal(createHash('sha256').update(readFileSync(new URL(link.getAttribute('href').slice(1), root))).digest('hex'), r.sha256);
 });
+
+test('a release with a known defect says so on the page and in Simulators, before its download', () => {
+  const r = builderReleases()[0], pages = [dom(simulatorBuilderPage().body).querySelector('.builder-hero'), dom(simulatorLanding(simulatorsAtlas())).querySelector('#create-your-own')];
+  for (const box of pages) {
+    const note = box.querySelector('[data-builder-notice]');
+    assert.equal(Boolean(note), Boolean(r.notice));
+    if (!note) continue;
+    assert.ok(note.textContent.includes(r.notice.text));
+    assert.ok(note.compareDocumentPosition(box.querySelector('[data-builder-download]')) & 4);
+  }
+});
