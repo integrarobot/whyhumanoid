@@ -24,6 +24,8 @@ Distinguish the Spanish joint venture from US Primus Robotics. Prototype dates a
 - **Company country**: Spain
 - **Investors**: Fagor Arrasate 50%; Funditec Intelligence 50% (announced joint-venture ownership, not a financing round)
 
+[Company profile](https://whyhumanoid.com/companies/primus-robotics-spain/)
+
 - [Website](<https://fagorarrasate.com/general/fagor-arrasate-and-funditec-create-primus-robotics-a-technological-joint-venture-to-develop-and-manufacture-humanoid-robots-in-europe/>)
 
 ## Sources and checks

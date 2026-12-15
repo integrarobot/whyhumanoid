@@ -1,26 +1,26 @@
 {
  "version": 1,
- "release_id": "c74df5ebc5cfd25c8d6d60c3a0eac91b2cc959cacab8706405003f8f4f68c72d",
+ "release_id": "a16199368f007e12e884876160c4b18cc03a70f7725b389bcbc5f6f0df6b72a3",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "718f4042d72f0cd95a69ab164caa07a94f80644400e147eefbad4fd9bfe8644c",
+  "humanoids": "cb04771a195724679ffebd96338fd38a9bb94fad94359a6b6a5f5da74bf3a081",
   "deployments": "1b74abe9d58745241c29414a477419f5b91ca2ccb0a20d6f88ab1e806b81bc40",
-  "hardware": "873fb02fbe2e874562b8f37fbeba96e5bea03fcbe1bb80d0d506290a5ec71ed3",
+  "hardware": "a0e5e46730ad7b7a5ce3232029de50fca3b19da74823921c6758e0f79fa89ef8",
   "integrators": "95e19537aa00b2bcb6a8e7586a72c9352544bb9ad3dc3e9e9abac2bb96786a7c",
   "datasets": "f4d1ca7fb5bd085b7affa31737a3f850b06c15f5c013b8a13c27b723c26bb038",
   "benchmarks": "364237816205d957f7862efb1246848179b887f26deefa0e6abb2831c993124f",
   "reports": "6cc87468186a57611b82b61e307ff35ea004f3335c923ec182fdf6188922243d",
   "software": "9c5e96f7102cfa52d397b1b7fcd3766e9f39125e74cc6698358365e1406350e9",
   "simulators": "789c3799ee72cc9ef029c0bdd2398444624d7431a0a581db1b419be691723eae",
-  "index": "5341e68f2f0d7f13b904bbf66e80158594d0e7fa8a10dfd0158a2b91e94a2c22",
+  "index": "f50bc877e48606a3031555537aa61e4d1af1e8be235c63dcc4b6d49040e75013",
   "otherRobots": "190d551730560a8112f6c80d111e79a655c8783b729da584478ffa74018d73ce",
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
-  "humanoids": 260,
+  "humanoids": 261,
   "deployments": 195,
-  "components": 213,
+  "components": 391,
   "integrators": 70,
   "software": 195,
   "simulators": 21,
@@ -44,8 +44,8 @@
  },
  "introductions": {
   "dated": 234,
-  "undated": 26,
-  "total": 260,
+  "undated": 27,
+  "total": 261,
   "by_year": {
    "2004": 1,
    "2005": 0,

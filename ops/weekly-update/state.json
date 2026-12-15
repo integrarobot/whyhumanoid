@@ -7100,7 +7100,7 @@
         "source:undated:new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
         "source:2025-05-14:new-reports-humanoids-a-5-trillion-market"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 58,
       "cells": 196,
       "private_cells": 196,
@@ -7112,7 +7112,23 @@
       },
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "rebased_from": "36a37e1d40cbe4d2e00c59469150d63384972d875f966e5592e3fb6728f688d0",
-      "rebase_reason": "Five cells broke the Other Robots contract of the site (SITE and DESCRIPTION of two cases kept in Deployments, and a territory outside the reviewed list). Found with the site exporter on the simulated workbook, before any write."
+      "rebase_reason": "Five cells broke the Other Robots contract of the site (SITE and DESCRIPTION of two cases kept in Deployments, and a territory outside the reviewed list). Found with the site exporter on the simulated workbook, before any write.",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T15:37:19.062302+00:00",
+        "cells_checked": 196,
+        "differences": 0,
+        "neighbour_cells_checked": 1305,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "2e17683052e1f25959742597ebc6e3a01f9c60aae00bfed680a1bddaaa6e029e"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export",
+        "workbook_modified_time": "2026-12-15T15:35:59.881Z",
+        "cells_checked": 196,
+        "differences": 0
+      }
     },
     {
       "plan_id": "WP-20261215-investment-theses-trust-02",
@@ -7183,7 +7199,7 @@
         "source:2022-10-13:investment-theses-34-analog-devices",
         "source:2026-10-09:investment-theses-new-analog-devices-fpa"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 111,
       "cells": 302,
       "private_cells": 302,
@@ -7195,7 +7211,23 @@
       },
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "rebased_from": "d2790fa4e72b7cc4660814f98fa51e2b1ff9ba2d546aee3f430f2f494a6082ba",
-      "rebase_reason": "The first version left the THESIS_* columns of Investment stale and added facts from documents closed to the public or not to be distributed. This version updates both tabs, withdraws those additions, keeps row 34 and its ID as a metadata-only record and adds a separate thesis from a public source."
+      "rebase_reason": "The first version left the THESIS_* columns of Investment stale and added facts from documents closed to the public or not to be distributed. This version updates both tabs, withdraws those additions, keeps row 34 and its ID as a metadata-only record and adds a separate thesis from a public source.",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T15:37:19.134698+00:00",
+        "cells_checked": 302,
+        "differences": 0,
+        "neighbour_cells_checked": 2772,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "0fe4362b271113e82067db9d31acee5b5136046871da74404de897fe7377bb2e"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export",
+        "workbook_modified_time": "2026-12-15T15:35:59.881Z",
+        "cells_checked": 302,
+        "differences": 0
+      }
     },
     {
       "plan_id": "WP-20261215-held-additions-corrections-01",
@@ -7203,12 +7235,28 @@
       "editions": [
         "source:2018-04-22:other-robots-490-milo-robokind"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 1,
       "cells": 2,
       "private_cells": 0,
       "public_plan_sha256": "a54cce630f2dc73f9c618be8035621b1504a740e2d61ed086f807f858b0af01b",
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T15:29:08.242667+00:00",
+        "cells_checked": 2,
+        "differences": 0,
+        "neighbour_cells_checked": 24,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "f75cdf50451896ced05296fb50ddff880730b87844e2067395b277969978e918"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export",
+        "workbook_modified_time": "2026-12-15T15:28:13Z",
+        "cells_checked": 2,
+        "differences": 0
+      }
     },
     {
       "plan_id": "WP-20261215-integrator-cases-trust-01",
@@ -7329,7 +7377,7 @@
         "source:undated:new-integrator-capabilities-cap-e3r-intralogistics-humanoids",
         "source:undated:new-integrator-capabilities-cap-asylon-digit-inspection"
       ],
-      "status": "awaiting_write",
+      "status": "written",
       "operations": 114,
       "cells": 905,
       "private_cells": 905,
@@ -7339,7 +7387,37 @@
         "cells": 905,
         "sha256": "c6b263601a9854e42c95795a9645bd36326ec574f5f1796943e25223b23f105f"
       },
-      "request": "WH-20261215-CATALOGUE-TRUST-01"
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "write_receipt": {
+        "writer": "Codex native Google Sheets connector",
+        "verified_at": "2026-12-15T15:29:08.203587+00:00",
+        "cells_checked": 905,
+        "differences": 0,
+        "neighbour_cells_checked": 851,
+        "unexpected_changes": 0,
+        "private_receipt_sha256": "90ed81bca868da10e7ed923c9648fa1bf07f6151e65172978811eab999ba8b7b"
+      },
+      "independent_readback": {
+        "by": "Claude",
+        "source": "Separate workbook export",
+        "workbook_modified_time": "2026-12-15T15:28:13Z",
+        "cells_checked": 905,
+        "differences": 0
+      }
+    },
+    {
+      "plan_id": "WP-20261215-paxini-components-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-paxini-components-01.json",
+      "editions": [
+        "source:undated:paxini-px6ax-gen4"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 43,
+      "private_cells": 0,
+      "public_plan_sha256": "be05017bfac4df3664138a64483f0feacc22a2c7f0e8b676972c124c1bcc2dc5",
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md)."
     }
   ]
 }

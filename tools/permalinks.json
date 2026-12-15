@@ -6955,6 +6955,92 @@
       "organization_ids": [
         "org_uaes"
       ]
+    },
+    "cmp_damiao": {
+      "slugs": [
+        "damiao"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_daran.tech": {
+      "slugs": [
+        "daran"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_encos.cn": {
+      "slugs": [
+        "encos"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_envorobot.com": {
+      "slugs": [
+        "envo"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_eyoubot.com": {
+      "slugs": [
+        "eyou-robot"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_hightorque.cn": {
+      "slugs": [
+        "hightorque-robotics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_linkdynamics.cn": {
+      "slugs": [
+        "linkdynamics"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_lkmotor.cn": {
+      "slugs": [
+        "lkmtech"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_mjbots.com": {
+      "slugs": [
+        "mjbots"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_robstride.com": {
+      "slugs": [
+        "robstride"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "cmp_steadywin.cn": {
+      "slugs": [
+        "steadywin"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "mfr_primus_robotics_spain": {
+      "slugs": [
+        "primus-robotics-spain"
+      ],
+      "robots": [
+        265
+      ],
+      "organization_ids": []
     }
   },
   "other_robots": {

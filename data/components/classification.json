@@ -1,6 +1,6 @@
 {
  "note": "Mechanical classification of reviewed Components products: product type, dominant transmission mechanism and output motion, three independent facets. \"unknown\" means the source does not say; \"not_applicable\" that the facet does not apply. Ordered stages, sources and check dates are public passport detail. A product without a row is not classified, not unknown.",
- "snapshot": "2026-12-10T08:38:31.015Z",
+ "snapshot": "2026-12-15T15:07:30Z",
  "vocabulary": {
   "product_type": [
    {
@@ -93,6 +93,26 @@
    "checked_at": "2026-11-30"
   },
   {
+   "component_id": "CMP-ACT-002",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-003",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak10-9-v3-0-kv60-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
    "component_id": "CMP-RED-001",
    "product_type": "reducer_component_set",
    "transmission_mechanism": "strain_wave",
@@ -131,6 +151,1786 @@
    "source_url": "https://www.schaeffler.de/en/news_media/press_releases/press_releases_detail.jsp?id=88210241",
    "source_locator": "Product-family description and forming technology section",
    "checked_at": "2026-12-10"
+  },
+  {
+   "component_id": "CMP-ACT-019",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.agibot.com.cn/support/manuals/lingxi/x1/powerflow-r",
+   "source_locator": "Manual text: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-020",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.agibot.com.cn/support/manuals/lingxi/x1/powerflow-r",
+   "source_locator": "Manual text: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-021",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.agibot.com.cn/support/manuals/lingxi/x1/powerflow-r",
+   "source_locator": "Manual text: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-022",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak40-10-v3-0-kv170-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-023",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak40-10-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-024",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ake40-6-kv90-quasi-direct-drive-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-025",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak45-10-v3-0-kv75-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-026",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak45-10-robotic-actuatuor.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-027",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ake50-8-kv110-quasi-direct-drive-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-028",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak60-6-v3-0-kv80-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-029",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak60-6-v1-1-kv140-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-030",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/aka60-6-kv80-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-031",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak80-6-kv100-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-032",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ake60-8-kv80-quasi-direct-drive-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-033",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak45-36-v3-0-kv80-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-034",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/cn/product/AK45-36.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-035",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak80-8-kv60-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-036",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak70-9-v3-0-kv60-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-037",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ake80-8-kv30-quasi-direct-drive-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-038",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak10-9-v2-0-kv60-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-039",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-040",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/akh70-16-v-1-0-kv41-hollow-shaft-planetary-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-041",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/ake90-8-kv35-quasi-direct-drive-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-042",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.cubemars.com/product/akh70-48-v-1-0-kv41-hollow-shaft-planetary-actuator.html",
+   "source_locator": "Product page description",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-043",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J3507-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-044",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://raw.githubusercontent.com/dmBots/dmBot/HEAD/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-045",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J6006-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-046",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J4310-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-047",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J8006-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-048",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J4340-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-049",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J4340P-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-050",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J8009-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-051",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J8009P-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-052",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J6248P-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-053",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J10010L-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-054",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J10010-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-055",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://zlab.bot/motrix/",
+   "source_locator": "Third-party motor directory (data version 2026-07-22): DM-J10422P-2EC, reducer type planetary; the maker guide does not state it",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-056",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://deep-website.oss-cn-hangzhou.aliyuncs.com/app/J60%20Joint.pdf",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-057",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://deep-website.oss-cn-hangzhou.aliyuncs.com/app/J60%20Joint.pdf",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-058",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=32",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-059",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=33",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-060",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=34",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-061",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=36",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-062",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=37",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-063",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=38",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-064",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=39",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-065",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.daran.tech/pd.jsp?id=40",
+   "source_locator": "Gearbox type field: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-066",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-067",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-068",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-069",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-070",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-071",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-072",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-073",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-074",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.encos.cn/ProductInfoCategory?PageInfoId=0&categoryId=3203095",
+   "source_locator": "Category: first-generation planetary series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-075",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-076",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-077",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.envorobot.com/product-detail-89/index.html",
+   "source_locator": "Product page title: CA-89 cycloidal reduction joint",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-078",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://eyoubot.com/en/products/pp05",
+   "source_locator": "PP Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-079",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://eyoubot.com/en/products/pp08",
+   "source_locator": "PP Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-080",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-081",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://eyoubot.com/en/products/pp11",
+   "source_locator": "PP Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-082",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-083",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-084",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-085",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-086",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://file.eyoubot.com/document/RP_Series_Specification_EN%20V1.1%2020260710.pdf",
+   "source_locator": "Reducer mode: planet",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-087",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 2: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-088",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 3: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-089",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 2: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-090",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/product",
+   "source_locator": "HTCP series: cycloidal hollow joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-091",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 4: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-092",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 3: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-093",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 4: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-094",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 5: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-095",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 10: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-096",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/product",
+   "source_locator": "HTCP series: cycloidal hollow joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-097",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 5: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-098",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 6: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-099",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 6: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-100",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 7: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-101",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 7: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-102",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 8: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-103",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 12: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-104",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 8: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-105",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 9: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-106",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 13: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-107",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2023/07/User-Manual-1.pdf",
+   "source_locator": "p. 9: planetary joint module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-108",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://hightorque.cn/en/wp-content/uploads/2026/11/E20261105-Joint-Module-Product-Manual1-1.pdf",
+   "source_locator": "p. 11: Planetary Joint Module",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-109",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-110",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-111",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-112",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-113",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-114",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-115",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-116",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-117",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-118",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-119",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-120",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-121",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-122",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-123",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-124",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-125",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-126",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-127",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.eriksen.co.th/index/product/detail/id/5396.html?lang=en",
+   "source_locator": "Third-party distributor page: \"MG planetary gear\" in the naming convention of the MG series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-128",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-129",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": "[\"planetary_gear\",\"planetary_gear\"]",
+   "source_url": "https://www.lumosbot.tech/products/motor/",
+   "source_locator": "LUMOS Planetary Integrated Joint",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-130",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.lumosbot.tech/products/motor/",
+   "source_locator": "LUMOS Planetary Integrated Joint",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-131",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.linkdynamics.cn/HT52",
+   "source_locator": "Product menu: XM planetary joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-132",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.linkdynamics.cn/PA43",
+   "source_locator": "Product menu: XM planetary joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-133",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.linkdynamics.cn/P50",
+   "source_locator": "Product menu: XM planetary joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-134",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.linkdynamics.cn/",
+   "source_locator": "Product menu: XM planetary joint modules",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-135",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-136",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_31f28832b90245fba0b79ad79480821e.zip",
+   "source_locator": "X Series V2 product manual 241227: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-137",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_d2b6c1ae7f074b4f980b294070a8aa28.zip",
+   "source_locator": "QDD one-stage product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-138",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-139",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip",
+   "source_locator": "2026 Product Catalog (EN, 261103): cycloid actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-140",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip",
+   "source_locator": "2026 Product Catalog (EN, 261103): cycloid actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-141",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_31f28832b90245fba0b79ad79480821e.zip",
+   "source_locator": "X Series V2 product manual 241227: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-142",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_d2b6c1ae7f074b4f980b294070a8aa28.zip",
+   "source_locator": "QDD one-stage product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-143",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-144",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_d2b6c1ae7f074b4f980b294070a8aa28.zip",
+   "source_locator": "QDD one-stage product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-145",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_31f28832b90245fba0b79ad79480821e.zip",
+   "source_locator": "X Series V2 product manual 241227: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-146",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip",
+   "source_locator": "2026 Product Catalog (EN, 261103): cycloid actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-147",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-148",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-149",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip",
+   "source_locator": "2026 Product Catalog (EN, 261103): planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-150",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_a5b8b24b40ac4f6d87bae373b0de459a.zip",
+   "source_locator": "X Series V4 product manual 261029: planetary actuator series",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-151",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.myactuator.com/_files/archives/cab28a_0316582549cf4af7942242e05309227c.zip",
+   "source_locator": "2026 Product Catalog (EN, 261103): RMD-X V4 series planetary actuator",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-152",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js",
+   "source_locator": "Reducer type: cycloid",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-153",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js",
+   "source_locator": "Reducer type: cycloid",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-154",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js",
+   "source_locator": "Reducer type: cycloid",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-155",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js",
+   "source_locator": "Reducer type: cycloid",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-156",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "cycloidal",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.phybot.tech/assets/JointDetailNew-BwNDCJ1V.js",
+   "source_locator": "Reducer type: cycloid",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-157",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-158",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer and driver in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-159",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-160",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-161",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-162",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-163",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-164",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer and driver in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-165",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-166",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://robstride.com/assets/index-bc833a42.js",
+   "source_locator": "Product text: motor, planetary reducer, driver and encoders in one unit",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-167",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-130.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-168",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-214.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-169",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-9.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-170",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-10.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-171",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-162.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-172",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-12.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-173",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-213.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-174",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-116.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-175",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-176",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-177.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-177",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-14.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-178",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-11.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-179",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-133.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-180",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-17.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-181",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-15.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-182",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-198.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-183",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-184",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-18.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-185",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "unknown",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://actuators.apps.grok.bot/",
+   "source_locator": "No source read states the gear type",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-186",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-13.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-187",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-114.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-188",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-160.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-189",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-16.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-190",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-159.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-191",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.steadywin.cn/en/h-pd-19.html",
+   "source_locator": "Gear Type field: planetary",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-192",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://oss-global-cdn.unitree.com/static/33c284af73014b2184b18dffe0b5be4c.pdf",
+   "source_locator": "Maker motor manual: motor drive plate, stator, rotor and planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-193",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.unitree.com/a1/motor/",
+   "source_locator": "Page text: planetary reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-194",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://wiki.aifitlab.com/unitree-motor-docs/unitree-im6014-motor-user-manual",
+   "source_locator": "Reseller-hosted copy of the user manual: planetary gear reducer",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-195",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": null,
+   "source_url": "https://www.xirkit.io/products/xiaomi-cybergear-micromotor-4c17",
+   "source_locator": "Third-party seller page: planetary gearbox",
+   "checked_at": "2026-12-15"
+  },
+  {
+   "component_id": "CMP-ACT-196",
+   "product_type": "integrated_actuator",
+   "transmission_mechanism": "planetary_gear",
+   "output_motion": "rotary",
+   "transmission_stages": "[\"planetary_gear\"]",
+   "source_url": "https://blog.mjbots.com/tags/gears/",
+   "source_locator": "Post of 2021-07-15: planetary geartrain with three planets",
+   "checked_at": "2026-12-15"
   }
  ]
 }
