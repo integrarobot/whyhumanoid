@@ -344,7 +344,7 @@ function method(atlas) {
 <li><b>Tasks.</b> Documented: in a demonstration, trial, pilot or deployment, or in a statement beyond an offer. Announced or planned: tied to an announced project, whoever reports it; not yet done. Offered: named only in an offer. The source’s evidence stage is always shown as recorded.</li>
 <li><b>Regions.</b> Europe, the United States and China appear only when a source names a country of the region or the region itself. A headquarters, “North America” or “worldwide” never places a provider in one of them, and a regional statement is not coverage of a given country.</li>
 <li><b>Comparing providers.</b> The side-by-side comparison shows each criterion with its evidence and its unknowns. There is no score, no ranking and no total, and no provider is best in general.</li>
-<li><b>Contact.</b> Through each provider’s public website. Why Humanoid? publishes no personal contact details.</li>
+<li><b>Contact.</b> Through each provider’s public website. whyhumanoid publishes no personal contact details.</li>
 <li><b>Free.</b> The whole category, every profile and every source are free, with no account.</li>
 </ul>
 </section>`;

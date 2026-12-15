@@ -2,7 +2,7 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-3727b480b39e",
+ "snapshot_id": "answers-a4d339a70793",
  "inputs": [
   {
    "id": "humanoids",
@@ -32,7 +32,7 @@
   {
    "id": "integrators",
    "label": "Integrators",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "meaning": "snapshot date"
   },
   {
@@ -550,7 +550,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "snapshot date"
     }
    ],
@@ -994,7 +994,7 @@
      "software_only": false,
      "platforms": [],
      "platforms_text": "Not established in reviewed sources",
-     "reviewed_at": "2026-11-24",
+     "reviewed_at": "2026-12-15",
      "limitations": "No specific humanoid platform or humanoid project found. Global robot/company/country totals on the page must not be attributed to Amerevo deployments."
     },
     {
@@ -1027,7 +1027,7 @@
      "path": "/companies/bravo/",
      "url": "https://bravorobots.com/",
      "status": "humanoid",
-     "group": "offering",
+     "group": "provider_project",
      "basis": "stated",
      "coverage": "Spain stated in company site; project reach to confirm",
      "excerpt": "Spain stated in company site; project reach to confirm",
@@ -1049,7 +1049,7 @@
       "ubtech"
      ],
      "platforms_text": "Unitree G1; H1; H2; R1; UBTECH humanoid catalogue",
-     "reviewed_at": "2026-12-03",
+     "reviewed_at": "2026-12-15",
      "limitations": "Manufacturer relationships are company claims; catalogue availability and configuration need confirmation. No humanoid throughput, uptime or production-scale evidence established."
     },
     {
@@ -1070,7 +1070,7 @@
      "software_only": false,
      "platforms": [],
      "platforms_text": "Not established in reviewed sources",
-     "reviewed_at": "2026-11-24",
+     "reviewed_at": "2026-12-15",
      "limitations": "General service-robot capabilities do not establish humanoid experience. No named humanoid project located. Commercial savings claims are not validated results."
     },
     {
@@ -1115,7 +1115,7 @@
       "ubtech"
      ],
      "platforms_text": "UBTECH Walker S2; Cruzr S2 (wheeled); Walker Tienkung; Walker C1 and U1 PRO demonstrated at Web Summit 2026 (not evidence of industrial delivery)",
-     "reviewed_at": "2026-12-07",
+     "reviewed_at": "2026-12-15",
      "limitations": "Web Summit is an event demonstration, not a customer production deployment. General UBTECH factory videos do not establish HUMATRIX integration work. Units, autonomy, interventions and operating results are undisclosed."
     },
     {
@@ -1141,7 +1141,7 @@
       "unitree-g1"
      ],
      "platforms_text": "Unitree humanoids; G1-D identified by partner technical account",
-     "reviewed_at": "2026-11-24",
+     "reviewed_at": "2026-12-15",
      "limitations": "Novares reports 99.5% part handling and 60 min/200 cycles; not a long-run uptime or commercial rollout measure. Bleu technical note has different denominators/duration. Do not count the partner records as separate deployments or treat planned scaling as completed."
     },
     {
@@ -1304,7 +1304,7 @@
       "unitree"
      ],
      "platforms_text": "Unitree humanoid range; specific deployed model not established in reviewed page",
-     "reviewed_at": "2026-11-24",
+     "reviewed_at": "2026-12-15",
      "limitations": "Official integrator and certifications are company statements, not independently audited here. General industrial experience, staff and R&D totals are not humanoid deployment counts. Proposed picking/assembly use cases are not completed cases."
     },
     {
@@ -1331,7 +1331,7 @@
       "unitree-r1"
      ],
      "platforms_text": "Unitree R1; G1; G1 EDU",
-     "reviewed_at": "2026-11-24",
+     "reviewed_at": "2026-12-15",
      "limitations": "Replaces inaccessible unitreespain.com/es with current company catalogue. Name in NAME preserved for identity continuity. University chair is not a customer deployment; Gold distributor status is not a humanoid integration performance metric."
     },
     {
@@ -1358,7 +1358,7 @@
       "agibot"
      ],
      "platforms_text": "AGIBOT A-series; X1/X2; G2 (wheeled)",
-     "reviewed_at": "2026-12-01",
+     "reviewed_at": "2026-12-15",
      "limitations": "Distribution territory is not evidence of installation/support in every country. Event choreography is not autonomous industrial production."
     }
    ],
@@ -2074,7 +2074,7 @@
     },
     "providers_reviewed": {
      "from": "2026-11-24",
-     "to": "2026-12-07"
+     "to": "2026-12-15"
     },
     "offers_checked": {
      "from": "2026-12-02",
@@ -8564,7 +8564,7 @@
     {
      "id": "integrators",
      "label": "Integrators",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "snapshot date"
     },
     {
@@ -9984,7 +9984,7 @@
       "training",
       "support"
      ],
-     "platforms_text": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering"
+     "platforms_text": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering; Unitree G1-D"
     },
     {
      "id": "int_mera",
@@ -10045,7 +10045,7 @@
       "software",
       "operations"
      ],
-     "platforms_text": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release"
+     "platforms_text": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release; Unitree G1 and H1 offered under an authorized distributor agreement for Japan signed 2026-06-19"
     },
     {
      "id": "int_techshare",
@@ -10085,7 +10085,7 @@
       "engineering",
       "support"
      ],
-     "platforms_text": "Unitree G1 EDU; H1 referenced in laboratory application coverage"
+     "platforms_text": "Unitree G1 EDU; H1 referenced in laboratory application coverage; Booster K1; Booster T1 and T2 also listed in the shop"
     },
     {
      "id": "int_terra_robotics",
@@ -10097,7 +10097,7 @@
       "integration",
       "engineering"
      ],
-     "platforms_text": "Unitree G1 EDU6; UBTECH portfolio, pilot model undecided"
+     "platforms_text": "Unitree G1 EDU6 (ID Logistics tests); UBTECH portfolio: Walker S2 at the Rossmann pilot, ID Logistics pilot model undecided. UBTECH states Terra has bought an initial batch of several dozen full-size humanoids"
     },
     {
      "id": "int_vandri",

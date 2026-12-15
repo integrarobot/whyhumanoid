@@ -113,7 +113,7 @@ export const ATTRIBUTIONS = [
   { id: 'other_party', label: 'Partner or other project party' },
   { id: 'joint', label: 'Joint statement including this provider' },
   { id: 'third_party', label: 'Third party (not independent verification)' },
-  { id: 'catalogue', label: 'Why Humanoid? catalogue reading' },
+  { id: 'catalogue', label: 'whyhumanoid catalogue reading' },
 ];
 export const SOURCE_KINDS = {
   catalogue: 'Catalogue field excerpt (curated summary, not a verbatim quote from the original source)',
@@ -351,7 +351,7 @@ export function buildAssessments(review, src) {
     title: 'Integrator evidence review',
     version: VERSION,
     framework_version: fw.version,
-    note: 'The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue\'s existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by Why Humanoid?. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.',
+    note: 'The eight criteria of the integrator decision method applied to every provider in the Integrators catalogue, using only the catalogue\'s existing public source corpus. This is a catalogue source review, not a project assessment: task, site, mandatory gates and suitability are unknown until a buyer scopes them. Evidence coverage describes what the sources say, not supplier quality; there are no scores, rankings or winners. Every statement keeps its attribution and is not independently verified by whyhumanoid. An offer, plan or target is never an achieved result. Unknown means not demonstrated in the reviewed sources, not a failure.',
     cutoff: review.cutoff,
     reviewed_at: review.reviewed_at,
     source_review_dates: 'Source-check dates are those on each cited record. Reviewing the catalogue on the review date does not imply a fresh check of every original page.',

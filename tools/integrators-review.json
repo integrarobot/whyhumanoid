@@ -1,5 +1,5 @@
 {
-  "note": "Reviewed evidence grouping, updated 2026-12-01. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
+  "note": "Reviewed evidence grouping, updated 2026-12-15. Every grouping cites the literal provider evidence-stage cell. New linked project dossiers preserve stage and source-party limits; a named project is not automatically independently corroborated or a production rollout.",
   "evidence_groups": [
     {
       "id": "corroborated_project",
@@ -116,8 +116,8 @@
       "basis": "Product and integration-service offering"
     },
     "int_bravo": {
-      "group": "offering",
-      "basis": "named customer deployment unconfirmed"
+      "group": "provider_project",
+      "basis": "provider-reported R&D supply to named customers (CARTIF, AKER)"
     },
     "int_probot": {
       "group": "offering",
@@ -176,8 +176,8 @@
       "basis": "Commercial offering with staged tests; no named completed humanoid project"
     },
     "int_extend_robotics": {
-      "group": "partnership",
-      "basis": "Integration partnership announced by provider; no named completed humanoid customer case"
+      "group": "provider_project",
+      "basis": "Provider-reported humanoid work at a named customer, not confirmed by the customer in reviewed sources"
     },
     "int_wiredworkers": {
       "group": "offering",
@@ -192,8 +192,8 @@
       "basis": "Commercial offering with software demonstrator; physical pilot in preparation"
     },
     "int_vandri": {
-      "group": "offering",
-      "basis": "Provider-described commercial deployment offering; customer/model linkage incomplete"
+      "group": "provider_project",
+      "basis": "named hotel pilot"
     },
     "int_schaeffler": {
       "group": "offering",
@@ -224,8 +224,8 @@
       "basis": "Commercial integration and operated-rental offering"
     },
     "int_intbot": {
-      "group": "provider_project",
-      "basis": "Provider-described live hotel work and commercial programme"
+      "group": "corroborated_project",
+      "basis": "Airport-announced live trial at San José (2026)"
     },
     "int_agility_robotics": {
       "group": "corroborated_project",
@@ -421,13 +421,13 @@
       "id": "jal-ground-service",
       "name": "JAL Ground Service humanoid programme",
       "type": "announced_programme",
-      "summary": "Airport ground-handling verification announced by JAL for May 2026, in phases. The reviewed release does not establish the robot model or a production outcome.",
+      "summary": "Airport ground-handling demonstration at Haneda announced by JAL, planned in phases from May 2026 to 2028. The reviewed release does not establish the robot model or a production outcome.",
       "providers": [
         {
           "id": "int_gmo_air",
           "role": "Humanoid solution provider in the announced programme",
           "field": "humanoid_project",
-          "excerpt": "JAL Ground Service programme announced for May 2026"
+          "excerpt": "JAL Ground Service demonstration at Haneda Airport, May 2026 to 2028 as planned"
         }
       ]
     },
