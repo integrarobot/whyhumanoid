@@ -1,0 +1,4556 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-research-cases-trust-01",
+  "created_at": "2026-12-15T15:01:18Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T12:57:45.385Z"
+  },
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 201,
+    "sha256": "dad47f8692e12a371bb5955ed2696d7ece5c758bf49004ed0dfc1174cbbeb7c0"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:reports-6-the-robotics-readiness-gap",
+      "url": "https://download.intel.com/newsroom/2026/AI/the-robotics-readiness-gap-report-infographic.pdf",
+      "title": "The Robotics Readiness Gap, infographic",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-04-16:reports-10-physical-ai-taking-human-robot-collaboration-to-t",
+      "url": "https://www.capgemini.com/news/press-releases/two-thirds-of-organizations-rate-physical-ai-as-a-high-priority-for-the-next-three-to-five-years/",
+      "title": "Two-thirds of organizations rate physical AI as a high priority for the next three to five years",
+      "published": "2026-04-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-03:reports-12-the-future-of-humanoid-robots-1st-edition",
+      "url": "https://www.giiresearch.com/report/ber2125791-future-humanoid-robots-1st-edition.html",
+      "title": "The Future of Humanoid Robots - 1st Edition",
+      "published": "2026-09-03",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:reports-14-the-robot-frontier-is-accelerating",
+      "url": "https://www.withplayground.ai/research/robot-frontier-accelerating",
+      "title": "The Robot Frontier Is Accelerating",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:reports-16-infinite-hands-healthcare-s-robotics-moment",
+      "url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+      "title": "Infinite Hands: Healthcare's Robotics Moment",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-27:reports-18-robotics-startup-funding-q3-2026-and-year-to-date",
+      "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+      "title": "Crunchbase Data Shows Q3 Robotics Startup Funding Jumps 185% As US And China Lead Physical AI Push",
+      "published": "2026-10-27",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-12-07:reports-19-global-humanoid-robot-shipments-in-h1-2026",
+      "url": "https://www.humanoidsdaily.com/news/counterpoint-q3-2026-humanoid-shipments-agibot-ubtech",
+      "title": "Counterpoint Q3 2026 humanoid shipments",
+      "published": "2026-12-07",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:reports-20-use-of-ai-technologies-in-eu-enterprises-2025",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+      "title": "Digital economy and society statistics - enterprises",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:reports-21-ai-act-implementation-timeline-current-eu-service",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "title": "Timeline for the Implementation of the EU AI Act",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-26:other-robot-cases-2-or-c-gxo-spanx-digit-amr",
+      "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+      "published": "2026-10-26",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-05-28:other-robot-cases-3-or-c-fermator-falset-mir1200",
+      "url": "https://mobile-industrial-robots.com/cases/fermator",
+      "title": "Fermator upgrades intralogistics with MiR1200 Pallet Jack",
+      "published": "2026-05-28",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-05-14:other-robot-cases-4-or-c-dhl-stretch-unloading",
+      "url": "https://www.mmh.com/article/dhl_group_signs_mou_with_boston_dynamics_for_additional_1000_robot_deployment",
+      "title": "DHL Group signs MOU with Boston Dynamics for additional 1,000-robot deployment",
+      "published": "2025-05-14",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-5-or-c-bobs-red-mill-ur20",
+      "url": "https://www.universal-robots.com/case-stories/bobs-red-mill/",
+      "title": "UR20 Cobot Enables New Palletizing Opportunity (Bob's Red Mill)",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-11-17:other-robot-cases-6-or-c-gf-spot-inspection",
+      "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "title": "Boston Dynamics and GlobalFoundries expand robotics collaboration",
+      "published": "2026-11-17",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-05:other-robot-cases-9-or-c-walmart-zipline-home-delivery",
+      "url": "https://corporate.walmart.com/news/2026/11/walmart-expands-drone-delivery-network-with-zipline",
+      "title": "Walmart Expands Nation's Largest Retail Drone Delivery Operation with 300 New Zipline Sites",
+      "published": "2026-11-05",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-10-11:other-robot-cases-10-or-c-stretch3-accessible-teleop-home",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13015952/",
+      "title": "AccessTeleopKit: A Toolkit for Creating Accessible Web-Based Interfaces for Tele-Operating an Assistive Robot",
+      "published": "2024-10-11",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-11-or-c-raumland-ur20-palletizing",
+      "url": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+      "title": "Raumland palletizing case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-11-24:other-robot-cases-12-or-c-skh-mir250-hospital-logistics",
+      "url": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+      "title": "Sengkang hospital logistics",
+      "published": "2025-11-24",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-09-19:other-robot-cases-13-or-c-otto-group-haldensleben-stretch",
+      "url": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+      "title": "Stretch expansion at Hermes Fulfilment",
+      "published": "2025-09-19",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-14-or-c-napco-ur10e-palletizing",
+      "url": "https://www.universal-robots.com/case-stories/napco-brands/",
+      "title": "Napco palletizing case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-17-or-c-shell-rheinland-mixed-fleet",
+      "url": "https://www.korial.com/customer-stories/shell-rheinland",
+      "title": "Shell Rheinland mixed-fleet inspection",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-18-or-c-wpb-skydio-x10-dfr",
+      "url": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+      "title": "West Palm Beach sets new standard with DFR innovation",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-19-or-c-albert-tennant-amr-scrubbers",
+      "url": "https://www.tennantco.com/en_us/resources/resource-center/case-studies/retail/albert-retail-brand-robotic-scrubber-dryers.html",
+      "title": "Albert robotic floor cleaning",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2022-05-20:other-robot-cases-20-or-c-skylark-bellabot",
+      "url": "https://prtimes.jp/main/html/rd/p/000000013.000087027.html",
+      "title": "BellaBot at Shabu-yo restaurants",
+      "published": "2022-05-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-21-or-c-emerson-sissach-crx",
+      "url": "https://www.fanuc.eu/eu-en/case-studies/man-and-technology-close-contact",
+      "title": "Emerson lathe-tending case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-22-or-c-mauser-otto-1500",
+      "url": "https://ottomotors.com/resources/case-studies/mauser/",
+      "title": "Mauser material transport case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2024-12-20:other-robot-cases-23-or-c-elblag-chasing-m2-pro",
+      "url": "https://www.gov.pl/web/kmpsp-elblag/nowoczesny-dron-podwodny-na-wyposazeniu-sgrw-n-elblag",
+      "title": "Elblag underwater robot acquisition",
+      "published": "2024-12-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-03-11:other-robot-cases-24-or-c-kari-out-formic-palletizing",
+      "url": "https://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex",
+      "title": "Kari-Out supported palletizing",
+      "published": "2026-03-11",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-cases-25-or-c-desigual-kivnon-twister",
+      "url": "https://www.kivnon.com/en-uk/",
+      "title": "Kivnon case summary on Desigual",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2023-07-03:other-robot-cases-26-or-c-hitachi-vacarisses-vicosystems",
+      "url": "https://mobile-industrial-robots.com/cases/johnson-controls-hitachi",
+      "title": "Johnson Controls-Hitachi uses a MiR200 in Vacarisses",
+      "published": "2023-07-03",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-2-or-p-locus-robotics",
+      "url": "https://locusrobotics.com/customers",
+      "title": "Customer stories",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-09-19:other-robot-providers-3-or-p-boston-dynamics",
+      "url": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+      "title": "Stretch expansion at Hermes Fulfilment",
+      "published": "2025-09-19",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-11-24:other-robot-providers-5-or-p-mir",
+      "url": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+      "title": "Sengkang hospital logistics",
+      "published": "2025-11-24",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-03-08:other-robot-providers-6-or-p-mts-tech",
+      "url": "https://mobile-industrial-robots.com/cases/megatech",
+      "title": "Megatech Industries",
+      "published": "2024-03-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-7-or-p-universal-robots",
+      "url": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+      "title": "Raumland palletizing case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-8-or-p-columbia-okura",
+      "url": "https://www.columbiaokura.com/",
+      "title": "Robotic Palletizing Systems",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-9-or-p-zipline",
+      "url": "https://www.zipline.com/about/zipline-fact-sheet",
+      "title": "Zipline Fact Sheet",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-15-or-p-fpe-automation",
+      "url": "https://www.fpeautomation.com/",
+      "title": "FPE Automation",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-17-or-p-wick",
+      "url": "https://www.wick-ag.ch/",
+      "title": "wick AG: process plants, automation, robotics",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-18-or-p-formic",
+      "url": "https://formic.co/customers",
+      "title": "Customer Stories",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-21-or-p-skydio",
+      "url": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+      "title": "West Palm Beach sets new standard with DFR innovation",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-23-or-p-deep-robotics",
+      "url": "https://deeprobotics.cn/en/wap/article/id/241.html",
+      "title": "DEEP Robotics' X30 robot dog pioneers smart inspection in Singapore power cable tunnel",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-28-or-p-rainbow",
+      "url": "https://rainbow-robotics.com/en/company/heritage-story/",
+      "title": "Heritage Story",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2023-12-22:other-robot-providers-30-or-p-pudu",
+      "url": "https://www.pudurobotics.com/about/news/658bfff79bc71f00446c345b",
+      "title": "PUDU Elevates Hotel with Smart Robotic Solutions",
+      "published": "2023-12-22",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2023-06-21:other-robot-providers-36-or-p-keybotic",
+      "url": "https://elespanol.com/invertia/disruptores/ecosistema-startup/startups/20230621/primeros-perro-robot-keybotic-seguridad-carburos-metalicos-tarragona/772672830_0.amp.html",
+      "title": "Los primeros pasos del perro-robot de Keybotic ya velan por la seguridad de Carburos Metálicos en Tarragona",
+      "published": "2023-06-21",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-49-or-p-kivnon",
+      "url": "https://www.kivnon.com/en-uk/",
+      "title": "Kivnon case summary on Desigual",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-50-or-p-mecalux",
+      "url": "https://www.mecalux.es/",
+      "title": "Mecalux",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2018-04-22:other-robot-providers-54-or-p-robokind",
+      "url": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+      "title": "Milo the robot helps Dallas students with autism learn new social and emotional skills",
+      "published": "2018-04-22",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-2-dsp-egoscale",
+      "url": "https://www.egoscale.com/capture-c1",
+      "title": "Capture C1: capture and processing",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-3-dsp-human-archive",
+      "url": "https://www.humanarchive.ai/contact.html",
+      "title": "Contact Human Archive",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-4-dsp-humyn-labs",
+      "url": "https://humynlabs.ai/",
+      "title": "Humyn Labs: research and data engine",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-5-dsp-toloka",
+      "url": "https://toloka.ai/physical-ai",
+      "title": "Real-world training data for Physical AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-6-dsp-build-ai",
+      "url": "https://www.build.ai/",
+      "title": "Build AI: data for Physical AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-7-dsp-mecka",
+      "url": "https://www.mecka.ai/",
+      "title": "Mecka: data and deployment layer",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:dataset-providers-8-dsp-dexset",
+      "url": "https://dexset.ai/",
+      "title": "Dexset: real-world robotics training data",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-38-or-p-glroad",
+      "url": "https://mp.weixin.qq.com/s/hE32D28lZLxuwr7VAqOwHw",
+      "title": "Wuhan-made robot police dog appears at Hankou station (in Chinese)",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:other-robot-providers-43-or-p-vbot",
+      "url": "https://www.ubergizmo.com/2026/09/vbot-launches-superdog-a-3000-ai-robot-companion-in-europe-at-ifa-2026/",
+      "title": "Vbot Launched SuperDog, a $3,000 AI Robot Companion, in Europe at IFA 2026",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-09-30:new-reports-world-robotics-2026-service-robots",
+      "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+      "title": "Global Sales of Professional Service Robots Surge 24%",
+      "published": "2026-09-30",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "title": "Use of artificial intelligence in enterprises",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-05-14:new-reports-humanoids-a-5-trillion-market",
+      "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+      "title": "Humanoids: A $5 Trillion Market",
+      "published": "2025-05-14",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "reports-6-the-robotics-readiness-gap",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:reports-6-the-robotics-readiness-gap",
+      "title": "The Robotics Readiness Gap, infographic",
+      "link": "https://download.intel.com/newsroom/2026/AI/the-robotics-readiness-gap-report-infographic.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "reports-10-physical-ai-taking-human-robot-collaboration-to-t",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-04-16:reports-10-physical-ai-taking-human-robot-collaboration-to-t",
+      "title": "Two-thirds of organizations rate physical AI as a high priority for the next three to five years",
+      "link": "https://www.capgemini.com/news/press-releases/two-thirds-of-organizations-rate-physical-ai-as-a-high-priority-for-the-next-three-to-five-years/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "reports-12-the-future-of-humanoid-robots-1st-edition",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-03:reports-12-the-future-of-humanoid-robots-1st-edition",
+      "title": "The Future of Humanoid Robots - 1st Edition",
+      "link": "https://www.giiresearch.com/report/ber2125791-future-humanoid-robots-1st-edition.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "reports-14-the-robot-frontier-is-accelerating",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:reports-14-the-robot-frontier-is-accelerating",
+      "title": "The Robot Frontier Is Accelerating",
+      "link": "https://www.withplayground.ai/research/robot-frontier-accelerating",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "reports-16-infinite-hands-healthcare-s-robotics-moment",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:reports-16-infinite-hands-healthcare-s-robotics-moment",
+      "title": "Infinite Hands: Healthcare's Robotics Moment",
+      "link": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "reports-18-robotics-startup-funding-q3-2026-and-year-to-date",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-27:reports-18-robotics-startup-funding-q3-2026-and-year-to-date",
+      "title": "Crunchbase Data Shows Q3 Robotics Startup Funding Jumps 185% As US And China Lead Physical AI Push",
+      "link": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "reports-19-global-humanoid-robot-shipments-in-h1-2026",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-12-07:reports-19-global-humanoid-robot-shipments-in-h1-2026",
+      "title": "Counterpoint Q3 2026 humanoid shipments",
+      "link": "https://www.humanoidsdaily.com/news/counterpoint-q3-2026-humanoid-shipments-agibot-ubtech",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "reports-20-use-of-ai-technologies-in-eu-enterprises-2025",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:reports-20-use-of-ai-technologies-in-eu-enterprises-2025",
+      "title": "Digital economy and society statistics - enterprises",
+      "link": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "reports-21-ai-act-implementation-timeline-current-eu-service",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:reports-21-ai-act-implementation-timeline-current-eu-service",
+      "title": "Timeline for the Implementation of the EU AI Act",
+      "link": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-2-or-c-gxo-spanx-digit-amr",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-26:other-robot-cases-2-or-c-gxo-spanx-digit-amr",
+      "title": "GXO and Agility Robotics expand partnership to accelerate deployment of humanoids in U.S. operations",
+      "link": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-3-or-c-fermator-falset-mir1200",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-05-28:other-robot-cases-3-or-c-fermator-falset-mir1200",
+      "title": "Fermator upgrades intralogistics with MiR1200 Pallet Jack",
+      "link": "https://mobile-industrial-robots.com/cases/fermator",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-4-or-c-dhl-stretch-unloading",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-05-14:other-robot-cases-4-or-c-dhl-stretch-unloading",
+      "title": "DHL Group signs MOU with Boston Dynamics for additional 1,000-robot deployment",
+      "link": "https://www.mmh.com/article/dhl_group_signs_mou_with_boston_dynamics_for_additional_1000_robot_deployment",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-5-or-c-bobs-red-mill-ur20",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-5-or-c-bobs-red-mill-ur20",
+      "title": "UR20 Cobot Enables New Palletizing Opportunity (Bob's Red Mill)",
+      "link": "https://www.universal-robots.com/case-stories/bobs-red-mill/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-6-or-c-gf-spot-inspection",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-17:other-robot-cases-6-or-c-gf-spot-inspection",
+      "title": "Boston Dynamics and GlobalFoundries expand robotics collaboration",
+      "link": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-9-or-c-walmart-zipline-home-delivery",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-05:other-robot-cases-9-or-c-walmart-zipline-home-delivery",
+      "title": "Walmart Expands Nation's Largest Retail Drone Delivery Operation with 300 New Zipline Sites",
+      "link": "https://corporate.walmart.com/news/2026/11/walmart-expands-drone-delivery-network-with-zipline",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-10-or-c-stretch3-accessible-teleop-home",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-10-11:other-robot-cases-10-or-c-stretch3-accessible-teleop-home",
+      "title": "AccessTeleopKit: A Toolkit for Creating Accessible Web-Based Interfaces for Tele-Operating an Assistive Robot",
+      "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13015952/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-11-or-c-raumland-ur20-palletizing",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-11-or-c-raumland-ur20-palletizing",
+      "title": "Raumland palletizing case",
+      "link": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-12-or-c-skh-mir250-hospital-logistics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-11-24:other-robot-cases-12-or-c-skh-mir250-hospital-logistics",
+      "title": "Sengkang hospital logistics",
+      "link": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-13-or-c-otto-group-haldensleben-stretch",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-09-19:other-robot-cases-13-or-c-otto-group-haldensleben-stretch",
+      "title": "Stretch expansion at Hermes Fulfilment",
+      "link": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-14-or-c-napco-ur10e-palletizing",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-14-or-c-napco-ur10e-palletizing",
+      "title": "Napco palletizing case",
+      "link": "https://www.universal-robots.com/case-stories/napco-brands/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-17-or-c-shell-rheinland-mixed-fleet",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-17-or-c-shell-rheinland-mixed-fleet",
+      "title": "Shell Rheinland mixed-fleet inspection",
+      "link": "https://www.korial.com/customer-stories/shell-rheinland",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-18-or-c-wpb-skydio-x10-dfr",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-18-or-c-wpb-skydio-x10-dfr",
+      "title": "West Palm Beach sets new standard with DFR innovation",
+      "link": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-19-or-c-albert-tennant-amr-scrubbers",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-19-or-c-albert-tennant-amr-scrubbers",
+      "title": "Albert robotic floor cleaning",
+      "link": "https://www.tennantco.com/en_us/resources/resource-center/case-studies/retail/albert-retail-brand-robotic-scrubber-dryers.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-20-or-c-skylark-bellabot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2022-05-20:other-robot-cases-20-or-c-skylark-bellabot",
+      "title": "BellaBot at Shabu-yo restaurants",
+      "link": "https://prtimes.jp/main/html/rd/p/000000013.000087027.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-21-or-c-emerson-sissach-crx",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-21-or-c-emerson-sissach-crx",
+      "title": "Emerson lathe-tending case",
+      "link": "https://www.fanuc.eu/eu-en/case-studies/man-and-technology-close-contact",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-22-or-c-mauser-otto-1500",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-22-or-c-mauser-otto-1500",
+      "title": "Mauser material transport case",
+      "link": "https://ottomotors.com/resources/case-studies/mauser/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-026"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-23-or-c-elblag-chasing-m2-pro",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-12-20:other-robot-cases-23-or-c-elblag-chasing-m2-pro",
+      "title": "Elblag underwater robot acquisition",
+      "link": "https://www.gov.pl/web/kmpsp-elblag/nowoczesny-dron-podwodny-na-wyposazeniu-sgrw-n-elblag",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-027"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-24-or-c-kari-out-formic-palletizing",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-11:other-robot-cases-24-or-c-kari-out-formic-palletizing",
+      "title": "Kari-Out supported palletizing",
+      "link": "https://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-028"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-25-or-c-desigual-kivnon-twister",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-cases-25-or-c-desigual-kivnon-twister",
+      "title": "Kivnon case summary on Desigual",
+      "link": "https://www.kivnon.com/en-uk/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-029"
+      ]
+    },
+    {
+      "item_id": "other-robot-cases-26-or-c-hitachi-vacarisses-vicosystems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2023-07-03:other-robot-cases-26-or-c-hitachi-vacarisses-vicosystems",
+      "title": "Johnson Controls-Hitachi uses a MiR200 in Vacarisses",
+      "link": "https://mobile-industrial-robots.com/cases/johnson-controls-hitachi",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-030"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-2-or-p-locus-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-2-or-p-locus-robotics",
+      "title": "Customer stories",
+      "link": "https://locusrobotics.com/customers",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-031"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-3-or-p-boston-dynamics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-09-19:other-robot-providers-3-or-p-boston-dynamics",
+      "title": "Stretch expansion at Hermes Fulfilment",
+      "link": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-032"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-5-or-p-mir",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-11-24:other-robot-providers-5-or-p-mir",
+      "title": "Sengkang hospital logistics",
+      "link": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-033"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-6-or-p-mts-tech",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-03-08:other-robot-providers-6-or-p-mts-tech",
+      "title": "Megatech Industries",
+      "link": "https://mobile-industrial-robots.com/cases/megatech",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-034"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-7-or-p-universal-robots",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-7-or-p-universal-robots",
+      "title": "Raumland palletizing case",
+      "link": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-035"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-8-or-p-columbia-okura",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-8-or-p-columbia-okura",
+      "title": "Robotic Palletizing Systems",
+      "link": "https://www.columbiaokura.com/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-036"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-9-or-p-zipline",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-9-or-p-zipline",
+      "title": "Zipline Fact Sheet",
+      "link": "https://www.zipline.com/about/zipline-fact-sheet",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-037"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-15-or-p-fpe-automation",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-15-or-p-fpe-automation",
+      "title": "FPE Automation",
+      "link": "https://www.fpeautomation.com/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-038"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-17-or-p-wick",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-17-or-p-wick",
+      "title": "wick AG: process plants, automation, robotics",
+      "link": "https://www.wick-ag.ch/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-039"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-18-or-p-formic",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-18-or-p-formic",
+      "title": "Customer Stories",
+      "link": "https://formic.co/customers",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-040"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-21-or-p-skydio",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-21-or-p-skydio",
+      "title": "West Palm Beach sets new standard with DFR innovation",
+      "link": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-041"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-23-or-p-deep-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-23-or-p-deep-robotics",
+      "title": "DEEP Robotics' X30 robot dog pioneers smart inspection in Singapore power cable tunnel",
+      "link": "https://deeprobotics.cn/en/wap/article/id/241.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-042"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-28-or-p-rainbow",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-28-or-p-rainbow",
+      "title": "Heritage Story",
+      "link": "https://rainbow-robotics.com/en/company/heritage-story/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-043"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-30-or-p-pudu",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2023-12-22:other-robot-providers-30-or-p-pudu",
+      "title": "PUDU Elevates Hotel with Smart Robotic Solutions",
+      "link": "https://www.pudurobotics.com/about/news/658bfff79bc71f00446c345b",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-044"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-36-or-p-keybotic",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2023-06-21:other-robot-providers-36-or-p-keybotic",
+      "title": "Los primeros pasos del perro-robot de Keybotic ya velan por la seguridad de Carburos Metálicos en Tarragona",
+      "link": "https://elespanol.com/invertia/disruptores/ecosistema-startup/startups/20230621/primeros-perro-robot-keybotic-seguridad-carburos-metalicos-tarragona/772672830_0.amp.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-045"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-49-or-p-kivnon",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-49-or-p-kivnon",
+      "title": "Kivnon case summary on Desigual",
+      "link": "https://www.kivnon.com/en-uk/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-046"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-50-or-p-mecalux",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-50-or-p-mecalux",
+      "title": "Mecalux",
+      "link": "https://www.mecalux.es/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-047"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-54-or-p-robokind",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2018-04-22:other-robot-providers-54-or-p-robokind",
+      "title": "Milo the robot helps Dallas students with autism learn new social and emotional skills",
+      "link": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-048"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-2-dsp-egoscale",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-2-dsp-egoscale",
+      "title": "Capture C1: capture and processing",
+      "link": "https://www.egoscale.com/capture-c1",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-049"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-3-dsp-human-archive",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-3-dsp-human-archive",
+      "title": "Contact Human Archive",
+      "link": "https://www.humanarchive.ai/contact.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-050"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-4-dsp-humyn-labs",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-4-dsp-humyn-labs",
+      "title": "Humyn Labs: research and data engine",
+      "link": "https://humynlabs.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-051"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-5-dsp-toloka",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-5-dsp-toloka",
+      "title": "Real-world training data for Physical AI",
+      "link": "https://toloka.ai/physical-ai",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-052"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-6-dsp-build-ai",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-6-dsp-build-ai",
+      "title": "Build AI: data for Physical AI",
+      "link": "https://www.build.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-053"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-7-dsp-mecka",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-7-dsp-mecka",
+      "title": "Mecka: data and deployment layer",
+      "link": "https://www.mecka.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-054"
+      ]
+    },
+    {
+      "item_id": "dataset-providers-8-dsp-dexset",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:dataset-providers-8-dsp-dexset",
+      "title": "Dexset: real-world robotics training data",
+      "link": "https://dexset.ai/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-055"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-38-or-p-glroad",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-38-or-p-glroad",
+      "title": "Wuhan-made robot police dog appears at Hankou station (in Chinese)",
+      "link": "https://mp.weixin.qq.com/s/hE32D28lZLxuwr7VAqOwHw",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-056"
+      ]
+    },
+    {
+      "item_id": "other-robot-providers-43-or-p-vbot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:other-robot-providers-43-or-p-vbot",
+      "title": "Vbot Launched SuperDog, a $3,000 AI Robot Companion, in Europe at IFA 2026",
+      "link": "https://www.ubergizmo.com/2026/09/vbot-launches-superdog-a-3000-ai-robot-companion-in-europe-at-ifa-2026/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-057"
+      ]
+    },
+    {
+      "item_id": "new-reports-world-robotics-2026-service-robots",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-30:new-reports-world-robotics-2026-service-robots",
+      "title": "Global Sales of Professional Service Robots Surge 24%",
+      "link": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-058"
+      ]
+    },
+    {
+      "item_id": "new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
+      "title": "Use of artificial intelligence in enterprises",
+      "link": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-059"
+      ]
+    },
+    {
+      "item_id": "new-reports-humanoids-a-5-trillion-market",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-05-14:new-reports-humanoids-a-5-trillion-market",
+      "title": "Humanoids: A $5 Trillion Market",
+      "link": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-060"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "reports-6-the-robotics-readiness-gap",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "9e521b5e6bcf32fc9e09e8f4913334ead04965a9b77c79bd0769473de342ecf1"
+        }
+      },
+      "cells": [
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "private": true,
+          "proposed_hmac": "ed2968958834045cf8c138594ac4d01c7f2bf6e0992038b7ecf6936f37b864a5",
+          "expected_previous_hmac": "0f823913dee10284c02ef92d606d186ea92419c7727f5d0a5c4f22c0b8984152"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "private": true,
+          "proposed_hmac": "6ee475d4588e021c528e3aa40618e2c8cada1d04fb6295db05fb440bb42f4766",
+          "expected_previous_hmac": "e6dbec41aad1b840bd4d6d8e28640c225e1fa849bbf68411199577007e40cbd6"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "private": true,
+          "proposed_hmac": "27a224eccf36d0b7c4f43fcaf9c68049ff8058d9e8dc058e050d264c9695f641",
+          "expected_previous_hmac": "0da684bd7b87e50e7eca5823365273599e685c57a140c064a8f4cabb9b5b8c73"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://download.intel.com/newsroom/2026/AI/the-robotics-readiness-gap-report-infographic.pdf",
+          "publisher": "Intel",
+          "published": "2026",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "reports-10-physical-ai-taking-human-robot-collaboration-to-t",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 10,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "8ae8e70c6f1a75f5aa93fce9c3b54d8fb8d0b81e53299b1f379e8c8591909086"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "private": true,
+          "proposed_hmac": "b943c6160c79ada624f61148cb64b5a6355dd69eeaf3f33429162875e7c44d8c",
+          "expected_previous_hmac": "0548a92319a7124f2d19a49e08a2c2a3fd4647c76811f6c43733acc71d421e79"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "private": true,
+          "proposed_hmac": "2d7ab25d75f5805b092862eef4945d3d3f1f54c9a3730fe43760f9dd1a6c2dc8",
+          "expected_previous_hmac": "814f41c36ae228c4e24a7a4f7f07a41a03e080bd1a263fac403eb0daf1c0fa1b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.capgemini.com/news/press-releases/two-thirds-of-organizations-rate-physical-ai-as-a-high-priority-for-the-next-three-to-five-years/",
+          "publisher": "Capgemini",
+          "published": "2026-04-16",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "reports-12-the-future-of-humanoid-robots-1st-edition",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "0a40c2dd9435a15d3b2f12fad6423ba250d29d4433ceeaf0e98902ea9ee0b98c"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "private": true,
+          "proposed_hmac": "6c151aebb501c6cf55a6cc5b7e67ec733a9021a38fcc9a682eec34160af1caed",
+          "expected_previous_hmac": "f2846d06cfd6c6f0067636ccc2f51c4de1eb93b3e6d0539a96d8fcef8282f2af"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "private": true,
+          "proposed_hmac": "b4707f619fb27f5f7da4db5eee4ecc51342a33f222041c6a3d59a6caf1e8f2e8",
+          "expected_previous_hmac": "afa0c8e0027bd3a5f32264ac29ac6cda8a8a3893dc4a9f2ca6770446b7b6c137"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.giiresearch.com/report/ber2125791-future-humanoid-robots-1st-edition.html",
+          "publisher": "Global Information, Inc. (distributor)",
+          "published": "2026-09-03",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://roboticsandautomationnews.com/2026/09/15/humanoid-robot-shipments-forecast-to-surge-to-26-million-a-year-by-2040/104816/",
+          "publisher": "Robotics & Automation News",
+          "published": "2026-09-15",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "reports-14-the-robot-frontier-is-accelerating",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "0efd6ffd40fdbe12baf5fbce0ca2a94f9ac232deede7dc69c32dc680e7167c89"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "private": true,
+          "proposed_hmac": "5c9752a7b9c8f69a34579d834863aac0b9526c420e4b5b0eaa685170e269f191",
+          "expected_previous_hmac": "82af97fd40c448574c951cf707b314616e86781df3a27fcfaf7cd3429533fe59"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.withplayground.ai/research/robot-frontier-accelerating",
+          "publisher": "Playground",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "reports-16-infinite-hands-healthcare-s-robotics-moment",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 16,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "ec020e8a58522189db8480f6e11be43bd7eb2e4fe6bb071a384d5934eff9405c"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "private": true,
+          "proposed_hmac": "1fe6535788a5263ce24a110b29701e2c91bda3606f72ce650d5e5a1438ac2ce8",
+          "expected_previous_hmac": "3371cc7ced2ae70fee60bbda9a9b7c8fa80ada97972398946820e85ba6b9337e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.a16z.news/p/infinite-hands-healthcares-robotics",
+          "publisher": "a16z",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "reports-18-robotics-startup-funding-q3-2026-and-year-to-date",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "a25636784ff1f86b302779febf1ccde2a1acf4e29f2951bbdba0633bfc13eb11"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "private": true,
+          "proposed_hmac": "8b3db5a7ac103693cf5e72f5150dfc71dc47fdda12cc10590c642de21486ed1c",
+          "expected_previous_hmac": "4df55bd77b94647085e32a828599f1460f1b6206535493681fd07e703383c51a"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "private": true,
+          "proposed_hmac": "7e5d3e3655270c2a4abd01542c3beb735dbe6752b01dc43850dc0ba8c1f9edc8",
+          "expected_previous_hmac": "bff7b4dab563926c65cb583749fe4a9fc15a8d8fe8027358ceb12d07185bb16b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://news.crunchbase.com/venture/q3-2026-us-china-robotics-startup-funding-jumps-physical-ai-push/",
+          "publisher": "Crunchbase News",
+          "published": "2026-10-27",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "reports-19-global-humanoid-robot-shipments-in-h1-2026",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "4eca6a2eac958473a31212201190e08b7884215777d34dd01b96e8d0c94671bd"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "private": true,
+          "proposed_hmac": "d1ba1b903a31964a540e7cff6677bda4b8aa9a2055e40cc69e1e161c8d6832b2",
+          "expected_previous_hmac": "1cfd08f515ceeb0b38a5c0470f171f2d16c66984c9277c00020e96b83fd56757"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "private": true,
+          "proposed_hmac": "11bed81aff77a6359ed2b594e784a71e43a6d34587de181475d3d2e75b4273eb",
+          "expected_previous_hmac": "c725dd11e63fea52556b272f21071534cc14501b68f7d8033da38d08dd0239f5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humanoidsdaily.com/news/counterpoint-q3-2026-humanoid-shipments-agibot-ubtech",
+          "publisher": "Humanoids Daily",
+          "published": "2026-12-07",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "reports-20-use-of-ai-technologies-in-eu-enterprises-2025",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "d70f152db792ded5f5faacb722ef5399090d1ffe5c5f438af556b8ee4e9a207e"
+        }
+      },
+      "cells": [
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "private": true,
+          "proposed_hmac": "0c6c9f7ee3cac34a630dc47d5c91c41f290ad50cb542bca8207f78bb577e27ea",
+          "expected_previous_hmac": "2cad906892598f99584f8fc2aed39d2c61e71a82d1f053d695d2d5ab6cb2beb6"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "private": true,
+          "proposed_hmac": "5a87a5972657f3b77fa9336ce7c41f5919282ae760bd381dd5a73780fedd4336",
+          "expected_previous_hmac": "d4200ada903cbb183f6ec06241be16cae51f12f977fc392c51f138c1993110bc"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "private": true,
+          "proposed_hmac": "e0c47d74c0c4603ba632ab187a195ada8be07f03af737571f827d05767ca1f40",
+          "expected_previous_hmac": "5d26aaf5208be76b0bd4f87ae10cb5766d03723a7a7d65ecc9c7d746559e49b5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Digital_economy_and_society_statistics_-_enterprises",
+          "publisher": "Eurostat",
+          "published": "2026-01",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "reports-21-ai-act-implementation-timeline-current-eu-service",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "bd9a79ba1488910774c10f0505e055c5264b5720735bafe4a4a45a4a958f6f36"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "private": true,
+          "proposed_hmac": "b5011954133446d267d2e0239e86e0620d0586baff48a5717f4a88c96e643c4e",
+          "expected_previous_hmac": "b71300d25897f3a49eab6558bc22ee2a9a0f3c5e6b34537ff1a65f6524634cb7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+          "publisher": "European Commission, AI Act Service Desk",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "other-robot-cases-2-or-c-gxo-spanx-digit-amr",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "0deb4a5f2045781a85784501f576b75a827f61eaaf36500aed57c63d104179a0"
+        }
+      },
+      "cells": [
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1644877499ffd1ab39daa5be297df972c461dc2320eeeadd2ceb8a311e73bcb4"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d91e7b005112b38e9ba64d8476129157d33eb7b44f6faef50b743f4260c98953"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gxo.com/news_article/gxo-and-agility-robotics-expand-partnership-to-accelerate-deployment-of-humanoids-in-u-s-operations/",
+          "publisher": "GXO Logistics",
+          "published": "2026-10-26",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "other-robot-cases-3-or-c-fermator-falset-mir1200",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "6679d5f421594ce981db8810aa23db058e12d65142db4c955fc2adfd09180262"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2071dc2b2cbf71de5f3cf2738a929f8f229afbcd5df8f124be18d73b19daa787"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "b22b65d4524ed76f567f3e3a4d7c299cc7de06944a82622a3ee7dd953b01f49f",
+          "expected_previous_hmac": "ac5a98d545b04f960df34ee1f664851c1bee6b0cb5bf91f632e8c1e366be6aa0"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "38167ef27831be54367796be447d51f41c5e7e9641670eb178439a241a771ab9",
+          "expected_previous_hmac": "5d0fdbb13fbd7a40d3e5d4c7431b7be70876e913f63a7e220c3fe229189bf11b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mobile-industrial-robots.com/cases/fermator",
+          "publisher": "Mobile Industrial Robots",
+          "published": "2026-05-28",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "other-robot-cases-4-or-c-dhl-stretch-unloading",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "787e85fae1489fd75df498d04821491480d7e70d013b578d8c6995a2a3afec07"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "24839fc1fdd7e780abf8bc5018dd2b5e9e50e48f9d8c64229a0c12d9b38a33f7",
+          "expected_previous_hmac": "a144f7b294bf0a6fd464c729cda8bc7623c03dc1a6e2765cd0d3080cda559d9d"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "b8ec82afe85d1ee4f13f727fb03545417e0564e6ffd44272a14da041cd86b7e9",
+          "expected_previous_hmac": "69a4ecdc1095d5448f6388d252d870c0fb545a1c5832ec8778a86d0f019dc3a7"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "13a861f60422dc88eda721e4ebbd401ed62b28e11b0d84d2bb5511017df8fdd5",
+          "expected_previous_hmac": "db6e0a0d18ed99e9fc148a4e6f85285ce9fb17b490a3e9c16df30977b8f002ba"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mmh.com/article/dhl_group_signs_mou_with_boston_dynamics_for_additional_1000_robot_deployment",
+          "publisher": "Modern Materials Handling",
+          "published": "2025-05-14",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "other-robot-cases-5-or-c-bobs-red-mill-ur20",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "296e1278b89a5b934f6ed92fc03aaf99b54e875712fc0d397fe567d9dd7b89be"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "6002597952c9c9701a7ea98bb805c20271f472d975451458e5b735dc81b6bd19",
+          "expected_previous_hmac": "3712c0510fea91cc8f949a0d7c420b678bfb45eaab8d3572bfc8eeb0c7752999"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.universal-robots.com/case-stories/bobs-red-mill/",
+          "publisher": "Universal Robots",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "other-robot-cases-6-or-c-gf-spot-inspection",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "545bab593053995537f01b8010b1beee328daa403f821d87b9b6e4f3c3df70a8"
+        }
+      },
+      "cells": [
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c63d79d3739967b40db5b49b0b3477935b3de54e2dde434a66ebd34098097910"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b1069a358c73cad4255f803d9c3465d2e3e0c1b3ee9d251c9c75b40818b6fd7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gf.com/news-and-events/news/boston-dynamics-and-globalfoundries-expand-robotics-collaboration/",
+          "publisher": "GlobalFoundries",
+          "published": "2026-11-17",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "other-robot-cases-9-or-c-walmart-zipline-home-delivery",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 9,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "2be95a5af1a6922da23e2d40d63a97452d36ad993525e47a9ccce1277364567d"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "07e468b1b1e85507af8b69ff7695825b7d8e7475a92bef64e3bc88825397863b",
+          "expected_previous_hmac": "b3056583d37b89eab92c7bac8603b9ee784995f1c84d845f4a68f3cde7e119ed"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://corporate.walmart.com/news/2026/11/walmart-expands-drone-delivery-network-with-zipline",
+          "publisher": "Walmart",
+          "published": "2026-11-05",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "other-robot-cases-10-or-c-stretch3-accessible-teleop-home",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 10,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "c38b753cf45f6f70bbcf72fd9af2b7e559fdba4d40a4f2334c14bd5038bc740a"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "860be9327b896b510a1d42042426283c131e340d7ea7b14dc3d2f80808d45ab6",
+          "expected_previous_hmac": "3b2fcea73887bb3627ea2f70e3886c6613e4c39915974409cb0b551573aee8d4"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13015952/",
+          "publisher": "PubMed Central (author manuscript)",
+          "published": "2024-10-11",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "other-robot-cases-11-or-c-raumland-ur20-palletizing",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 11,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "fd48d46378095c5f21532857511dbab877e87cdb4f4a2f0969c7138364587526"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "2036e1a417e25cf9586b759cfb65a7d5912ca1a17b65deae1d0a507180c3f51e",
+          "expected_previous_hmac": "a3655437c74cbdbfbb247b881f7b0db4cb435c328767e32590b8127155ee726f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+          "publisher": "Universal Robots",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "other-robot-cases-12-or-c-skh-mir250-hospital-logistics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "98c06ac7297973d56f7dccda431284c472e331b22d08dceecd45abacd31f3938"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0fcbf3a9db90541f66d135896031f0ca106f9aab2b710e20ee3ecc4c7b557fba"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "c7d985d2934452e95d029dfe2d8813c94dd2fdcc69dcfc2817cd3e9e06d494b4",
+          "expected_previous_hmac": "94a19ca4ca965f21a7e9cc3735e816e96be16f893ced8b3dc47279b6ee547fc5"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "c26edba17f559b09cba37cdbf367ab42f58d07c58934ce3b8ec8b9725c56236f",
+          "expected_previous_hmac": "58303d2257899dd4cdea667daca0523dc84f2407e2fed5abe73750595ab0b07f"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "037c76b7f441c280f828dfc6c1c847ac4854f1f4d27d7d0949e649140686e591",
+          "expected_previous_hmac": "37b6b16ec6b587cc0edd93dfd30a52c7abb47530b4c1c519857532a979248e3b"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+          "publisher": "Mobile Industrial Robots",
+          "published": "2025-11-24",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "other-robot-cases-13-or-c-otto-group-haldensleben-stretch",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "428f90fdfa2dac2bfdf8643a94de6e233f4b2d7e3a8f4602d87b47e50ee15ee4"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "789e4ae1266cefbff00e3e2ec8fabd63900a48b6a3c61c684b72739b40e87d4f",
+          "expected_previous_hmac": "7c3db263e87647eb64729c8d1dbe5bde5213776c21df2da3e3773e36066eecf5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+          "publisher": "Otto Group",
+          "published": "2025-09-19",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "other-robot-cases-14-or-c-napco-ur10e-palletizing",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "d429ce3c517260bb85a38155042793fa50b219941bbf579273de4597d8c74798"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "c5ef81058acbbaf082af9d1b551f3b8888580a68fc6168218853484ed2d8e242",
+          "expected_previous_hmac": "29765c15b2b0ef5f1e728e125e8336f18097386ebebeff0103f8121af241f456"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "6235135a2fe5660e2ecd9f839c1f097e2950eba5df3c3b498154a7dc37e9b2f7",
+          "expected_previous_hmac": "dff90462d896b40ced07834353cf764a1d5483a4c7cd8b2a6288005023db656a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.universal-robots.com/case-stories/napco-brands/",
+          "publisher": "Universal Robots",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "other-robot-cases-17-or-c-shell-rheinland-mixed-fleet",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 17,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "33920895efc1b41214b1f406b1cecd630449413286d25b36dade109c8a86ad79"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "34b89f136fb43100b9d56b27089847a183d763a1a9dbcbb454ad19dae1871eee",
+          "expected_previous_hmac": "be4e0526ed724a7a953383590f6a0f41d847ff4751d83cb3acba3170a1517832"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.korial.com/customer-stories/shell-rheinland",
+          "publisher": "Korial",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "other-robot-cases-18-or-c-wpb-skydio-x10-dfr",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "a132a7cdb7d420d34aa36bc4f7bb54ef1cc2eac3873a403bd227db33c6382b68"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "c252887716fc1fd42c1c58ce5cccb3497c31c71361a838ad7e4c29fe6f160f9d",
+          "expected_previous_hmac": "2c8a1dd6722d963df38bf92e956b569a209cfdf26329ba2a405148f0c2fbfd2b"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "ba2859297a22e6f435fd0d0f041a10529ad899f1193b8dff8f10e661e6efda90",
+          "expected_previous_hmac": "eac4c065a22a4822ca97129686cd991142644fa038b5c832fa26701a9f312271"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+          "publisher": "Skydio",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "other-robot-cases-19-or-c-albert-tennant-amr-scrubbers",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "92ecb1bcf9d31ebadd2f132063da3ac0a13d1c5ed539f37b3d3d4ddba7e54926"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "79d9a6a84a7d3bc6eb1d177133e3b26119278b0599f89655f14e7f2665da1450",
+          "expected_previous_hmac": "7715c78132d354133dc0248d6ac92ef4fc411de75f931d5beaa9edd723a71c06"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tennantco.com/en_us/resources/resource-center/case-studies/retail/albert-retail-brand-robotic-scrubber-dryers.html",
+          "publisher": "Tennant Company",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "other-robot-cases-20-or-c-skylark-bellabot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "f8f170703192d71a58f1b8752afa85f884c0cb67a73ccf9dd39cb089bac2f7a1"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "01d55817bd7f67e33f11d74630e04a11361a1414fad6095bcdd1de83b0ebab17",
+          "expected_previous_hmac": "378b0d716c4ab3e0f9e22d99fb515c3f77a38d379456b35f42e92d7097e28a0c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://prtimes.jp/main/html/rd/p/000000013.000087027.html",
+          "publisher": "Pudu Robotics",
+          "published": "2022-05-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "other-robot-cases-21-or-c-emerson-sissach-crx",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "9d20f3b84568fd613671eab4e60e82184c4926d50e81b8de9b020ed6330b5216"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "d9472e59feaa4769a1527301775752e9723ef1461b074d0e0dcafd06fca84b85",
+          "expected_previous_hmac": "79b9772ea95eb4bcbce5d71d432ce2daeec2ab47397676ad8972c8946a381791"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fanuc.eu/eu-en/case-studies/man-and-technology-close-contact",
+          "publisher": "FANUC",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "other-robot-cases-22-or-c-mauser-otto-1500",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "54a0ca8e929050dfff0ac540e230a9031d95b2d624899f060e4867cd14a1bb7a"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "232a8dbcc422e1b972dd90c00243ae5fe633e165c3ea4c4df240ffd0611079c6",
+          "expected_previous_hmac": "02040c01949c3fcb01007d0a8685ea5deb8ccb44493d18951a089dc6aaa823c2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ottomotors.com/resources/case-studies/mauser/",
+          "publisher": "OTTO by Rockwell Automation",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-027",
+      "item_id": "other-robot-cases-23-or-c-elblag-chasing-m2-pro",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "4eb0f786427a532c4c5f9088683d7c98146cb95d1537e0bfee7014c3e30ea77a"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "CONTROL MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5a9fb4ec9e25fa12c4282f830bc3791647b6b08055390c855c932a7f30c2e769"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gov.pl/web/kmpsp-elblag/nowoczesny-dron-podwodny-na-wyposazeniu-sgrw-n-elblag",
+          "publisher": "Polish State Fire Service",
+          "published": "2024-12-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-028",
+      "item_id": "other-robot-cases-24-or-c-kari-out-formic-palletizing",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "8c119d14376c195d1d92252c92b3d8fa7980e95b219feeb7747d41dd60b1231b"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "4ccc79b334fdf529e5dc5ce93705f4209d3e6460c330c81911ad073aaef5b8f9",
+          "expected_previous_hmac": "46d7c0e2828e076fadfbb378cd5b2bc6ed06af7b5f2df8a980086ca0e941f57f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex",
+          "publisher": "Formic",
+          "published": "2026-03-11",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-029",
+      "item_id": "other-robot-cases-25-or-c-desigual-kivnon-twister",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "cae4897869e8c9484c6a9063b764d9e6db98684276c2e7315db1dfb20ecd9ba4"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "c9d8057be54099c2b0288671b1b22c59d3f83ca67e5c694af5e7787535019b9b",
+          "expected_previous_hmac": "08657cd37f73ae4f27d8a235480d359086644971ee3ea70e28de3deb75a7a033"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kivnon.com/en-uk/",
+          "publisher": "Kivnon",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-030",
+      "item_id": "other-robot-cases-26-or-c-hitachi-vacarisses-vicosystems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Cases",
+      "row": 26,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "342e749e4011b084eb1e7a10c8662dfe96754f21a6212ef74624fff06ebc9de6"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "55480a0b96baf46d8e41770f58846359b87925430f0b7282067ff528cdf44d3f"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "private": true,
+          "proposed_hmac": "b9b8f7e5372d880965068f364aef2e8c83012d2a3f97cd188d9add15081dcf73",
+          "expected_previous_hmac": "8d3847aaf04228a0c7a3b8644a22b38ec8f4023eeac7fd4b4a87e9b35e66c365"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "2b35f038a4fd7bac37145216fd26f3264e462406e7e7c5dbe855827d1c382f02",
+          "expected_previous_hmac": "0af3a0c598939aa613c61924c3c888c1bc371a499f99f413b9544e372daf3538"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mobile-industrial-robots.com/cases/johnson-controls-hitachi",
+          "publisher": "Mobile Industrial Robots",
+          "published": "2023-07-03",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-031",
+      "item_id": "other-robot-providers-2-or-p-locus-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "c40cb1aee47b72dccad7ceb4387cc8156603ab4e50b03d5912c57243f69506c5"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "4debce8fe9f23074d0914856e19189f491f9f5bb344f7aa1e5b8c9e53482960e",
+          "expected_previous_hmac": "dd861882ccde3567b794f97854a50d9b5aea0fc6bbcc06dc069157d9abcb64eb"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "367f6134265105aead9a9b4f5876985ee210c22910b4cf0d7c7b6c0f4642ed74",
+          "expected_previous_hmac": "1acb23266a87897ddc2046300d96e81d08a5f49121559357e38c3351a65547cc"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "3c20ff090cf31fde0a0c0615183c17a30a413ac210b00430ebffccec08ac6860",
+          "expected_previous_hmac": "946389cf873d975045e244399518e61865d0e6996ac7aae6541b7fdd5659198f"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "75ad20cf20badacbe5b5fef8745fff47f2515065b8fea9d9bbaebbbc72211af7",
+          "expected_previous_hmac": "13c2d62393009b37994fdedc9e5ba0b40feba108eac727bbefea016b0b021086"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "c8ff75d04cd595aea69d9a4120ef067f40beb7dd5afcdccf9460444b6ce3df82",
+          "expected_previous_hmac": "a0ff59a4da3db31f04afb4c62294d7d83b22bab5ea5ff59687b9705c45d2b659"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://locusrobotics.com/customers",
+          "publisher": "Locus Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-032",
+      "item_id": "other-robot-providers-3-or-p-boston-dynamics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "cab765477463a8ff4207ebcfe81250df446661169577c4aa534abb3ee340aaa5"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "354699e03dc03558c163c9cb7e0081aca12ee852675bac119b1010ae41e5c5fa",
+          "expected_previous_hmac": "26207ebf9c20d8dfc1ca0b82370898a62651786a238770ff1a6952f4bac7735b"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "3274b85187cf9128e0ad2b5c24100a6d3698bc6c93c11c7d5f1caed96e2bea61",
+          "expected_previous_hmac": "579521ae3d7c85c2ef9b9a3c4e05af6d50f24f536950a0bb6049c27dbfe8188c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ottogroup.com/en/stories/story/new-colleagues-made-of-steel-and-intelligence-how-stretch-is-injecting-fresh-momentum-into-otto-group-logistics.php",
+          "publisher": "Otto Group",
+          "published": "2025-09-19",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-033",
+      "item_id": "other-robot-providers-5-or-p-mir",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "80d96db756fe8d0b8b84602ae24166d7efaa49851415de8199d3efe222f4ae19"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "523e504bcb8c4e16fc29adcf0b8db7956dd7bd929191f3f3739c1ceebbeaddc9",
+          "expected_previous_hmac": "f69fa1288adfbfdb02146fe4cc559f08de49e1e8c52e8ec33c5f632331023601"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "75a0e09238ffe6e01662e07648f778231a828916928407844405b859d9a478cd",
+          "expected_previous_hmac": "61022baf232fec26a631d797cd7501e07e6a5a813811dd809f931a9716ece836"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "b5f5beb3a26b8bd8f432496f22da27ef9ad20a3152d1c0c568823c8037634e60",
+          "expected_previous_hmac": "0d526741c2c523684e87daca2d6eba9b62ea748d1a83bf7207cd8a674adb011f"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "c8d0fbefa738482542d45042fa608833af325268fe949f092fffbfd336a9fc6a",
+          "expected_previous_hmac": "2974bcd447ec71e8c92060f7e5d5e32b057df5e5e952e032d92320d750edba4e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mobile-industrial-robots.com/cases/sengkang-general-hospital",
+          "publisher": "Mobile Industrial Robots",
+          "published": "2025-11-24",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-034",
+      "item_id": "other-robot-providers-6-or-p-mts-tech",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "a3bc8eceeffad09ae89d57f09bb8c3af7ab772dd5a16319d2cd6a6b92f54a43b"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "c4d2a576564523f5b216a23c5ecc9b8c26b5616bcfe3efc5eef43425810b7234",
+          "expected_previous_hmac": "0188317ba20651924c420bf2b50e8fb8ff06c535a26637ff908ed85878eacf24"
+        },
+        {
+          "column": "C",
+          "header": "ROLES",
+          "private": true,
+          "proposed_hmac": "19248afa0fcb40795bebc6d2315f53f5a053644a25bce684a65643196781a1f4",
+          "expected_previous_hmac": "c2d977bfde5f8dda3eebdeba5ff77a17b9fba7b6de8ad010b01bdd47e8e0edcb"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "8fe87f0631c6c32ed5638c74408e1b3fa5caea8300b335683a6d983f7551f153",
+          "expected_previous_hmac": "04e5cbbf28b18bfa9a87809fba13d70d46df0c71bdda8fe49b27833cfac60612"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "112368a4578c0bb9200138939c72ca79e4e5d866136f9c56b3c6335145480160",
+          "expected_previous_hmac": "f5f8ddd3bd9577ad22d5bfeedd854fb8f814e61f6dd382da97ca33bffa8d20c5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mobile-industrial-robots.com/cases/megatech",
+          "publisher": "Mobile Industrial Robots",
+          "published": "2024-03-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-035",
+      "item_id": "other-robot-providers-7-or-p-universal-robots",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "4aaf4bca2acf5ea5749429ca6a91c1dfad6795c7e4f5157f9ae4291348fd9f9e"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "91caf80b6818016aa83b49a30d5fba203912c6bdcbb14eda3b6eb0050e74f300",
+          "expected_previous_hmac": "bf503c59797748faa601bce08b95a90b642f69b29bd3058c0d127a7891a9129f"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "065e106a94f9f154916b4b83b0d4f2d40bc3cf3e419b6b935257c10d4795646c",
+          "expected_previous_hmac": "21757c8294f9a92f200c832b34e2c13b06a2a0da2f58e36d9791e214a2f6658a"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "6b5cadabe874de73cb522d188ab686744caf714dd405c431591634c3264e6acd",
+          "expected_previous_hmac": "7195f50651800dbdc0ea3afa510da5c8c2d22c88e30bc3c916c2ea4d8ed7a0f8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.universal-robots.com/case-stories/raumland-gmbh/",
+          "publisher": "Universal Robots",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-036",
+      "item_id": "other-robot-providers-8-or-p-columbia-okura",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 8,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "8fee1c037e47bd0d6e450d97276fc86338a990a44db2987166daa151cdd24146"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "OFFICIAL URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5136b3264c43cd38b0f119167c3405ee59d542533959cbaf39f1c56356f59ca4"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "7ae0b79bae2a6c1292c59f5b7844579f1595cf582c5cea6ff542194532cbbc26",
+          "expected_previous_hmac": "cf84fad39a427facba8aa1550e80870719ea9672aafa4ce18985243bf3ff2789"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "8f4650f58dd86042de1b878878fb3cdd11f4b236ae847ed00259f20f426c3d05",
+          "expected_previous_hmac": "2c7c0caafabe763dd21e1221fc39c623e4e33be8dcb1e49c4081b752651a8181"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.columbiaokura.com/",
+          "publisher": "Columbia/Okura",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-037",
+      "item_id": "other-robot-providers-9-or-p-zipline",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 9,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "addda8f42cab824572cb7c16eb3f6b6fb796f91e80b8051ddeec9933ba583cc8"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "08d931bc3bc87114cf3fd663e9a16c506d045945da1186df975472e44b0d4fbd",
+          "expected_previous_hmac": "2423625b8dbee21c3aa224c31996f065d6b5609aa26eb31414ced5cfbaa96acd"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "92001096655a5f735bfb086f222031e5dd4039a2604315832beb78fc6174c468",
+          "expected_previous_hmac": "6edb784557e7aec68730fe80214fa7a7eca8c9fd2fcfe95e4545b5245a6669ae"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "c221dfb1ab74d15fbc0b0781de690ddb044ab3bf4bc8c60f65b7cd60529c108a",
+          "expected_previous_hmac": "d8d98096e7b3e3539cb2e05aa1ea5815c415e8243dc44dcc5044666b93fad560"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.zipline.com/about/zipline-fact-sheet",
+          "publisher": "Zipline",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-038",
+      "item_id": "other-robot-providers-15-or-p-fpe-automation",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "4ae8ee9b0c9305de0fdd8eb26815e0f3ef5cf0e6799651c9e853b488315fb242"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "OFFICIAL URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6e22c6d9080989fb89e336fe4260705e5217800dac5a8a5432586afe50ec6b8"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "8301579356b68bcd88b2cc0a5d6309fa0a5b0bef2b6f927b948fb2a8c871d6c6",
+          "expected_previous_hmac": "c388ff9045da5cc500026b8c27d00887f85baeb32711abe7541bc82b5d6a8270"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fpeautomation.com/",
+          "publisher": "FPE Automation",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-039",
+      "item_id": "other-robot-providers-17-or-p-wick",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 17,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "7a1d188409814290bd517839fc63666039ee4726d4e3bcce13d05fb28a1dc31a"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "OFFICIAL URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09282af03de9aebdbe8cf405a19e2683bb93964825306b97271d0f4f13ce7918"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "c3055bcad9111e74ff16c146f68d7be671c9d68205a6ba7d478864c5562d65b3",
+          "expected_previous_hmac": "27e4f629eac522ce3353f010ff5f6d7bb838db40294334fbce07a0185e471fbb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.wick-ag.ch/",
+          "publisher": "wick AG",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-040",
+      "item_id": "other-robot-providers-18-or-p-formic",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "63edd0e0fcc29cffc20c3015449589b1da45629c8585b6057a4f0fd5870426a7"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "59b2d5316366c617a90dad34711e07d0681db8d51f978ec41e899b821a3ce893",
+          "expected_previous_hmac": "3c21aa035dff9f3f5f779250a926406d9b16ef99ec8d1f86800f195e78c5d13d"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "57a9b694c89f2cce733b4badd73ea55180dbfb3e3697c6aef8b64e6c943aee71",
+          "expected_previous_hmac": "8be9181f2b4cada96da99b94b068de094e1ee92711a12b470331aaee90d26195"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://formic.co/customers",
+          "publisher": "Formic",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-041",
+      "item_id": "other-robot-providers-21-or-p-skydio",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 21,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "64fcad470721e0d2dd35e645ebe555782d731fb0beb812aa0ebadc6b78578f6f"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "6b7a7fb75d4b263e34062ee92574ee3f857b885e39d4eef72b09b874556bb626",
+          "expected_previous_hmac": "7148d7b222adcb55be4a2e6d4dcd448a38e68f3bd53f5d3c9a1c7f11cf2bee59"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "2e6bcfc108313e6b9bace92986a42ab16afb7bee55234225fa9fea74fde2f474",
+          "expected_previous_hmac": "dd03f6142bae479c7d19674e2a280c21f7ebf84cab9373e18a2a6f6f1c46b6b7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.skydio.com/customer-stories/west-palm-beach-sets-new-standard-with-dfr-innovation",
+          "publisher": "Skydio",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-042",
+      "item_id": "other-robot-providers-23-or-p-deep-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "a3390fc866731a244afa3254e10a38b66c0244e2574da0a224d3705a6f1d4b6e"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "b46d54dae40514603b514f675ee18afa2bfaff0dff83b0d79eb36455557b6919",
+          "expected_previous_hmac": "80f094f922ea650237c905e8458a775322d551980aa9117de77b8df2a698b0e7"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "d187f4de1c728b047e9f98d38d2ffd00c585f02a7d5c1d9cbb3873cde7a45d0a",
+          "expected_previous_hmac": "278cb26220ec12b8fc79afaf974097d7fee11ee56b5dbca8a0e00141e6bffa20"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "e70ec3d4e09c52640b155450da5e3ba5451d8902f2dd403bc3bb07301847af51",
+          "expected_previous_hmac": "aeda547838eaccc8385a4b8b06087c9e14d1648e4b55c6f8c090531d1c2cf94c"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "9bc73e1b7528b35704a4ebed6b6e7881f0ea69f5841bfb226f991980f0ffc434",
+          "expected_previous_hmac": "4f2b1af4fb8ab3b4980c43baf88961c7cc5e66c02bd51577c712741f365a09ae"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "e20776828c554dbb38e18d676b5ff4fe5a654b7eeacb9d8fee3009f55731e029",
+          "expected_previous_hmac": "f88f1638bb6953bcad3f459a962b716982067b78406526641d942bb1b155568d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://deeprobotics.cn/en/wap/article/id/241.html",
+          "publisher": "DEEP Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-043",
+      "item_id": "other-robot-providers-28-or-p-rainbow",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 28,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "e606a3234b70101610de17c4649e6b7069ce5cfeed14eea99520e4e230c2d534"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "ca36015a889e57776ae64f940e1c62bfca5680ba915654b959d73c3c4a4bcc90",
+          "expected_previous_hmac": "f472ebb7354de6a2b2fbd657e355f73a38989a66563c14d1e063d69b0c723102"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "fcf6a6433122b5aa910bc385d66e8fcea25eb77d32d3f3abb3da2468ce8cc075",
+          "expected_previous_hmac": "8967ddeeb39d21ce742a6efdb86058456bf360d2d9413ff93e9cbdc2002a1c77"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rainbow-robotics.com/en/company/heritage-story/",
+          "publisher": "Rainbow Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-044",
+      "item_id": "other-robot-providers-30-or-p-pudu",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 30,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "a0f068c753cf2599083ee11c0a8360333320f7a5360a3ed1f9e4168dfc9747d3"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "904f0bc531f2894923a75d080ac289e7b0455883986ff60954f7b3cdf7c8aa6f",
+          "expected_previous_hmac": "69d5f56d64ceb28286e9ba4731a071f375a4a68f7967c604e2ca6ddcca4d6a7c"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "2e82e57bfee1ffa69bc35664b1d0fa164cf7dbf1ee30f118d2a39297174f0c74",
+          "expected_previous_hmac": "da2e8278d8b8fae8a6b23cb83788e2ab3b3ac3c121ab472d3474756e20d9097e"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "18442f6e1737551973c207ae7a86adc8ffd78e2da637a570e60b76ed1f0d131d",
+          "expected_previous_hmac": "2c073e893b220afe333bd417be2fc203f9aa78cd395d7afac5a43effda9c2f8f"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "793f9d3abd6ce2b626dd4bf8c94efc6e666a858484c3f72e68ea505b01e8fc83",
+          "expected_previous_hmac": "0e3f085ed95ba5fb9c67f1ef4e1a668ba23a4d22cea88c65e57439817315cd1d"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "49a13d34095289d7770bb40ef51193320ae079d48ded461a12b3dd12321c9405",
+          "expected_previous_hmac": "2ccb1f8bb2097970f0ecb4a7e052385ce5ddd7549d37c4c55b45de88ab60f97a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pudurobotics.com/about/news/658bfff79bc71f00446c345b",
+          "publisher": "Pudu Robotics",
+          "published": "2023-12-22",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-045",
+      "item_id": "other-robot-providers-36-or-p-keybotic",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "2cd40fc5e3365c924aaacc9c593f844c31f639747c2f1ee4aa687d0d5820400f"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "a592467fc4ba934264354b509d09240e640bdc22b2c97c86a769fe86290ce407",
+          "expected_previous_hmac": "f4513407907b3254c25008907eaa32d2b2790f1794c97a0eb48e3659ad4ba4c8"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "78ff70cddd39ce87b8e7449566106ca2e6b9e25f2b2cd7fe8529230bd653b6c1",
+          "expected_previous_hmac": "838b39d4d0a016d9dbaceac884a38194826ffcf6129d28cf1ca2343522cc4531"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "5f839b0f41b70d64125d98a98d253c385c21b9245c254c65cbca8efa096e1d09",
+          "expected_previous_hmac": "e09f14340144a72c3895b85cf7897f532da39e303841bfa99d07d2897c1b7074"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "81351d9a67c87daaf797c97113fefa8e3e4b8e784620f0333b6db417aca9d539",
+          "expected_previous_hmac": "e1644a40281f17f566f7046a50994a1c3fafb741cd0522b0333a3f71339d39f2"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "fd8e2a236e554c3aded2de2464e67740e9d1b464ce3a3b47e688d17268569dff",
+          "expected_previous_hmac": "d179c969a0ffabd382bcc8110ce1f8c4092cba7a3a3e91b5ed25b4c300e3c56f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://elespanol.com/invertia/disruptores/ecosistema-startup/startups/20230621/primeros-perro-robot-keybotic-seguridad-carburos-metalicos-tarragona/772672830_0.amp.html",
+          "publisher": "El Español",
+          "published": "2023-06-21",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://elreferente.es/startups/helsing-compra-la-startup-catalana-keybotic/",
+          "publisher": "El Referente",
+          "published": "2026-05-22",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-046",
+      "item_id": "other-robot-providers-49-or-p-kivnon",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 49,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "91fc77c4baeb28a4f6652b9b1c12e2e92a61829ec557bbfa7f2a4dc1c73824c8"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "d48d7aff19020e4851e9513b6b5d802370fd0044c545da5c1ce5123cb6da9f75",
+          "expected_previous_hmac": "058ff83733f66f0e3a17f6fe09ce59f80f1d8f94abec64491eb81d9e7de59180"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.kivnon.com/en-uk/",
+          "publisher": "Kivnon",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-047",
+      "item_id": "other-robot-providers-50-or-p-mecalux",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 50,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "07d8aeb2a001b67eada62ad2a38e55cf8f99060e96b5904c745fce96ee655e90"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "7e55fd09422f3c1d38dacb127df10ba9fd1e81178010d9f0a18812b9257b2fcb",
+          "expected_previous_hmac": "771aee2227b603c260971bedcdf43efa4b20cfa2045ff25896b89bd1bf40c588"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "2509a5b8477fd5a16b4aba44fbc2a71c1ce5abaf2ecf6741c347e6f5aa738ecb",
+          "expected_previous_hmac": "b3a706e84265350108eb625bbe053bc7926240791c07d5f6bf6da6782f789f09"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mecalux.es/",
+          "publisher": "Mecalux",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-048",
+      "item_id": "other-robot-providers-54-or-p-robokind",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 54,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "0b7296b1b94e34f438801a3070ef1dce402214b64f494e1dbbf9885e071e8e2e"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "7d032218f9bee829dd20b0dd146eafae51dde3c8771f762affc791e5f8091dfd",
+          "expected_previous_hmac": "815d5e2df3472991f5bb0ee89396a85703bcdaf157318e1f12e8365718fd02fe"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "656c97f1764e15b5db0e403aa14ec9075968fff1fd73693714b02894ef1a0061",
+          "expected_previous_hmac": "3a615198258e7c0d8a1f6718c9e4570b198565a34ab1f3e56f735d9192870a16"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "f2e57d15385cd95c3ba01fae9de8ec1df41b7c58a9be362f4fe025069fd50802",
+          "expected_previous_hmac": "de3757a69e0c0396841570a9e98f95abb48e7ad916901e4efbdfba08fb038640"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "21646b1692fc2c6a5093166780e2fb0cecb0e2067c1302ab1c83b028128ec963",
+          "expected_previous_hmac": "e8e8cd54a9bb4a09a7640c297a8647b5063413e90ea8476f82168dfd5cb28f0f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+          "publisher": "RoboKind / Dallas Morning News",
+          "published": "2018-04-22",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.robokind.com/",
+          "publisher": "RoboKind",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-049",
+      "item_id": "dataset-providers-2-dsp-egoscale",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "ffe40263a313f1f0e625f0345e3de7deb0ee100cac00b00e2d5ffcd95463df71"
+        }
+      },
+      "cells": [
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e67f0a2f3d00d9e54e5e4c19fe8223bfd1223c7003bcdcfd857b20a9d61ef864"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "25e474548c4883571b4c88bec19d4b4d11c162bb17f09f0bff4232f71a92c8ed",
+          "expected_previous_hmac": "020d85d6487e8a2fa653a14c88efa682fd9e413b0afcaa8c81e5cb48420bc609"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "142ae1ffae1a420ee45e667fb08a3c912d0a70886a4ece8efbf806a281a6d1e7",
+          "expected_previous_hmac": "e8219ea3d265ce4ae2993aad7176a56f549a1b966bd4e9f2b9d27cd130b20465"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.egoscale.com/capture-c1",
+          "publisher": "EgoScale",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-050",
+      "item_id": "dataset-providers-3-dsp-human-archive",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "a680b86f16b2ea5de5e0a75240b7f4c4d9ae0ce6f480faa2fb8963ff524c242b"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7bab364b3160ecf388aa2ae00f7bc782d8729c2d3cadd8a2951a065e150c3ad3"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "7ac68ded315778747c436f17a40404706c346a0bc42b0559f90acd91628bb9ed",
+          "expected_previous_hmac": "f422609d3ee0eda59ac620518206d74a5d0e2577769d1a236c0d9d5ba7da441f"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "ad0f71fa225bafe3701555bc06fddff259113270d3b432cb810c0bf452002f28",
+          "expected_previous_hmac": "edefab54fe29b06f5fb00e5c66bbff10ebd61194b7774a7ea6ebb4489a88e2bb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humanarchive.ai/contact.html",
+          "publisher": "Human Archive",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-051",
+      "item_id": "dataset-providers-4-dsp-humyn-labs",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "10d8fa42e9bd44fe0bf401f7b05bc66e35260c71235d008f710baf0ccdaacdc5"
+        }
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "DELIVERY_FORMATS",
+          "private": true,
+          "proposed_hmac": "ca12804668f6fc78c876b38f22d94128a495f1e8af40512aa4c45ea8cb0b6540",
+          "expected_previous_hmac": "61dbec1767a5605ca6da8d6562edc4fc895486300c3ded9960a7336b7118b0dd"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "420dfe57bd047fad159697f819677dba65987df08edbadfe03dafa08f933a646"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "01ef8e201a9a7def2fa733408acce6f1cb78d8706dd1b9bec68a12367d2da5b9",
+          "expected_previous_hmac": "6e95fdd621de7563f188046ce85feedfa91d0092bb21989a68fd9719a194d07f"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "e58214a9a0c581c7436157bba671e80bed5ce07420b7e1d717c2d664048c3c18",
+          "expected_previous_hmac": "f1b2978f5a4c0131bb193a16777922f068bbc32e184aa389bd529485e8bed62f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://humynlabs.ai/",
+          "publisher": "Humyn Labs",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-052",
+      "item_id": "dataset-providers-5-dsp-toloka",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "84ec0e4d6f23f28e7cefe6ef1141c1662c6b689fc0cc4651f745a5e1b3949729"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "COLLECTION_GEOGRAPHY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9eab2c6cd8df3b2c6d0fbe41e27d84797b290a9f48602a4f99f87e1d3d8d2ffc"
+        },
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "private": true,
+          "proposed_hmac": "180a0db4b0ba1b6b6fa7a46a2de9a18360908446ea4ad373ffc5c341fded34da",
+          "expected_previous_hmac": "704ee99152cb18974894691a122940896c5b0bc9310b863de65917387d8b2b1a"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "private": true,
+          "proposed_hmac": "6d63ee0719adb29c9948db92a020e65dedc95dc817d56cdb2cbc96d92b6669a5",
+          "expected_previous_hmac": "e4459ab247c780662409ccddee51359f66af10e8ef02cfaf0ea6dad9e2dde53c"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "628a6c81cf66858767699ba210cfa226a63a5dc1b993861ee053c0fff84909d8",
+          "expected_previous_hmac": "3d406a23d3fa3badf0eb55f9ae9f1cc3ed02bf70a15089beaf939341fd4f551a"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "bf6e6066717e3e6bda7695f9a714a3895af9a6bf072a7707b968418cb7be0677",
+          "expected_previous_hmac": "4d36f24808d300887cd7c5e07314741d2153f57d739cd925a7c40255d098ee4a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://toloka.ai/physical-ai",
+          "publisher": "Toloka",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://toloka.ai/physical-ai-become-a-data-partner",
+          "publisher": "Toloka",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-053",
+      "item_id": "dataset-providers-6-dsp-build-ai",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "102bc623afbf0a5326e3bb8989f82c448094aaa1310c94313f31f0574afe7c45"
+        }
+      },
+      "cells": [
+        {
+          "column": "J",
+          "header": "COLLECTION_GEOGRAPHY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8fbe8730243c3677d922cf00c87219d076b2843dfe53d49c5a9a9faf1d852bcc"
+        },
+        {
+          "column": "M",
+          "header": "ACCESS_TERMS",
+          "private": true,
+          "proposed_hmac": "48e120a7c29250c7ca67383cd6b5dacd8b06a92ed282ce28016dc46d8cf44bbb",
+          "expected_previous_hmac": "192cada0eb59281d28e1d19b273ff566fad1f691a2858ec9dbc84eb759ae3ef8"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "80696a4f6d4a79ea255f12cb8f0cff925edcf83be3d0142d34e1b877e283a54c",
+          "expected_previous_hmac": "48137581fd69baf235c7ae69e9491f215f5583a39ceb1154e25ecbddda68fa40"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "611ceb44404399b552113b169bd4667a44ca352e2ffa009e274438095fbb9982",
+          "expected_previous_hmac": "09919ccf7770d533a33bfdcfaea0010dbeee63613b0e73c2a7d6d1a9abc70c34"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.build.ai/",
+          "publisher": "Build AI",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-054",
+      "item_id": "dataset-providers-7-dsp-mecka",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "dbf89a74099a216d741b2d924dbb5dd5a8f103d0b22d19c07b8f631e200e6fe1"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "SAMPLE_ACCESS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "da04b954abb7665b5f36d2d6bbb5471045a0a9ef7a4d0feb5b1ccafd579bf347"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "f997746a5d3d04d1085762edd00c5d5adf498496508a5dcbc195e38282137ee1",
+          "expected_previous_hmac": "2ef7cdcda2b2021175dc2cefb0471d191c7c704f1e6b731987daaae4b4a7087a"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "c4531a0ff486e52aa873f0a692b5e03484fc0f8541dd5ac0515afb5728b43c4a",
+          "expected_previous_hmac": "d2cc3552988541e6ba18a3eaf9ddb0c757e734e80f7a8a5228b4c0cb18ca80e7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mecka.ai/",
+          "publisher": "Mecka",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-055",
+      "item_id": "dataset-providers-8-dsp-dexset",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Dataset Providers",
+      "row": 8,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER_ID",
+          "value_hmac": "336603a8b8ce433c12eb0560f58c655d47c9d4d79ccb7b7de977ef43fec74f79"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "EXCLUSIVITY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c6d833bff3714d7bb32d86b514bdc2fb8e50fd457b47f14c1abcb7109483796"
+        },
+        {
+          "column": "N",
+          "header": "LICENSE_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f4f6d56c228016c42f025b2f7401ccebda531fd0b9c05cb8b97697d89af7223"
+        },
+        {
+          "column": "P",
+          "header": "PRIVACY_TERMS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "61c0295c022c5b1feb305aa00d52925e22a0047df1ecd69679633aca7e5bdc46"
+        },
+        {
+          "column": "V",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "64a85d77caf2da767795407b15b5eaa65a5b65517c61c3cfa5593a37e77996a3",
+          "expected_previous_hmac": "6c2dd090f082aeca521d50f8894da85c7a23ecdc0fa0a01f24c903c37835b4cb"
+        },
+        {
+          "column": "U",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "bf1f1c9b88aa38919f15dc9a91aed76ffe0f09bbfb199d2450b6e51fe0a66d7b",
+          "expected_previous_hmac": "9567f03be6a89928670f35f52e0494e31304b36bf008207bfe466c5f548b751e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://dexset.ai/",
+          "publisher": "Dexset",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-056",
+      "item_id": "other-robot-providers-38-or-p-glroad",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "ff6ec14808b9e51fa4209bcd3464d0b225e7f7292f4c28184930e9a8e2669ef4"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "PROJECT EVIDENCE",
+          "private": true,
+          "proposed_hmac": "40fcc549ccddf5f7fc0b38e63c76996474dd57c6f13278bf01e63a38c906b5bc",
+          "expected_previous_hmac": "bd316aabc42b1d7add2104450731fb3faf130a5969ed261e77fe72af64216036"
+        },
+        {
+          "column": "G",
+          "header": "SERVICE TERRITORIES",
+          "private": true,
+          "proposed_hmac": "568b9d4dc86002245a04c21d6e2fd68fc285d04ffcd45950341d9f6a88de5e11",
+          "expected_previous_hmac": "44c4986877656fb5facaffeb9ed0164f96485937c06efe3729bd9a39c9e174ab"
+        },
+        {
+          "column": "H",
+          "header": "TERRITORY BASIS",
+          "private": true,
+          "proposed_hmac": "6326f849e7d4dce729e31904e6fdfb180084e6452fd0f8b1449b22204c3a3d8a",
+          "expected_previous_hmac": "eeb545ad1b01c0ecf24d9cdced3d13df0cfd0b14964978e12b0adc37f94fa2d5"
+        },
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "cc3c35148ce9bf5da4909d908c7ffe60e8b48129a03bd43dd2bff963f6c52b71",
+          "expected_previous_hmac": "2752aef5c38b4bb6a5c3e2e55dc7b3fe9fb7fb3358424fa3f2fdb83ddf39f77b"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "74404c4b1936ea05a8bfa5bc291a4e4a3ff39045e793d85caac4bb75ebbdacca",
+          "expected_previous_hmac": "50b91e3caef97800ce2fd42a13088f4f89ce40f581564b14ddef670db8355f5c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mp.weixin.qq.com/s/hE32D28lZLxuwr7VAqOwHw",
+          "publisher": "GLRoad, reprinting Hubei Daily",
+          "published": "2025-09",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-057",
+      "item_id": "other-robot-providers-43-or-p-vbot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robot Providers",
+      "row": 43,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "PROVIDER ID",
+          "value_hmac": "fe38ed643cc3aa2b940fa735b763dfdce57fcffa5e83e2bcf0946649282df954"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "51c4bd89927051925445d0df18d4b996c67a50f5a5860cc8a704d3060e282f17",
+          "expected_previous_hmac": "0781cbc9c8f2b8a91cd3d9fb9ec558dd4a98c6c2bbadbc98482a8638fd1cdf03"
+        },
+        {
+          "column": "L",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "6bc9bdc655d850ccb638edf3586a5a385054c564a1115929d0c7072e2001157a",
+          "expected_previous_hmac": "c7233ba10a290363b0aed7a97fe7185ff157a0737126b4164f91cf87de473d30"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ubergizmo.com/2026/09/vbot-launches-superdog-a-3000-ai-robot-companion-in-europe-at-ifa-2026/",
+          "publisher": "Ubergizmo",
+          "published": "2026-09",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-058",
+      "item_id": "new-reports-world-robotics-2026-service-robots",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "159fe6dbd57e0a6005925669c141eb7dd295d355a4c01a1b47035d6e2e27e2d3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a05e720d6af3b6d2e8f1a3073c8abdfd0fd14433e7f56fa673eaa9bb9baaa39"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cbed63657ecc946365c2c344ec277eefa648d9b461d9489f96b836112ef986d1"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e3ffb804b67d87549b775710263fa0137f0ec2fe13754ceb9322f3a83be89fe5"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ab4b73f98173d4f8141511fa630fd9bc989671714c1a5bbaa957f19dac3b4275"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e77a57db6d419930f5453406e80eb1971f7fac8872c811539d0ecc55824bb2a1"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "25aa3d7e3d1eda615d73443772f36bdb60d058effe8fcfdf42dd822301f7a4bb"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c36f91c2d6889cad60d523563ad61888f430de30a30bf321d419a3710ed784a4"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86be57a0a9337ab9800370b123bf55f03c42e77252cae48eee680d537d4339f2"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d6cc705c0137bdbaf59ab911ab2fb7bc7cfcc650332f82c8d588a32830feb04"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "10bbf737eff5c9282d423d722870e6163420f95ac5c766ae28da7329c3fc68d3"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a88e60ef9edb9cf10c8f3cc73c30cc7fc3f5607b4f4063fbc2ed77a38355c949"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd8a10f8a0f4294660626a1d06e38e8c1c6935e3cb3bd407b69a87a3b7ae3a2a"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91a8172b2eb2b272ac1d5cc19403c0a7ac81fff571c1a8b30bb22ff121889b78"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "54b1e289d8d02a083134f1cfccb20fc310d3eec801e4cd42a6abc15b390c3e4d"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4437699c2d74a79408ba633c62321a990c7784976b1c6ada14f13e3f72807e37"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "191f153e28aca4df1e661a1b10c183d79a0c9c52ec70ec269e621294fe60b4b0"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "088559a0716a9ddbca2408def1d58c5a7dbd5dec61789d71c85187e294ac78e4"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e932fc7d729b7aa6c82dbf623ba89fe9f7bf307b1efdca0df44108e2d8b9d04"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6ecc9caa646521db68f41521826583e0943c2c15c0081e22b531112fd5b22d3a"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00325feb6bb6441bea3c8d6b01510de6edb7ca933d30018f153e96749b88cece"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent",
+          "publisher": "International Federation of Robotics",
+          "published": "2026-09-30",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-059",
+      "item_id": "new-reports-use-of-ai-technologies-in-eu-enterprises-2026",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "03d07a979436a45b474379b8cf0d6ea91bd00f1cfe99cc9b8e9a5a3e5a38416a"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f52ecb0202eb62943ae8777aab15716a5852a4b573a7651d0b7bb2b9a9f34b3e"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8e7ba38948fd079084da73a974bfd9e56077b7151926bc7224c304fd0d52f78c"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3fc3fca086aa565445b57e2afd2315553233746cdd72775affe634e0c58bf586"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cbbf6089775922f3eedd72996cceb00aba5d803aba5e6f5585b860205c603f5b"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "acb456465283a30d9cb4595b741c06a3f465e4c5b9daecc608b67d8aa829f1e3"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb48b15964f7f88cf3868083ca3eb5e1c3ff49774c13e618aa4225f7d0eb8f13"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bf17672219f9f235cc8adacc64bd830b09953b619bbc96db2fda5413849511c1"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "089f5bed179cf408ee6988b10086baa0667715427b6f22ddc15215fde61abdfb"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9369492458724693cc6f6553c93a0d6a433a4231964b3a9aea2e6f5f405b96ea"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ceee0478b6f51b05331e87e2617dc37451658ae6079346104594067355d6413"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "549f2d6aa046647658a1dc8029ad469497d1db740ac7ed420ada3b607ac24e75"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51a3ec72cc9587bb8d97df17db1abb35fd8d6fea2e10505da3cbaefdbf726bdf"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e32c25718e5265520666e319b99012c07e991c1c7f8cbc92d27d4e901b77c08"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "79700416829e7b3fb57923b1bd730d2ae108a0996ae8605844c48705fb94744c"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3dc6ddcce5d7abed73cc6504ed531f5c9b34c62f053a4a48f65363204469509d"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8146e5a58b7da2b08866ac8bdb6f6507e5f3fccb48e74fb088907a19ff868286"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "242383ec05439451420daf3d00bfaf450926c038450f2ea1022d8fc951de9ae4"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3166999d628ac0650973826a87d7989a32211f9fa920afef69e5dae82c1c5a84"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1d239602fb8cdc6a424dc6e4a664fdb1ae2fc18b7b14457d5b4260f86e6eb274"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b130c8ac651890583675d2369aff87ce93290c9923e6418416d6165ecc2feac"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+          "publisher": "Eurostat",
+          "published": "2026-12",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-060",
+      "item_id": "new-reports-humanoids-a-5-trillion-market",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Reports",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "cdd2495955a705036e4482e6d09e70797a1fd9242163a4b5605a80b6a35cb8ef"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "Report name",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06c86296aa48edfdf91464c50b18eee1b819e431f92fbd8d6d1890c9b07b55e0"
+        },
+        {
+          "column": "B",
+          "header": "Publishing entity",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1bca6b06bfa267a222b955d71ce02415fd9effddb6f1abd28d999eacfeaf8938"
+        },
+        {
+          "column": "C",
+          "header": "Year of publication (month)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8858eb50aa81135e9dfd39a6ac9cdc84619fd7aba9c545bb439a54e4fc2f9267"
+        },
+        {
+          "column": "D",
+          "header": "Scope & methodology",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6e5524ddf120a428f800b3bb4f2afd25be7e202b37a8251a088eaa27dd4c1d60"
+        },
+        {
+          "column": "E",
+          "header": "Humanoid unit sales / shipments forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0ced3d75c287736d71c03383a60887ab67665e3f98d8badb8cb277fed5165ec3"
+        },
+        {
+          "column": "F",
+          "header": "Installed base / units in operation",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca83b120329f2842b462dfc48d62cb1c416f3abcefb992e12ee54a826dbf158e"
+        },
+        {
+          "column": "G",
+          "header": "Market size / revenue forecast",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c2ab19419f9c4a99029eecfe454e094e0b8b318b38768980fb979f63db52340"
+        },
+        {
+          "column": "H",
+          "header": "Scenarios (base / bull / bear)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70ac616d237cc0ecca5459e685eca77835eefb145e097bab350ccf274a2208bb"
+        },
+        {
+          "column": "I",
+          "header": "Unit cost / BOM & price trajectory",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5855c9dd3935c561892ef8200dc88972f7b3fb82864676193ee4839022ef781f"
+        },
+        {
+          "column": "J",
+          "header": "Labor impact (jobs, tasks, labor shortage)",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a1aaab788872723cbf4a67a15df4d56e533006eaa68768afd72d388e0db949c"
+        },
+        {
+          "column": "K",
+          "header": "Investment / funding",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb74ee2c8100a20c7cca4472fdcf1bc42475f8c85bc2be11de6cce8c0598fd70"
+        },
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a050d7c26d6f3cc6e0df7221601b45a417a3bd4b9b4ba7876a36fa47f5d67a17"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a4d7617298a9510d9bcdf8066cec6886a12795b619e20ee7ed97fd02e153749"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2d5269a033d207bb9b7c7f0f1fcfd2021a2db3ff0168b14c1ceb351135769202"
+        },
+        {
+          "column": "O",
+          "header": "Key companies highlighted",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c7e2ea858e3a8fa3fe92b84a32966fa7a4c737b1139224b1cbb02283ca2c2295"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fc1713ded65eb65ca84705dd56d6d4d831ddefc98a86893e3c328fccbb9f127c"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2a09ca5edd38bb0519e5b5b5f40c3afd1567df4b0e70720ca5bfdf6efd92365a"
+        },
+        {
+          "column": "R",
+          "header": "Source link",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "823bb5b094749f3f99d89aaa6fd602de8517c6f1acb2222c83b382a9d9825bb0"
+        },
+        {
+          "column": "S",
+          "header": "Report ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a12c820c98a0c87d79dc97771f5c35a1b56cadfd5c7e35865de499312b9170b"
+        },
+        {
+          "column": "T",
+          "header": "Review status",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e4efc85718a5bc3519592d8f4dda2a32eeda4192c87abbca25e3bd94c8b1c90f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+          "publisher": "Morgan Stanley",
+          "published": "2025-05-14",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}

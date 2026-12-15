@@ -1,0 +1,77 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-held-additions-corrections-01",
+  "created_at": "2026-12-15T15:05:38Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T12:57:45.385Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2018-04-22:other-robots-490-milo-robokind",
+      "url": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+      "title": "Milo the Robot Helps Dallas Students with Autism Learn New Social and Emotional Skills",
+      "published": "2018-04-22",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "other-robots-490-milo-robokind",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2018-04-22:other-robots-490-milo-robokind",
+      "title": "Milo the Robot Helps Dallas Students with Autism Learn New Social and Emotional Skills",
+      "link": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+      "new_information": "Separates the historical robot from the current virtual avatar of the same name and cites the 2018 report.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "other-robots-490-milo-robokind",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Other Robots",
+      "row": 490,
+      "record": {
+        "key": {
+          "column": "E",
+          "header": "EDUBOTS",
+          "value": "Milo (RoboKind)"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "URL",
+          "expected_previous": "https://www.robokind.com/",
+          "proposed": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills"
+        },
+        {
+          "column": "G",
+          "header": "DESCRIPTION",
+          "expected_previous": "Historical educational social robot from RoboKind. A 2018 school report describes teacher-guided sessions. Current hardware supply and clinical efficacy are not established.",
+          "proposed": "Historical educational social robot from RoboKind, distinct from the virtual avatar that the company now offers under the same name. An April 2018 newspaper report describes sessions at a Dallas school, where an instructor controlled the robot. Current hardware supply and clinical efficacy are not established."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills",
+          "publisher": "The Dallas Morning News, republished by RoboKind",
+          "published": "2018-04-22",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}
