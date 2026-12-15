@@ -123,7 +123,7 @@ export function plannerAgentPages() {
 function offlineDocument(s, title, content) {
   const nav = [...documents, ['04-workflow', 'Workflow']].map(([id, label]) => `<a href="${id}.html">${esc(label)}</a>`).join('');
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · ${esc(s.title)} · Why Humanoid?</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · ${esc(s.title)} · whyhumanoid</title>
 <style>
 :root{color-scheme:dark;--ink-0:#0b0c0e;--ink-1:#111316;--line-2:#35363a;--bone:#EAE6DD;--bone-2:#c3bdb3;--amber:#F0A23B;--amber-hi:#FFBA5E;--f-serif:"Instrument Serif",Georgia,serif}
 body{margin:0;background:var(--ink-0);color:var(--bone);font:16px/1.6 "Instrument Sans",Arial,sans-serif}main{max-width:70rem;margin:auto;padding:clamp(16px,5vw,56px)}a{color:var(--amber-hi)}.pa-brand{display:flex;align-items:center;gap:12px;font-weight:650}h1{font:400 clamp(36px,6vw,64px)/1.08 var(--f-serif);margin:.35em 0}p.kicker{color:var(--amber-hi)}

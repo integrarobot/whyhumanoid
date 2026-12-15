@@ -256,16 +256,16 @@ export function documentDeploymentFiles({ page, crumbs, assetVersion }) {
 `;
   return new Map([
     [`${DOCUMENT_DEPLOYMENT_PATH.slice(1)}index.html`, page({
-      title: 'Document a deployment: an evidence-based case for your next buyer · Why Humanoid?',
+      title: 'Document a deployment: an evidence-based case for your next buyer · whyhumanoid',
       description: 'For manufacturers and integrators with a demonstrable installation. One site and task, an executive case sheet and a structured evidence record. Scope and quote agreed first.',
       path: DOCUMENT_DEPLOYMENT_PATH, section: 'deployments', head,
-      body: `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [null, 'Document a deployment']])}<article class="doc-service">${offerBody}</article>`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [null, 'Document a deployment']])}<article class="doc-service">${offerBody}</article>`,
     })],
     [`${DOCUMENT_DEPLOYMENT_EXAMPLE_PATH.slice(1)}index.html`, page({
-      title: 'LOXXESS Bor: public-source deployment documentation example · Why Humanoid?',
+      title: 'LOXXESS Bor: public-source deployment documentation example · whyhumanoid',
       description: 'An example case sheet for the reported Cruzr S2 and MP2000 pilot at LOXXESS Bor. Sources, roles, measurement gaps and permissions. Not a commissioned case.',
       path: DOCUMENT_DEPLOYMENT_EXAMPLE_PATH, type: 'article', section: 'deployments', head,
-      body: `${crumbs([['/', 'Why Humanoid?'], ['/deployments/', 'Deployments'], [DOCUMENT_DEPLOYMENT_PATH, 'Document a deployment'], [null, 'Public example']])}<article class="doc-service">${exampleBody}</article>`,
+      body: `${crumbs([['/', 'whyhumanoid'], ['/deployments/', 'Deployments'], [DOCUMENT_DEPLOYMENT_PATH, 'Document a deployment'], [null, 'Public example']])}<article class="doc-service">${exampleBody}</article>`,
     })],
     [`${DOCUMENT_DEPLOYMENT_EXAMPLE_PATH.slice(1)}evidence.json`, `${JSON.stringify(publicDeploymentDocumentationExample, null, 2)}
 `],

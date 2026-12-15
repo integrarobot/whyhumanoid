@@ -119,7 +119,7 @@ test('WebSite only on the home page; one publisher identity, the one About shows
   assert.deepEqual(typed('WebSite').map((p) => p.path), ['/']);
   const site = nodeOf(all.find((p) => p.path === '/'), 'WebSite');
   assert.equal(site['@id'], WEBSITE_ID);
-  assert.equal(site.name, 'Why Humanoid?');
+  assert.equal(site.name, 'whyhumanoid');
   assert.equal(site.url, `${SITE}/`);
   assert.equal(site.inLanguage, 'en');
   assert.equal(site.publisher['@id'], ORG_ID);
@@ -128,15 +128,15 @@ test('WebSite only on the home page; one publisher identity, the one About shows
   const aboutText = textOf(main(about));
   assert.ok(aboutText.includes(`Why Humanoid? is made by ${ORG_NAME}, founded by ${FOUNDER_NAME}`));
   assert.ok(fragment(main(about)).querySelector(`a[href="${ORG_URL}"]`));
-  assert.match(pages.get('/'), /<meta property="og:site_name" content="Why Humanoid\?">/);
+  assert.match(pages.get('/'), /<meta property="og:site_name" content="whyhumanoid">/);
   // Every organisation node with the publisher @id is the same organisation; its logo is the approved raster logo.
   for (const { path, ld } of all) for (const { value } of ld) walk(value, (v) => {
     if (v && typeof v === 'object' && v['@id'] === ORG_ID) {
       assert.equal(v['@type'], 'Organization', path); assert.equal(v.name, ORG_NAME, path); assert.equal(v.url, ORG_URL, path);
       if (v.founder) assert.equal(v.founder.name, FOUNDER_NAME, path);
-      if (v.brand) { assert.equal(v.brand.name, 'Why Humanoid?', path); assert.equal(v.brand.logo, `${SITE}/assets/whyhumanoid-icon-256.png`, path); }
+      if (v.brand) { assert.equal(v.brand.name, 'whyhumanoid', path); assert.equal(v.brand.logo, `${SITE}/assets/whyhumanoid-icon-256.png`, path); }
     }
-    if (v && typeof v === 'object' && v['@id'] === WEBSITE_ID) { assert.equal(v.name, 'Why Humanoid?', path); assert.equal(v.url, `${SITE}/`, path); }
+    if (v && typeof v === 'object' && v['@id'] === WEBSITE_ID) { assert.equal(v.name, 'whyhumanoid', path); assert.equal(v.url, `${SITE}/`, path); }
   });
   assert.ok(readFileSync(new URL('assets/whyhumanoid-icon-256.png', root)).subarray(1, 4).toString() === 'PNG', 'the logo is a published PNG');
 });

@@ -1,0 +1,114 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-eurostat-rpt023-01",
+  "created_at": "2026-12-15T16:07:23Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T15:36:38.448Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:eurostat-ai-enterprises-2026",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "title": "Use of artificial intelligence in enterprises",
+      "published": null,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "report-rpt-023",
+      "edition_id": "source:undated:eurostat-ai-enterprises-2026",
+      "order": 1,
+      "title": "Use of AI technologies in EU enterprises, 2026",
+      "link": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+      "new_information": "Five cells take the one-decimal figures that the article publishes now, read at 2026-12-15T16:06:27Z.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Reports RPT-023"
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "report-rpt-023",
+      "kind": "update_cells",
+      "sheet": "Reports",
+      "row": 24,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "Report name",
+          "value_hmac": "014f00b39eb28ddadc76d20a2718fc4b16aff7d4a2e07ebf4a8ab4a8e79d4411"
+        },
+        "unique": [
+          {
+            "column": "S",
+            "header": "Report ID",
+            "value_hmac": "497e84c240973d2ad3dddb2df360c5761e11f1e5cf9634f4cdf16baaf0e3982a"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "L",
+          "header": "Key adoption sectors & timeline",
+          "private": true,
+          "proposed_hmac": "cf55448cd346bc4f8bd641d2c0aa05d162c7d12c714286e5544424489d755060",
+          "expected_previous_hmac": "835fbdf5a0c5644db231a1f486e63e1eaf4fe2c10a48512d808920219eee46a7"
+        },
+        {
+          "column": "M",
+          "header": "China vs US / regional view",
+          "private": true,
+          "proposed_hmac": "1d528def6fc1ea8213bd6040deba5ff51ca9491e118c8a6be57a9e91b9660d21",
+          "expected_previous_hmac": "b1270fb0d49aabdc5dfd1cfbcac20b186395f4411abc4215f55c18112d6c4c4b"
+        },
+        {
+          "column": "N",
+          "header": "Key bottlenecks / risks",
+          "private": true,
+          "proposed_hmac": "7e64c97b81955137e2d18de63f6eb94b6a4af14158951c532303037eed4c4102",
+          "expected_previous_hmac": "7dd4bd9791ee8fff18c26d2dbf1ebea0178557c46a281dc33cfddfc53eab58b2"
+        },
+        {
+          "column": "P",
+          "header": "Headline conclusion",
+          "private": true,
+          "proposed_hmac": "d438ad1f8b6ea79decb4a690d667d0fb9a87dd46a6d6db3de0a6e7042ed3d3b8",
+          "expected_previous_hmac": "2f9307f99af04e857faeb586555ca223b00b1577e638bcca21880faca3ecea1f"
+        },
+        {
+          "column": "Q",
+          "header": "Other key figures",
+          "private": true,
+          "proposed_hmac": "dfcee28e2af36f403285536641b111abffb538503f93e141048ccaa76d41ca38",
+          "expected_previous_hmac": "45234943006ce40286931aa988c8ecafd4675369940486142cac1aa2118d83fd"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Use_of_artificial_intelligence_in_enterprises",
+          "publisher": "Eurostat",
+          "published": null,
+          "publication_date_status": "not_stated",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ],
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 5,
+    "sha256": "1711f68877b81d22a2faafa328b430809b18122f80428f45eb80848efc971d81"
+  }
+}

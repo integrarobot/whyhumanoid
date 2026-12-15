@@ -1,7 +1,7 @@
 {
  "contract": "whyhumanoid/workbook-plan@1",
  "plan_id": "WP-20261215-paxini-components-01",
- "created_at": "2026-12-15T15:47:40Z",
+ "created_at": "2026-12-15T16:07:07Z",
  "created_by": "Claude",
  "basis": {
   "workbook_modified_time": "2026-12-15T15:35:59.881Z"
@@ -177,7 +177,7 @@
      "column": "U",
      "header": "List price (currency, date, source)",
      "expected_previous": "",
-     "proposed": "Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated). Distributor listing: 56 to 70 USD (Growbotics, 2026-12-15)"
+     "proposed": "Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated). Distributor listing: $56 to $70, currency not specified on the page (Growbotics, 2026-12-15)"
     },
     {
      "column": "V",
@@ -255,13 +255,13 @@
      "column": "AJ",
      "header": "Sources and evidence",
      "expected_previous": "",
-     "proposed": "Maker product page\nhttps://paxini.com/en/ax/gen4\nAccessed: 2026-12-15\nReview status: Read; Specifications\n\nOfficial store\nhttps://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1\nAccessed: 2026-12-15\nReview status: Read; Model sizes and CNY prices\n\nDistributor specifications\nhttps://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; Operating temperature and voltage\n\nDistributor price\nhttps://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; USD range, taxel range and thinnest module\n\nLaunch article (18 August 2026)\nhttps://www.sensorexpert.com.cn/article/503118.html\nAccessed: 2026-12-15\nReview status: Read; Product launch\n\nDexH13 hand\nhttps://paxini.com/ax/dex/gen2\nAccessed: 2026-12-15\nReview status: Read; 1,140 tactile units\n\nCommunity ROS 2 driver (GEN3)\nhttps://github.com/THU-DA-Robotics/paxini_ros2\nAccessed: 2026-12-15\nReview status: Read; Community software, not the maker's"
+     "proposed": "Maker product page\nhttps://paxini.com/en/ax/gen4\nAccessed: 2026-12-15\nReview status: Read; Specifications\n\nOfficial store\nhttps://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1\nAccessed: 2026-12-15\nReview status: Read; Model sizes and CNY prices\n\nDistributor specifications\nhttps://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; Operating temperature and voltage\n\nDistributor price\nhttps://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; Price range in $, currency not specified; taxel range and thinnest module. The page address says GEN3, its content says GEN4\n\nLaunch article (18 August 2026)\nhttps://www.sensorexpert.com.cn/article/503118.html\nAccessed: 2026-12-15\nReview status: Read; Product launch\n\nDexH13 hand\nhttps://paxini.com/ax/dex/gen2\nAccessed: 2026-12-15\nReview status: Read; 1,140 tactile units\n\nCommunity ROS 2 driver (GEN3)\nhttps://github.com/THU-DA-Robotics/paxini_ros2\nAccessed: 2026-12-15\nReview status: Read; Community software, not the maker's"
     },
     {
      "column": "AK",
      "header": "Comparison summary",
      "expected_previous": "",
-     "proposed": "Sensor: PX6AX GEN4\nGroup: Commercial\nManufacturer / lab: PaXini Tech (帕西尼感知科技) (not Contactile)\nPrinciple: Hall-effect array: PaXini describes a 6D Hall-array technology as the core of its tactile range. The GEN4 page names the GEN4 FUSE chip and does not itself state the transduction principle\nMeasured: Distributed 3D force, resultant force and 3D torque (6D); texture, material and temperature (15+ parameters according to the manufacturer)\nTaxels: 30 taxels/cm² (maker, range-level figure); one distributor lists 15–30 taxels/cm² across models\nSpatial resolution: 0.1 mm (manufacturer)\nForce range: Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)\nForce resolution: Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)\nOutput rate: Chip sampling 1 MHz; maximum output 1,000 Hz (maker)\nPrice: Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated). Distributor listing: 56 to 70 USD (Growbotics, 2026-12-15)\nAdvantages: Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers and palms\nDrawbacks: Figures come from the maker, with no third-party certification found; no public GEN4 SDK found in the sources read"
+     "proposed": "Sensor: PX6AX GEN4\nGroup: Commercial\nManufacturer / lab: PaXini Tech (帕西尼感知科技) (not Contactile)\nPrinciple: Hall-effect array: PaXini describes a 6D Hall-array technology as the core of its tactile range. The GEN4 page names the GEN4 FUSE chip and does not itself state the transduction principle\nMeasured: Distributed 3D force, resultant force and 3D torque (6D); texture, material and temperature (15+ parameters according to the manufacturer)\nTaxels: 30 taxels/cm² (maker, range-level figure); one distributor lists 15–30 taxels/cm² across models\nSpatial resolution: 0.1 mm (manufacturer)\nForce range: Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)\nForce resolution: Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)\nOutput rate: Chip sampling 1 MHz; maximum output 1,000 Hz (maker)\nPrice: Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated). Distributor listing: $56 to $70, currency not specified on the page (Growbotics, 2026-12-15)\nAdvantages: Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers and palms\nDrawbacks: Figures come from the maker, with no third-party certification found; no public GEN4 SDK found in the sources read"
     },
     {
      "column": "AL",

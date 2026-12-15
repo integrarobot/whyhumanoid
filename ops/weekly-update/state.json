@@ -7415,9 +7415,27 @@
       "operations": 1,
       "cells": 43,
       "private_cells": 0,
-      "public_plan_sha256": "be05017bfac4df3664138a64483f0feacc22a2c7f0e8b676972c124c1bcc2dc5",
+      "public_plan_sha256": "ff85445425e498290e344b9c21692b757882e1946df454cc3eb9d86df811f246",
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md)."
+    },
+    {
+      "plan_id": "WP-20261215-eurostat-rpt023-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-eurostat-rpt023-01.json",
+      "editions": [
+        "source:undated:eurostat-ai-enterprises-2026"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 5,
+      "private_cells": 5,
+      "public_plan_sha256": "10d7bdeaa5ec907acff8e3e083066ccaea812dc454b4bcf2f01c4ab5b2687ce2",
+      "request": "WH-20261215-CATALOGUE-TRUST-01",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 5,
+        "sha256": "1711f68877b81d22a2faafa328b430809b18122f80428f45eb80848efc971d81"
+      }
     }
   ]
 }

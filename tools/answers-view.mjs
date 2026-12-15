@@ -15,7 +15,7 @@ const table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map(
 const tr = (cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`;
 const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 
-export const answerTitle = (a) => `${a.question} · Why Humanoid?`;
+export const answerTitle = (a) => `${a.question} · whyhumanoid`;
 
 function inputsTable(a, m) {
   return `<section id="dates"><h2>Dates and inputs</h2>

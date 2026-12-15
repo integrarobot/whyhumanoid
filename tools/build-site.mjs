@@ -409,14 +409,14 @@ function renderStatistics(metrics, visitsScript, evidenceSummaries) {
     return `<li data-metric="${key}"${href ? '' : ' class="metric-white"'}>${href ? `<a href="${href}">${content}</a>` : `<div>${content}</div>`}</li>`;
   }).join('');
   return `<!-- statistics:start -->
-    <ul class="eco" id="eco" aria-label="Why Humanoid? statistics">${cells}</ul>
+    <ul class="eco" id="eco" aria-label="whyhumanoid statistics">${cells}</ul>
     ${evidenceSummaries}
     ${visitsScript}
     <!-- statistics:end -->`;
 }
 
 function renderFooterStatistics(metrics) {
-  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="Why Humanoid? statistics">${metrics.map(([key, label, value, href, reportedAt]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}${key === 'visits' ? ` <small>through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>` : reportedAt ? ` <small>reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : ''}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
+  return `<!-- footer-statistics:start --><ul class="lbl foot-stats" aria-label="whyhumanoid statistics">${metrics.map(([key, label, value, href, reportedAt]) => `<li data-public-metric="${key}"><b${href ? '' : ' class="metric-white"'}${key === 'visits' ? ` data-visit-count title="${escHtml(visitTitle)}"` : ''}>${countText(value)}</b> ${label}${key === 'visits' ? ` <small>through <time data-visit-through datetime="${visitSnapshot.through}">${throughText(visitSnapshot.through)}</time></small>` : reportedAt ? ` <small>reported <time datetime="${reportedAt}">${throughText(reportedAt)}</time></small>` : ''}</li>`).join('')}</ul><!-- footer-statistics:end -->`;
 }
 
 // The site's WebSite node with its publisher (tools/structured-data.mjs): on the home page only, replaced on every build.

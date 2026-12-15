@@ -262,7 +262,7 @@
     { key: 'caveats', title: 'Notes and uncertainties', fields: [['notes', 'Notes and uncertainties']] }
   ];
   var FUNCTION_SECTION = { key: 'function', title: 'What it does', fields: [['function', 'Function'], ['applications', 'Applications, as stated by the source']] };
-  var SPECS_SECTION = { key: 'specs', title: 'Technical specifications', specs: true, fields: [], note: 'One line per figure, with its unit, conditions, source and the date it was checked. Values are as the source states them: nothing is converted, estimated or rounded.' };
+  var SPECS_SECTION = { key: 'specs', title: 'Technical specifications', specs: true, fields: [], note: 'One line per figure, with its unit, conditions, source and the date it was checked. Values are as the source states them. Where a figure was converted to another unit, the conversion is exact and the conditions give the original. Gear ratios are written in the form 36:1. Estimates and rounding are the source’s own.' };
   // Comparison notes: the record's own labelled lines (scope, limitations), shown as recorded.
   var COMPARISON_SECTION = { key: 'comparison', title: 'Comparison notes', comparison: true, fields: [], note: 'The research record\'s own notes on what can and cannot be compared for this product.' };
   var GENERAL_SECTIONS = [
