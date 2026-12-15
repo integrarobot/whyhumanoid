@@ -2240,9 +2240,12 @@ export function buildPages(registry = readRegistry()) {
   }
   const otherByKey = new Map(model.otherRobots.map((r) => [r.key, r]));
   // Entries moved out of Other Robots by a reviewed workbook write (27 Nov 2026) redirect to where the entity now lives.
-  const moves = JSON.parse(readFileSync(new URL('tools/other-robots-moves.json', root), 'utf8')).moves;
+  const otherMoves = JSON.parse(readFileSync(new URL('tools/other-robots-moves.json', root), 'utf8'));
+  const { moves, relinked } = otherMoves;
+  // An entry whose source link was corrected has a new key (the key holds the link): it stays the same record.
+  for (const [from, to] of Object.entries(relinked)) if (otherByKey.has(from) || !otherByKey.has(to)) throw new Error(`other-robots relink ${from}: expected only ${to} in the list`);
   for (const [key, slugs] of Object.entries(next.other_robots)) {
-    const r = otherByKey.get(key);
+    const r = otherByKey.get(relinked[key] ?? key);
     const move = r ? null : moves[key];
     if (move && !files.has(`${move.to.slice(1)}index.html`)) throw new Error(`other-robots move ${key}: destination ${move.to} is not a page of this build`);
     for (const s of slugs) {

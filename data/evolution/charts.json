@@ -1876,11 +1876,59 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: ASD retail store assistants",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Chimelong Spaceship Park robot programme",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Huatian Nanjing chip-test tray handling",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: JCET Shanghai chip-tray handling",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Lingyi iTech AOI tray handling",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Longcheer Nanchang G2 tablet-line validation",
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Schaeffler Cheraw Digit deployment",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Toyota Motor Manufacturing Canada Digit agreement",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Mercedes-Benz Apollo 2 kitting proof of concept",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Robins Air Force Base aircraft inspection development",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: BMW Spartanburg Figure 03 sequencing project",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: BMW Spartanburg Figure 02 historical production pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: AKER OpenArm semi-humanoid teleoperation study",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: CARTIF Unitree R1 and Go2-W research platforms",
       "count": 1
      },
      {
@@ -1889,6 +1937,18 @@
      },
      {
       "reason": "Named project without a dated source: DOBOT ATOM-W parts-sorting demonstrator",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Adrian Scripps apple packing-line quality control",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Catalyst Brands Reno distribution-centre agreement",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: CATL battery-line material handling",
       "count": 1
      },
      {
@@ -1924,11 +1984,19 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: San José Mineta airport IntBot pilot",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Shanghai University LC humanoid elder-assistance demonstrator",
       "count": 1
      },
      {
       "reason": "Named project without a dated source: FAW Hongqi KUAVO factory demonstration",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Zhaofeng automotive small-parts loading base",
       "count": 1
      },
      {
@@ -1952,7 +2020,27 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: China Post Hangzhou parcel induction fleet test",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Ambea and Nynäshamn elderly-care proof of concept",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: Aragón Play gala robot performance",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Rossmann Burgwedel Walker S2 logistics pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: LT Apparel Greensboro Digit proof of concept",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Dongfeng Liuzhou Walker S1 plan",
       "count": 1
      },
      {
@@ -1960,7 +2048,23 @@
       "count": 1
      },
      {
+      "reason": "Named project without a dated source: Hitachi China Walker S2 validation",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: LOXXESS Bor palletising test",
+      "count": 1
+     },
+     {
       "reason": "Named project without a dated source: SANY Renewable Energy Walker S2 application",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: Hotel Bled Rose humanoid receptionist pilot",
+      "count": 1
+     },
+     {
+      "reason": "Named project without a dated source: UNIDO AIM Global Action Forum robot receptionist",
       "count": 1
      },
      {
@@ -4318,9 +4422,9 @@
    "summary": "For 2025, the two past-year estimates are 20,000 (BofA Global Research) and 16,000 (Berg Insight). For 2035, published forecasts range from 1,400,000 to 10,000,000 units, made in different years with different scopes.",
    "coverage": {
     "included": 10,
-    "total": 14,
+    "total": 15,
     "unit": "findings",
-    "summary": "10 original estimates plotted from 14 annual-shipment findings. Full Research library: 21 report editions and 216 findings across all topics.",
+    "summary": "10 original estimates plotted from 15 annual-shipment findings. Full Research library: 24 report editions and 235 findings across all topics.",
     "excluded": [
      {
       "reason": "Repetitions of an estimate already drawn (one point per original estimate)",
@@ -4329,12 +4433,16 @@
      {
       "reason": "fayd-bcg-span-2030: a range or no single value",
       "count": 1
+     },
+     {
+      "reason": "ifr-humanoids-sold-2025: different unit, geography or no target year",
+      "count": 1
      }
     ],
     "note": "Installed base, revenue and other metrics are separate measures and are not drawn on this scale."
    },
    "status": "partial",
-   "status_note": "10 original estimates plotted from 14 annual-shipment findings. The full Research library contains 21 report editions and 216 findings across all topics. This chart covers global annual shipments in units only.",
+   "status_note": "10 original estimates plotted from 15 annual-shipment findings. The full Research library contains 24 report editions and 235 findings across all topics. This chart covers global annual shipments in units only.",
    "sources": [
     {
      "label": "Research Conclusions Atlas, checked 2026-11-24",

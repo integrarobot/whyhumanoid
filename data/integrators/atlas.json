@@ -296,7 +296,7 @@
   ],
   "priced": 4,
   "corroborated_projects": 4,
-  "named_projects": 65,
+  "named_projects": 60,
   "reviewed_projects": 9,
   "dossier_stages": [
    {
@@ -1542,6 +1542,26 @@
    {
     "evidence_id": "proj_mine_txistu_polo_iris",
     "project": "txistu"
+   },
+   {
+    "evidence_id": "proj_innov8_novares_sesena",
+    "project": "novares-sesena"
+   },
+   {
+    "evidence_id": "proj_accenture_vodafone_duisburg",
+    "project": "vodafone-duisburg"
+   },
+   {
+    "evidence_id": "proj_capgemini_orano_hoxo",
+    "project": "orano-hoxo"
+   },
+   {
+    "evidence_id": "proj_gmo_air_asahi_kasei_moriyama",
+    "project": "asahi-kasei"
+   },
+   {
+    "evidence_id": "proj_gmo_air_jal_haneda",
+    "project": "jal-ground-service"
    }
   ]
  },
@@ -2758,8 +2778,7 @@
     "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations"
    ],
    "projects": [
-    "vodafone-duisburg",
-    "proj_accenture_vodafone_duisburg"
+    "vodafone-duisburg"
    ],
    "capabilities": [
     {
@@ -2892,8 +2911,7 @@
     "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/"
    ],
    "projects": [
-    "orano-hoxo",
-    "proj_capgemini_orano_hoxo"
+    "orano-hoxo"
    ],
    "capabilities": [
     {
@@ -4712,8 +4730,7 @@
     "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/"
    ],
    "projects": [
-    "novares-sesena",
-    "proj_innov8_novares_sesena"
+    "novares-sesena"
    ],
    "capabilities": [
     {
@@ -5050,8 +5067,7 @@
     "https://innov8.fr/innov8-courbevoie-centre-expertise-physical-ai/"
    ],
    "projects": [
-    "novares-sesena",
-    "proj_innov8_novares_sesena"
+    "novares-sesena"
    ],
    "capabilities": [
     {
@@ -5210,9 +5226,7 @@
    "projects": [
     "asahi-kasei",
     "jal-ground-service",
-    "gmo-techshare",
-    "proj_gmo_air_asahi_kasei_moriyama",
-    "proj_gmo_air_jal_haneda"
+    "gmo-techshare"
    ],
    "capabilities": [
     {
@@ -12577,7 +12591,56 @@
     }
    ],
    "deployment_case": null,
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_innov8_novares_sesena",
+    "name": "Novares Seseña humanoid proof of concept",
+    "customer": "Novares",
+    "site": "Seseña plant, after first trials at the R&D centre in Lens, France",
+    "country": "Spain",
+    "platforms": "Unitree humanoid; identified as G1-D by Bleu Robotics",
+    "task": "Part detection and handling, packaging and box handling",
+    "tasks": [
+     "part_handling"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_innov8",
+      "role": "Lead integration of the full robot system, functional safety, training and support",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     },
+     {
+      "provider_id": "int_bleu",
+      "role": "Robot learning software specialist",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Seseña phase from early November 2026; customer release 2026-11-17",
+    "results": "Novares reports 99.5% part handling, 95% box handling and 60 minutes or 200 cycles of autonomous operation",
+    "conditions": "Automotive plant conditions; 11 minutes of demonstration for the first use case",
+    "sources": [
+     {
+      "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
+      "locator": "Novares release: results and partner roles; Bleu Robotics home page: note of 2026-11-20 on the Novares line"
+     },
+     {
+      "url": "https://bleu-robotics.com/",
+      "locator": "Novares release: results and partner roles; Bleu Robotics home page: note of 2026-11-20 on the Novares line"
+     }
+    ],
+    "checked_at": "2026-12-15",
+    "limitations": "Proof of concept, not production. Bleu reports its own test of 65 minutes with other denominators, so the two sets of figures stay separate.",
+    "unknown": [],
+    "reported": [
+     {
+      "provider_id": "int_bleu",
+      "capability_id": "cap_bleu_manufacturing_team_experience",
+      "evidence_stage": "customer_documented"
+     }
+    ]
+   }
   },
   {
    "id": "vodafone-duisburg",
@@ -12594,7 +12657,40 @@
    "results_note": null,
    "results": [],
    "deployment_case": "accenture-vodafone-duisburg",
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_accenture_vodafone_duisburg",
+    "name": "Vodafone Duisburg warehouse inspection pilot",
+    "customer": "Vodafone Procure & Connect",
+    "site": "Vodafone Germany's warehouse, Duisburg",
+    "country": "Germany",
+    "platforms": "Humanoid robot, maker and model not disclosed",
+    "task": "Autonomous visual warehouse inspection with findings sent to the warehouse system",
+    "tasks": [
+     "inspection"
+    ],
+    "stage": "pilot",
+    "participants": [
+     {
+      "provider_id": "int_accenture",
+      "role": "Robot intelligence and operational framework integration",
+      "kind": "lead",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Release of 2026-04-22; pilot dates not stated",
+    "results": "Partners report that scenario tests detected misplaced or damaged products, pallet problems, unused space and hazards; no rates published",
+    "conditions": "Inspection tasks received through SAP Extended Warehouse Management; SAP led the warehouse-system integration",
+    "sources": [
+     {
+      "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
+      "locator": "Release, pilot description and partner roles"
+     }
+    ],
+    "checked_at": "2026-12-15",
+    "limitations": "Joint release with the customer. Robot maker, fleet size, hours, error rate and later use are not published.",
+    "unknown": [],
+    "reported": []
+   }
   },
   {
    "id": "orano-hoxo",
@@ -12611,7 +12707,42 @@
    "results_note": null,
    "results": [],
    "deployment_case": null,
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_capgemini_orano_hoxo",
+    "name": "Orano Melox Hoxo humanoid test",
+    "customer": "Orano",
+    "site": "Orano Melox Ecole des Métiers, Gard",
+    "country": "France",
+    "platforms": "Hoxo (project name), designed in China; maker not named",
+    "task": "Testing for tool delivery in maintenance, radiological sampling and help with drum handling",
+    "tasks": [],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_capgemini",
+      "role": "AI software, engineering and integration",
+      "kind": "specialist",
+      "kind_basis": "Read from the source’s words"
+     }
+    ],
+    "dates": "Announced 2025-11-04 and reported 2025-11-10; test phase of four months",
+    "results": "No test result published in the reviewed sources",
+    "conditions": "Training-school setting; testing phase led by Orano Melox innovation teams",
+    "sources": [
+     {
+      "url": "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/",
+      "locator": "Nuclear Engineering International: deployment, test phase and identified tasks; Capgemini and Orano release of 2025-11-04"
+     },
+     {
+      "url": "https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf",
+      "locator": "Nuclear Engineering International: deployment, test phase and identified tasks; Capgemini and Orano release of 2025-11-04"
+     }
+    ],
+    "checked_at": "2026-12-15",
+    "limitations": "Tests at a trades school. They are not work in a radioactive zone, and the listed tasks are identified uses, not completed ones.",
+    "unknown": [],
+    "reported": []
+   }
   },
   {
    "id": "asahi-kasei",
@@ -12628,7 +12759,40 @@
    "results_note": null,
    "results": [],
    "deployment_case": null,
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_gmo_air_asahi_kasei_moriyama",
+    "name": "Asahi Kasei film-carrier transport proof of concept",
+    "customer": "Asahi Kasei",
+    "site": "Moriyama Works, Production Technology Development Center",
+    "country": "Japan",
+    "platforms": "Unitree G1",
+    "task": "Lift and carry an experimental film carrier of about 0.8 kg between tables",
+    "tasks": [
+     "transport"
+    ],
+    "stage": "trial",
+    "participants": [
+     {
+      "provider_id": "int_gmo_air",
+      "role": "Robot supply, motion control and on-site validation",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "February 2026",
+    "results": "Provider confirms that the robot lifted the carrier with both hands and moved it between tables; no success rate published",
+    "conditions": "On-site proof of concept in two steps: two-handed grasp and walking transport",
+    "sources": [
+     {
+      "url": "https://ai-robotics.gmo/en/news/article/asahi-kasei-poc/",
+      "locator": "PoC article: test scope, period and findings"
+     }
+    ],
+    "checked_at": "2026-12-15",
+    "limitations": "Provider account. The test covers transport only, not immersion of the carrier in chemical baths.",
+    "unknown": [],
+    "reported": []
+   }
   },
   {
    "id": "jal-ground-service",
@@ -12645,7 +12809,40 @@
    "results_note": null,
    "results": [],
    "deployment_case": null,
-   "dossier": null
+   "dossier": {
+    "evidence_id": "proj_gmo_air_jal_haneda",
+    "name": "JAL Ground Service humanoid demonstration programme",
+    "customer": "JAL Ground Service",
+    "site": "Haneda Airport, Tokyo",
+    "country": "Japan",
+    "platforms": "Humanoid model not stated",
+    "task": "Study of baggage and cargo loading and cabin cleaning",
+    "tasks": [
+     "part_handling"
+    ],
+    "stage": "announced",
+    "participants": [
+     {
+      "provider_id": "int_gmo_air",
+      "role": "Robot supply, motion programming and solution development",
+      "kind": null,
+      "kind_basis": null
+     }
+    ],
+    "dates": "Planned from May 2026 to 2028; release of 2026-04-30",
+    "results": "No result published",
+    "conditions": "Phased programme: site analysis first, then repeated tests in simulated airport conditions",
+    "sources": [
+     {
+      "url": "https://ai-robotics.gmo/en/news/article/jal/",
+      "locator": "JAL Ground Service release: project outline and roles"
+     }
+    ],
+    "checked_at": "2026-12-15",
+    "limitations": "Release published before the start. It does not show work on a live apron, a robot count or a completed phase.",
+    "unknown": [],
+    "reported": []
+   }
   },
   {
    "id": "txistu",
@@ -12758,56 +12955,6 @@
    "results": [],
    "deployment_case": null,
    "dossier": null
-  },
-  {
-   "id": "proj_accenture_vodafone_duisburg",
-   "name": "Vodafone Duisburg warehouse inspection pilot",
-   "type": "linked",
-   "type_label": "Pilot",
-   "summary": null,
-   "providers": [
-    {
-     "id": "int_accenture",
-     "role": "Robot intelligence and operational framework integration"
-    }
-   ],
-   "results_note": null,
-   "results": [],
-   "deployment_case": null,
-   "dossier": {
-    "evidence_id": "proj_accenture_vodafone_duisburg",
-    "name": "Vodafone Duisburg warehouse inspection pilot",
-    "customer": "Vodafone Procure & Connect",
-    "site": "Vodafone Germany's warehouse, Duisburg",
-    "country": "Germany",
-    "platforms": "Humanoid robot, maker and model not disclosed",
-    "task": "Autonomous visual warehouse inspection with findings sent to the warehouse system",
-    "tasks": [
-     "inspection"
-    ],
-    "stage": "pilot",
-    "participants": [
-     {
-      "provider_id": "int_accenture",
-      "role": "Robot intelligence and operational framework integration",
-      "kind": "lead",
-      "kind_basis": "Read from the source’s words"
-     }
-    ],
-    "dates": "Release of 2026-04-22; pilot dates not stated",
-    "results": "Partners report that scenario tests detected misplaced or damaged products, pallet problems, unused space and hazards; no rates published",
-    "conditions": "Inspection tasks received through SAP Extended Warehouse Management; SAP led the warehouse-system integration",
-    "sources": [
-     {
-      "url": "https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations",
-      "locator": "Release, pilot description and partner roles"
-     }
-    ],
-    "checked_at": "2026-12-15",
-    "limitations": "Joint release with the customer. Robot maker, fleet size, hours, error rate and later use are not published.",
-    "unknown": [],
-    "reported": []
-   }
   },
   {
    "id": "proj_agibot_asd_retail",
@@ -13593,58 +13740,6 @@
    }
   },
   {
-   "id": "proj_capgemini_orano_hoxo",
-   "name": "Orano Melox Hoxo humanoid test",
-   "type": "linked",
-   "type_label": "Trial",
-   "summary": null,
-   "providers": [
-    {
-     "id": "int_capgemini",
-     "role": "AI software, engineering and integration"
-    }
-   ],
-   "results_note": null,
-   "results": [],
-   "deployment_case": null,
-   "dossier": {
-    "evidence_id": "proj_capgemini_orano_hoxo",
-    "name": "Orano Melox Hoxo humanoid test",
-    "customer": "Orano",
-    "site": "Orano Melox Ecole des Métiers, Gard",
-    "country": "France",
-    "platforms": "Hoxo (project name), designed in China; maker not named",
-    "task": "Testing for tool delivery in maintenance, radiological sampling and help with drum handling",
-    "tasks": [],
-    "stage": "trial",
-    "participants": [
-     {
-      "provider_id": "int_capgemini",
-      "role": "AI software, engineering and integration",
-      "kind": "specialist",
-      "kind_basis": "Read from the source’s words"
-     }
-    ],
-    "dates": "Announced 2025-11-04 and reported 2025-11-10; test phase of four months",
-    "results": "No test result published in the reviewed sources",
-    "conditions": "Training-school setting; testing phase led by Orano Melox innovation teams",
-    "sources": [
-     {
-      "url": "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/",
-      "locator": "Nuclear Engineering International: deployment, test phase and identified tasks; Capgemini and Orano release of 2025-11-04"
-     },
-     {
-      "url": "https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf",
-      "locator": "Nuclear Engineering International: deployment, test phase and identified tasks; Capgemini and Orano release of 2025-11-04"
-     }
-    ],
-    "checked_at": "2026-12-15",
-    "limitations": "Tests at a trades school. They are not work in a radioactive zone, and the listed tasks are identified uses, not completed ones.",
-    "unknown": [],
-    "reported": []
-   }
-  },
-  {
    "id": "proj_dart_wallia_devday_g1",
    "name": "Wallia G1 Anima public demonstration",
    "type": "linked",
@@ -13903,106 +13998,6 @@
     ],
     "checked_at": "2026-12-15",
     "limitations": "Customer statement as reported by the press. Scaled use is a joint plan, and the customer also supplies the batteries.",
-    "unknown": [],
-    "reported": []
-   }
-  },
-  {
-   "id": "proj_gmo_air_asahi_kasei_moriyama",
-   "name": "Asahi Kasei film-carrier transport proof of concept",
-   "type": "linked",
-   "type_label": "Trial",
-   "summary": null,
-   "providers": [
-    {
-     "id": "int_gmo_air",
-     "role": "Robot supply, motion control and on-site validation"
-    }
-   ],
-   "results_note": null,
-   "results": [],
-   "deployment_case": null,
-   "dossier": {
-    "evidence_id": "proj_gmo_air_asahi_kasei_moriyama",
-    "name": "Asahi Kasei film-carrier transport proof of concept",
-    "customer": "Asahi Kasei",
-    "site": "Moriyama Works, Production Technology Development Center",
-    "country": "Japan",
-    "platforms": "Unitree G1",
-    "task": "Lift and carry an experimental film carrier of about 0.8 kg between tables",
-    "tasks": [
-     "transport"
-    ],
-    "stage": "trial",
-    "participants": [
-     {
-      "provider_id": "int_gmo_air",
-      "role": "Robot supply, motion control and on-site validation",
-      "kind": null,
-      "kind_basis": null
-     }
-    ],
-    "dates": "February 2026",
-    "results": "Provider confirms that the robot lifted the carrier with both hands and moved it between tables; no success rate published",
-    "conditions": "On-site proof of concept in two steps: two-handed grasp and walking transport",
-    "sources": [
-     {
-      "url": "https://ai-robotics.gmo/en/news/article/asahi-kasei-poc/",
-      "locator": "PoC article: test scope, period and findings"
-     }
-    ],
-    "checked_at": "2026-12-15",
-    "limitations": "Provider account. The test covers transport only, not immersion of the carrier in chemical baths.",
-    "unknown": [],
-    "reported": []
-   }
-  },
-  {
-   "id": "proj_gmo_air_jal_haneda",
-   "name": "JAL Ground Service humanoid demonstration programme",
-   "type": "linked",
-   "type_label": "Announced",
-   "summary": null,
-   "providers": [
-    {
-     "id": "int_gmo_air",
-     "role": "Robot supply, motion programming and solution development"
-    }
-   ],
-   "results_note": null,
-   "results": [],
-   "deployment_case": null,
-   "dossier": {
-    "evidence_id": "proj_gmo_air_jal_haneda",
-    "name": "JAL Ground Service humanoid demonstration programme",
-    "customer": "JAL Ground Service",
-    "site": "Haneda Airport, Tokyo",
-    "country": "Japan",
-    "platforms": "Humanoid model not stated",
-    "task": "Study of baggage and cargo loading and cabin cleaning",
-    "tasks": [
-     "part_handling"
-    ],
-    "stage": "announced",
-    "participants": [
-     {
-      "provider_id": "int_gmo_air",
-      "role": "Robot supply, motion programming and solution development",
-      "kind": null,
-      "kind_basis": null
-     }
-    ],
-    "dates": "Planned from May 2026 to 2028; release of 2026-04-30",
-    "results": "No result published",
-    "conditions": "Phased programme: site analysis first, then repeated tests in simulated airport conditions",
-    "sources": [
-     {
-      "url": "https://ai-robotics.gmo/en/news/article/jal/",
-      "locator": "JAL Ground Service release: project outline and roles"
-     }
-    ],
-    "checked_at": "2026-12-15",
-    "limitations": "Release published before the start. It does not show work on a live apron, a robot count or a completed phase.",
     "unknown": [],
     "reported": []
    }
@@ -14530,76 +14525,6 @@
      {
       "provider_id": "int_terra_robotics",
       "capability_id": "cap_terra_robotics_id_logistics_terra",
-      "evidence_stage": "customer_documented"
-     }
-    ]
-   }
-  },
-  {
-   "id": "proj_innov8_novares_sesena",
-   "name": "Novares Seseña humanoid proof of concept",
-   "type": "linked",
-   "type_label": "Trial",
-   "summary": null,
-   "providers": [
-    {
-     "id": "int_innov8",
-     "role": "Lead integration of the full robot system, functional safety, training and support"
-    },
-    {
-     "id": "int_bleu",
-     "role": "Robot learning software specialist"
-    }
-   ],
-   "results_note": null,
-   "results": [],
-   "deployment_case": null,
-   "dossier": {
-    "evidence_id": "proj_innov8_novares_sesena",
-    "name": "Novares Seseña humanoid proof of concept",
-    "customer": "Novares",
-    "site": "Seseña plant, after first trials at the R&D centre in Lens, France",
-    "country": "Spain",
-    "platforms": "Unitree humanoid; identified as G1-D by Bleu Robotics",
-    "task": "Part detection and handling, packaging and box handling",
-    "tasks": [
-     "part_handling"
-    ],
-    "stage": "trial",
-    "participants": [
-     {
-      "provider_id": "int_innov8",
-      "role": "Lead integration of the full robot system, functional safety, training and support",
-      "kind": "lead",
-      "kind_basis": "Read from the source’s words"
-     },
-     {
-      "provider_id": "int_bleu",
-      "role": "Robot learning software specialist",
-      "kind": "specialist",
-      "kind_basis": "Read from the source’s words"
-     }
-    ],
-    "dates": "Seseña phase from early November 2026; customer release 2026-11-17",
-    "results": "Novares reports 99.5% part handling, 95% box handling and 60 minutes or 200 cycles of autonomous operation",
-    "conditions": "Automotive plant conditions; 11 minutes of demonstration for the first use case",
-    "sources": [
-     {
-      "url": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/",
-      "locator": "Novares release: results and partner roles; Bleu Robotics home page: note of 2026-11-20 on the Novares line"
-     },
-     {
-      "url": "https://bleu-robotics.com/",
-      "locator": "Novares release: results and partner roles; Bleu Robotics home page: note of 2026-11-20 on the Novares line"
-     }
-    ],
-    "checked_at": "2026-12-15",
-    "limitations": "Proof of concept, not production. Bleu reports its own test of 65 minutes with other denominators, so the two sets of figures stay separate.",
-    "unknown": [],
-    "reported": [
-     {
-      "provider_id": "int_bleu",
-      "capability_id": "cap_bleu_manufacturing_team_experience",
       "evidence_stage": "customer_documented"
      }
     ]

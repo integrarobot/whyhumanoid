@@ -34,7 +34,7 @@ test('the committed snapshot is the build of the committed mapping and passes th
   assert.deepEqual(problemsOf(mapping), []);
   const rebuilt = buildAtlas({ rows: reportRows(masterFrom(mapping)), mapping, exportedAt: atlas.snapshot.exported_at, builtAt: atlas.snapshot.built_at });
   assert.deepEqual(rebuilt.findings, atlas.findings);
-  assert.equal(atlas.reports.length, 21);
+  assert.equal(atlas.reports.length, 24);
   assert.equal(atlas.counts.findings, atlas.findings.length);
   assert.equal(atlas.counts.findings_checked, atlas.findings.filter((f) => f.check.status === 'verified').length);
 });
@@ -187,7 +187,7 @@ test('costs: BOM, production cost, selling price and list price are marked apart
 test('repeats: one mark per original estimate, saying in how many reports it appears', () => {
   assert.deepEqual(byId.get('bofa-ship-2035').appears_in, ['RPT-002', 'RPT-007', 'RPT-008']);
   assert.deepEqual(byId.get('bofa-ship-2025').appears_in, ['RPT-002']);
-  assert.equal(atlas.counts.repeated_estimates, 4);
+  assert.equal(atlas.counts.repeated_estimates, 6);
   const ship = marks('chart-shipments');
   assert.equal(ship.filter((id) => byId.get(id).origin === byId.get('bofa-ship-2035').origin).length, 1);
   assert.match(fig('chart-shipments').querySelector('a[data-f="bofa-ship-2035"]').textContent, /×3/);

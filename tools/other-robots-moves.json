@@ -9,5 +9,9 @@
     "other_robot|intrinsic.ai": { "to": "/software/", "label": "Intrinsic, listed in Software", "reason": "Duplicate of the Software entry (same address); software and AI company." },
     "other_robot|mujin-corp.com": { "to": "/software/", "label": "Mujin, now listed in Software", "reason": "Robotics software (MujinOS)." },
     "other_robot|ekarobotics.com": { "to": "/software/", "label": "Eka Robotics, now listed in Software", "reason": "Robot foundation model (VFA); no robot named." }
+  },
+  "relinked_note": "Entries that stay in Other Robots but whose source link was corrected by a reviewed workbook write: former key to current key. The address does not change.",
+  "relinked": {
+    "edubot|robokind.com": "edubot|robokind.com/press-mentions/milo-the-robot-helps-dallas-students-with-autism-learn-new-social-and-emotional-skills"
   }
 }

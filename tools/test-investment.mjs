@@ -14,10 +14,10 @@ const review = JSON.parse(read('tools/investment-review.json'));
 const byId = new Map(desk.theses.map((t) => [t.id, t]));
 const bySec = new Map(desk.securities.map((x) => [x.key, x]));
 
-test('snapshot: 98 thesis records on 68 companies, every listed company present, allowlisted fields only', () => {
+test('snapshot: 99 thesis records on 68 companies, every listed company present, allowlisted fields only', () => {
   assert.deepEqual(snapshotProblems(desk, stocks), []);
-  assert.equal(desk.theses.length, 98);
-  assert.equal(byId.size, 98);
+  assert.equal(desk.theses.length, 99);
+  assert.equal(byId.size, 99);
   assert.equal(new Set(desk.theses.map((t) => t.security)).size, 68);
   assert.equal(desk.securities.length, stocks.rows.length);
   for (const t of desk.theses) {
@@ -53,7 +53,7 @@ test('Hyundai: the SKAGEN thesis keeps its preference-share distinction', () => 
 
 test('ARK Tesla: three models with their own dates, horizons and currencies', () => {
   const ark = desk.theses.filter((t) => t.company === 'Tesla' && /^ARK/.test(t.publisher)).sort((a, b) => a.published.localeCompare(b.published));
-  assert.deepEqual(ark.map((t) => t.published), ['2023-04-21', '2024-06-12', '2026-10-19']);
+  assert.deepEqual(ark.map((t) => t.published), ['2023-04-20', '2024-06-12', '2026-10-19']);
   assert.deepEqual(ark.map((t) => t.period.slice(0, 4)), ['2027', '2029', '2031']);
   assert.match(ark[0].rationale, /USD2,000/);
   assert.match(ark[1].rationale, /\$2,600/);
@@ -86,7 +86,7 @@ test('news allowlist: one entry per listed company with a Yahoo symbol, matching
 test('pages: every listed company page has market data and its theses; the directory lists everything', () => {
   const dir = read('investment/index.html');
   assert.equal((dir.match(/<tr data-key="[A-Z]+:/g) ?? []).length, stocks.rows.length);
-  assert.equal((dir.match(/<tr data-key="thesis-/g) ?? []).length, 98);
+  assert.equal((dir.match(/<tr data-key="thesis-/g) ?? []).length, 99);
   let pages = 0;
   let cards = 0;
   for (const slug of readdirSync(new URL('companies/', root))) {
@@ -100,7 +100,7 @@ test('pages: every listed company page has market data and its theses; the direc
     assert.doesNotMatch(html, /docs\.google|THESIS_RECORDS/, slug);
   }
   assert.equal(pages, stocks.rows.length);
-  assert.equal(cards, 98);
+  assert.equal(cards, 99);
   const fanuc = read('companies/fanuc/index.html');
   assert.doesNotMatch(fanuc, /data-tv-widget="advanced-chart"/);
   assert.match(fanuc, /data-tv-widget="financials"/);
@@ -117,7 +117,7 @@ test('check: the command prints its result and fails on a tampered snapshot', as
   const { join } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
   const cmd = fileURLToPath(new URL('export-investment.mjs', import.meta.url));
-  assert.match(execFileSync('node', [cmd, '--check'], { encoding: 'utf8' }), /investment desk ok: 98 theses/);
+  assert.match(execFileSync('node', [cmd, '--check'], { encoding: 'utf8' }), /investment desk ok: 99 theses/);
   const dir = mkdtempSync(join(tmpdir(), 'desk check ?'));
   const bad = structuredClone(desk);
   bad.theses[0].source_url = ['https://docs', 'google', 'com/spreadsheets/d/x/edit'].join('.'); // assembled so the public guard does not see a URL
@@ -155,7 +155,7 @@ test('thesis order: explicit publication dates newest first, undated records apa
   const sec = tesla.slice(tesla.indexOf('<section id="theses">'));
   const dated = sec.slice(0, sec.indexOf('Publication date not stated by the source'));
   const dates = [...dated.matchAll(/<span class="dim">(\d{4}-\d{2}-\d{2}) · /g)].map((m) => m[1]);
-  assert.deepEqual(dates, ['2026-10-19', '2026-01-07', '2024-06-12', '2023-04-21']);
+  assert.deepEqual(dates, ['2026-10-19', '2026-01-07', '2024-06-12', '2023-04-20']);
   assert.match(sec, /Publication date not stated by the source <span class="dim">\(3\)/);
   assert.doesNotMatch(tesla, /1,502,601,426,120/);
   assert.doesNotMatch(read('investment/index.html'), /1,502,601,426,120|21,568,122,535|35,190,080/);

@@ -44,6 +44,7 @@ const ESTIMATORS = [
   ['barclays', 'Barclays Research', /^Barclays Research/],
   ['bcg', 'BCG (span of others’ forecasts)', /^BCG/],
   ['ms', 'Morgan Stanley', /^Morgan Stanley/],
+  ['ifr', 'International Federation of Robotics (full-size only)', /^International Federation of Robotics/],
 ];
 const estimatorOf = (f) => ESTIMATORS.find(([, , re]) => re.test(f.attribution ?? '')) ?? ['other', f.attribution ?? 'The report itself', null];
 const KIND_SHAPE = { forecast: 'circle', estimate: 'square', observed: 'triangle', scenario: 'diamond', model: 'diamond', survey: 'circle', qualitative: 'circle' };
@@ -137,7 +138,7 @@ const tableView = (m, id, caption, rows) => `<details class="rp-tv" data-table="
 
 // A year × log-value scatter. `colour(f)` gives [key, label]; marks for a range are a vertical bar; open bounds get an arrow.
 function horizonChart(m, { id, title, metrics, years, domain, usd = false, colour, unitLabel, note, wide = false }) {
-  const list = m.atlas.findings.filter((f) => metrics.includes(f.metric) && verified(f) && f.target_year && (isNum(f.value) || isNum(f.min)));
+  const list = m.atlas.findings.filter((f) => metrics.includes(f.metric) && verified(f) && f.target_year && f.target_year <= years[1] && (isNum(f.value) || isNum(f.min)));
   const groups = originGroups(list);
   const W0 = 720, H0 = 330, L = 64, R = 92, T = 18, B = 40;
   const sx = (y) => L + ((y - years[0]) / (years[1] - years[0])) * (W0 - L - R);
@@ -350,7 +351,8 @@ function themeSection(m, t, i) {
     figs.push(cards(m, ['anth-workers-300k', 'anth-workers-28m', 'fayd-openings', 'barclays-output'], { id: 'cards-workers', title: 'People and output', note: 'Counts of workers and openings, and an illustrative output model. Not counts of jobs lost.' }));
     figs.push(timeline(m, ['anth-ten-40y', 'anth-half-2050', 'anth-half-2085']));
   } else if (t.key === 'costs') {
-    figs.push(horizonChart(m, { id: 'chart-costs', title: 'Cost and price per unit, by year', metrics: ['production_cost', 'bom', 'selling_price', 'list_price'], years: [2022, 2051], domain: [1e3, 1e6], usd: true, colour: (f) => COST_KIND[f.metric], unitLabel: 'US$ per unit, as stated', wide: true, note: 'Colour is the measure, not the publisher: bill of materials, production cost, selling price and list price are different things.' }));
+    figs.push(horizonChart(m, { id: 'chart-costs', title: 'Cost and price per unit, by year', metrics: ['production_cost', 'bom', 'selling_price', 'list_price'], years: [2022, 2036], domain: [1e3, 1e6], usd: true, colour: (f) => COST_KIND[f.metric], unitLabel: 'US$ per unit, as stated', wide: true, note: 'Colour is the measure, not the publisher: bill of materials, production cost, selling price and list price are different things.' }));
+    figs.push(cards(m, ['ms5t-price-2050', 'ms5t-price-low-income-2050'], { id: 'cards-price-2050', title: 'Price per unit in 2050', note: 'Morgan Stanley’s long-range forecasts, beyond the years of the chart above.' }));
     figs.push(`<div class="rp-stacks">${stack(m, 'bofa-bom-shares-2030', { title: 'BofA Global Research: 2030 bill of materials by module' })}${stack(m, 'barclays-three-bs', { title: 'Barclays: production cost by the “three Bs”' })}${stack(m, 'nexery-price-stack', { title: 'NEXERY: what is inside a ~US$55,000 selling price' })}</div>`);
     figs.push(pointBars(m, 'fayd-cost-hour', { usd: true }) + cards(m, ['fayd-wage', 'anth-packers', 'fayd-actuation', 'bluebay-actuators'], { id: 'cards-running', title: 'Running costs and the cost of labour', note: 'A model per productive hour, a wage per paid hour and an annual comparison: different denominators, set side by side as each report does.' }));
     figs.push(cards(m, ['mckinsey-integration-safety-spend'], { id: 'cards-implementation', title: 'Safety and infrastructure in large transformations', note: 'McKinsey reports a ratio from its project experience and provides no sample, distribution or cost breakdown.' }));

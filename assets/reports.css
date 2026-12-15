@@ -2,7 +2,7 @@
    Visual language: a reading room. Thin rules, serif figures, one hue per original estimator (validated categorical
    palette on the dark surface), shapes for the kind of figure, and every mark reachable by keyboard and touch. */
 :root{
-  --e-bofa:#3987e5; --e-gs:#d95926; --e-berg:#199e70; --e-barclays:#c98500; --e-bcg:#d55181; --e-ms:#9085e9; --e-other:#bab4a8;
+  --e-bofa:#3987e5; --e-gs:#d95926; --e-berg:#199e70; --e-barclays:#c98500; --e-bcg:#d55181; --e-ms:#9085e9; --e-ifr:#3fb6c4; --e-other:#bab4a8;
   --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500;
   --rp-pend:#D9BE5C;
 }
@@ -72,7 +72,7 @@
 .rp-legend{font-size:12.5px;margin:0 0 6px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px}
 .sw.rngk{width:6px;height:14px;border-radius:3px;background:var(--bone-3)}
-.e-bofa{--e:var(--e-bofa)} .e-gs{--e:var(--e-gs)} .e-berg{--e:var(--e-berg)} .e-barclays{--e:var(--e-barclays)} .e-bcg{--e:var(--e-bcg)} .e-ms{--e:var(--e-ms)} .e-other{--e:var(--e-other)}
+.e-bofa{--e:var(--e-bofa)} .e-gs{--e:var(--e-gs)} .e-berg{--e:var(--e-berg)} .e-barclays{--e:var(--e-barclays)} .e-bcg{--e:var(--e-bcg)} .e-ms{--e:var(--e-ms)} .e-ifr{--e:var(--e-ifr)} .e-other{--e:var(--e-other)}
 .e-c1{--e:var(--c1)} .e-c2{--e:var(--c2)} .e-c3{--e:var(--c3)} .e-c4{--e:var(--c4)}
 .sw[class*="e-"]{background:var(--e)}
 .kg{vertical-align:-3px}

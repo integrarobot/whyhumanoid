@@ -1,20 +1,20 @@
 {
  "version": 1,
- "release_id": "57a3b240c25cdf7ac05a5b2839f8b279a9a7b5adfe3b4eb45899f485cdb45744",
+ "release_id": "c74df5ebc5cfd25c8d6d60c3a0eac91b2cc959cacab8706405003f8f4f68c72d",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
   "humanoids": "718f4042d72f0cd95a69ab164caa07a94f80644400e147eefbad4fd9bfe8644c",
   "deployments": "1b74abe9d58745241c29414a477419f5b91ca2ccb0a20d6f88ab1e806b81bc40",
   "hardware": "873fb02fbe2e874562b8f37fbeba96e5bea03fcbe1bb80d0d506290a5ec71ed3",
-  "integrators": "f268e43a0da0751e8ff9283385efc079f88fd5669db5d00fb96210714fbe1a2d",
+  "integrators": "95e19537aa00b2bcb6a8e7586a72c9352544bb9ad3dc3e9e9abac2bb96786a7c",
   "datasets": "f4d1ca7fb5bd085b7affa31737a3f850b06c15f5c013b8a13c27b723c26bb038",
   "benchmarks": "364237816205d957f7862efb1246848179b887f26deefa0e6abb2831c993124f",
-  "reports": "472787eaf5c4835565c7b429e318b59668fa9ba1e9c7f72c8304500faf93d38c",
+  "reports": "6cc87468186a57611b82b61e307ff35ea004f3335c923ec182fdf6188922243d",
   "software": "9c5e96f7102cfa52d397b1b7fcd3766e9f39125e74cc6698358365e1406350e9",
   "simulators": "789c3799ee72cc9ef029c0bdd2398444624d7431a0a581db1b419be691723eae",
-  "index": "b712efd4652fdb1fd37d98bbd5948937073eb5bbf9136fd3f4298f7b9069e143",
-  "otherRobots": "d5e7b5c593a66f06de870fa5b696dd1340d78886817a30b38068f33f8276cfda",
+  "index": "5341e68f2f0d7f13b904bbf66e80158594d0e7fa8a10dfd0158a2b91e94a2c22",
+  "otherRobots": "190d551730560a8112f6c80d111e79a655c8783b729da584478ffa74018d73ce",
   "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
@@ -28,7 +28,7 @@
   "benchmarks": 39,
   "investment": 277,
   "other-robots": 581,
-  "reports": 21
+  "reports": 24
  },
  "deployments": {
   "cases": 195,
