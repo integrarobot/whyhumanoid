@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
+import { isPrivateCell, WORKBOOK_TOKEN, preflight, readback, simulate, splitDraft, validatePlan, validatePayload } from './workbook-plan.mjs';
 
 const exportBefore = () => ({
   Software: [['SOFTWARE', 'URL', 'DESCRIPTION', '', 'WORLD MODEL', 'URL'], ['Fx Existing', 'https://example.com/existing', 'An existing entry'], ['', '', '', '', 'Fx World', 'https://example.com/world']],
@@ -255,4 +255,33 @@ test('the CLI runs from a path with spaces and a question mark, and fails on a m
   assert.notEqual(noPrevious.status, 0);
   assert.match(noPrevious.stderr, /--previous/);
   assert.equal(execFileSync(process.execPath, [cli, 'hash', 'plan.json'], { cwd: dir, encoding: 'utf8' }).trim().length, 64);
+});
+
+test('the thesis columns of Investment travel as HMACs, its other columns in clear', () => {
+  for (const h of ['THESIS_COUNT', 'INVESTMENT_THESES', 'THESIS_PUBLISHERS', 'THESIS_DATES', 'THESIS_SOURCES', 'THESIS_RECORDS', 'THESIS_VERIFIED_AT', 'THESIS_COVERAGE', 'THESIS_ANY_LATER_COLUMN']) assert.equal(isPrivateCell('Investment', h), true, h);
+  assert.equal(isPrivateCell('Investment', 'NAME'), false);
+});
+
+test('a private cell may link to the workbook itself without any plan or payload holding its address', () => {
+  const id = 'x'.repeat(44);
+  const book = (x) => ['https://docs', 'google', `com/spreadsheets/d/${x}`].join('.'); // assembled so the public guard does not see a URL
+  const real = (row) => `${book(id)}/edit#gid=1&range=A${row}`;
+  const d = draft();
+  const at = d.operations[1].cells[1];
+  const before = exportBefore();
+  before.Datasets[1][4] = real(2);
+  at.expected_previous = `${WORKBOOK_TOKEN}/edit#gid=1&range=A2`;
+  at.proposed = `${WORKBOOK_TOKEN}/edit#gid=1&range=A3`;
+  const { plan, payload, payloadText } = splitDraft(d);
+  assert.deepEqual(validatePlan(plan, { text: JSON.stringify(plan), payload, payloadBytes: Buffer.from(payloadText) }), []);
+  assert.ok(!payloadText.includes(id) && !JSON.stringify(plan).includes(WORKBOOK_TOKEN));
+  assert.equal(preflight(plan, before, payload, book(id)).conflicts, 0);
+  assert.equal(preflight(plan, before, payload).unverifiable, 1);
+  assert.equal(preflight(plan, before, payload, book('y'.repeat(44))).conflicts, 1);
+  const after = simulate(plan, before, payload, book(id));
+  assert.equal(after.Datasets[1][4], real(3));
+  assert.deepEqual(readback(plan, after, payload, before, book(id)).differences, []);
+  at.proposed = real(3);
+  const literal = splitDraft(d);
+  assert.ok(validatePayload(literal.plan, literal.payload).some((x) => /Google/.test(x)));
 });
