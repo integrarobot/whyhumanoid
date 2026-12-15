@@ -13,6 +13,10 @@
   ],
   "urls": [
     {
+      "etiqueta": "PR #896, en borrador",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/896"
+    },
+    {
       "etiqueta": "Rama",
       "url": "https://github.com/integrarobot/whyhumanoid/tree/claude/la-rabida-master-review-2026-12-15"
     }
@@ -23,14 +27,13 @@
   "verificaciones": [
     "El plan y su carga privada cumplen el contrato.",
     "En memoria, el caso pasa el validador de Other Robots. Como internal queda fuera: 25 casos publicados y el mismo hash de contenido.",
-    "Cabeceras, claves existentes y fila 29 libre: lectura nativa de Codex, no de Claude."
+    "Comprobación previa de Codex, en solo lectura y sobre los valores nativos acotados de la pestaña: 19 celdas por escribir, 0 ya escritas y 0 conflictos. No es una escritura ni una relectura."
   ],
   "pendientes": [
     "Bloqueo: la sesión de Claude no tiene una herramienta nativa para escribir en Google Sheets. Su conector de Drive es de solo lectura en este libro y no hay aprobado ningún servicio de pago ni conector nuevo.",
-    "Comprobación previa de Codex contra su exportación nativa acotada.",
     "Escritura, doble relectura, comparación de los casos anteriores y revisión visual.",
     "Enlace al modelo exacto UR5e, en una revisión aparte.",
     "D1 y publicación, aplazados por Javier."
   ],
-  "siguiente_accion": "Codex hace la comprobación previa en solo lectura. Javier decide qué canal nativo de escritura aprueba para Claude o quién escribe."
+  "siguiente_accion": "Javier decide qué canal nativo de escritura aprueba para Claude o quién escribe. El PR sigue en borrador hasta entonces."
 }
