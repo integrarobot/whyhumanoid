@@ -1,0 +1,61 @@
+{
+  "id": "WH-20261215-1328-enriquecimiento-deployments-components",
+  "tarea": "Publicar y verificar los seis primeros lotes del enriquecimiento del catálogo (Deployments y Components), WH-20261215-CATALOGUE-TRUST-01.",
+  "origen": "Javier, encargo del 2026-12-15",
+  "fecha": "2026-12-15T13:28:04+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "Deployments: 265 registros nuevos, 14 casos nuevos, 120 casos existentes ampliados y 168 direcciones de fuente nuevas.",
+    "57 hitos revisados más en las historias de los casos; todos son evidencia incorporada ahora, no novedades.",
+    "Components: 198 fichas enriquecidas y siete relaciones documentadas entre componentes y robots (CRR-004 a CRR-010).",
+    "API y MCP: importados también los 57 productos publicados en la web el 14 de diciembre que faltaban en la base de datos.",
+    "Worker: desplegada la clase structural_part que necesita CMP-STP-001."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR de contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/860"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49532214822"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49535815319"
+    },
+    {
+      "etiqueta": "Deployments",
+      "url": "https://whyhumanoid.com/deployments/"
+    },
+    {
+      "etiqueta": "Components",
+      "url": "https://whyhumanoid.com/components/"
+    },
+    {
+      "etiqueta": "Importación final",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49539717572"
+    }
+  ],
+  "despliegue": [
+    "PR860 fusionado en 5f4464e1de512d32bc9f533f44ccc95dad5c71a7 tras la revisión exacta de Codex del head c83a18d45f34d1d2dc0876933594a13a28c4b745.",
+    "CI 49532214822 y Pages 49535815319 correctas.",
+    "Worker de producción ca428dd0-6aa7-4852-83d8-f40c31109384, construido desde el head revisado; antes se comprobó en TEST con 3c3623d3-8762-4673-afe8-5f0414027aef.",
+    "Nueve importaciones de producción, cada una tras una prueba en seco correcta, sin bajas. Una décima prueba en seco fue rechazada por la clase que faltaba y no escribió nada."
+  ],
+  "verificaciones": [
+    "Relectura independiente del maestro: 13.744 celdas, 0 diferencias.",
+    "Web: 1.160 ficheros comparados con el commit, sin diferencias de contenido.",
+    "API: 593 registros y 213 productos con los mismos valores públicos que la web; 132 hitos y 10 relaciones.",
+    "MCP: búsquedas de ROSSMANN, Orbita 3D y CMP-STP-001 con los datos nuevos.",
+    "D1 a las 12:27 UTC: 1.102.941 lecturas y 8.563 escrituras en el día."
+  ],
+  "pendientes": [
+    "CMP-TAC-005 está publicado pero no existe en el maestro: falta conciliarlo con su fuente. Esta ficha no se evaluó en los lotes.",
+    "Lagunas abiertas por caso y producto, registradas en el ledger del encargo.",
+    "Humanoids y las demás categorías del encargo."
+  ],
+  "siguiente_accion": "Claude: retomar la investigación de Humanoids y preparar la conciliación de CMP-TAC-005 para Codex."
+}
