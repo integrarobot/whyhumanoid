@@ -64,3 +64,12 @@ test('a release with a known defect says so on the page and in Simulators, befor
     assert.ok(note.compareDocumentPosition(box.querySelector('[data-builder-download]')) & 4);
   }
 });
+
+test('an older release with a known defect stays available and says so in the list of versions', () => {
+  const d = dom(simulatorBuilderPage().body);
+  for (const r of builderReleases()) {
+    const item = d.querySelector(`#b-licence ~ ul a[href$="${r.file}"]`)?.closest('li');
+    assert.ok(item, `${r.version} is not listed`);
+    if (r.notice) assert.ok(item.textContent.includes(r.notice.short));
+  }
+});
