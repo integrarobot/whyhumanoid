@@ -34,7 +34,7 @@ function run(script, extra = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'planner-workflow-'));
   try {
     const r = spawnSync('bash', ['-eu', '-c', script], { cwd: dir, encoding: 'utf8', env: { ...process.env,
-      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', HUMANOID_IDS: '', ...extra } });
+      OPERATION: 'schema-0016', TARGET: 'test', SCOPE: 'all', DRY_RUN: 'true', PLANNER_PREVIEW: 'true', INTAKE_PREVIEW: 'false', COMPONENT_IDS: '', BENCHMARK_IDS: '', HUMANOID_IDS: '', DATASET_IDS: '', ...extra } });
     if (r.error) throw r.error;
     return { status: r.status, stdout: r.stdout, stderr: r.stderr,
       body: existsSync(join(dir, 'relations-body.json')) ? JSON.parse(readFileSync(join(dir, 'relations-body.json'))) : null };
@@ -50,7 +50,7 @@ test('isolated TEST schema requests contain only the fixed operation and the cho
 });
 test('a preview cannot target production, another schema, an import or selected workbook rows', () => {
   for (const extra of [{ TARGET: 'production' }, { OPERATION: 'import' }, { OPERATION: 'schema-0012' },
-    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }, { HUMANOID_IDS: 'hum_1duoLD2yt48taF5T' }]) {
+    { SCOPE: 'deployments' }, { COMPONENT_IDS: 'CMP-EXAMPLE-001' }, { BENCHMARK_IDS: 'bm-example' }, { HUMANOID_IDS: 'hum_1duoLD2yt48taF5T' }, { DATASET_IDS: 'ds-example' }]) {
     const r = run(prepare, extra);
     assert.notEqual(r.status, 0, JSON.stringify(extra));
     assert.equal(r.body, null, JSON.stringify(extra));
@@ -76,8 +76,22 @@ test('intake preview permits only schema 0015 on its fixed TEST hostname and nev
  const intake={OPERATION:'schema-0015',PLANNER_PREVIEW:'false',INTAKE_PREVIEW:'true'};
  for(const dry of ['true','false'])assert.deepEqual(run(prepare,{...intake,DRY_RUN:dry}).body,{operation:'schema-0015',dry_run:dry==='true'});
  assert.equal(run(route,intake).stdout,'planner-intake-561-whyhumanoid-premium-test\nplanner-agent-intake\n');
- for(const extra of [{TARGET:'production'},{OPERATION:'schema-0016'},{OPERATION:'import'},{PLANNER_PREVIEW:'true'},{SCOPE:'deployments'},{COMPONENT_IDS:'CMP-X-001'}]){
+ for(const extra of [{TARGET:'production'},{OPERATION:'schema-0016'},{OPERATION:'import'},{PLANNER_PREVIEW:'true'},{SCOPE:'deployments'},{COMPONENT_IDS:'CMP-X-001'},{DATASET_IDS:'ds-example'}]){
   const denied=run(prepare,{...intake,...extra});assert.notEqual(denied.status,0,JSON.stringify(extra));assert.equal(denied.body,null);
  }
  for(const extra of [{TARGET:'production'},{OPERATION:'schema-0016'},{OPERATION:'import'},{PLANNER_PREVIEW:'true'}])assert.notEqual(run(route,{...intake,...extra}).status,0);
+});
+
+test('no schema operation accepts dataset_ids, previewed or not, and an unset selector counts as empty', () => {
+  const previews = [{ OPERATION: 'schema-0016' }, { OPERATION: 'schema-0015', PLANNER_PREVIEW: 'false', INTAKE_PREVIEW: 'true' },
+    { OPERATION: 'schema-0016', PLANNER_PREVIEW: 'false' }, { OPERATION: 'schema-0018', TARGET: 'production', PLANNER_PREVIEW: 'false' }];
+  for (const env of previews) {
+    const denied = run(prepare, { ...env, DATASET_IDS: 'ds-example' });
+    assert.equal(denied.status, 1, JSON.stringify(env));
+    assert.match(denied.stdout, /takes only dry_run .*dataset_ids\); nothing was run/, 'refused by the guard, not by a shell error');
+    assert.equal(denied.body, null);
+    const unset = run(prepare, { ...env, DATASET_IDS: undefined });
+    assert.equal(unset.status, 0, unset.stderr);
+    assert.deepEqual(unset.body, { operation: env.OPERATION, dry_run: true });
+  }
 });

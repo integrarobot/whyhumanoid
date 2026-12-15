@@ -102,7 +102,7 @@ jobs:
           case "${OPERATION:-import}" in
             import) ;;
             schema-0007|schema-0010|schema-0011|schema-0012|schema-0015|schema-0016|schema-0017|schema-0018)
-              if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ] || [ -n "$HUMANOID_IDS" ] || [ -n "$DATASET_IDS" ]; then
+              if [ "$SCOPE" != all ] || [ -n "$COMPONENT_IDS" ] || [ -n "$BENCHMARK_IDS" ] || [ -n "$HUMANOID_IDS" ] || [ -n "${DATASET_IDS:-}" ]; then
                 echo "$OPERATION takes only dry_run (scope all, no component_ids, benchmark_ids, humanoid_ids or dataset_ids); nothing was run"; exit 1
               fi
               case "$DRY_RUN" in true|false) ;; *) echo "dry_run must be true or false; nothing was run"; exit 1 ;; esac
@@ -184,13 +184,13 @@ jobs:
           # Dataset ids: required by datasets-ids and refused by every other scope, so a missing or malformed selector
           # never becomes an import of the whole Datasets tab (server/src/import/scoped.js, validDatasetIds).
           if [ "$SCOPE" = datasets-ids ]; then
-            dids=$(printf '%s' "$DATASET_IDS" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
+            dids=$(printf '%s' "${DATASET_IDS:-}" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
             echo "$dids" | jq -e 'length > 0 and length <= 50 and all(test("^ds-[a-z0-9]+(-[a-z0-9]+)*$")) and (unique | length) == length' > /dev/null \
               || { echo "dataset_ids must be 1 to 50 distinct dataset ids (ds-example), comma-separated; nothing was imported"; exit 1; }
             jq -c --argjson ids "$dids" '. + {dataset_ids: $ids}' relations-body.json > body.tmp && mv body.tmp relations-body.json
             jq -e '.datasets == ["datasets", "dataset-metrics"] and (.dataset_ids | type == "array" and length > 0) and (has("component_ids") | not) and (has("benchmark_ids") | not) and (has("humanoid_ids") | not)' relations-body.json > /dev/null \
               || { echo "datasets-ids request body is not an id-selected Datasets import; nothing was imported"; exit 1; }
-          elif [ -n "$DATASET_IDS" ]; then
+          elif [ -n "${DATASET_IDS:-}" ]; then
             echo "dataset_ids are only for datasets-ids; nothing was imported"; exit 1
           fi
           # The request body must say what was asked: a scoped body for a scoped scope, and never a dry run without one.
