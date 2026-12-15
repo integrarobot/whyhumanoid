@@ -80,8 +80,10 @@ function play(){
   $('pause').disabled=false;$('replay').disabled=true;
   const from=at;start=performance.now();
   function tick(now){
-    at=Math.min(horizon,from+Math.floor((now-start)*playbackSpeed/95));
-    draw(frames[at],at<horizon?((now-start)*playbackSpeed/95)%1:0);
+    // The first frame can be stamped before the click, so elapsed time never goes below zero.
+    const elapsed=Math.max(0,now-start)*playbackSpeed/95;
+    at=Math.min(horizon,from+Math.floor(elapsed));
+    draw(frames[at],at<horizon?elapsed%1:0);
     if(at<horizon)raf=requestAnimationFrame(tick);else stop();
   }
   raf=requestAnimationFrame(tick);
