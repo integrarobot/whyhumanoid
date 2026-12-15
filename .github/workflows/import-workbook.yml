@@ -39,7 +39,7 @@ on:
         type: string
         default: ''
       humanoid_ids:
-        description: 'humanoids-ids only, required: Humanoids catalogue ids already served, to replace in place from the workbook, comma-separated (hum_xxxxxxxxxxxxxxxx)'
+        description: 'humanoids-ids only, required: Humanoids catalogue ids already served, to replace in place from the workbook, comma-separated (hum_xxxxxxxxxxxxxxxx, or pending_humanoids_rN for a served row without an identity of its own)'
         type: string
         default: ''
       dataset_ids:
@@ -173,8 +173,8 @@ jobs:
           # never becomes an import of the whole Humanoids tab (server/src/import/scoped.js, validHumanoidIds).
           if [ "$SCOPE" = humanoids-ids ]; then
             hids=$(printf '%s' "$HUMANOID_IDS" | tr -d ' ' | jq -R -c 'split(",") | map(select(length > 0))')
-            echo "$hids" | jq -e 'length > 0 and length <= 20 and all(test("^hum_[A-Za-z0-9_-]{16}$")) and (unique | length) == length' > /dev/null \
-              || { echo "humanoid_ids must be 1 to 20 distinct Humanoids ids (hum_ and 16 characters), comma-separated; nothing was imported"; exit 1; }
+            echo "$hids" | jq -e 'length > 0 and length <= 20 and all(test("^(hum_[A-Za-z0-9_-]{16}|pending_humanoids_r[1-9][0-9]{0,4})$")) and (unique | length) == length' > /dev/null \
+              || { echo "humanoid_ids must be 1 to 20 distinct Humanoids ids (hum_ and 16 characters, or the pending_humanoids_rN of a served unresolved row), comma-separated; nothing was imported"; exit 1; }
             jq -c --argjson ids "$hids" '. + {humanoid_ids: $ids}' relations-body.json > body.tmp && mv body.tmp relations-body.json
             jq -e '.datasets == ["humanoids"] and (.humanoid_ids | type == "array" and length > 0) and (has("component_ids") | not) and (has("benchmark_ids") | not)' relations-body.json > /dev/null \
               || { echo "humanoids-ids request body is not an id-selected Humanoids import; nothing was imported"; exit 1; }

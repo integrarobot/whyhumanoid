@@ -117,7 +117,6 @@ test('humanoid_ids: unknown, wrong-category, unserved, missing or ambiguous ids 
   const { db, idOf } = await seeded();
   const target = idOf(5);
   const [otherNs] = await table(db, "SELECT id FROM identity_registry WHERE namespace <> 'humanoids' AND id LIKE '%' LIMIT 1");
-  const [pending] = await table(db, "SELECT row_id FROM premium_rows WHERE dataset = 'humanoids' AND row_id LIKE 'pending%' LIMIT 1");
   const before = await everything(db);
   const cases = [
     [noisy(), ['hum_AAAAAAAAAAAAAAAA'], /hum_AAAAAAAAAAAAAAAA is not a registered Humanoids id/],
@@ -136,7 +135,7 @@ test('humanoid_ids: unknown, wrong-category, unserved, missing or ambiguous ids 
   assert.match(unserved.error, /is not served in Humanoids; an id-selected import never adds a row/);
   await db.prepare("DELETE FROM import_runs WHERE status = 'failed'").run();
   // Malformed or wrong-category ids are refused before any read.
-  for (const humanoidIds of [[], [''], ['hum_short'], [target, target], [otherNs?.id ?? 'int_fx1'], [pending?.row_id ?? 'pending_humanoids_r5'], ['CMP-RED-003'], 'hum_AAAAAAAAAAAAAAAA', [1], Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`)]) {
+  for (const humanoidIds of [[], [''], ['hum_short'], [target, target], [otherNs?.id ?? 'int_fx1'], ['pending_humanoids_r0'], ['pending_humanoids_r5x'], ['pending_software_r5'], ['CMP-RED-003'], 'hum_AAAAAAAAAAAAAAAA', [1], Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`)]) {
     assert.equal(validScopedDatasets(['humanoids'], null, null, humanoidIds), false, JSON.stringify(humanoidIds));
     assert.equal((await runScopedImport(db, noisy(), T0 + 60, { datasets: ['humanoids'], humanoidIds })).error, 'invalid_scope');
   }
@@ -216,7 +215,9 @@ test('humanoid_ids: the workflow requires ids for humanoids-ids, refuses them el
     assert.deepEqual([ok.body.datasets, ok.body.dry_run, ok.body.humanoid_ids], [['humanoids'], dry === 'true', ['hum_1duoLD2yt48taF5T']]);
     assert.ok(!('component_ids' in ok.body) && !('benchmark_ids' in ok.body));
   }
-  for (const HUMANOID_IDS of ['', ' , ', 'hum_1duoLD2yt48taF5T,hum_1duoLD2yt48taF5T', 'hum_short', 'sw_1duoLD2yt48taF5T', 'hum_1duoLD2yt48taF5T;rm -rf /', Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`).join(',')]) {
+  const pendingOk = run({ SCOPE: 'humanoids-ids', DRY_RUN: 'true', HUMANOID_IDS: 'pending_humanoids_r58,hum_1duoLD2yt48taF5T' });
+  assert.deepEqual(pendingOk.body?.humanoid_ids, ['pending_humanoids_r58', 'hum_1duoLD2yt48taF5T'], pendingOk.stdout);
+  for (const HUMANOID_IDS of ['', ' , ', 'pending_humanoids_r0', 'pending_software_r58', 'hum_1duoLD2yt48taF5T,hum_1duoLD2yt48taF5T', 'hum_short', 'sw_1duoLD2yt48taF5T', 'hum_1duoLD2yt48taF5T;rm -rf /', Array.from({ length: 21 }, (_, i) => `hum_${String(i).padStart(16, 'A')}`).join(',')]) {
     const r = run({ SCOPE: 'humanoids-ids', DRY_RUN: 'true', HUMANOID_IDS });
     assert.equal(r.status, 1, `"${HUMANOID_IDS}" must stop`);
     assert.equal(r.body?.humanoid_ids, undefined);
@@ -275,4 +276,102 @@ echo '{"ok":true,"dry_run":true}' > "$out"; printf 200
   const other = run('old', { datasets: ['stocks', 'humanoids'], dry_run: true });
   assert.equal(other.status, 0, other.stdout);
   assert.equal(other.calls.length, 1, 'other scopes send one request, without a probe');
+});
+
+// A served row without an identity of its own (15 Dec 2026): robots 3 and 4 share one page and robot 6 has none.
+const SHARED = { 3: { Web: 'https://example.com/shared' }, 4: { Web: 'https://example.com/shared' }, 6: { Web: '' } };
+async function unresolvedSeed() {
+  const db = createTestDb();
+  assert.equal((await runImport(db, workbook(SHARED), T0)).ok, true);
+  const served = await humRows(db);
+  const idOf = (n) => served.find((r) => JSON.parse(r.data).Robot === `Example Robot ${n}`).row_id;
+  return { db, idOf };
+}
+const withShared = (edits = {}) => workbook(Object.fromEntries([...new Set([...Object.keys(SHARED), ...Object.keys(edits)])].map((n) => [n, edits[n] === null ? null : n === 'new' ? edits.new : { ...SHARED[n], ...edits[n] }])));
+
+test('humanoid_ids: a served unresolved row is refreshed in place, stays unresolved and writes no identity', async () => {
+  const { db, idOf } = await unresolvedSeed();
+  const ids = [idOf(3), idOf(6)];
+  for (const id of ids) assert.match(id, /^pending_humanoids_r\d+$/);
+  const before = await everything(db);
+  const values = withShared({ 3: { [FIELD]: '173 (reviewed)' }, 4: { [FIELD]: 'unselected change' }, 6: { [FIELD]: '160 (reviewed)' } });
+  const dry = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: ids, dryRun: true });
+  assert.equal(dry.ok, true, dry.error);
+  assert.deepEqual(await everything(db), before, 'a dry run writes nothing');
+  const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: ids });
+  assert.equal(r.ok, true, r.error);
+  assert.deepEqual(r.changes.humanoids, { added: 0, changed: 2, removed: 0, unchanged: before.rows.length - 2 });
+  assert.deepEqual(r.identities, { inserted: 0, updated: 0 });
+  const after = await everything(db);
+  assert.deepEqual(after.registry, before.registry);
+  assert.deepEqual(after.outside, before.outside);
+  assert.deepEqual(after.rows.map((x) => [x.row_id, x.position]), before.rows.map((x) => [x.row_id, x.position]));
+  for (const [i, b] of before.rows.entries()) {
+    if (!ids.includes(b.row_id)) { assert.deepEqual(content(after.rows[i]), content(b)); continue; }
+    const d = JSON.parse(after.rows[i].data);
+    assert.match(d[FIELD], /reviewed/);
+    assert.equal(d.identity_status, 'unresolved');
+  }
+});
+
+test('humanoid_ids: an unresolved row is refused when it moved, was renamed, repeats, is not served or has the page of another id', async () => {
+  const { db, idOf } = await unresolvedSeed();
+  const id = idOf(3);
+  const before = await everything(db);
+  const cases = [
+    [withShared({ new: true }), id, /no longer holds .*never matched by position alone/],
+    [withShared({ 3: { Robot: 'Renamed Robot' } }), id, /no longer holds/],
+    [withShared({ 9: { Lab: 'Example Labs 3', Robot: 'Example Robot 3' } }), id, /repeats; identity unresolved/],
+    [withShared({ 3: { Web: 'https://example.com/robots/5' }, 5: { Web: 'https://example.com/robots/moved' } }), id, /already identifies another Humanoids id/],
+    [withShared(), 'pending_humanoids_r999', /not served in Humanoids; an id-selected import never adds a row/],
+  ];
+  for (const [values, hid, message] of cases) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: [hid] });
+    assert.equal(r.ok, false, String(message));
+    assert.match(r.error, message);
+  }
+  const after = await everything(db);
+  assert.deepEqual([after.rows, after.docs, after.registry, after.outside], [before.rows, before.docs, before.registry, before.outside]);
+  // A new page of its own does not allocate an identity here: the row is refreshed under the id it is served with.
+  const own = await runScopedImport(db, withShared({ 3: { Web: 'https://example.com/robots/own-page' } }), T0 + 60, { datasets: ['humanoids'], humanoidIds: [id] });
+  assert.equal(own.ok, true, own.error);
+  assert.deepEqual(own.identities, { inserted: 0, updated: 0 });
+  assert.deepEqual(await registry(db), before.registry);
+  assert.equal(JSON.parse((await humRows(db)).find((r) => r.row_id === id).data).identity_status, 'unresolved');
+});
+
+test('humanoid_ids: a robot whose page changed keeps its id and the registry key follows the page; any doubt is refused', async () => {
+  const { db, idOf } = await seeded();
+  const id = idOf(5);
+  const before = await everything(db);
+  const moved = { 5: { Web: 'https://example.com/robots/five-new-page', [FIELD]: '173 (reviewed)' } };
+  const refused = [
+    [workbook({ 5: { Web: '' } }), /missing, shared or already identifies another id/],
+    [workbook({ 5: { Web: 'https://example.com/robots/6' } }), /missing, shared or already identifies another id/],
+    [workbook({ 5: { Web: 'https://example.com/robots/6' }, 6: null }), /missing, shared or already identifies another id/],
+    [workbook({ ...moved, 9: { Lab: 'Example Labs 5', Robot: 'Example Robot 5' } }), /repeats; identity unresolved/],
+    [workbook({ 5: { Web: 'https://example.com/robots/five-new-page', Robot: 'Renamed Robot' } }), /not in the workbook's Humanoids tab/],
+  ];
+  for (const [values, message] of refused) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: [id] });
+    assert.equal(r.ok, false, String(message));
+    assert.match(r.error, message);
+  }
+  assert.deepEqual((await everything(db)).rows, before.rows);
+  assert.deepEqual(await registry(db), before.registry);
+  const r = await runScopedImport(db, workbook(moved), T0 + 60, { datasets: ['humanoids'], humanoidIds: [id] });
+  assert.equal(r.ok, true, r.error);
+  assert.deepEqual(r.changes.humanoids, { added: 0, changed: 1, removed: 0, unchanged: before.rows.length - 1 });
+  assert.deepEqual(r.identities, { inserted: 0, updated: 1 });
+  assert.equal(r.humanoid_rows[0].page_changed, true);
+  const reg = await registry(db);
+  assert.equal(reg.length, before.registry.length);
+  assert.equal(reg.find((x) => x.id === id).natural_key, 'web|example.com/robots/five-new-page');
+  assert.equal(reg.find((x) => x.id === id).first_seen, before.registry.find((x) => x.id === id).first_seen);
+  assert.deepEqual(reg.filter((x) => x.id !== id), before.registry.filter((x) => x.id !== id));
+  assert.deepEqual((await humRows(db)).map((x) => [x.row_id, x.position]), before.rows.map((x) => [x.row_id, x.position]));
+  // A later full import recognises the robot by its new page and gives it the same id.
+  const full = await runImport(db, workbook(moved), T0 + 120);
+  assert.equal(full.ok, true, full.error);
+  assert.equal((await humRows(db)).find((x) => JSON.parse(x.data).Robot === 'Example Robot 5').row_id, id);
 });
