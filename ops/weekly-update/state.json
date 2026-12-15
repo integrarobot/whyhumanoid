@@ -266,6 +266,105 @@
       "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
       "outcome": "pending_verification",
       "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "item": "ENCOS EC-A10020-P2-24 (CMP-ACT-075): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N·m peak torque where the compilation gives 330 N·m."
+    },
+    {
+      "item": "ENCOS EC-A13720-P1-11.4 (CMP-ACT-076): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N·m peak torque where the compilation gives 400 N·m."
+    },
+    {
+      "item": "LKMTech MG4010E-i10B-V3 (CMP-ACT-112): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG4010E-i36B-V3 (CMP-ACT-115): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG6012E-i8B-V3 (CMP-ACT-117): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG8016E-i6B-V3 (CMP-ACT-119): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG5010E-i36-V3 (CMP-ACT-120): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG8016E-i24B-V3 (CMP-ACT-126): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG10015E-i36-V3 (CMP-ACT-127): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LUMOS LUM-P-60-05 (CMP-ACT-128): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LUMOS motor page lists LUMOS-P-60-30 and LUMOS-P-104-24 only."
+    },
+    {
+      "item": "Xiaomi CyberGear Micromotor (CMP-ACT-195): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The Xiaomi site refuses automated reading (HTTP 403). The unofficial translation stays as the recorded source."
     }
   ],
   "runs": [
@@ -4575,14 +4674,14 @@
       "editions": [
         "source:undated:actuators-discovery-compilation"
       ],
-      "status": "awaiting_preparation",
+      "status": "published",
       "public_plan_sha256": "07da053f0554efd40aaf04bafe18e7a2ce8e8aff935ae9957e681dd7f091d679",
       "operations": 361,
       "cells": 9456,
       "private_cells": 0,
       "scope": "178 new actuator passports (CMP-ACT-019 to CMP-ACT-196), three enriched passports (CMP-ACT-001 to 003) and 180 Component Classification rows. No robot relation.",
       "preparation": {
-        "status": "requested",
+        "status": "done",
         "sheet": "Components",
         "list": "A:AS",
         "block": "products",
@@ -4598,8 +4697,216 @@
           "ComponentClassification": "A1:H6 to A1:H186"
         }
       },
-      "next": "Wait for the enrichment D1 import to finish. Then Codex: prepare the slots, run preflight on a fresh export, write, read back and leave the receipt. Then Claude runs the independent readback and publishes with one bounded import.",
-      "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215"
+      "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215",
+      "write_receipt": {
+        "plan_id": "WP-20261215-actuators-components",
+        "public_plan_sha256": "07da053f0554efd40aaf04bafe18e7a2ce8e8aff935ae9957e681dd7f091d679",
+        "private_payload_sha256": null,
+        "cells_checked": 9456,
+        "differences": 0,
+        "source": "Native Google Sheets connector, written by Codex in two phases",
+        "phases": [
+          {
+            "phase": "A",
+            "operations": 181,
+            "cells_written": 8016,
+            "differences": 0,
+            "unexpected_changes": 0,
+            "verified_at": "2026-12-15T14:59:16.277043+00:00"
+          },
+          {
+            "phase": "B",
+            "operations": 180,
+            "cells_written": 1440,
+            "differences": 0,
+            "unexpected_changes": 0,
+            "verified_at": "2026-12-15T15:09:50.614303+00:00"
+          }
+        ]
+      },
+      "independent_readback": {
+        "method": "Fresh xlsx download of the master after both phases, converted with tools/workbook-xlsx-to-json.py and compared cell by cell with the frozen plan",
+        "cells_checked": 9456,
+        "differences": 0,
+        "neighbour_cells_checked": 129,
+        "unexpected_changes": 0,
+        "live_market_changes": {
+          "Humanoids": 1,
+          "Investment": 584
+        }
+      },
+      "publication": {
+        "filters_pr": 858,
+        "filters_merge_commit": "05c6f081e91f3a89e3dc3dc2740caf87c001cb1c",
+        "content_pr": 885,
+        "content_head": "fa130540084881da58ade5205b501fd550693fc3",
+        "merge_commit": "01abf829cba0aa03ccb42e539d1ab2564c53f4de",
+        "pr_ci_run": 49576385672,
+        "pages_run": 49582289169,
+        "static_files_compared": 218,
+        "static_content_differences": 0,
+        "comparison_note": "Every byte, after removing only the four agent meta tags and, in app/index.html, the email obfuscation that Cloudflare adds.",
+        "imports": [
+          {
+            "step": "products-1",
+            "workflow_run": 49570349402,
+            "run_id": "imp_TTodDIN9JpwN5Sv_",
+            "snapshot": "2026-12-15T15:02:04.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 47,
+                "changed": 3,
+                "removed": 0,
+                "unchanged": 210
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 827
+          },
+          {
+            "step": "products-2",
+            "workflow_run": 49570703717,
+            "run_id": "imp_36oZb0Rp_XIegJds",
+            "snapshot": "2026-12-15T15:03:40.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 50,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 260
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 877
+          },
+          {
+            "step": "products-3",
+            "workflow_run": 49571049787,
+            "run_id": "imp_VXPllqhvvEY_2FlM",
+            "snapshot": "2026-12-15T15:05:13.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 50,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 310
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 927
+          },
+          {
+            "step": "products-4",
+            "workflow_run": 49571460465,
+            "run_id": "imp_5cW4o5z-OA3ZtYWF",
+            "snapshot": "2026-12-15T15:07:05.000Z",
+            "scope": [
+              "hardware",
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "hardware": {
+                "added": 31,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 360
+              },
+              "component-classification": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 749
+          },
+          {
+            "step": "links",
+            "workflow_run": 49572522131,
+            "run_id": "imp_rns8Mi7IOUMO1FAQ",
+            "snapshot": "2026-12-15T15:11:50.000Z",
+            "scope": [
+              "component-classification",
+              "component-robot-relations"
+            ],
+            "changes": {
+              "component-classification": {
+                "added": 180,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 5
+              },
+              "component-robot-relations": {
+                "added": 0,
+                "changed": 0,
+                "removed": 0,
+                "unchanged": 10
+              }
+            },
+            "estimated_rows_written": 737
+          }
+        ],
+        "api": {
+          "hardware_rows": 391,
+          "component_classification": 185,
+          "component_robot_relations": 10
+        }
+      }
     },
     {
       "plan_id": "WP-20261215-humanoids-trust-01",
@@ -7473,6 +7780,21 @@
         "cells": 5,
         "sha256": "1711f68877b81d22a2faafa328b430809b18122f80428f45eb80848efc971d81"
       }
+    },
+    {
+      "plan_id": "WP-20261215-actuators-second-pass-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "editions": [
+        "source:undated:actuators-maker-sources-second-pass"
+      ],
+      "status": "awaiting_write",
+      "operations": 16,
+      "cells": 144,
+      "private_cells": 0,
+      "public_plan_sha256": "a0a4866846732685c937d1041c4a95d1feaf792e6462bda485c1f7069052bf08",
+      "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215",
+      "scope": "Nine existing actuator passports gain maker figures (9 Components updates) and 7 Component Classification updates. No new record, no row insertion, no robot relation. Eleven models stay pending in the plan.",
+      "content": "Published with the aggregate catalogue content after the write receipt and the readback."
     }
   ]
 }
