@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/wandercraft-calvin-40-97/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Work without barriers depends on a safety system the maker calls certifiable, not certified: ask for the certificate and scope. The failure rate below 1 in 1,000 is a target. Ask for H1 2027 delivery terms in writing.
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Payload or carry (kg)**: 40 (maker via Decrypt, 2025); later press gives a 40-50 design range
+- **Runtime (hours)**: 7-8 continuous at customer sites (company claim, 2026-12; single charge or battery changes not stated)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-06-06 (Calvin-40 public introduction)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Bipedal, headless industrial humanoid with two arms and two legs
+- **Degrees of freedom and grippers**: Padded arm-like grippers with flat circular panels instead of hands (2025); modular end effectors: grippers, suction tools or hands (2026 press). DoF not stated.
+- **Sensors and compute**: RGB-D camera, inertial units across the limbs and force sensors under the feet (Interesting Engineering, 2026-12); compute not stated
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Company says its two-hour, 2,000 kg tote demonstration in December 2026 was fully autonomous without teleoperation. This is a demonstration, and several performance details were not disclosed.
 
 ## Market
 
+- **Price and availability**: Demo request only: first series delivery expected in H1 2027 (maker, checked 2026-12-15). In June 2025 the company declined to give a price (Decrypt).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,6 +59,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: YouTube | https://en.wandercraft.eu/
 - 2026-11-19 | Corrected: X https://x.com/exowandercraft → https://x.com/WandercraftHQ | https://www.wandercraft.eu/
 - 2026-12-03 | Introduction-date review | 2025-06-06 | Wandercraft and Renault | Calvin-40 public introduction | https://www.wandercraft.eu/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft | Scope: Issuer announcement introduces Calvin 40; not a company founding date.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), DoF / grippers, Sensors / compute, Platform / mobility, Autonomy / supervision, Buyer checks | https://www.wandercraft.eu/calvin ; https://decrypt.co/324103/french-exoskeleton-company-wandercraft-pivots-humanoid-robots ; https://interestingengineering.com/ai-robotics/wandercraft-calvin-humanoid-robot-video
 - <https://en.wandercraft.eu/calvin>
 - <https://www.wandercraft.eu/fr/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft>
 - <https://rss.globenewswire.com/news-release/2025/06/11/3097632/0/en/Wandercraft-announces-Series-D-Round-bringing-75M-in-total-funding-secured-for-global-acceleration-of-AI-powered-robotics.html>
@@ -59,6 +68,9 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - <https://x.com/WandercraftHQ>
 - <https://www.wandercraft.eu/>
 - <https://www.wandercraft.eu/articles/renault-group-finalises-a-strategic-partnership-with-wandercraft>
+- <https://www.wandercraft.eu/calvin>
+- <https://decrypt.co/324103/french-exoskeleton-company-wandercraft-pivots-humanoid-robots>
+- <https://interestingengineering.com/ai-robotics/wandercraft-calvin-humanoid-robot-video>
 
 ## Per-attribute verification
 

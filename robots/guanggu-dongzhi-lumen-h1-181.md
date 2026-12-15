@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/guanggu-dongzhi-lumen-h1-181/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -13,18 +13,18 @@ Lumen S1 not reviewed
 - **Height (cm)**: 169
 - **Weight (kg)**: ~69 (net)
 - **Payload or carry (kg)**: 2 max grasp (whole robot)
-- **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Runtime (hours)**: 2 (maker)
+- **Walking speed (km/h)**: 2.9 maximum in autonomous navigation (maker)
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025 (Lumen H1 first public launch at the third China International Supply Chain Expo)
 - **Platform and mobility**: Bipedal; Humanoid with legs (6 DoF per leg) for reception, guidance, retail; max slope 5°, 20 mm obstacles
 - **Degrees of freedom and grippers**: 40 active: arms 7×2, legs 6×2, head 2, dexterous hands 6×2
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Swappable battery; capacity/runtime values not cleanly captured
-- **Software**: Not verified
+- **Sensors and compute**: LiDAR and RGBD camera on the base (maker); compute not stated
+- **Battery and charging**: 700 Wh; quick swap and charging supported (maker)
+- **Software**: Speech large model; control from remote, phone or computer (maker)
 - **Voice**: Multimodal interaction (company)
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Autonomous navigation with three speed levels; remote control also supported (maker)
 
 ## Market
 
@@ -52,6 +52,7 @@ Lumen S1 not reviewed
 - 2026-11-19 | Added: Careers | https://www.hecbot.cn/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.hecbot.cn/product.html?type=22
 - 2026-12-03 | Pending-introduction follow-up | 2025 | Hubei Daily; direct retrospective statement by the manufacturer deputy general manager | Lumen H1 first public launch at the third China International Supply Chain Expo | https://news.hubeidaily.net/pc/c\_5545463.html | Scope: 23 May 2026 report explicitly identifies the third expo as 2025 and quotes the maker that it launched its first Lumen H1 there. Keep year precision and do not substitute the 2026 Lumen S1 launch.
+- 2026-12-15 | Updated: Power (hours), Battery / charging, Walk (km/h), Sensors / compute, Software, Autonomy / supervision | https://www.hecbot.cn/product.html?type=22
 - <https://www.hecbot.cn/product.html?type=22>
 - <https://www.hecbot.cn/>
 - <https://news.hubeidaily.net/pc/c_5545463.html>

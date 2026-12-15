@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zj-humanoid-naviai-wa2-210/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Locomotion type not confirmed in text capture; Navigator 2 not verified
+Wheeled locomotion confirmed. Slope rating differs between maker texts (12° and 20°): ask for the tested value. Navigator 2 not verified
 
 ## Specifications
 
@@ -17,14 +17,14 @@ Locomotion type not confirmed in text capture; Navigator 2 not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026 (New NAVIAI WA2 announced in the manufacturer hardware-system launch)
-- **Platform and mobility**: Humanoid with 8-DoF humanlike arms; 20° slope
+- **Platform and mobility**: Wheeled-arm humanoid with 8-DoF humanlike arms; slope 12° (maker article, March 2026) or 20° (maker site)
 - **Degrees of freedom and grippers**: 8 per arm
 - **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Battery and charging**: 6 h runtime; charging about 2 h (maker)
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Natural-language interaction and teleoperation (maker); autonomy level not quantified
 
 ## Market
 
@@ -54,6 +54,7 @@ Locomotion type not confirmed in text capture; Navigator 2 not verified
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zj-humanoid.com/zujian/10
 - 2026-12-03 | Pending-introduction follow-up | 2026 | Zhejiang Humanoid Robot Innovation Center, brand release via ZOL | New NAVIAI WA2 announced in the manufacturer hardware-system launch | https://news.zol.com.cn/1157/11571813.html | Scope: The dated 31 March 2026 manufacturer release explicitly calls WA2 new, distinct from WA1. Retain year precision
+- 2026-12-15 | Updated: Battery / charging, Platform / mobility, Autonomy / supervision, Buyer checks | https://www.zj-humanoid.com/zujian/10; https://news.zol.com.cn/1157/11571813.html
 - <https://www.zj-humanoid.com/zujian/10>
 - <https://www.zj-humanoid.com/>
 - <https://news.zol.com.cn/1157/11571813.html>

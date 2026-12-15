@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tangible-eggie-85/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The public evidence is a kitchen video. The recorded 150 cm and 45 kg have no maker sheet. Ask for autonomy level in that video, payload, runtime and any pilot terms.
 
 ## Specifications
 
@@ -13,13 +17,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-11 (Eggie public introduction by Tangible)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Wheeled base, not bipedal
+- **Degrees of freedom and grippers**: Five-finger anthropomorphic hands (press, from the maker video); DoF not published
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Yes
 
 ## Market
 
+- **Price and availability**: Shown in a video in November 2025; no price, order route or delivery date found on the maker site (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -43,8 +49,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Eggie | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tangiblerobots.ai/
 - 2026-12-03 | Pending-introduction follow-up | 2025-11 | Tangible | Eggie public introduction by Tangible | https://www.linkedin.com/posts/tangiblerobots\_hello-eggie-the-world-was-built-around-activity-7396595297604497408-Ccg2 | Scope: Official introduction post datePublished 2025-11-18T17:09:01.019Z was read from its original LinkedIn JSON-LD. Archived maker X introduction is dated 17 November; retain month precision rather than assume the LinkedIn day was the first unveiling.
+- 2026-12-15 | Updated: Platform / mobility, DoF / grippers, Price / availability, Buyer checks | https://www.humanoidsdaily.com/news/meet-eggie-tangible-robotics-joins-the-wheeled-humanoid-race-betting-on-dexterous-hands
 - <https://tangiblerobots.ai/>
 - <https://www.linkedin.com/posts/tangiblerobots_hello-eggie-the-world-was-built-around-activity-7396595297604497408-Ccg2>
+- <https://www.humanoidsdaily.com/news/meet-eggie-tangible-robotics-joins-the-wheeled-humanoid-race-betting-on-dexterous-hands>
 
 ## Per-attribute verification
 

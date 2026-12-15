@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/glroad-laborer-m1-180/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -12,7 +12,7 @@ Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, &gt;
 
 - **Height (cm)**: Not verified
 - **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Payload or carry (kg)**: 50 class (maker; arm configuration and conditions not stated)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
@@ -52,6 +52,7 @@ Homepage also lists an unnamed labour humanoid at 180 cm, 100 kg, 31+2 DoF, &gt;
 - 2026-11-19 | Added: Careers | https://www.glroad.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx
 - 2026-12-03 | Remaining-34 introduction-date review | 2025 | Glroad | Laborer M1 publicly presented at China International Supply Chain Expo | https://www.glroad.com/CompanyNews/info.aspx?itemid=409 | Scope: Manufacturer report dated 17 July 2025 explicitly names Laborer M1 and M3 at the 16 July 2025 public exhibition. Preserve year only: this documents a model-specific public presentation, not an independently proven earliest global launch day
+- 2026-12-15 | Updated: Payload/carry (kg) | https://www.glroad.com/HumanoidRobots/index.aspx
 - <https://www.glroad.com/>
 - <https://www.glroad.com/HumanoidRobots/index.aspx>
 - <https://www.glroad.com/CompanyNews/info.aspx?itemid=409>

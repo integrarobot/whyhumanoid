@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/genisom-ne01-177/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Only the product-menu entry was verified; company is mainly a quadruped maker. Specs not verified
+Three versions are listed (ZSL-1 Air, Pro, Max): confirm which is quoted. Maker notes that figures are laboratory data and arm payload varies with posture. Company is mainly a quadruped maker
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: ~133 (article on Xinhuanet, 2026-11-06)
+- **Weight (kg)**: ~37 (article on Xinhuanet, 2026-11-06)
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Walking speed (km/h)**: 9.0 peak on flat sections of the Mount Tai race (Xinhuanet; gait not stated)
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-07 (NE01 first public presentation at WAIC 2026)
 - **Platform and mobility**: Humanoid (form details not captured)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Battery and charging**: 540 Wh (maker); charging not stated
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
@@ -54,8 +54,11 @@ Only the product-menu entry was verified; company is mainly a quadruped maker. S
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.genisomai.com/
 - 2026-12-03 | Pending-introduction follow-up | 2026-07 | Xinhua / manufacturer product-launch report | NE01 first public presentation at WAIC 2026 | https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446 | Scope: Dated 20 July report explicitly describes the brand-new NE01 first appearance during WAIC on 17–20 July. Not the earlier Pofengzhe RX or an unspecified later Pro/Ultra version.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Walk (km/h), Battery / charging, Buyer checks | https://www.news.cn/finance/20261106/70c33141955c4422b279bddd1d212570/c.html ; https://www.genisomai.com/product-robot/ne01
 - <https://www.genisomai.com/>
 - <https://app.xinhuanet.com/news/article.html?articleId=2026072065f4d736c060402bbc919a03ed259446>
+- <https://www.news.cn/finance/20261106/70c33141955c4422b279bddd1d212570/c.html>
+- <https://www.genisomai.com/product-robot/ne01>
 
 ## Per-attribute verification
 

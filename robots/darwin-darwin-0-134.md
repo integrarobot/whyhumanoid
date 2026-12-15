@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/darwin-darwin-0-134/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -24,7 +24,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
-- **Price and availability**: Not disclosed; seeking data-center deployment partners
+- **Price and availability**: Not disclosed; seeking data-center deployment partners. Initial deployments targeted for early 2027 (company profile)
 - **B2B clients**: Not disclosed; the company says it is in discussions with hyperscalers and data-center operators (YC launch, Nov 2026)
 
 ## Company
@@ -49,6 +49,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Darwin-0; name only in the website image text, no specification sheet published
 - 2026-12-03 | Introduction-date review pending | Reservation or future deployment target is not a dated public robot unveiling. | Reviewed manufacturer route: https://darwinrobotics.ai/
 - 2026-12-03 | Remaining-34 introduction-date review | 2026-10-28 | Darwin Robotics | Darwin-0 public robot demonstration and introduction | https://x.com/darwin\_robotics/status/2115481426061853042 | Scope: Maker explicitly names Darwin-0 in a public cabling demonstration. Original X oEmbed confirms text, author and 28 October 2026 date. Distinct from the 5 November funding announcement and future 2027 deployment plans.
+- 2026-12-15 | Updated: Price / availability | https://www.ycombinator.com/companies/darwin
 - <https://darwinrobotics.ai/research/darwin-raises-3-6m-pre-seed>
 - <https://www.ycombinator.com/companies/darwin>
 - <https://www.ycombinator.com/launches/WnO-darwin-robotics-robot-technicians-for-ai-infrastructure>

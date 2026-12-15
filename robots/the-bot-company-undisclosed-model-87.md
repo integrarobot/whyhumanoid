@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/the-bot-company-undisclosed-model-87/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Humanoid form not confirmed: the company had shared almost nothing publicly about its prototypes (TNW, 2026-06-07). Ask for form, size and mobility
 
 ## Specifications
 
@@ -20,6 +24,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: No product on sale found; maker only states it is building a robot for every home (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -43,8 +48,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Careers, LinkedIn | https://www.bot.co/ ; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.bot.co/
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.bot.co/ ; https://thenextweb.com/news/bot-company-airbnb-robot-testing-lawsuit
 - <https://www.axios.com/newsletters/axios-pro-rata-179046a7-78b2-47d8-8286-a7d5607bb6d4>
 - <https://www.bot.co/>
+- <https://thenextweb.com/news/bot-company-airbnb-robot-testing-lawsuit>
 
 ## Per-attribute verification
 

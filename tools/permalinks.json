@@ -9595,7 +9595,11 @@
   ],
   "safety": [
     "/deployments/safety/",
-    "/deployments/safety/agility/"
+    "/deployments/safety/agility/",
+    "/deployments/safety/agibot/",
+    "/deployments/safety/aimoga/",
+    "/deployments/safety/oversonic/",
+    "/deployments/safety/unitree/"
   ],
   "investment": [
     "/investment/etf-overlap/2026-12-02/",

@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/sudo-sudo-r1-111/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Successful picking in video does not establish reliability across all tasks or industrial production
+Successful picking in video does not establish reliability across all tasks or industrial production; the maker itself says production-grade performance remains ahead. Ask for payload, reach and cycle time.
 
 ## Specifications
 
@@ -25,6 +25,7 @@ Successful picking in video does not establish reliability across all tasks or i
 
 ## Market
 
+- **Price and availability**: No price or order route published. Visitors can try robots at maker labs in Mountain View, Zurich, Shanghai and Beijing; running own code is not available yet (maker, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -50,8 +51,11 @@ Successful picking in video does not establish reliability across all tasks or i
 - **Model identity**: R1 manipulation system
 - 2026-11-19 | Added: X, LinkedIn, YouTube, Careers | https://www.sudo.ai/
 - 2026-12-03 | Introduction-date review | 2026-04-20 | Dine, product collaborator | sudo R1 public introduction | https://dinehq.com/news/sudo-r1/ | Scope: Design collaborator introduces the named robot; no performance claim adopted.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.sudo.ai/bothaus ; https://www.sudo.ai/blog/sudo-r1
 - <https://www.sudo.ai/>
 - <https://dinehq.com/news/sudo-r1/>
+- <https://www.sudo.ai/bothaus>
+- <https://www.sudo.ai/blog/sudo-r1>
 
 ## Per-attribute verification
 

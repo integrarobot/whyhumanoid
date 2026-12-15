@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pndbotics-adam-66/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Name the variant on the quote: a marketplace record lists Lite, Standard, SP and Pro. VnExpress (2025) gives 1.6 m and 60 kg, against 167 cm and 62 kg here.
 
 ## Specifications
 
@@ -13,13 +17,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024 (Adam public introduction)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Walking full-body humanoid with legs and feet and a biomimetic pelvis (press citing PNDbotics).
 - **Software**: Dual compute; SDK; RL/IL locomotion stack
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: First production batch completed in the first half of 2024 (Inspenet, citing PNDbotics). No maker price found.
 - **B2B clients**: AI research, locomotion R&amp;D, perception, HRI
 
 ## Company
@@ -46,9 +51,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Investors, Rounds | http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html
 - 2026-12-03 | Introduction-date review | 2024 | PNDbotics | Adam public introduction | https://www.youtube.com/watch?v=Nmyymmd7bgE | Scope: Official hardware presentation dated September 2024 identifies its March 2024 paper. June 2023 hardware design is not treated as public unveiling.
+- 2026-12-15 | Updated: Price / availability, Platform / mobility, Buyer checks | https://inspenet.com/en/?p=186618 ; https://e.vnexpress.net/news/tech/tech-news/this-chinese-humanoid-robot-walks-like-human-thanks-to-smart-learning-4882790.html
 - <https://www.pndbotics.com/>
 - <http://jjckb.xinhuanet.com/20260423/a3bc169b1c6f4c71ab24e9711eb6e70f/c.html>
 - <https://www.youtube.com/watch?v=Nmyymmd7bgE>
+- <https://inspenet.com/en/?p=186618>
+- <https://e.vnexpress.net/news/tech/tech-news/this-chinese-humanoid-robot-walks-like-human-thanks-to-smart-learning-4882790.html>
 
 ## Per-attribute verification
 

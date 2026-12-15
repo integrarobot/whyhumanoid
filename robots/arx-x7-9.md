@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/arx-x7-9/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Confirm what the price covers: the same listing describes a two-arm wheeled platform but classifies the item as a robotic arm. ARX released an updated X7 in 2025; ask which version is quoted
 
 ## Specifications
 
@@ -13,13 +17,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-08 (ARX X7 public release)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Wheeled humanoid platform with two arms (Robotics Center, distributor)
+- **Software**: X7s imitation-learning framework and ROS 2 packages on the ARX GitHub (per Robotics Center, distributor)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: USD 20,800 before shipping and tax; backorder, ships in 4-6 weeks (Robotics Center, distributor)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -44,10 +49,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: X7 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Corrected: X https://x.com/ARX\_Zhang → https://x.com/ARXrobotics | https://arx-x.com/
 - 2026-12-03 | Introduction-date review | 2024-08 | ARX Global | ARX X7 public release | https://arx-global.us/hardware/x7/ | Scope: ARX Global records August 2024 release and distinguishes X7 2025 update; catalogue record is X7 without that later version suffix.
+- 2026-12-15 | Updated: Price / availability, Platform / mobility, Software, Buyer checks | https://www.roboticscenter.ai/store/product/arx-arm-x7
 - <https://arx-x.com/>
 - <https://x.com/ARX_Zhang>
 - <https://x.com/ARXrobotics>
 - <https://arx-global.us/hardware/x7/>
+- <https://www.roboticscenter.ai/store/product/arx-arm-x7>
 
 ## Per-attribute verification
 

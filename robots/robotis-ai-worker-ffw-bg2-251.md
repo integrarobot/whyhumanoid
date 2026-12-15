@@ -2,21 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotis-ai-worker-ffw-bg2-251/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+If you need mobility, ask for FFW-SG2, not BG2. The maker says BG2 is sold in Korea only while European sellers list it: get written confirmation of supply, warranty and support. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 160.7
+- **Weight (kg)**: 85
+- **Payload or carry (kg)**: 3 per arm, 6 both arms nominal; 5 and 10 peak (maker)
+- **Runtime (hours)**: Not applicable: mains powered
 - **Unveiled**: 2025-06 (AI Worker FFW-BG2 public product announcement and specifications)
-- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Platform and mobility**: Stationary dual-arm upper body with lift and no mobile base (maker). The mobile version is FFW-SG2.
+- **Degrees of freedom and grippers**: 19 DoF: arms 7x2, grippers 1x2 (RH-P12-RN), head 2, lift 1; arm reach 641 mm to the wrist
+- **Sensors and compute**: 3 RGB-D cameras; NVIDIA Jetson AGX Orin 32GB
+- **Battery and charging**: No battery: AC powered through a 24 V, 80 A, 1,920 W supply. The 2,040 Wh battery belongs to the mobile FFW-SG2
+- **Software**: ROS 2, Python, C++ and Web UI (maker)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Génération Robots, RoboSavvy. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: RoboSavvy (UK) lists FFW-BG2 at 48,520.82 / 40,434.02 GBP (two prices shown, tax basis to confirm). Generation Robots: AI Worker range from 54,000 EUR excl. VAT (64,800 incl.). The maker says BG2 is sold in Korea only (checked 2026-12-15).
 
 ## Company
 
@@ -33,6 +41,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: AI Worker FFW-BG2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://ai.robotis.com/ai\_worker/hardware\_ai\_worker.html
 - 2026-12-03 | Pending-introduction follow-up | 2025-06 | ZDNet Korea, contemporaneous reporting | AI Worker FFW-BG2 public product announcement and specifications | https://zdnet.co.kr/view/?no=20250607141344 | Scope: 7 June 2025 report records manufacturer disclosure of the exact fixed-base FFW-BG2 and its specifications. Planned July commercial release is separate
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Height (cm), Weight (kg), Buyer checks | https://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html; https://ai.robotis.com/ai\_worker/hardware\_ai\_worker.html
 - <https://ai.robotis.com/ai_worker/hardware_ai_worker.html>
 - <https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html>
 - <https://robosavvy.co.uk/robotis-ai-worker-ffw-bg2-humanoid.html>

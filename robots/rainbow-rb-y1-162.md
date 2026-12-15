@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rainbow-rb-y1-162/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-DoF count inconsistent on the page (20/24/26). Research platform, not a finished task robot (company)
+Choose version: V1.2 wrist for precision, V1.3 wrist for VR teleoperation and AI training. Budget for cameras, not supplied. DoF count inconsistent across maker pages (20/24/26). Research platform, not a finished task robot (company)
 
 ## Specifications
 
@@ -18,8 +18,8 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2024-03 (RB-Y1 first public unveiling)
 - **Platform and mobility**: Wheeled mobile dual-arm humanoid with 6-DoF leg/torso; 600×690×1,400 mm
-- **Degrees of freedom and grippers**: 20 (A) / 26 (M): arms 7×2, leg 6, head 2, wheels 1×2 or 1×4; page text elsewhere says 24
-- **Sensors and compute**: Not disclosed
+- **Degrees of freedom and grippers**: 24 (A) / 26 (M) in the maker developer manual: arms 7×2, torso 6, head 2, wheels 2 or 4. The product page gives 20 (A) / 26 (M)
+- **Sensors and compute**: Cameras not supplied, only a vision-sensor bracket; force/torque sensors built into both arms on V1.2 (maker)
 - **Battery and charging**: 50 V 25 Ah (1,250 Wh, A); 50 V 50 Ah (2,500 Wh, M)
 - **Software**: Open SDK; C++ / Python / ROS 2; dual-PC architecture (500 Hz real-time loop)
 - **Voice**: Not disclosed
@@ -28,7 +28,7 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: USD 80,000 research platform / USD 120,000 commercial platform, VAT excluded (maker pre-order price, May 2024); confirm current price
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -50,9 +50,12 @@ DoF count inconsistent on the page (20/24/26). Research platform, not a finished
 - **Model identity**: Rainbow Robotics RB-Y1 (A and M versions), rainbow-robotics.com (Korean) accessed 2026-11-19
 - 2026-11-19 | Added: YouTube, Careers | https://rainbow-robotics.com/
 - 2026-12-03 | Introduction-date review | 2024-03 | Rainbow Robotics | RB-Y1 first public unveiling | https://www.rainbowrobotics.com/pr/20240405-1 | Scope: Official release 5 April 2024 explicitly dates first public unveiling to the March 2024 Smart Factory + Automation World exhibition.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Buyer checks | https://rainbow-robotics.com/en/press-release-rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1-the-worlds-first-research-platform-for-ai-experts-for-80000-usd; https://rainbowrobotics.github.io/rby1-dev/hardware/overview.html; https://rainbow-robotics.com/products/rb-y1/
 - <https://rainbow-robotics.com/products/rb-y1/>
 - <https://rainbow-robotics.com/>
 - <https://www.rainbowrobotics.com/pr/20240405-1>
+- <https://rainbow-robotics.com/en/press-release-rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1-the-worlds-first-research-platform-for-ai-experts-for-80000-usd>
+- <https://rainbowrobotics.github.io/rby1-dev/hardware/overview.html>
 
 ## Per-attribute verification
 

@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/starbot-starbot-astra-199/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height values on page ambiguous
+The full specification sheet on the page describes the Nova robot, not Astra; ask for an Astra sheet. Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height values on page ambiguous
 
 ## Specifications
 
@@ -16,7 +16,7 @@ Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height valu
 - **Runtime (hours)**: 2-5
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: 10.8 (3 m/s top speed)
-- **Unveiled**: 2026 (Astra public product introduction)
+- **Unveiled**: 2026-07 (Astra release, maker timeline)
 - **Platform and mobility**: Humanoid research platform
 - **Degrees of freedom and grippers**: 23
 - **Sensors and compute**: Not verified
@@ -28,7 +28,7 @@ Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height valu
 
 ## Market
 
-- **Price and availability**: From USD 9,999 (standard price); USD 200 deposit to reserve
+- **Price and availability**: From USD 9,999 (standard price); USD 200 deposit to reserve, credited toward the final price; taxes, shipping and delivery confirmed separately (maker)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,6 +53,7 @@ Page also lists StarBot Spark (compact, ~3 ft, 22 DoF, from $7,999); height valu
 - 2026-11-19 | https://www.starbotusa.com/
 - 2026-11-19 | Corrected: AC $200 deposit to reserve; full price not verified → From USD 9,999 (standard price); USD 200 deposit to reserve | https://www.starbotusa.com/
 - 2026-12-03 | Introduction-date review | 2026 | StarBot | Astra public product introduction | https://www.starbotusa.com/ | Scope: Current issuer page explicitly states Astra, Spark and Flex introduced in 2026. Replaces unsupported July precision; reservation and sale dates separate.
+- 2026-12-15 | Updated: Price / availability, Release, Buyer checks | https://www.starbotusa.com/
 - <https://www.starbotusa.com/>
 
 ## Per-attribute verification

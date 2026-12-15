@@ -2,26 +2,26 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-a3-ultra-217/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Use flat, dry, stable surfaces and trained operators. Manual warns an emergency stop can remove joint support and collapse the robot. The 24/7 claim does not establish battery endurance or unattended public operation
+Distributor RBTX lists 173 cm and 56 kg, which differs from the maker docs: confirm revision. Trained operators on flat, dry, stable surfaces; emergency stop can collapse the robot (manual). 24/7 wording is not battery endurance or unattended public operation
 
 ## Specifications
 
-- **Height (cm)**: Not verified in reviewed OEM material
-- **Weight (kg)**: Not verified in reviewed OEM material
-- **Payload or carry (kg)**: Not verified for A3 Ultra
-- **Runtime (hours)**: Battery runtime not established; 24/7 is a manufacturer system-operation claim
-- **Walking speed (km/h)**: Not verified
-- **Running speed (km/h)**: Not verified
+- **Height (cm)**: 174
+- **Weight (kg)**: 60
+- **Payload or carry (kg)**: 5 per arm (maker docs)
+- **Runtime (hours)**: 8 overall at 1:1 standing/walking, varies with speed and load (maker docs); 24/7 is a system-operation claim
+- **Walking speed (km/h)**: 6.5 (daily maximum); under 4.3 typical
+- **Running speed (km/h)**: 18.0 (top running speed)
 - **Unveiled**: 2026-07-18 (A3 Ultra unveiling at WAIC 2026)
 - **Platform and mobility**: Full-size bipedal humanoid for reception, guided tours, shopping assistance, inspection and research (OEM application claims)
-- **Degrees of freedom and grippers**: OEM diagram: 7 DoF per arm, 6 per leg, 3 waist; OmniHand up to 21 DoF; total and hand configuration not independently reconciled
-- **Sensors and compute**: OEM: 700 TOPS embedded compute; LiDAR, fisheye cameras, binocular interaction camera, chest/hip RGB-D and shoulder touch sensors; exact compute module not established
-- **Battery and charging**: Two battery compartments and autonomous charging shown; capacity and loaded runtime not established from reviewed originals
-- **Software**: AimMaster app for setup, posture and operation; secondary development advertised; task policies not independently evaluated
+- **Degrees of freedom and grippers**: 51 active: neck 2, arms 7 each, waist 3, legs 6 each, hands 10 each (optional, up to 20) (maker docs); product page states OmniHand up to 21
+- **Sensors and compute**: 700 TOPS (product page); 2x RK3588 + NVIDIA Thor; LiDAR, chest and pelvis RGB-D, binocular and fisheye cameras, shoulder touch, GPS/RTK, UWB (maker docs)
+- **Battery and charging**: 1152 Wh; direct charging, battery swap and autonomous charging; up to 2 h charge (maker docs)
+- **Software**: AimMaster app for setup and operation; AimDK v3.3 with documented interfaces for motion, audio, sensors, maps, navigation and skills; OTA (maker); task policies not independently evaluated
 - **Voice**: Microphones, speakers and character interaction shown in OEM material
 - **Clothed**: Not established for this configuration
 - **Autonomy and supervision**: OEM advertises autonomous charging and reception workflows. Manual requires trained operators, safe separation and monitoring for remote operation; no quantified independent task trial reviewed
@@ -56,10 +56,13 @@ Use flat, dry, stable surfaces and trained operators. Manual warns an emergency 
 - **Checks recorded**: OEM identity, diagram and operating manual reviewed; manufacturer claims, not whole-robot verification. Product: application sections and Product Specifications diagram. Manual: sections 1.1, 1.2 and 2.1. Shared corporate links/classification inherited from the existing Agibot record, not re-audited.
 - **Model identity**: AGIBOT A3 Ultra, checked 2026-12-01; distinct from A3; total DoF and dimensional/runtime claims from marketplaces not adopted
 - 2026-12-03 | Introduction-date review | 2026-07-18 | AGIBOT | A3 Ultra unveiling at WAIC 2026 | https://www.agibot.com/news/newsroom/post-85 | Scope: Exact Ultra variant explicitly named in issuer's four-product unveiling, distinct from A3's April presentation.
+- 2026-12-15 | Updated: Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Walk (km/h), Run (km/h), Buyer checks | https://open.agibot.com/docs/en/aimdk/a3-ultra/v3\_3/dev\_guide/01-a3\_overview ; https://a.storyblok.com/f/298593/x/dca45310d1/agibot\_a3\_ultra\_technisches\_datenblatt\_rbtx\_de.pdf
 - <https://www.agibot.com/products/A3Ultra>
 - <https://www.agibot.com/DOCS/OS/a3/ultra-user-manual>
 - <https://cms-tos.agibot.com/editorial/en/todo-20261119/db9978bf80ea0b43-a3-spec-fixed.png>
 - <https://www.agibot.com/news/newsroom/post-85>
+- <https://open.agibot.com/docs/en/aimdk/a3-ultra/v3_3/dev_guide/01-a3_overview>
+- <https://a.storyblok.com/f/298593/x/dca45310d1/agibot_a3_ultra_technisches_datenblatt_rbtx_de.pdf>
 
 ## Per-attribute verification
 

@@ -2,21 +2,27 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unix-panther-248/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Optional parts change the robot: depth camera, top LiDAR and high computing are extras. The distributor says weight, charging time, IP rating and safety certifications are unpublished: request them. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 162-172
+- **Payload or carry (kg)**: 12 both arms combined (maker)
+- **Runtime (hours)**: 4-8 (maker; activity not stated)
+- **Walking speed (km/h)**: 7.2 (wheeled maximum)
 - **Unveiled**: 2026-02 (Panther official unveiling)
-- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Platform and mobility**: Wheeled humanoid with articulated upper body; four-wheel steering and drive omnidirectional base; 800 mm lift; minimum passage width 65 cm
+- **Degrees of freedom and grippers**: 34 DoF; 8-DoF arms with 982 mm reach; 2-DoF head; UniPicker Pro gripper, compatible with dexterous hands
+- **Sensors and compute**: Dual RGB head cameras, front and rear 360-degree LiDAR, 6-microphone array; top 3D LiDAR, RGB-D camera and computing up to 2070 TOPS are optional
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Distributor Robots Europa: 37,733.71 EUR, allow 2-4 weeks for delivery, 12-month warranty, VAT basis not stated (checked 2026-12-15). Maker page offers contact only.
 
 ## Company
 
@@ -24,14 +30,18 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/unix/)
 
+- [Website](<https://www.unix-group.ai/Panther>)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Panther; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Panther; confirmed on the maker page, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-02 | UniX AI | Panther official unveiling | https://www.youtube.com/watch?v=HjWsxOCYB0I | Scope: Official launch footage dated 27 February 2026; later household-deployment reports are not the introduction.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), DoF / grippers, Sensors / compute, Platform / mobility, Height (cm), Walk (km/h), Buyer checks, Model checked, Web | https://www.robotseuropa.com/eu-es/Unix-AI-Panther.htm ; https://www.unix-group.ai/Panther
 - <https://www.robotseuropa.com/eu-es/Unix-AI-Panther.htm>
 - <https://www.youtube.com/watch?v=HjWsxOCYB0I>
+- <https://www.unix-group.ai/Panther>
 
 ## Per-attribute verification
 

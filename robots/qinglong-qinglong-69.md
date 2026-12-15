@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/qinglong-qinglong-69/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-RMB 1,000M registered capital is not a funding round
+RMB 1,000M registered capital is not a funding round; state the hardware design version (v2.5 shown on the project page), because the recorded payload, runtime and speed carry no version
 
 ## Specifications
 
@@ -25,6 +25,7 @@ RMB 1,000M registered capital is not a funding round
 
 ## Market
 
+- **Price and availability**: No sale offer found. Published as an open-source reference robot: hardware design files, control framework and datasets can be downloaded (maker community, checked 2026-12-15)
 - **B2B clients**: Research, academic, R&amp;D, industrial open-source platform
 
 ## Company
@@ -47,8 +48,10 @@ RMB 1,000M registered capital is not a funding round
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Qinglong / OpenLoong; Shanghai innovation center
 - 2026-12-03 | Introduction-date review | 2024-07 | China Electronics News | Qinglong unveiling at WAIC 2024 | https://epaper.cena.com.cn/pc/content/202407/12/content\_10792.html | Scope: Contemporaneous launch report; exact manufacturer day not established here, month precision.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.openloong.org.cn/cn/projects/openloong
 - <https://technode.com/2024/07/05/qinglong-chinas-first-full-sized-general-purpose-humanoid-robot-unveiled-at-world-artificial-intelligence-conference-2024/>
 - <https://epaper.cena.com.cn/pc/content/202407/12/content_10792.html>
+- <https://www.openloong.org.cn/cn/projects/openloong>
 
 ## Per-attribute verification
 

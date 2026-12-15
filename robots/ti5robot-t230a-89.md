@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ti5robot-t230a-89/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask Ti5robot whether T230A was replaced and request its sheet. Do not use T170A, T140A or T230C data for it.
 
 ## Specifications
 
@@ -20,6 +24,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: T230A is not among the complete robots on the current maker home page (T140A, T170A V2, T170C V2.0); supply unconfirmed, sales by enquiry (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -42,8 +47,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: T230A | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.ti5robot.com/en/
 - 2026-12-03 | Pending-introduction follow-up | 2024 | Ti5robot | T230A introduced in the manufacturer 2024 product chronology | https://www.ti5robot.com/en/h-nd-49.html | Scope: The 31 December 2024 year-end review says T230A was introduced among that year’s new products after T170A. Do not copy the T170A WAIC debut day to T230A.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://www.ti5robot.com/
 - <https://www.ti5robot.com/en/>
 - <https://www.ti5robot.com/en/h-nd-49.html>
+- <https://www.ti5robot.com/>
 
 ## Per-attribute verification
 

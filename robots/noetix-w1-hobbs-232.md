@@ -2,21 +2,28 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-w1-hobbs-232/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Reception and guidance robot: 32 of its 54 DoF are facial. The distributor says payload, battery capacity, charging time, IP rating and processor are unpublished, so request them in writing before buying for handling tasks. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 170
+- **Weight (kg)**: 75
+- **Runtime (hours)**: 6 per charge (distributor, citing the maker)
+- **Walking speed (km/h)**: 3 (wheeled maximum)
 - **Unveiled**: 2025-12 (Hobbs W1 public introduction)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 54 active DoF, 32 of them in the face; arms 5, five-finger hands 6
+- **Sensors and compute**: 2 RGB eye cameras, 1 RGB chest camera, 1 depth camera on the base; LiDAR and ultrasonic obstacle avoidance; processor not published
+- **Software**: Android with SDK, demos and documentation
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Distributor Robots Europa: 51,107.68 EUR, subject to availability, VAT basis not stated (checked 2026-12-15)
 
 ## Company
 
@@ -32,6 +39,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: W1 (Hobbs); manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025-12 | RoboHorizon / NOETIX launch footage | Hobbs W1 public introduction | https://robohorizon.com/en-us/videos/noetix-unveils-hobbs-w1-all-rounder-service-bot/ | Scope: Contemporaneous dated 17 December 2025 launch-footage report, corroborated by 16 December launch reports; month precision avoids video upload-day substitution.
+- 2026-12-15 | Updated: Price / availability, Power (hours), DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://www.robotseuropa.com/eu-es/Noetix-HOBBS-W1-Bionic-Robot.htm
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-HOBBS-W1-Bionic-Robot.htm>
 - <https://robohorizon.com/en-us/videos/noetix-unveils-hobbs-w1-all-rounder-service-bot/>

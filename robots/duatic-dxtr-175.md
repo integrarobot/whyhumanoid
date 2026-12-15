@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/duatic-dxtr-175/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,13 +18,13 @@ Weight and runtime listed as TBD by the company
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2025-09 (Alpha / current DXTR platform public demonstration)
 - **Platform and mobility**: Half-humanoid: dual-arm upper body on autonomous wheeled base; IP66 (torso)
-- **Degrees of freedom and grippers**: Not verified
+- **Degrees of freedom and grippers**: 18 in the DuaTorso upper body (maker)
 - **Sensors and compute**: Not verified
-- **Battery and charging**: Not disclosed (runtime TBD per company)
-- **Software**: Not verified
+- **Battery and charging**: Hot-swappable batteries (maker); 48 V DC; capacity not stated; runtime TBD per company
+- **Software**: ROS 2 integration (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Autonomous navigation claimed by the maker; supervision not stated
 
 ## Market
 
@@ -53,6 +53,7 @@ Weight and runtime listed as TBD by the company
 - **Model identity**: Duatic DXTR half-humanoid = DuaTorso dual-arm upper body + DuaRover base, duatic.com accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.duatic.com/
 - 2026-12-03 | Introduction-date review | 2025-09 | Duatic | Alpha / current DXTR platform public demonstration | https://www.youtube.com/watch?v=96GEOCxmO88 | Scope: Issuer Alpha demonstration dated 11 September 2025. Current DXTR page's former Alpha title and same hardware identify renamed platform; 2026 rebranding does not reset family date.
+- 2026-12-15 | Updated: Battery / charging, Software, DoF / grippers, Autonomy / supervision | https://www.duatic.com/dxtr ; https://www.duatic.com/duatorso
 - <https://www.duatic.com/dxtr>
 - <https://www.duatic.com/duatorso>
 - <https://www.duatic.com/duarover>

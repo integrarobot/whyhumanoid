@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -17,9 +17,9 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Walking speed (km/h)**: 5.04
 - **Running speed (km/h)**: 22.32
 - **Unveiled**: 2025-10-28 (NEO Home Robot public introduction)
-- **Platform and mobility**: Bipedal humanoid; tendon actuators
+- **Platform and mobility**: Bipedal humanoid; tendon actuators; body IP44, hands IP68 (maker)
 - **Degrees of freedom and grippers**: 75 DoF: hands 22×2; arms 7×2; neck 3; spine 2; legs 6×2
-- **Sensors and compute**: NVIDIA Jetson Thor / NEO Cortex; integrated vision and audio
+- **Sensors and compute**: NVIDIA Jetson Thor / NEO Cortex, up to 2070 FP4 TFLOPS; dual 8.85 MP 90 Hz stereo fisheye cameras; 4 microphones (maker); integrated vision and audio
 - **Battery and charging**: 842 Wh; self-charging; manufacturer claims 6 minutes of charging per hour of use
 - **Software**: Redwood AI; integrated language model; app / VR control
 - **Voice**: Yes; voice interface
@@ -28,7 +28,7 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 
 ## Market
 
-- **Price and availability**: USD 200 reservation; purchase/country terms at checkout
+- **Price and availability**: USD 20,000 purchase (3-year warranty, priority delivery) or USD 499/month subscription (standard delivery); USD 200 refundable deposit. Maker states US deliveries start in 2026; checked 2026-12-15. Purchase/country terms at checkout
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -58,11 +58,13 @@ Measure interventions and privacy risks; stated maximum speed is not working pac
 - **Model identity**: NEO Home Robot; current specifications accessed 2026-10-29
 - 2026-11-19 | Added: LinkedIn, Careers | https://www.linkedin.com/company/1x-technologies/posts/ ; https://www.1x.tech/
 - 2026-12-03 | Introduction-date review | 2025-10-28 | 1X | NEO Home Robot public introduction | https://www.1x.tech/discover/neo-home-robot | Scope: Current Home Robot generation, not NEO Beta (2024), NEO Gamma or 2026 deliveries.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Platform / mobility | https://www.1x.tech/order ; https://www.1x.tech/neo
 - <https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding>
 - <https://www.1x.tech/neo>
 - <https://www.linkedin.com/company/1x-technologies/posts/>
 - <https://www.1x.tech/>
 - <https://www.1x.tech/discover/neo-home-robot>
+- <https://www.1x.tech/order>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/physical-robotics-pi-64/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -14,7 +14,8 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Robotic torso without legs
-- **Software**: Not found
+- **Degrees of freedom and grippers**: Upper-body humanoid with multi-DoF robotic hands whose joints move independently (maker); DoF count not stated
+- **Software**: Advanced force control instead of position control (maker); developer interfaces not stated
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
@@ -45,7 +46,9 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Physical Robotics AS / Pi; not Physical Intelligence (π0)
 - 2026-11-19 | Added: YouTube, Careers | https://www.physicalrobotics.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.physicalrobotics.com/
+- 2026-12-15 | Updated: DoF / grippers, Software | https://www.physicalrobotics.com/robot-pi
 - <https://www.physicalrobotics.com/>
+- <https://www.physicalrobotics.com/robot-pi>
 
 ## Per-attribute verification
 

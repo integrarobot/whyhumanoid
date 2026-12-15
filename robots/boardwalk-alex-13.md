@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/boardwalk-alex-13/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,8 +18,9 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-08-22 (Alex public introduction)
 - **Platform and mobility**: Robotic torso; configurable base / lower body
-- **Degrees of freedom and grippers**: 19 DoF; agnostic to end effectors and lower body
-- **Software**: Not found
+- **Degrees of freedom and grippers**: 19 DoF: 7 per arm, 3 spine, 2 neck (maker); grippers from Psyonic, Sake, Barrett and others; agnostic to end effectors and lower body
+- **Sensors and compute**: 11 IMUs; 2 depth cameras; ZED Mini for stereo RGBD (maker)
+- **Software**: IHMC software stack (maker)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
@@ -50,8 +51,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Alex; torso independent of lower body
 - 2026-12-03 | Introduction-date review | 2024-08-22 | Boardwalk Robotics | Alex public introduction | https://www.youtube.com/watch?v=tD3FNZUG2kQ | Scope: Official Boardwalk introduction video; distinct from the later IHMC biped also called Alex.
+- 2026-12-15 | Updated: DoF / grippers, Sensors / compute, Software | https://boardwalkrobotics.com/Alex
 - <https://boardwalkrobotics.com/>
 - <https://www.youtube.com/watch?v=tD3FNZUG2kQ>
+- <https://boardwalkrobotics.com/Alex>
 
 ## Per-attribute verification
 

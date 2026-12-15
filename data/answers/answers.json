@@ -2,12 +2,12 @@
  "title": "Why Humanoid? answers",
  "note": "Source-linked answers derived at build time from the public snapshots listed in inputs. Counts carry their filters; unknown values stay null or are stated as not stated. Records are claims as their sources state them, not verified facts. The same model renders the HTML pages and the Markdown copies.",
  "version": 1,
- "snapshot_id": "answers-a9d7585de428",
+ "snapshot_id": "answers-3727b480b39e",
  "inputs": [
   {
    "id": "humanoids",
    "label": "Humanoids catalogue",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "meaning": "catalogue export (snapshot) date"
   },
   {
@@ -25,9 +25,9 @@
   {
    "id": "offers",
    "label": "Commercial offers",
-   "date": "2026-12-03",
+   "date": "2026-12-15",
    "meaning": "snapshot export date",
-   "hash": "65a2fc86a32eadb943f82da34164c8a81e4c5ca6fdd81e2a0b15ef92dcc54e7f"
+   "hash": "c40a56853ed27a83f676b4a70416fae16dc67bfeeaf89b4f37a403deb9282e59"
   },
   {
    "id": "integrators",
@@ -38,7 +38,7 @@
   {
    "id": "software",
    "label": "Software profiles",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "meaning": "snapshot export date"
   },
   {
@@ -62,7 +62,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -74,14 +74,14 @@
     {
      "id": "offers",
      "label": "Commercial offers",
-     "date": "2026-12-03",
+     "date": "2026-12-15",
      "meaning": "snapshot export date",
-     "hash": "65a2fc86a32eadb943f82da34164c8a81e4c5ca6fdd81e2a0b15ef92dcc54e7f"
+     "hash": "c40a56853ed27a83f676b4a70416fae16dc67bfeeaf89b4f37a403deb9282e59"
     }
    ],
    "counts": {
     "catalogue_robots": 260,
-    "catalogue_with_amount": 20,
+    "catalogue_with_amount": 92,
     "humanoid_links": 364,
     "humanoid_links_with_price": 271,
     "examples": 7,
@@ -462,7 +462,7 @@
      "seller": "1X",
      "url": "https://www.1x.tech/order",
      "territory": "US",
-     "reviewed_at": "2026-12-02",
+     "reviewed_at": "2026-12-15",
      "date_meaning": "offer last checked",
      "limitations": "A public commercial route, not a binding quotation or confirmed delivery. Acceptance criteria, unpriced costs and unassigned responsibilities remain open. No total customer cost or cross-task equivalence is established.",
      "components": {
@@ -505,7 +505,7 @@
    ],
    "short": "A published humanoid robot price usually covers one hardware configuration and little else that is certain. In the 7 attributed examples below, tax and shipping are sometimes included, sometimes excluded and sometimes charged separately; developer software can be a different configuration or an optional extra; and none of them states import charges. Installation, integration and operation are rarely priced. A list price is not the installed or operating cost.",
    "filters": [
-    "Catalogue denominator: 260 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 20 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.",
+    "Catalogue denominator: 260 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 92 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.",
     "Listing denominator: 364 reviewed commercial links for catalogue humanoids, 271 with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.",
     "Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites."
    ],
@@ -531,7 +531,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -543,9 +543,9 @@
     {
      "id": "offers",
      "label": "Commercial offers",
-     "date": "2026-12-03",
+     "date": "2026-12-15",
      "meaning": "snapshot export date",
-     "hash": "65a2fc86a32eadb943f82da34164c8a81e4c5ca6fdd81e2a0b15ef92dcc54e7f"
+     "hash": "c40a56853ed27a83f676b4a70416fae16dc67bfeeaf89b4f37a403deb9282e59"
     },
     {
      "id": "integrators",
@@ -1406,7 +1406,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_bedrock_auv_survey_service",
@@ -1421,7 +1421,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_boston_dynamics_spot_lease",
@@ -1436,7 +1436,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_boston_dynamics_spot_purchase",
@@ -1451,7 +1451,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_chironix_anymal_purchase",
@@ -1469,7 +1469,7 @@
      ],
      "territory_basis": "manufacturer_partner_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_chironix_anymal_raas",
@@ -1487,7 +1487,7 @@
      ],
      "territory_basis": "manufacturer_partner_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_diligent_moxi_hospital_raas",
@@ -1504,7 +1504,7 @@
      ],
      "territory_basis": "documented_projects",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_first_class_floor_cleaning_lease",
@@ -1521,7 +1521,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_first_class_floor_cleaning_purchase",
@@ -1538,7 +1538,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_first_class_floor_cleaning_raas",
@@ -1555,7 +1555,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_flyability_elios3_light_purchase",
@@ -1570,7 +1570,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_formic_machine_tending_raas",
@@ -1587,7 +1587,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_formic_palletizing_raas",
@@ -1604,7 +1604,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_gecko_aerial_scans",
@@ -1649,7 +1649,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_gresco_anymal_purchase",
@@ -1704,7 +1704,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "region",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_invert_turnkey_inspection",
@@ -1734,7 +1734,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_machina_robotic_metal_forming_service",
@@ -1749,7 +1749,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_monumental_masonry_service",
@@ -1767,7 +1767,7 @@
      ],
      "territory_basis": "documented_projects",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_motion1_managed_humanoid_raas",
@@ -1784,7 +1784,7 @@
      ],
      "territory_basis": "documented_projects",
      "spain": "none",
-     "last_checked_at": "2026-12-03"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_neptune_hull_cleaning_service",
@@ -1802,7 +1802,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_nimble_robotic_fulfillment_service",
@@ -1819,7 +1819,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_ocean_aero_environmental_mission_service",
@@ -1834,7 +1834,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_onex_neo_early_access",
@@ -1851,7 +1851,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_onex_neo_subscription",
@@ -1868,7 +1868,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_paintjet_painting_service",
@@ -1885,7 +1885,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_rugged_layout_service",
@@ -1902,7 +1902,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_saildrone_mapping_service",
@@ -1917,7 +1917,7 @@
      "territories": [],
      "territory_basis": "not_established",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_serve_sidewalk_delivery",
@@ -1934,7 +1934,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_square_robot_inservice_tank_inspection",
@@ -1951,7 +1951,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "worldwide",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_starship_grocery_delivery",
@@ -1971,7 +1971,7 @@
      ],
      "territory_basis": "documented_projects",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_zipline_business_delivery",
@@ -1988,7 +1988,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     }
    ],
    "by_modality": {
@@ -2034,7 +2034,7 @@
      ],
      "territory_basis": "documented_projects",
      "spain": "none",
-     "last_checked_at": "2026-12-03"
+     "last_checked_at": "2026-12-15"
     },
     {
      "id": "off_onex_neo_subscription",
@@ -2051,7 +2051,7 @@
      ],
      "territory_basis": "provider_stated",
      "spain": "none",
-     "last_checked_at": "2026-12-02"
+     "last_checked_at": "2026-12-15"
     }
    ],
    "adjacent": {
@@ -2078,7 +2078,7 @@
     },
     "offers_checked": {
      "from": "2026-12-02",
-     "to": "2026-12-03"
+     "to": "2026-12-15"
     }
    },
    "url": "https://whyhumanoid.com/answers/where-to-buy-or-rent-a-humanoid-robot-in-spain/",
@@ -2097,7 +2097,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -8552,7 +8552,7 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "catalogue export (snapshot) date"
     },
     {
@@ -8570,7 +8570,7 @@
     {
      "id": "software",
      "label": "Software profiles",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "snapshot export date"
     },
     {
@@ -10243,15 +10243,15 @@
     {
      "id": "humanoids",
      "label": "Humanoids catalogue",
-     "date": "2026-12-14",
+     "date": "2026-12-15",
      "meaning": "catalogue export (snapshot) date"
     },
     {
      "id": "offers",
      "label": "Commercial offers",
-     "date": "2026-12-03",
+     "date": "2026-12-15",
      "meaning": "snapshot export date",
-     "hash": "65a2fc86a32eadb943f82da34164c8a81e4c5ca6fdd81e2a0b15ef92dcc54e7f"
+     "hash": "c40a56853ed27a83f676b4a70416fae16dc67bfeeaf89b4f37a403deb9282e59"
     }
    ],
    "counts": {
@@ -10530,7 +10530,7 @@
      "path": "/offers/onex-neo-early-access/",
      "robot_kind": "humanoid",
      "task": "Assist with household chores using basic autonomy and scheduled remote Expert support.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "US"
@@ -10577,7 +10577,7 @@
      "path": "/offers/boston-dynamics-spot-purchase/",
      "robot_kind": "adjacent",
      "task": "Acquire or lease a Spot configuration for operator-defined industrial inspection rounds.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [],
      "territory_basis": "not_established",
@@ -10622,7 +10622,7 @@
      "path": "/offers/boston-dynamics-spot-lease/",
      "robot_kind": "adjacent",
      "task": "Acquire or lease a Spot configuration for operator-defined industrial inspection rounds.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [],
      "territory_basis": "not_established",
@@ -10667,7 +10667,7 @@
      "path": "/offers/first-class-floor-cleaning-lease/",
      "robot_kind": "not_disclosed",
      "task": "Automate agreed commercial floor-cleaning routes while the customer retains the remaining custodial work.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "US"
@@ -10704,7 +10704,7 @@
      "path": "/offers/onex-neo-subscription/",
      "robot_kind": "humanoid",
      "task": "Assist with household chores using basic autonomy and scheduled remote Expert support.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "US"
@@ -10751,7 +10751,7 @@
      "path": "/offers/motion1-managed-humanoid-raas/",
      "robot_kind": "not_disclosed",
      "task": "Assess and deploy a humanoid for eligible manufacturing and intralogistics tasks such as packing, palletising or feeding a line.",
-     "last_checked_at": "2026-12-03",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "BE"
@@ -10788,7 +10788,7 @@
      "path": "/offers/formic-palletizing-raas/",
      "robot_kind": "not_disclosed",
      "task": "Automate case palletizing at the agreed production line.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "US"
@@ -10825,7 +10825,7 @@
      "path": "/offers/monumental-masonry-service/",
      "robot_kind": "not_disclosed",
      "task": "Build agreed masonry walls on a construction site using a supplier-operated robotic fleet.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "NL",
@@ -10863,7 +10863,7 @@
      "path": "/offers/starship-grocery-delivery/",
      "robot_kind": "not_disclosed",
      "task": "Deliver packed grocery orders within an agreed local store catchment.",
-     "last_checked_at": "2026-12-02",
+     "last_checked_at": "2026-12-15",
      "minimum_term_months": null,
      "territories": [
       "GB",
@@ -10904,7 +10904,7 @@
    "dates": {
     "offers_checked": {
      "from": "2026-12-02",
-     "to": "2026-12-03"
+     "to": "2026-12-15"
     }
    },
    "url": "https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/",

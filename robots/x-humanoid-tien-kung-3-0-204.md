@@ -2,29 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tien-kung-3-0-204/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Spec table is image-only; specs not verified. Tien Kung 2.0 treated as earlier edition; TianGong Ultra not on site
+Maker specification table is image-only: height, weight and DoF come from launch press. Runtime, payload and speed not verified. Tien Kung 2.0 treated as earlier edition; TianGong Ultra not on site
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: ~169
+- **Weight (kg)**: 62
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-02-10 (Embodied Tien Kung 3.0 launch)
 - **Platform and mobility**: General-purpose humanoid platform (guiding, security inspection, industrial logistics)
-- **Degrees of freedom and grippers**: Not verified
+- **Degrees of freedom and grippers**: 43 (Beijing Daily, 2026-02-11)
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Huisi Kaiwu platform with documentation, toolchain and low-code development; mainstream communication protocols (press, 2026-02-11)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Maker claims fully autonomous bin picking and placing, door opening and instrument reading; no success or intervention rate published
 
 ## Market
 
@@ -53,10 +53,12 @@ Spec table is image-only; specs not verified. Tien Kung 2.0 treated as earlier e
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
 - 2026-12-03 | Introduction-date review | 2026-02-10 | Beijing government | Embodied Tien Kung 3.0 launch | https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202602/t20260212\_4511437.html | Scope: Official government account explicitly dates model launch to 10 February 2026.
+- 2026-12-15 | Updated: DoF / grippers, Height (cm), Weight (kg), Software, Autonomy / supervision, Buyer checks | https://news.bjd.com.cn/2026/02/11/11577796.shtml ; https://www.x-humanoid.com/detail/jstg.html
 - <https://www.x-humanoid.com/detail/jstg.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>
 - <https://english.beijing.gov.cn/beijinginfo/sci/latesttrends/202602/t20260212_4511437.html>
+- <https://news.bjd.com.cn/2026/02/11/11577796.shtml>
 
 ## Per-attribute verification
 

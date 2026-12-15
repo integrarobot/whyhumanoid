@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-n2-229/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,22 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 118
+- **Weight (kg)**: 30
+- **Payload or carry (kg)**: 5 max (RBTX listing)
+- **Runtime (hours)**: Up to 2 (RBTX listing)
+- **Walking speed (km/h)**: 7.2 max (2 m/s; RBTX listing, gait not stated)
 - **Unveiled**: 2025-03 (N2 public introduction)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 18 DoF (RBTX listing)
+- **Sensors and compute**: 3D vision sensors; edge AI computing up to 67 TOPS (RBTX listing)
+- **Battery and charging**: 48 V, 7 Ah (Robots Europa listing)
+- **Software**: High- and low-level motion control APIs; Python, C++, ROS and Linux (RBTX listing)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 22,715 excl. VAT and shipping, usual delivery 6-8 weeks (RBTX, distributor). Also listed by Robots Europa; confirm configuration, stock and country
 
 ## Company
 
@@ -32,10 +41,12 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: N2; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025-03 | NOETIX Robotics | N2 public introduction | https://www.youtube.com/watch?v=93ePyuyuJrU | Scope: Official model launch video dated 14 March 2025; distinct from prior Dora.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Walk (km/h) | https://rbtx.de/en-GB/components/humanoid/noetix-robotics-n2 ; https://www.robotseuropa.com/eu-es/Noetix-Athlete-N2-Universal-Humanoid-Robot.htm
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-Athlete-N2-Universal-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-N2-EDU-Athlete-Humanoid-Robot.htm>
 - <https://www.youtube.com/watch?v=93ePyuyuJrU>
+- <https://rbtx.de/en-GB/components/humanoid/noetix-robotics-n2>
 
 ## Per-attribute verification
 

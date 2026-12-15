@@ -2,24 +2,28 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/persona-inc-undisclosed-model-62/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
+- **Height (cm)**: 173 (design target)
+- **Weight (kg)**: 95 (design target)
+- **Payload or carry (kg)**: 30 (design target, maker)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Bipedal humanoid prototype for shipyard welding tests (The Korea Herald, 2026-09-23)
+- **Degrees of freedom and grippers**: Industrial hands compatible with standard job-site tooling; target reach 1 m (maker); DoF not published
+- **Battery and charging**: Battery chemistry not settled: company was testing high-nickel and LFP cells in September 2026 (The Korea Herald)
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Goal for 2027 field tests: autonomous walking combined with human teleoperation (company executive to The Korea Herald); no result published
 
 ## Market
 
+- **Price and availability**: Prototype; no public price. Persona AI Constructor Programme takes a limited group of commercial partners (maker, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,8 +49,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: YouTube | https://personainc.ai/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://personainc.ai/
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Height (cm), Weight (kg), DoF / grippers, Platform / mobility, Autonomy / supervision, Battery / charging | https://personainc.ai/ ; https://www.koreaherald.com/article/10883355
 - <https://www.prnewswire.com/news/persona-ai-inc/>
 - <https://personainc.ai/>
+- <https://www.koreaherald.com/article/10883355>
 
 ## Per-attribute verification
 

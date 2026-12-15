@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/inmoov-inmoov-44/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -14,7 +14,8 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2013-01 (Integrated InMoov humanoid public presentation)
 - **Platform and mobility**: DIY project; assembly guide describes non-motorized legs
-- **Software**: MyRobotLab; construction resources and community integrations
+- **Sensors and compute**: Depends on the build; project guides cover Kinect, PIR, ultrasonic and finger sensors
+- **Software**: MyRobotLab (open source); ROS option; construction resources and community integrations
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
@@ -43,8 +44,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: InMoov; printable humanoid, builder-specific configuration
 - 2026-11-19 | Corrected: N Not disclosed → 2012-01 (project initiated as open-source 3D-printed prosthetic hand; inmoov.fr) | https://inmoov.fr/
 - 2026-12-03 | Introduction-date review | 2013-01 | InMoov / Gael Langevin | Integrated InMoov humanoid public presentation | https://inmoov.fr/project/?doing\_wp\_cron=1781482653.9559030532836914062500 | Scope: Project's January 2013 description presents life-size humanoid head and torso. January 2012 date describes earlier hand/project start, not humanoid presentation.
+- 2026-12-15 | Updated: Sensors / compute, Software | https://inmoov.fr/project/
 - <https://inmoov.fr/>
 - <https://inmoov.fr/project/?doing_wp_cron=1781482653.9559030532836914062500>
+- <https://inmoov.fr/project/>
 
 ## Per-attribute verification
 

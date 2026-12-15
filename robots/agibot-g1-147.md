@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-g1-147/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -28,7 +28,7 @@ DoF discrepancy on the page (20 vs 26). Obstacle mounting up to 20 mm. Not a bip
 
 ## Market
 
-- **Price and availability**: Price not disclosed (contact sales)
+- **Price and availability**: Price not disclosed (contact sales); maker page claims large-scale production with immediate delivery (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,6 +52,7 @@ DoF discrepancy on the page (20 vs 26). Obstacle mounting up to 20 mm. Not a bip
 - 2026-11-19 | Added: YouTube | https://www.agibot.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.agibot.com/products/G1
 - 2026-12-03 | Pending-introduction follow-up | 2023-11 | Securities Times, contemporaneous AGIBOT G2 launch reporting | Original Genie G1 presentation, stated in manufacturer launch coverage for its successor | https://www.stcn.com/article/detail/3384386.html | Scope: 16 October 2025 report explicitly dates predecessor Genie G1 to November 2023. Applies to G1 model, not G1 Max, later commercial store opening in August 2025, or the distinct G1–G5 intelligence-level roadmap.
+- 2026-12-15 | Updated: Price / availability | https://www.agibot.com/products/G1
 - <https://www.agibot.com/products/G1>
 - <https://www.agibot.com/>
 - <https://www.stcn.com/article/detail/3384386.html>

@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/weave-isaac-98/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+State Isaac 0 or Isaac 1: price, mobility and power differ. Ask what remote staff can see when assisting. Ask for a delivery date: wider US availability runs through 2027.
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
 - **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Runtime (hours)**: 8 (Isaac 1, maker; activity not stated)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024 (Isaac family public introduction)
-- **Platform and mobility**: Unknown; the record identifies Isaac without a generation. Isaac 1 uses a wheeled base; Isaac 0 is stationary. Resolve the model before assigning a mobility class.
-- **Software**: Not found
+- **Platform and mobility**: Isaac 1: mobile, wheeled base with collapsible torso. Isaac 0: stationary laundry-folding robot. The row name does not say which one.
+- **Degrees of freedom and grippers**: Isaac 1: arms 2 x 6, hands 2 x 1, neck 2, torso 2, base 3 (maker)
+- **Battery and charging**: Isaac 1: 8 h battery life, 2 h charge (maker). Isaac 0 is stationary and mains powered (120 V, 600 W)
+- **Software**: Smartphone companion app and over-the-air updates (maker); no SDK found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Isaac 1: autonomous by default with teleoperation assistance when needed. Isaac 0: blend of autonomy and remote help by a Weave specialist (maker)
 
 ## Market
 
+- **Price and availability**: Isaac 1: USD 7,999 or USD 449/month, refundable USD 250 deposit; first shipments planned for fall 2026, California first. Isaac 0: USD 3,999 plus USD 49/month, or USD 249/month; shipping in California. Tax basis not stated (maker, 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -46,6 +54,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: YouTube, Careers | https://www.weaverobotics.com/
 - 2026-11-23 | Platform / mobility only reviewed: Official Isaac 1 page explicitly states wheeled base; the record names Isaac without establishing a generation. | https://www.weaverobotics.com/isaac-1
 - 2026-12-03 | Introduction-date review | 2024 | Morgan Stanley Research | Isaac family public introduction | https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The\_Humanoid\_100\_-\_Mapping\_the\_Humanoid\_Robot\_Value\_Chain.pdf#page=47 | Scope: Original exhibit 61 printed page 47 dates Weave Isaac 2024. Current record generic Isaac; this date does not independently date Isaac 0 or Isaac 1 variants.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Software, Platform / mobility, Autonomy / supervision, Buyer checks | https://www.weaverobotics.com/isaac-1
 - <https://www.weaverobotics.com/>
 - <https://www.weaverobotics.com/isaac-1>
 - <https://advisor.morganstanley.com/john.howard/documents/field/j/jo/john-howard/The_Humanoid_100_-_Mapping_the_Humanoid_Robot_Value_Chain.pdf#page=47>

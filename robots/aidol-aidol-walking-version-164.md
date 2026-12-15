@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aidol-aidol-walking-version-164/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Company calls it the first Russian anthropomorphic AI robot. No specifications on homepage
+Company calls it the first Russian anthropomorphic AI robot. Its home page now announces AIDOL 2.0 OEM: ask which generation the specification covers and whether the 10 kg load is per arm.
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Height (cm)**: 186
+- **Weight (kg)**: 95
+- **Payload or carry (kg)**: 10 with bent arm (maker)
+- **Runtime (hours)**: 6 maximum (maker; activity not stated)
+- **Walking speed (km/h)**: 6 maximum
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-11 (AIDOL walking robot public presentation)
 - **Platform and mobility**: Anthropomorphic walking robot for industrial and service use (company); desktop version for reception/medical/education
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
+- **Degrees of freedom and grippers**: 67 DoF (maker); hand type not stated
+- **Sensors and compute**: GPU-based computing module that works online and offline (maker); sensors not itemised
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Third-party integration offered; RDI Motion Capture iPhone app records face and body motion and sends it live to the robot (maker)
 - **Voice**: Free conversation, specialised Q&amp;A, speaker identification (desktop version, company)
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Maker claims the AI lets it move, carry objects and communicate. Live motion transfer from an operator is also supported. Task autonomy is not evidenced.
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; order request form on the maker page (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,8 +52,10 @@ Company calls it the first Russian anthropomorphic AI robot. No specifications o
 - **Model identity**: AIDOL walking version, aidoltech.ru accessed 2026-11-19; a desktop version (upper body) is also offered
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review | 2025-11 | Thomson Reuters | AIDOL walking robot public presentation | https://d2233.cms.socastsrm.com/2025/11/19/ai-powered-robot-dances-for-putin-days-after-another-russian-robot-stumbles/ | Scope: Contemporaneous Reuters report explicitly refers to Moscow presentation days earlier in November 2025; no performance claim inferred.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://aidoltech.ru/walking
 - <https://aidoltech.ru/>
 - <https://d2233.cms.socastsrm.com/2025/11/19/ai-powered-robot-dances-for-putin-days-after-another-russian-robot-stumbles/>
+- <https://aidoltech.ru/walking>
 
 ## Per-attribute verification
 

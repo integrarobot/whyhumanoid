@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/figure-figure-03-30/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,8 +18,8 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - **Running speed (km/h)**: Not published
 - **Unveiled**: 2025-10-09 (Figure 03 unveiling)
 - **Platform and mobility**: Electric bipedal humanoid
-- **Sensors and compute**: Palm cameras; fingertip sensing; redesigned vision and audio
-- **Battery and charging**: Inductive charging through feet, 2 kW; 5 h nominal runtime
+- **Sensors and compute**: Embedded camera in each palm; fingertip sensors detect forces from 3 g (maker); redesigned vision and audio
+- **Battery and charging**: Inductive charging through feet, 2 kW; 5 h nominal runtime; battery certified to UN38.3 (maker)
 - **Software**: Helix 02 (whole-body control and manipulation); Helix family
 - **Voice**: Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power)
 - **Clothed**: Yes
@@ -27,7 +27,7 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 
 ## Market
 
-- **Price and availability**: Commercial price and availability unconfirmed
+- **Price and availability**: No public price, order or pre-order route; supplied through company agreements (There's A Robot For That, 2026-11-28). CEO's USD 300-500/month home lease is a target, not an offer
 - **B2B clients**: BMW: Figure 03 / sequencing project; previously Figure 02
 
 ## Company
@@ -57,12 +57,14 @@ Separate BMW Figure 03 demonstration from historical Figure 02 results; most F.0
 - **Model identity**: Figure 03; not Figure 02
 - 2026-11-19 | Corrected: Voice Not disclosed → Real-time speech-to-speech; upgraded audio system (speaker 2× size, ~4× power) | https://www.figure.ai/news/introducing-figure-03
 - 2026-12-03 | Introduction-date review | 2025-10-09 | Figure AI | Figure 03 unveiling | https://www.figure.ai/news | Scope: Issuer news index names and dates Introducing Figure 03.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, Sensors / compute | https://theresarobotforthat.com/blog/figure-03-price/ ; https://www.figure.ai/news/introducing-figure-03
 - <https://www.figure.ai/news/series-c>
 - <https://www.figure.ai/figure>
 - <https://www.figure.ai/>
 - <https://www.figure.ai/news/introducing-figure-03>
 - <https://www.figure.ai/news/f-03-at-bmw>
 - <https://www.figure.ai/news>
+- <https://theresarobotforthat.com/blog/figure-03-price/>
 
 ## Per-attribute verification
 

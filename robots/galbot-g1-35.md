@@ -2,15 +2,19 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galbot-g1-35/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The maker quotes 8 h runtime, while distributor Canada Satellite advertises 10 h: ask for the current specification sheet. Ask which end effector (hand, suction cup or gripper) is included and how many remote operators support a fleet.
 
 ## Specifications
 
 - **Height (cm)**: 173
 - **Weight (kg)**: 92.5
-- **Payload or carry (kg)**: 5
+- **Payload or carry (kg)**: 5 per arm; 10 combined, measured at the wrist centre (maker)
 - **Runtime (hours)**: 8
-- **Walking speed (km/h)**: Not disclosed
+- **Walking speed (km/h)**: 5.4 (wheeled maximum)
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-06 (G1 public introduction)
 - **Platform and mobility**: Wheeled humanoid on 4-wheel omnidirectional chassis (600×600 mm); 650 mm leg-lift travel; max 1.5 m/s; IP54
@@ -20,9 +24,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Software**: AI-driven control; multimodal perception; voice recognition
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Maker claims fully autonomous picking, packing and dispatch in about 100 instant-retail warehouses, running for over 18 months. Independent confirmation and supervision ratio not found.
 
 ## Market
 
+- **Price and availability**: Distributor Robots Europa: 114,629.28 EUR, subject to availability, VAT basis not stated on the page (checked 2026-12-15). The maker page has a Buy Now link without a price.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -60,10 +66,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Corrected: Weight (kg) 85 → 92.5 | https://www.galbot.com/g1
 - 2026-11-19 | Corrected: Power (hours) 10 → 8 | https://www.galbot.com/g1
 - 2026-12-03 | Introduction-date review | 2024-06 | Galbot | G1 public introduction | https://www.youtube.com/watch?v=9ML9mOcHSQA | Scope: Official introduction video 17 June 2024; corrects inherited 2025 which belongs to later commercialization.
+- 2026-12-15 | Updated: Price / availability, Walk (km/h), Payload/carry (kg), Autonomy / supervision, Buyer checks | https://www.robotseuropa.com/eu-es/Galbot-G1.htm ; https://www.galbot.com/g1 ; https://www.canadasatellite.ca/Galbot-G1.htm
 - <https://www.linkedin.com/posts/galbot-robotics_galbot-humanoidrobotics-embodiedai-activity-7409150979117617154-dGxi>
 - <https://www.galbot.com/>
 - <https://www.galbot.com/g1>
 - <https://www.youtube.com/watch?v=9ML9mOcHSQA>
+- <https://www.robotseuropa.com/eu-es/Galbot-G1.htm>
+- <https://www.canadasatellite.ca/Galbot-G1.htm>
 
 ## Per-attribute verification
 

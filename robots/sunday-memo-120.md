@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/sunday-memo-120/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,8 +10,14 @@ Beta participation is not general retail or routine commercial operation. The ti
 
 ## Specifications
 
+- **Height (cm)**: 170
+- **Weight (kg)**: ~77 (170 lb; rounded conversion)
+- **Runtime (hours)**: 4 (maker; activity not specified)
+- **Walking speed (km/h)**: 3.6 (wheeled base, navigation maximum)
 - **Unveiled**: 2025-11-19 (Memo public introduction)
 - **Platform and mobility**: Household robot with wheeled base and passive stability
+- **Degrees of freedom and grippers**: Arms 2x7, hands 2x4 (maker)
+- **Battery and charging**: 1 h charge (maker); self-charging announced for the beta programme; capacity not published
 - **Software**: ACT-2 model for the Fall 2026 household beta; Skill Capture Glove demonstrations; company describes OTA updates
 - **Voice**: Voice commands, physical buttons and companion app, according to Sunday beta report
 - **Autonomy and supervision**: Sunday reports 99.8% of laundry TASK TIME without teleoperator control across 1,860 garments and 121 missions over several weeks in 20 beta homes; remaining 0.2% involved interventions averaging &lt;3 minutes. Single ACT-2 model, no home-specific post-training at deployment. Manufacturer report, not independent task-success measurement
@@ -43,10 +49,12 @@ Beta participation is not general retail or routine commercial operation. The ti
 - 2026-11-19 | Added: Careers | https://www.sunday.ai/
 - 2026-12-03 | Introduction-date review | 2025-11-19 | Sunday | Memo public introduction | https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html | Scope: Issuer emerges from stealth and introduces Memo; late 2026 beta is separate.
 - 2026-12-10 | Updated beta availability, controls and autonomy denominator from dated manufacturer report; existing aggregate beta-programme evidence retained without duplicate rows. | https://www.sunday.ai/blog/beta
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Walk (km/h), Power (hours), Battery / charging, DoF / grippers | https://www.sunday.ai/technology
 - <https://www.sunday.ai/blog/series-b>
 - <https://www.sunday.ai/>
 - <https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html>
 - <https://www.sunday.ai/blog/beta>
+- <https://www.sunday.ai/technology>
 
 ## Per-attribute verification
 

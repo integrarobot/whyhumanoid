@@ -2,21 +2,28 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/maxtronics-nao6-250/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+The maker lists a NAO7 project: ask for its date and NAO6 support period. Runtime is 60 min in active use, so plan charging between classes. Seller price and warranty differ widely between Europe and the US. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 57.4
+- **Weight (kg)**: 5.48
+- **Runtime (hours)**: 1 active use / 1.5 normal use
 - **Unveiled**: 2018-06 (NAO sixth-generation product announcement)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 25 DoF: head 2, arms 5 each, pelvis 1, legs 5 each, hands 1 each
+- **Sensors and compute**: 2 front 5 MP cameras, 4 microphones, 2 front sonars, 4 force sensors per foot, inertial unit; Intel Atom E3845
+- **Battery and charging**: Lithium-ion, 21.6 V, 2.9 Ah, 62.5 Wh; 90 min charge
+- **Software**: Embedded C++ and Python on a Yocto-based Linux; Choregraphe low-code tool and SDK
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Génération Robots, RobotLAB. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Generation Robots: from 8,350 EUR excl. VAT (10,020 incl.), delivery within 3 weeks, 2-year warranty. RobotLAB (US): from 16,990 USD, purchase or lease (checked 2026-12-15).
 
 ## Company
 
@@ -32,10 +39,12 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: NAO6; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2018-06 | JTP, NAO distributor | NAO sixth-generation product announcement | https://www.jtp.co.jp/news/2018-06-27-001-2/ | Scope: Contemporaneous distributor announces new NAO6 model, distinct from original NAO 2006. Later Maxtronics distribution does not reset model year.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Buyer checks | https://www.generationrobots.com/en/403100-programmable-humanoid-robot-nao-v6.html ; https://maxtronics.com/wp-content/uploads/nao-v6-datasheet-en-20260605-maxtronics\_v5.pdf ; https://maxtronics.com/en/nao6/
 - <https://maxtronics.com/en/nao6/>
 - <https://www.generationrobots.com/en/403100-programmable-humanoid-robot-nao-v6.html>
 - <https://www.robotlab.com/store/nao/>
 - <https://www.jtp.co.jp/news/2018-06-27-001-2/>
+- <https://maxtronics.com/wp-content/uploads/nao-v6-datasheet-en-20260605-maxtronics_v5.pdf>
 
 ## Per-attribute verification
 

@@ -2,30 +2,34 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/feather-feather-126/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-1.3 m/s is base speed; measure consumption with specific payload and tasks
+1.3 m/s is base speed; measure consumption with specific payload and tasks. The base price includes no end effector: standard grippers add USD 1,200 and 6-DoF hands USD 8,500
 
 ## Specifications
 
+- **Weight (kg)**: 105 (maker, fully configured)
+- **Payload or carry (kg)**: 1.8 per arm sustained, 6.8 peak, both with the arm fully extended (maker)
 - **Runtime (hours)**: 10
 - **Walking speed (km/h)**: 4.68 (wheeled maximum)
 - **Running speed (km/h)**: Not applicable (wheels)
 - **Unveiled**: 2026-09-24 (Introducing Feather original maker launch video)
 - **Platform and mobility**: Wheeled; Holonomic base; lift travel 600 mm
-- **Degrees of freedom and grippers**: Interchangeable end effectors and computing; claimed reach 1 m
-- **Battery and charging**: Two swappable batteries; up to 10 h claimed
+- **Degrees of freedom and grippers**: 23 DoF: 7 per arm, 2 neck, 1 torso, 6 base; interchangeable parallel grippers or 6-DoF hands; claimed reach 1 m
+- **Sensors and compute**: ZED 2i, ZED X or ZED X Mini head camera; optional wrist cameras; 4-microphone array; Jetson Nano, AGX Orin or Thor
+- **Battery and charging**: Two swappable batteries; 48 V, 50 Ah; up to 10 h claimed at a 240 W load
 - **Software**: Open Python / ROS 2 SDK; simulation and teleoperation
 - **Autonomy and supervision**: Built-in teleoperation; autonomy depends on policies and application
 
 ## Market
 
-- **Price and availability**: USD 29,990 promotional; USD 32,990 reference; website claims shipping
+- **Price and availability**: USD 32,990 Standard; USD 47,040 Performance (Orin, ZED X, 6-DoF hands); USD 16,995 bare chassis (maker configurator, read 2026-12-15). USD 29,990 promotional price recorded earlier; website claims shipping
 
 ## Company
 
+- **Company country**: USA
 - **Valuation**: Not verified
 - **Rounds**: Not verified
 - **Investors**: Not verified
@@ -46,9 +50,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://feather.dev/
 - 2026-12-03 | Pending-introduction follow-up | Date remains unverified. The dated report announces funding and says a bigger product launch is still ahead. It does not establish the first public presentation year of this exact robot; no year assigned from the financing date. | Reviewed source: https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/
 - 2026-12-03 | Remaining-34 introduction-date review | 2026-09-24 | Feather Robotics | Introducing Feather original maker launch video | https://www.youtube.com/watch?v=3TeEwk3wK8w | Scope: Original YouTube player metadata confirms title Introducing Feather, maker channel @Feather\_Robotics, www.feather.dev description, and publish/upload 2026-09-24. This replaces the previously rejected financing-only evidence with a dated primary robot presentation.
+- 2026-12-15 | Updated: Country, Weight (kg), Payload/carry (kg), DoF / grippers, Sensors / compute, Battery / charging, Price / availability, Buyer checks | https://feather.dev/ ; https://feather.dev/technology ; https://feather.dev/build
 - <https://feather.dev/>
 - <https://techcrunch.com/2026/09/24/meet-feather-the-startup-building-the-android-of-robotics-for-developers/>
 - <https://www.youtube.com/watch?v=3TeEwk3wK8w>
+- <https://feather.dev/technology>
+- <https://feather.dev/build>
 
 ## Per-attribute verification
 

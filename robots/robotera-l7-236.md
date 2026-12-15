@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotera-l7-236/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,21 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 171
+- **Weight (kg)**: 65 (without dexterous hands)
+- **Payload or carry (kg)**: 20 with both arms
+- **Running speed (km/h)**: 14.4 (maker, at launch)
 - **Unveiled**: 2025-07 (L7 public launch)
-- **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources. Can be switched between full body and upper body only
+- **Degrees of freedom and grippers**: 55 total; 7-axis arms, 12-DoF hands, 3-DoF waist
+- **Sensors and compute**: Binocular vision, 3D LiDAR and microphone array; compute not published by the maker, according to the distributor
+- **Battery and charging**: Lithium battery with BMS; capacity, runtime and charging time not published by the maker, according to the distributor
+- **Software**: ERA-42 vision-language-action model; SDK access requires confirmation
+- **Autonomy and supervision**: ERA-42 model and full-body teleoperation (distributor page); autonomy level and required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 78,333.27, reduced from EUR 95,528.33, at Robots Europa (distributor, checked 2026-12-15); 4-6 weeks for delivery. Tax basis not stated; country eligibility, stock and lead time require confirmation
 
 ## Company
 
@@ -32,9 +40,11 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: L7; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025-07 | ROBOTERA | L7 public launch | https://www.tmxnewsfile.com/release/260326/ROBOTERA-Unveils-ROBOT-L7-A-FullSize-Bipedal-Humanoid-Robot-That-Dances-and-Works | Scope: Company-issued Newsfile release 28 July says recently launched; month precision, not report date as exact event day.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Autonomy / supervision, Height (cm), Weight (kg), Run (km/h) | https://www.robotseuropa.com/eu-es/RobotEra-L7-Bipedal-Humanoid-Robot.htm ; https://www.ithome.com/0/869/844.htm
 - <https://www.robotera.com/en/robotics/L7.html>
 - <https://www.robotseuropa.com/eu-es/RobotEra-L7-Bipedal-Humanoid-Robot.htm>
 - <https://www.tmxnewsfile.com/release/260326/ROBOTERA-Unveils-ROBOT-L7-A-FullSize-Bipedal-Humanoid-Robot-That-Dances-and-Works>
+- <https://www.ithome.com/0/869/844.htm>
 
 ## Per-attribute verification
 

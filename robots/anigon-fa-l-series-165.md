@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/anigon-fa-l-series-165/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-"Reference specification": values may change. 97% success is in defined base tasks; 24/7 depends on battery rotation and duty cycle (company)
+"Reference specification": values may change. 97% success is in defined base tasks, on an internal evaluation set; the sample size and test date fields are blank. 24/7 depends on battery rotation and duty cycle (company) and cites a pilot deployment. Payload has no figure.
 
 ## Specifications
 
@@ -53,6 +53,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://anigon.ch/
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://anigon.ch/
+- 2026-12-15 | Updated: Buyer checks | https://anigon.ch/
 - <https://anigon.ch/>
 - <https://anigon.ch/company/>
 

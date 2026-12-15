@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/nori-nori-a3-119/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -15,14 +15,15 @@ Price and date are manufacturer offers; delivery and performance unverified
 - **Unveiled**: 2026-08 (Nori A3 public launch)
 - **Platform and mobility**: Bimanual platform; base/form unconfirmed
 - **Degrees of freedom and grippers**: 7+1 DoF per arm (including end effector)
-- **Sensors and compute**: 4 RGB cameras, 720p/30 fps; 12 m LiDAR; audio
+- **Sensors and compute**: 4 RGB cameras, 720p/30 fps, on grippers, head and neck; 12 m LiDAR; audio
 - **Battery and charging**: 6–8 h claimed; conditions unspecified
+- **Software**: Open-source SDK access included with the order (maker)
 - **Voice**: Speaker and microphone for spoken commands
 - **Autonomy and supervision**: Nori Lab app; task teaching and skills library
 
 ## Market
 
-- **Price and availability**: USD 1,688 full price; shipping planned fall 2026
+- **Price and availability**: USD 1,688 full price; orders made now expected to ship late December 2026 to early January 2027 (maker); earlier plan was fall 2026
 
 ## Company
 
@@ -44,8 +45,10 @@ Price and date are manufacturer offers; delivery and performance unverified
 - **Model identity**: NORI A3; website announcement / sales offer
 - 2026-11-19 | https://www.norirobotics.com/
 - 2026-12-03 | Introduction-date review | 2026-08 | Electronics360 / Nori announcement | Nori A3 public launch | https://electronics360.globalspec.com/article/24104/nori-a3-us-made-humanoid-robot-unveiled-for-1-688 | Scope: Contemporaneous 24 August 2026 launch report corroborates issuer LinkedIn launch post; no exact first event day established.
+- 2026-12-15 | Updated: Price / availability, Software, Sensors / compute | https://www.norirobotics.com/preorder; https://www.norirobotics.com/
 - <https://www.norirobotics.com/>
 - <https://electronics360.globalspec.com/article/24104/nori-a3-us-made-humanoid-robot-unveiled-for-1-688>
+- <https://www.norirobotics.com/preorder>
 
 ## Per-attribute verification
 

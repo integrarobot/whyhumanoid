@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/highlanders-n-260/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -17,7 +17,7 @@ Manufacturer describes 8 kg per arm or 12 kg with both arms; conditions and duty
 
 ## Market
 
-- **Price and availability**: Mass production targets summer 2027, according to the manufacturer; no customer delivery, commitment or price established.
+- **Price and availability**: Mass production targets summer 2027 at 1,000 units a month, according to the manufacturer; no customer delivery, commitment or price established.
 
 ## Company
 
@@ -34,6 +34,7 @@ Manufacturer describes 8 kg per arm or 12 kg with both arms; conditions and duty
 - **Model identity**: N prototype. Highlanders reported a walking demonstration at SEMICON Japan in Tokyo in December 2026; this is not a customer deployment.
 - 2026-12-11 | Manufacturer SEMICON release: walking demonstration, not customer operation | https://prtimes.jp/main/html/rd/p/000000014.000156831.html
 - 2026-12-11 | Mitsubishi Motors source: July exploratory MOU | https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2026/20260709\_1.html
+- 2026-12-15 | Updated: Price / availability | https://highlanders.co.jp/en/n
 - <https://highlanders.co.jp/en/n>
 - <https://prtimes.jp/main/html/rd/p/000000014.000156831.html>
 - <https://www.mitsubishi-motors.com/en/newsroom/newsrelease/2026/20260709_1.html>

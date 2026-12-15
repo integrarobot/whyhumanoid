@@ -2,20 +2,20 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zj-humanoid-naviai-i3-209/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Specifications from official product page; not independently tested
+Ask whether 9 km/h is walking or running: the maker text says step speed, Ningbo Daily says running. Specifications from official product page; not independently tested
 
 ## Specifications
 
 - **Height (cm)**: 180
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Weight (kg)**: 80 (Ningbo Daily)
+- **Payload or carry (kg)**: 25 (maker, via ZOL)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: 9 max
-- **Running speed (km/h)**: Not verified
+- **Running speed (km/h)**: 9 max (Ningbo Daily)
 - **Unveiled**: 2025-11 (NAVIAI i3 public launch)
 - **Platform and mobility**: Full-size bipedal humanoid; 360 N·m max joint torque
 - **Degrees of freedom and grippers**: 37 whole body
@@ -28,7 +28,7 @@ Specifications from official product page; not independently tested
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; maker was preparing mass production in November 2025 (Ningbo Daily)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,9 +53,11 @@ Specifications from official product page; not independently tested
 - 2026-11-19 | Added: Careers | https://www.zj-humanoid.com/
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (homepage field matches official site)
 - 2026-12-03 | Introduction-date review | 2025-11 | Ningbo Daily | NAVIAI i3 public launch | https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content\_245755.html | Scope: Contemporaneous reporter account 13 November 2025 describes launch yesterday; other local reporting says 11 November, so month precision.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Weight (kg), Run (km/h), Buyer checks | https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content\_245755.html ; https://news.zol.com.cn/1157/11571813.html
 - <https://www.zj-humanoid.com/zujian/2>
 - <https://www.zj-humanoid.com/>
 - <https://epaper.cnnb.com.cn/nbrb/pc/content/202511/13/content_245755.html>
+- <https://news.zol.com.cn/1157/11571813.html>
 
 ## Per-attribute verification
 

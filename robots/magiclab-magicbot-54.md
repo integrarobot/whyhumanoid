@@ -2,24 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/magiclab-magicbot-54/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Maker pages disagree: magiclab.top gives speed ≥4 km/h, the global page ≥2 m/s and 15 kg for both arms. Weight is about 70 kg on both pages. Confirm figures in the offer
 
 ## Specifications
 
 - **Height (cm)**: 174
 - **Weight (kg)**: 67.5
-- **Payload or carry (kg)**: 20
-- **Runtime (hours)**: 4-5
-- **Walking speed (km/h)**: Not disclosed
+- **Payload or carry (kg)**: 20 (earlier figure); current maker page: up to 7.5 per arm and 40 whole-body static
+- **Runtime (hours)**: 4-5 (earlier figure); 3-5 on the current maker page (laboratory conditions)
+- **Walking speed (km/h)**: ≥4 (motion speed, laboratory conditions, maker)
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024 (MagicBot first-generation introduction)
 - **Platform and mobility**: Bipedal humanoid; MagicBot general-purpose platform, not MagicBot Z1.
+- **Degrees of freedom and grippers**: 42 active DoF: neck 2, arms 7 each, waist 2, legs 6 each; hands 11 DoF each, 6 active (maker)
+- **Sensors and compute**: 3D LiDAR, 2 depth cameras, 3 fisheye cameras; 8-core CPU and 100 TOPS AI processor (maker)
+- **Battery and charging**: 25 Ah (1.35 kWh); 3 h charge (maker)
 - **Software**: MagicNet multi-robot system; SDK
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Autonomous navigation and obstacle avoidance with manual mapping; smartphone, tablet and controller control (maker); no intervention rate published
 
 ## Market
 
+- **Price and availability**: Price not published; maker site has a Purchase link and the global site offers contact (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -42,14 +51,17 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
-- **Model identity**: Magicbot | technical specifications pending; partial website/funding review
+- **Model identity**: MagicBot Gen1 (full-size), magiclab.top/en/human and magiclabglobal.com checked 2026-12-15; not MagicBot Z1
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-23 | Platform / mobility only reviewed: Manufacturer brochure explicitly labels MagicBot general-purpose bipedal humanoid. | https://www.magiclabglobal.com/uploads/file/20260716/humanoid-robot-brochure-digital-version-cn-en-1031.pdf
 - 2026-12-03 | Introduction-date review | 2024 | MagicLab | MagicBot first-generation introduction | https://www.magiclab.top/en/news/53 | Scope: Issuer December 2024 account describes existing robot and plans next generation for Q1 2025; corroborated by original Morgan Stanley exhibit 61 and contemporaneous January 2024 introduction reporting.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Autonomy / supervision, Walk (km/h), Buyer checks, Model checked | https://www.magiclab.top/en/human ; https://www.magiclabglobal.com/products/magicbot-gen1/
 - <https://magiclab.top/>
 - <https://www.magiclab.top/en/>
 - <https://www.magiclabglobal.com/uploads/file/20260716/humanoid-robot-brochure-digital-version-cn-en-1031.pdf>
 - <https://www.magiclab.top/en/news/53>
+- <https://www.magiclab.top/en/human>
+- <https://www.magiclabglobal.com/products/magicbot-gen1/>
 
 ## Per-attribute verification
 

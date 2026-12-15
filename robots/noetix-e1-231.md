@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noetix-e1-231/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,22 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 136
+- **Weight (kg)**: 36-40 (Robotics Center listing gives 36 total and 40 net)
+- **Payload or carry (kg)**: 5 max arm payload (Robotics Center listing)
+- **Runtime (hours)**: 1-2 (Robots Europa listing)
+- **Walking speed (km/h)**: 4.3 (1.2 m/s, Robots Europa listing)
 - **Unveiled**: 2025 (E1 product introduction)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: Legs 6 each; arms 5 each, 7 optional (Robotics Center listing)
+- **Sensors and compute**: Depth camera, IMU; RK3588s CPU, 6 TOPS base compute (Robotics Center listing)
+- **Battery and charging**: 48 V, 9 Ah, quick release (Robotics Center listing)
+- **Software**: E1 SDK with DDS interface and high-level controller (Robots Europa listing)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 19,100.90, tax basis not stated (Robots Europa, distributor). Confirm country eligibility, stock and lead time
 
 ## Company
 
@@ -32,10 +41,12 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: E1; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | Noetix Robotics | E1 product introduction | https://web.noetixrobotics.com/docs/通用人形机器人/E1%20人形机器人交付文档/ | Scope: Manufacturer manual explicitly states E1 was introduced in 2025.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Walk (km/h) | https://www.robotseuropa.com/eu-es/Noetix-E1-Embodied-Intelligence-Humanoid-Robot.htm ; https://www.roboticscenter.ai/store/product/noetix-e1-robot/
 - <https://www.noetixrobotics.com/en/about/>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-EDU-Embodied-Intelligence-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/Noetix-E1-Embodied-Intelligence-Humanoid-Robot.htm>
 - <https://web.noetixrobotics.com/docs/%E9%80%9A%E7%94%A8%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA/E1%20%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A4%E4%BB%98%E6%96%87%E6%A1%A3/>
+- <https://www.roboticscenter.ai/store/product/noetix-e1-robot/>
 
 ## Per-attribute verification
 

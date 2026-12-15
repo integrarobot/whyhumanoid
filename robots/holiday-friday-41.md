@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/holiday-friday-41/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+First delivery is dated 2026-11, so there is little field history. Ask for reference sites, payload, runtime per battery and the safety assessment for work next to people.
 
 ## Specifications
 
@@ -13,13 +17,17 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-07 (FRIDAY public unveiling)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Wheeled mobile humanoid, not bipedal
+- **Degrees of freedom and grippers**: 64 DoF in total (maker home page)
+- **Sensors and compute**: In-house tactile sensors covering 80% of the hand (maker)
+- **Battery and charging**: Hot-swappable battery packs (iTechPost, citing the company); capacity and runtime not stated
+- **Software**: In-house stack: planning, control and Holiday Sim built on Newton (maker); no public SDK found
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: No public price. Maker timeline: on-site pilots with industrial customers from 2025-11 and first customer delivery in 2026-11; customers not named.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -43,10 +51,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Friday | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.mk.co.kr/news/it/12097011 ; https://en.sedaily.com/business/2026/07/13/humanoid-developer-holiday-robotics-raises-155-billion-won
 - 2026-12-03 | Introduction-date review | 2025-07 | Holiday Robotics | FRIDAY public unveiling | https://holiday-robotics.com/careers/corl/ | Scope: Maker timeline explicitly states 2025.07 FRIDAY unveiled; January 2026 demo is later.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, DoF / grippers, Sensors / compute, Platform / mobility, Software, Buyer checks | https://holiday-robotics.com/careers/corl/ ; https://www.itechpost.com/articles/236828/20260727/holiday-robotics-raises-105m-series-funding-scale-friday-wheeled-humanoid-robot.htm ; https://holiday-robotics.com/
 - <https://holiday-robotics.com/>
 - <https://www.mk.co.kr/news/it/12097011>
 - <https://en.sedaily.com/business/2026/07/13/humanoid-developer-holiday-robotics-raises-155-billion-won>
 - <https://holiday-robotics.com/careers/corl/>
+- <https://www.itechpost.com/articles/236828/20260727/holiday-robotics-raises-105m-series-funding-scale-friday-wheeled-humanoid-robot.htm>
 
 ## Per-attribute verification
 

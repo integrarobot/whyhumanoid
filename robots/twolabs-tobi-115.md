@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/twolabs-tobi-115/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -11,7 +11,11 @@ Official site describes RL environments, evaluations and training datasets for A
 ## Specifications
 
 - **Unveiled**: 2026 (Tobi public design announcement)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Semi-humanoid design for nursing homes (company launch text); mobility not stated
+
+## Market
+
+- **Price and availability**: Not offered. Tobi was announced as a first robot design; the company site now describes only training environments, evaluations and datasets (checked 2026-12-15)
 
 ## Company
 
@@ -33,8 +37,10 @@ Official site describes RL environments, evaluations and training datasets for A
 - **Model identity**: Tobi | technical specifications pending; partial website/funding review
 - 2026-11-19 | https://www.twolabs.ai/
 - 2026-12-03 | Introduction-date review | 2026 | Twolabs / Y Combinator public posts | Tobi public design announcement | https://www.nitter.cf/twolabsai | Scope: Issuer and YC's 26 May 2026 Tobi public announcement, retrieved through indexed archive. Coming-soon wording and nursing-home plans are not proof of finished hardware or delivery. Year precision.
+- 2026-12-15 | Updated: Price / availability, Platform / mobility | https://www.ycombinator.com/companies/twolabs
 - <https://www.twolabs.ai/>
 - <https://www.nitter.cf/twolabsai>
+- <https://www.ycombinator.com/companies/twolabs>
 
 ## Per-attribute verification
 

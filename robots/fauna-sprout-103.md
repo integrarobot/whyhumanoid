@@ -2,17 +2,17 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fauna-sprout-103/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Distinguish an application-development tool from household autonomy ready for any task
+Distinguish an application-development tool from household autonomy ready for any task. Indoor use only, IP20; 12-month hardware and 90-day software warranty
 
 ## Specifications
 
 - **Height (cm)**: 107
 - **Weight (kg)**: 22.7
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: Per arm, forward raise: 0.7 sustained; 1.75 under 90 s; 3.7 under 10 s. Bent elbow: 1.1 / 5.0 / 11.2 (maker, theoretical; teleoperation controller may not support them)
 - **Runtime (hours)**: 3–3.5
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
@@ -20,15 +20,15 @@ Distinguish an application-development tool from household autonomy ready for an
 - **Platform and mobility**: Compact bipedal humanoid for development
 - **Degrees of freedom and grippers**: 29 DoF; arms 6; legs 5 per side; 1-DoF grippers
 - **Sensors and compute**: ZED 2i; 4 ToF sensors; IMU; Jetson AGX Orin 64 GB; 1 TB SSD
-- **Battery and charging**: Swappable battery; claimed 3–3.5 h
-- **Software**: Full SDK access; modular autonomy; whole-body teleoperation
+- **Battery and charging**: Swappable battery; claimed 3-3.5 h; 46.8 V nominal, 5,000 mAh standard or 10,000 mAh extended Li-ion pack
+- **Software**: Full SDK access, Python / C++ API, Foxglove integration; Isaac Sim, Gazebo and MuJoCo compatible; modular autonomy; whole-body teleoperation
 - **Voice**: Custom voices (retail/entertainment use cases, company)
 - **Clothed**: Not disclosed
 - **Autonomy and supervision**: Modular autonomy, SDK and whole-body teleoperation
 
 ## Market
 
-- **Price and availability**: Creator Edition; manufacturer claims shipping; price by quotation
+- **Price and availability**: Creator Edition; manufacturer claims shipping; price by quotation, about USD 50,000 according to eWeek. Amazon acquired Fauna Robotics in March 2026: confirm that new orders are accepted
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -55,9 +55,12 @@ Distinguish an application-development tool from household autonomy ready for an
 - 2026-11-19 | https://faunarobotics.com/
 - 2026-11-19 | Corrected: V Not disclosed → Custom voices (retail/entertainment use cases, company) | https://faunarobotics.com/
 - 2026-12-03 | Introduction-date review | 2026-01-27 | Fauna Robotics | Sprout unveiling | https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse\_little-text-block | Scope: Issuer release explicitly announces debut robot and emergence from stealth on 27 January 2026.
+- 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, Software, Price / availability, Buyer checks | https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413\_Sprout\_Specifications.pdf; https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/
 - <https://faunarobotics.com/product>
 - <https://faunarobotics.com/>
 - <https://faunarobotics.com/news/fauna-robotics-launches-sprout-the-easiest-way-to-build-with-humanoids?trk=article-ssr-frontend-pulse_little-text-block>
+- <https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf>
+- <https://www.eweek.com/news/amazon-acquires-fauna-robotics-humanoid-sprout/>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/vanar-generation-1-95/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -20,11 +20,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Early prototype as of February 2025; not on sale. Stated goal: a price comparable to a motorcycle in India. No later update found and the recorded website did not resolve (2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
 
-- **Company country**: Not disclosed
+- **Company country**: India
 - **Listing**: Private
 - **Valuation**: Not verified
 - **Rounds**: Not verified
@@ -42,6 +43,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Generation 1 | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review | 2025-02-21 | Vanar Robotics supplier profile | Vanar Generation 1 public introduction | https://vanarrobotics.roboind.com/introduce/ | Scope: Supplier-authored company introduction explicitly records first-generation prototype unveiling 21 February 2025; no technical measurements adopted.
+- 2026-12-15 | Updated: Price / availability, Country, Buyer checks | https://vanarrobotics.roboind.com/introduce/
 - <http://vanarrobots.com/>
 - <https://vanarrobotics.roboind.com/introduce/>
 

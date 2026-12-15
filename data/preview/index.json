@@ -281,7 +281,7 @@
   },
   {
    "id": "software",
-   "snapshot": "2026-12-14T09:52:27.005Z",
+   "snapshot": "2026-12-15T12:57:45.385Z",
    "title": "Software and world models",
    "description": "Robot foundation models, VLA models, world models and robotics software.",
    "entries_total": 198,
@@ -1074,7 +1074,7 @@
   },
   {
    "id": "other-robots",
-   "snapshot": "2026-12-14T09:52:27.005Z",
+   "snapshot": "2026-12-15T12:57:45.385Z",
    "title": "Other robots",
    "description": "Non-humanoid and educational robots tracked alongside the humanoid catalogue.",
    "entries_total": 581,
