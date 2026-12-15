@@ -7840,6 +7840,32 @@
         "differences": 0,
         "unexpected_changes": 0
       }
+    },
+    {
+      "plan_id": "WP-20261215-la-rabida-historical-case-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-la-rabida-historical-case-01.json",
+      "editions": [
+        "gmv:2022-11-07:cobot-laboratorios-cepsa"
+      ],
+      "status": "awaiting_write",
+      "operations": 1,
+      "cells": 19,
+      "private_cells": 19,
+      "public_plan_sha256": "32d710a274a6f35e08aa08f78516aec87df050d4caba92b981b14a4749fb8551",
+      "request": "WH-20261215-GMV-LA-RABIDA-MASTER-CLAUDE",
+      "scope": "One historical case in Other Robots, at family level. No model, provider or other record changes. The UR5e model link stays pending.",
+      "private_payload": {
+        "delivery": "Local private file outside Git; path and SHA-256 given privately to Codex for read-only preflight.",
+        "cells": 19,
+        "sha256": "94bc7091b5c042b75cd259701f50d268093cdb5fc7491cd2a8c6518b74bbacc1"
+      },
+      "assigned_writer": "Claude (assigned by Javier for this one case)",
+      "blocked": {
+        "since": "2026-12-15",
+        "reason": "Claude's session has no native Google Sheets write tool: its Drive connector is read-only on this workbook (canEdit false), and no paid or retired service or new connector is approved.",
+        "needs": "An approved native Sheets write channel for Claude, or a new decision by Javier on who writes."
+      },
+      "release_hold": "REVIEW STATUS internal. D1 import and publication deferred by Javier."
     }
   ]
 }

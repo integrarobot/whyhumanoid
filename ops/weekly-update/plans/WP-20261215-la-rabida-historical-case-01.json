@@ -1,0 +1,242 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-la-rabida-historical-case-01",
+  "created_at": "2026-12-15T18:22:05Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T16:22:54.856Z",
+    "read_by": "Codex, read-only native check (headers, key index, row vacancy and case-tab metadata). Not a full export and not a Claude read."
+  },
+  "request": "WH-20261215-GMV-LA-RABIDA-MASTER-CLAUDE",
+  "assignment": {
+    "writer": "Claude",
+    "scope": "Assigned by Javier for this one case. The general phase roles of the plan contract do not change."
+  },
+  "hold": {
+    "review_status": "internal",
+    "since": "2026-12-15",
+    "decided_by": "Javier",
+    "text": "Internal. D1 import and publication deferred by Javier on 15 December 2026. The exact UR5e model link is pending."
+  },
+  "private_payload": {
+    "delivery": "Local private file outside Git, in the task's execution folder. Its path and SHA-256 are given privately to Codex for read-only preflight.",
+    "cells": 19,
+    "sha256": "94bc7091b5c042b75cd259701f50d268093cdb5fc7491cd2a8c6518b74bbacc1"
+  },
+  "editions": [
+    {
+      "edition_id": "gmv:2022-11-07:cobot-laboratorios-cepsa",
+      "url": "https://www.gmv.com/es/comunicacion/noticias/cobot-un-brazo-colaborativo-pionero-para-los-laboratorios-de-cepsa",
+      "title": "Cobot, un brazo colaborativo pionero para los laboratorios de Cepsa",
+      "published": "2022-11-07",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "cepsa-la-rabida-ur5e-cell",
+      "edition_id": "gmv:2022-11-07:cobot-laboratorios-cepsa",
+      "order": 1,
+      "title": "Cepsa La Rábida laboratory sample disposal cell (historical, 2022)",
+      "link": "https://www.gmv.com/es/comunicacion/noticias/cobot-un-brazo-colaborativo-pionero-para-los-laboratorios-de-cepsa",
+      "new_information": "One historical case for Other Robots, at family level (arms-workcells), from three case sources and one source for the change of name. The sources name a UR5e, which has no model record, so the model link stays empty.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No equivalent case in the scoped checks of 15 December 2026. The family and the manufacturer provider record already exist and are not changed."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "cepsa-la-rabida-ur5e-cell",
+      "kind": "append_row",
+      "sheet": "Other Robot Cases",
+      "row": 29,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "5f4a39d4833424cd5c3e7764b1907afa6f4c41e76debb0a70b0248f658ebf1f0"
+        },
+        "unique": [
+          {
+            "column": "B",
+            "header": "TITLE",
+            "value_hmac": "43ceec729ee6d24e3bc21b1f8fb4837469688db1109305580b3bc67e3722e4f2"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CASE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fb66c0deb4fe99f62130d097eb3301591630667b5d138858b42f89aa404d2f7b"
+        },
+        {
+          "column": "B",
+          "header": "TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bb162b598ef804ebfffb8dd34c940226eae4f5e7f274522bbb5e1cb1f8b47848"
+        },
+        {
+          "column": "C",
+          "header": "OPERATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eab4e6d796276dc40fdbcb5558536f727e702933b2e1f5165f3a6845c14608be"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "634bd9443857609f1bd6a022bf0ced59995e888420622bfec7e99dd62322d47b"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f11027e2aa702682883ee4e487f08a5f86cdf307c1ddec2ce1dbcba5206f18cb"
+        },
+        {
+          "column": "F",
+          "header": "MODEL IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "64925bfc7752ba0b7c6618aa203f00ffdd8d58e6b4dcdfedba48d9642a1895ec"
+        },
+        {
+          "column": "G",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b8f2bc21d9e3ce8fe36fdde3d06108db78882d14216deb158593e793505b607"
+        },
+        {
+          "column": "H",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ed4fa3a3fec898aa30cc7e050fdb9fb52c43327f716f8aaf71752af49b34ce07"
+        },
+        {
+          "column": "I",
+          "header": "SECTOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc0f99ffa593d8a9dc259827ed2205ac89e4c3232f8ba4150b6b0182f07586ef"
+        },
+        {
+          "column": "J",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6b09da879d9d16d8e28822a124177295d17febc2ab403840f479fc13a5a01e48"
+        },
+        {
+          "column": "K",
+          "header": "CONTROL MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f93c965b6dcc2ca9c1103c2b8ae7e07525c63fea3b81b6b03823c3ad3161153"
+        },
+        {
+          "column": "L",
+          "header": "EVIDENCE ORIGIN",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7ddcdff60380b1628d4fcce89beb26a74d89fa47aa63b57aece65e2c0ae04d91"
+        },
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd46a4c58699193ae34523fe05d2759d1b5f79426f24c22346ae0ec5ed5027a4"
+        },
+        {
+          "column": "N",
+          "header": "EXISTING DEPLOYMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "50e6688e751255895856befa747c4befe3fc97aaca4f77fa7a3ad5651a3d4026"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "656f8cc88b0cd5c92aa8b5622f2613106604fa5c21c641f59ac2f24b77efd412"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID COEXISTENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c0187315ee22cd3e1bd0b5d1c5bedcf92e9a19c7c69ebb8089a3fc32baf0f145"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d0ba03dd577525835b10920e7534f35d19bc184b2f00f46328bef019e367de23"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e1c480433ce018f9c5a26ed7e96025b37f3934646d4f1c39e03eee6f9e544a4d"
+        },
+        {
+          "column": "S",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b4313c10a94bee4e49444efccc476bf9c957ae815a34f43090ebec00e39d82f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gmv.com/es/comunicacion/noticias/cobot-un-brazo-colaborativo-pionero-para-los-laboratorios-de-cepsa",
+          "publisher": "GMV",
+          "published": "2022-11-07",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.gmv.com/sites/default/files/content/file/2022/11/07/111/case-study-cobot-laboratorio-cepsa.pdf",
+          "publisher": "Cepsa (case study hosted by GMV)",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://enertic.org/automatizacion-del-proceso-de-eliminacion-de-muestras-del-laboratorio-con-el-uso-de-cobots-para-ser-mas-seguros-eficientes-y-productivos/",
+          "publisher": "enerTIC (joint Cepsa and GMV award entry)",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.moeveglobal.com/en/the-company/moeve-history",
+          "publisher": "Moeve",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}
