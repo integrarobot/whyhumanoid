@@ -266,6 +266,105 @@
       "plan": "ops/weekly-update/plans/WP-20261210-europe-humanoids.json",
       "outcome": "pending_verification",
       "source_status": "No sufficient original for the particular input claim; existing related sources do not authenticate it"
+    },
+    {
+      "item": "ENCOS EC-A10020-P2-24 (CMP-ACT-075): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N·m peak torque where the compilation gives 330 N·m."
+    },
+    {
+      "item": "ENCOS EC-A13720-P1-11.4 (CMP-ACT-076): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N·m peak torque where the compilation gives 400 N·m."
+    },
+    {
+      "item": "LKMTech MG4010E-i10B-V3 (CMP-ACT-112): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG4010E-i36B-V3 (CMP-ACT-115): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG6012E-i8B-V3 (CMP-ACT-117): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG8016E-i6B-V3 (CMP-ACT-119): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG5010E-i36-V3 (CMP-ACT-120): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG8016E-i24B-V3 (CMP-ACT-126): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LKMTech MG10015E-i36-V3 (CMP-ACT-127): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source."
+    },
+    {
+      "item": "LUMOS LUM-P-60-05 (CMP-ACT-128): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The LUMOS motor page lists LUMOS-P-60-30 and LUMOS-P-104-24 only."
+    },
+    {
+      "item": "Xiaomi CyberGear Micromotor (CMP-ACT-195): specifications from the maker",
+      "needs": "A maker page, manual or datasheet with the figures of this exact model.",
+      "input": "Second maker-source pass over 20 actuators",
+      "found": "2026-12-15",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "outcome": "pending_verification",
+      "source_status": "The Xiaomi site refuses automated reading (HTTP 403). The unofficial translation stays as the recorded source."
     }
   ],
   "runs": [
@@ -7548,6 +7647,21 @@
         "sha256": "c6b263601a9854e42c95795a9645bd36326ec574f5f1796943e25223b23f105f"
       },
       "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-actuators-second-pass-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-actuators-second-pass-01.json",
+      "editions": [
+        "source:undated:actuators-maker-sources-second-pass"
+      ],
+      "status": "awaiting_write",
+      "operations": 16,
+      "cells": 144,
+      "private_cells": 0,
+      "public_plan_sha256": "a0a4866846732685c937d1041c4a95d1feaf792e6462bda485c1f7069052bf08",
+      "request": "WH-COMPONENTS-ACTUATORS-GROK-20261215",
+      "scope": "Nine existing actuator passports gain maker figures (9 Components updates) and 7 Component Classification updates. No new record, no row insertion, no robot relation. Eleven models stay pending in the plan.",
+      "content": "Published with the aggregate catalogue content after the write receipt and the readback."
     }
   ]
 }

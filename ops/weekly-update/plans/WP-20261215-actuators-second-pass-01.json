@@ -1,0 +1,1722 @@
+{
+ "contract": "whyhumanoid/workbook-plan@1",
+ "plan_id": "WP-20261215-actuators-second-pass-01",
+ "created_at": "2026-12-15T16:14:52Z",
+ "created_by": "Claude",
+ "basis": {
+  "workbook_modified_time": "2026-12-15T15:08:39.717Z"
+ },
+ "editions": [
+  {
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "url": "https://actuators.apps.grok.bot/",
+   "title": "Second maker-source pass over 20 actuators of the compilation",
+   "published": null,
+   "publication_date_status": "not_stated",
+   "observed_at": "2026-12-15",
+   "section": "Component product research",
+   "item_count": 20
+  }
+ ],
+ "items": [
+  {
+   "item_id": "actuator-060",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 1,
+   "title": "ENCOS EC-A10020-P2-24",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The ENCOS category lists EC-A10020-P1-12, not the P2-24 version, and the maker detail and download pages return no content. A shop gives 360 N·m peak torque where the compilation gives 330 N·m.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-075"
+   }
+  },
+  {
+   "item_id": "actuator-061",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 2,
+   "title": "ENCOS EC-A13720-P1-11.4",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The ENCOS categories read do not list EC-A13720-P1-11.4, and the maker detail and download pages return no content. A shop gives 380 N·m peak torque where the compilation gives 400 N·m.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-076"
+   }
+  },
+  {
+   "item_id": "actuator-062",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 3,
+   "title": "ENVO EM-CA-89",
+   "link": "https://www.envorobot.com/product-detail-89/index.html",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-077"
+   },
+   "ops": [
+    "op-001"
+   ]
+  },
+  {
+   "item_id": "actuator-097",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 4,
+   "title": "LKMTech MG4010E-i10B-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-112"
+   }
+  },
+  {
+   "item_id": "actuator-100",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 5,
+   "title": "LKMTech MG4010E-i36B-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-115"
+   }
+  },
+  {
+   "item_id": "actuator-102",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 6,
+   "title": "LKMTech MG6012E-i8B-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-117"
+   }
+  },
+  {
+   "item_id": "actuator-104",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 7,
+   "title": "LKMTech MG8016E-i6B-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-119"
+   }
+  },
+  {
+   "item_id": "actuator-105",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 8,
+   "title": "LKMTech MG5010E-i36-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-120"
+   }
+  },
+  {
+   "item_id": "actuator-111",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 9,
+   "title": "LKMTech MG8016E-i24B-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-126"
+   }
+  },
+  {
+   "item_id": "actuator-112",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 10,
+   "title": "LKMTech MG10015E-i36-V3",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LKMTech product and download pages answer HTTP 503. The distributor listing stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-127"
+   }
+  },
+  {
+   "item_id": "actuator-113",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 11,
+   "title": "LUMOS LUM-P-60-05",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The LUMOS motor page lists LUMOS-P-60-30 and LUMOS-P-104-24 only.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-128"
+   }
+  },
+  {
+   "item_id": "actuator-116",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 12,
+   "title": "LinkDynamics HT52",
+   "link": "https://www.linkdynamics.cn/HT52",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-131"
+   },
+   "ops": [
+    "op-002",
+    "op-003"
+   ]
+  },
+  {
+   "item_id": "actuator-117",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 13,
+   "title": "LinkDynamics PA43",
+   "link": "https://www.linkdynamics.cn/PA43",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-132"
+   },
+   "ops": [
+    "op-004",
+    "op-005"
+   ]
+  },
+  {
+   "item_id": "actuator-118",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 14,
+   "title": "LinkDynamics P50",
+   "link": "https://www.linkdynamics.cn/P50",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-133"
+   },
+   "ops": [
+    "op-006",
+    "op-007"
+   ]
+  },
+  {
+   "item_id": "actuator-119",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 15,
+   "title": "LinkDynamics P80",
+   "link": "https://www.linkdynamics.cn/xqp80hxmz",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-134"
+   },
+   "ops": [
+    "op-008",
+    "op-009"
+   ]
+  },
+  {
+   "item_id": "actuator-160",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 16,
+   "title": "Steadywin TT4510-10",
+   "link": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-175"
+   },
+   "ops": [
+    "op-010",
+    "op-011"
+   ]
+  },
+  {
+   "item_id": "actuator-168",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 17,
+   "title": "Steadywin TT4510-36",
+   "link": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-183"
+   },
+   "ops": [
+    "op-012",
+    "op-013"
+   ]
+  },
+  {
+   "item_id": "actuator-170",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 18,
+   "title": "Steadywin TT8116-9",
+   "link": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-185"
+   },
+   "ops": [
+    "op-014",
+    "op-015"
+   ]
+  },
+  {
+   "item_id": "actuator-180",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 19,
+   "title": "Xiaomi CyberGear Micromotor",
+   "link": "https://actuators.apps.grok.bot/",
+   "new_information": "No maker source with figures was found in the second pass.",
+   "outcome": "pending_verification",
+   "reason": "The Xiaomi site refuses automated reading (HTTP 403). The unofficial translation stays as the recorded source.",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-195"
+   }
+  },
+  {
+   "item_id": "actuator-181",
+   "edition_id": "source:undated:actuators-maker-sources-second-pass",
+   "order": 20,
+   "title": "mjbots qdd100 beta 3",
+   "link": "https://mjbots.com/products/qdd100-beta-3",
+   "new_information": "Maker figures with their source, locator and stated conditions; values that only the compilation records stay in the notes.",
+   "outcome": "planned",
+   "entity": {
+    "exists": true,
+    "where": "Components CMP-ACT-196"
+   },
+   "ops": [
+    "op-016"
+   ]
+  }
+ ],
+ "operations": [
+  {
+   "op_id": "op-001",
+   "item_id": "actuator-062",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 272,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-077"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "89 diameter x 76 mm"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "1300 g"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "Recorded only by the discovery compilation, not verified against the maker: reduction ratio 29:1; rated torque 25 N·m; peak torque 95 N·m; rated speed 83 rpm; maximum speed 101 rpm; voltage 48 V; mass 1320 g; outer diameter 89 mm; length 76.5 mm; integrated driver no. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The reducer backlash is printed as 6 arcsec; a reseller writes 6 arcmin. The discovery compilation records different values, kept here for reference and not used as specifications: rated torque 25 N·m; mass 1320 g; length 76.5 mm. Recorded only by the discovery compilation, not verified against the maker: integrated driver no. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Product page title: CA-89 cycloidal reduction joint\nhttps://www.envorobot.com/product-detail-89/index.html\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, ENVO EM-CA-89 (entry 62 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, parameter table (image ca89-product-parameters.png), EM-CA-89\nhttps://www.envorobot.com/product-detail-89/index.html\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, ENVO EM-CA-89 (entry 62 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: EM-CA-89\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: EM-CA-89\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 33 | N·m | Conditions and duration not stated by the maker | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15 |  | rated\npeak_torque | 95 | N·m | Peak, not continuous; duration not stated | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15 |  | peak\nrated_speed | 83 | rpm |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15 |  | rated\nmax_speed | 101 | rpm |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\ngear_ratio | 29:1 |  | Maker states 29 | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\nbacklash | 6 | arcsec | Reducer gear backlash as printed by the maker | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\noperating_voltage | 48 | V | Input voltage | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\nsupply_voltage_range | 24 to 55 | V |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\ncontinuous_current | 9.4 | A | Rated current (Arms) as the maker labels it | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15 |  | rated\npeak_current | 27.4 | A | Arms, as the maker labels it | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15 |  | peak\nmass | 1300 | g |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\ndimensions | 89 diameter x 76 | mm |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\nouter_diameter | 89 | mm |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\naxial_length | 76 | mm |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15\nmotor_demagnetisation_temperature | 110 | °C |  | https://www.envorobot.com/product-detail-89/index.html | Product page, parameter table (image ca89-product-parameters.png), EM-CA-89 | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Confirm the supply, bus and drive with the maker, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.envorobot.com/product-detail-89/index.html",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-002",
+   "item_id": "actuator-116",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 326,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-131"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "250 g"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker site now lists this product line under new XM names and publishes no numeric specification in the pages read. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 36:1; rated torque 2.3 N·m; peak torque 5.6 N·m; rated speed 111 rpm; maximum speed 167 rpm; voltage 48 V; mass 270 g; encoders 2; interface CAN; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker page for HT52 now shows the model name XM52-02-MC; its address and title keep the earlier name. The discovery compilation records different values, kept here for reference and not used as specifications: mass 270 g. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 36:1; rated speed 111 rpm; maximum speed 167 rpm; voltage 48 V; interface CAN; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Product menu: XM planetary joint modules\nhttps://www.linkdynamics.cn/HT52\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics HT52 (entry 116 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, specification cards (figures are images with a text label), XM52-02-MC\nhttps://www.linkdynamics.cn/HT52\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics HT52 (entry 116 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: HT52\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: HT52\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 2.3 | N·m | Conditions and duration not stated by the maker | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15 |  | rated\npeak_torque | 5.6 | N·m | Peak, not continuous; duration not stated | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15 |  | peak\ntorque_constant | 1.15 | N·m/A |  | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15\nmass | 250 | g | Maker states 0.25 kg | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15\nencoder_count | 2 |  | Dual magnetic encoder as the maker labels it | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15\nencoder_resolution | 15 | bit |  | https://www.linkdynamics.cn/HT52 | Product page, specification cards (figures are images with a text label), XM52-02-MC | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Confirm the supply, bus and drive with the maker, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/HT52",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-003",
+   "item_id": "actuator-116",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 121,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-131"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "Product menu: XM planetary joint modules",
+     "proposed": "Product page: XM52-02-MC planetary module"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/HT52",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-004",
+   "item_id": "actuator-117",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 327,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-132"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "263 g"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker site now lists this product line under new XM names and publishes no numeric specification in the pages read. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 20.25:1; rated torque 5 N·m; peak torque 18 N·m; rated speed 100 rpm; maximum speed 168 rpm; voltage 48 V; mass 263 g; encoders 2; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker page for PA43 now shows the model name XM53-05-MCF; its address and title keep the earlier name. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 20.25:1; rated speed 100 rpm; maximum speed 168 rpm; voltage 48 V; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Product menu: XM planetary joint modules\nhttps://www.linkdynamics.cn/PA43\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics PA43 (entry 117 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, specification cards (figures are images with a text label), XM53-05-MCF\nhttps://www.linkdynamics.cn/PA43\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics PA43 (entry 117 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: PA43\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: PA43\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 5 | N·m | Conditions and duration not stated by the maker | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15 |  | rated\npeak_torque | 18 | N·m | Peak, not continuous; duration not stated | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15 |  | peak\ntorque_constant | 3.42 | N·m/A |  | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15\nmass | 263 | g | Maker states 0.263 kg | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15\nencoder_count | 2 |  | Dual magnetic encoder as the maker labels it | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15\nencoder_resolution | 14 | bit |  | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15\npeak_torque_density | 68.44 | N·m/kg | Labelled torque density; equals the stated peak torque over the stated mass | https://www.linkdynamics.cn/PA43 | Product page, specification cards (figures are images with a text label), XM53-05-MCF | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Confirm the supply, bus and drive with the maker, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/PA43",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-005",
+   "item_id": "actuator-117",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 122,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-132"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "Product menu: XM planetary joint modules",
+     "proposed": "Product page: XM53-05-MCF planetary module"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/PA43",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-006",
+   "item_id": "actuator-118",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 328,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-133"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "390 g"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker site now lists this product line under new XM names and publishes no numeric specification in the pages read. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 36:1; rated torque 12 N·m; peak torque 36 N·m; rated speed 77 rpm; maximum speed 87 rpm; voltage 48 V; mass 390 g; encoders 2; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker page for P50 now shows the model name XM56-12-MCF; its address and title keep the earlier name. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 36:1; rated speed 77 rpm; maximum speed 87 rpm; voltage 48 V; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Product menu: XM planetary joint modules\nhttps://www.linkdynamics.cn/P50\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics P50 (entry 118 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, specification cards (figures are images with a text label), XM56-12-MCF\nhttps://www.linkdynamics.cn/P50\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics P50 (entry 118 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: P50\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: P50\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 12 | N·m | Conditions and duration not stated by the maker | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15 |  | rated\npeak_torque | 36 | N·m | Peak, not continuous; duration not stated | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15 |  | peak\ntorque_constant | 4.8 | N·m/A |  | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15\nmass | 390 | g | Maker states 0.39 kg | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15\nencoder_count | 2 |  | Dual magnetic encoder as the maker labels it | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15\nencoder_resolution | 14 | bit |  | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15\npeak_torque_density | 92.3 | N·m/kg | Labelled torque density; equals the stated peak torque over the stated mass | https://www.linkdynamics.cn/P50 | Product page, specification cards (figures are images with a text label), XM56-12-MCF | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Confirm the supply, bus and drive with the maker, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/P50",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-007",
+   "item_id": "actuator-118",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 123,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-133"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "Product menu: XM planetary joint modules",
+     "proposed": "Product page: XM56-12-MCF planetary module"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/P50",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-008",
+   "item_id": "actuator-119",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 329,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-134"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "810 g"
+    },
+    {
+     "column": "W",
+     "header": "Where to buy",
+     "expected_previous": "https://www.linkdynamics.cn/",
+     "proposed": "https://www.linkdynamics.cn/xqp80hxmz"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "https://www.linkdynamics.cn/",
+     "proposed": "https://www.linkdynamics.cn/xqp80hxmz"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker site now lists this product line under new XM names and publishes no numeric specification in the pages read. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 16:1; rated torque 20 N·m; peak torque 80 N·m; rated speed 70 rpm; maximum speed 100 rpm; voltage 48 V; mass 810 g; encoders 2; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker page for P80 now shows the model name XM86-30-MCF; its title still says P80 planetary module. The discovery compilation records different values, kept here for reference and not used as specifications: rated torque 20 N·m. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 16:1; rated speed 70 rpm; voltage 48 V; interface CAN / CAN-FD; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Product menu: XM planetary joint modules\nhttps://www.linkdynamics.cn/\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics P80 (entry 119 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, specification cards (figures are images with a text label), XM86-30-MCF\nhttps://www.linkdynamics.cn/xqp80hxmz\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, LinkDynamics P80 (entry 119 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: P80\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: P80\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and planetary reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 30 | N·m | Conditions and duration not stated by the maker | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15 |  | rated\npeak_torque | 80 | N·m | Peak, not continuous; duration not stated | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15 |  | peak\nmax_speed | 100 | rpm | Peak speed as the maker labels it | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15\nmass | 810 | g | Maker states 0.81 kg | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15\nencoder_count | 2 |  | Dual magnetic encoder as the maker labels it | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15\nencoder_resolution | 14 | bit |  | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15\npeak_torque_density | 98.8 | N·m/kg | Labelled torque density; equals the stated peak torque over the stated mass | https://www.linkdynamics.cn/xqp80hxmz | Product page, specification cards (figures are images with a text label), XM86-30-MCF | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Confirm the supply, bus and drive with the maker, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/xqp80hxmz",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-009",
+   "item_id": "actuator-119",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 124,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-134"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "F",
+     "header": "source_url",
+     "expected_previous": "https://www.linkdynamics.cn/",
+     "proposed": "https://www.linkdynamics.cn/xqp80hxmz"
+    },
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "Product menu: XM planetary joint modules",
+     "proposed": "Product page: XM86-30-MCF planetary module"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.linkdynamics.cn/xqp80hxmz",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-010",
+   "item_id": "actuator-160",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 370,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-175"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "Current status",
+     "expected_previous": "Listed by third parties; current availability from the maker not established",
+     "proposed": "Listed by the manufacturer; order availability must be confirmed"
+    },
+    {
+     "column": "H",
+     "header": "Sensing principle",
+     "expected_previous": "Brushless motor with gear reduction",
+     "proposed": "Brushless motor with planetary reduction"
+    },
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "57 diameter x 46 mm"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "309.4 g"
+    },
+    {
+     "column": "R",
+     "header": "Interface / connectivity",
+     "expected_previous": "",
+     "proposed": "CAN; RS485"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker pages read do not list this exact model; the reseller page named by the discovery compilation refused automated access (HTTP 403). The gear type is not stated in the sources read. The discovery compilation classes it as planetary. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 10:1; rated torque 2.9 N·m; peak torque 11.95 N·m; rated speed 280 rpm; maximum speed 307.8 rpm; voltage 24 V; mass 300 g; outer diameter 57 mm; length 46 mm; encoders 2; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker catalogue titles this model GIM4510-10; the dimension drawing and performance curve on the same page name it TT4510-10. The discovery compilation records different values, kept here for reference and not used as specifications: mass 300 g. Recorded only by the discovery compilation, not verified against the maker: encoders 2; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Original-source review pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Discovery compilation, Steadywin TT4510-10 (entry 160 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10\nhttps://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, Steadywin TT4510-10 (entry 160 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: TT4510-10\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: TT4510-10\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 2.9 | N·m | Conditions and duration not stated by the maker | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | rated\npeak_torque | 11.95 | N·m | Labelled peak torque in English and stall torque in Chinese; not a continuous rating; duration not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | peak\nrated_speed | 280 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | rated\nmax_speed | 307.8 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\ngear_ratio | 10:1 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nbacklash | 15 | arcmin |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\noperating_voltage | 24 | V | Rated voltage | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nsupply_voltage_range | 12 to 60 | V |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\ncontinuous_current | 4.7 | A | Rated current as the maker labels it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | rated\npeak_current | 30.05 | A | Labelled peak current in English and stall current in Chinese | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | peak\nrated_power | 112.8 | W |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15 |  | rated\ntorque_constant | 0.24 | N·m/A |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nmass | 309.4 | g | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\ndimensions | 57 diameter x 46 | mm | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nouter_diameter | 57 | mm |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\naxial_length | 46 | mm | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nencoder_resolution | 16 | bit | Encoder on the driver board; the table says a second encoder on the output shaft is supported | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\ncommunication_interface | CAN; RS485 |  | Maker writes CAN&485 | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nip_rating | IP54 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\noperating_temperature | -20 to 80 | °C |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\naxial_load_capacity | 240 | N | Maximum axial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nradial_load_capacity | 910 | N | Maximum radial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15\nnoise_level | <60 | dB | Measuring distance not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10 | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Provide the stated DC supply, configure the documented bus and protocol, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AR",
+     "header": "EVIDENCE_SCOPE",
+     "expected_previous": "",
+     "proposed": "manufacturer_datasheet"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-011",
+   "item_id": "actuator-160",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 165,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-175"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "C",
+     "header": "transmission_mechanism",
+     "expected_previous": "unknown",
+     "proposed": "planetary_gear"
+    },
+    {
+     "column": "F",
+     "header": "source_url",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "No source read states the gear type",
+     "proposed": "SteadyWin Product Catalog, pp. 25-26 (PDF page 81), Motor Parameters table, GIM4510-10: gear type Planetary"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-012",
+   "item_id": "actuator-168",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 378,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-183"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "Current status",
+     "expected_previous": "Listed by third parties; current availability from the maker not established",
+     "proposed": "Listed by the manufacturer; order availability must be confirmed"
+    },
+    {
+     "column": "H",
+     "header": "Sensing principle",
+     "expected_previous": "Brushless motor with gear reduction",
+     "proposed": "Brushless motor with planetary reduction"
+    },
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "57 diameter x 53.3 mm"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "392.4 g"
+    },
+    {
+     "column": "R",
+     "header": "Interface / connectivity",
+     "expected_previous": "",
+     "proposed": "CAN; RS485"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker pages read do not list this exact model; the reseller page named by the discovery compilation refused automated access (HTTP 403). The gear type is not stated in the sources read. The discovery compilation classes it as planetary. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 36:1; rated torque 9.9 N·m; peak torque 39.73 N·m; rated speed 74 rpm; maximum speed 89.2 rpm; voltage 24 V; mass 400 g; outer diameter 57 mm; length 53.3 mm; encoders 2; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker catalogue titles this model GIM4510-36; the dimension drawing and performance curve on the same page name it TT4510-36. The discovery compilation records different values, kept here for reference and not used as specifications: mass 400 g. Recorded only by the discovery compilation, not verified against the maker: encoders 2; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Original-source review pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Discovery compilation, Steadywin TT4510-36 (entry 168 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36\nhttps://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, Steadywin TT4510-36 (entry 168 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: TT4510-36\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: TT4510-36\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 9.9 | N·m | Conditions and duration not stated by the maker | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | rated\npeak_torque | 39.73 | N·m | Labelled peak torque in English and stall torque in Chinese; not a continuous rating; duration not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | peak\nrated_speed | 74 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | rated\nmax_speed | 89.2 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\ngear_ratio | 36:1 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nbacklash | 15 | arcmin |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\noperating_voltage | 24 | V | Rated voltage | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nsupply_voltage_range | 12 to 60 | V |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\ncontinuous_current | 4.8 | A | Rated current as the maker labels it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | rated\npeak_current | 23.62 | A | Labelled peak current in English and stall current in Chinese | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | peak\nrated_power | 115.2 | W |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15 |  | rated\ntorque_constant | 0.864 | N·m/A |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nmass | 392.4 | g | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\ndimensions | 57 diameter x 53.3 | mm | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nouter_diameter | 57 | mm |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\naxial_length | 53.3 | mm | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nencoder_resolution | 16 | bit | Encoder on the driver board; the table says a second encoder on the output shaft is supported | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\ncommunication_interface | CAN; RS485 |  | Maker writes CAN&485 | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nip_rating | IP54 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\noperating_temperature | -20 to 80 | °C |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\naxial_load_capacity | 9200 | N | Maximum axial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nradial_load_capacity | 1800 | N | Maximum radial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15\nnoise_level | <60 | dB | Measuring distance not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36 | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Provide the stated DC supply, configure the documented bus and protocol, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AR",
+     "header": "EVIDENCE_SCOPE",
+     "expected_previous": "",
+     "proposed": "manufacturer_datasheet"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-013",
+   "item_id": "actuator-168",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 173,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-183"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "C",
+     "header": "transmission_mechanism",
+     "expected_previous": "unknown",
+     "proposed": "planetary_gear"
+    },
+    {
+     "column": "F",
+     "header": "source_url",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "No source read states the gear type",
+     "proposed": "SteadyWin Product Catalog, pp. 27-28 (PDF page 82), Motor Parameters table, GIM4510-36: gear type Planetary"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-014",
+   "item_id": "actuator-170",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 380,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-185"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "Current status",
+     "expected_previous": "Listed by third parties; current availability from the maker not established",
+     "proposed": "Listed by the manufacturer; order availability must be confirmed"
+    },
+    {
+     "column": "H",
+     "header": "Sensing principle",
+     "expected_previous": "Brushless motor with gear reduction",
+     "proposed": "Brushless motor with planetary reduction"
+    },
+    {
+     "column": "I",
+     "header": "Measured quantities",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "82 diameter x 60.2 mm"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "967.5 g"
+    },
+    {
+     "column": "R",
+     "header": "Interface / connectivity",
+     "expected_previous": "",
+     "proposed": "CAN; RS485"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker pages read do not list this exact model; the reseller page named by the discovery compilation refused automated access (HTTP 403). The gear type is not stated in the sources read. The discovery compilation classes it as planetary. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 9:1; rated torque 20 N·m; peak torque 40 N·m; rated speed 100 rpm; maximum speed 172.9 rpm; voltage 24 V; mass 950 g; outer diameter 98 mm; length 60.2 mm; encoders 2; interface CAN; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker catalogue titles this model GIM8116-9; the dimension drawing and performance curve on the same page name it TT8116-9. The table gives 82 mm as the diameter and the drawing shows 98 mm. The discovery compilation records different values, kept here for reference and not used as specifications: rated torque 20 N·m; peak torque 40 N·m; mass 950 g; outer diameter 98 mm. Recorded only by the discovery compilation, not verified against the maker: encoders 2; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Original-source review pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Discovery compilation, Steadywin TT8116-9 (entry 170 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9\nhttps://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, Steadywin TT8116-9 (entry 170 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: TT8116-9\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: TT8116-9\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AM",
+     "header": "FUNCTION",
+     "expected_previous": "Produces controlled joint rotation with a brushless motor and gear reduction.",
+     "proposed": "Produces controlled joint rotation with a brushless motor, planetary reduction and encoder feedback."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "rated_torque | 13 | N·m | Conditions and duration not stated by the maker | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | rated\npeak_torque | 60.07 | N·m | Labelled peak torque in English and stall torque in Chinese; not a continuous rating; duration not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | peak\nrated_speed | 100 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | rated\nmax_speed | 172.9 | rpm | After reduction | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\ngear_ratio | 9:1 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nbacklash | 15 | arcmin |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\noperating_voltage | 24 | V | Rated voltage | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nsupply_voltage_range | 12 to 60 | V |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\ncontinuous_current | 7.5 | A | Rated current as the maker labels it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | rated\npeak_current | 57.75 | A | Labelled peak current in English and stall current in Chinese | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | peak\nrated_power | 180 | W |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15 |  | rated\ntorque_constant | 0.45 | N·m/A |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nmass | 967.5 | g | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\ndimensions | 82 diameter x 60.2 | mm | With driver; the drawing on the same page shows a largest diameter of 98 mm | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\naxial_length | 60.2 | mm | With driver | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nencoder_resolution | 16 | bit | Encoder on the driver board; the table says a second encoder on the output shaft is supported | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\ncommunication_interface | CAN; RS485 |  | Maker writes CAN&485 | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nip_rating | IP54 |  |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\noperating_temperature | -20 to 80 | °C |  | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\naxial_load_capacity | 15200 | N | Maximum axial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nradial_load_capacity | 3000 | N | Maximum radial load as the maker prints it | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15\nnoise_level | <60 | dB | Measuring distance not stated | https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567 | SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9 | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Provide the stated DC supply, configure the documented bus and protocol, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AR",
+     "header": "EVIDENCE_SCOPE",
+     "expected_previous": "",
+     "proposed": "manufacturer_datasheet"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-015",
+   "item_id": "actuator-170",
+   "kind": "update_cells",
+   "sheet": "Component Classification",
+   "row": 175,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "A",
+     "header": "component_id",
+     "value": "CMP-ACT-185"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "C",
+     "header": "transmission_mechanism",
+     "expected_previous": "unknown",
+     "proposed": "planetary_gear"
+    },
+    {
+     "column": "F",
+     "header": "source_url",
+     "expected_previous": "https://actuators.apps.grok.bot/",
+     "proposed": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567"
+    },
+    {
+     "column": "G",
+     "header": "source_locator",
+     "expected_previous": "No source read states the gear type",
+     "proposed": "SteadyWin Product Catalog, pp. 53-54 (PDF page 95), Motor Parameters table, GIM8116-9: gear type Planetary"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://download.s21i.co99.net/14180476/0/0/ABUIABA9GAAg7_fz2AYoiK_t9QQ.pdf?f=Product%20Catalog.pdf&v=1797059567",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "op_id": "op-016",
+   "item_id": "actuator-181",
+   "kind": "update_cells",
+   "sheet": "Components",
+   "row": 391,
+   "header_row": 1,
+   "record": {
+    "key": {
+     "column": "AF",
+     "header": "Component ID",
+     "value": "CMP-ACT-196"
+    },
+    "unique": []
+   },
+   "cells": [
+    {
+     "column": "G",
+     "header": "Current status",
+     "expected_previous": "Listed by the manufacturer; order availability must be confirmed",
+     "proposed": "Listed by the manufacturer as sold out on 2026-12-15"
+    },
+    {
+     "column": "O",
+     "header": "Dimensions",
+     "expected_previous": "",
+     "proposed": "100 diameter x 44 mm"
+    },
+    {
+     "column": "P",
+     "header": "Weight",
+     "expected_previous": "",
+     "proposed": "507 g"
+    },
+    {
+     "column": "R",
+     "header": "Interface / connectivity",
+     "expected_previous": "",
+     "proposed": "CAN FD"
+    },
+    {
+     "column": "W",
+     "header": "Where to buy",
+     "expected_previous": "https://blog.mjbots.com/tags/gears/",
+     "proposed": "https://mjbots.com/products/qdd100-beta-3"
+    },
+    {
+     "column": "AB",
+     "header": "Advantages",
+     "expected_previous": "",
+     "proposed": "Motor and reduction are supplied as one unit."
+    },
+    {
+     "column": "AC",
+     "header": "Drawbacks",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. No rated torque was found in the maker documents read. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AD",
+     "header": "Main source URL",
+     "expected_previous": "https://blog.mjbots.com/tags/gears/",
+     "proposed": "https://mjbots.com/products/qdd100-beta-3"
+    },
+    {
+     "column": "AE",
+     "header": "Notes / uncertainties",
+     "expected_previous": "The maker product page refused automated access (HTTP 403) on 2026-12-15, so its figures were not read. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 6:1; rated torque 3.3 N·m; peak torque 16 N·m; maximum speed 600 (3600 deg/s @ 36 V); 383 @ 24 V rpm; voltage 10-44 V; mass 507 g; outer diameter 100 mm; length 44 mm; interface CAN-FD 5 Mbps; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested.",
+     "proposed": "The maker page gives no value labelled continuous or rated torque and no gear ratio. It listed the product as sold out on 2026-12-15. Recorded only by the discovery compilation, not verified against the maker: reduction ratio 6:1; rated torque 3.3 N·m; integrated driver yes. General robotics component unless a source explicitly identifies humanoid use. Specifications have not been independently tested."
+    },
+    {
+     "column": "AH",
+     "header": "Review status",
+     "expected_previous": "Identity checked 2026-12-15 on the maker site; specifications pending",
+     "proposed": "Original sources checked 2026-12-15; manufacturer claims, not independent testing"
+    },
+    {
+     "column": "AJ",
+     "header": "Sources and evidence",
+     "expected_previous": "Post of 2021-07-15: planetary geartrain with three planets\nhttps://blog.mjbots.com/tags/gears/\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, mjbots qdd100 beta 3 (entry 181 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications",
+     "proposed": "Product page, specifications, qdd100 beta 3\nhttps://mjbots.com/products/qdd100-beta-3\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nPost of 2021-07-15: planetary geartrain with three planets\nhttps://blog.mjbots.com/tags/gears/\nAccessed: 2026-12-15\nReview status: Primary source read; source-reported claims, no independent performance test\n\nDiscovery compilation, mjbots qdd100 beta 3 (entry 181 of 181)\nhttps://actuators.apps.grok.bot/\nAccessed: 2026-12-15\nReview status: Secondary compilation used for discovery; its values are not verified specifications"
+    },
+    {
+     "column": "AK",
+     "header": "Comparison summary",
+     "expected_previous": "Product: qdd100 beta 3\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Product: qdd100 beta 3\nClass: actuator\nComparison scope: Only compare equal units, configurations and test conditions.\nKey limitations: Peak, stall or maximum torque is not a continuous rating. No rated torque was found in the maker documents read. The maker documents read do not state here whether the drive is integrated."
+    },
+    {
+     "column": "AO",
+     "header": "TECHNICAL_SPECIFICATIONS",
+     "expected_previous": "",
+     "proposed": "peak_torque | 16 | N·m | At zero speed, 20 °C ambient, 24 V input, no airflow or heatsink, until limiting occurs; under 1 s | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15 |  | peak\nmax_speed | 3600 | deg/s | At 36 V; peak speed | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nmax_speed | 2300 | deg/s | At 24 V; peak speed | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nsupply_voltage_range | 10 to 44 | V |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nmass | 507 | g |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\ndimensions | 100 diameter x 44 | mm |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nouter_diameter | 100 | mm |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\naxial_length | 44 | mm |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\ncommunication_interface | CAN FD |  | 5 Mbps | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nzero_speed_torque | 3.3 | N·m | At zero speed, 20 °C ambient, 24 V input, no airflow or heatsink, until limiting occurs; indefinite | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nzero_speed_torque | 6 | N·m | At zero speed, 20 °C ambient, 24 V input, no airflow or heatsink, until limiting occurs; 400 s | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nzero_speed_torque | 10 | N·m | At zero speed, 20 °C ambient, 24 V input, no airflow or heatsink, until limiting occurs; 60 s | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\npeak_power | 500 | W |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15\nbacklash | ±0.25 | deg |  | https://mjbots.com/products/qdd100-beta-3 | Product page, specifications, qdd100 beta 3 | 2026-12-15"
+    },
+    {
+     "column": "AP",
+     "header": "INTEGRATION_REQUIREMENTS",
+     "expected_previous": "",
+     "proposed": "Provide the stated DC supply, configure the documented bus and protocol, and design mounting, cooling, current limits and emergency stopping."
+    },
+    {
+     "column": "AQ",
+     "header": "LIMITATIONS",
+     "expected_previous": "No maker specification was found for this model on 2026-12-15; only its identity is recorded.",
+     "proposed": "Peak, stall or maximum torque is not a continuous rating. No rated torque was found in the maker documents read. The maker documents read do not state here whether the drive is integrated."
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://mjbots.com/products/qdd100-beta-3",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://blog.mjbots.com/tags/gears/",
+     "publisher": "Manufacturer documentation or page",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    },
+    {
+     "url": "https://actuators.apps.grok.bot/",
+     "publisher": "Discovery compilation (secondary source)",
+     "published": null,
+     "publication_date_status": "not_stated",
+     "observed_at": "2026-12-15",
+     "reviewed": "2026-12-15"
+    }
+   ]
+  }
+ ]
+}
