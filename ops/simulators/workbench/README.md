@@ -28,3 +28,5 @@ Desktop targets at 100%: 1280×720, 1366×768, 1440×900 and 1464×856 CSS pixel
 These references support common patterns, not identical shortcuts across products. See `catalogue-review-2026-12-15.json` for the full profile/source review.
 
 Run `node --test tools/test-simulator-workbench.mjs tools/test-simulator-library.mjs tools/test-workcell.mjs tools/test-locomotion.mjs tools/test-locomotion-world.mjs`, `node tools/verify-locomotion.mjs`, the shared workbench browser verification, the page builder checks, public-data guard and CSP checks before publication. Verify all real local adapters, desktop bounds, keyboard/mouse, downloads and production independently of CI. Keep source mesh/policy receipts and all physical limitations intact.
+
+The public physical lab uses `simulator-physical-lab.js` and `simulator-physical-viewport.js` as presentation adapters. The existing private Planner physical entrypoints, worker, engine assets and reviewed runtime identity remain unchanged. The public lab does not offer a live rate override; its fixed-step execution stays at the original rate.

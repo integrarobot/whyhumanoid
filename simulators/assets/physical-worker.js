@@ -3,7 +3,7 @@
  */
 let world = null, configuration = null, fixture = null, metadata = null, probeController = null;
 let running = false, timer = null, startClock = 0, startTime = 0, nextSample = 0, lastPost = -Infinity;
-let initial = null, runKind = 'probe', duration = 3, summary = null, session = 0, playbackSpeed=1;
+let initial = null, runKind = 'probe', duration = 3, summary = null, session = 0;
 const send = (type, data = {}) => self.postMessage({ type, session, ...data });
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const finite = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -117,7 +117,7 @@ function complete(frame, measurements, stopReason = 'duration-reached') { stop()
 function tick() {
   if (!running || !world) return;
   try {
-    const target = startTime + (performance.now() - startClock) / 1000 * playbackSpeed;
+    const target = startTime + (performance.now() - startClock) / 1000;
     let frame = normalize(world.snapshot()), measurements = [], steps = 0;
     while (frame.time < target && steps < 32 && frame.time < duration) {
       frame = advance(); steps++;
@@ -176,9 +176,8 @@ async function initialize(message) {
 self.onmessage = async (event) => {
   const message = event.data;
   try {
-    if (message.type === 'init') {playbackSpeed=[.25,.5,1,2].includes(message.playbackSpeed)?message.playbackSpeed:1;return await initialize(message);}
+    if (message.type === 'init') return await initialize(message);
     if (message.session !== session || !world) return;
-    if (message.type === 'playback-speed') {if([.25,.5,1,2].includes(message.speed)){startTime=world.snapshot().time;startClock=performance.now();playbackSpeed=message.speed;}return;}
     if (message.type === 'pause') { stop(); send('paused'); }
     else if (message.type === 'run') {
       if (message.kind === 'task' && !fixture) throw new Error('No verified task fixture exists for this engine, model and task.');

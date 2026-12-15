@@ -51,7 +51,7 @@ function deferLab(root, modules) {
   start();
 }
 
-deferLab(document.querySelector('[data-physical-lab]'), ['./physical-lab.js?v=3.0.0']);
+deferLab(document.querySelector('[data-physical-lab]'), ['./simulator-physical-lab.js?v=3.0.0']);
 deferLab(document.querySelector('[data-task-lab]'), ['./task-lab.js?v=3.0.0', './task-engine-picker.js', './task-native.js']);
 
 function openTarget() {

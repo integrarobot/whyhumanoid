@@ -51,7 +51,7 @@ async function laboratoryDOM() {
   // Run the production DOM/event code; only WebGL rendering and the Worker transport
   // are replaced. No laboratory state transition or configuration logic is copied.
   const source = read('simulators/assets/physical-lab.js')
-    .replace(/^import .*physical-viewport\.js(?:\?[^']*)?';\n/m, '')
+    .replace(/^import .*physical-viewport\.js';\n/m, '')
     .replace('export function initPhysicalLab', 'function initPhysicalLab')
     .replaceAll('import.meta.url', JSON.stringify('https://laboratory.test/simulators/assets/physical-lab.js'));
   const context = vm.createContext({

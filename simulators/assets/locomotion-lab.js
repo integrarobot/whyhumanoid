@@ -1,5 +1,5 @@
 import { createLocomotionWorld } from './locomotion-world.js';
-import { createPhysicalViewport } from './physical-viewport.js?v=3.0.0';
+import { createPhysicalViewport } from './simulator-physical-viewport.js?v=3.0.0';
 
 const root = document.querySelector('[data-locomotion-lab]');
 if (root) {
