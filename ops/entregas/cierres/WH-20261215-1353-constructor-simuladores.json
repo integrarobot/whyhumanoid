@@ -1,0 +1,66 @@
+{
+  "id": "WH-20261215-1353-constructor-simuladores",
+  "tarea": "WH-SIMULATOR-BUILDER-20261215-01: crear un agente con el que una empresa construya su propio simulador de robots y publicar su descarga en Simulators.",
+  "origen": "Javier, encargo coordinado por Codex",
+  "fecha": "2026-12-15T13:53:08+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude/opus-5.5",
+  "cambios": [
+    "Agente Robot Simulator Builder 0.1.0 para Claude Code y Codex: siete skills, programa rsim, escena editable de Blender, simulador web, registro privado del proyecto, ejemplos, guías y documentos 01 a 04 con sus 100 puntos.",
+    "Página nueva /simulators/builder/ y entrada «Create your own robot simulator» en Simulators, después de G1 y Asimov. Se conservan los 21 simuladores, sus direcciones y los laboratorios.",
+    "ZIP congelado robot-simulator-builder-0.1.0.zip, de 4.159.207 bytes, con su archivo SHA-256. La construcción de la web se detiene si un ZIP publicado cambia.",
+    "Pruebas nuevas en la CI de la web para el ZIP, la página y la entrada."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Página pública",
+      "url": "https://whyhumanoid.com/simulators/builder/"
+    },
+    {
+      "etiqueta": "Descarga",
+      "url": "https://whyhumanoid.com/simulators/builder/robot-simulator-builder-0.1.0.zip"
+    },
+    {
+      "etiqueta": "PR de la web",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/861"
+    },
+    {
+      "etiqueta": "PR del agente",
+      "url": "https://github.com/integrarobot/robotics-agents/pull/2"
+    },
+    {
+      "etiqueta": "CI del agente",
+      "url": "https://github.com/integrarobot/robotics-agents/actions/runs/49538431928"
+    },
+    {
+      "etiqueta": "CI de la web",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49539821303"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49543656643"
+    }
+  ],
+  "despliegue": [
+    "PR 861, commit a8be00cad1fbb4a988058e25775de1beccdccbed con CI 49539821303 correcta, fusionado en 6be1510c6aeeb56a71834664c73a7065d586932b.",
+    "Pages 49543656643 correcto.",
+    "El ZIP procede de la CI 49538431928 del commit 5f5666d4e1ea365708ca1e9c4932d51833a02403 de robotics-agents. El PR 2 de ese repositorio sigue abierto."
+  ],
+  "verificaciones": [
+    "Descarga pública: 200, 4.159.207 bytes, SHA-256 964c910bada2bc030723a8fdbe124f4507b862ec556a837ebde8f063716a6844, idéntica al ZIP probado. 131 archivos, sin errores. Instalada desde la web en un Mac: programa y Blender detectados y 32 pruebas correctas.",
+    "Programa instalado desde el ZIP en máquinas vacías con Ubuntu 26.04, macOS 26 y Windows Server 2025, Node.js 20 y 22 y Blender 4.2.23 y 5.2.5. La escena se reabre en otro proceso y se compara con el cálculo.",
+    "Casos reservados con un Kinova Gen3: los grupos 1 a 3 fallaron en parte o del todo en su primera ejecución y descubrieron defectos ya corregidos. El grupo 4, H12 a H14, pasó a la primera.",
+    "Una conversación parcial en Claude Code 2.1.341 con un laboratorio ficticio y una compilación anterior, retomada en otra sesión. Dos respuestas fueron incorrectas y se corrigieron las instrucciones; esa corrección no se ha vuelto a probar en conversación.",
+    "Página en un navegador real con la CSP publicada: descarga con teclado y cinco anchuras, de 320 a 1920 px, sin desplazamiento lateral. En público, página y entrada abiertas y enlaces comprobados.",
+    "Los 13 laboratorios abren en público con su espacio común y sin desplazamiento lateral a 1280 px. Sus pruebas completas pasaron en la CI del PR."
+  ],
+  "pendientes": [
+    "Revisión de Codex del agente y de la página. No hay ninguna todavía.",
+    "Instalación en el ordenador de una empresa: pendiente. Uso validado en un piloto: pendiente.",
+    "Conversación en Codex, y aceptación y entrega dentro de una conversación: sin probar.",
+    "Corrección menor para 0.1.1: en las copias de tres skills dentro de .claude y .agents, el enlace relativo a la carpeta knowledge no abre. El archivo está en el paquete.",
+    "Los controles deslizantes nativos de Asimov y de la rampa miden 18 px de alto. Es anterior a este trabajo y no se ha modificado."
+  ],
+  "siguiente_accion": "Codex revisa el PR 2 de robotics-agents y la página publicada. Claude publica las correcciones como versión 0.1.1, con un ZIP nuevo."
+}
