@@ -18,13 +18,13 @@
    "path": "/humanoids/",
    "type": "columns",
    "title": "Humanoid models introduced per year",
-   "subtitle": "260 catalogue robot entries: 236 dated + 24 date unknown. Each entry counts once.",
+   "subtitle": "260 catalogue robot entries: 234 dated + 26 date unknown. Each entry counts once.",
    "meaning": "Documented public introduction date of the model, version or family named by the catalogue entry, including prototype and design presentations. A family counts once. Dates do not indicate commercial availability, deliveries or operation. Company founding, funding, internal development, review dates and future targets are not introduction dates.",
    "unit": "models",
    "precision": "year",
    "domain": {
     "start": "2004-01-01",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
    "columns": [
     {
@@ -368,12 +368,11 @@
     {
      "key": "2026",
      "label": "2026",
-     "t": "2026-12-14",
-     "value": 86,
+     "t": "2026-12-15",
+     "value": 84,
      "partial": true,
      "items": [
       "ASUS Gallop",
-      "Agibot A3",
       "Agibot A3 Ultra",
       "Agility Digit 5 (in development)",
       "AheadForm Elf·Xuan 2.0",
@@ -435,7 +434,6 @@
       "Sharpa Droid D01 / Wave (hands)",
       "Simplexity Robotics iX",
       "StarBot StarBot Astra",
-      "StarBot StarBot Flex",
       "Sudo #sudo R1",
       "Switch Onero H1",
       "Techman Robot TM Xplore I",
@@ -463,8 +461,9 @@
    ],
    "undated": {
     "label": "Date unknown",
-    "models": 24,
+    "models": 26,
     "items": [
+     "Agibot A3",
      "Anigon FA-L Series",
      "Avatar Robotics Avatar humanoid (model name not disclosed)",
      "Axibo Not disclosed",
@@ -484,6 +483,7 @@
      "PsiBot PsiBot V1",
      "Rapid Not disclosed",
      "Rhoda Not disclosed",
+     "StarBot StarBot Flex",
      "The Bot Company Not disclosed",
      "Ubtech Cruzr 1S",
      "Unsupervized CoPAEI",
@@ -492,8 +492,8 @@
     ]
    },
    "final": {
-    "dated": 236,
-    "undated": 24,
+    "dated": 234,
+    "undated": 26,
     "total": 260,
     "by_year": {
      "2004": 1,
@@ -518,25 +518,37 @@
      "2023": 10,
      "2024": 46,
      "2025": 75,
-     "2026": 86
+     "2026": 84
     }
    },
-   "summary": "236 dated introductions from 2004 to 2026; 2026 has the most (86). 236 dated + 24 date unknown = 260 catalogue entries. 2026 counts to 2026-12-14.",
+   "summary": "234 dated introductions from 2004 to 2026; 2026 has the most (84). 234 dated + 26 date unknown = 260 catalogue entries. 2026 counts to 2026-12-15.",
    "coverage": {
-    "included": 236,
+    "included": 234,
     "total": 260,
     "unit": "catalogue entries",
     "excluded": [
      {
       "reason": "Release not disclosed or not verified",
-      "count": 18
+      "count": 17
      },
      {
       "reason": "Release field empty",
       "count": 3
      },
      {
+      "reason": "Noble Machines Not disclosed: access or reservations, not a release",
+      "count": 1
+     },
+     {
       "reason": "Noble Machines Moby: a plan or target, not a release",
+      "count": 1
+     },
+     {
+      "reason": "Agibot A3: the release date is written in prose or without a year; it is not read automatically",
+      "count": 1
+     },
+     {
+      "reason": "StarBot StarBot Flex: the release date is written in prose or without a year; it is not read automatically",
       "count": 1
      },
      {
@@ -548,13 +560,13 @@
       "count": 1
      }
     ],
-    "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 83 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
+    "note": "The catalogue includes model families, versions, prototypes and some platforms without a confirmed model name. A family counts once, not once per variant. Dates describe public introductions (including prototype or design presentations), not sales, deliveries or robots in operation. Introduction dates at their documented precision: 82 to the day, 71 to the month, 81 to the year; each is placed in its year. 1 entry of uncertain scope (PokeBot Home robot (model name not disclosed)) is listed separately and excluded from the robot count."
    },
    "status": "partial",
-   "status_note": "236 of 260 entries have a documented introduction date (91%). 24 remain undated and are shown separately, outside the timeline.",
+   "status_note": "234 of 260 entries have a documented introduction date (90%). 26 remain undated and are shown separately, outside the timeline.",
    "sources": [
     {
-     "label": "Free Humanoids catalogue, snapshot 2026-12-14",
+     "label": "Free Humanoids catalogue, snapshot 2026-12-15",
      "url": "/data/humanoids-catalogue.json"
     }
    ],
@@ -627,13 +639,13 @@
      ],
      [
       "2026",
-      "86",
-      "ASUS Gallop; Agibot A3; Agibot A3 Ultra; Agility Digit 5 (in development); AheadForm Elf·Xuan 2.0; Almond Axol; Apptronik Apollo 2; Astribot T1; Booster T2; Boston Dynamics Atlas (industrial electric); CASBOT CASBOT Mini; CASBOT CASBOT W2; Chengdu Humanoid Robot Innovation Center Honghu II; Darwin Darwin-0; Digit Robotics Xialan R03; Dobot LUMO L1; Donut Robotics Cinnamon 1; DroidUp Moya; Eden Eden I; Elite Robots Centaur-G1; Enactic OpenArm 2.0 (arms); Faraday Future FF Futurist; Faraday Future Master; Faraday Future Master Mini; Fauna Sprout; Feather Feather; Flourish Flourish 1; Fourier GRW; GENISOM NE01; Galaxea Kengo; Galbot ET1; Galbot S1; Geek+ Gino 1; Generative Bionics GENE.01; Genesis Eno; Gento Robotics Gento Luna; Glroad Laborer C1; HIRO Industries Origin; JAKA Robotics JAKA π; KAIST DRCD Lab KAIST Humanoid; Khameleon Khameleon; Kinetix Kaibot; LG CLOiD; Lightberry Lumi; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Menlo Asimov 1; MirrorMe Bolt; Model Not disclosed; Neura 4NE1 (Gen 4 announced); Nori NORI A3; Peritas Peri; Pink Robotics P0; Plim Robotics Plim; PrimeBOT T1; RoboParty ROBOTO 01 / ROBOTO Origin; RoboScience REX G1; Robot.com R-Noid; Robotis K0; Sharpa Droid D01 / Wave (hands); Simplexity Robotics iX; StarBot StarBot Astra; StarBot StarBot Flex; Sudo #sudo R1; Switch Onero H1; Techman Robot TM Xplore I; Tuesday Labs Voxel Series-1; Twolabs Tobi; UMA Version 0; Ubtech Cruzr Y1; Ubtech UWORLD U1 Pro; Ubtech UWORLD U1 Ultra; Ubtech Walker C1; UniX Panther; Unitree G1+; Unitree H2 Plus; Unitree H2-X; Vibe Robotics Vibe 01; Westlake Robotics Westlake o1; X-Humanoid TianGong Omni; X-Humanoid Tien Kung 3.0; XYZ Deux; ZJ Humanoid NAVIAI WA2; Zeroth Robotics Jupiter; ugo ugo Nova"
+      "84",
+      "ASUS Gallop; Agibot A3 Ultra; Agility Digit 5 (in development); AheadForm Elf·Xuan 2.0; Almond Axol; Apptronik Apollo 2; Astribot T1; Booster T2; Boston Dynamics Atlas (industrial electric); CASBOT CASBOT Mini; CASBOT CASBOT W2; Chengdu Humanoid Robot Innovation Center Honghu II; Darwin Darwin-0; Digit Robotics Xialan R03; Dobot LUMO L1; Donut Robotics Cinnamon 1; DroidUp Moya; Eden Eden I; Elite Robots Centaur-G1; Enactic OpenArm 2.0 (arms); Faraday Future FF Futurist; Faraday Future Master; Faraday Future Master Mini; Fauna Sprout; Feather Feather; Flourish Flourish 1; Fourier GRW; GENISOM NE01; Galaxea Kengo; Galbot ET1; Galbot S1; Geek+ Gino 1; Generative Bionics GENE.01; Genesis Eno; Gento Robotics Gento Luna; Glroad Laborer C1; HIRO Industries Origin; JAKA Robotics JAKA π; KAIST DRCD Lab KAIST Humanoid; Khameleon Khameleon; Kinetix Kaibot; LG CLOiD; Lightberry Lumi; LimX Luna; Mabel Mabel; Matrix Robotics MATRIX-3; Menlo Asimov 1; MirrorMe Bolt; Model Not disclosed; Neura 4NE1 (Gen 4 announced); Nori NORI A3; Peritas Peri; Pink Robotics P0; Plim Robotics Plim; PrimeBOT T1; RoboParty ROBOTO 01 / ROBOTO Origin; RoboScience REX G1; Robot.com R-Noid; Robotis K0; Sharpa Droid D01 / Wave (hands); Simplexity Robotics iX; StarBot StarBot Astra; Sudo #sudo R1; Switch Onero H1; Techman Robot TM Xplore I; Tuesday Labs Voxel Series-1; Twolabs Tobi; UMA Version 0; Ubtech Cruzr Y1; Ubtech UWORLD U1 Pro; Ubtech UWORLD U1 Ultra; Ubtech Walker C1; UniX Panther; Unitree G1+; Unitree H2 Plus; Unitree H2-X; Vibe Robotics Vibe 01; Westlake Robotics Westlake o1; X-Humanoid TianGong Omni; X-Humanoid Tien Kung 3.0; XYZ Deux; ZJ Humanoid NAVIAI WA2; Zeroth Robotics Jupiter; ugo ugo Nova"
      ],
      [
       "Date unknown",
-      "24",
-      "Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
+      "26",
+      "Agibot A3; Anigon FA-L Series; Avatar Robotics Avatar humanoid (model name not disclosed); Axibo Not disclosed; Changhong Honghu (home concept); Highlanders N; Linkerbot Linker Humanoid; Mind Industrial platform (model unconfirmed); MindOn Not disclosed; Minerva Humanoids Roger; Noble Machines Moby; Noble Machines Not disclosed; Nucleus Humanoid service (model unconfirmed); O-ID O-ID modular platform; Perceptyne PR-OMNI; Persona Inc Not disclosed; Physical Robotics Pi (π); PsiBot PsiBot V1; Rapid Not disclosed; Rhoda Not disclosed; StarBot StarBot Flex; The Bot Company Not disclosed; Ubtech Cruzr 1S; Unsupervized CoPAEI; Walden General-purpose platform (name unconfirmed); WorkFar Syntro"
      ],
      [
       "Total",
@@ -2095,13 +2107,13 @@
    "path": "/datasets/",
    "type": "lanes",
    "title": "Dated papers and announcements of robot learning data resources",
-   "subtitle": "31 of 46 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
+   "subtitle": "32 of 46 resources by the date of their associated paper or announcement, each in its stated meaning: a partial chronology of publications, not of dataset releases or volume.",
    "meaning": "Each data resource is placed at the date of its associated paper or official announcement, as the source states it. So far every dated resource uses the first arXiv submission (v1) of its paper, checked against the arXiv history, with the link between resource and paper taken from the official project page, repository or abstract. This is not the date the data was released or became available, and not how its volume grew: current figures may come from later versions. Each date keeps its own meaning: first arxiv submission (v1) of the associated paper; official announcement or project page.",
    "unit": "resources",
    "precision": "day",
    "domain": {
     "start": "2021-01-01",
-    "end": "2026-12-10"
+    "end": "2026-12-15"
    },
    "rows": [
     {
@@ -2123,10 +2135,6 @@
     {
      "key": "mixed",
      "label": "Mixed origins"
-    },
-    {
-     "key": "other",
-     "label": "Origin not established or not applicable"
     }
    ],
    "points": [
@@ -2314,7 +2322,7 @@
      "precision": "day",
      "x": "2025-03-09",
      "reveal": "2025-03-09",
-     "note": "arXiv 2503.06669. Not a dataset availability or collection date; current quantities are not backdated.",
+     "note": "arXiv 2503.06669. Not a dataset availability or collection date; current quantities are not backdated. The repository lists the Alpha release on 2024-12-30 and the Beta release on 2025-03-01, both before the paper.",
      "meaning": "associated_paper_first_arxiv_submission",
      "checked_at": "2026-11-25",
      "from": "master",
@@ -2421,7 +2429,7 @@
     {
      "id": "ds-motiontrans",
      "label": "Motiontrans",
-     "row": "human",
+     "row": "mixed",
      "date": "2025-09-22",
      "precision": "day",
      "x": "2025-09-22",
@@ -2533,12 +2541,12 @@
     {
      "id": "ds-humannet",
      "label": "HumanNet",
-     "row": "other",
+     "row": "human",
      "date": "2026-05-07",
      "precision": "day",
      "x": "2026-05-07",
      "reveal": "2026-05-07",
-     "note": "arXiv 2605.06747. Not a dataset availability or collection date; current quantities are not backdated.",
+     "note": "arXiv 2605.06747. Not a dataset availability or collection date; current quantities are not backdated. The HumanNet Ego subset was released later, on 2026-11-11, according to the project repository.",
      "meaning": "associated_paper_first_arxiv_submission",
      "checked_at": "2026-11-25",
      "from": "master",
@@ -2595,6 +2603,22 @@
      "t": "2026-11-16"
     },
     {
+     "id": "ds-robobuilder",
+     "label": "RoboBuilder",
+     "row": "mixed",
+     "date": "2026-11-18",
+     "precision": "day",
+     "x": "2026-11-18",
+     "reveal": "2026-11-18",
+     "note": "arXiv 2611.23855. Paper date, not a dataset release date; paper and dataset counts differ.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-15",
+     "from": "master",
+     "href": "https://arxiv.org/abs/2611.23855",
+     "external": true,
+     "t": "2026-11-18"
+    },
+    {
      "id": "ds-simscale",
      "label": "SimScale Datasets",
      "row": "synthetic",
@@ -2628,38 +2652,37 @@
     }
    ],
    "final": {
-    "papers": 31,
+    "papers": 32,
     "by_row": {
      "robot": 9,
      "human": 9,
      "synthetic": 8,
      "assets": 1,
-     "mixed": 3,
-     "other": 1
+     "mixed": 5
     }
    },
-   "summary": "31 dated resources from 2021 to 2026: 9 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 3 mixed origins, 1 origin not established or not applicable. Collections overlap: their sizes are never added.",
+   "summary": "32 dated resources from 2021 to 2026: 9 robot-recorded, 9 human observation and motion, 8 synthetic, simulated and retargeted, 1 environment assets, 5 mixed origins. Collections overlap: their sizes are never added.",
    "coverage": {
-    "included": 31,
+    "included": 32,
     "total": 46,
     "unit": "resources",
     "excluded": [
      {
       "reason": "Resources without a checked date yet",
-      "count": 15
+      "count": 14
      }
     ],
     "note": "Several papers have later versions; current figures are not dated back to v1. A date is the first arXiv submission of the associated paper unless its row says otherwise; where a paper or announcement came earlier, the row says so."
    },
    "status": "partial",
-   "status_note": "Partial: 31 of 46 resources dated; 15 undated. Release and availability dates are not established.",
+   "status_note": "Partial: 32 of 46 resources dated; 14 undated. Release and availability dates are not established.",
    "sources": [
     {
-     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10",
+     "label": "arXiv submission histories, checked 2026-11-25 and 2026-12-04 and 2026-12-10 and 2026-12-15",
      "url": "https://arxiv.org/"
     },
     {
-     "label": "Robot Learning Data Atlas, snapshot 2026-12-14",
+     "label": "Robot Learning Data Atlas, snapshot 2026-12-15",
      "url": "/data/datasets/atlas.json"
     }
    ],
@@ -2741,7 +2764,7 @@
       "2025-03-09",
       "AgiBot World (Colosseo)",
       "Robot-recorded",
-      "arXiv 2503.06669. Not a dataset availability or collection date; current quantities are not backdated."
+      "arXiv 2503.06669. Not a dataset availability or collection date; current quantities are not backdated. The repository lists the Alpha release on 2024-12-30 and the Beta release on 2025-03-01, both before the paper."
      ],
      [
       "2025-03-27",
@@ -2782,7 +2805,7 @@
      [
       "2025-09-22",
       "Motiontrans",
-      "Human observation and motion",
+      "Mixed origins",
       "arXiv 2509.17759. Not a dataset availability or collection date; current quantities are not backdated."
      ],
      [
@@ -2824,8 +2847,8 @@
      [
       "2026-05-07",
       "HumanNet",
-      "Origin not established or not applicable",
-      "arXiv 2605.06747. Not a dataset availability or collection date; current quantities are not backdated."
+      "Human observation and motion",
+      "arXiv 2605.06747. Not a dataset availability or collection date; current quantities are not backdated. The HumanNet Ego subset was released later, on 2026-11-11, according to the project repository."
      ],
      [
       "2026-09-03",
@@ -2844,6 +2867,12 @@
       "HubEgo-100K",
       "Human observation and motion",
       "arXiv 2611.21938. Not a dataset availability or collection date; current quantities are not backdated."
+     ],
+     [
+      "2026-11-18",
+      "RoboBuilder",
+      "Mixed origins",
+      "arXiv 2611.23855. Paper date, not a dataset release date; paper and dataset counts differ."
      ],
      [
       "2026-11-30",
@@ -2866,14 +2895,14 @@
    "path": "/benchmarks/",
    "type": "lanes",
    "title": "Dated publications and announcements of robotics benchmarks",
-   "subtitle": "32 of 39 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
+   "subtitle": "38 of 39 benchmarks by the date of their associated paper or official announcement, grouped by evaluation setting. Most dates are first arXiv submissions; they need not be the benchmark’s first public appearance. Not dates of results.",
    "meaning": "Each benchmark is placed at the date of its associated paper or official announcement, as the source states it: mostly the first arXiv submission (v1) of the paper; PAW by its official announcement; OpenEQA by the year of its CVPR 2024 publication (day not established). This need not be the benchmark's first public appearance (BEHAVIOR-1K had an earlier CoRL 2022 / PMLR 2023 paper), and it is never the date of a leaderboard result or of the current protocol version.",
    "unit": "benchmarks",
    "precision": "day",
    "hollowLabel": "Dated by an announcement or a publication year, not arXiv",
    "domain": {
     "start": "2019-01-01",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
    "rows": [
     {
@@ -3231,6 +3260,22 @@
      "t": "2026-03-02"
     },
     {
+     "id": "bm-nvidia-robolab-120",
+     "label": "NVIDIA RoboLab / RoboLab-120",
+     "row": "sim",
+     "date": "2026-04-10",
+     "precision": "day",
+     "x": "2026-04-10",
+     "reveal": "2026-04-10",
+     "note": "Associated paper, arXiv v1 2604.09860. Date of associated paper, not of a leaderboard result or of the current protocol version.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-15",
+     "href": "https://arxiv.org/abs/2604.09860",
+     "external": true,
+     "hollow": false,
+     "t": "2026-04-10"
+    },
+    {
      "id": "bm-vla-replica",
      "label": "VLA-REPLICA (paper v2)",
      "row": "real",
@@ -3261,6 +3306,22 @@
      "external": true,
      "hollow": true,
      "t": "2026-05-27"
+    },
+    {
+     "id": "bm-enpire",
+     "label": "NVIDIA ENPIRE (pass@8 evaluation)",
+     "row": "real",
+     "date": "2026-06-18",
+     "precision": "day",
+     "x": "2026-06-18",
+     "reveal": "2026-06-18",
+     "note": "Associated paper, arXiv v1 2606.19980. Date of associated paper, not of a later result or protocol version.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-15",
+     "href": "https://arxiv.org/abs/2606.19980",
+     "external": true,
+     "hollow": false,
+     "t": "2026-06-18"
     },
     {
      "id": "bm-wgo-bench",
@@ -3327,6 +3388,22 @@
      "t": "2026-10-14"
     },
     {
+     "id": "bm-embodied-first-exam",
+     "label": "Embodied First Exam (EFE)",
+     "row": "sim",
+     "date": "2026-10-19",
+     "precision": "day",
+     "x": "2026-10-19",
+     "reveal": "2026-10-19",
+     "note": "Benchmark released. Release date given by the project. The associated paper (arXiv 2611.12177) was submitted later, on 2026-11-09.",
+     "meaning": "benchmark_release",
+     "checked_at": "2026-12-15",
+     "href": "https://github.com/mll-lab-nu/embodied-first-exam",
+     "external": true,
+     "hollow": true,
+     "t": "2026-10-19"
+    },
+    {
      "id": "bm-robocolosseum",
      "label": "RoboColosseum",
      "row": "real",
@@ -3341,6 +3418,54 @@
      "external": true,
      "hollow": false,
      "t": "2026-11-02"
+    },
+    {
+     "id": "bm-efe-98",
+     "label": "EFE-98 (Playground short form)",
+     "row": "sim",
+     "date": "2026-11",
+     "precision": "month",
+     "x": "2026-11-16",
+     "reveal": "2026-11-30",
+     "note": "Benchmark released. The page gives the month only.",
+     "meaning": "benchmark_release",
+     "checked_at": "2026-12-15",
+     "href": "https://www.withplayground.ai/leaderboard/benchmarks/efe-98",
+     "external": true,
+     "hollow": true,
+     "t": "2026-11-30"
+    },
+    {
+     "id": "bm-robobuilder",
+     "label": "RoboBuilder",
+     "row": "paired",
+     "date": "2026-11-18",
+     "precision": "day",
+     "x": "2026-11-18",
+     "reveal": "2026-11-18",
+     "note": "Associated paper, arXiv v1 2611.23855. Date of associated paper, not of a later result or protocol version.",
+     "meaning": "associated_paper_first_arxiv_submission",
+     "checked_at": "2026-12-15",
+     "href": "https://arxiv.org/abs/2611.23855",
+     "external": true,
+     "hollow": false,
+     "t": "2026-11-18"
+    },
+    {
+     "id": "bm-robodojo-rc-tier1",
+     "label": "RoboDojo-RC Tier 1",
+     "row": "real",
+     "date": "2026-11-22",
+     "precision": "day",
+     "x": "2026-11-22",
+     "reveal": "2026-11-22",
+     "note": "Official announcement. Date of the comparison article, not of the original RoboDojo benchmark.",
+     "meaning": "official_announcement",
+     "checked_at": "2026-12-15",
+     "href": "https://robocurve.org/blog/codex-vs-inspect-robots/",
+     "external": true,
+     "hollow": true,
+     "t": "2026-11-22"
     },
     {
      "id": "bm-aa-robotics-sim",
@@ -3408,62 +3533,39 @@
     }
    ],
    "final": {
-    "benchmarks": 32,
+    "benchmarks": 38,
     "by_row": {
-     "real": 9,
-     "sim": 11,
-     "paired": 7,
+     "real": 11,
+     "sim": 14,
+     "paired": 8,
      "observation": 5
     },
     "meanings": {
-     "associated_paper_first_arxiv_submission": 24,
+     "associated_paper_first_arxiv_submission": 27,
      "associated_paper_publication": 1,
-     "official_announcement": 7
+     "official_announcement": 8,
+     "benchmark_release": 2
     }
    },
-   "summary": "32 benchmarks with a dated paper or announcement, from 2019 to 2026: 9 real robot, 11 simulation, 7 simulation with real-robot validation, 5 video or observations, no robot actuation. 21 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
+   "summary": "38 benchmarks with a dated paper or announcement, from 2019 to 2026: 11 real robot, 14 simulation, 8 simulation with real-robot validation, 5 video or observations, no robot actuation. 27 of them since 2025. Each date is the benchmark's associated paper or announcement, not necessarily its first public appearance, and says nothing about how models score on it.",
    "coverage": {
-    "included": 32,
+    "included": 38,
     "total": 39,
     "unit": "benchmarks",
-    "summary": "32 dated benchmarks plotted; 39 benchmarks in the full catalogue; 7 without a checked date.",
+    "summary": "38 dated benchmarks plotted; 39 benchmarks in the full catalogue; 1 without a checked date.",
     "excluded": [
      {
       "reason": "SpatialBench: no checked date of a paper or announcement",
       "count": 1
-     },
-     {
-      "reason": "NVIDIA RoboLab / RoboLab-120: no checked date of a paper or announcement",
-      "count": 1
-     },
-     {
-      "reason": "RoboDojo-RC Tier 1: no checked date of a paper or announcement",
-      "count": 1
-     },
-     {
-      "reason": "NVIDIA ENPIRE (pass@8 evaluation): no checked date of a paper or announcement",
-      "count": 1
-     },
-     {
-      "reason": "RoboBuilder: no checked date of a paper or announcement",
-      "count": 1
-     },
-     {
-      "reason": "Embodied First Exam (EFE): no checked date of a paper or announcement",
-      "count": 1
-     },
-     {
-      "reason": "EFE-98 (Playground short form): no checked date of a paper or announcement",
-      "count": 1
      }
     ],
-    "note": "Meanings: 24 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 7 official announcement or project page. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
+    "note": "Meanings: 27 first arxiv submission (v1) of the associated paper; 1 publication of the associated paper; 8 official announcement or project page; 2 first public release of the benchmark. Hollow mark: dated by an announcement or a publication year instead of an arXiv submission."
    },
    "status": "partial",
-   "status_note": "32 of 39 benchmarks dated; not yet: SpatialBench, NVIDIA RoboLab / RoboLab-120, RoboDojo-RC Tier 1, NVIDIA ENPIRE (pass@8 evaluation), RoboBuilder, Embodied First Exam (EFE), EFE-98 (Playground short form).",
+   "status_note": "38 of 39 benchmarks dated; not yet: SpatialBench.",
    "sources": [
     {
-     "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30 and 2026-12-07 and 2026-12-11 and 2026-12-14",
+     "label": "Dated papers and announcements, checked 2026-11-25 and 2026-11-30 and 2026-12-07 and 2026-12-11 and 2026-12-14 and 2026-12-15",
      "url": "/data/benchmarks/atlas.json"
     }
    ],
@@ -3602,6 +3704,12 @@
       "Associated paper, arXiv v1 2603.02115. Associated paper date, not proof of the evaluation dataset release date; paper revised 2026-05-13."
      ],
      [
+      "2026-04-10",
+      "NVIDIA RoboLab / RoboLab-120",
+      "Simulation",
+      "Associated paper, arXiv v1 2604.09860. Date of associated paper, not of a leaderboard result or of the current protocol version."
+     ],
+     [
       "2026-05-20",
       "VLA-REPLICA (paper v2)",
       "Real robot",
@@ -3612,6 +3720,12 @@
       "Fraunhofer IPA humanoid benchmark (G1 EDU-4)",
       "Real robot",
       "Official announcement"
+     ],
+     [
+      "2026-06-18",
+      "NVIDIA ENPIRE (pass@8 evaluation)",
+      "Real robot",
+      "Associated paper, arXiv v1 2606.19980. Date of associated paper, not of a later result or protocol version."
      ],
      [
       "2026-06-25",
@@ -3638,10 +3752,34 @@
       "Official announcement"
      ],
      [
+      "2026-10-19",
+      "Embodied First Exam (EFE)",
+      "Simulation",
+      "Benchmark released. Release date given by the project. The associated paper (arXiv 2611.12177) was submitted later, on 2026-11-09."
+     ],
+     [
       "2026-11-02",
       "RoboColosseum",
       "Real robot",
       "Associated paper, arXiv v1 2611.02497. Date of associated paper, not leaderboard result or current protocol version."
+     ],
+     [
+      "2026-11",
+      "EFE-98 (Playground short form)",
+      "Simulation",
+      "Benchmark released. The page gives the month only."
+     ],
+     [
+      "2026-11-18",
+      "RoboBuilder",
+      "Simulation with real-robot validation",
+      "Associated paper, arXiv v1 2611.23855. Date of associated paper, not of a later result or protocol version."
+     ],
+     [
+      "2026-11-22",
+      "RoboDojo-RC Tier 1",
+      "Real robot",
+      "Official announcement. Date of the comparison article, not of the original RoboDojo benchmark."
      ],
      [
       "2026-11-25",
@@ -3681,7 +3819,7 @@
     "precision": "day",
     "domain": {
      "start": "2025-01-01",
-     "end": "2026-12-14"
+     "end": "2026-12-15"
     },
     "panels": [
      {
@@ -3849,7 +3987,7 @@
       "url": "https://github.com/google-deepmind/physics-IQ-benchmark"
      },
      {
-      "label": "Robotics Evaluation Atlas, snapshot 2026-12-14",
+      "label": "Robotics Evaluation Atlas, snapshot 2026-12-15",
       "url": "/data/benchmarks/atlas.json"
      }
     ],

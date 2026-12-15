@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tlibot-tlibot-t1-202/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Other Atlas models (Tianzhen Z1, Y1, Y2-B, Y2-P, Y4) not verified
+The maker quotes 71 DoF for the whole body in news and 41 without hands in its table: confirm hands supplied. Other Atlas models (Tianzhen Z1, Y1, Y2-B, Y2-P, Y4) not verified
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Height (cm)**: 160 approx. (maker)
+- **Weight (kg)**: 43 (with battery, without skin)
+- **Payload or carry (kg)**: 10 max arm load; over 100 in a loaded squat (maker)
 - **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Walking speed (km/h)**: 10 max (maker)
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2024 (T1 first public presentations in 2024)
 - **Platform and mobility**: Bipedal humanoid
-- **Degrees of freedom and grippers**: Not verified
+- **Degrees of freedom and grippers**: 41 without hands: neck 5, arms 9×2, waist 4, legs 7×2 (maker)
 - **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Battery and charging**: 1,110 Wh battery (maker)
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
@@ -51,9 +51,11 @@ Other Atlas models (Tianzhen Z1, Y1, Y2-B, Y2-P, Y4) not verified
 - **Model identity**: T1 bipedal humanoid, tlibot.com humanoid product category accessed 2026-11-19 (Sichuan Tianlian Robot)
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.tlibot.com/cpzx/6.html
 - 2026-12-03 | Pending-introduction follow-up | 2024 | Tlibot; corroborated by contemporaneous Sichuan reporting | T1 first public presentations in 2024 | https://www.tlibot.com/news\_d/127.html | Scope: Exact T1 publicly presented in 2024; maker report dated 31 May, earlier Hannover appearance described in https://www.jrtzb.com.cn/346yw/202412/82872474.html as first exhibition in April. Retain year only; 2023 development completion is not public presentation, and T1 Pro is distinct.
+- 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, DoF / grippers, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://www.tlibot.com/product\_detail/36.html ; https://www.tlibot.com/news\_d/127.html
 - <https://www.tlibot.com/cpzx/6.html>
 - <https://www.tlibot.com/news_d/127.html>
 - <https://www.jrtzb.com.cn/346yw/202412/82872474.html>
+- <https://www.tlibot.com/product_detail/36.html>
 
 ## Per-attribute verification
 

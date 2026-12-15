@@ -1,6 +1,6 @@
 {
  "contract": "whyhumanoid/component-suppliers@1",
- "exported_at": "2026-12-14T17:21:20.032Z",
+ "exported_at": "2026-12-15T12:57:45.385Z",
  "suppliers": [
   {
    "supplier_id": "csp_alterity",
@@ -10,7 +10,7 @@
    "areas": [
     "energy"
    ],
-   "offering": "Designs and manufactures lithium battery packs for industrial applications, including mobile robots, AGVs and AMRs; its offering includes pack engineering, BMS electronics, firmware, testing and lifecycle support.",
+   "offering": "Designs and manufactures lithium battery packs for industrial applications, including mobile robots, AGVs and AMRs; its offering includes pack engineering, BMS electronics, firmware, testing and lifecycle support. The manufacturer states modular LFP packs designed for each use and made in the EU.",
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "The association profile names mobile robotics; its manufacturer site offers an industrial autonomous-robot battery case study.",
@@ -35,7 +35,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -491,7 +491,7 @@
     "motion",
     "thermal"
    ],
-   "offering": "Designs and manufactures mechatronic components and electronic systems. Its automotive offering includes valves, switches and electronics, as described in the association profile.",
+   "offering": "Designs and manufactures mechatronic components and electronic systems. Its automotive offering includes valves, switches and electronics, as described in the association profile. The group reports 21 manufacturing plants on three continents and 8,131 people in 2025, including outsourced resources.",
    "named_products": [
     "Type 3165 motor for 3-way valve",
     "Type 3160 motor for 3-way valve"
@@ -516,7 +516,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -527,7 +527,7 @@
    "areas": [
     "structures"
    ],
-   "offering": "Manufactures thermoset composite parts to drawing using compression moulding, including carbon-fibre SMC, phenolic SMC and sheet moulding compound; also offers finishing, machining and prototyping.",
+   "offering": "Manufactures thermoset composite parts to drawing using compression moulding, including carbon-fibre SMC, phenolic SMC and sheet moulding compound; also offers finishing, machining and prototyping. The manufacturer states seven compression presses up to 1,250 t, 5,500 m² of industrial area, CNC machining, waterjet cutting up to 4,000 x 2,000 mm, and ISO 9001:2015 and ISO 14001:2015 certification. It states it has no EN 9100 certification.",
    "named_products": [
     "SMC 2100 x 1100 mm sheet, quality A, 25% glass fibre",
     "SMC 2100 x 1100 mm sheet, quality B"
@@ -582,7 +582,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -594,7 +594,7 @@
     "manipulation",
     "structures"
    ],
-   "offering": "Designs and manufactures customised robotic grippers, suction tools and end effectors, with technical 3D printing and mechanical design. Its website presents a modular adaptive robotic gripper.",
+   "offering": "Designs and manufactures customised robotic grippers, suction tools and end effectors, with technical 3D printing and mechanical design. Its website presents a modular adaptive robotic gripper. It prints in PLA, ABS, glass-fibre and carbon-fibre materials from its site in Castellón de la Plana, Spain.",
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "ÁNIMA describes adaptive end effectors for collaborative robotics; the manufacturer presents a gripper offering.",
@@ -613,7 +613,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -836,7 +836,7 @@
     "motion",
     "structures"
    ],
-   "offering": "Offers industrial machining, gear cutting and manufactured parts and assemblies, with engineering, assembly and industrialisation support across the product lifecycle.",
+   "offering": "Offers industrial machining, gear cutting and manufactured parts and assemblies, with engineering, assembly and industrialisation support across the product lifecycle. The manufacturer states ISO 9001 certification and in-house metrology.",
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "Listed by ÁNIMA as a component manufacturer; the reviewed offer is custom metalworking and industrial manufacturing.",
@@ -867,7 +867,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -916,7 +916,7 @@
    "areas": [
     "thermal"
    ],
-   "offering": "Manufactures fluid-conveyance components including air-conditioning pipes, rubber hoses and fittings for automotive, commercial-vehicle and mobile-refrigeration applications; also offers tube forming and aluminium welding.",
+   "offering": "Manufactures fluid-conveyance components including air-conditioning pipes, rubber hoses and fittings for automotive, commercial-vehicle and mobile-refrigeration applications; also offers tube forming and aluminium welding. Its industrial services also list tube cutting and ultrasonic cleaning.",
    "named_products": [
     "GHIBLI G6-5/16 hose (FC-06-1806 distributor reference)"
    ],
@@ -939,7 +939,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -950,7 +950,7 @@
    "areas": [
     "structures"
    ],
-   "offering": "Manufactures technical parts through additive production in plastics and metals, machining and mould making; offers design, prototyping, finishing and production to customer requirements.",
+   "offering": "Manufactures technical parts through additive production in plastics and metals, machining and mould making; offers design, prototyping, finishing and production to customer requirements. The manufacturer states a maximum build volume of 380 x 284 x 380 mm with ± 0.2 mm tolerance for HP Jet Fusion, parts up to 1,200 x 1,200 x 800 mm at about ± 0.2 mm for thermoplastic filament printing in materials such as ABS, PC, ASA and ULTEM, and about ± 0.1 mm in a 500 x 500 x 500 machine for laser-based printing.",
    "named_products": [
     "TIAGo Pro custom enclosure set (PA12 / PA12W)"
    ],
@@ -983,9 +983,15 @@
      "title": "MAUSA 3D deeper product research",
      "locator": "Identified offering, original specification and explicit evidence limits",
      "kind": "manufacturer_webpage"
+    },
+    {
+     "url": "https://www.mausa3d.com/fabricacion-aditiva/",
+     "title": "Additive manufacturing",
+     "locator": "Process descriptions",
+     "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -1081,7 +1087,7 @@
     "structures",
     "connectivity"
    ],
-   "offering": "Designs and manufactures precision springs, formed-wire and stamped or bent metal parts, canted coil springs, busbars and electrical contact components, with co-engineering and testing services.",
+   "offering": "Designs and manufactures precision springs, formed-wire and stamped or bent metal parts, canted coil springs, busbars and electrical contact components, with co-engineering and testing services. For contact springs it states wire diameters of 0.10 to 2 mm, materials including carbon steel, stainless steel, Inconel, Elgiloy, Hastelloy and copper, and silver, gold or nickel coatings from 0.5 to 10 μm; the site also states IATF 16949 certification.",
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "ÁNIMA describes robotics, including humanoids, among the company’s application areas.",
@@ -1118,7 +1124,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -1243,7 +1249,7 @@
     "motion",
     "electronics"
    ],
-   "offering": "Develops integrated motion-control hardware and software, including SOMANET servo drives and ACTILINK robotic actuators. ACTILINK-JDX is presented for humanoid robots.",
+   "offering": "Develops integrated motion-control hardware and software, including SOMANET servo drives and ACTILINK robotic actuators. ACTILINK-JDX is presented for humanoid robots. The manufacturer states that its POSITRON STA1 safety controller is certified to SIL 3 / PL e by TÜV Rheinland.",
    "named_products": [
     "SOMANET",
     "ACTILINK-JDX"
@@ -1269,7 +1275,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -1282,7 +1288,7 @@
     "electronics",
     "connectivity"
    ],
-   "offering": "Develops and prints flexible electronic components including touch and other sensors, conductive circuits, NFC/RFID antennas and thin heating elements, with development and manufacturing services.",
+   "offering": "Develops and prints flexible electronic components including touch and other sensors, conductive circuits, NFC/RFID antennas and thin heating elements, with development and manufacturing services. The company states ISO 9001 certification and more than 200 employees.",
    "named_products": [
     "Stretchable printed strain gauge (TPU standard design)",
     "Flexible printed temperature sensor (PET design range)",
@@ -1311,7 +1317,7 @@
      "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   },
   {
@@ -1323,7 +1329,7 @@
     "structures",
     "motion"
    ],
-   "offering": "Provides engineering, industrialisation, precision machining, tooling and the manufacture and assembly of high-precision parts and assemblies, as described in its ÁNIMA profile.",
+   "offering": "Provides engineering, industrialisation, precision machining, tooling and the manufacture and assembly of high-precision parts and assemblies, as described in its ÁNIMA profile. UMEC, based in Zaragoza, Spain, states ISO 9001:2015 and EN 9100:2018 certification.",
    "named_products": [],
    "component_ids": [],
    "humanoid_scope": "The association profile names robotics and automation and describes an intention to expand its advanced-robotics presence.",
@@ -1352,9 +1358,15 @@
      "title": "UMEC deeper product research",
      "locator": "Identified offering, original specification and explicit evidence limits",
      "kind": "manufacturer_webpage"
+    },
+    {
+     "url": "https://umecindustry.com/calidad/",
+     "title": "Quality",
+     "locator": "Certifications",
+     "kind": "manufacturer_webpage"
     }
    ],
-   "reviewed_at": "2026-12-14",
+   "reviewed_at": "2026-12-15",
    "status": "published"
   }
  ]

@@ -2,26 +2,26 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/zeroth-robotics-jupiter-208/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Sean not verified
+At CES 2026 the maker offered only a preview of Jupiter concept capabilities; check that a reservable unit matches it before paying. Sean not verified
 
 ## Specifications
 
-- **Height (cm)**: Not verified
+- **Height (cm)**: 165
 - **Weight (kg)**: Not verified
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-01 (Jupiter global public debut at CES 2026)
-- **Platform and mobility**: Compact humanoid
+- **Platform and mobility**: Full-size humanoid with autonomous mobility and remote operation (maker)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Trained in the proprietary "Zeroth World" environment; world-model-based learning (company, via Pandaily)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Teleoperation and autonomous modes (company)
@@ -55,6 +55,7 @@ Sean not verified
 - 2026-11-19 | https://www.zeroth0.com/products/jupiter
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.zeroth0.com/products/jupiter
 - 2026-12-03 | Pending-introduction follow-up | 2026-01 | Zeroth Robotics via PR Newswire | Jupiter global public debut at CES 2026 | https://www.prnewswire.com/news-releases/zeroth-robotics-launches-into-the-us-with-debut-lineup-of-interactive-ai-robots-for-consumer-and-commercial-buyers-302652162.html | Scope: Manufacturer announcement of 4 January 2026 explicitly reveals Jupiter in its debut CES lineup and describes its concept capabilities. Keep month precision; distinguish the Jupiter presentation from M1/W1 availability and from delivery. Contemporaneous global-debut coverage: https://pandaily.com/zeroth-intelligence-unveils-full-size-humanoid-robot-jupiter-in-global-ces-debut/.
+- 2026-12-15 | Updated: Height (cm), Software, Platform / mobility, Buyer checks | https://pandaily.com/zeroth-intelligence-unveils-full-size-humanoid-robot-jupiter-in-global-ces-debut/; https://www.prnewswire.com/news-releases/zeroth-robotics-launches-into-the-us-with-debut-lineup-of-interactive-ai-robots-for-consumer-and-commercial-buyers-302652162.html
 - <https://www.zeroth0.com/products/jupiter>
 - <https://www.prnewswire.com/news-releases/zeroth-robotics-launches-into-the-us-with-debut-lineup-of-interactive-ai-robots-for-consumer-and-commercial-buyers-302652162.html>
 - <https://pandaily.com/zeroth-intelligence-unveils-full-size-humanoid-robot-jupiter-in-global-ces-debut/>

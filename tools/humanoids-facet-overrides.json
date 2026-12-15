@@ -1,6 +1,22 @@
 {
   "note": "Curated presentation facets from the legacy page that the rules in tools/build-site.mjs do not reproduce. Each value is pinned to a hash of its source field; a changed source makes the build fail until the override is reviewed.",
   "overrides": {
+    "15": {
+      "mob": {
+        "value": "Bipedal or wheeled",
+        "source_hash": "020398b301ae9023",
+        "excerpt": "can switch between a bipedal and a wheeled base",
+        "reason": "Reviewed 15 Dec 2026: the maker describes both bases."
+      }
+    },
+    "29": {
+      "w": {
+        "value": 70,
+        "source_hash": "77e63924b3e3e61d",
+        "excerpt": "70 (excluding battery",
+        "reason": "Reviewed 15 Dec 2026: single maker figure with a stated condition."
+      }
+    },
     "39": {
       "c": {
         "value": [],
@@ -9,12 +25,36 @@
         "reason": "Reviewed 27 Nov 2026: the record gives claimed locations of algorithms and manufacturing, not a recorded country; the shared country reading (server/src/search/vocabulary.js) gives none, so the country stays unknown. The recorded Country value is unchanged."
       }
     },
+    "56": {
+      "mob": {
+        "value": "Software or other",
+        "source_hash": "d75ba92a494ae147",
+        "excerpt": "Not a robot body",
+        "reason": "Reviewed 15 Dec 2026: the record is an AI model, not a robot."
+      }
+    },
     "58": {
       "mob": {
         "value": "Bipedal or wheeled",
         "source_hash": "c6941d50da03ee89",
         "excerpt": "bipedal and wheeled variants",
         "reason": "Reviewed 25 Nov 2026: the record names bipedal and wheeled variants."
+      }
+    },
+    "88": {
+      "mob": {
+        "value": "Bipedal or wheeled",
+        "source_hash": "7d9ac4dc466d3ee9",
+        "excerpt": "Alpha Wheeled (omnidirectional wheeled base) and Alpha Bipedal",
+        "reason": "Reviewed 15 Dec 2026: the record names a wheeled and a bipedal platform."
+      }
+    },
+    "98": {
+      "mob": {
+        "value": "No data",
+        "source_hash": "a9da3ca9a2e82c14",
+        "excerpt": "The row name does not say which one",
+        "reason": "Reviewed 15 Dec 2026: Isaac 1 is wheeled and Isaac 0 is stationary; the record does not fix the model."
       }
     },
     "126": {
@@ -31,12 +71,6 @@
         "source_hash": "66b1441a811ebab7",
         "excerpt": "Wheeled; Modular manipulator",
         "reason": "Reviewed 25 Nov 2026: the record says wheeled."
-      }
-    },
-    "128": {
-      "mob": {
-        "value": "DIY or open",
-        "source_hash": "73ce8e1d3ccfe53d"
       }
     },
     "132": {
@@ -69,6 +103,22 @@
         },
         "source_hash": "d870fe76ce86642e",
         "reason": "Reviewed 3 Dec 2026: only an introduction-date audit note was appended to Sources / checked. Existing funding/specification evidence and curated facet value are unchanged; no robot presentation year is assigned."
+      }
+    },
+    "186": {
+      "mob": {
+        "value": "Wheeled",
+        "source_hash": "ce7d8b3d3cf18915",
+        "excerpt": "holonomic mobile platform",
+        "reason": "Reviewed 15 Dec 2026: the arms are mounted on a holonomic mobile platform."
+      }
+    },
+    "237": {
+      "mob": {
+        "value": "Torso or arms",
+        "source_hash": "4ea644d311d0ee47",
+        "excerpt": "Upper-body humanoid",
+        "reason": "Reviewed 15 Dec 2026: upper body offered on a mobile chassis or a fixed workstation; the chassis type is not stated."
       }
     }
   }

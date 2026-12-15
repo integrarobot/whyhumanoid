@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/westlake-robotics-westlake-o1-211/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -24,7 +24,7 @@ Atlas lists it as "Totan O1"; specs not verified
 - **Software**: GAE general behaviour expert model
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Copies an operator in a motion-capture suit in real time, including over a network, and can replay demonstrated motions on command (company demo)
 
 ## Market
 
@@ -51,10 +51,12 @@ Atlas lists it as "Totan O1"; specs not verified
 - **Model identity**: 西湖o1 humanoid with GAE system, wlrobo.com accessed 2026-11-19 (Westlake Robotics / WL Robotics, Westlake University spin-off)
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://news.qq.com/rain/a/20260214A038QF00 ; https://finance.jrj.com.cn/2026/02/13182055855107.shtml
 - 2026-12-03 | Introduction-date review | 2026 | Westlake University | Titan o1 public introduction | https://en.westlake.edu.cn/news\_events/westlakenews/UniversityNews/202605/t20260519\_66764.html | Scope: Owning university report and March 2026 launch reporting identify same o1. Year only, not news upload as exact unveiling day.
+- 2026-12-15 | Updated: Autonomy / supervision | https://www.ncsti.gov.cn/kjdt/xwjj/202603/t20260323\_241701.html
 - <https://wlrobo.com/>
 - <https://news.qq.com/rain/a/20260214A038QF00>
 - <https://finance.jrj.com.cn/2026/02/13182055855107.shtml>
 - <https://en.westlake.edu.cn/news_events/westlakenews/UniversityNews/202605/t20260519_66764.html>
+- <https://www.ncsti.gov.cn/kjdt/xwjj/202603/t20260323_241701.html>
 
 ## Per-attribute verification
 

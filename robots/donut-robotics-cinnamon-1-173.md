@@ -2,22 +2,22 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/donut-robotics-cinnamon-1-173/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Specifications not published. Successor Cinnamon 2 announced
+Specifications not published. The base body comes from a Chinese maker that the company has not named (ITmedia): ask for the original model and its support terms. Successor Cinnamon 2 announced
 
 ## Specifications
 
-- **Height (cm)**: Not verified
+- **Height (cm)**: 170 (ITmedia)
 - **Weight (kg)**: Not verified
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-01-21 (Cinnamon 1 public announcement)
-- **Platform and mobility**: Humanoid (form details not published)
+- **Platform and mobility**: Bipedal humanoid; body supplied by an overseas OEM and fitted with the company AI (maker, January 2026)
 - **Degrees of freedom and grippers**: Not verified
 - **Sensors and compute**: Not verified
 - **Battery and charging**: Not verified
@@ -28,7 +28,7 @@ Specifications not published. Successor Cinnamon 2 announced
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: About JPY 18 million (ITmedia, 2026-05-14)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,8 +51,10 @@ Specifications not published. Successor Cinnamon 2 announced
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Cinnamon 1 humanoid, donutrobotics.com accessed 2026-11-19; Cinnamon 2 announced for autumn unveiling
 - 2026-12-03 | Introduction-date review | 2026-01-21 | Donut Robotics | Cinnamon 1 public announcement | https://prtimes.jp/main/html/rd/p/000000041.000057944.html | Scope: Company release; production later in the year is a separate milestone.
+- 2026-12-15 | Updated: Height (cm), Price / availability, Platform / mobility, Buyer checks | https://www.itmedia.co.jp/news/article/2605/14/1260514045/ ; https://prtimes.jp/main/html/rd/p/000000041.000057944.html
 - <https://www.donutrobotics.com/en>
 - <https://prtimes.jp/main/html/rd/p/000000041.000057944.html>
+- <https://www.itmedia.co.jp/news/article/2605/14/1260514045/>
 
 ## Per-attribute verification
 

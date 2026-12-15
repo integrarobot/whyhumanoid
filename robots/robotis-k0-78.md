@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotis-k0-78/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Announced as fully open source, but files were still marked coming soon on the maker page (updated 2026-06). Check what is downloadable today and whether to wait for K1.
 
 ## Specifications
 
 - **Height (cm)**: 130
 - **Weight (kg)**: 34
-- **Payload or carry (kg)**: 3
+- **Payload or carry (kg)**: 3 max, arm payload (maker)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2026-04 (K0 public teaser introduction)
 - **Platform and mobility**: Bipedal open-source humanoid; AI Sapiens K0, not the later K1 revision.
+- **Degrees of freedom and grippers**: 23 DoF: arms 5 each, legs 6 each, waist 1 (maker); no hand specified
+- **Sensors and compute**: NVIDIA Jetson Orin NX 16 GB, up to 100 sparse TOPS (maker); sensors not listed
+- **Battery and charging**: 46.8 V, 9,000 mAh (maker); runtime and charge time not stated
 - **Software**: AI Sapiens; Isaac Sim RL / imitation learning
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: No price or order route published. The maker page marks BOM, CAD, code and tutorials as coming soon; a successor, K1, was due in the second half of 2026 (Edaily)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -46,6 +54,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: X, YouTube, LinkedIn | https://www.robotis.us/ ; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-23 | Platform / mobility only reviewed: Official K0 specification: 6 DoF per leg. | https://ai.robotis.com/ai\_sapiens/introduction\_ai\_sapiens.html
 - 2026-12-03 | Introduction-date review | 2026-04 | ROBOTIS America | K0 public teaser introduction | https://robotis.us/blogs/robotis-ir-pr-blog/k0-dynamixel-q | Scope: Issuer April 23 2026 article explicitly introduces K0; later performance demos are separate.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Buyer checks | https://ai.robotis.com/ai\_sapiens/introduction\_ai\_sapiens.html
 - <https://robotis.us/>
 - <https://www.robotis.us/>
 - <https://ai.robotis.com/ai_sapiens/introduction_ai_sapiens.html>

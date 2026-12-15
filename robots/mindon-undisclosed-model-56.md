@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mindon-undisclosed-model-56/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -13,18 +13,20 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Not a robot body: AI model shown on third-party humanoid and dual-arm platforms
+- **Software**: Mind-1 robot intelligence model; one AI model runs on different humanoids and fixed dual-arm robots (press, 2026)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Demo footage is marked fully autonomous by the company; success rates and intervention statistics were not provided
 
 ## Market
 
+- **Price and availability**: No own robot on sale found; the company presents Mind-1 as an intelligence system for third-party robot bodies (press, 2026-10-01)
 - **B2B clients**: Not disclosed
 
 ## Company
 
-- **Company country**: Not disclosed
+- **Company country**: China (Shenzhen)
 - **Listing**: Private
 - **Valuation**: Not verified
 - **Rounds**: Not verified
@@ -41,6 +43,9 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found
+- 2026-12-15 | Updated: Price / availability, Software, Platform / mobility, Autonomy / supervision, Country | https://interestingengineering.com/ai-robotics/mindon-mind-1-robot-human-speed-physical-ai ; https://interestingengineering.com/ai-robotics/china-model-humanoids-robot-arms
+- <https://interestingengineering.com/ai-robotics/mindon-mind-1-robot-human-speed-physical-ai>
+- <https://interestingengineering.com/ai-robotics/china-model-humanoids-robot-arms>
 
 ## Per-attribute verification
 

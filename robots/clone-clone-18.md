@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/clone-clone-18/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,13 +19,15 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 - **Unveiled**: 2025-02 (Full-body Protoclone public introduction)
 - **Platform and mobility**: Bipedal musculoskeletal android; Myofiber artificial muscles on anatomically accurate skeleton; water-powered (hydraulic) + electricity
 - **Sensors and compute**: Edge GPU on board (company); sensors not published
+- **Battery and charging**: Self-charging listed as an Alpha skill (maker claim); battery capacity and charging method not stated
 - **Software**: Natural-language interaction with LLMs ("walking, talking computer", company)
 - **Voice**: Natural-language conversation (company)
 - **Clothed**: Yes
+- **Autonomy and supervision**: Maker lists pre-installed household skills and the Telekinesis platform for teaching new ones; autonomy level and human assistance not stated
 
 ## Market
 
-- **Price and availability**: Alpha Edition reservations: first 279 units; price not published on page
+- **Price and availability**: Alpha Edition announced at 279 units, but the terms of use effective 2026-07-02 state that preorder is not available and the site collects no purchase or preorder requests; price not published on page
 - **B2B clients**: Individuals, businesses
 
 ## Company
@@ -52,9 +54,12 @@ Alpha edition; specifications (height, weight, runtime) not published on officia
 - 2026-11-19 | Added: Software, Platform / mobility, Sensors / compute, Price / availability, Buyer checks | https://www.clonerobotics.com/android
 - 2026-11-19 | Corrected: Voice Not disclosed → Natural-language conversation (company) | https://www.clonerobotics.com/android
 - 2026-12-03 | Introduction-date review | 2025-02 | Clone Robotics via indexed source archive | Full-body Protoclone public introduction | https://robotsinthehouse.com/companies/clone-robotics/ | Scope: Official post identified as 19 February 2025 by linked archive. The inherited 2024 video is an earlier torso, not full-body android. Generic Clone full-body family date; does not establish Alpha delivery or a distinct Alpha unveiling date.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, Autonomy / supervision | https://www.clonerobotics.com/assets/pdf/CloneRobotics\_\_TermsOfUse.pdf ; https://www.clonerobotics.com/pre-order
 - <https://www.clonerobotics.com/>
 - <https://www.clonerobotics.com/android>
 - <https://robotsinthehouse.com/companies/clone-robotics/>
+- <https://www.clonerobotics.com/assets/pdf/CloneRobotics__TermsOfUse.pdf>
+- <https://www.clonerobotics.com/pre-order>
 
 ## Per-attribute verification
 

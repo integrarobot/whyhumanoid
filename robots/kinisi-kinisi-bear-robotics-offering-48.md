@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/kinisi-kinisi-bear-robotics-offering-48/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Current specifications leave payload and reach unconfirmed
+Current specifications leave payload and reach unconfirmed; Interesting Engineering gave 10 kg payload and up to 8 h for KR1 in July 2025, and whether that applies to the current offering is unconfirmed
 
 ## Specifications
 
@@ -17,12 +17,13 @@ Current specifications leave payload and reach unconfirmed
 - **Walking speed (km/h)**: 14.4 (wheeled maximum, corporate claim)
 - **Running speed (km/h)**: Not applicable (wheels)
 - **Unveiled**: 2025-07 (KR1 / Kinisi 01 public introduction)
-- **Platform and mobility**: Mobile manipulator with omnidirectional base
+- **Platform and mobility**: Mobile manipulator with autonomous omnidirectional base; IP65-rated (maker)
 - **Degrees of freedom and grippers**: Reach and payload pending in specification sheet
 - **Battery and charging**: Full-shift duration claimed; capacity and charging unspecified
 - **Software**: Bear Universe; learning from demonstration
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Autonomous mobile base; tasks trained by demonstration (maker). Intervention rate not stated
 
 ## Market
 
@@ -52,6 +53,7 @@ Current specifications leave payload and reach unconfirmed
 - **Model identity**: Kinisi; current Bear Robotics offering
 - 2026-11-19 | https://www.bearrobotics.ai/kinisi
 - 2026-12-03 | Introduction-date review | 2025-07 | Interesting Engineering / Kinisi launch footage | KR1 / Kinisi 01 public introduction | https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops | Scope: Contemporaneous 14 July 2025 report explicitly says unveiled, links manufacturer footage; Bear acquisition June 2026 is separate.
+- 2026-12-15 | Updated: Platform / mobility, Autonomy / supervision, Buyer checks | https://www.bearrobotics.ai/kinisi; https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops
 - <https://www.bearrobotics.ai/kinisi>
 - <https://www.bearrobotics.ai/kinisi?utm_source=kinisi&utm_medium=301>
 - <https://interestingengineering.com/innovation/humanoid-robot-kr1-warehouse-ops>

@@ -2,21 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/astribot-t1-223/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Robots Europa lists EUR 39,118.87, subject to availability and to configuration (read 2026-12-15): compare with the US starting price. Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
 
 ## Specifications
 
+- **Height (cm)**: ~155
+- **Weight (kg)**: ~66
+- **Payload or carry (kg)**: 5 per arm maximum
+- **Runtime (hours)**: 4-6 (Robots Europa)
+- **Walking speed (km/h)**: 5 maximum (wheeled, Robots Europa)
 - **Unveiled**: 2026-05 (T1 public product teaser)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 23 without end effectors; hands 16; simple grippers or five-finger hands (Robots Europa)
+- **Battery and charging**: Automatic charging and quick battery swap; recharge in under 1 h (Robots Europa); capacity not published
+- **Software**: SDK and API for joint, Cartesian and whole-body control and sensor data; Lumo-2 model (Robots Europa)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: From USD 18,000 in the US, orders open with immediate delivery claimed (Humanoids Daily, 2026-10-01). Also listed by Robots Europa in the EU at a higher price (see Buyer checks). Confirm configuration, country, stock and lead time
 
 ## Company
 
@@ -30,8 +38,10 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
 - **Model identity**: T1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026-05 | Astribot | T1 public product teaser | https://www.youtube.com/watch?v=1P6gyYLC\_Ag | Scope: Official T1 video 18 May 2026, distinct from S1.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Height (cm), Weight (kg), Walk (km/h), Power (hours), Battery / charging, DoF / grippers, Software, Buyer checks | https://www.humanoidsdaily.com/news/astribot-t1-north-america-iros-18000 ; https://www.robotseuropa.com/eu-es/Astribot-T1.htm
 - <https://www.robotseuropa.com/eu-es/Astribot-T1.htm>
 - <https://www.youtube.com/watch?v=1P6gyYLC_Ag>
+- <https://www.humanoidsdaily.com/news/astribot-t1-north-america-iros-18000>
 
 ## Per-attribute verification
 

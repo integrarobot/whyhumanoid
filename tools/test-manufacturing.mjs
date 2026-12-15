@@ -56,7 +56,8 @@ test('expanded sources keep plans, original rates, unknown dates and product sco
  assert.equal(by.get('mfg_robros_output').metric,'production_total');
  assert.equal(by.get('mfg_robros_output').value,36);
  assert.equal(by.get('mfg_xpeng_cycle_target').metric,'cycle_time_target');
- assert.equal(by.get('mfg_xpeng_cycle_target').facility_status,'planned');
+ // 15 Dec 2026: XPENG reported the lines commissioned and the first unit on 8 Sep 2026; the cadence is still a target.
+ assert.equal(by.get('mfg_xpeng_cycle_target').facility_status,'ramping');
  assert.equal(by.get('mfg_robotis_production_target').metric,'production_target');
  assert.equal(by.get('mfg_neura_delivery_target').metric,'shipments_target');
  assert.equal(by.get('mfg_astribot_combined').unit,'robots');

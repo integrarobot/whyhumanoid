@@ -2,29 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/x-humanoid-tian-yi-2-0-205/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
-
-## Before comparing
-
-Specs not verified
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 130-165 (maker brochure, 2025-07)
+- **Weight (kg)**: 88.5 (maker brochure, 2025-07)
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025 (Tian Yi 2.0 public exhibition at WRC 2025)
-- **Platform and mobility**: Humanoid form, remote operation supported
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
+- **Platform and mobility**: Wheeled robot with arms in humanoid form; remote operation supported; takes elevators by pressing buttons or using a card (maker)
+- **Degrees of freedom and grippers**: 35 (maker brochure, 2025-07)
+- **Sensors and compute**: Visible-light and thermal infrared recognition (maker); sensor models and compute not stated
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: VLA end-to-end model for manipulation; functions changed by software module (maker); SDK not stated
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Autonomous patrol and elevator use; remote control by VR or cockpit, with one operator able to take over several robots (maker)
 
 ## Market
 
@@ -55,10 +51,12 @@ Specs not verified
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.x-humanoid.com/m/news-view-246.html ; https://www.caixin.com/2026-02-03/102411100.html
 - 2026-12-03 | Introduction-date review | 2025 | Beijing E-Town government | Tian Yi 2.0 public exhibition at WRC 2025 | https://kfqgw.beijing.gov.cn/ywdt/tt/202508/t20250825\_4246631.html | Scope: Official government report explicitly identifies Tian Yi 2.0 demonstrations August 2025. Not Tien Kung or generic 2024 centre launch.
+- 2026-12-15 | Updated: DoF / grippers, Height (cm), Weight (kg), Sensors / compute, Software, Platform / mobility, Autonomy / supervision, Buyer checks | https://www.worldrobotconference.com/profile/robot/download/2025/07/11/18公司介绍手册印刷版\_20250711192526A076.pdf ; https://www.x-humanoid.com/detail/tianyi.html
 - <https://www.x-humanoid.com/detail/tianyi.html>
 - <https://www.x-humanoid.com/m/news-view-246.html>
 - <https://www.caixin.com/2026-02-03/102411100.html>
 - <https://kfqgw.beijing.gov.cn/ywdt/tt/202508/t20250825_4246631.html>
+- <https://www.worldrobotconference.com/profile/robot/download/2025/07/11/18%E5%85%AC%E5%8F%B8%E4%BB%8B%E7%BB%8D%E6%89%8B%E5%86%8C%E5%8D%B0%E5%88%B7%E7%89%88_20250711192526A076.pdf>
 
 ## Per-attribute verification
 

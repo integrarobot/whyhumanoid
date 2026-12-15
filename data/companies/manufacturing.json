@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exported_at": "2026-12-03T16:25:03.000Z",
+  "exported_at": "2026-12-15T12:57:45.385Z",
   "claims": [
     {
       "claim_id": "mfg_1x_hayward",
@@ -23,8 +23,8 @@
       "source_publisher": "1X Technologies",
       "source_date": "2026-04-30",
       "source_locator": "In Conclusion",
-      "limitations": "Factory reported operational and ramping toward this capacity. Not measured annual output or customer deliveries.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Factory reported operational and ramping toward this capacity. Not measured annual output or customer deliveries. The undated 1X manufacturing page, read 2026-12-15, also states capacity for 10,000 NEO units per year at Hayward; it gives no output.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_1x_2027",
@@ -63,7 +63,7 @@
       "qualifier": "up_to",
       "unit": "robots/year",
       "period": "First-generation line ceiling",
-      "facility_status": "not_established",
+      "facility_status": "reported_operating",
       "as_of": "2025-03-15",
       "target_period": "",
       "evidence": "company_statement",
@@ -71,8 +71,8 @@
       "source_publisher": "Figure AI",
       "source_date": "2025-03-15",
       "source_locator": "Introducing BotQ; Conclusion",
-      "limitations": "Design capacity announced in 2025, not sustained output, utilisation or external deliveries.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Design capacity announced in 2025, not sustained output, utilisation or external deliveries. Operating status comes from the company post of 2026-04-29; the 12,000 ceiling remains design capacity.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_figure_output",
@@ -143,8 +143,8 @@
       "source_publisher": "Agility Robotics / SEC filing",
       "source_date": "2026-10-06",
       "source_locator": "Analyst & Investor Day transcript; RoboFab modular architecture",
-      "limitations": "Company presentation filed with SEC, not an output audit. The 2023 opening release said more than 10,000/year; this later presentation says up to 10,000. Neither gives annual output.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Company presentation filed with SEC, not an output audit. The 2023 opening release said more than 10,000/year; this later presentation says up to 10,000. Neither gives annual output. The undated Agility company page, read 2026-12-15, also states peak capacity of 10,000 robots annually.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_agibot_capacity",
@@ -215,8 +215,8 @@
       "source_publisher": "Unitree Robotics",
       "source_date": "2026-01-22",
       "source_locator": "Clarification, points 2–4",
-      "limitations": "Historical company statement, not installed annual capacity or a 2026 run rate. Accounting scopes in later filings need reconciliation before replacing this dated claim.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Historical company statement, not installed annual capacity or a 2026 run rate. Accounting scopes in later filings need reconciliation before replacing this dated claim. The IPO prospectus of 2026-07-31 reports 5,716 humanoid robots produced in 2025, below this earlier statement of more than 6,500; the difference is unexplained and both are kept.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_unitree_shipments2025",
@@ -239,8 +239,8 @@
       "source_publisher": "Unitree Robotics",
       "source_date": "2026-01-22",
       "source_locator": "Clarification, point 2",
-      "limitations": "Defined by Unitree as sold and delivered to end customers; separate from production and orders. Not an independently audited operating-fleet count.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Defined by Unitree as sold and delivered to end customers; separate from production and orders. Not an independently audited operating-fleet count. The IPO prospectus of 2026-07-31 reports 5,511 humanoid robots shipped in 2025 and 5,215 recognised as sales.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_ubtech_liuzhou",
@@ -407,8 +407,8 @@
       "source_publisher": "PrimeBOT statement to Global Times",
       "source_date": "2026-11-08",
       "source_locator": "Opening paragraphs; 5,000 on 25 October and 10,000 on 8 November",
-      "limitations": "Company statement reported by outlet, not independent production audit. Combined models; total sales and deliveries not given. 20 September to 8 November is 49 elapsed days, not the 40 claimed in supplied post.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Company statement reported by outlet, not independent production audit. Combined models; total sales and deliveries not given. 20 September to 8 November is 49 elapsed days, not the 40 claimed in supplied post. The company says the 5,000th unit was completed on 25 October 2026.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_primebot_monthly_unverified",
@@ -575,8 +575,8 @@
       "source_publisher": "EngineAI via PR Newswire",
       "source_date": "2026-05-29",
       "source_locator": "Paragraph beginning Spanning around 12,000 square meters",
-      "limitations": "Company-reported cadence, not demonstrated sustained output. The release also says 10,000-unit scalable delivery capability without an annual period; that figure is not annualised.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Company-reported cadence, not demonstrated sustained output. The release also says 10,000-unit scalable delivery capability without an annual period; that figure is not annualised. The base spans around 12,000 square meters, according to the company.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_genisom_output",
@@ -599,8 +599,8 @@
       "source_publisher": "GENISOM",
       "source_date": "2026-09-20",
       "source_locator": "15,000+ Robots Mass Produced",
-      "limitations": "Company-reported completed production. Product mix is not split, so this is not 15,000 humanoids or customer deliveries. Joint-module output is excluded.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Company-reported completed production. Product mix is not split, so this is not 15,000 humanoids or customer deliveries. Joint-module output is excluded. The company says monthly production capacity rose more than tenfold against the previous year's monthly average, without giving either number.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_holiday_seongsu",
@@ -623,8 +623,8 @@
       "source_publisher": "Edaily",
       "source_date": "2026-10-15",
       "source_locator": "Paragraph following Friday facility photo",
-      "limitations": "Edaily reports approximately 10 units including unfinished assembly; that mixed count is not published as completed output. Capacity is not annual production.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Edaily reports approximately 10 units including unfinished assembly; that mixed count is not published as completed output. Capacity is not annual production. The company aims for a system able to produce two units per week; that is a target.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_holiday_expansion",
@@ -855,7 +855,7 @@
       "qualifier": "exact",
       "unit": "minutes/robot",
       "period": "Design cadence at full capacity",
-      "facility_status": "planned",
+      "facility_status": "ramping",
       "as_of": "2026-11-25",
       "target_period": "January 2027 mass-production start",
       "evidence": "company_statement",
@@ -863,8 +863,8 @@
       "source_publisher": "XPENG",
       "source_date": "2026-11-25",
       "source_locator": "Building the Data and Manufacturing Infrastructure for Humanoid Robotics",
-      "limitations": "Design capability at full capacity. Hardware mass production is planned for January 2027; this does not establish achieved cadence or output. Not annualised.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Design capability at full capacity. Hardware mass production is planned for January 2027; this does not establish achieved cadence or output. Not annualised. The company reported the lines commissioned and the first IRON completed on them on 2026-09-08; that is one unit, not volume output.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_pudu_factory",
@@ -983,8 +983,8 @@
       "source_publisher": "UniX",
       "source_date": "",
       "source_locator": "Milestone slide labelled 2025.12 in the source timeline",
-      "limitations": "Company timeline says over 100 units delivered in one month. This is a delivery milestone, not a factory capacity figure or a stable monthly production rate.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Company timeline says over 100 units delivered in one month. This is a delivery milestone, not a factory capacity figure or a stable monthly production rate. The same page says hundreds of units had been delivered, with no exact total or date.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_zeroth_target",
@@ -1031,8 +1031,8 @@
       "source_publisher": "Wandercraft press release via Free Press Releases",
       "source_date": "2026-10-16",
       "source_locator": "Opening announcement and An industrial ambition of one million robots a year",
-      "limitations": "Release calls this a target in the opening and a capacity later. Conservatively retained as targeted cadence; no sustained output is evidenced. Not annualised.",
-      "reviewed_on": "2026-12-03"
+      "limitations": "Release calls this a target in the opening and a capacity later. Conservatively retained as targeted cadence; no sustained output is evidenced. Not annualised. The 4,300 m² headquarters has 800 m² for assembling, storing and maintaining robots.",
+      "reviewed_on": "2026-12-15"
     },
     {
       "claim_id": "mfg_wandercraft_production_target",
@@ -1393,6 +1393,198 @@
       "source_locator": "Paragraph beginning ROBOTIS",
       "limitations": "Edaily reports a target of approximately 400 units for 2026. Its separate approximately 200 units sold to external customers are not treated as completed production or delivery receipts.",
       "reviewed_on": "2026-12-03"
+    },
+    {
+      "claim_id": "mfg_ubtech_sales2025",
+      "company_id": "mfr_ubtech",
+      "company_name": "UBTECH",
+      "company_path": "/companies/ubtech/",
+      "company_url": "https://www.ubtrobot.com",
+      "facility": "Company-wide sales; facility not allocated",
+      "models": "Full-size embodied intelligent humanoid robots",
+      "metric": "shipments_period",
+      "value": 1079,
+      "qualifier": "exact",
+      "unit": "robots",
+      "period": "Calendar year 2025 sales volume",
+      "facility_status": "not_established",
+      "as_of": "2025-12-31",
+      "target_period": "",
+      "evidence": "company_statement",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "source_publisher": "UBTECH via HKEXnews",
+      "source_date": "2026-03-31",
+      "source_locator": "Full-size humanoid business review",
+      "limitations": "The filing says sales volume, not production, active fleet or customer acceptance. The range covers more than one model and is not split.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_ubtech_capacity2025",
+      "company_id": "mfr_ubtech",
+      "company_name": "UBTECH",
+      "company_path": "/companies/ubtech/",
+      "company_url": "https://www.ubtrobot.com",
+      "facility": "Company-wide; factories not allocated",
+      "models": "Full-size embodied intelligent humanoid robots",
+      "metric": "capacity",
+      "value": 6000,
+      "qualifier": "more_than",
+      "unit": "robots/year",
+      "period": "Annualised capacity at end of 2025",
+      "facility_status": "reported_operating",
+      "as_of": "2025-12-31",
+      "target_period": "",
+      "evidence": "company_statement",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "source_publisher": "UBTECH via HKEXnews",
+      "source_date": "2026-03-31",
+      "source_locator": "Full-size humanoid business review",
+      "limitations": "Annualised capacity, not output. The same filing gives 1,079 units sold in 2025. Not summed with the later Liuzhou design capacity.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_ubtech_sales_h1_2026",
+      "company_id": "mfr_ubtech",
+      "company_name": "UBTECH",
+      "company_path": "/companies/ubtech/",
+      "company_url": "https://www.ubtrobot.com",
+      "facility": "Company-wide sales; facility not allocated",
+      "models": "Full-size embodied intelligent humanoid robots",
+      "metric": "shipments_period",
+      "value": 921,
+      "qualifier": "exact",
+      "unit": "robots",
+      "period": "First half of 2026 sales volume",
+      "facility_status": "not_established",
+      "as_of": "2026-06-30",
+      "target_period": "",
+      "evidence": "company_statement",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "source_publisher": "UBTECH via HKEXnews",
+      "source_date": "2026-08-28",
+      "source_locator": "Full-size humanoid business review",
+      "limitations": "The filing says sales volume, not production or active fleet. Not annualised.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_ubtech_target2026",
+      "company_id": "mfr_ubtech",
+      "company_name": "UBTECH",
+      "company_path": "/companies/ubtech/",
+      "company_url": "https://www.ubtrobot.com",
+      "facility": "Company-wide; factories not allocated",
+      "models": "Full-size embodied intelligent humanoid robots",
+      "metric": "production_target",
+      "value": 10000,
+      "qualifier": "exact",
+      "unit": "robots/year",
+      "period": "Annual production target",
+      "facility_status": "planned",
+      "as_of": "2026-08-28",
+      "target_period": "Annual target; year not stated in the sentence",
+      "evidence": "company_statement",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "source_publisher": "UBTECH via HKEXnews",
+      "source_date": "2026-08-28",
+      "source_locator": "Full-size humanoid manufacturing paragraph",
+      "limitations": "Target, not output. The same filing gives 921 units sold in the first half of 2026.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_unitree_output2025_prospectus",
+      "company_id": "mfr_unitree",
+      "company_name": "Unitree Robotics",
+      "company_path": "/companies/unitree/",
+      "company_url": "https://www.unitree.com",
+      "facility": "Company production; the prospectus says there is no fixed design capacity",
+      "models": "Humanoid robots",
+      "metric": "production_period",
+      "value": 5716,
+      "qualifier": "exact",
+      "unit": "robots",
+      "period": "Calendar year 2025",
+      "facility_status": "reported_operating",
+      "as_of": "2025-12-31",
+      "target_period": "",
+      "evidence": "company_statement",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "source_publisher": "Unitree Robotics via CNINFO",
+      "source_date": "2026-07-31",
+      "source_locator": "Page 1-1-144, output and sales table",
+      "limitations": "Conflicts with the January 2026 company statement of more than 6,500 produced; the filing does not explain the difference in the passage read. Output is not shipments (5,511) or recognised sales (5,215).",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_unitree_base_target",
+      "company_id": "mfr_unitree",
+      "company_name": "Unitree Robotics",
+      "company_path": "/companies/unitree/",
+      "company_url": "https://www.unitree.com",
+      "facility": "Planned intelligent robot manufacturing base funded by the IPO",
+      "models": "Humanoid robots",
+      "metric": "capacity_target",
+      "value": 75000,
+      "qualifier": "exact",
+      "unit": "robots/year",
+      "period": "Expected annual capacity once the base is built",
+      "facility_status": "planned",
+      "as_of": "2026-03-20",
+      "target_period": "After completion; date not stated",
+      "evidence": "company_statement_via_press",
+      "source_url": "https://m.eeo.com.cn/2026/0320/813654.shtml",
+      "source_publisher": "Economic Observer",
+      "source_date": "2026-03-20",
+      "source_locator": "Paragraph on fundraising projects",
+      "limitations": "Plan reported from the prospectus, not installed capacity or output. The same plan lists 115,000 quadruped robots per year, not added here.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_figure_output_1000",
+      "company_id": "org_figure_ai",
+      "company_name": "Figure AI",
+      "company_path": "/companies/figure-ai/",
+      "company_url": "https://www.figure.ai",
+      "facility": "BotQ",
+      "models": "Figure 03",
+      "metric": "production_total",
+      "value": 1000,
+      "qualifier": "exact",
+      "unit": "robots",
+      "period": "Cumulative milestone",
+      "facility_status": "reported_operating",
+      "as_of": "2026-07-23",
+      "target_period": "",
+      "evidence": "company_statement_via_press",
+      "source_url": "https://www.humanoidsdaily.com/news/a-golden-milestone-figure-manufactures-its-1-000th-figure-03-humanoid",
+      "source_publisher": "Humanoids Daily",
+      "source_date": "2026-07-26",
+      "source_locator": "Opening paragraphs",
+      "limitations": "CEO announcement reported by a trade outlet. Units manufactured, not customer deliveries or active fleet.",
+      "reviewed_on": "2026-12-15"
+    },
+    {
+      "claim_id": "mfg_agibot_minth_serbia",
+      "company_id": "mfr_agibot",
+      "company_name": "AGIBOT",
+      "company_path": "/companies/agibot/",
+      "company_url": "https://www.agibot.com",
+      "facility": "Minth Metal Parts Majur facility, Šabac, and planned Robotics Industrial Park, Inđija, Serbia",
+      "models": "AGIBOT humanoid robots and robotic dogs combined",
+      "metric": "capacity_target",
+      "value": 20000,
+      "qualifier": "up_to",
+      "unit": "robots/year",
+      "period": "Planned annual capacity on project completion",
+      "facility_status": "ramping",
+      "as_of": "2026-08-29",
+      "target_period": "On project completion; date not stated",
+      "evidence": "public_authority_report",
+      "source_url": "https://ras.gov.rs/minth-group-launches-europes-first-mass-production-of-humanoid-robots",
+      "source_publisher": "Development Agency of Serbia",
+      "source_date": "2026-08-29",
+      "source_locator": "Launch and investment paragraphs",
+      "limitations": "Production was launched on 2026-08-29 in the first phase; 20,000 is the planned capacity of the whole project and mixes humanoids and dogs. No output is given. The plant is run by partner Minth Group.",
+      "reviewed_on": "2026-12-15"
     }
   ]
 }

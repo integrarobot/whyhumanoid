@@ -2,13 +2,17 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pudu-d7-68/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The same page says "up to 4 hours" and "≥4 h" runtime: ask for hours under your load. Plan with 7 kg rated per arm, not 10 kg peak. Figures are lab tests; confirm which features ship.
 
 ## Specifications
 
 - **Height (cm)**: 175
 - **Weight (kg)**: 140
-- **Payload or carry (kg)**: 10
+- **Payload or carry (kg)**: 20 total maximum; per arm 7 rated, 10 peak (maker)
 - **Runtime (hours)**: ≥4
 - **Walking speed (km/h)**: 7.2
 - **Running speed (km/h)**: 7.2
@@ -23,6 +27,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: No public price; the maker page offers a demo request. It states that some features are not yet available to customers and that delivered versions may differ (checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -52,6 +57,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Corrected: Height (cm) 165 → 175 | https://www.pudurobotics.com/en/products/d7
 - 2026-11-19 | Corrected: Weight (kg) 45 → 140 | https://www.pudurobotics.com/en/products/d7
 - 2026-12-03 | Introduction-date review | 2024-09 | Pudu Robotics | D7 public unveiling | https://www.prnewswire.com/news-releases/pudu-robotics-unveils-their-pudu-d7-semi-humanoid-robot-showcasing-breakthrough-capabilities-and-strategic-vision-for-humanoid-robotics-302253037.html | Scope: Company-issued September 2024 release, not subsequent commercial deployment.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Buyer checks | https://www.pudurobotics.com/en/products/d7
 - <https://www.pudurobotics.com/it/news/917>
 - <https://www.pudurobotics.com/en/news/pudu-robotics-raises-150-million-exceeds-1-5-billion-valuation>
 - <https://finance.sina.com.cn/roll/2026-06-03/doc-iniacnus0932783.shtml>

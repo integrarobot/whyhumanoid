@@ -2,26 +2,26 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/keenon-robotics-xman-r1-187/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Product page content is image-only; specs not verified
+Maker figures, not independently tested. Payload, travel speed and price are not on the product page
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 174 (maker)
+- **Weight (kg)**: 110 (maker)
 - **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
+- **Runtime (hours)**: 3 rated (maker)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-03-30 (XMAN-R1 official introduction)
-- **Platform and mobility**: Humanoid (service)
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Platform and mobility**: Wheeled humanoid for service work
+- **Degrees of freedom and grippers**: 36: 7 per arm, 6 waist and legs, 2 head, 2 wheeled chassis, 6 per dexterous hand (maker; the listed parts add up to 36)
+- **Sensors and compute**: 2 LiDAR; 4 depth cameras; 4 HD wide-angle cameras; 275 TOPS, 64 GB (maker)
+- **Battery and charging**: Charging time 3.5 h (maker); capacity not stated
+- **Software**: KEENON KOM 3.0 foundation model; open ecosystem for custom expansion (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
@@ -53,6 +53,7 @@ Product page content is image-only; specs not verified
 - **Checks recorded**: Funding verification pending; Identity reviewed on official product page
 - **Model identity**: XMAN-R1 listed under "Humanoid Robot" on keenon.com accessed 2026-11-19 (also XMAN-F1, XMAN-L1)
 - 2026-12-03 | Introduction-date review | 2025-03-30 | KEENON Robotics | XMAN-R1 official introduction | https://www.youtube.com/watch?v=t6K-tCAg1Z0 | Scope: Issuer launch video; later CES 2026 first attendance is not the model introduction.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Buyer checks | https://www.keenon.com/en/product/XMAN-R1
 - <https://www.keenon.com/en/product/XMAN-R1>
 - <https://www.youtube.com/watch?v=t6K-tCAg1Z0>
 

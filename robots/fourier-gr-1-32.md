@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fourier-gr-1-32/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Pro weighs ~60 kg
+The 50 kg figure is not hand payload: commercial sheet states 3 kg per hand; Pro weighs ~60 kg. GR-2 succeeded GR-1 in 2024 with a battery said to double its predecessor: ask about GR-1 spare parts and SDK support.
 
 ## Specifications
 
@@ -27,6 +27,7 @@ Pro weighs ~60 kg
 
 ## Market
 
+- **Price and availability**: Over 100 GR-1 units delivered to companies by October 2024 (KrASIA). No maker price found and current sale not confirmed.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,11 +54,13 @@ Pro weighs ~60 kg
 - 2026-11-19 | Added: Valuation, Investors, Rounds | https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF
 - 2026-11-19 | Added: Software, Battery / charging | http://support.fftai.cn/main/en/concepts/about\_gr1/
 - 2026-12-03 | Introduction-date review | 2023-07 | Fourier Intelligence | GR-1 public debut at WAIC 2023 | https://gdc.einnews.com/pr\_news/643987640/fourier-intelligence-debuts-groundbreaking-general-purpose-humanoid-robotics-gr-1-at-waic | Scope: Issuer announcement July 2023.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://kr-asia.com/fourier-intelligences-founder-breaks-down-whats-next-for-humanoid-robots
 - <https://www.fftai.com/uploads/upload/files/20250515/3f8dfafee28ab3d5c6688016d8e36eaf.pdf>
 - <https://fftai.com/>
 - <https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF>
 - <http://support.fftai.cn/main/en/concepts/about_gr1/>
 - <https://gdc.einnews.com/pr_news/643987640/fourier-intelligence-debuts-groundbreaking-general-purpose-humanoid-robotics-gr-1-at-waic>
+- <https://kr-asia.com/fourier-intelligences-founder-breaks-down-whats-next-for-humanoid-robots>
 
 ## Per-attribute verification
 

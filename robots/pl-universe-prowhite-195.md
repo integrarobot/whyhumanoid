@@ -2,26 +2,26 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pl-universe-prowhite-195/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Walking speed listed as "&gt;2.5" without clear unit; Zeus 1 not verified
+The page now describes ProWhite 2.0; confirm the version quoted. It gives 6 DoF per arm; confirm, as maker texts differ. Speed unit is now stated as m/s. Zeus 1 not verified
 
 ## Specifications
 
 - **Height (cm)**: 203.5 (1051×800×2035 mm)
 - **Weight (kg)**: 400
-- **Payload or carry (kg)**: ≈7 per arm
+- **Payload or carry (kg)**: ≈7 per arm; 12 total (ProWhite 2.0, maker)
 - **Runtime (hours)**: ≥8
 - **Walking speed (km/h)**: 9+ (&gt;2.5 m/s, four-wheel omnidirectional)
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2025 (ProWhite public exhibition)
 - **Platform and mobility**: Wheeled humanoid body with modular end effectors; operating height 0.7-1.3 m
-- **Degrees of freedom and grippers**: 6 per arm
+- **Degrees of freedom and grippers**: 6 per arm (ProWhite 2.0 page); 7 per arm in an August 2025 maker article
 - **Sensors and compute**: Not verified
 - **Battery and charging**: 40 V 100 Ah; charge 2 h; AC/DC plug-in or battery swap
-- **Software**: Not verified
+- **Software**: InduThread-VLA architecture; accepts tasks from enterprise MES systems (ProWhite 2.0, maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
@@ -55,6 +55,7 @@ Walking speed listed as "&gt;2.5" without clear unit; Zeus 1 not verified
 - 2026-11-19 | https://en.pl-universe.com/Products/ProWhiteRobot
 - 2026-11-19 | Corrected: AB Plug-in / battery swap (capacity value not cleanly captured) → 40 V 100 Ah; charge 2 h; AC/DC plug-in or battery swap | https://en.pl-universe.com/Products/ProWhiteRobot
 - 2026-12-03 | Introduction-date review | 2025 | PL-Universe | ProWhite public exhibition | https://en.pl-universe.com/article/72/detail/20 | Scope: Issuer 13 August 2025 WRC announcement describes industrial embodied-AI robot debut; later ProWhite 2.0 separately introduced November 2025, no exact first-day claim.
+- 2026-12-15 | Updated: Payload/carry (kg), Software, Buyer checks, DoF / grippers | https://en.pl-universe.com/Products/ProWhiteRobot; https://en.pl-universe.com/article/72/detail/20
 - <https://en.pl-universe.com/Products/ProWhiteRobot>
 - <https://en.pl-universe.com/article/72/detail/20>
 

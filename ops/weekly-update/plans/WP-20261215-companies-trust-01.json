@@ -1,0 +1,5363 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-companies-trust-01",
+  "created_at": "2026-12-15T12:45:28Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T11:32:15.633Z"
+  },
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 49,
+    "sha256": "18f7780770cfa5ea8583443ec8f228ed8b4f095d648ddb082d3d1a070ffb9cd8"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:integrators-2-bumerania",
+      "url": "https://bumerania.com/gestor-flota-robots/",
+      "title": "BumiPortal robot fleet manager",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-3-syntech",
+      "url": "https://synergytech.es/en/support",
+      "title": "Support and developer resources",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-5-amerevo",
+      "url": "https://amerevo.com/portal-clientes-amerevo/",
+      "title": "Client portal",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-06-11:integrators-7-bravo",
+      "url": "https://bravorobots.com/post/robots-cuadrupedos-y-humanoides-en-cartif-nuevas-soluciones-para-industria-y-cuidado-de-personas",
+      "title": "Quadrupeds and humanoids at CARTIF",
+      "published": "2026-06-11",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-13-zion-solutions-group",
+      "url": "https://www.thezsg.com/contact",
+      "title": "Contact and office locations",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2024-10-16:integrators-14-tompkins-solutions",
+      "url": "https://www.agilityrobotics.com/content/tompkins-solutions-and-agility-robotics-partner-to-advance-the-next-generation-warehouse-automation",
+      "title": "Tompkins Solutions and Agility Robotics Partner to Advance the Next Generation Warehouse Automation",
+      "published": "2024-10-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-09-09:integrators-15-ricoh-usa",
+      "url": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot",
+      "title": "Agility Robotics and Ricoh partner to support expanding humanoid robot market",
+      "published": "2024-09-09",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-16-probot-oy",
+      "url": "https://probot.fi/en/humanoid-robot-unitree-g1",
+      "title": "Humanoid robot Unitree G1",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-19-robotlab",
+      "url": "https://www.robotlab.com/store/unitree-g1-d-humanoid-robot/",
+      "title": "Unitree G1-D Humanoid Robot",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-20-mera-robotics",
+      "url": "https://merarobotics.com/en-us/realizacje",
+      "title": "Projects: robots at events and in campaigns",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-22-cosmicbrain",
+      "url": "https://www.cosmicbrain.ai/docs",
+      "title": "Research documents",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-25-innov8-robotics",
+      "url": "https://innov8.fr/innov8-robotics/",
+      "title": "innov8 Robotics",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-06-19:integrators-26-gmo-ai-robotics",
+      "url": "https://ai-robotics.gmo/en/news/article/gmo-unitree/",
+      "title": "GMO AIR signs authorized distributor agreement with Unitree Robotics",
+      "published": "2026-06-19",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-28:integrators-27-techshare",
+      "url": "https://techshare.co.jp/partnership-iyotetsu-release/",
+      "title": "Basic agreement with Iyotetsu Group on capital and business alliance",
+      "published": "2026-09-28",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-28-saphai",
+      "url": "https://www.saphai.se/news",
+      "title": "News",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-03-27:integrators-31-terra-robotics",
+      "url": "https://logistik-heute.de/news/robotik-rossmann-testet-humanoiden-roboter-der-logistik-256311.html",
+      "title": "Rossmann testet humanoiden Roboter in der Logistik",
+      "published": "2026-03-27",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-32-humatrix",
+      "url": "https://www.humatrix.tech/en/p/walker-tienkung/",
+      "title": "UBTECH Walker Tienkung",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-33-schmidtfactories",
+      "url": "https://www.schmidtfactories.de/en/pilot-deployment/",
+      "title": "Production Pilot with Humanoid Robots",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-09-28:integrators-34-extend-robotics",
+      "url": "https://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by",
+      "title": "Extend Robotics raises £2.6 million",
+      "published": "2026-09-28",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-35-wiredworkers",
+      "url": "https://humanoid-direct.com/en/leren/",
+      "title": "Training humanoid robots: data and simulation",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-36-humanoid-robot-solutions",
+      "url": "https://hrsrobot.co.uk/products",
+      "title": "Products",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-37-robonex",
+      "url": "https://robonex.ch/en/",
+      "title": "ROBONEX",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-38-vandri-robotics",
+      "url": "https://www.vandri-robotics.eu/sl/roboti/humanoidi",
+      "title": "Humanoidi",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-07-09:integrators-40-tekio-technology",
+      "url": "https://tekiotechnology.com/agibot-vr/",
+      "title": "AGIBOT A2 VR Teleoperation Kit",
+      "published": "2026-07-09",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-41-beep-labs",
+      "url": "https://fleet.beep.org/",
+      "title": "Beep robot fleet",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-08-31:integrators-42-robo-inc",
+      "url": "https://www.roboinc.com/news/what-global-to-local-means",
+      "title": "What Global-to-Local Robotics Means at Robo Inc.",
+      "published": "2026-08-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-45-ruway",
+      "url": "https://ruway.lat/us/custom-robotics-development/",
+      "title": "Custom robotics development",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-03-24:integrators-46-intbot",
+      "url": "https://www.flysanjose.com/news-release/intbot",
+      "title": "San José Mineta International Airport Launches AI-Powered IntBot Humanoid Robot",
+      "published": "2026-03-24",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-47-agility-robotics",
+      "url": "https://www.agilityrobotics.com/faq",
+      "title": "Frequently asked questions",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-06-30:integrators-48-apptronik",
+      "url": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work",
+      "title": "Welcome to Robot Park",
+      "published": "2026-06-30",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-05-26:integrators-49-figure-ai",
+      "url": "https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands",
+      "title": "Figure Signs Agreement with Catalyst Brands",
+      "published": "2026-05-26",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-51-1xdynamics",
+      "url": "https://1xdynamics.com/",
+      "title": "1xDynamics",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-52-topstar",
+      "url": "https://www.topstarltd.com/lang-cn/productview/2239.html",
+      "title": "TWH020 wheeled humanoid robot",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-54-agibot",
+      "url": "https://www.agibot.com/products/X2",
+      "title": "AGIBOT X2",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-55-galbot",
+      "url": "https://www.galbot.com/g1/",
+      "title": "Galbot G1",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-56-leju-robot",
+      "url": "https://www.lejurobot.com/en/service/developer-tools",
+      "title": "Developer tools",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-05-08:integrators-57-robotera",
+      "url": "https://www.aap.com.au/aapreleases/cision20260508ae54818/",
+      "title": "ROBOTERA Raises Over USD 200 Million in New Round Led by SF Group, HSG and IDG Capital",
+      "published": "2026-05-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-58-x-square-robot",
+      "url": "https://x2robot.com/en/product/quantum1",
+      "title": "Quanta X1 Pro",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-59-dobot-robotics",
+      "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+      "title": "DOBOT ATOM",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-01-16:integrators-60-isoftstone-tianqing",
+      "url": "https://www.isoftstone.com/zh-cn/htmls/news/20250116/1879818494834708480.html",
+      "title": "Tianhe C1 and Nebula platform",
+      "published": "2025-01-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-61-huawei-cloudrobo",
+      "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+      "title": "Shanghai humanoid robot innovation centre case",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-68-wehumanoid",
+      "url": "https://www.we-humanoid.com/en/services/service/",
+      "title": "Service for Humanoid Robots",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-69-robosavvy",
+      "url": "https://robosavvy.co.uk/about-us",
+      "title": "About RoboSavvy",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-71-e3r-automation-systems",
+      "url": "https://e3rautomation.com/tecnologia",
+      "title": "Tecnología",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-11-17:integrators-53-ubtech-robotics",
+      "url": "https://www.aap.com.au/aapreleases/cision20251117ae25955/",
+      "title": "UBTECH Humanoid Robot Walker S2 Begins Mass Production and Delivery",
+      "published": "2025-11-17",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:integrators-29-generation-robots",
+      "url": "https://grlab.fr/en/about-us/",
+      "title": "About GR Lab",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:integrators-24-rovim-tica",
+      "url": "https://www.rovimatica.com/humanoides/",
+      "title": "Robótica humanoide",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2025-11-10:integrators-11-capgemini",
+      "url": "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/",
+      "title": "AI robot deployed at Melox",
+      "published": "2025-11-10",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-2-csp-alterity",
+      "url": "https://alterity.energy/baterias-industriales/",
+      "title": "Industrial batteries",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-4-csp-bitron",
+      "url": "https://www.bitron.com/en",
+      "title": "Bitron group",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-5-csp-composites-martiartu",
+      "url": "https://martiartu.net/",
+      "title": "Composites Martiartu",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-6-csp-cooryc",
+      "url": "https://cooryc.com/",
+      "title": "COORYC",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-12-csp-lemar",
+      "url": "https://lemarleben.com/mecanizado-piezas/",
+      "title": "Parts machining",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-14-csp-maflow-spain-automotive",
+      "url": "https://maflow.es/",
+      "title": "Maflow Spain Automotive",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-15-csp-mausa-3d",
+      "url": "https://www.mausa3d.com/fabricacion-aditiva/",
+      "title": "Additive manufacturing",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-18-csp-rpk-group",
+      "url": "https://rpk-global.com/contact-springs-and-contact-parts",
+      "title": "Contact springs and contact parts",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-22-csp-synapticon",
+      "url": "https://www.synapticon.com/",
+      "title": "Synapticon",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-23-csp-thinex-rotimpres",
+      "url": "https://thinex.tech/",
+      "title": "Thinex",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:component-suppliers-24-csp-umec",
+      "url": "https://umecindustry.com/calidad/",
+      "title": "Quality",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-11-12:associations-5-assoc-assoumanoidi",
+      "url": "https://assoumanoidi.it/en/directory",
+      "title": "Humanoid robot builders directory",
+      "published": "2026-11-12",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2024-04-08:associations-23-assoc-national-humanoid-ecosystem",
+      "url": "https://www.sdcivc.edu.cn/hjyl/6176b07195c84e1081b62dd9ed621abc.htm",
+      "title": "Notice on the national humanoid robot ecosystem consortium",
+      "published": "2024-04-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:associations-39-assoc-related-japan-robot-association-jara",
+      "url": "https://www.jara.jp/e/list/regular.html",
+      "title": "Regular members",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:associations-37-assoc-related-danish-industrial-robot-assoc-",
+      "url": "https://www.dira.dk/medlemmer/",
+      "title": "Medlemmer",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:associations-38-assoc-related-georgian-robotics-association",
+      "url": "https://gra.ge/network",
+      "title": "GRA Network",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:associations-41-assoc-related-tairoa-taiwan-automation-intel",
+      "url": "https://www.tairoa.org.tw/introduce/maMemberNameList.aspx?CategoryId=C",
+      "title": "Group members",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:associations-42-assoc-related-vdma-robotics-automation",
+      "url": "https://vdma.eu/members-robotics-automation",
+      "title": "Member search, Robotics + Automation",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:associations-36-assoc-related-british-automation-robotics-as",
+      "url": "https://www.automate-uk.com/membership/automate-uk-members/?filter=BARA",
+      "title": "Automate UK members, BARA filter",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "integrators-2-bumerania",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-2-bumerania",
+      "title": "BumiPortal robot fleet manager",
+      "link": "https://bumerania.com/gestor-flota-robots/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "integrators-3-syntech",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-3-syntech",
+      "title": "Support and developer resources",
+      "link": "https://synergytech.es/en/support",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "integrators-5-amerevo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-5-amerevo",
+      "title": "Client portal",
+      "link": "https://amerevo.com/portal-clientes-amerevo/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "integrators-7-bravo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-06-11:integrators-7-bravo",
+      "title": "Quadrupeds and humanoids at CARTIF",
+      "link": "https://bravorobots.com/post/robots-cuadrupedos-y-humanoides-en-cartif-nuevas-soluciones-para-industria-y-cuidado-de-personas",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "integrators-13-zion-solutions-group",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-13-zion-solutions-group",
+      "title": "Contact and office locations",
+      "link": "https://www.thezsg.com/contact",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "integrators-14-tompkins-solutions",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-10-16:integrators-14-tompkins-solutions",
+      "title": "Tompkins Solutions and Agility Robotics Partner to Advance the Next Generation Warehouse Automation",
+      "link": "https://www.agilityrobotics.com/content/tompkins-solutions-and-agility-robotics-partner-to-advance-the-next-generation-warehouse-automation",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "integrators-15-ricoh-usa",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-09-09:integrators-15-ricoh-usa",
+      "title": "Agility Robotics and Ricoh partner to support expanding humanoid robot market",
+      "link": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "integrators-16-probot-oy",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-16-probot-oy",
+      "title": "Humanoid robot Unitree G1",
+      "link": "https://probot.fi/en/humanoid-robot-unitree-g1",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "integrators-19-robotlab",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-19-robotlab",
+      "title": "Unitree G1-D Humanoid Robot",
+      "link": "https://www.robotlab.com/store/unitree-g1-d-humanoid-robot/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "integrators-20-mera-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-20-mera-robotics",
+      "title": "Projects: robots at events and in campaigns",
+      "link": "https://merarobotics.com/en-us/realizacje",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "integrators-22-cosmicbrain",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-22-cosmicbrain",
+      "title": "Research documents",
+      "link": "https://www.cosmicbrain.ai/docs",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "integrators-25-innov8-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-25-innov8-robotics",
+      "title": "innov8 Robotics",
+      "link": "https://innov8.fr/innov8-robotics/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "integrators-26-gmo-ai-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-06-19:integrators-26-gmo-ai-robotics",
+      "title": "GMO AIR signs authorized distributor agreement with Unitree Robotics",
+      "link": "https://ai-robotics.gmo/en/news/article/gmo-unitree/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "integrators-27-techshare",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-28:integrators-27-techshare",
+      "title": "Basic agreement with Iyotetsu Group on capital and business alliance",
+      "link": "https://techshare.co.jp/partnership-iyotetsu-release/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "integrators-28-saphai",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-28-saphai",
+      "title": "News",
+      "link": "https://www.saphai.se/news",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "integrators-31-terra-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-27:integrators-31-terra-robotics",
+      "title": "Rossmann testet humanoiden Roboter in der Logistik",
+      "link": "https://logistik-heute.de/news/robotik-rossmann-testet-humanoiden-roboter-der-logistik-256311.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "integrators-32-humatrix",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-32-humatrix",
+      "title": "UBTECH Walker Tienkung",
+      "link": "https://www.humatrix.tech/en/p/walker-tienkung/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "integrators-33-schmidtfactories",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-33-schmidtfactories",
+      "title": "Production Pilot with Humanoid Robots",
+      "link": "https://www.schmidtfactories.de/en/pilot-deployment/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "integrators-34-extend-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-28:integrators-34-extend-robotics",
+      "title": "Extend Robotics raises £2.6 million",
+      "link": "https://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "integrators-35-wiredworkers",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-35-wiredworkers",
+      "title": "Training humanoid robots: data and simulation",
+      "link": "https://humanoid-direct.com/en/leren/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "integrators-36-humanoid-robot-solutions",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-36-humanoid-robot-solutions",
+      "title": "Products",
+      "link": "https://hrsrobot.co.uk/products",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "integrators-37-robonex",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-37-robonex",
+      "title": "ROBONEX",
+      "link": "https://robonex.ch/en/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "integrators-38-vandri-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-38-vandri-robotics",
+      "title": "Humanoidi",
+      "link": "https://www.vandri-robotics.eu/sl/roboti/humanoidi",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "integrators-40-tekio-technology",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-09:integrators-40-tekio-technology",
+      "title": "AGIBOT A2 VR Teleoperation Kit",
+      "link": "https://tekiotechnology.com/agibot-vr/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "integrators-41-beep-labs",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-41-beep-labs",
+      "title": "Beep robot fleet",
+      "link": "https://fleet.beep.org/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "integrators-42-robo-inc",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-31:integrators-42-robo-inc",
+      "title": "What Global-to-Local Robotics Means at Robo Inc.",
+      "link": "https://www.roboinc.com/news/what-global-to-local-means",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-026"
+      ]
+    },
+    {
+      "item_id": "integrators-45-ruway",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-45-ruway",
+      "title": "Custom robotics development",
+      "link": "https://ruway.lat/us/custom-robotics-development/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-027"
+      ]
+    },
+    {
+      "item_id": "integrators-46-intbot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-24:integrators-46-intbot",
+      "title": "San José Mineta International Airport Launches AI-Powered IntBot Humanoid Robot",
+      "link": "https://www.flysanjose.com/news-release/intbot",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-028"
+      ]
+    },
+    {
+      "item_id": "integrators-47-agility-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-47-agility-robotics",
+      "title": "Frequently asked questions",
+      "link": "https://www.agilityrobotics.com/faq",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-029"
+      ]
+    },
+    {
+      "item_id": "integrators-48-apptronik",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-06-30:integrators-48-apptronik",
+      "title": "Welcome to Robot Park",
+      "link": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-030"
+      ]
+    },
+    {
+      "item_id": "integrators-49-figure-ai",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-05-26:integrators-49-figure-ai",
+      "title": "Figure Signs Agreement with Catalyst Brands",
+      "link": "https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-031"
+      ]
+    },
+    {
+      "item_id": "integrators-51-1xdynamics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-51-1xdynamics",
+      "title": "1xDynamics",
+      "link": "https://1xdynamics.com/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-032"
+      ]
+    },
+    {
+      "item_id": "integrators-52-topstar",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-52-topstar",
+      "title": "TWH020 wheeled humanoid robot",
+      "link": "https://www.topstarltd.com/lang-cn/productview/2239.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-033"
+      ]
+    },
+    {
+      "item_id": "integrators-54-agibot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-54-agibot",
+      "title": "AGIBOT X2",
+      "link": "https://www.agibot.com/products/X2",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-034"
+      ]
+    },
+    {
+      "item_id": "integrators-55-galbot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-55-galbot",
+      "title": "Galbot G1",
+      "link": "https://www.galbot.com/g1/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-035"
+      ]
+    },
+    {
+      "item_id": "integrators-56-leju-robot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-56-leju-robot",
+      "title": "Developer tools",
+      "link": "https://www.lejurobot.com/en/service/developer-tools",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-036"
+      ]
+    },
+    {
+      "item_id": "integrators-57-robotera",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-05-08:integrators-57-robotera",
+      "title": "ROBOTERA Raises Over USD 200 Million in New Round Led by SF Group, HSG and IDG Capital",
+      "link": "https://www.aap.com.au/aapreleases/cision20260508ae54818/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-037"
+      ]
+    },
+    {
+      "item_id": "integrators-58-x-square-robot",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-58-x-square-robot",
+      "title": "Quanta X1 Pro",
+      "link": "https://x2robot.com/en/product/quantum1",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-038"
+      ]
+    },
+    {
+      "item_id": "integrators-59-dobot-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-59-dobot-robotics",
+      "title": "DOBOT ATOM",
+      "link": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-039"
+      ]
+    },
+    {
+      "item_id": "integrators-60-isoftstone-tianqing",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-01-16:integrators-60-isoftstone-tianqing",
+      "title": "Tianhe C1 and Nebula platform",
+      "link": "https://www.isoftstone.com/zh-cn/htmls/news/20250116/1879818494834708480.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-040"
+      ]
+    },
+    {
+      "item_id": "integrators-61-huawei-cloudrobo",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-61-huawei-cloudrobo",
+      "title": "Shanghai humanoid robot innovation centre case",
+      "link": "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-041"
+      ]
+    },
+    {
+      "item_id": "integrators-68-wehumanoid",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-68-wehumanoid",
+      "title": "Service for Humanoid Robots",
+      "link": "https://www.we-humanoid.com/en/services/service/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-042"
+      ]
+    },
+    {
+      "item_id": "integrators-69-robosavvy",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-69-robosavvy",
+      "title": "About RoboSavvy",
+      "link": "https://robosavvy.co.uk/about-us",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-043"
+      ]
+    },
+    {
+      "item_id": "integrators-71-e3r-automation-systems",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-71-e3r-automation-systems",
+      "title": "Tecnología",
+      "link": "https://e3rautomation.com/tecnologia",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-044"
+      ]
+    },
+    {
+      "item_id": "integrators-53-ubtech-robotics",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-11-17:integrators-53-ubtech-robotics",
+      "title": "UBTECH Humanoid Robot Walker S2 Begins Mass Production and Delivery",
+      "link": "https://www.aap.com.au/aapreleases/cision20251117ae25955/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-045"
+      ]
+    },
+    {
+      "item_id": "integrators-29-generation-robots",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-29-generation-robots",
+      "title": "About GR Lab",
+      "link": "https://grlab.fr/en/about-us/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-046"
+      ]
+    },
+    {
+      "item_id": "integrators-24-rovim-tica",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:integrators-24-rovim-tica",
+      "title": "Robótica humanoide",
+      "link": "https://www.rovimatica.com/humanoides/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-047"
+      ]
+    },
+    {
+      "item_id": "integrators-11-capgemini",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-11-10:integrators-11-capgemini",
+      "title": "AI robot deployed at Melox",
+      "link": "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-048"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-2-csp-alterity",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-2-csp-alterity",
+      "title": "Industrial batteries",
+      "link": "https://alterity.energy/baterias-industriales/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-049"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-4-csp-bitron",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-4-csp-bitron",
+      "title": "Bitron group",
+      "link": "https://www.bitron.com/en",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-050"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-5-csp-composites-martiartu",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-5-csp-composites-martiartu",
+      "title": "Composites Martiartu",
+      "link": "https://martiartu.net/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-051"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-6-csp-cooryc",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-6-csp-cooryc",
+      "title": "COORYC",
+      "link": "https://cooryc.com/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-052"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-12-csp-lemar",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-12-csp-lemar",
+      "title": "Parts machining",
+      "link": "https://lemarleben.com/mecanizado-piezas/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-053"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-14-csp-maflow-spain-automotive",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-14-csp-maflow-spain-automotive",
+      "title": "Maflow Spain Automotive",
+      "link": "https://maflow.es/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-054"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-15-csp-mausa-3d",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-15-csp-mausa-3d",
+      "title": "Additive manufacturing",
+      "link": "https://www.mausa3d.com/fabricacion-aditiva/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-055"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-18-csp-rpk-group",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-18-csp-rpk-group",
+      "title": "Contact springs and contact parts",
+      "link": "https://rpk-global.com/contact-springs-and-contact-parts",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-056"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-22-csp-synapticon",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-22-csp-synapticon",
+      "title": "Synapticon",
+      "link": "https://www.synapticon.com/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-057"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-23-csp-thinex-rotimpres",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-23-csp-thinex-rotimpres",
+      "title": "Thinex",
+      "link": "https://thinex.tech/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-058"
+      ]
+    },
+    {
+      "item_id": "component-suppliers-24-csp-umec",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:component-suppliers-24-csp-umec",
+      "title": "Quality",
+      "link": "https://umecindustry.com/calidad/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-059"
+      ]
+    },
+    {
+      "item_id": "associations-5-assoc-assoumanoidi",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-12:associations-5-assoc-assoumanoidi",
+      "title": "Humanoid robot builders directory",
+      "link": "https://assoumanoidi.it/en/directory",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-060"
+      ]
+    },
+    {
+      "item_id": "associations-23-assoc-national-humanoid-ecosystem",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2024-04-08:associations-23-assoc-national-humanoid-ecosystem",
+      "title": "Notice on the national humanoid robot ecosystem consortium",
+      "link": "https://www.sdcivc.edu.cn/hjyl/6176b07195c84e1081b62dd9ed621abc.htm",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-061"
+      ]
+    },
+    {
+      "item_id": "associations-39-assoc-related-japan-robot-association-jara",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-39-assoc-related-japan-robot-association-jara",
+      "title": "Regular members",
+      "link": "https://www.jara.jp/e/list/regular.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-062"
+      ]
+    },
+    {
+      "item_id": "associations-37-assoc-related-danish-industrial-robot-assoc-",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-37-assoc-related-danish-industrial-robot-assoc-",
+      "title": "Medlemmer",
+      "link": "https://www.dira.dk/medlemmer/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-063"
+      ]
+    },
+    {
+      "item_id": "associations-38-assoc-related-georgian-robotics-association",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-38-assoc-related-georgian-robotics-association",
+      "title": "GRA Network",
+      "link": "https://gra.ge/network",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-064"
+      ]
+    },
+    {
+      "item_id": "associations-41-assoc-related-tairoa-taiwan-automation-intel",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-41-assoc-related-tairoa-taiwan-automation-intel",
+      "title": "Group members",
+      "link": "https://www.tairoa.org.tw/introduce/maMemberNameList.aspx?CategoryId=C",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-065"
+      ]
+    },
+    {
+      "item_id": "associations-42-assoc-related-vdma-robotics-automation",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-42-assoc-related-vdma-robotics-automation",
+      "title": "Member search, Robotics + Automation",
+      "link": "https://vdma.eu/members-robotics-automation",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-066"
+      ]
+    },
+    {
+      "item_id": "associations-36-assoc-related-british-automation-robotics-as",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:associations-36-assoc-related-british-automation-robotics-as",
+      "title": "Automate UK members, BARA filter",
+      "link": "https://www.automate-uk.com/membership/automate-uk-members/?filter=BARA",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-067"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "integrators-2-bumerania",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Bumerania"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "BumiPortal fleet manager for its service robots; no humanoid software established"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Remote control of its service robots through BumiPortal; humanoid teleoperation or data collection not established"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Incident creation and real-time tracking, with immediate notice to the technical team (service robots)"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://bumerania.com/",
+          "proposed": "https://bumerania.com/\nhttps://bumerania.com/gestor-flota-robots/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bumerania.com/gestor-flota-robots/",
+          "publisher": "Bumerania",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "integrators-3-syntech",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Syntech"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Support page links the Unitree G1 and H1 SDK development guides, unitree_ros2, unitree_mujoco and reinforcement-learning motion control; own software not established"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Teleoperation listed as an application; specific data-collection service not established",
+          "proposed": "Teleoperation listed as an application; specific data-collection service not established; Support page links Unitree teleoperation and LeRobot imitation-learning repositories and manipulation datasets"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://synergytech.es/en/humanoids\nhttps://innovacion.upv.es/noticias/la-upv-presenta-soluciones-innovadoras-en-robotica-humanoide-para-unitree-robotics/\nhttps://www.upv.es/noticias-upv/noticia-15786-robotica-movil-en.html",
+          "proposed": "https://synergytech.es/en/humanoids\nhttps://innovacion.upv.es/noticias/la-upv-presenta-soluciones-innovadoras-en-robotica-humanoide-para-unitree-robotics/\nhttps://www.upv.es/noticias-upv/noticia-15786-robotica-movil-en.html\nhttps://synergytech.es/en/support"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://synergytech.es/en/support",
+          "publisher": "Synergy Tech",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "integrators-5-amerevo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Amerevo"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Amerevo client portal for cleaning and service robots: results, map, reports, orders and support; no humanoid software established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://amerevo.com/",
+          "proposed": "https://amerevo.com/\nhttps://amerevo.com/portal-clientes-amerevo/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://amerevo.com/portal-clientes-amerevo/",
+          "publisher": "Amerevo",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "integrators-7-bravo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Bravo"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "CARTIF, Castilla y León: one Unitree Go2-W and two Unitree R1 humanoids supplied as R&D platforms, project budget EUR 100,000 (provider post, 2026-06-11). Separate AKER, Norway, semi-humanoid supply: see teleoperation field"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Enactic OpenArm semi-humanoid system with teleoperation supplied to AKER, Norway, in 2026 for exploratory work, project budget EUR 14,000 (provider post)"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Not stated on reviewed service pages",
+          "proposed": "CARTIF and AKER posts: 2026-06-11; service pages undated"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Offering and lab activity; named customer deployment unconfirmed",
+          "proposed": "Offering and lab activity; provider-reported R&D supply to named customers (CARTIF, AKER); customer confirmation and production deployment not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-03",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://bravorobots.com/\nhttps://bravorobots.com/marcas/unitree\nhttps://bravorobots.com/marcas/unitree/g1",
+          "proposed": "https://bravorobots.com/\nhttps://bravorobots.com/marcas/unitree\nhttps://bravorobots.com/marcas/unitree/g1\nhttps://bravorobots.com/post/robots-cuadrupedos-y-humanoides-en-cartif-nuevas-soluciones-para-industria-y-cuidado-de-personas\nhttps://bravorobots.com/post/explorando-robots-semihumanoides-en-aker-con-openarm-y-teleoperacion-4627"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bravorobots.com/post/robots-cuadrupedos-y-humanoides-en-cartif-nuevas-soluciones-para-industria-y-cuidado-de-personas",
+          "publisher": "Bravo Robots",
+          "published": "2026-06-11",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://bravorobots.com/post/explorando-robots-semihumanoides-en-aker-con-openarm-y-teleoperacion-4627",
+          "publisher": "Bravo Robots",
+          "published": "2026-06-11",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "integrators-13-zion-solutions-group",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Zion Solutions Group"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Covington, Kentucky, United States (headquarters)"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.thezsg.com/agility-robotics\nhttps://www.agilityrobotics.com/content/agility-robotics-and-zion-solutions-group-shape-the-future-of-supply-chain-with-industry-first-partnership",
+          "proposed": "https://www.thezsg.com/agility-robotics\nhttps://www.agilityrobotics.com/content/agility-robotics-and-zion-solutions-group-shape-the-future-of-supply-chain-with-industry-first-partnership\nhttps://www.thezsg.com/contact"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.thezsg.com/contact",
+          "publisher": "Zion Solutions Group",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "integrators-14-tompkins-solutions",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Tompkins Solutions"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Agility Robotics / Digit partnership announced in 2024",
+          "proposed": "Agility Robotics / Digit partnership announced in 2024; LT Apparel Group: initial proof of concept to deploy Digit at its Greensboro, North Carolina distribution centre, announced October 2024; result not published"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Announced integration partnership and offering",
+          "proposed": "Announced integration partnership and offering; proof of concept with a named customer announced in 2024, outcome not published"
+        },
+        {
+          "column": "X",
+          "header": "LIMITATIONS",
+          "expected_previous": "Announcement uses future integration language. No named customer, deployed fleet count, Digit-specific software stack, current SLA or measured performance established. Planned sector expansion is not a deployment.",
+          "proposed": "Announcement uses future integration language. LT Apparel Group is named for an initial proof of concept only. No deployed fleet count, Digit-specific software stack, current SLA or measured performance established. Planned sector expansion is not a deployment."
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Cornerstone WCS, Analytics and Integration (general warehouse software); Digit-specific integration not published"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Tompkins help desk by phone and email (general); Digit-specific support terms not published"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Orlando, Florida, United States (headquarters); named proof-of-concept site in Greensboro, North Carolina"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.tompkinsinc.com/post/tompkins-solutions-partners-with-agility-robotics-bringing-the-future-of-warehouse-automation-to-life",
+          "proposed": "https://www.tompkinsinc.com/post/tompkins-solutions-partners-with-agility-robotics-bringing-the-future-of-warehouse-automation-to-life\nhttps://www.agilityrobotics.com/content/tompkins-solutions-and-agility-robotics-partner-to-advance-the-next-generation-warehouse-automation\nhttps://www.tompkinsinc.com/software\nhttps://www.tompkinsinc.com/contact-us"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/tompkins-solutions-and-agility-robotics-partner-to-advance-the-next-generation-warehouse-automation",
+          "publisher": "Agility Robotics",
+          "published": "2024-10-16",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.tompkinsinc.com/software",
+          "publisher": "Tompkins Solutions",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.tompkinsinc.com/contact-us",
+          "publisher": "Tompkins Solutions",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "integrators-15-ricoh-usa",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Ricoh USA"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Agility Arc cloud automation platform, which Ricoh says it will support together with Digit"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2024-09-09",
+          "proposed": "2024-09-09 (Ricoh release); 2024-09-04 (Agility release)"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot",
+          "proposed": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot\nhttps://www.agilityrobotics.com/content/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot-market"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ricoh-usa.com/en/newsroom/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot",
+          "publisher": "Ricoh USA",
+          "published": "2024-09-09",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-and-ricoh-partner-to-support-expanding-humanoid-robot-market",
+          "publisher": "Agility Robotics",
+          "published": "2024-09-04",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "integrators-16-probot-oy",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 16,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Probot Oy"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Unitree G1 API for custom motion sequences and functions; own humanoid software not established"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "G1 remote-controlled movements and remote operation over 5G described; data-collection service not established"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "Finland (explicit Unitree representation statement)",
+          "proposed": "Finland (explicit Unitree representation statement); provider page also offers deployment, integration and training across Europe"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://probot.fi/en/humanoid-robot-unitree-g1",
+          "publisher": "Probot Oy",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "integrators-19-robotlab",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 19,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RobotLAB"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Unitree G1-D offered with VR teleoperation data mode through Unitree xr_teleoperate; PICO VR kit and data-collection software depend on configuration. RobotLAB-run data service not established"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering",
+          "proposed": "Unitree G1; H2; R1; NAO V6; UBTECH Walker research offering; Unitree G1-D"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.robotlab.com/configurator/humanoid/\nhttps://www.robotlab.com/capabilities/humanoid-robots/\nhttps://www.robotlab.com/support/",
+          "proposed": "https://www.robotlab.com/configurator/humanoid/\nhttps://www.robotlab.com/capabilities/humanoid-robots/\nhttps://www.robotlab.com/support/\nhttps://www.robotlab.com/store/unitree-g1-d-humanoid-robot/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.robotlab.com/store/unitree-g1-d-humanoid-robot/",
+          "publisher": "RobotLAB",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "integrators-20-mera-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 20,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "MERA Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Edward Warchocki (operated humanoid); MERA OS customer use reported without named corporate customers",
+          "proposed": "Edward Warchocki (operated humanoid); MERA OS customer use reported without named corporate customers; operated humanoid at an international trade show in Cannes, September 2026; Pol'and'Rock Festival, Broczyno, Poland, 2026-07-30 to 2026-08-01"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Not stated on reviewed service pages",
+          "proposed": "Project list with events dated June to September 2026; service pages undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://merarobotics.com/en-us/integration\nhttps://merarobotics.com/en-us/mera-os",
+          "proposed": "https://merarobotics.com/en-us/integration\nhttps://merarobotics.com/en-us/mera-os\nhttps://merarobotics.com/en-us/realizacje"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://merarobotics.com/en-us/realizacje",
+          "publisher": "MERA Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "integrators-22-cosmicbrain",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "CosmicBrain"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Operator control minutes, takeovers, recovery and network path included in protocol; every attempt logged",
+          "proposed": "Operator control minutes, takeovers, recovery and network path included in protocol; every attempt logged; August 2026 technical report describes turning human video, egocentric recordings and VR teleoperation into retargeted humanoid motion; October 2026 paper audits scoring of 323 teleoperated recordings"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Not stated on reviewed service pages",
+          "proposed": "Evaluation protocol: 2026-10-02; technical reports: August and October 2026; sales page undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.cosmicbrain.ai/sales",
+          "proposed": "https://www.cosmicbrain.ai/sales\nhttps://www.cosmicbrain.ai/docs\nhttps://www.cosmicbrain.ai/evaluations"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cosmicbrain.ai/docs",
+          "publisher": "CosmicBrain AI",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.cosmicbrain.ai/evaluations",
+          "publisher": "CosmicBrain AI",
+          "published": "2026-10-02",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "integrators-25-innov8-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Innov8 Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Ongoing support and operator training explicitly assigned to Innov8 by Novares",
+          "proposed": "Ongoing support and operator training explicitly assigned to Innov8 by Novares; 24/7 support, preventive and corrective maintenance, central hotline, spare parts and software updates advertised for its robotics division; humanoid SLA not published"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "France; customer tests in Lens, France and Seseña, Spain",
+          "proposed": "France; customer tests in Lens, France and Seseña, Spain; company base at INNOV8 Tower, Courbevoie, where a Physical AI expertise centre agreement with the city was announced in November 2026 (planned, not operating)"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/\nhttps://bleu-robotics.com/",
+          "proposed": "https://www.novaresteam.com/poc-conducted-at-novares-sesena-plant-delivers-first-results/\nhttps://bleu-robotics.com/\nhttps://innov8.fr/innov8-robotics/\nhttps://innov8.fr/innov8-courbevoie-centre-expertise-physical-ai/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://innov8.fr/innov8-robotics/",
+          "publisher": "INNOV8 Group",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://innov8.fr/innov8-courbevoie-centre-expertise-physical-ai/",
+          "publisher": "INNOV8 Group",
+          "published": "2026-11-27",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "integrators-26-gmo-ai-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 26,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "GMO AI & Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release",
+          "proposed": "Unitree G1 confirmed in Asahi Kasei PoC; airport model not established by reviewed JAL release; Unitree G1 and H1 offered under an authorized distributor agreement for Japan signed 2026-06-19"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Asahi Kasei experimental-film carrier transport (February 2026); JAL Ground Service programme announced for May 2026",
+          "proposed": "Asahi Kasei experimental-film carrier transport (February 2026); JAL Ground Service demonstration at Haneda Airport, May 2026 to 2028 as planned, studying baggage and cargo loading and cabin cleaning"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://ai-robotics.gmo/en/news/article/asahi-kasei-poc/\nhttps://press.jal.co.jp/en/release/202604/009502.html?pubDate=20260428\nhttps://techshare.co.jp/partnership-gmo-release/",
+          "proposed": "https://ai-robotics.gmo/en/news/article/asahi-kasei-poc/\nhttps://press.jal.co.jp/en/release/202604/009502.html?pubDate=20260428\nhttps://techshare.co.jp/partnership-gmo-release/\nhttps://ai-robotics.gmo/en/news/article/gmo-unitree/\nhttps://ai-robotics.gmo/en/news/article/jal/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ai-robotics.gmo/en/news/article/gmo-unitree/",
+          "publisher": "GMO AI & Robotics",
+          "published": "2026-06-19",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://ai-robotics.gmo/en/news/article/jal/",
+          "publisher": "GMO AI & Robotics",
+          "published": "2026-04-30",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "integrators-27-techshare",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 27,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "TechShare"
+        }
+      },
+      "cells": [
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "Japan (explicit domestic sales/support scope)",
+          "proposed": "Japan (explicit domestic sales/support scope); support structure for introduction, operation and maintenance planned with Iyotetsu Group for the Shikoku and Chugoku regions under a basic agreement dated 2026-09-25"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "GMO AIR partnership release: 2026-09-14; developer-page publication dates not established",
+          "proposed": "GMO AIR partnership release: 2026-09-14; developer-page publication dates not established; Iyotetsu agreement release: 2026-09-28"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://techshare.co.jp/faq/unitree/unitree-g1-sdk.html\nhttps://github.com/TechShare-inc/xr_teleoperate_ts/blob/main/README.md\nhttps://techshare.co.jp/partnership-gmo-release/",
+          "proposed": "https://techshare.co.jp/faq/unitree/unitree-g1-sdk.html\nhttps://github.com/TechShare-inc/xr_teleoperate_ts/blob/main/README.md\nhttps://techshare.co.jp/partnership-gmo-release/\nhttps://techshare.co.jp/partnership-iyotetsu-release/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://techshare.co.jp/partnership-iyotetsu-release/",
+          "publisher": "TechShare",
+          "published": "2026-09-28",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "integrators-28-saphai",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 28,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "SAPHAI"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Proof of concept with Ambea and Nynäshamn Municipality on humanoid robots in elderly care, announced 2026-12-14 as starting; robot model and results not stated"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Not stated on reviewed service pages",
+          "proposed": "Elderly-care collaboration: 2026-12-14; Horizon Europe RESSORT participation: 2026-09-20; service pages undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.saphai.se/unitree\nhttps://www.saphai.se/our-services\nhttps://www.linkedin.com/posts/saphai_saphai-robotics-autonomy-activity-7346566083190874114-XO4J",
+          "proposed": "https://www.saphai.se/unitree\nhttps://www.saphai.se/our-services\nhttps://www.linkedin.com/posts/saphai_saphai-robotics-autonomy-activity-7346566083190874114-XO4J\nhttps://www.saphai.se/news"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.saphai.se/news",
+          "publisher": "SAPHAI",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "integrators-31-terra-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 31,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Terra Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "ID Logistics, Griesheim and Löhne: two G1 EDU6 robots; first operational pilot planned within six months",
+          "proposed": "ID Logistics, Griesheim and Löhne: two G1 EDU6 robots; first operational pilot planned within six months; Rossmann, Burgwedel: one UBTECH Walker S2 supplied by Terra Robotics and received on 17 March 2026 for a one-year logistics pilot"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "Unitree G1 EDU6; UBTECH portfolio, pilot model undecided",
+          "proposed": "Unitree G1 EDU6 (ID Logistics tests); UBTECH portfolio: Walker S2 at the Rossmann pilot, ID Logistics pilot model undecided. UBTECH states Terra has bought an initial batch of several dozen full-size humanoids"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "Germany: documented Griesheim and Löhne tests; wider humanoid service coverage not established",
+          "proposed": "Germany: documented Griesheim and Löhne tests and Burgwedel pilot; UBTECH names Terra as exclusive distributor for Germany, Switzerland and Austria; wider humanoid service coverage not established"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2026-11; partnership effective 2026-11-01",
+          "proposed": "2026-11; partnership effective 2026-11-01; Rossmann pilot: 2026-03-27; UBTECH agreement: 2026-07-13"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf\nhttps://terra-suite.com/impressum",
+          "proposed": "https://www.id-logistics.com/media/2026/11/PR-ID-Logistics-Humanoid-Robots-Germany.pdf\nhttps://terra-suite.com/impressum\nhttps://logistik-heute.de/news/robotik-rossmann-testet-humanoiden-roboter-der-logistik-256311.html\nhttps://www.ubtrobot.com/en/about/news/826574022332485"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://logistik-heute.de/news/robotik-rossmann-testet-humanoiden-roboter-der-logistik-256311.html",
+          "publisher": "LOGISTIK HEUTE",
+          "published": "2026-03-27",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.ubtrobot.com/en/about/news/826574022332485",
+          "publisher": "UBTECH Robotics",
+          "published": "2026-07-13",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "integrators-32-humatrix",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 32,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "HUMATRIX"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Walker Tienkung offer for R&D includes teleoperation and dataset creation; HUMATRIX-run data-collection service not established"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "Portugal and Spain, stated market",
+          "proposed": "Vila Nova de Cerveira, Portugal (company address); Portugal and Spain stated market"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Local commercial/technical and after-sales support offered",
+          "proposed": "Local commercial/technical and after-sales support offered; assisted operation, maintenance and development; SLA not published"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-07",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.humatrix.tech/en/\nhttps://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/",
+          "proposed": "https://www.humatrix.tech/en/\nhttps://www.humatrix.tech/l/web-summit-2026-humatrix-ubtech-lisboa/\nhttps://www.humatrix.tech/en/p/walker-tienkung/\nhttps://www.humatrix.tech/en/humanoid-robotics-services/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humatrix.tech/en/p/walker-tienkung/",
+          "publisher": "HUMATRIX",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.humatrix.tech/en/humanoid-robotics-services/",
+          "publisher": "HUMATRIX",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "integrators-33-schmidtfactories",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 33,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "SchmidtFactories"
+        }
+      },
+      "cells": [
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "Project scope and terms require a supplier proposal",
+          "proposed": "Staged: Hardware-Fit-Test of up to two on-site test days, then production pilot with machine integration, commissioning, team training and handover; hardware and third-party items paid by the customer"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Hardware-Fit-Test runs the task under remote control first and records results; data-collection service not established"
+        },
+        {
+          "column": "S",
+          "header": "PRICING",
+          "expected_previous": "Assessment: EUR 2,900 net plus VAT, DACH scope stated; integration/pilot separately quoted",
+          "proposed": "Assessment: EUR 2,900 net plus VAT, DACH scope stated; integration/pilot separately quoted; Hardware-Fit-Test from EUR 13,800 net"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Training and agreed handover; spare parts, maintenance and response times agreed per project; published SLA not found"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "AGIBOT G2 listed with ROS 2 and NVIDIA Isaac Sim support; own software product not established"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "Germany",
+          "proposed": "Near Kaiserslautern, Germany"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.schmidtfactories.de/en/\nhttps://www.schmidtfactories.de/en/brownfield-robotics-assessment/",
+          "proposed": "https://www.schmidtfactories.de/en/\nhttps://www.schmidtfactories.de/en/brownfield-robotics-assessment/\nhttps://www.schmidtfactories.de/en/pilot-deployment/\nhttps://www.schmidtfactories.de/en/humanoid-hardware-fit-test/\nhttps://www.schmidtfactories.de/en/integration-service/\nhttps://www.schmidtfactories.de/en/robot-models/agibot-g2/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.schmidtfactories.de/en/pilot-deployment/",
+          "publisher": "SchmidtFactories",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.schmidtfactories.de/en/humanoid-hardware-fit-test/",
+          "publisher": "SchmidtFactories",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.schmidtfactories.de/en/integration-service/",
+          "publisher": "SchmidtFactories",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.schmidtfactories.de/en/robot-models/agibot-g2/",
+          "publisher": "SchmidtFactories",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "integrators-34-extend-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 34,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Extend Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Adrian Scripps, United Kingdom: provider reports a humanoid doing apple quality control on a working packing line (September 2026); robot model, unit count and customer confirmation not established"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Integration partnership announced by provider; no named completed humanoid customer case",
+          "proposed": "Provider-reported humanoid work at a named customer, not confirmed by the customer in reviewed sources; integration partnership announced by provider"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "Project scope and terms require a supplier proposal",
+          "proposed": "Result-as-a-Service: customer pays for completed work instead of buying equipment; scope and terms require a supplier proposal"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Adrian Scripps and funding post: 2026-09-28; service pages undated"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "United Kingdom",
+          "proposed": "Reading, United Kingdom (company base)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "AMAS (Advanced Manipulation and Automation System): VR teleoperation, remote control, simulation and AI automation"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "VR teleoperation through AMAS; synchronised robot recordings exported as ROS Bag, HDF5 or LeRobot from physical or simulated robots"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o",
+          "proposed": "https://www.extendrobotics.com/post/extend-robotics-named-official-integrators-for-unitree-robotics-helping-accelerate-the-deployment-o\nhttps://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by\nhttps://www.extendrobotics.com/amas\nhttps://www.extendrobotics.com/data-management"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.extendrobotics.com/post/extend-robotics-raises-2-6-million-to-let-manufacturers-hire-robots-by-the-outcome-not-buy-them-by",
+          "publisher": "Extend Robotics",
+          "published": "2026-09-28",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.extendrobotics.com/amas",
+          "publisher": "Extend Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.extendrobotics.com/data-management",
+          "publisher": "Extend Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "integrators-35-wiredworkers",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 35,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "WiredWorkers"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "AGIBOT Genie Studio and Genie Sim, with set-up and training support from Humanoid-direct"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Robot-training service uses demonstrations, teleoperation, sensor data or simulation, with dataset quality checks"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "Project scope and terms require a supplier proposal",
+          "proposed": "Process design, integration with machines or business systems, on-site commissioning, testing and handover; terms require a supplier proposal"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://humanoid-direct.com/en/",
+          "proposed": "https://humanoid-direct.com/en/\nhttps://humanoid-direct.com/en/leren/\nhttps://humanoid-direct.com/en/implementeren/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://humanoid-direct.com/en/leren/",
+          "publisher": "WiredWorkers / Humanoid-direct",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://humanoid-direct.com/en/implementeren/",
+          "publisher": "WiredWorkers / Humanoid-direct",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "integrators-36-humanoid-robot-solutions",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Humanoid Robot Solutions"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Egocentric data capture and model training offered",
+          "proposed": "Egocentric data capture and model training offered; G2 Teleoperation Kit: VR control through Genie Link for operator-led movement, motion teaching and supervised data collection"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Deployment support, operator training and ongoing maintenance can be included; scope agreed per job, SLA not published"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Genie Link teleoperation app for AGIBOT G2; own software stack not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://hrsrobot.co.uk/",
+          "proposed": "https://hrsrobot.co.uk/\nhttps://hrsrobot.co.uk/products\nhttps://hrsrobot.co.uk/products/agibot-g2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://hrsrobot.co.uk/products",
+          "publisher": "Humanoid Robot Solutions",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://hrsrobot.co.uk/products/agibot-g2",
+          "publisher": "Humanoid Robot Solutions",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "integrators-37-robonex",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "ROBONEX"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Monitoring, service, updates and defined escalation offered; SLA not published"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Version 1 uses a stationary robot with allowlisted motions and hand-off to people; teleoperation and training-data service not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robonex.ch/en/",
+          "publisher": "ROBONEX",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "integrators-38-vandri-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Vandri Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Hotel Bled Rose, Slovenia, 2026: Unitree G1 understood a spoken request, walked the lobby and escorted guests while the team observed; manipulation was teleoperated to collect demonstrations (provider account of a pilot)"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Console with live view, one-click operator takeover and remote driving; teleoperated demonstrations collected at Hotel Bled Rose"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Maintenance and monitoring offered",
+          "proposed": "Maintenance and monitoring offered; remote monitoring through its console and remote fault fixing without a site visit; SLA not published"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Event posts dated 2026, latest reviewed 2026-11-26 (UNIDO AIM Global Forum, Vienna); service pages undated"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Provider-described commercial deployment offering; customer/model linkage incomplete",
+          "proposed": "Provider-described commercial deployment offering, named hotel pilot and dated event appearances; no customer confirmation reviewed"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.vandri-robotics.eu/",
+          "proposed": "https://www.vandri-robotics.eu/\nhttps://www.vandri-robotics.eu/sl/roboti/humanoidi\nhttps://www.vandri-robotics.eu/sl/platforma\nhttps://www.vandri-robotics.eu/sl/novice"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vandri-robotics.eu/sl/roboti/humanoidi",
+          "publisher": "Vandri Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.vandri-robotics.eu/sl/platforma",
+          "publisher": "Vandri Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.vandri-robotics.eu/sl/novice",
+          "publisher": "Vandri Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "integrators-40-tekio-technology",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 40,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Tekio Technology"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "AGIBOT A2 VR Teleoperation Kit offered for teleoperation and robot training, compatible with A2 Ultra and A2 Lite; Tekio-run data service not established"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "AGIBOT-certified team training and support stated",
+          "proposed": "AGIBOT-certified team training and support stated; CERH humanoid training centre opened 2026-09-28, with AGIBOT L1 to L5 certifications"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "CERH opening: 2026-09-28; Aragón Play gala: 2026-11-05; product pages undated unless stated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://tekiotechnology.com/tekio-serie-x/\nhttps://tekiotechnology.com/tekio-noticias/\nhttps://www.aragonhoy.es/amp/vicepresidenta-segunda-y-de-presidencia-justicia-y-cultura/grupo-ub-pone-marcha-zaragoza-primer-centro-entrenamiento-robotica-humanoide-espana-106528",
+          "proposed": "https://tekiotechnology.com/tekio-serie-x/\nhttps://tekiotechnology.com/tekio-noticias/\nhttps://www.aragonhoy.es/amp/vicepresidenta-segunda-y-de-presidencia-justicia-y-cultura/grupo-ub-pone-marcha-zaragoza-primer-centro-entrenamiento-robotica-humanoide-espana-106528\nhttps://tekiotechnology.com/agibot-vr/\nhttps://tekiotechnology.com/tekio-cerh/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tekiotechnology.com/agibot-vr/",
+          "publisher": "Tekio Technology",
+          "published": "2026-07-09",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://tekiotechnology.com/tekio-cerh/",
+          "publisher": "Tekio Technology",
+          "published": "2026-11-04",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "integrators-41-beep-labs",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 41,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Beep Labs"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Operating platform for software and behaviour updates, with telemetry monitored from an operations console; product name and interfaces not published"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Provider states LimX Oli and Realman Compound are in operation; customer, site and date not named"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "Europe stated; specific humanoid installation countries not identified",
+          "proposed": "Europe stated; specific humanoid installation countries not identified; three countries in operational scope, not named"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fleet.beep.org/",
+          "publisher": "Beep Labs",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "integrators-42-robo-inc",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 42,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Robo Inc."
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "US-based testing, service and support stated as part of its approach; terms and response times not published"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Company perspective: 2026-08-31; launch coverage post: 2026-08-14; product pages undated"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Remote observation shown only as part of a concept healthcare configuration; teleoperation and data-collection service not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.roboinc.com/\nhttps://robostore.com/pages/roboverse",
+          "proposed": "https://www.roboinc.com/\nhttps://robostore.com/pages/roboverse\nhttps://www.roboinc.com/news/what-global-to-local-means"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.roboinc.com/news/what-global-to-local-means",
+          "publisher": "Robo Inc.",
+          "published": "2026-08-31",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.roboinc.com/",
+          "publisher": "Robo Inc.",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-027",
+      "item_id": "integrators-45-ruway",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 45,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Ruway"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Custom development on Unitree SDK2 for EDU or X versions, sensor and business-system integration, conversational AI and fleet management"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "Project scope and terms require a supplier proposal",
+          "proposed": "Technical call, written proposal, scoped prototype, then build and handover with documentation and training; priced per project"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Teleoperated quadrupeds offered for hazardous sites; humanoid teleoperation and data collection not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://ruway.lat/us/",
+          "proposed": "https://ruway.lat/us/\nhttps://ruway.lat/us/custom-robotics-development/\nhttps://ruway.lat/us/remote-operations-robots/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ruway.lat/us/custom-robotics-development/",
+          "publisher": "Ruway",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://ruway.lat/us/remote-operations-robots/",
+          "publisher": "Ruway",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-028",
+      "item_id": "integrators-46-intbot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 46,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "IntBot"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Oto at Otonomus Hotel, Las Vegas, provider-described concierge deployment",
+          "proposed": "Oto at Otonomus Hotel, Las Vegas, provider-described concierge deployment; San José Mineta International Airport: humanoid \"José\" at Terminal B, Gate 24, announced by the airport on 2026-03-24 for greeting and information in more than 50 languages"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Provider-described live hotel work and commercial programme",
+          "proposed": "Airport-announced live trial at San José (2026); provider-described live hotel work and commercial programme"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "San José airport release: 2026-03-24; provider pages undated"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "United States: selected hotel programme; individual acceptance required",
+          "proposed": "United States: selected hotel programme, individual acceptance required; San José airport installation in California"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "United States hotel programme",
+          "proposed": "San José, California (airport installation); United States hotel programme"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://intbot.ai/founders30\nhttps://www.intbot.ai/\nhttps://toborlife.ai/g1-interactive-package/",
+          "proposed": "https://intbot.ai/founders30\nhttps://www.intbot.ai/\nhttps://toborlife.ai/g1-interactive-package/\nhttps://www.flysanjose.com/news-release/intbot"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.flysanjose.com/news-release/intbot",
+          "publisher": "San José Mineta International Airport",
+          "published": "2026-03-24",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-029",
+      "item_id": "integrators-47-agility-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 47,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Agility Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Agility states Digit runs autonomously in production; teleoperation is used only for initial site mapping or off-site R&D training"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Agility manages setup, performance monitoring, automated diagnostics and maintenance with its operations partners; SLA not published"
+        },
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "GXO Flowery Branch, Georgia: Digit transfers totes between existing automation; later sites announced, not counted as operating",
+          "proposed": "GXO Flowery Branch, Georgia: Digit transfers totes between existing automation; later sites announced, not counted as operating; Toyota Motor Manufacturing Canada: Robots-as-a-Service agreement after a pilot (2026-02-19), deployment planned"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2024-06-27; 2026-10-26",
+          "proposed": "2024-06-27; 2026-10-26; Toyota Canada agreement: 2026-02-19"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "United States: documented Flowery Branch deployment; NC/TN expansion announced for 2027",
+          "proposed": "United States: documented Flowery Branch deployment; NC/TN expansion announced for 2027; Toyota Motor Manufacturing Canada agreement announced, deployment planned"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/\nhttps://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate",
+          "proposed": "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/\nhttps://investors.gxo.com/news-releases/news-release-details/gxo-and-agility-robotics-expand-partnership-accelerate\nhttps://www.agilityrobotics.com/faq\nhttps://www.agilityrobotics.com/content/agility-robotics-announces-commercial-agreement-with-toyota-motor-manufacturing-canada"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/faq",
+          "publisher": "Agility Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-commercial-agreement-with-toyota-motor-manufacturing-canada",
+          "publisher": "Agility Robotics",
+          "published": "2026-02-19",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-030",
+      "item_id": "integrators-48-apptronik",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 48,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Apptronik"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Teleoperation plus autonomous execution used to collect training data with Apollo 2 at Robot Park and customer sites; data supports Gemini Robotics research with Google DeepMind"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "Apollo",
+          "proposed": "Apollo; Apollo 2 (bipedal and wheeled-base configurations)"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "United States GXO pilot; exact site undisclosed",
+          "proposed": "United States GXO pilot; exact site undisclosed; Robot Park data and training facility in Austin, Texas"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2026-11-12",
+          "proposed": "2026-11-12; Robot Park release: 2026-06-30"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment\nhttps://gxologistics.gcs-web.com/node/11346/pdf",
+          "proposed": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment\nhttps://gxologistics.gcs-web.com/node/11346/pdf\nhttps://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work",
+          "publisher": "Apptronik",
+          "published": "2026-06-30",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-031",
+      "item_id": "integrators-49-figure-ai",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 49,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Figure AI"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "BMW Spartanburg: Figure 02 sheet-metal loading; Figure 03 logistics sequencing project announced June 2026",
+          "proposed": "BMW Spartanburg: Figure 02 sheet-metal loading; Figure 03 logistics sequencing project announced June 2026; Catalyst Brands: commercial agreement announced 2026-05-26, starting at its Reno, Nevada distribution centre; operating results not published"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "United States: BMW Spartanburg case; broader service coverage not established",
+          "proposed": "United States: BMW Spartanburg case; broader service coverage not established; Catalyst Brands site in Reno, Nevada announced"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2025-11-19; 2026-06-25; 2026-09-30",
+          "proposed": "2025-11-19; 2026-06-25; 2026-09-30; Catalyst Brands agreement: 2026-05-26"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Internal field-service system and tooling for servicing Figure 03 at headquarters, customer sites and homes; external SLA not published"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Robots allocated to internal data collection; teleoperation service not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.figure.ai/news/production-at-bmw\nhttps://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en\nhttps://www.figure.ai/news/f-02-decommission",
+          "proposed": "https://www.figure.ai/news/production-at-bmw\nhttps://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en\nhttps://www.figure.ai/news/f-02-decommission\nhttps://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands\nhttps://www.figure.ai/news/ramping-figure-03-production"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.figure.ai/news/figure-signs-agreement-with-catalyst-brands",
+          "publisher": "Figure AI",
+          "published": "2026-05-26",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.figure.ai/news/ramping-figure-03-production",
+          "publisher": "Figure AI",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-032",
+      "item_id": "integrators-51-1xdynamics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 51,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "1xDynamics"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Diagnostics, maintenance and repair being developed",
+          "proposed": "Diagnostics, maintenance and repair being developed; spare-part replacement, battery, sensor, software and firmware services also listed as in development; operator, technical and developer training offered"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://1xdynamics.com/",
+          "publisher": "1xDynamics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-033",
+      "item_id": "integrators-52-topstar",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 52,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Topstar"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "TWH020 page states on-robot computing for data collection, training and inference, with retraining on task datasets; teleoperation service not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.topstarltd.com/lang-cn/productview/2239.html",
+          "publisher": "Topstar",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-034",
+      "item_id": "integrators-54-agibot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 54,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "AGIBOT"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "AGIBOT VR Kit teleoperates X2 beyond visual line of sight with live video and motion mapping; teleoperated data collection listed as an X2 application"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Global after-sales email, online chat and hotlines, including a United States number; SLA not published"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "AGIBOT G2 (wheeled)",
+          "proposed": "AGIBOT G2 (wheeled); AGIBOT X2 series offered; Longcheer case uses G2"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60\nhttps://www.longcheer.com/en/col76/260.html\nhttps://www.longcheer.com/en/col76/281.html",
+          "proposed": "https://www.agibot.com/news/newsroom/agibot-and-longcheer-technology-achieve-60\nhttps://www.longcheer.com/en/col76/260.html\nhttps://www.longcheer.com/en/col76/281.html\nhttps://www.agibot.com/products/X2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/products/X2",
+          "publisher": "AGIBOT",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-035",
+      "item_id": "integrators-55-galbot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 55,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Galbot"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "Shanghai Laobaixing pharmacy deployment reported 2026-09-28; retail-space-capsule network described",
+          "proposed": "Shanghai Laobaixing pharmacy deployment reported 2026-09-28; retail-space-capsule network described; provider reports capsules at more than 170 points in over 40 Chinese cities and quick-commerce warehouses operating around the clock"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Laobaixing pharmacy post: 2026-09-28; product pages undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.galbot.com/g1/",
+          "publisher": "Galbot",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.galbot.com/",
+          "publisher": "Galbot",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-036",
+      "item_id": "integrators-56-leju-robot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 56,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Leju Robot"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "LeMotion motion-control model, Leju-GMR retargeting, reinforcement-learning toolchain, Kuavo-VLA and LeTools-Learning"
+        },
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Whole-body teleoperation and real-robot demonstration data offered in developer tools; OpenLET community publishes datasets"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.lejurobot.com/en\nhttps://www.lejurobot.com/en/solutions/industrial",
+          "proposed": "https://www.lejurobot.com/en\nhttps://www.lejurobot.com/en/solutions/industrial\nhttps://www.lejurobot.com/en/service/developer-tools"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.lejurobot.com/en/service/developer-tools",
+          "publisher": "Leju Robot",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-037",
+      "item_id": "integrators-57-robotera",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 57,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "ROBOTERA"
+        }
+      },
+      "cells": [
+        {
+          "column": "N",
+          "header": "HUMANOID PROJECT",
+          "expected_previous": "China Post Guangdong: provider reports 11 postal hubs in eight cities, November 2026",
+          "proposed": "China Post Guangdong: provider reports 11 postal hubs in eight cities, November 2026; company release of 2026-05-08 reports deployments in more than ten logistics centres with China Post and SF Group"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "2026-11-17",
+          "proposed": "2026-11-17; funding release: 2026-05-08"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html",
+          "proposed": "https://www.prnewswire.com/news-releases/robotera-expands-humanoid-robot-deployment-across-china-posts-guangdong-network-reaching-eight-cities-province-wide-302941865.html\nhttps://www.aap.com.au/aapreleases/cision20260508ae54818/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aap.com.au/aapreleases/cision20260508ae54818/",
+          "publisher": "PR Newswire via AAP",
+          "published": "2026-05-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-038",
+      "item_id": "integrators-58-x-square-robot",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 58,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "X Square Robot"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Quanta X1 Pro supports isomorphic-arm and VR teleoperation at 250 Hz, with one-click data acquisition (provider specification)"
+        },
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "WALL-A; WALL-B; WALL-OSS",
+          "proposed": "WALL-A; WALL-B; WALL-OSS; native ROS 2 support, API access and Python SDK on Quanta X1 Pro"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Pos Malaysia memorandum: 2026-11-24; WALL-OSS-1.0: 2026-11-23; product pages undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://x2robot.com/en\nhttps://x2robot.com/en/models\nhttps://www.linkedin.com/company/x-square-robot/",
+          "proposed": "https://x2robot.com/en\nhttps://x2robot.com/en/models\nhttps://www.linkedin.com/company/x-square-robot/\nhttps://x2robot.com/en/product/quantum1\nhttps://x2robot.com/en/news"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://x2robot.com/en/product/quantum1",
+          "publisher": "X Square Robot",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://x2robot.com/en/news",
+          "publisher": "X Square Robot",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-039",
+      "item_id": "integrators-59-dobot-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 59,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "DOBOT Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "ATOM Max adds VR/MR teleoperation with markerless tracking; a separate ATOM D version targets large-scale data collection"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Service and technical support claimed through a network in the United States, Germany, Japan, Thailand and Malaysia; humanoid SLA not published"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+          "publisher": "DOBOT Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.dobot-robots.com/insights/news/dobot-debuted-global-delivery-of-humanoid-robot.html?lang=cn",
+          "publisher": "DOBOT Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-040",
+      "item_id": "integrators-60-isoftstone-tianqing",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 60,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "iSoftStone Tianqing"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOFTWARE STACK",
+          "expected_previous": "Nebula embodied computing platform; application/model integration",
+          "proposed": "Nebula embodied computing platform; application/model integration; provider states ROS 2, MuJoCo and Isaac Gym support"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.isoftstone.com/zh-cn/htmls/news/20250116/1879818494834708480.html",
+          "publisher": "iSoftStone",
+          "published": "2025-01-16",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-041",
+      "item_id": "integrators-61-huawei-cloudrobo",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 61,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Huawei CloudRobo"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Shanghai training-ground case combines real-robot and synthetic data; Huawei claims 90% lower data-collection cost. Teleoperation service not established"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.huaweicloud.com/partners/case/jushenzhineng/shanghairenxingjiqi.html",
+          "publisher": "Huawei Cloud",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-042",
+      "item_id": "integrators-68-wehumanoid",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 68,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "wehumanoid"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Service offered; response times, availability and SLA not validated.",
+          "proposed": "Model retraining, updates, remote support and on-site maintenance under service contracts; provider states a technician can reach the site within 1 to 4 working days. Availability not validated"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated company page; event and source publication dates not established from the reviewed public text.",
+          "proposed": "Pfizer event post: 2026-09-30; exact event day not stated; company pages undated"
+        },
+        {
+          "column": "H",
+          "header": "SERVICE COVERAGE",
+          "expected_previous": "Ulm base; an event appearance in Freiburg does not establish a general service territory.",
+          "proposed": "Ulm base; provider states it works with industrial companies in Germany, Austria and Switzerland, with a focus on southern Germany; an event appearance in Freiburg does not establish a general service territory"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.we-humanoid.com/en/about/\nhttps://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0\nhttps://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI\nhttps://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq",
+          "proposed": "https://www.we-humanoid.com/en/about/\nhttps://de.linkedin.com/posts/benedikt-herter-b8975b1b0_humanoidrobots-automatisierung-robotik-activity-7515703311791190018-fOx0\nhttps://de.linkedin.com/posts/pfizer_pfizer-ai-day-freiburg-2026-activity-7526642257588842498-07eI\nhttps://de.linkedin.com/posts/peter-neske-62756789_freiburg-robotik-humanoiden-activity-7512042366829117441-ylLq\nhttps://www.we-humanoid.com/en/services/service/\nhttps://www.we-humanoid.com/en/news/pfizer-ai-experience-day-pharma/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.we-humanoid.com/en/services/service/",
+          "publisher": "wehumanoid",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.we-humanoid.com/en/news/pfizer-ai-experience-day-pharma/",
+          "publisher": "wehumanoid",
+          "published": "2026-09-30",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.we-humanoid.com/en/about/",
+          "publisher": "wehumanoid",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-043",
+      "item_id": "integrators-69-robosavvy",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 69,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "RoboSavvy"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "",
+          "proposed": "After-sales assistance, warranty and repairs offered; humanoid-specific terms not published"
+        },
+        {
+          "column": "R",
+          "header": "DELIVERY MODEL",
+          "expected_previous": "",
+          "proposed": "Robot supply with technical consultation, product selection guidance and integration advice"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-11",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robosavvy.co.uk/about-us",
+          "publisher": "RoboSavvy",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-044",
+      "item_id": "integrators-71-e3r-automation-systems",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 71,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "E3R Automation Systems"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Real-time monitoring and predictive maintenance listed for industrial IoT systems; humanoid-specific support not published"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-14",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://e3rautomation.com/\nhttps://anima-humanoides.es/asociados/e3r-automation-systems",
+          "proposed": "https://e3rautomation.com/\nhttps://anima-humanoides.es/asociados/e3r-automation-systems\nhttps://e3rautomation.com/tecnologia"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://e3rautomation.com/tecnologia",
+          "publisher": "E3R Automation Systems",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-045",
+      "item_id": "integrators-53-ubtech-robotics",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 53,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "UBTECH Robotics"
+        }
+      },
+      "cells": [
+        {
+          "column": "P",
+          "header": "TELEOPERATION AND DATA",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Company release of November 2025 names Walker S2 supply to data-collection centres, including a 159 million yuan contract in Zigong; teleoperation method and data rights not stated"
+        },
+        {
+          "column": "U",
+          "header": "SOURCE DATES",
+          "expected_previous": "Undated unless a dated project source is identified",
+          "proposed": "Data-centre contract release: 2025-11-17; solution page undated"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-12-01",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+          "proposed": "https://www.ubtrobot.com/cn/humanoid/solutions/industry\nhttps://www.aap.com.au/aapreleases/cision20251117ae25955/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aap.com.au/aapreleases/cision20251117ae25955/",
+          "publisher": "PR Newswire via AAP",
+          "published": "2025-11-17",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-046",
+      "item_id": "integrators-29-generation-robots",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 29,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Generation Robots"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "EVIDENCED LOCATION",
+          "expected_previous": "Not established in reviewed sources",
+          "proposed": "Mérignac, France (GR Lab engineering office)"
+        },
+        {
+          "column": "I",
+          "header": "HUMANOID PLATFORMS",
+          "expected_previous": "Unitree G1 EDU; H1 referenced in laboratory application coverage",
+          "proposed": "Unitree G1 EDU; H1 referenced in laboratory application coverage; Booster K1; Booster T1 and T2 also listed in the shop"
+        },
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Product and engineering-support routes; humanoid-specific SLA not published",
+          "proposed": "Product and engineering-support routes; humanoid-specific SLA not published; Booster K1 page states 12-month warranty and one-year technical support for Edu/Pro, 3-month warranty for Geek"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.generationrobots.com/en/404241-g1-humanoid-robot-2105.html\nhttps://grlab.fr/en/our-services/\nhttps://grlab.fr/en/expertises/",
+          "proposed": "https://www.generationrobots.com/en/404241-g1-humanoid-robot-2105.html\nhttps://grlab.fr/en/our-services/\nhttps://grlab.fr/en/expertises/\nhttps://grlab.fr/en/about-us/\nhttps://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://grlab.fr/en/about-us/",
+          "publisher": "GR Lab (Génération Robots)",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot.html",
+          "publisher": "Génération Robots",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-047",
+      "item_id": "integrators-24-rovim-tica",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Rovimática"
+        }
+      },
+      "cells": [
+        {
+          "column": "Q",
+          "header": "SUPPORT",
+          "expected_previous": "Technical advice; professional support; after-sales and robot supply advertised",
+          "proposed": "Technical advice; professional support; after-sales and robot supply advertised; stock availability and fast delivery stated for Unitree products; SLA not published"
+        },
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Company-declared integration agreement and service offering",
+          "proposed": "Company-declared integration agreement and service offering; provider states ISO 9001, ISO 14001, ISO 27001 and ISO 56001 certification and a dedicated humanoid unit"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.rovimatica.com/humanoides/",
+          "publisher": "Rovimática",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-048",
+      "item_id": "integrators-11-capgemini",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Integrators",
+      "row": 11,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "NAME",
+          "value": "Capgemini"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "EVIDENCE STAGE",
+          "expected_previous": "Jointly announced proof of concept / training-site testing",
+          "proposed": "Jointly announced proof of concept / training-site testing; a four-month testing phase was announced in November 2025, results not located"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED AT",
+          "expected_previous": "2026-11-24",
+          "proposed": "2026-12-15"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE URLS",
+          "expected_previous": "https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf\nhttps://www.capgemini.com/insights/expert-perspectives/physical-ai-how-orano-and-capgemini-are-redefining-industrial-robotics-with-the-open-nvidia-isaac-platform/",
+          "proposed": "https://www.capgemini.com/wp-content/uploads/2025/11/11_04_Orano-Capgemini-AI-Robotics-Lab-story.pdf\nhttps://www.capgemini.com/insights/expert-perspectives/physical-ai-how-orano-and-capgemini-are-redefining-industrial-robotics-with-the-open-nvidia-isaac-platform/\nhttps://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.neimagazine.com/news/orano-deploys-ai-robot-at-melox/",
+          "publisher": "Nuclear Engineering International",
+          "published": "2025-11-10",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-049",
+      "item_id": "component-suppliers-2-csp-alterity",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "b452fdacca1ec72e5b42f5cc25255c94bf54c6ae4137124194f77dfd7c44fdb9"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "671c49c7a607c84a52add146b35990b78e8589e98a9ad6d7c27dce6530ec8666",
+          "expected_previous_hmac": "711b21c0ad4173e321633c1bce0951fcbb991e98a6d15916f4a6fa8ddc2c1f6a"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "2086dc9cc7d7622d8f480188dc680e0cf14cae7f546648ecc3d371b205f75335",
+          "expected_previous_hmac": "d7b8b96afcd18133bd7e8ea92a5e29b7b0eedc65f40930dc77823a53b1f5bde3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://alterity.energy/baterias-industriales/",
+          "publisher": "Alterity",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-050",
+      "item_id": "component-suppliers-4-csp-bitron",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "6372d7686d16601904ef8dce9f5b95c896d85860e790b8753f6c5ac5c8072040"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "fe8e1a7941c068018336c95989d727c1695006b1eda78ad5751b0a5a0928f940",
+          "expected_previous_hmac": "7ac05dad118154f2a033ab6e8e3e754f879773e5047bf788b326422ce786154a"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "ecbb9e3d44b66c0eeca2adb1f7000186a641ee6b02c7a3b667e0b5e139db88fd",
+          "expected_previous_hmac": "e4dc4bbd4004a97a807d4c5e944ebc9e19c6b5c045b30c7642e49eb1d5299859"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bitron.com/en",
+          "publisher": "Bitron",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-051",
+      "item_id": "component-suppliers-5-csp-composites-martiartu",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "e41bc808eaa510c02ad17ac84a04aed109356299c9a45f7a5a8f400df5c018c9"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "6469f019b955b6dbd53a7650f08ef1746e8e081f2ef7a09aa2e96ebd3140855e",
+          "expected_previous_hmac": "0b1db504ae572e23243cd36ab8de571959724c7e33a8b2b567c56af36ed161fd"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "b3b41f14e7ad1dad913318da36b44f0181d7d780eb464289bed0b39be562e4f2",
+          "expected_previous_hmac": "d429ab2f8f727deed493721da72b399c28149f47cc9de255665a5d87f339bb23"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://martiartu.net/",
+          "publisher": "Composites Martiartu",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-052",
+      "item_id": "component-suppliers-6-csp-cooryc",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "15b640e77a24fb9d5d990165a584acf70a5afd0387f68bd84152cf9269acdbe4"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "0866413599ff49450b02ee3215ab941ba4638300d3f3ac863448979e7d5a9fea",
+          "expected_previous_hmac": "20d92f00ef308fd12070a3818997adb13f39e22b17fc3319fa8cc2a5d0909df1"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "9192ea90b8fb1c9d4d83c327ae98f5c761cf88c5d9757c298ac7221044a5c94d",
+          "expected_previous_hmac": "7e8822883c0a52474e6c7998a4e28c6ed39e6b2897c039a6258c75ca474b7318"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://cooryc.com/",
+          "publisher": "COORYC",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-053",
+      "item_id": "component-suppliers-12-csp-lemar",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "8a2b7aea545c3415d4f8f2bc84d75e4c1df703b0ebf212564aa244b38e60dfa8"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "4b836fa2cb772963e367a292789d086f1f6ed81ce9ffbe7ebb94af101d51c4ed",
+          "expected_previous_hmac": "6c1c9be2af1a5164d5ce5c448e403b4b3049f1bd6c7c831369ab8376fe2b2acf"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "879bb48bb880ea1f44335d3b94e7f6683d339134b06c7cac68451435403deec3",
+          "expected_previous_hmac": "6083604ef9d8dbd8b561840b432aa9313089b1644623f6864f0d3eaee4fb232d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lemarleben.com/mecanizado-piezas/",
+          "publisher": "Lemar Leben",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-054",
+      "item_id": "component-suppliers-14-csp-maflow-spain-automotive",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "b3421108f2a91506ec03713d91b2251688c13fce8972b1e6ce687a41ccce94ca"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "0958b25a36f1b54c0e2773624c5b16cd48ccccaf48a4f9a8b9848be0adf4e74a",
+          "expected_previous_hmac": "7b2f4c3004a8d471a9001219328a1773f8201e0e9253634ef06961443f33dc62"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "cf3488bb5c4f50788921a4ce7b62e6e9f7810ec732405bea09f70fe3e170ce66",
+          "expected_previous_hmac": "602dfc0cf3602f9670858401cd6d9a6615d53a433de7d5abf23b138166b53dd7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://maflow.es/",
+          "publisher": "Maflow",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-055",
+      "item_id": "component-suppliers-15-csp-mausa-3d",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "945cc3afca3f1ec5ad9b0ce34285e8e6235886f25cd6319dce5fa5a318f08fbc"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "c1ea62fc1d3699ef840620e0a9b20e5e758ae65640c424063d962a75ff2c5eb2",
+          "expected_previous_hmac": "08b0f36b31870b65d846c0805905f5d0e2379d03a2ebe6d5f0c69caa9e7ec7cb"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "d131ec72427931ec48fc5237194b183cbf68253c4ec1ddbe11ff2d54465db91c",
+          "expected_previous_hmac": "643d97990585004bd93837219416b09b9c82068495869cb18bfde8c172a1b654"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "539780732cd0e84b5adab9df600bab988855dd6196c8c7dd2e73cc822338e92a",
+          "expected_previous_hmac": "5495e9e24ddb909f39506b88f6cde4c715fc9d9fe00e8994e4ef2dce20209872"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mausa3d.com/fabricacion-aditiva/",
+          "publisher": "MAUSA 3D",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-056",
+      "item_id": "component-suppliers-18-csp-rpk-group",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "60cb5f6b529601826ebaab9fd21e429dab870095dd7aca4f96a1b10e6b93b182"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "b068e686eee0f1b586637b831c1aeab5ff6a08d3f83cd98a03afe3330a1850a5",
+          "expected_previous_hmac": "f255dba3574f338fb0dc1c16cd4d7acbc2311e4ec822884867188eb60b4955f9"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "f377c4f7c1b331d5c093129011cc44d09a09ec9f4a2132448703003eb3d86c7a",
+          "expected_previous_hmac": "c3749e52a5ce087d169c4d898de4151a58e804a28180da2ab43b61dd2821aeaf"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://rpk-global.com/contact-springs-and-contact-parts",
+          "publisher": "RPK Group",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-057",
+      "item_id": "component-suppliers-22-csp-synapticon",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 22,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "bcb4c7b9d0020af3586ea638d00afef9789fdf204952e6056e514d35592f3b51"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "1976a8224b8c170db01541388d363237fff647fc955479c196cbfa70c9aa3e18",
+          "expected_previous_hmac": "02339cb58813754037c93171718cbfd6a19ff9d932a7d5520302ede15a548605"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "62a667636497890a1ce84a3a07703e954f38eb341daf375a9838e5037a754cd7",
+          "expected_previous_hmac": "824fd01871955b8b8cf0e323c338c3f59e48240efbf939a18d3081464727946e"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.synapticon.com/",
+          "publisher": "Synapticon",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-058",
+      "item_id": "component-suppliers-23-csp-thinex-rotimpres",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "883f975e42f0681a080ca8d234ac19916da7bac410f0b4529a21cb37bfefaee5"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "a84590b5b6c7022ccd62b3cac08d1d0190a40bc580409d5555cc610ea8a2baea",
+          "expected_previous_hmac": "f64923b9199b9cf2318f41e358b24827f37855a734af51912e6f5e8c25f91464"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "13a84c3130a0bcc6f894e0ca79c38f042060872993fa753596f3f6876f923dc2",
+          "expected_previous_hmac": "d2647dcac63cdc60c6fce94d64052284b5d89589b85e2d2c431526359251e5cc"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://thinex.tech/",
+          "publisher": "Thinex",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-059",
+      "item_id": "component-suppliers-24-csp-umec",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Component Suppliers",
+      "row": 24,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "SUPPLIER_ID",
+          "value_hmac": "89b1cf5893346eb41353ae6f2b7069c9c59b665f693027732a7cc27e8c9221d4"
+        }
+      },
+      "cells": [
+        {
+          "column": "F",
+          "header": "OFFERING",
+          "private": true,
+          "proposed_hmac": "135a10d6a69ab0c2dcf5c7c959993e1c43c12a417b9e435e99185116603da8c3",
+          "expected_previous_hmac": "636d59c96de112a5159882e2e9dfe6f96d566a7c5495c1e7659f22072fefa116"
+        },
+        {
+          "column": "L",
+          "header": "REVIEWED_AT",
+          "private": true,
+          "proposed_hmac": "270e8f46ee0e2e2af8a12abd10461392f5e7fc07934960117cbbb1b575716dc2",
+          "expected_previous_hmac": "0ca7977bb5fe1b330d00f02e3a48be0a0b2e925f64a184aa788b3e7cc8ea1934"
+        },
+        {
+          "column": "K",
+          "header": "SOURCES",
+          "private": true,
+          "proposed_hmac": "55bc32877018606129e2e63af836a208f9ffc57c540f0a351d87294e2e31793a",
+          "expected_previous_hmac": "28519f1c007b1e6e9c21ca6102f9f58e120bc6537d32eff28bee43379ff60d63"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://umecindustry.com/calidad/",
+          "publisher": "UMEC",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-060",
+      "item_id": "associations-5-assoc-assoumanoidi",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "e7bbaf45e99850354d0d83e6f6eac91a45dfb083c5551b8f519caf2e7c87767e"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "SOURCE_REPORTED_SIZE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1dda0e173e5502ac5e37f58102b6d4b6bf61177466589e11af1b138099224a6a"
+        },
+        {
+          "column": "L",
+          "header": "SOURCE_DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c4b3274221894052faa868256c9aeb7758a34d07eef401c028fbd873df463a9"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "57b3c167b4f785464fe7ba334c32617bbf4fa392e899b6c9784bd7ab2bfc0637",
+          "expected_previous_hmac": "28fe9b42b9a4c27dd9905110d8a6d3183b592a0b2a322088bfc098bfdc8f9328"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://assoumanoidi.it/en/directory",
+          "publisher": "AssoUmanoidi",
+          "published": "2026-11-12",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-061",
+      "item_id": "associations-23-assoc-national-humanoid-ecosystem",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 23,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "128832dfc515cc02e4062f48c913e6b18d817133d6cf12bb330c8bf0e5dc98ae"
+        }
+      },
+      "cells": [
+        {
+          "column": "K",
+          "header": "SOURCE_REPORTED_SIZE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f521910e4b66dc9b19a3ef0351242a23d1df54050c04cbd1bb73a0943ea3fbaf"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "7b62f7469e7d56448811de021c3cb242e5299890075a427b15e6c0758f0a1194",
+          "expected_previous_hmac": "7a86747c4bff7fef55d36e0bce1708b8f29600bb7d2bae7de545bc7891e1cf01"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sdcivc.edu.cn/hjyl/6176b07195c84e1081b62dd9ed621abc.htm",
+          "publisher": "Shandong vocational college (sdcivc.edu.cn)",
+          "published": "2024-04-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-062",
+      "item_id": "associations-39-assoc-related-japan-robot-association-jara",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 39,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "a23715637b23b569623936cead1f60e19c9b981b447a2387810576a989cec72b"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "645c76c8738d9a516776fe74e706c71a5b38dca2d613c9032d93c35a17ea100c"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "be104e7c3f9575427d1746b70f2f3a7378db4c0cbace6e1f830785e631d9b21f",
+          "expected_previous_hmac": "e0d1b73c5ade5656c9d68c5be6163a2d2fa6cc9b800e0f4759489ac7c1218dc7"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "33bb3077efca0bb5d11429c118dfbee6d88c8e0a904fcee54db805892647b1c0",
+          "expected_previous_hmac": "9760676b3d254d0d07b2cb9f5de14a705680342ae60a7bc0dd4ceef00d0b8638"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.jara.jp/e/list/regular.html",
+          "publisher": "Japan Robot Association",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-063",
+      "item_id": "associations-37-assoc-related-danish-industrial-robot-assoc-",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "1c10df552d46f203b55dcec5c5111117f61dc323f75a615958eb56fd907822d1"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "03e26790484cb0b95c8e199f45a72ef9f071b830d84972545de6a3e25f3ef184"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "0279d1d8b98c263c388eddb6cedee45cfd92b281dbb34f35fba19a406cd8dc38",
+          "expected_previous_hmac": "570fb39efc8a7adfdd28f056ac0b589fe0c4455f9879835bd88c0940537de912"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "69c706456de9e460386314052acd7966abbfd386ce0330b2cf8e41bdcfea41e2",
+          "expected_previous_hmac": "1fd7348395e3262eb4cfd732f49ef93f92cef3946356b1c98cff4893e57c27eb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dira.dk/medlemmer/",
+          "publisher": "DIRA",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-064",
+      "item_id": "associations-38-assoc-related-georgian-robotics-association",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 38,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "6fb9a8ba9ebdcacb8b2eac038557c66b204a88d9661db527d4548a959605e899"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "522e73ff612a4b59f16d1e0c3b9332d5f1e47147e4f3a6b69e547dc808993ceb"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_REPORTED_SIZE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1b30cd720255ff1f8c55ceeca5afdbdce909fd2af66216a73b619344c676dbc"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "e2e572ba91b6f11fe4a31d5b73b0303ab36d99c25c6b8407964349e27aa8e10c",
+          "expected_previous_hmac": "6e29716a561fbf18fb7d380e9ffc11028c3ec4cb9219a01e8a9f39967327eb2c"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "a41fdf599a22d7bea1bdea8bd9725cacacdb7fce835de91ab259a9d7a0091781",
+          "expected_previous_hmac": "7858297c684fec564a6fc8fd9b6eed21374e1a611ec05949e0139b1bb1aa87ab"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://gra.ge/network",
+          "publisher": "Georgian Robotics Association",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-065",
+      "item_id": "associations-41-assoc-related-tairoa-taiwan-automation-intel",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 41,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "23283ca6cdfe77c664e767a3a301c429f7280cf552b9ae4a796c86234818c461"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dea14dee9ca4022f3df86151dd4c94f7654a7ad739aeab5cea6adffbf25b6dd5"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "636ddecc8868f0d5a7b18571ce9d5edd657f8a4388fdbc21dd2b74c7ecfb1475",
+          "expected_previous_hmac": "706209d1c415059d78816dc903b951ca737e459774fe4494d4f52a0eea7b0215"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "e21e02582c4e246fde09efdb70a0a084af7608347108268de92d49b2992520e6",
+          "expected_previous_hmac": "b0ac4f6d22098da0ecdf0b10f8a6f5f8e1142b744c5698d32608ad80e43e6556"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tairoa.org.tw/introduce/maMemberNameList.aspx?CategoryId=C",
+          "publisher": "TAIROA",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-066",
+      "item_id": "associations-42-assoc-related-vdma-robotics-automation",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 42,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "fdd5af18a3356e2fc274d7a493a961b11437b00b9dc55f66a73875c75931b41a"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d5d20c066b8b027d3128995df91800001c4bb2a043fbb4ab46dcd4864e6baeb"
+        },
+        {
+          "column": "K",
+          "header": "SOURCE_REPORTED_SIZE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "11c7daf6ac632f6081b6e8c89cea553264ca30fb3cc0cbfd624d10865a135dd9"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "afd5cf8b895ff466af52d55d08fc1e78ff83341b2e43e4d2f8d02d4b0cbb872f",
+          "expected_previous_hmac": "8992bb6bf213c161fab23a1eeea4fa0df303307dbf6df4c3e6d31133dc366a0b"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "f527c5dc26dc750c24f5cad8d8f98bb1390165d5d1e26caad14be466315f6ab6",
+          "expected_previous_hmac": "070164904f1d0b3be800c46c5f785e1ae27a7db4cee69c5ba6f8e6e32a740aad"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://vdma.eu/members-robotics-automation",
+          "publisher": "VDMA",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        },
+        {
+          "url": "https://vdma.eu/en-GB/robotics-automation",
+          "publisher": "VDMA",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-067",
+      "item_id": "associations-36-assoc-related-british-automation-robotics-as",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Associations",
+      "row": 36,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "ASSOCIATION_ID",
+          "value_hmac": "bd10b93e30e3b736bb8e78efb928487b55eb6b3fd9cc43c789a0a8eaf020d767"
+        }
+      },
+      "cells": [
+        {
+          "column": "G",
+          "header": "DIRECTORY_URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d94d28640e3f5c2cef57ddb173190c6273f8b48069df9fa3bf2bef643cf63706"
+        },
+        {
+          "column": "M",
+          "header": "CHECKED_AT",
+          "private": true,
+          "proposed_hmac": "3676da81de06d80845e728a3b5f34573274305f58dc31c014e2af02bb36dcb94",
+          "expected_previous_hmac": "4c9339b790d76f01692358c98d3ab00c30389957d4463832e6fd95359f6fe0de"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE_URLS",
+          "private": true,
+          "proposed_hmac": "d6a5982dde03099c65377452576d4fc556e6712e6b5a0afdddab7074cd60d3e9",
+          "expected_previous_hmac": "29570bf3d75d119ab1a9005ee3abf20b382f1ccc51c2589f5fef84a88248a8e6"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.automate-uk.com/membership/automate-uk-members/?filter=BARA",
+          "publisher": "Automate UK",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    }
+  ]
+}

@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/richtech-robotics-dex-197/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Travel speed shown as "1.2" (DEX-M) without clear unit
+Choose the version first: DEX-F is fixed and DEX-M is mobile, with different weight and power. DEX-M travel speed is 1.2 m/s. Product is described as not launched yet
 
 ## Specifications
 
 - **Height (cm)**: Not verified
-- **Weight (kg)**: ~40 (88.1 lb net)
+- **Weight (kg)**: ~40 (DEX-F, 88.1 lb net); DEX-M is 198 lb net
 - **Payload or carry (kg)**: ~5 per arm (11 lb)
 - **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Walking speed (km/h)**: 4.3 (DEX-M, wheels, adjustable, maker)
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2025-10-28 (Dex first public unveiling)
-- **Platform and mobility**: Wheeled humanoid (mobile chassis)
-- **Degrees of freedom and grippers**: 6 per arm
-- **Sensors and compute**: Not verified
-- **Battery and charging**: 24 V 30 Ah
-- **Software**: Not verified
+- **Platform and mobility**: Wheeled humanoid (mobile chassis): DEX-M on two-wheel differential drive; DEX-F is fixed at a workstation
+- **Degrees of freedom and grippers**: 6 per arm; grippers, dexterous hands or vacuum grippers
+- **Sensors and compute**: 4 depth cameras; DEX-M adds LiDAR, RGB camera, IMU and wheel speed sensor; compute not stated (maker)
+- **Battery and charging**: 24 V 30 Ah and 3 h full charge (DEX-M); DEX-F runs on AC power, 600 W max
+- **Software**: Skills trained in simulation and tuned in real-world tests; over-the-air updates (maker); SDK not stated
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; pre-launch: the maker offers updates and demos "as we get closer to launch" (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,6 +54,7 @@ Travel speed shown as "1.2" (DEX-M) without clear unit
 - **Model identity**: Dex mobile humanoid for industrial tasks, richtechrobotics.com/solutions/dex accessed 2026-11-19
 - 2026-11-19 | Corrected: Stock Nasdaq: RR → NASDAQ:RR
 - 2026-12-03 | Introduction-date review | 2025-10-28 | Richtech Robotics | Dex first public unveiling | https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-offers-first-look-dex-mobile-humanoid-robot | Scope: Issuer release explicitly announces first look and unveils Dex.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Weight (kg), Walk (km/h), Buyer checks | https://richtechrobotics.com/solutions/dex
 - <https://richtechrobotics.com/solutions/dex>
 - <https://ir.richtechrobotics.com/news-releases/news-release-details/richtech-robotics-offers-first-look-dex-mobile-humanoid-robot>
 

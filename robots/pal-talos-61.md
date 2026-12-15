@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-talos-61/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,9 +18,9 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not published
 - **Unveiled**: 2017 (TALOS introduction)
 - **Platform and mobility**: Bipedal humanoid with torque control
-- **Degrees of freedom and grippers**: Configurable head and grippers
-- **Sensors and compute**: IMU, encoders, wrist/ankle force-torque sensing; joint torque sensors with exceptions
-- **Battery and charging**: 1.5 h walking / 3 h standby
+- **Degrees of freedom and grippers**: 32 DoF: legs 6x2, arms 7x2, grippers 1x2, waist 2, neck 2. Gripper: 3 fingers, 1 actuator. Configurable head and grippers
+- **Sensors and compute**: IMU, encoders, 6-axis force-torque sensors in both ankles and wrists; joint torque sensors with exceptions; 2 Intel Core i7 PCs for control and multimedia
+- **Battery and charging**: Lithium-ion, 1080 Wh nominal; 1.5 h walking / 3 h standby
 - **Software**: ROS / ros\_control; Ubuntu LTS real-time OS
 - **Voice**: Not disclosed
 - **Clothed**: No
@@ -55,12 +55,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/
 - 2026-11-19 | Corrected: X https://x.com/PALRobotics? → https://x.com/PALRobotics | formatting only (trailing "?" removed)
 - 2026-12-03 | Introduction-date review | 2017 | PAL Robotics | TALOS introduction | https://pal-robotics.com/timeline/ | Scope: Manufacturer chronology explicitly dates TALOS introduction to 2017.
+- 2026-12-15 | Updated: DoF / grippers, Battery / charging, Sensors / compute | https://pal-robotics.com/datasheet/talos/
 - <https://pal-robotics.com/robot/talos/>
 - <https://pal-robotics.com/robots/>
 - <https://pal-robotics.com/>
 - <https://x.com/PALRobotics?>
 - <https://x.com/PALRobotics>
 - <https://pal-robotics.com/timeline/>
+- <https://pal-robotics.com/datasheet/talos/>
 
 ## Per-attribute verification
 

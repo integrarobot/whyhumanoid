@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/avatar-robotics-avatar-humanoid-model-name-not-disclosed-166/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,7 +19,7 @@ Hybrid teleoperation model: measure share of autonomous vs operator time
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Humanoid form factor with two-handed dexterity for warehouse lines (company); locomotion not specified
 - **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
+- **Sensors and compute**: Multi-camera HD video for low-latency teleoperation (maker); other sensors and compute not published
 - **Battery and charging**: Not verified
 - **Software**: Teleoperation + VLA / imitation learning / behaviour cloning; OTA updates; fleet management
 - **Voice**: Not verified
@@ -28,7 +28,7 @@ Hybrid teleoperation model: measure share of autonomous vs operator time
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Robots as a Service with hourly pricing; the maker supplies the hardware and no figure is published (checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,6 +53,7 @@ Hybrid teleoperation model: measure share of autonomous vs operator time
 - **Checks recorded**: Funding verification pending; Identity reviewed on official site; specifications as noted
 - **Model identity**: Avatar Robotics warehouse humanoid; avatarrobotics.com and /platform accessed 2026-11-19; no model name or spec sheet published
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.avatarrobotics.com/
+- 2026-12-15 | Updated: Price / availability, Sensors / compute | https://www.avatarrobotics.com/ ; https://www.avatarrobotics.com/platform
 - <https://www.avatarrobotics.com/>
 - <https://www.avatarrobotics.com/platform>
 

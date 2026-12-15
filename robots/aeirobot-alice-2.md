@@ -2,18 +2,24 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aeirobot-alice-2/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask which generation is quoted: the maker lists ALICE 3 at 144 cm, 27.5 kg, 27 DoF and ALICE 4 separately; 136 cm / 20 kg matches neither
 
 ## Specifications
 
-- **Height (cm)**: 136
-- **Weight (kg)**: 20
+- **Height (cm)**: 136 (generation not stated); 160 (ALICE 4, maker)
+- **Weight (kg)**: 20 (generation not stated); 45 approx. (ALICE 4, maker)
 - **Payload or carry (kg)**: Not disclosed
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024 (ALICE 4 public introduction at RobotWorld 2024)
 - **Platform and mobility**: Bipedal humanoid; ALICE 4/5 have two articulated legs. The robot generation is not specified; ALICE M1 is a separate mobile-base model.
+- **Degrees of freedom and grippers**: ALICE 4: 41 DoF: legs 6×2, waist 1, arms 7×2, head 2, hands 6×2 (maker)
+- **Sensors and compute**: ALICE 4: stereo depth camera, 6-axis IMU, foot contact sensor; Intel Core i7-1370PE and Jetson Orin NX (maker)
 - **Software**: AI-based autonomous soccer robot
 - **Voice**: Not disclosed
 - **Clothed**: Yes
@@ -45,9 +51,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn, YouTube | https://eng.arobot4all.com/
 - 2026-11-23 | Platform / mobility only reviewed: Official ALICE 4/5 platform descriptions; generation ambiguity retained. | https://arobot-eng.imweb.me/logout.cm?back\_url=LzQy
 - 2026-12-03 | Introduction-date review | 2024 | AeiROBOT | ALICE 4 public introduction at RobotWorld 2024 | https://www.arobot4all.com/?bmode=view&amp;idx=125394271 | Scope: Catalogue spans ALICE 4/5; date is for the included ALICE 4 generation, not all later versions. Maker post 5 November 2024 says fourth generation newly shown at RobotWorld.
+- 2026-12-15 | Updated: DoF / grippers, Sensors / compute, Height (cm), Weight (kg), Buyer checks | https://eng.arobot4all.com/alice4 ; https://eng.arobot4all.com/alice3
 - <https://eng.arobot4all.com/>
 - <https://arobot-eng.imweb.me/logout.cm?back_url=LzQy>
 - <https://www.arobot4all.com/?bmode=view&idx=125394271>
+- <https://eng.arobot4all.com/alice4>
+- <https://eng.arobot4all.com/alice3>
 
 ## Per-attribute verification
 

@@ -190,7 +190,11 @@ test('events: the baseline is history; the pilot batch is a product update, seal
   assert.equal(Boolean(radar[0].first_published_at), Boolean(radar[0].receipt));
   const redesign=upd.filter(m=>m.batch.id==='benchmarks-three-levels-2026-12-14');
   assert.equal(redesign.length,6);assert.ok(redesign.every(m=>m.origin==='product_update'));
-  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length + redesign.length);
+  // 15 Dec 2026: 33 benchmark descriptions revised with sources; no result was added or changed.
+  const trust = upd.filter((m) => m.batch.id === 'catalogue-trust-2026-12-15');
+  assert.equal(trust.length, 33);
+  assert.ok(trust.every((m) => m.change_class === 'revision' && m.measured_changes.length === 0 && m.changes.every((c) => c.kind === 'benchmark_revised')));
+  assert.equal(upd.length, pilotBatch.length + agentic.length + robobuilder.length + expansion.length + radar.length + redesign.length + trust.length);
   const rc = pilotBatch.find((m) => m.benchmark_id === 'bm-robodojo-rc-tier1');
   assert.deepEqual(rc.source_publication_dates, ['2026-11-22']);
   assert.equal(rc.batch.id, 'eval3-pilot-2026-12-07');
@@ -368,7 +372,8 @@ test('public service: filters, comparison and evidence reference resolve only fr
   assert.equal(evidenceReference(snapshot, 'res-not-there'), null);
   const ev = queryEvents(events, { benchmark: 'bm-six-easy-tasks' });
   // SET is new in this batch: one product-update milestone, no baseline.
-  assert.deepEqual(ev.milestones.map((m) => m.origin), ['product_update']);
+  // The description revision of 15 Dec 2026 is a second product update.
+  assert.deepEqual(ev.milestones.map((m) => [m.batch.id, m.origin]).sort(), [['catalogue-trust-2026-12-15', 'product_update'], ['eval3-pilot-2026-12-07', 'product_update']]);
 });
 
 test('CLI (Codex regression): both exporters execute their check from a path with reserved URL characters and through a symlink alias', async () => {

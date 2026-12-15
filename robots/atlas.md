@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/boston-dynamics-atlas-industrial-electric-16/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and specification-sheet CE claim
+IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and specification-sheet CE claim. The product page says customers will be able to integrate Atlas into Orbit (future tense): confirm which Orbit functions work today
 
 ## Specifications
 
@@ -24,7 +24,7 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - **Software**: Orbit integration with MES/WMS; autonomous, VR and tablet modes
 - **Voice**: Not disclosed
 - **Clothed**: No
-- **Autonomy and supervision**: Autonomous, VR teleoperation and tablet control
+- **Autonomy and supervision**: Autonomous, VR teleoperation and tablet control; maker says it requires minimal supervision for a range of material handling applications (claim, no intervention rate published)
 
 ## Market
 
@@ -59,6 +59,7 @@ IP67; −20 to 40 °C claimed; distinguish instantaneous/sustained loads and spe
 - **Model identity**: Industrial Atlas; specification sheet dated 2025-12-23
 - 2026-11-19 | Added: Careers | https://bostondynamics.com/
 - 2026-12-03 | Introduction-date review | 2026-01-05 | Boston Dynamics | Industrial Atlas product-version unveiling | https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/ | Scope: Product version at CES 2026, not hydraulic Atlas or the 2024 electric prototype.
+- 2026-12-15 | Updated: Autonomy / supervision, Buyer checks | https://bostondynamics.com/products/atlas/
 - <https://www.hyundai.com/worldwide/en/newsroom/detail/0000001225.html>
 - <https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf>
 - <https://bostondynamics.com/products/atlas/>

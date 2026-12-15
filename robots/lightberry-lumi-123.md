@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lightberry-lumi-123/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -15,11 +15,11 @@ confirm deliveries and support
 - **Runtime (hours)**: 2.5–3.5
 - **Unveiled**: 2026-08 (Lumi public introduction)
 - **Platform and mobility**: Bipedal humanoid based on G1 platform
-- **Degrees of freedom and grippers**: 34 total DoF; 29-DoF G1-compatible body
-- **Sensors and compute**: Jetson Thor 64 GiB; stereo 1920×1200/30 fps; 10 Gb network
+- **Degrees of freedom and grippers**: 34 total DoF: 7 per arm, 3 in the head, parallel grippers with 1 DoF each; body based on Unitree G1 (29-DoF G1-compatible)
+- **Sensors and compute**: Jetson Thor T4000, 64 GiB, 500 GiB storage; stereo 1920×1200/30 fps; eight-microphone array; two IMUs; 10 Gb network
 - **Battery and charging**: 421 Wh; claimed 2.5–3.5 h
 - **Software**: Lightberry OS; SDK
-- **Autonomy and supervision**: Voice interaction and developer tools
+- **Autonomy and supervision**: Voice interaction and developer tools; language understanding and high-level planning rely on a cloud-based agent (maker)
 
 ## Market
 
@@ -45,10 +45,13 @@ confirm deliveries and support
 - **Model identity**: Lumi; adaptation with G1-compatible body
 - 2026-11-19 | Added: Careers | https://lightberry.com/
 - 2026-12-03 | Introduction-date review | 2026-08 | Lightberry official launch post via Launch Video archive | Lumi public introduction | https://www.launchvideo.com/directory/lightberry | Scope: Archive embeds manufacturer's Meet Lumi launch post dated 26 August 2026 and links original https://x.com/lightberry/status/2092670038159626632 . Original post could not be fetched directly; month precision preserves archive evidence, separate from later October clearance and November customer announcement.
+- 2026-12-15 | Updated: DoF / grippers, Sensors / compute, Autonomy / supervision | https://lightberry.com/docs/hardware ; https://lightberry.com/docs/software/overview
 - <https://lightberry.com/lumi>
 - <https://lightberry.com/>
 - <https://www.launchvideo.com/directory/lightberry>
 - <https://x.com/lightberry/status/2092670038159626632>
+- <https://lightberry.com/docs/hardware>
+- <https://lightberry.com/docs/software/overview>
 
 ## Per-attribute verification
 

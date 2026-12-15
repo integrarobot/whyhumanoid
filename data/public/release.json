@@ -1,21 +1,21 @@
 {
  "version": 1,
- "release_id": "ff7bb1046da239ff170a0b304e1b86bf8f16f68d9c4d80f4688af9d723b70d28",
+ "release_id": "d7f1dd75044434283d2a3901f819c2445a005c7720962581b1d694dbd12fa102",
  "input_hashes": {
   "review": "70b098d95a38bc2aaac40710f6bbd65bc73db871598597d71d22242d0f3008b1",
   "classification": "1256ef625bbaca9da3d7ce1efaf188c72bfacb7e6e7317b43dcbcf8bd6029faf",
-  "humanoids": "90040ae717b4bfc42fad9bba6e6b514c3616f4717b6c8cd7553fa3c95969070f",
+  "humanoids": "718f4042d72f0cd95a69ab164caa07a94f80644400e147eefbad4fd9bfe8644c",
   "deployments": "1b74abe9d58745241c29414a477419f5b91ca2ccb0a20d6f88ab1e806b81bc40",
   "hardware": "873fb02fbe2e874562b8f37fbeba96e5bea03fcbe1bb80d0d506290a5ec71ed3",
   "integrators": "fd3fadf223f63a38d56b1a7ccc7b299dc0dd255734db4c066258a2fb79a6fc2f",
-  "datasets": "41f62618c8c1e5cfb1f2ebc584623e15c29d4b24304156b6b83690bd41b807d5",
-  "benchmarks": "49ace7b8a4fdd4aa9d71f80c7575ca962f4de9e0d3c05580a08efb58c6ca0e4e",
+  "datasets": "f4d1ca7fb5bd085b7affa31737a3f850b06c15f5c013b8a13c27b723c26bb038",
+  "benchmarks": "364237816205d957f7862efb1246848179b887f26deefa0e6abb2831c993124f",
   "reports": "472787eaf5c4835565c7b429e318b59668fa9ba1e9c7f72c8304500faf93d38c",
-  "software": "0d156bff2a8357a4073bd38616780789054385c48a3f9398002950c10d5abfa4",
-  "simulators": "562865cc158e568d710f08a1116316a7088a6521a43824fad4f8d2cb6e9572ec",
-  "index": "44c8aa6271fbc9921f2836a51f47d3b8b284ab19aa6ad33b11b42a055f1e7c4b",
-  "otherRobots": "ed797566e6da591c550aff04e95e9fca3d6674ea4f94211cd17a6cdcefa1c1bc",
-  "offers": "12ffb86ac21a949281f9602462fe4e61f0ce90891d45974c1659d25023c0444f"
+  "software": "9c5e96f7102cfa52d397b1b7fcd3766e9f39125e74cc6698358365e1406350e9",
+  "simulators": "789c3799ee72cc9ef029c0bdd2398444624d7431a0a581db1b419be691723eae",
+  "index": "db2d2f40a1fe7dc43213aebf01faa2c49e6b8c87bd4fe872ce1765ff9b91dce8",
+  "otherRobots": "d5e7b5c593a66f06de870fa5b696dd1340d78886817a30b38068f33f8276cfda",
+  "offers": "a51b5d19488f964c2f72d7be1ac1d484855697df1e42c0a7314c3ce039fa97b7"
  },
  "counts": {
   "humanoids": 260,
@@ -43,8 +43,8 @@
   }
  },
  "introductions": {
-  "dated": 236,
-  "undated": 24,
+  "dated": 234,
+  "undated": 26,
   "total": 260,
   "by_year": {
    "2004": 1,
@@ -69,7 +69,7 @@
    "2023": 10,
    "2024": 46,
    "2025": 75,
-   "2026": 86
+   "2026": 84
   }
  }
 }

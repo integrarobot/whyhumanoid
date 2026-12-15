@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/lux-qtrobot-family-53/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Choose the line first: research, school and home versions are separate, and V2 and V3 have separate documentation. Cloud speech and language services are marked "license not included" in the price.
 
 ## Specifications
 
@@ -14,12 +18,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2017 (QTrobot family public presentation at ETIS 2017)
 - **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Sensors and compute**: RD-V3: Intel RealSense D455 and ReSpeaker Mic Array v2.0. i5 version: Intel NUC i5; AI@Edge version: NVIDIA Jetson AGX Orin, 64 GB RAM. Both with Raspberry Pi 4B (maker).
+- **Software**: RD-V3: Python, TypeScript/Node.js and ROS 2; QTrobot Studio for block-based programming (maker)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: Research platform: RD-V3 i5 EUR 10,900; RD-V3 AI@Edge EUR 18,900, each with 2-year warranty and free shipping; third year EUR 1,900. Tax basis not stated (maker, checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,9 +51,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn, YouTube, Careers | https://luxai.com/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://luxai.com/
 - 2026-12-03 | Introduction-date review | 2017 | Luxembourg Institute of Science and Technology, ETIS 2017 proceedings | QTrobot family public presentation at ETIS 2017 | https://ceur-ws.org/Vol-1861/preface.pdf | Scope: Proceedings page 1 dates ETIS to 18-23 June 2017; page 3 explicitly records LuxAI founders presenting QTrobot as their first toddler-like product. Official LuxAI product page and this record's existing QTrobot image provenance establish the previously unnamed family. Retain year only; not the 2016 company founding, 2021 Home launch or current RD-V3/AI@Edge release. Existing unspecified technical fields are not filled from a different revision. | Corroboration: https://luxai.com/humanoid-social-robot-for-research-and-teaching/
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Software, Buyer checks | https://luxai.com/humanoid-social-robot-for-research-and-teaching/ ; https://docs.luxai.com/
 - <https://luxai.com/>
 - <https://ceur-ws.org/Vol-1861/preface.pdf>
 - <https://luxai.com/humanoid-social-robot-for-research-and-teaching/>
+- <https://docs.luxai.com/>
 
 ## Per-attribute verification
 

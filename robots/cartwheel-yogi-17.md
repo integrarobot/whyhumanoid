@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cartwheel-yogi-17/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -13,14 +13,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (Yogi prototype public presentation)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Humanoid; a full-body walking prototype was targeted for December 2025 (2025-10-16 release); whether it walked in public is not verified
+- **Battery and charging**: Modular, swappable battery system described (2025-10-16 release); capacity and runtime not stated
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
-- **Price and availability**: Current availability unverified
+- **Price and availability**: Current availability unverified. Humanoid Press reports that the company shut down in February 2026 and that Yogi stayed a prototype; no company statement found
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -44,9 +45,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Yogi; original website returns content unrelated to robot specifications
 - 2026-11-19 | Added: Investors | https://www.globenewswire.com/news-release/2025/06/13/3098948/0/en/new-wave-announces-investment-in-cartwheel-robotics-an-advanced-robotics-company-seeking-to-build-humanoids-for-humans.html
 - 2026-12-03 | Introduction-date review | 2025 | Humanoid Global / Cartwheel investor | Yogi prototype public presentation | https://webfiles.thecse.com/Humanoid\_-\_News\_Release\_dated\_October\_16\_2025\_-\_Progress\_on\_Cartwheel\_Robotics\_Flagship\_Humanoid\_Yogi.pdf?k2T6083zlU7SdtuC6mW3sZfApjmZSjo9=#page=1 | Scope: Dated investor release documents named flagship prototype and forthcoming December 2025 summit demonstration. Year precision; no assertion of customer deliveries or exact first public day.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, Platform / mobility | https://www.humanoid.press/database/humanoid-press-database-yogi/ ; https://webfiles.thecse.com/Humanoid\_-\_News\_Release\_dated\_October\_16\_2025\_-\_Progress\_on\_Cartwheel\_Robotics\_Flagship\_Humanoid\_Yogi.pdf
 - <https://www.cartwheelrobotics.com/>
 - <https://www.globenewswire.com/news-release/2025/06/13/3098948/0/en/new-wave-announces-investment-in-cartwheel-robotics-an-advanced-robotics-company-seeking-to-build-humanoids-for-humans.html>
 - <https://webfiles.thecse.com/Humanoid_-_News_Release_dated_October_16_2025_-_Progress_on_Cartwheel_Robotics_Flagship_Humanoid_Yogi.pdf?k2T6083zlU7SdtuC6mW3sZfApjmZSjo9=#page=1>
+- <https://www.humanoid.press/database/humanoid-press-database-yogi/>
+- <https://webfiles.thecse.com/Humanoid_-_News_Release_dated_October_16_2025_-_Progress_on_Cartwheel_Robotics_Flagship_Humanoid_Yogi.pdf>
 
 ## Per-attribute verification
 

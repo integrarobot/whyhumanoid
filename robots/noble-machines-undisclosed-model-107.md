@@ -2,30 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/noble-machines-undisclosed-model-107/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer unidentified
+Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer unidentified. Payload, runtime and speed may belong to the earlier generation: confirm they apply to the robot on pre-order. Industry videos on the pre-order site are labelled animated renderings
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
 - **Payload or carry (kg)**: 23
-- **Runtime (hours)**: 5
+- **Runtime (hours)**: 5 (maker site); 4-6 with swappable batteries (maker CES material, per Unite.AI)
 - **Walking speed (km/h)**: 2.88
 - **Running speed (km/h)**: Not published
-- **Unveiled**: Not verified (no dated presentation source established for this model)
+- **Unveiled**: 2026-12-09 (next-generation Moby launch and pre-orders); first-generation date not established
 - **Platform and mobility**: Mobile manipulation robot; claimed all-terrain locomotion
-- **Battery and charging**: 5 h claimed; load/task conditions pending
-- **Software**: Not found
+- **Degrees of freedom and grippers**: 29 active DoF; modular end-effectors (maker material, per Unite.AI, 2026-12-09)
+- **Battery and charging**: 5 h claimed; load/task conditions pending; swappable batteries, 4-6 h per charge in CES material (per Unite.AI, 2026-12-09)
+- **Software**: Open interfaces at three layers: whole-body control, learned skills and mission orchestration; customers keep access to the data and skills (maker, 2026-12)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
-- **Autonomy and supervision**: AI whole-body control; learning from demonstration / feedback
+- **Autonomy and supervision**: AI whole-body control; learning from demonstration / feedback; works autonomously beside crews, with teleoperation for expert intervention (maker)
 
 ## Market
 
+- **Price and availability**: Next-generation Moby: early-access pre-orders open since 2026-12-09, shipments planned from Q2 2027 (target); no price published
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -48,15 +50,18 @@ Measure under real load; 0.8 m/s × 3.6 = 2.88 km/h; testimonial customer uniden
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
-- **Model identity**: Noble Machines platform; product name unconfirmed
+- **Model identity**: Noble Machines Moby (next generation announced 2026-12-09); specifications on the maker site do not name the generation
 - 2026-11-19 | Added: Careers | https://www.noblemachines.ai/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.noblemachines.ai/
 - 2026-12-10 | Company funding update only; this earlier unnamed platform is preserved separately from the next-generation Moby announcement. Legacy 23 kg, 5 h and 0.8 m/s website claims are not assigned to the new generation. | https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future ; https://news.panasonic.com/global/press/en261209-2
 - 2026-12-10 | Ricoh primary source reviewed | Fund II designation confirmed; Japan opportunities are exploratory, not established robot customer operation | https://www.ricoh.com/release/2026/1210\_1
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Software, Autonomy / supervision, Release, Buyer checks, Model checked | https://www.humanoidsdaily.com/news/noble-machines-moby-pre-orders-q2-2027 ; https://www.unite.ai/noble-machines-opens-early-access-preorders-for-next-generation-moby/ ; https://www.noblemachines.ai/
 - <https://www.noblemachines.ai/>
 - <https://www.businesswire.com/news/home/20261209285870/en/Noble-Machines-Launches-Next-Generation-Moby-Giving-Industrial-Companies-Control-of-Their-Physical-AI-Future>
 - <https://news.panasonic.com/global/press/en261209-2>
 - <https://www.ricoh.com/release/2026/1210_1>
+- <https://www.humanoidsdaily.com/news/noble-machines-moby-pre-orders-q2-2027>
+- <https://www.unite.ai/noble-machines-opens-early-access-preorders-for-next-generation-moby/>
 
 ## Per-attribute verification
 

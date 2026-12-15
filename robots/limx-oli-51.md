@@ -2,26 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/limx-oli-51/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Maker pages disagree on runtime (about 1.5 h in the specification, about 2 h in the FAQ). EDU is the version on offer
 
 ## Specifications
 
 - **Height (cm)**: 165
 - **Weight (kg)**: 55
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
-- **Walking speed (km/h)**: Not disclosed
+- **Payload or carry (kg)**: 3 per arm (maximum, maker)
+- **Runtime (hours)**: ~1.5 (maker specification page); ~2 per battery (maker FAQ)
+- **Walking speed (km/h)**: 5 (maximum moving speed, maker)
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-07-30 (Oli launch announcement)
 - **Platform and mobility**: Full-size general-purpose humanoid; foldable seated storage for transport
 - **Degrees of freedom and grippers**: 31 DoF (headline; configuration varies by version)
-- **Sensors and compute**: Self-developed 6-axis IMU; head- and chest-mounted depth cameras; USB / Ethernet / power interfaces for external LiDAR or cameras
+- **Sensors and compute**: Self-developed 6-axis IMU; head- and chest-mounted depth cameras; USB / Ethernet / power interfaces for external LiDAR or cameras; motion control on RK3588, perception on Orin NX (157 TOPS); optional backpack with AGX Orin 64 GB, 275 TOPS
+- **Battery and charging**: 9,500 mAh slide-out battery; charger 58.8 V 10 A (maker)
 - **Software**: Modular SDK; full Python development; open upper/lower-level APIs; URDF; Isaac Sim / MuJoCo / Gazebo; Studio no-code choreography; OTA dance library
 - **Voice**: Bilingual (Chinese/English) voice conversation and voice control; custom knowledge bases
 - **Clothed**: No
+- **Autonomy and supervision**: Walking, mobile and stationary manipulation and teleoperation modes (maker); autonomy depends on user development, no autonomy level published
 
 ## Market
 
+- **Price and availability**: From CNY 158,000 at launch (press, 2025-07-31). Now quoted by the maker sales team, which offers the EDU version (maker FAQ, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -49,11 +56,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Sensors / compute | https://www.limxdynamics.com/en/products/oli
 - 2026-11-19 | Corrected: Voice Not disclosed → Bilingual (Chinese/English) voice conversation and voice control; custom knowledge bases | https://www.limxdynamics.com/en/products/oli
 - 2026-12-03 | Introduction-date review | 2025-07-30 | LimX Dynamics | Oli launch announcement | https://www.limxdynamics.com/en/news/BK000043 | Scope: Issuer explicitly dates launch 30 July 2025 and distinguishes later WRC in-person debut. Corrects inherited 2024.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, Sensors / compute, Walk (km/h), Autonomy / supervision, Buyer checks | https://news.qq.com/rain/a/20250731A03O7D00 ; https://www.limxdynamics.com/en/products/oli/spec ; https://www.limxdynamics.com/en/products/oli/faq
 - <https://www.limxdynamics.com/en/news/BK000064>
 - <https://www.limxdynamics.com/en>
 - <https://www.limxdynamics.com/>
 - <https://www.limxdynamics.com/en/products/oli>
 - <https://www.limxdynamics.com/en/news/BK000043>
+- <https://news.qq.com/rain/a/20250731A03O7D00>
+- <https://www.limxdynamics.com/en/products/oli/spec>
+- <https://www.limxdynamics.com/en/products/oli/faq>
 
 ## Per-attribute verification
 

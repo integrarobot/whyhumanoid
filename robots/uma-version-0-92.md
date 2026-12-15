@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/uma-version-0-92/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Northstar design claims are not Version Zero capabilities: Version Zero is a teleoperated demonstrator and the planned industrial robot is wheeled.
 
 ## Specifications
 
@@ -17,14 +21,16 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Teleoperated robot (The French Tech Journal, 2026-07)
 
 ## Market
 
+- **Price and availability**: Not on sale: demonstrator. UMA says its first industrial robot will be on wheels, with a first concept prototype targeted for the end of 2026 (The French Tech Journal, 2026-07).
 - **B2B clients**: Not disclosed
 
 ## Company
 
-- **Company country**: Not disclosed
+- **Company country**: France
 - **Listing**: Private
 - **Valuation**: Not verified
 - **Rounds**: Not verified
@@ -45,10 +51,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured
 - 2026-11-19 | Added: LinkedIn | https://uma.bot/
 - 2026-12-03 | Introduction-date review | 2026-07 | UMA | Version 0 design presentation at Machina Summit | https://www.newswire.co.kr/newsRead.php?no=1038241 | Scope: Issuer introduces first humanoid design; design presentation does not establish operational physical robot or commercial availability.
+- 2026-12-15 | Updated: Price / availability, Autonomy / supervision, Country, Buyer checks | https://www.frenchtechjournal.com/uma-shows-its-hand-remi-cadene-unveils-a-humanoid-robot-designed-to-earn-europes-trust/
 - <https://www.linkedin.com/posts/uma-robots_very-first-release-from-us-main-stage-at-activity-7480613398376910848-qOP5>
 - <https://youtu.be/0vc-dAQDIQc>
 - <https://uma.bot/>
 - <https://www.newswire.co.kr/newsRead.php?no=1038241>
+- <https://www.frenchtechjournal.com/uma-shows-its-hand-remi-cadene-unveils-a-humanoid-robot-designed-to-earn-europes-trust/>
 
 ## Per-attribute verification
 

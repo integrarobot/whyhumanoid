@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-kangaroo-154/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,12 +19,12 @@ Configuration-dependent: confirm arm and hand option
 - **Unveiled**: 2021 (Kangaroo launch)
 - **Platform and mobility**: Bipedal humanoid research platform for dynamic locomotion
 - **Degrees of freedom and grippers**: 14-40 total; arms 4, 5 or 7 DoF; torso 2; legs 6 each; grippers: parallel 2-finger or 5-finger hands (RH8D, RH56)
-- **Sensors and compute**: Not disclosed
+- **Sensors and compute**: 4 RGB-D cameras; IMU and AHRS at 1 kHz; control PC Intel i7, 32 GB RAM, 1 TB SSD; multimedia PC Intel i7; NVIDIA Jetson GPU optional (maker)
 - **Battery and charging**: 15 Ah, 63 V, 976 Wh
-- **Software**: Research on dynamic locomotion, RL and embodied AI
+- **Software**: Ubuntu LTS, ROS 2 LTS, PAL OS; ROS 2 API in C++ and Python; MuJoCo and mjlab; RL policy library for walking, running, stairs. For research on dynamic locomotion, RL and embodied AI (maker)
 - **Voice**: Not disclosed
 - **Clothed**: No
-- **Autonomy and supervision**: Research platform
+- **Autonomy and supervision**: Research platform; real-time loop access; optional VR teleoperation kit (maker)
 
 ## Market
 
@@ -51,6 +51,7 @@ Configuration-dependent: confirm arm and hand option
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/
 - 2026-11-19 | Added: Release | https://pal-robotics.com/timeline/
 - 2026-12-03 | Introduction-date review | 2021 | PAL Robotics | Kangaroo launch | https://pal-robotics.com/timeline/ | Scope: Manufacturer timeline, distinct from 2025 sales configuration.
+- 2026-12-15 | Updated: Sensors / compute, Software, Autonomy / supervision | https://pal-robotics.com/robot/kangaroo/
 - <https://pal-robotics.com/robot/kangaroo/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/timeline/>

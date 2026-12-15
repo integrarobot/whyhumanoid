@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/switch-onero-h1-84/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Confirm which hand ships: claw or five fingers. At CES it took nearly two minutes to move one garment into a washer. Ask for final price, payload, battery and remote-operation policy.
 
 ## Specifications
 
@@ -13,13 +17,16 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2026-01 (Onero H1 public introduction at CES 2026)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Wheeled base with two articulated arms
+- **Degrees of freedom and grippers**: 22 DoF (maker); the CES unit used claw hands, while the promotional video shows five-finger hands (Engadget)
+- **Sensors and compute**: Intel RealSense cameras in head, arms, hands and abdomen (Android Authority)
+- **Software**: On-device OmniSense vision-language-action model; works with the SwitchBot ecosystem (maker). No SDK found.
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: Announced at CES 2026 at "less than $10,000", on sale in 2026, probably near the end of the year (company to Engadget, 2026-01). No open order or delivery confirmed as of 2026-12-15.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -44,8 +51,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Onero H1 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: X, YouTube | https://eu.switch-bot.com/
 - 2026-12-03 | Introduction-date review | 2026-01 | SwitchBot / PRNewswire | Onero H1 public introduction at CES 2026 | https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html | Scope: Issuer announcement dated 4 January 2026; month precision for public show introduction.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Software, Platform / mobility, Buyer checks | https://www.engadget.com/home/smart-home/switchbot-came-to-ces-with-a-laundry-robot-you-might-actually-be-able-to-buy-153000025.html ; https://www.androidauthority.com/switchbot-onero-h1-robot-3626360/ ; https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html
 - <https://eu.switch-bot.com/>
 - <https://www.prnewswire.com/news-releases/switchbot-demonstrates-smart-home-2-0-powered-by-ai-robotics-at-ces-2026--302652014.html>
+- <https://www.engadget.com/home/smart-home/switchbot-came-to-ces-with-a-laundry-robot-you-might-actually-be-able-to-buy-153000025.html>
+- <https://www.androidauthority.com/switchbot-onero-h1-robot-3626360/>
 
 ## Per-attribute verification
 

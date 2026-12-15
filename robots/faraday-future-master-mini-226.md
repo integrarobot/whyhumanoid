@@ -2,21 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/faraday-future-master-mini-226/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Runtime decides the version: 30 minutes on Mini against 80 on Pro and Ultra, both at 0.4 m/s. No payload is published, so treat it as an education and robot soccer platform. Ask about spares, service territory and regulatory documents. Independent task performance is not established.
 
 ## Specifications
 
+- **Height (cm)**: 95
+- **Weight (kg)**: 19.5
+- **Runtime (hours)**: 0.5 (Mini); 1.3 (Pro and Ultra): 30 and 80 minutes walking at 0.4 m/s (maker)
+- **Walking speed (km/h)**: 4.0 maximum (Mini, via Robots Europa)
 - **Unveiled**: 2026 (FF Master Mini first public preview)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Degrees of freedom and grippers**: 22 DoF: legs 6x2, arms 4x2, head 2; no grippers listed
+- **Sensors and compute**: Stereo depth camera, 9-axis IMU, 3-microphone array; 48 (Mini), 117 (Pro) or 200 TOPS (Ultra)
+- **Battery and charging**: 2 Ah (Mini) or 5 Ah (Pro and Ultra); replaceable battery, direct charging (Robots Europa)
+- **Software**: ROS 2 compatible Linux with SDK (Robots Europa); maker describes it as open to custom algorithms
+- **Autonomy and supervision**: Maker shows autonomous ball detection, tracking and match play for education and competition; other tasks depend on user programming. Human assistance was not assessed.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Maker: Mini 8,990 USD, Pro 10,990 USD, Ultra 14,990 USD (promotional, list 9,990 / 12,990 / 17,990). Distributor Robots Europa: Mini 9,543.29 EUR, subject to availability, VAT basis not stated (checked 2026-12-15).
 
 ## Company
 
@@ -32,6 +40,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Master Mini; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026 | Faraday Future / SEC exhibit | FF Master Mini first public preview | https://www.sec.gov/Archives/edgar/data/1805521/000121390026069623/ea029514301ex99-1.htm | Scope: Issuer June 16, 2026 release records veiled first look; not represented as a demonstrated full commercial launch.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://robotics.ff.com/us/ff-master-mini/ ; https://www.robotseuropa.com/eu-es/ff-master-mini-humanoid-robot.htm
 - <https://robotics.ff.com/us/ff-master-mini/>
 - <https://www.robotseuropa.com/eu-es/FF-Master-Mini-Ultra.htm>
 - <https://www.robotseuropa.com/eu-es/ff-master-mini-humanoid-robot.htm>

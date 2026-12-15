@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-a3-144/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -12,14 +12,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 - **Height (cm)**: 173
 - **Weight (kg)**: 55
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 3 at the arm end (stated at first showing, 2026-02-13)
 - **Runtime (hours)**: Up to 10 (maximum endurance, manufacturer)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
-- **Unveiled**: 2026-04 (A3 unveiling)
+- **Unveiled**: 2026-04 (A3 unveiling); first shown by the maker on 2026-02-13
 - **Platform and mobility**: Full-size bipedal humanoid for stage performance, entertainment, research and education
 - **Degrees of freedom and grippers**: Not disclosed
-- **Sensors and compute**: UWB positioning (&lt;±10 cm); dual 5G modules; other sensors not specified
+- **Sensors and compute**: UWB positioning (&lt;±10 cm); dual 5G modules; other sensors not specified; multi-array microphones and shoulder touch sensing (maker)
 - **Battery and charging**: Dual battery packs, 1,152 Wh; 10-second hot swap
 - **Software**: LinkCraft (motion creation), LinkSoul (character); open interfaces for secondary development
 - **Voice**: Multi-array microphones (360° pickup); shoulder touch sensing
@@ -52,9 +52,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: YouTube | https://www.agibot.com/
 - 2026-11-19 | Added: Release | https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63
 - 2026-12-03 | Introduction-date review | 2026-04 | AGIBOT | A3 unveiling | https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63 | Scope: Issuer 17 April 2026 announcement names A3. Earlier April 9 public appearances are reported, so month precision avoids overclaiming first exact day.
+- 2026-12-15 | Updated: Payload/carry (kg), Sensors / compute, Release | https://tech.ifeng.com/c/8qiJDW3U5qt; https://www.agibot.com/products/A3
 - <https://www.agibot.com/products/A3>
 - <https://www.agibot.com/>
 - <https://agibot.com/news/newsroom/agibot-unveils-new-generation-of-embodie-63>
+- <https://tech.ifeng.com/c/8qiJDW3U5qt>
 
 ## Per-attribute verification
 

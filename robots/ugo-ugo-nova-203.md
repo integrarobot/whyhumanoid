@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ugo-ugo-nova-203/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -12,7 +12,7 @@ Specifications from official product page; not independently tested
 
 - **Height (cm)**: 126-162 (folded to max extension)
 - **Weight (kg)**: ~100
-- **Payload or carry (kg)**: 10 (max, dual-arm within defined workspace)
+- **Payload or carry (kg)**: 4 max per arm; 10 max with both arms, within defined workspace (maker)
 - **Runtime (hours)**: 6
 - **Walking speed (km/h)**: 0.4-3.6
 - **Running speed (km/h)**: Not applicable (wheeled)
@@ -24,11 +24,11 @@ Specifications from official product page; not independently tested
 - **Software**: AI model whole-body coordinated control
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Teleoperation by bilateral or VR controller; autonomy to be introduced in stages (maker)
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; mass production planned to start in 2027 (maker)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -55,6 +55,7 @@ Specifications from official product page; not independently tested
 - 2026-11-19 | https://ugo.plus/ai/ugo-nova/
 - 2026-11-19 | Corrected: Z Dual 7-DoF arms, head 2, waist joint; tactile hands → Head 2 + arms 7×2 + 1-axis 2-finger hand ×2 + waist 4 + mecanum base 4; lifter | https://ugo.plus/ai/ugo-nova/
 - 2026-12-03 | Introduction-date review | 2026-09-16 | ugo | ugo Nova public announcement | https://ugo.plus/information/2026/09/16/ugo-nova/ | Scope: Corroborated by company-issued PR Times release 000000178.000034305; planned 2027 mass production is not the unveiling year.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Autonomy / supervision | https://ugo.plus/information/2026/09/16/ugo-nova/
 - <https://ugo.plus/ai/ugo-nova/>
 - <https://ugo.plus/information/2026/09/16/ugo-nova/>
 

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/dobot-atom-24/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask which variant is quoted. ATOM Max is a 41-DoF model with 6-DoF hands, RealSense D455 and VR/MR teleoperation; ATOM D is a data collection variant with 7-DoF arms and 2-DoF head. Their figures do not apply to the original ATOM.
 
 ## Specifications
 
@@ -14,7 +18,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: 5.4
 - **Unveiled**: 2025-03 (ATOM public launch)
 - **Platform and mobility**: Bipedal humanoid; original DOBOT ATOM walking configuration, not ATOM-W or ATOM D.
-- **Software**: SDK; VLA manipulation model option; RGB-D + LiDAR sensors
+- **Software**: SDK; VLA manipulation model option (ROM-1, 100M parameters, 24 Hz end-to-end control, maker); RGB-D + LiDAR sensors
 - **Voice**: Not disclosed
 - **Clothed**: No
 
@@ -46,10 +50,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn, YouTube | https://www.dobot-robots.com/
 - 2026-11-23 | Platform / mobility only reviewed: Official ATOM page describes straight-knee walking; ATOM-W is distinct. | https://www.dobot-robots.com/insights/case-studies/dobot-atom.html
 - 2026-12-03 | Introduction-date review | 2025-03 | Dobot / HKEX | ATOM public launch | https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8 | Scope: Interim report 2025 printed page 7 explicitly dates official launch to March 2025.
+- 2026-12-15 | Updated: Software, Buyer checks | https://www.dobot-robots.com/products/humanoid-robots/atom.html
 - <https://www.gtjai.com/en/docviewer?cat=press_releases&id=130061&lang=en>
 - <https://www.dobot-robots.com/>
 - <https://www.dobot-robots.com/insights/case-studies/dobot-atom.html>
 - <https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092200660.pdf#page=8>
+- <https://www.dobot-robots.com/products/humanoid-robots/atom.html>
 
 ## Per-attribute verification
 

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pib-pib-65/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -13,14 +13,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2022-04-25 (pib public introduction)
-- **Platform and mobility**: DIY humanoid; variable configuration
+- **Platform and mobility**: DIY humanoid upper body with head and arms; variable configuration (pib#5, maker shop)
+- **Sensors and compute**: Raspberry Pi 5 and camera included in pib#5.Makerbox (maker shop)
 - **Software**: Open 3D files and assembly; visual programming, Python and ROS 2
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
-- **Price and availability**: Self-assembly; no single complete-robot price
+- **Price and availability**: Self-assembly; no single complete-robot price. pib#5.Makerbox EUR 3,145 incl. VAT, 3-4 weeks: all non-printable parts; buyer prints the rest (maker shop)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,8 +46,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: pib; printable platform for makers and education
 - 2026-11-19 | Added: LinkedIn, YouTube | https://pib.rocks/
 - 2026-12-03 | Introduction-date review | 2022-04-25 | pib.rocks / isento | pib public introduction | https://www.openpr.de/news/1228002/pib-der-humanoide-Roboter-aus-dem-3D-Drucker-zum-Selberbauen.html | Scope: Contemporaneous project-issued press release, distinct from fourth version November 2025.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Platform / mobility | https://shop.pib.rocks/pib-5.makerbox/box-maker-5
 - <https://pib.rocks/>
 - <https://www.openpr.de/news/1228002/pib-der-humanoide-Roboter-aus-dem-3D-Drucker-zum-Selberbauen.html>
+- <https://shop.pib.rocks/pib-5.makerbox/box-maker-5>
 
 ## Per-attribute verification
 

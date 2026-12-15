@@ -1,6 +1,6 @@
 {
  "note": "Cells of the Software tab enrichment block (columns H:W of the research workbook), as written, in workbook order. All public: classifications and profiles from the public catalogue and official public documentation.",
- "snapshot": "2026-12-14T09:52:27.005Z",
+ "snapshot": "2026-12-15T12:57:45.385Z",
  "headers": [
   "ENRICHMENT_ID",
   "CATALOGUE_LIST",
@@ -1754,8 +1754,8 @@
    "UnifoLM-WLA-1.0 (Unitree)",
    "https://unigen-x.github.io/unifolm-wla.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"One Model Driven, Whole-Body Coordination\", \"reason\": \"Whole-body coordination indicates a control-related purpose; the short description does not establish the resource type.\", \"canonical\": true, \"published_key_at_review\": \"software:87\", \"access_tags\": []}",
+   "model",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"One Model Driven, Whole-Body Coordination\", \"reason\": \"The project repository, reviewed 2026-12-15, documents a released robot model with checkpoints.\", \"canonical\": true, \"published_key_at_review\": \"software:87\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1764,7 +1764,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_4456fd3112c08c68",
@@ -1790,8 +1790,8 @@
    "Sonic (NVIDIA)",
    "https://nvlabs.github.io/SONIC/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Supersizing Motion Tracking for Natural Humanoid Whole-Body Control\", \"reason\": \"The title states motion tracking and whole-body control; the type of released artifact is not described.\", \"canonical\": true, \"published_key_at_review\": \"software:89\", \"access_tags\": []}",
+   "model",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Supersizing Motion Tracking for Natural Humanoid Whole-Body Control\", \"reason\": \"The project repository, reviewed 2026-12-15, documents a released robot model with checkpoints.\", \"canonical\": true, \"published_key_at_review\": \"software:89\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1800,7 +1800,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_5daf0d50175d95aa",
@@ -1844,8 +1844,8 @@
    "GEAR-SONIC (NVIDIA)",
    "https://nvlabs.github.io/GEAR-SONIC/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Supersizing Motion Tracking for Natural Humanoid Whole-Body Control\", \"reason\": \"The title states motion tracking and whole-body control; the type of released artifact is not described.\", \"canonical\": true, \"published_key_at_review\": \"software:92\", \"access_tags\": []}",
+   "model",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Supersizing Motion Tracking for Natural Humanoid Whole-Body Control\", \"reason\": \"The project repository, reviewed 2026-12-15, documents a released robot model with checkpoints.\", \"canonical\": true, \"published_key_at_review\": \"software:92\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1854,7 +1854,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_bb896a4eff2c5166",
@@ -1862,8 +1862,8 @@
    "CHIP (NVIDIA)",
    "https://nvlabs.github.io/CHIP/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation\", \"reason\": \"The title states learning humanoid compliance through perturbations, without identifying the artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:93\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Adaptive Compliance for Humanoid Control through Hindsight Perturbation\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:93\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1872,7 +1872,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_dc6dc14e80557b78",
@@ -1880,8 +1880,8 @@
    "ResMimic (Amazon)",
    "https://resmimic.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy\", \"reason\": \"The description concerns a residual method for motion-tracking policies, without enough detail to identify the artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:94\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"A two-stage residual framework that unleashes the power of pre-trained general motion tracking policy\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:94\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1890,7 +1890,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_c25127a8e4d93430",
@@ -1898,8 +1898,8 @@
    "VLK (Amazon)",
    "https://vision-language-kinematics.github.io/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes\", \"reason\": \"The title states learning humanoid loco-manipulation; it does not identify an available product or artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:95\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:95\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1908,7 +1908,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_3c3818763e76372b",
@@ -1934,8 +1934,8 @@
    "VisualMimic",
    "https://visualmimic.github.io/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visual Humanoid Loco-Manipulation via Motion Tracking and Generation\", \"reason\": \"The title states humanoid loco-manipulation via motion tracking and generation; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:97\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visual Humanoid Loco-Manipulation via Motion Tracking and Generation\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:97\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1944,7 +1944,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_91d7ba8aa9bda7f4",
@@ -1952,8 +1952,8 @@
    "HDMI",
    "https://hdmi-humanoid.github.io/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Interactive Humanoid Whole-Body Control from Human Videos\", \"reason\": \"The title states learning whole-body control from human videos, without identifying the artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:98\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Interactive Humanoid Whole-Body Control from Human Videos\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:98\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1962,7 +1962,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_618bc289ccb3ff49",
@@ -1970,8 +1970,8 @@
    "HITTER",
    "https://humanoid-table-tennis.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning\", \"reason\": \"The title concerns a humanoid table-tennis control system; it does not establish a released hardware or software artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:99\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"A HumanoId Table TEnnis Robot via Hierarchical Planning and Learning\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:99\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1980,7 +1980,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_40547cdee8527cfa",
@@ -1988,8 +1988,8 @@
    "DreamControl",
    "https://genrobo.github.io/DreamControl/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion\", \"reason\": \"The title states whole-body humanoid control through guided diffusion; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:100\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Human-Inspired Whole-Body Humanoid Control for Scene Interaction via Guided Diffusion\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:100\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -1998,16 +1998,16 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_a67803866edf479b",
    "software",
    "PhysHSI",
    "https://why618188.github.io/physhsi/",
-   "[]",
-   "unknown",
-   "{\"kind\": \"unclassified\", \"excerpt\": \"Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System\", \"reason\": \"The title describes humanoid-scene interaction but is too broad to establish a precise task workflow or artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:102\", \"access_tags\": []}",
+   "[\"robot-learning\", \"motion-control\"]",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:102\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2016,7 +2016,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_b84489a516ad3502",
@@ -2024,8 +2024,8 @@
    "SoftMimic",
    "https://gmargo11.github.io/softmimic/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Compliant Whole-body Control from Examples\", \"reason\": \"The title states learning compliant whole-body control; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:103\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Compliant Whole-body Control from Examples\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:103\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2034,7 +2034,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_62a35eaec15f2ad3",
@@ -2042,8 +2042,8 @@
    "Goalkeeper",
    "https://humanoid-goalkeeper.github.io/Goalkeeper/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning from Position Conditioned Task-Motion Constraints\", \"reason\": \"The title states learning from task-motion constraints; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:104\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning from Position Conditioned Task-Motion Constraints\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:104\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2052,7 +2052,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_cfb2c32b1e17ca08",
@@ -2078,8 +2078,8 @@
    "GentleHumanoid",
    "https://gentle-humanoid.axell.top/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Upper-body Compliance for Contact-rich Human and Object Interaction\", \"reason\": \"The title states learning upper-body compliance; the row is preserved separately from the other GentleHumanoid entry.\", \"canonical\": true, \"published_key_at_review\": \"software:106\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Upper-body Compliance for Contact-rich Human and Object Interaction\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:106\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2088,7 +2088,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_34b967dff86a8056",
@@ -2096,8 +2096,8 @@
    "Amo",
    "https://amo-humanoid.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control\", \"reason\": \"The title states motion optimization and whole-body control, without identifying the artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:107\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Adaptive Motion Optimization for Hyper-Dexterous Humanoid Whole-Body Control\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:107\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2106,7 +2106,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_dd47ae757841bf22",
@@ -2114,8 +2114,8 @@
    "Viral",
    "https://viral-humanoid.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation\", \"reason\": \"The title describes sim-to-real humanoid loco-manipulation; it does not identify a standalone simulator or artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:108\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:108\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2124,7 +2124,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_b3e2a7d4309721e5",
@@ -2132,8 +2132,8 @@
    "Gallant",
    "https://gallantloco.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains\", \"reason\": \"The title explicitly concerns humanoid locomotion and local navigation; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:109\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Voxel Grid-based Humanoid Locomotion and Local-navigation across 3D Constrained Terrains\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:109\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2142,7 +2142,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_efdbd15f0d43d938",
@@ -2150,8 +2150,8 @@
    "OmniRetarget",
    "https://omniretarget.github.io/",
    "[\"data-collection\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction\", \"reason\": \"The title explicitly identifies interaction-preserving data generation for humanoid tasks; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:110\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:110\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2160,7 +2160,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_cd711431c7a85cc1",
@@ -2168,8 +2168,8 @@
    "BeyondMimic",
    "https://beyondmimic.github.io/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"From Motion Tracking to Versatile Humanoid Control via Guided Diffusion\", \"reason\": \"The title concerns motion tracking and humanoid control; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:111\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"From Motion Tracking to Versatile Humanoid Control via Guided Diffusion\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:111\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2178,7 +2178,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_ef86ecbca6b8a309",
@@ -2204,8 +2204,8 @@
    "DoorMan",
    "https://doorman-humanoid.github.io/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer\", \"reason\": \"The title concerns humanoid pixel-to-action policy transfer; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:113\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:113\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2214,7 +2214,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_7fef558b15bd2da2",
@@ -2222,8 +2222,8 @@
    "Genmimic",
    "https://genmimic.github.io/",
    "[\"data-collection\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"From Generated Human Videos to Physically Plausible Robot Trajectories\", \"reason\": \"The title describes generating physically plausible robot trajectories from human video; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:114\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"From Generated Human Videos to Physically Plausible Robot Trajectories\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:114\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2232,7 +2232,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_f1f5fff3b03c3459",
@@ -2258,8 +2258,8 @@
    "Extreme control",
    "https://owenowl.github.io/extremcontrol/",
    "[\"data-collection\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Low-Latency Humanoid Teleoperation with Direct Extremity Control\", \"reason\": \"The title explicitly concerns humanoid teleoperation, grouped with data/teleoperation workflows; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:116\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Low-Latency Humanoid Teleoperation with Direct Extremity Control\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:116\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2268,7 +2268,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_d3723e020fca52a2",
@@ -2276,8 +2276,8 @@
    "Humi",
    "https://humanoid-manipulation-interface.github.io/#/",
    "[\"data-collection\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations\", \"reason\": \"The description identifies a humanoid manipulation interface based on robot-free demonstrations; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:117\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:117\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2286,7 +2286,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_410b62d24579a294",
@@ -2312,8 +2312,8 @@
    "Ladderman",
    "https://ladderman-robot.github.io/",
    "[\"robot-learning\", \"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Humanoid Perceptive Ladder Climbing\", \"reason\": \"The title states learning humanoid ladder climbing; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:120\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Learning Humanoid Perceptive Ladder Climbing\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:120\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2322,7 +2322,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_7b39d0952bfe66ca",
@@ -2330,8 +2330,8 @@
    "Halo (Apple)",
    "https://apple-aiml-research.github.io/ml-halo/#top",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Perceptive Humanoid Motion from Simulation\", \"reason\": \"The title describes humanoid motion from simulation, without establishing a simulator or an artifact type.\", \"canonical\": true, \"published_key_at_review\": \"software:121\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Perceptive Humanoid Motion from Simulation\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:121\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2340,7 +2340,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_7b80b0b8d1f78f7f",
@@ -2348,8 +2348,8 @@
    "Reflex",
    "https://toberj.github.io/reflex/",
    "[\"motion-control\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visually Grounded Reactive Humanoid Control\", \"reason\": \"The title explicitly describes reactive humanoid control; the artifact type remains unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:122\", \"access_tags\": []}",
+   "research-project",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Visually Grounded Reactive Humanoid Control\", \"reason\": \"The project paper, page or repository, reviewed 2026-12-15, presents this as a research project.\", \"canonical\": true, \"published_key_at_review\": \"software:122\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2358,7 +2358,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_a1e254d87f40392d",
@@ -2402,8 +2402,8 @@
    "Articraft",
    "https://articraft3d.github.io/",
    "[\"simulation\", \"development\"]",
-   "unknown",
-   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.\", \"reason\": \"The described agentic system generates simulation-ready articulated assets; it is a generator rather than one simulation asset, and its artifact type is unspecified.\", \"canonical\": true, \"published_key_at_review\": \"software:134\", \"access_tags\": []}",
+   "framework",
+   "{\"kind\": \"catalogue-description\", \"excerpt\": \"Articraft: agentic system where a coding agent generates simulation-ready articulated 3D assets from text descriptions.\", \"reason\": \"The project repository, reviewed 2026-12-15, documents a runnable tool that generates articulated simulation assets.\", \"canonical\": true, \"published_key_at_review\": \"software:134\", \"access_tags\": []}",
    "",
    "",
    "",
@@ -2412,7 +2412,7 @@
    "",
    "",
    "",
-   "2026-11-30"
+   "2026-12-15"
   ],
   [
    "swe_c1db41d03f821f92",
@@ -2695,12 +2695,12 @@
    "isaac-lab",
    "NVIDIA Isaac Lab",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.",
-   "{\"purpose\": [{\"text\": \"Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Trains and refines robot policies with reinforcement and imitation learning across configurable simulation backends.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The Isaac Lab framework is released under BSD-3 and the isaaclab_mimic extension under Apache-2.0. Isaac Sim and some dependencies and assets have separate, partly proprietary terms.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A simulator, solver, task and hardware configuration must be specified. Simulation success does not establish physical transfer.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Lab official resource\", \"url\": \"https://developer.nvidia.com/isaac/lab\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Lab official resource\", \"url\": \"https://developer.nvidia.com/isaac/lab\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"isaac-sim/IsaacLab GitHub repository\", \"url\": \"https://github.com/isaac-sim/IsaacLab\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_8760e95c42ccf1a2",
@@ -2749,12 +2749,12 @@
    "isaac-capture",
    "NVIDIA Isaac Capture / Isaac Teleop",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.",
-   "{\"purpose\": [{\"text\": \"Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Preparing demonstrations and training data for a specified robot.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The official page links the shared Isaac Capture repository and device, retargeting and data-recording guides. Isaac Teleop is a workflow in this project.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Combines robot teleoperation and egocentric human-data collection, device plug-ins, retargeting and recording.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Preparing demonstrations and training data for a specified robot.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The official page links the shared Isaac Capture repository and device, retargeting and data-recording guides. Isaac Teleop is a workflow in this project.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Isaac Capture is licensed under Apache-2.0 by default and its EgoPost component under OpenMDW-1.1. Third-party materials may carry their own licences.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Human motion must be retargeted to each robot. Data collection and teleoperation must not be described as autonomous operation.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Capture / Isaac Teleop official resource\", \"url\": \"https://developer.nvidia.com/isaac/capture\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Capture / Isaac Teleop official resource\", \"url\": \"https://developer.nvidia.com/isaac/capture\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/IsaacCapture GitHub repository\", \"url\": \"https://github.com/NVIDIA/IsaacCapture\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_1ae0fb783581c717",
@@ -2767,12 +2767,12 @@
    "isaac-lab-arena",
    "NVIDIA Isaac Lab-Arena",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.",
-   "{\"purpose\": [{\"text\": \"Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Designing repeatable tests with explicit scenarios and acceptance criteria.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"An evaluation framework is not a universal safety certificate or a physical deployment benchmark.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides repeatable policy evaluation in simulated tasks built on Isaac Lab.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Designing repeatable tests with explicit scenarios and acceptance criteria.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Isaac Lab-Arena is released under Apache-2.0. It requires Isaac Sim, which includes components under proprietary terms.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"An evaluation framework is not a universal safety certificate or a physical deployment benchmark.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Lab-Arena official resource\", \"url\": \"https://developer.nvidia.com/isaac/lab-arena\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac Lab-Arena official resource\", \"url\": \"https://developer.nvidia.com/isaac/lab-arena\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"isaac-sim/IsaacLab-Arena GitHub repository\", \"url\": \"https://github.com/isaac-sim/IsaacLab-Arena\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_13c29633446b624d",
@@ -2785,12 +2785,12 @@
    "omniverse",
    "NVIDIA Omniverse",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.",
-   "{\"purpose\": [{\"text\": \"Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides OpenUSD-based libraries and workflows for industrial digital twins, rendering and simulation applications.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"NVIDIA states that since May 2026 Omniverse is free for development and production use without an NVIDIA AI Enterprise subscription. Individual libraries, assets and dependencies keep their own terms.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Omniverse is a platform; the physics solver, renderer, assets and application each have their own scope and terms.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Omniverse official resource\", \"url\": \"https://www.nvidia.com/en-us/omniverse/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Omniverse official resource\", \"url\": \"https://www.nvidia.com/en-us/omniverse/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA Omniverse for Physical AI\", \"url\": \"https://www.nvidia.com/en-us/omniverse/\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_941252c0afb7566b",
@@ -2839,12 +2839,12 @@
    "curobo",
    "NVIDIA cuRobo",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides CUDA-accelerated robot motion generation and trajectory optimization.",
-   "{\"purpose\": [{\"text\": \"Provides CUDA-accelerated robot motion generation and trajectory optimization.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Engineering task-specific motion and manipulation pipelines.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides CUDA-accelerated robot motion generation and trajectory optimization.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Engineering task-specific motion and manipulation pipelines.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"cuRobo is released under Apache-2.0 according to its repository; bundled assets have a separate licence file.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A collision-free computed trajectory depends on the robot and collision models; it does not prove execution safety under unknown contacts.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA cuRobo official resource\", \"url\": \"https://github.com/NVlabs/curobo\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA cuRobo official resource\", \"url\": \"https://github.com/NVlabs/curobo\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVlabs/curobo GitHub repository\", \"url\": \"https://github.com/NVlabs/curobo\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_b0b17e8545cdbcee",
@@ -2857,12 +2857,12 @@
    "warp",
    "NVIDIA Warp",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.",
-   "{\"purpose\": [{\"text\": \"Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides a Python framework for GPU-accelerated simulation kernels used by robotics and physics tools.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Warp is provided under the Apache License 2.0.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Warp is a compute framework, not by itself a complete physics simulator, robot environment or controller.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Warp official resource\", \"url\": \"https://github.com/NVIDIA/warp\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Warp official resource\", \"url\": \"https://github.com/NVIDIA/warp\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/warp GitHub repository\", \"url\": \"https://github.com/NVIDIA/warp\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_351c4d1abaa7dda8",
@@ -2875,12 +2875,12 @@
    "halos-robotics",
    "NVIDIA Halos for Robotics",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Combines safety-oriented compute, software, development tools and inspection pathways for robotics.",
-   "{\"purpose\": [{\"text\": \"Combines safety-oriented compute, software, development tools and inspection pathways for robotics.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Designing repeatable tests with explicit scenarios and acceptance criteria.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Combines safety-oriented compute, software, development tools and inspection pathways for robotics.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Designing repeatable tests with explicit scenarios and acceptance criteria.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The Halos outside-in safety blueprint repository is under Apache-2.0. No licence is established here for the rest of the Halos system.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A safety-capable component, inspection body or design partnership does not certify a complete robot or deployment site.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Halos for Robotics official resource\", \"url\": \"https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Halos for Robotics official resource\", \"url\": \"https://www.nvidia.com/en-us/ai-trust-center/halos/robotics/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/halos-outside-in-safety GitHub repository\", \"url\": \"https://github.com/NVIDIA/halos-outside-in-safety\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_20758563c309dae7",
@@ -2893,12 +2893,12 @@
    "isaac-healthcare",
    "NVIDIA Isaac for Healthcare",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides domain-oriented simulation and learning workflows for healthcare robotics.",
-   "{\"purpose\": [{\"text\": \"Provides domain-oriented simulation and learning workflows for healthcare robotics.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides domain-oriented simulation and learning workflows for healthcare robotics.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The Isaac for Healthcare workflows repository is under Apache-2.0. Model, asset and dependency terms need separate review.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Research tooling or early access does not establish clinical efficacy, approval or safety of a medical device.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac for Healthcare official resource\", \"url\": \"https://developer.nvidia.com/isaac/healthcare\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac for Healthcare official resource\", \"url\": \"https://developer.nvidia.com/isaac/healthcare\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"isaac-for-healthcare/i4h-workflows GitHub repository\", \"url\": \"https://github.com/isaac-for-healthcare/i4h-workflows\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_18bec8fdca85b2be",
@@ -2929,12 +2929,12 @@
    "deepstream",
    "NVIDIA DeepStream SDK",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides accelerated streaming video analytics for vision AI applications.",
-   "{\"purpose\": [{\"text\": \"Provides accelerated streaming video analytics for vision AI applications.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Integrating the documented software into a robotics application.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides accelerated streaming video analytics for vision AI applications.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Integrating the documented software into a robotics application.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The DeepStream repository licenses source code under Apache-2.0 and documentation under CC-BY-4.0. Third-party sources and release assets have their own licences.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"A streaming analytics pipeline is not a robot control policy. Check hardware, codec and deployment requirements for the selected release.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA DeepStream SDK official resource\", \"url\": \"https://developer.nvidia.com/deepstream-sdk\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA DeepStream SDK official resource\", \"url\": \"https://developer.nvidia.com/deepstream-sdk\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/DeepStream GitHub repository\", \"url\": \"https://github.com/NVIDIA/DeepStream\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_28aaf73029a01ee2",
@@ -2947,12 +2947,12 @@
    "tensorrt",
    "NVIDIA TensorRT",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Optimizes and runs supported neural-network inference on NVIDIA GPUs.",
-   "{\"purpose\": [{\"text\": \"Optimizes and runs supported neural-network inference on NVIDIA GPUs.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Integrating the documented software into a robotics application.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Optimizes and runs supported neural-network inference on NVIDIA GPUs.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Integrating the documented software into a robotics application.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The repository with the open-source components of TensorRT is under Apache-2.0. The terms of the rest of the SDK need separate review.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Precision, operator support and engine build settings affect performance and portability; acceleration does not validate robot behaviour.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA TensorRT official resource\", \"url\": \"https://developer.nvidia.com/tensorrt\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA TensorRT official resource\", \"url\": \"https://developer.nvidia.com/tensorrt\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/TensorRT GitHub repository\", \"url\": \"https://github.com/NVIDIA/TensorRT\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_cf202bae409e853e",
@@ -2983,12 +2983,12 @@
    "cosmos-3",
    "NVIDIA Cosmos 3",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.",
-   "{\"purpose\": [{\"text\": \"Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides world models for future-observation prediction, data generation and action reasoning in physical AI workflows.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Source code and models are released under OpenMDW-1.1. Third-party software downloaded by the project has its own licences.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"Separate Nano, Super and task-adapted checkpoints. Plausible video is not a validated contact model or proof of robot task success.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Cosmos 3 official resource\", \"url\": \"https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Cosmos 3 official resource\", \"url\": \"https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/cosmos GitHub repository\", \"url\": \"https://github.com/NVIDIA/cosmos\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_61776dbf5408b2bf",
@@ -3001,12 +3001,12 @@
    "omniverse-libraries",
    "NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.",
-   "{\"purpose\": [{\"text\": \"Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Provides modular rendering, physics and asset-storage integration libraries for applications using OpenUSD workflows.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Building repeatable virtual experiments and digital twins.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"OVRTX is governed by the NVIDIA Software License Agreement and the Product Specific Terms for NVIDIA AI Products, except for its skills directory. OVPhysX and OVStorage terms need separate review.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The libraries have separate dependencies and distribution terms; this family record is not an assembled simulator or a single release.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage official resource\", \"url\": \"https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Omniverse libraries: OVRTX, OVPhysX and OVStorage official resource\", \"url\": \"https://developer.nvidia.com/blog/integrate-physical-ai-capabilities-into-existing-apps-with-nvidia-omniverse-libraries/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA-Omniverse/ovrtx GitHub repository\", \"url\": \"https://github.com/NVIDIA-Omniverse/ovrtx\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_da8d055d58c46374",
@@ -3019,12 +3019,12 @@
    "enpire",
    "NVIDIA ENPIRE",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.",
-   "{\"purpose\": [{\"text\": \"Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Lets coding agents improve robot policies through repeated physical trials, outcome checks and code refinement.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Developing and evaluating robot-learning workflows.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The ENPIRE code is licensed under Apache-2.0. Dependencies and hardware are separate.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The experimental reset, reward, verification and safety rules remain part of the engineered setup; this is not unsupervised general-purpose deployment.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA ENPIRE official resource\", \"url\": \"https://research.nvidia.com/labs/gear/enpire/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA ENPIRE official resource\", \"url\": \"https://research.nvidia.com/labs/gear/enpire/\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVlabs/ENPIRE GitHub repository\", \"url\": \"https://github.com/NVlabs/ENPIRE\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_480c5bb8aca65495",
@@ -3055,12 +3055,12 @@
    "groot-dreams",
    "NVIDIA Isaac GR00T-Dreams",
    "NVIDIA",
-   "Official resource scope reviewed 2026-12-07; exact installed releases and dependencies must be identified.",
+   "Official resource scope reviewed 2026-12-07 and licence terms 2026-12-15; exact installed releases and dependencies must be identified.",
    "Uses world-model-based generation to expand motion-training data for humanoid development.",
-   "{\"purpose\": [{\"text\": \"Uses world-model-based generation to expand motion-training data for humanoid development.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Preparing demonstrations and training data for a specified robot.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
+   "{\"purpose\": [{\"text\": \"Uses world-model-based generation to expand motion-training data for humanoid development.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"best_for\": [{\"text\": \"Preparing demonstrations and training data for a specified robot.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"requirements\": [{\"text\": \"Use the documented release, supported hardware and dependencies; integrate and validate against the intended robot and task.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}], \"availability\": [{\"text\": \"The linked official resource describes the project and its access route; verify release-specific downloads and eligibility before planning a pilot.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"license\": [{\"text\": \"The GR00T-Dreams repository is under Apache-2.0. Model, dataset and dependency terms need separate review.\", \"kind\": \"documented\", \"source_ids\": [\"licence\"]}, {\"text\": \"Review the exact code, model, asset and dependency terms. No common open licence is inferred for the complete pipeline.\", \"kind\": \"not-verified\", \"source_ids\": [\"official\"]}], \"evidence\": [{\"text\": \"Provider documentation establishes the stated scope; no independent performance or deployment audit is included.\", \"kind\": \"documented\", \"source_ids\": [\"official\"]}], \"limitations\": [{\"text\": \"The blueprint is distinct from a deployed controller and from GR00T-Mimic; model, dataset and dependency terms remain separate.\", \"kind\": \"editorial-inference\", \"source_ids\": [\"official\"]}]}",
    "[]",
-   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac GR00T-Dreams official resource\", \"url\": \"https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}]",
-   "2026-12-07"
+   "[{\"id\": \"official\", \"title\": \"NVIDIA Isaac GR00T-Dreams official resource\", \"url\": \"https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Powers-Humanoid-Robot-Industry-With-Cloud-to-Robot-Computing-Platforms-for-Physical-AI/default.aspx\", \"accessed\": \"2026-12-07\", \"locator\": \"Overview, workflow and access links\"}, {\"id\": \"licence\", \"title\": \"NVIDIA/GR00T-Dreams GitHub repository\", \"url\": \"https://github.com/NVIDIA/GR00T-Dreams\", \"accessed\": \"2026-12-15\", \"locator\": \"Licence statement\"}]",
+   "2026-12-15"
   ],
   [
    "swe_8f2c94f512bc4afa",

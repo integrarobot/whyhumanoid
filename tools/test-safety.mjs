@@ -108,11 +108,25 @@ test('the reader needs the exact headers and titles; absent tabs refuse to expor
   assert.throws(() => safetyFromExport(absent, { exportedAt: '2026-12-01T00:00:00.000Z', pages: PAGES }), /tab is absent/);
 });
 
+const AGILITY_EVIDENCE = ['safe_agility_field_nrtl', 'safe_digit5_certification', 'safe_digit5_detection', 'safe_digit5_island', 'safe_digit5_network', 'safe_digit5_proximity', 'safe_digit_cat1', 'safe_digit_estops', 'safe_digit_fsoe', 'safe_digit_plc'];
+const NEW_EVIDENCE = [
+  ['safe_agibot_a2_ultra_marks', 'safety_agibot', 'manufacturer_claim', 'AGIBOT', ''],
+  ['safe_agibot_a3_ultra_tuv', 'safety_agibot', 'manufacturer_reported_assessment', 'AGIBOT', 'TÜV Rheinland'],
+  ['safe_aimoga_mornine_ce', 'safety_aimoga', 'manufacturer_reported_assessment', 'AiMOGA Robotics', 'TÜV Rheinland'],
+  ['safe_oversonic_robee_ce', 'safety_oversonic', 'manufacturer_claim', 'Oversonic Robotics', ''],
+  ['safe_unitree_g1_ipa', 'safety_unitree', 'third_party_test_report', 'Unitree Robotics', 'Fraunhofer IPA'],
+];
+const NEW_PROFILES = [['agibot', '/companies/agibot/'], ['aimoga', '/companies/aimoga/'], ['oversonic', '/companies/oversonic/'], ['unitree', '/companies/unitree/']];
 test('the published snapshot is valid, matches its records and holds only the reviewed public pack', () => {
   assert.deepEqual(checkSafetySnapshot(snap), []);
   assert.deepEqual(snap.standards.map((s) => s.standard_id), ['std_iso_10218_1_2025', 'std_iso_10218_2_2025', 'std_iso_25785_1_cd', 'std_iso_12100_2010', 'std_iso_13849_1_2023']);
-  assert.equal(snap.evidence.length, 10);
-  assert.deepEqual(snap.profiles.map((p) => [p.slug, p.company_path]), [['agility', AGILITY]]);
+  // The ten Agility records, and the five of four more makers reviewed on 15 Dec 2026.
+  assert.deepEqual(snap.evidence.filter((e) => e.profile_id === 'safety_agility').map((e) => e.evidence_id).sort(), AGILITY_EVIDENCE);
+  assert.deepEqual(snap.evidence.filter((e) => e.profile_id !== 'safety_agility').map((e) => [e.evidence_id, e.profile_id, e.evidence_type, e.maker, e.assessor ?? '']).sort(), NEW_EVIDENCE);
+  // A maker's claim or report names no certificate the source does not give.
+  for (const e of snap.evidence.filter((x) => x.profile_id !== 'safety_agility')) assert.ok(e.conditions && !e.certificate_id, e.evidence_id);
+  assert.equal(snap.evidence.length, AGILITY_EVIDENCE.length + NEW_EVIDENCE.length);
+  assert.deepEqual(snap.profiles.map((p) => [p.slug, p.company_path]), [['agility', AGILITY], ...NEW_PROFILES]);
   const nrtl = snap.evidence.find((e) => e.evidence_id === 'safe_agility_field_nrtl');
   assert.deepEqual(nrtl.standard_ids, [], 'no edition attached to the field evaluation');
   assert.equal(nrtl.related_robot_path, '', 'the field evaluation is not attached to a robot page');
@@ -197,7 +211,24 @@ test('hub: thirteen guide points, the site risk assessment, five sourced standar
   const sitemap = file('sitemap.xml');
   assert.match(sitemap, /<loc>https:\/\/whyhumanoid\.com\/deployments\/safety\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/whyhumanoid\.com\/deployments\/safety\/agility\/<\/loc>/);
-  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).safety, ['/deployments/safety/', '/deployments/safety/agility/']);
+  const added = NEW_PROFILES.map(([slug]) => `/deployments/safety/${slug}/`);
+  for (const path of added) {
+    assert.ok(d.querySelector(`.safe-card[href="${path}"]`), path);
+    assert.ok(sitemap.includes(`<loc>https://whyhumanoid.com${path}</loc>`), path);
+  }
+  assert.deepEqual(JSON.parse(file('tools/permalinks.json')).safety, ['/deployments/safety/', '/deployments/safety/agility/', ...added]);
+});
+
+test('the four maker profiles of 15 Dec 2026 show their own records with limits, and no label suggests approval', () => {
+  for (const [slug, company] of NEW_PROFILES) {
+    const d = doc(`deployments/safety/${slug}/index.html`);
+    const own = NEW_EVIDENCE.filter(([, profile]) => profile === `safety_${slug}`).map(([id]) => id);
+    assert.deepEqual([...d.querySelectorAll('.safe-ev')].map((x) => x.id).sort(), [...own].sort(), slug);
+    for (const id of own) assert.ok(d.getElementById(id).textContent.includes(snap.evidence.find((e) => e.evidence_id === id).conditions), `${id}: its conditions stay next to the claim`);
+    for (const el of d.querySelectorAll('h1, h2, h3, h4, .safe-badge')) assert.doesNotMatch(el.textContent, /verified|certified|approved|compliant/i, `${slug}: ${el.textContent}`);
+    for (const a of d.querySelectorAll('.safe-src a')) assert.match(a.href, /^https:\/\//);
+    assert.ok(doc(`${company.slice(1)}index.html`).getElementById('safety').querySelector(`a[href="/deployments/safety/${slug}/"]`), `${company} links its profile`);
+  }
 });
 
 test('stopping case: beside Stopping and recovery, six evidence questions, a versioned primary source and its limits', () => {
@@ -225,9 +256,9 @@ test('stopping case: beside Stopping and recovery, six evidence questions, a ver
   assert.match(qs.textContent, /not instructions to conduct hazardous tests/);
   const ids = [...d.querySelectorAll('[id]')].map((x) => x.id);
   assert.equal(new Set(ids).size, ids.length, 'unique ids');
-  // The case is guide copy: the five standards and the Agility evidence are untouched.
+  // The case is guide copy: the five standards and the evidence records are untouched.
   assert.equal(d.querySelectorAll('.safe-std').length, 5);
-  assert.equal(JSON.parse(file('data/safety/atlas.json')).evidence.length, 10);
+  assert.equal(JSON.parse(file('data/safety/atlas.json')).evidence.length, AGILITY_EVIDENCE.length + NEW_EVIDENCE.length);
 });
 
 test('the profile renderer keeps a named model free of other scopes for any maker', () => {

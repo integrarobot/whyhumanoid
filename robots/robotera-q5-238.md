@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotera-q5-238/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,20 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: 165
+- **Weight (kg)**: 70
+- **Payload or carry (kg)**: 10 with one hand
+- **Runtime (hours)**: More than 4 per charge
 - **Unveiled**: 2025 (Q5 public launch, announced in ROBOTERA maker release of 30 June 2025)
-- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources. Base 582 x 519 x 225 mm
+- **Degrees of freedom and grippers**: 44 total; 7-axis arms; 11-DoF hands
+- **Sensors and compute**: LiDAR and stereo vision; on-board compute not published by the maker, according to the distributor
+- **Software**: ERA-42 model; secondary development supported
+- **Autonomy and supervision**: Autonomous navigation; full-body teleoperation with data gloves and VR (distributor page); required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 60,182.88 at Robots Europa (distributor, checked 2026-12-15), subject to availability. Tax basis not stated; country eligibility, stock and lead time require confirmation
 
 ## Company
 
@@ -33,6 +40,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: Q5; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/Q5.html
 - 2026-12-03 | Pending-introduction follow-up | 2025 | ROBOTERA via Newsfile | Q5 public launch, announced in ROBOTERA maker release of 30 June 2025 | https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5 | Scope: Exact Q5 model; release says recently launched, so preserve year precision rather than treating publication day as exact first unveiling.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), DoF / grippers, Sensors / compute, Software, Platform / mobility, Autonomy / supervision, Height (cm), Weight (kg) | https://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm
 - <https://www.robotera.com/en/robotics/Q5.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-Q5-Service-Robot.htm>
 - <https://www.tmxnewsfile.com/release/257238/ROBOTERA-Unveils-Its-UltraHumanoid-Service-Robot-TinyWaisted-Pro-Q5>

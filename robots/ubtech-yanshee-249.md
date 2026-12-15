@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-yanshee-249/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,13 +10,17 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Height (cm)**: ~38 (nearly 15 in; rounded conversion)
 - **Unveiled**: 2018 (Yanshee product introduction)
-- **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Platform and mobility**: Small bipedal educational humanoid, nearly 15 inches tall (maker)
+- **Degrees of freedom and grippers**: 17 servos (maker)
+- **Sensors and compute**: Raspberry Pi; gyroscope, infrared, temperature, capacitive, humidity and pressure sensors (maker)
+- **Software**: Python, C/C++, Java, Perl and Blockly; Yanshee app; maker calls it an open-source platform
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Funduino, RoboSavvy. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: RoboSavvy (distributor) lists GBP 1,894.80, shown beside GBP 1,579.00 (2026-12-15); confirm tax basis, stock and delivery. Also listed by Funduino
 
 ## Company
 
@@ -24,16 +28,20 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
+- [Website](<https://www.ubtrobot.com/en/ai-education/products/yanshee>)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Yanshee; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Yanshee; confirmed on the UBTECH product page, checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2018 | UBTECH prospectus / HKEX | Yanshee product introduction | https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/11018852/sehk23082502236.pdf#page=45 | Scope: Issuer prospectus explicitly says Yanshee humanoid educational robot launched in 2018.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Software, Height (cm), Platform / mobility, Model checked, Web | https://robosavvy.co.uk/ubtech-yanshee-small-humanoid-robot.html ; https://www.ubtrobot.com/en/ai-education/products/yanshee
 - <https://funduino.com/products/ubtech-yanshee>
 - <https://funduino.com/products/ubtech-yanshee-sensorenpaket>
 - <https://robosavvy.co.uk/ubtech-yanshee-small-humanoid-robot.html>
 - <https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1229/11018852/sehk23082502236.pdf#page=45>
+- <https://www.ubtrobot.com/en/ai-education/products/yanshee>
 
 ## Per-attribute verification
 

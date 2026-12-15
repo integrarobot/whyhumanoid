@@ -2,15 +2,19 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/leju-kuavo-49/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Kuavo is a family: height, weight, speed and battery here match the KUAVO 4 Pro MaxA manual. Confirm the exact variant, payload and runtime in the offer
 
 ## Specifications
 
 - **Height (cm)**: 166
 - **Weight (kg)**: 55
 - **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
-- **Walking speed (km/h)**: Not disclosed
+- **Runtime (hours)**: 1 walking (KUAVO 4 Pro MaxA, maker manual)
+- **Walking speed (km/h)**: 1.4 (KUAVO 4 Pro MaxA, maker manual)
 - **Running speed (km/h)**: 5
 - **Unveiled**: 2023-12 (Kuavo family public launch)
 - **Platform and mobility**: Bipedal; KUAVO 4 Pro: bipedal humanoid; walking 0.4 m/s, running 5 km/h (manual)
@@ -23,6 +27,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: On sale; no unit price published. IPO prospectus, as reported: 577 Kuavo units sold in 2025 (32 in 2024), with the unit price down 25.56%
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -59,11 +64,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Corrected: Height (cm) 168 → 166 | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
 - 2026-11-19 | Corrected: Run (km/h) 7 → 5 | https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
 - 2026-12-03 | Introduction-date review | 2023-12 | Leju Robotics prospectus | Kuavo family public launch | https://pdf.dfcfw.com/pdf/H2\_AN202605191822449150\_1.pdf#page=118 | Scope: Issuer prospectus printed page 118 explicitly dates Kuavo3 launch December 2023; latest Kuavo5 October 2025 is separate. Corrects inherited 2025 family date.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Walk (km/h), Buyer checks | https://www.tmtpost.com/7996915.html ; https://kuavo.lejurobot.com/beta\_manual/en/basic\_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO\_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/
 - <https://www.lejurobot.com/en>
 - <https://www.yicai.com/news/102873861.html>
 - <https://www.cs.com.cn/ssgs/01/2026/05/20/detail_2026052010013120.html>
 - <https://kuavo.lejurobot.com/beta_manual/en/basic_usage/kuavo-ros-control/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/>
 - <https://pdf.dfcfw.com/pdf/H2_AN202605191822449150_1.pdf#page=118>
+- <https://www.tmtpost.com/7996915.html>
 
 ## Per-attribute verification
 

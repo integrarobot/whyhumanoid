@@ -1,6 +1,6 @@
 # What does a humanoid robot price include?
 
-[Canonical page](<https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include/>) · Answer snapshot `answers-a9d7585de428` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/what-does-a-humanoid-robot-price-include/>) · Answer snapshot `answers-3727b480b39e` · Editorial review 2026-12-07 by Claude
 
 A published humanoid robot price usually covers one hardware configuration and little else that is certain. In the 7 attributed examples below, tax and shipping are sometimes included, sometimes excluded and sometimes charged separately; developer software can be a different configuration or an optional extra; and none of them states import charges. Installation, integration and operation are rarely priced. A list price is not the installed or operating cost.
 
@@ -93,7 +93,7 @@ A published humanoid robot price usually covers one hardware configuration and l
 ### Advertised ownership price in a commercial offer
 
 - Robot: [NEO by 1X](<https://whyhumanoid.com/humanoids/1x-neo-home-robot-1/>)
-- Price as recorded: USD 20000 (offer last checked 2026-12-02)
+- Price as recorded: USD 20000 (offer last checked 2026-12-15)
 - Equipment and configuration: Stated by the source
 - Software and developer access: Not stated by the source
 - Tax (VAT): Not stated by the source
@@ -106,15 +106,15 @@ A published humanoid robot price usually covers one hardware configuration and l
 
 ## How this answer is derived
 
-- Catalogue denominator: 260 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 20 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.
+- Catalogue denominator: 260 robot records in the Humanoids catalogue (records the catalogue itself flags as an unnamed or uncertain model excluded); 92 of them contain a currency amount in Price / availability. That is a count of records with a stated amount, not a market price.
 - Listing denominator: 364 reviewed commercial links for catalogue humanoids, 271 with an observed price and its currency. Prices are as observed on the review date, in their original currency; nothing is converted, averaged or ranked.
 - Examples: selected to show different inclusions, not a sample of the market; every inclusion shown is quoted from the record it cites.
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-14 (catalogue export (snapshot) date)
+- Humanoids catalogue: 2026-12-15 (catalogue export (snapshot) date)
 - Robot commercial links: 2026-12-03 (snapshot export date)
-- Commercial offers: 2026-12-03 (snapshot export date)
+- Commercial offers: 2026-12-15 (snapshot export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)

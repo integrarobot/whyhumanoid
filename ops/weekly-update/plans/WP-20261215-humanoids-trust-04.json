@@ -1,0 +1,146 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-humanoids-trust-04",
+  "created_at": "2026-12-15T12:50:52Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T12:43:02.062Z"
+  },
+  "editions": [
+    {
+      "edition_id": "source:undated:humanoids-45-nadia",
+      "url": "https://robots.ihmc.us/humanoid-design",
+      "title": "Humanoid Robot Design",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:undated:humanoids-174-xialan-r03",
+      "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722180347000818_20260722180347A072.pdf",
+      "title": "Digit Robotics brochure, WRC 2026 (PDF)",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "humanoids-45-nadia",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:humanoids-45-nadia",
+      "title": "Humanoid Robot Design",
+      "link": "https://robots.ihmc.us/humanoid-design",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "humanoids-174-xialan-r03",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:humanoids-174-xialan-r03",
+      "title": "Digit Robotics brochure, WRC 2026 (PDF)",
+      "link": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722180347000818_20260722180347A072.pdf",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "humanoids-45-nadia",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 45,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Nadia"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "Lab",
+            "value": "IHMC Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Legacy platform: for current IHMC hardware ask about Alex. Do not transfer Alex figures to Nadia; both are listed with 29 joints.",
+          "proposed": "Legacy platform: for current IHMC hardware ask about Alex. Alex figures belong to a different robot; both are listed with 29 joints."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://robots.ihmc.us/humanoid-design",
+          "publisher": "IHMC Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "humanoids-174-xialan-r03",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Humanoids",
+      "row": 174,
+      "record": {
+        "key": {
+          "column": "B",
+          "header": "Robot",
+          "value": "Xialan R03"
+        },
+        "unique": [
+          {
+            "column": "A",
+            "header": "Lab",
+            "value": "Digit Robotics"
+          }
+        ]
+      },
+      "cells": [
+        {
+          "column": "AE",
+          "header": "Buyer checks",
+          "expected_previous": "Product pages are image-only; specifications not verified. Not related to Agility Digit. The 2026 maker brochure gives specifications for Xialan S02, not R03: do not transfer them",
+          "proposed": "Product pages are image-only; specifications not verified. Not related to Agility Digit. The 2026 maker brochure gives specifications for Xialan S02, a different model from R03."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722180347000818_20260722180347A072.pdf",
+          "publisher": "Digit Robotics (maker) via World Robot Conference",
+          "published": "2026-07",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}

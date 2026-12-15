@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/axibo-undisclosed-model-11/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -13,13 +13,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Company describes a general-purpose modular humanoid platform in development; no model, mobility type or specification published
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: No robot on sale found on the maker site (checked 2026-12-15). In April 2025 the first model was planned to debut in 2026 (target); no confirmation of the debut found
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -41,8 +42,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Checks recorded**: Funding checked (scope in notes); Inherited specifications not revalidated
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://www.axibo.ai/
+- 2026-12-15 | Updated: Price / availability, Platform / mobility | https://betakit.com/cinema-tech-startup-axibo-raises-12-million-to-kickstart-humanoid-robot-division/ ; https://www.axibo.ai/
 - <https://www.axibo.com/>
 - <https://www.axibo.ai/>
+- <https://betakit.com/cinema-tech-startup-axibo-raises-12-million-to-kickstart-humanoid-robot-division/>
 
 ## Per-attribute verification
 

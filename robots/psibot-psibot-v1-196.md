@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/psibot-psibot-v1-196/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,8 +19,8 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Dual-arm humanoid upper body (waist + neck) on mobile base
 - **Degrees of freedom and grippers**: Waist 2, neck 2; arm reach 683 mm
-- **Sensors and compute**: RGBD ×4, fisheye camera ×3
-- **Battery and charging**: Not verified
+- **Sensors and compute**: RGBD ×4, fisheye camera ×3; Thor computing platform (maker)
+- **Battery and charging**: Cable charging or automatic return to charger; over 8 h battery life (maker)
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
@@ -55,6 +55,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://www.psibot.ai/
 - 2026-11-19 | Added: Stock, Investors, Rounds | https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%9020%E4%BA%BF%E8%9E%8D%E8%B5%84%EF%BC%8C%E8%8E%B7%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%B5%84%E6%9C%AC%E9%87%8D%E7%A3%85%E6%8A%95/ ; https://cn.technode.com/post/2026-08-28/psibot-lingchu-intelligence-funding/ ; http://stock.10jqka.com.cn/20261112/c681764726.shtml
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.psibot.ai/en/products/product\_psibot-v1/
+- 2026-12-15 | Updated: Battery / charging, Sensors / compute | https://www.psibot.ai/en/products/product\_psibot-v1/
 - <https://www.psibot.ai/en/products/product_psibot-v1/>
 - <https://www.psibot.ai/>
 - <https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%9020%E4%BA%BF%E8%9E%8D%E8%B5%84%EF%BC%8C%E8%8E%B7%E5%9B%BD%E5%AE%B6%E9%98%9F%E8%B5%84%E6%9C%AC%E9%87%8D%E7%A3%85%E6%8A%95/>

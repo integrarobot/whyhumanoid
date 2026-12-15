@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/magiclab-magicbot-z1-160/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Torque, payload and battery figures measured in laboratory conditions (company)
+Torque, payload and battery figures measured in laboratory conditions (company). Base Z1 does not support secondary development: developers need the Development Version
 
 ## Specifications
 
@@ -20,11 +20,11 @@ Torque, payload and battery figures measured in laboratory conditions (company)
 - **Platform and mobility**: Compact bipedal humanoid; foldable
 - **Degrees of freedom and grippers**: 24 (6 per leg, 1 head, 1 waist, 5 per arm); Development Version 24-50 with optional wrist DoF and 11-DoF tactile hand
 - **Sensors and compute**: 3D LiDAR + depth camera + binocular fisheye camera + head tactile sensor; 8-core CPU
-- **Battery and charging**: 10,000 mAh quick-release (15-cell); ~2 h
+- **Battery and charging**: 10,000 mAh quick-release (15-cell); ~2 h; charger 62 V 5 A
 - **Software**: MagicBot-Z1 SDK; IL and RL motion training
 - **Voice**: Not disclosed
 - **Clothed**: No
-- **Autonomy and supervision**: Development platform
+- **Autonomy and supervision**: Development platform; maker claims autonomous route planning and obstacle avoidance with VLN navigation
 
 ## Market
 
@@ -50,6 +50,7 @@ Torque, payload and battery figures measured in laboratory conditions (company)
 - **Model identity**: MagicBot Z1 and Z1 Development Version, magiclab.top/en/z1 accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review | 2025-07-08 | MagicLab | MagicBot Z1 unveiling | https://www.magiclab.top/news/50 | Scope: Manufacturer Chinese announcement explicitly dates public launch 8 July 2025.
+- 2026-12-15 | Updated: Battery / charging, Autonomy / supervision, Buyer checks | https://www.magiclab.top/en/z1
 - <https://www.magiclab.top/en/z1>
 - <https://www.magiclab.top/news/50>
 

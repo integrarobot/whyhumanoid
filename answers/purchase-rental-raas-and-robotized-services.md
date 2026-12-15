@@ -1,6 +1,6 @@
 # How do purchase, rental, RaaS and robotized services differ?
 
-[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-a9d7585de428` · Editorial review 2026-12-07 by Claude
+[Canonical page](<https://whyhumanoid.com/answers/purchase-rental-raas-and-robotized-services/>) · Answer snapshot `answers-3727b480b39e` · Editorial review 2026-12-07 by Claude
 
 They differ in who owns the robot, who runs it and what you pay for, but only as far as each offer says. In a purchase the customer normally ends up owning the equipment; a rental lends it for a term; RaaS bills for robot access over time; a robot-delivered service bills for work done. RaaS does not by itself mean the provider operates the robot or guarantees a result: of 13 RaaS offers in the snapshot, 4 assign day-to-day operation to the provider and 6 leave it not established. Only 2 of the 38 offers name an exact humanoid model; the rest are adjacent robots or undisclosed hardware. No offer establishes a total customer cost, and there is no winner.
 
@@ -13,15 +13,15 @@ They differ in who owns the robot, who runs it and what you pay for, but only as
 
 ## Examples
 
-- [1X NEO Early Access purchase reservation](<https://whyhumanoid.com/offers/onex-neo-early-access/>) (Purchase, humanoid), last checked 2026-12-02
-- [Boston Dynamics Spot purchase](<https://whyhumanoid.com/offers/boston-dynamics-spot-purchase/>) (Purchase, adjacent robot), last checked 2026-12-02
-- [Boston Dynamics Spot lease](<https://whyhumanoid.com/offers/boston-dynamics-spot-lease/>) (Equipment rental, adjacent robot), last checked 2026-12-02
-- [First Class Gausium floor cleaning lease](<https://whyhumanoid.com/offers/first-class-floor-cleaning-lease/>) (Equipment rental, hardware not disclosed), last checked 2026-12-02
-- [1X NEO Standard subscription reservation](<https://whyhumanoid.com/offers/onex-neo-subscription/>) (Robots as a service (RaaS), humanoid), last checked 2026-12-02
-- [Motion1 managed humanoid RaaS](<https://whyhumanoid.com/offers/motion1-managed-humanoid-raas/>) (Robots as a service (RaaS), hardware not disclosed), last checked 2026-12-03
-- [Formic palletizing Full Service RaaS](<https://whyhumanoid.com/offers/formic-palletizing-raas/>) (Robots as a service (RaaS), hardware not disclosed), last checked 2026-12-02
-- [Monumental on-site robotic bricklaying service](<https://whyhumanoid.com/offers/monumental-masonry-service/>) (Robot-delivered service, hardware not disclosed), last checked 2026-12-02
-- [Starship managed grocery-delivery programme](<https://whyhumanoid.com/offers/starship-grocery-delivery/>) (Robot-delivered service, hardware not disclosed), last checked 2026-12-02
+- [1X NEO Early Access purchase reservation](<https://whyhumanoid.com/offers/onex-neo-early-access/>) (Purchase, humanoid), last checked 2026-12-15
+- [Boston Dynamics Spot purchase](<https://whyhumanoid.com/offers/boston-dynamics-spot-purchase/>) (Purchase, adjacent robot), last checked 2026-12-15
+- [Boston Dynamics Spot lease](<https://whyhumanoid.com/offers/boston-dynamics-spot-lease/>) (Equipment rental, adjacent robot), last checked 2026-12-15
+- [First Class Gausium floor cleaning lease](<https://whyhumanoid.com/offers/first-class-floor-cleaning-lease/>) (Equipment rental, hardware not disclosed), last checked 2026-12-15
+- [1X NEO Standard subscription reservation](<https://whyhumanoid.com/offers/onex-neo-subscription/>) (Robots as a service (RaaS), humanoid), last checked 2026-12-15
+- [Motion1 managed humanoid RaaS](<https://whyhumanoid.com/offers/motion1-managed-humanoid-raas/>) (Robots as a service (RaaS), hardware not disclosed), last checked 2026-12-15
+- [Formic palletizing Full Service RaaS](<https://whyhumanoid.com/offers/formic-palletizing-raas/>) (Robots as a service (RaaS), hardware not disclosed), last checked 2026-12-15
+- [Monumental on-site robotic bricklaying service](<https://whyhumanoid.com/offers/monumental-masonry-service/>) (Robot-delivered service, hardware not disclosed), last checked 2026-12-15
+- [Starship managed grocery-delivery programme](<https://whyhumanoid.com/offers/starship-grocery-delivery/>) (Robot-delivered service, hardware not disclosed), last checked 2026-12-15
 
 ## How this answer is derived
 
@@ -31,8 +31,8 @@ They differ in who owns the robot, who runs it and what you pay for, but only as
 
 ## Dates
 
-- Humanoids catalogue: 2026-12-14 (catalogue export (snapshot) date)
-- Commercial offers: 2026-12-03 (snapshot export date)
+- Humanoids catalogue: 2026-12-15 (catalogue export (snapshot) date)
+- Commercial offers: 2026-12-15 (snapshot export date)
 - Answer text: 2026-12-07 (editorial review by Claude)
 
 Records are claims as their sources state them, not facts verified by Why Humanoid?. The canonical URL loads the current page, not an archived copy. [All answers](<https://whyhumanoid.com/answers/>)

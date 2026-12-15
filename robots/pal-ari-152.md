@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-ari-152/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Social/research robot, not for manipulation-heavy tasks
+Social/research robot, not for manipulation-heavy tasks. LiDAR navigation is a separate pack the maker recommends for complex environments. The datasheet cites ROS Noetic, a ROS 1 release: ask about ROS 2 support.
 
 ## Specifications
 
@@ -18,10 +18,10 @@ Social/research robot, not for manipulation-heavy tasks
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2019 (ARI unveiling)
 - **Platform and mobility**: Wheeled social humanoid (165 × 53 × 73 cm); no legs
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Perception and expressiveness for HRI; details on spec tab not transcribed
-- **Battery and charging**: Not disclosed; autonomy 8-12 h
-- **Software**: Custom behaviours; HRI research platform
+- **Degrees of freedom and grippers**: Head 2, arms 5 each, mobile base 2 (datasheet)
+- **Sensors and compute**: 8 MP RGB head camera (RGB-D optional), front RealSense D435i RGB-D, 4 digital microphones; LiDAR YDLIDAR TG15, thermal camera and NVIDIA Orin GPU are optional; Intel i5/i7/i9
+- **Battery and charging**: 24 V, 40 Ah battery (60 Ah optional); autonomy 8-12 h. The datasheet prints the unit as VAh.
+- **Software**: ROS Noetic on real-time Linux; custom behaviours; HRI research platform; face processing, skeleton tracking
 - **Voice**: Yes; social interaction
 - **Clothed**: No
 - **Autonomy and supervision**: Information, promotional campaigns and HRI research (company)
@@ -51,10 +51,12 @@ Social/research robot, not for manipulation-heavy tasks
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/
 - 2026-11-19 | Added: Release | https://pal-robotics.com/timeline/
 - 2026-12-03 | Introduction-date review | 2019 | PAL Robotics | ARI unveiling | https://pal-robotics.com/blog/creation-customisable-social-robot-ari/ | Scope: Manufacturer explicitly states introduction in 2019.
+- 2026-12-15 | Updated: DoF / grippers, Battery / charging, Sensors / compute, Software, Buyer checks | https://pal-robotics.com/datasheet/ari/
 - <https://pal-robotics.com/robot/ari/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/timeline/>
 - <https://pal-robotics.com/blog/creation-customisable-social-robot-ari/>
+- <https://pal-robotics.com/datasheet/ari/>
 
 ## Per-attribute verification
 

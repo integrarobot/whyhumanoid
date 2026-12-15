@@ -2,16 +2,18 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/eden-eden-i-114/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
-
-## Before comparing
-
-Extraction contains legal notices and design content; no usable technical parameters
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
 - **Unveiled**: 2026-05-27 (Eden I original maker launch)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Semi-humanoid for manufacturing and logistics (company profile); base type not stated
+- **Software**: Theta OS, the maker's own robot operating system; no public SDK found
+- **Autonomy and supervision**: Shared autonomy with human-in-the-loop infrastructure, according to the maker
+
+## Market
+
+- **Price and availability**: Robots as a service from USD 10 per hour with no setup fee (maker, checked 2026-12-15; the page does not name Eden I). The company says it does not sell robots.
 
 ## Company
 
@@ -35,9 +37,12 @@ Extraction contains legal notices and design content; no usable technical parame
 - 2026-11-19 | Added: Careers | https://edenrobotics.ai/about/careers
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://edenrobotics.ai/
 - 2026-12-03 | Introduction-date review | 2026-05-27 | Eden Robotics | Eden I original maker launch | https://www.youtube.com/watch?v=oKlgnHUq0jo | Scope: Original maker title Introducing Eden I and Theta and description explicitly state Today we are launching Eden I, our industrial semi-humanoid robot. Official YouTube channel matches this existing catalogue row; player metadata and feed confirm 27 May 2026. Theta is not treated as a second robot or inherited date. Other technical fields remain as recorded.
+- 2026-12-15 | Updated: Price / availability, Platform / mobility, Autonomy / supervision, Software, Buyer checks | https://edenrobotics.ai/ ; https://www.ycombinator.com/companies/eden-robotics ; https://edenrobotics.ai/products
 - <https://edenrobotics.ai/>
 - <https://edenrobotics.ai/about/careers>
 - <https://www.youtube.com/watch?v=oKlgnHUq0jo>
+- <https://www.ycombinator.com/companies/eden-robotics>
+- <https://edenrobotics.ai/products>
 
 ## Per-attribute verification
 

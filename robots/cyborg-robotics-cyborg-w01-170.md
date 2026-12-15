@@ -2,29 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/cyborg-robotics-cyborg-w01-170/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Product page not reviewed; specifications not verified. Company also sells the CYBORG-HO2 dexterous hand (16 DoF, 15 kg)
+Maker figures conflict: the November 2025 release gives 51 DoF and over 20 kg dual-arm load, the product page 53 (or 50) DoF and 15 kg. Ask for a dated specification sheet. Company also sells the CYBORG-HO2 dexterous hand (16 DoF, 15 kg)
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Height (cm)**: 160 (maker)
+- **Weight (kg)**: 170 (maker)
+- **Payload or carry (kg)**: 7.5 per arm; 15 with both arms (maker)
+- **Runtime (hours)**: 5 (maker)
+- **Walking speed (km/h)**: 3.6 maximum (wheeled, maker)
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-11-14 (CYBORG-W01 unveiling at China Hi-Tech Fair)
 - **Platform and mobility**: Wheeled humanoid
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Degrees of freedom and grippers**: 53: chassis 3, waist 2, 7 per arm, dexterous hand 16 (maker table; the page introduction says 50)
+- **Sensors and compute**: Monocular and RGBD depth cameras; IMU; LiDAR; infrared; six-axis force sensor; 275 TOPS (maker)
+- **Battery and charging**: 48 V, 35 Ah (maker release, November 2025); charging not stated
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Maker claims fixed-point equipment inspection and autonomous sorting and carrying; supervision not stated
 
 ## Market
 
@@ -50,8 +50,10 @@ Product page not reviewed; specifications not verified. Company also sells the C
 - **Checks recorded**: Funding verification pending; Identity reviewed (homepage only)
 - **Model identity**: CYBORG-W01 wheeled humanoid, cyb-org.cn homepage accessed 2026-11-19
 - 2026-12-03 | Introduction-date review | 2025-11-14 | Cyborg Robotics | CYBORG-W01 unveiling at China Hi-Tech Fair | https://www.cyb-org.cn/index.php?id=38 | Scope: Issuer retrospective explicitly dates event 14 November; 1 December upload is not launch day.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Walk (km/h), Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Autonomy / supervision, Buyer checks | https://www.cyb-org.cn/index.php?id=4 ; https://www.cyb-org.cn/index.php?id=38
 - <https://www.cyb-org.cn/>
 - <https://www.cyb-org.cn/index.php?id=38>
+- <https://www.cyb-org.cn/index.php?id=4>
 
 ## Per-attribute verification
 

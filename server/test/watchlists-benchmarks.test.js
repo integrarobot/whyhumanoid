@@ -62,9 +62,10 @@ test('baseline and the unsealed pilot are history; the sealed pilot is new once,
   assert.equal(before.coverage.benchmark_evidence, 'available');
   const hist = (await changes(ctx, session, w.id, '?view=history')).body;
   const ids = hist.items.map((i) => i.benchmark_id).sort();
-  // RC appears twice: its pilot milestone and the unsealed AGENTIC3 revision (operations documented), both history.
-  assert.deepEqual(ids, ['bm-robodojo', 'bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1', 'bm-six-easy-tasks']);
-  const base = hist.items.find((i) => i.benchmark_id === 'bm-robodojo');
+  // RC appears three times: its pilot milestone, the AGENTIC3 revision (operations documented) and the description
+  // revision of 15 Dec 2026, which the other two benchmarks also have. All unsealed here, so all history.
+  assert.deepEqual(ids, ['bm-robodojo', 'bm-robodojo', 'bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1', 'bm-robodojo-rc-tier1', 'bm-six-easy-tasks', 'bm-six-easy-tasks']);
+  const base = hist.items.find((i) => i.benchmark_id === 'bm-robodojo' && i.origin === 'historical_backfill');
   assert.equal(base.origin, 'historical_backfill');
   assert.match(base.dates.first_published_note, /not a new event/);
   const pending = hist.items.find((i) => i.benchmark_id === 'bm-six-easy-tasks');

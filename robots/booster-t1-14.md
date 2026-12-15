@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/booster-t1-14/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-inherited mass/battery need a specification sheet
+Extended-version hands are not part of the standard model; inherited mass/battery need a specification sheet. Maker home page now promotes K1 and T2: confirm new T1 supply and support
 
 ## Specifications
 
@@ -14,19 +14,20 @@ inherited mass/battery need a specification sheet
 - **Weight (kg)**: 30
 - **Payload or carry (kg)**: 5
 - **Runtime (hours)**: 1.5-2 walking / 4 standing
-- **Walking speed (km/h)**: 1.8
+- **Walking speed (km/h)**: 1.8 (earlier source); 3.6 (1 m/s, maker specifications)
 - **Running speed (km/h)**: 4.3
 - **Unveiled**: 2024-08 (T1 debut at World Robot Conference 2024)
 - **Platform and mobility**: Bipedal humanoid for development
-- **Degrees of freedom and grippers**: 23 DoF: head 2; arms 4×2; waist 1; legs 6×2
-- **Sensors and compute**: Depth camera, microphone array and speaker in head
-- **Battery and charging**: 10.5 Ah battery; ~2 h walking / ~4 h standing (Booster T1 instruction manual V1.5)
+- **Degrees of freedom and grippers**: 23 DoF: head 2; arms 4×2; waist 1; legs 6×2. Versions: 31 with grippers, 41 with dexterous hands (Generation Robots, distributor)
+- **Sensors and compute**: Depth camera, microphone array and speaker in head; 9-axis IMU; 14-core CPU; NVIDIA AGX Orin, 200 TOPS (Generation Robots, distributor)
+- **Battery and charging**: 10.5 Ah battery; ~2 h walking / ~4 h standing (Booster T1 instruction manual V1.5); charging up to 2 h; cycle life 500 or more (maker)
 - **Software**: Open-source developer platform; Booster SDK
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: Used demonstration unit EUR 16,250 excl. VAT, delivery 4-6 weeks, while stock lasts (Generation Robots, distributor)
 - **B2B clients**: Developers, researchers, robotics competitions
 
 ## Company
@@ -52,11 +53,14 @@ inherited mass/battery need a specification sheet
 - **Model identity**: Standard T1
 - 2026-11-19 | Added: Battery / charging | https://www.cs.utexas.edu/~AustinVilla/humanoid/assets/qualification\_materials/2026/Booster\_T1\_specification.pdf
 - 2026-12-03 | Introduction-date review | 2024-08 | Booster Robotics | T1 debut at World Robot Conference 2024 | https://www.booster.tech/about-us/?target=en | Scope: Maker timeline explicitly dates T1 debut to WRC2024.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Battery / charging, Walk (km/h), Buyer checks | https://www.generationrobots.com/en/404278-booster-t1-humanoid-robot.html ; https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications/ ; https://www.booster.tech/
 - <https://www.booster.tech/>
 - <https://docs.booster.tech/docs/product-manual/t1/getting-started/overview/>
 - <https://www.booster.tech/?target=en&utm_source=chatgpt.com>
 - <https://www.cs.utexas.edu/~AustinVilla/humanoid/assets/qualification_materials/2026/Booster_T1_specification.pdf>
 - <https://www.booster.tech/about-us/?target=en>
+- <https://www.generationrobots.com/en/404278-booster-t1-humanoid-robot.html>
+- <https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications/>
 
 ## Per-attribute verification
 

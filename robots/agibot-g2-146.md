@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agibot-g2-146/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF and runtime not in page text: verify before use
+Claims 100% automotive-grade components and whole-machine IP42. DoF and weight come from launch press, not the maker page text; dimensions and runtime still open. G2 Max is a different model with higher payload
 
 ## Specifications
 
 - **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Weight (kg)**: 185 (press, 2025-10-17)
+- **Payload or carry (kg)**: 5 (arm, press report of the maker launch, 2025-10-16)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-10-16 (G2 unveiling)
-- **Platform and mobility**: Not verified (specification graphics not transcribed)
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Force control for sub-millimetre precision assembly (company)
-- **Battery and charging**: Not verified
+- **Platform and mobility**: Wheeled robot with an articulated waist that bends, turns and leans sideways (press, 2025-10-17)
+- **Degrees of freedom and grippers**: 26 active DoF: 7 per arm, 5 in legs and waist (press, 2025-10-17)
+- **Sensors and compute**: Force control for sub-millimetre precision assembly (company); joint torque sensors along the arms; NVIDIA Jetson Thor T5000, 2070 TFLOPS FP4 (press, 2025-10-16)
+- **Battery and charging**: Returns to the charging station by itself; dual hot-swappable batteries (press, 2025-10-17); capacity and runtime not stated
 - **Software**: Genie RL (rapid deployment)
 - **Voice**: Multi-user conversation; expressive facial animation; eye-gaze tracking
 - **Clothed**: No
@@ -28,8 +28,8 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 
 ## Market
 
-- **Price and availability**: Price not disclosed (contact sales)
-- **B2B clients**: Lingyi iTech: Xinmin Evening News via Sina reports Genie G2 loading/unloading AOI trays after one week of customer-led installation and several days of operation. Exact site, robot counts, throughput, success and interventions not disclosed; no independently verified customer outcome.
+- **Price and availability**: Price not disclosed (contact sales); first commercial deliveries made and large orders reported at launch (2025-10-16)
+- **B2B clients**: Lingyi iTech: Xinmin Evening News via Sina reports Genie G2 loading/unloading AOI trays after one week of customer-led installation and several days of operation. Exact site, robot counts, throughput, success and interventions not disclosed; no independently verified customer outcome. Joyson Electronics: first 20 commercial units delivered at launch, for automotive parts lines (press, 2025-10-17)
 
 ## Company
 
@@ -62,11 +62,14 @@ Claims 100% automotive-grade components and whole-machine IP42. Dimensions, DoF 
 - 2026-11-19 | Added: Release | https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html
 - 2026-12-03 | Introduction-date review | 2025-10-16 | AGIBOT / PRNewswire | G2 unveiling | https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html | Scope: Company-issued release, distinct G2 generation.
 - 2026-12-10 | Reported customer AOI tray handling | Xinmin Evening News via Sina | https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml | Customer-led setup and subsequent days of operation are attributed to the report
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Platform / mobility, Weight (kg), B2B Client, Buyer checks | https://www.cls.cn/detail/2171827; https://news.qq.com/rain/a/20251017A01Y7600
 - <https://www.agibot.com/products/G2>
 - <https://www.agibot.com/>
 - <https://www.prnewswire.com/news-releases/agibot-unveils-next-gen-industrial-grade-interactive-embodied-robot-agibot-g2-302586152.html>
 - <https://www.streetinsider.com/PRNewswire/Agibot%2BUnveils%2BNext-Gen%2BIndustrial-Grade%2BInteractive%2BEmbodied%2BRobot%2BAgibot%2BG2/25462469.html>
 - <https://finance.sina.com.cn/jjxw/2026-12-10/doc-inkcrfuq9705826.shtml>
+- <https://www.cls.cn/detail/2171827>
+- <https://news.qq.com/rain/a/20251017A01Y7600>
 
 ## Per-attribute verification
 
