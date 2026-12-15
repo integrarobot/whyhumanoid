@@ -1,0 +1,117 @@
+{
+  "task_id": "WH-20261215-GMV-ASUMO",
+  "plans": [
+    {
+      "plan_id": "WP-20261215-asumo-fuencarral-pilot",
+      "plan_sha256": "c733856097de393d0f2f64d88075183e0ff2fb2063acc50613a8cd2dc49964c3",
+      "private_payload_sha256": "4498a808d0874489be0a1c9f9279ae15918955494c5005c39a5cfcfc5f884b94",
+      "cells": 19
+    },
+    {
+      "plan_id": "WP-20261215-asumo-fuencarral-source-limits",
+      "plan_sha256": "d270b76263a0475cff05ed382027ad170a380ffdda8212d92d33124444c8014a",
+      "private_payload_sha256": "7b5fb5db45edb71a2134604356b8eb377714fc634d17f3f446ff917bedd3469f",
+      "cells": 1
+    }
+  ],
+  "case_id": "OR-C-ASUMO-FUENCARRAL-ANYMAL",
+  "master_tab": "Other Robot Cases",
+  "master_row": 28,
+  "cells_checked": 19,
+  "nonempty_values": 17,
+  "unknown_fields_left_blank": [
+    "CONTROL MODE",
+    "EXISTING DEPLOYMENT URL"
+  ],
+  "native_cell_differences": 0,
+  "independent_plain_range_differences": 0,
+  "previous_case_records_unchanged": 26,
+  "previous_case_values_and_stored_metadata_unchanged": 513,
+  "derived_table_border_change": "Extending the native table moves its derived bottom edge off A27:S27; the 19 former-last-row effective bottom borders change. No explicit cell formatting, value, note, link or validation changes there.",
+  "source_scope_followup": {
+    "cell": "Q28",
+    "purpose": "Explicit Does not establish wording in all three source claim scopes",
+    "cells_checked": 1,
+    "differences": 0,
+    "other_target_cells_unchanged": 18
+  },
+  "unexpected_content_changes_in_six_tab_read_scope": 0,
+  "scope_note": "Complete prior case table and six optional Other Robots tabs checked. No whole-workbook comparison is claimed. The initial local receipt overstated unchanged effective metadata; this summary records the derived table-edge change explicitly.",
+  "native_table": {
+    "name": "OtherRobotCasesCatalog",
+    "range": "A1:S28",
+    "column_count": 19,
+    "existing_column_types_options_colours_and_freezes_preserved": true
+  },
+  "native_google_sheets_visual_check": true,
+  "visual_scope": [
+    "A28:D28",
+    "F28",
+    "J28",
+    "O28",
+    "R28",
+    "S28"
+  ],
+  "source_json_visual_limit": "Complete final source JSON checked in native CellData; fixed-width table column does not display the full array at once.",
+  "factual_stage": "pilot",
+  "model_ids": [],
+  "family_ids": [
+    "legged-inspection"
+  ],
+  "model_hyperlink_absent": true,
+  "native_provenance_variant_and_hold_notes": 3,
+  "public_snapshot_parity": {
+    "case_id": "OR-C-ASUMO-FUENCARRAL-ANYMAL",
+    "native_row": 28,
+    "native_review_status": "internal",
+    "factual_stage": "pilot",
+    "model_ids": [],
+    "family_ids": [
+      "legged-inspection"
+    ],
+    "variant_unassigned": true,
+    "cells_checked": 19,
+    "native_cell_differences": 0,
+    "independent_plain_value_differences": 0,
+    "prior_native_cases_preserved": 26,
+    "prior_case_values_and_stored_metadata_preserved": 513,
+    "derived_table_bottom_edge_changed_on_former_last_row": 19,
+    "source_limits_correction_cells": 1,
+    "source_limits_readback_differences": 0,
+    "existing_public_case_count": 25,
+    "existing_public_snapshot_unchanged": true,
+    "held_case_absent_from_public_projection": true,
+    "other_internal_case_preserved": true,
+    "current_public_content_sha256": "06d666f85a1f430b3d763f61b2b7df78b5304f456e08d525a9212b829167bc58",
+    "isolated_review_simulation_valid": true,
+    "isolated_review_simulation_cases": 26,
+    "isolated_review_simulation_written_to_public_files": false,
+    "old_public_case_records_preserved": 25,
+    "all_other_public_collections_preserved": true,
+    "missing_control_mode_preserved": true,
+    "source_exclusions_explicit": true,
+    "no_d1_or_release_operation": true
+  },
+  "publication": {
+    "status": "held_by_user",
+    "native_review_status": "internal",
+    "case_id": "OR-C-ASUMO-FUENCARRAL-ANYMAL",
+    "model_ids": [],
+    "family_ids": [
+      "legged-inspection"
+    ],
+    "review": "ops/other-robots/2026-12-15-asumo-fuencarral/review.md",
+    "receipt": "ops/other-robots/2026-12-15-asumo-fuencarral/native-readback-summary.json",
+    "reason": "User authorised master incorporation, readback and a review PR; D1 and publication are explicitly deferred.",
+    "merge_authorized": false,
+    "pages_authorized": false,
+    "worker_authorized": false,
+    "d1_authorized": false
+  },
+  "private_material_excluded": [
+    "Workbook identifiers and URLs",
+    "Raw native exports and CellData",
+    "Private plan payloads and HMAC salts",
+    "Correspondence and personal contact identifiers"
+  ]
+}

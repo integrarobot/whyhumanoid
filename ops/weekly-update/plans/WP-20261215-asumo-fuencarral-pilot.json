@@ -1,0 +1,215 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-asumo-fuencarral-pilot",
+  "created_at": "2026-12-15T11:26:47Z",
+  "created_by": "Codex",
+  "private_payload": {
+    "delivery": "Private payload retained by the authorised native writer outside Git and reviewed in this project.",
+    "cells": 19,
+    "sha256": "4498a808d0874489be0a1c9f9279ae15918955494c5005c39a5cfcfc5f884b94"
+  },
+  "basis": {
+    "workbook_modified_time": "2026-12-15T11:25:23.809Z",
+    "repository_commit": "75278457c1969d985ae94287d4db4f4014d8c6e9"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2024-09-20:gmv-asumo-fuencarral",
+      "url": "https://www.gmv.com/es/comunicacion/noticias/gmv-presenta-anybotics-industry-forum-proyecto-asumo-robotica-movil-autonoma",
+      "title": "GMV presenta en ANYbotics Industry Forum el proyecto ASUMO de robótica móvil autónoma para la inspección de subestaciones eléctricas",
+      "published": "2024-09-20",
+      "section": "ASUMO robot-integration account; pilot phase from the joint project-promoter source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "asumo-fuencarral-anymal-pilot",
+      "edition_id": "source:2024-09-20:gmv-asumo-fuencarral",
+      "order": 1,
+      "title": "ASUMO: ANYmal substation inspection pilot at Fuencarral",
+      "link": "https://www.gmv.com/es/comunicacion/noticias/gmv-presenta-anybotics-industry-forum-proyecto-asumo-robotica-movil-autonoma",
+      "new_information": "One non-humanoid ASUMO inspection pilot, with source-specific operator/promoter, integrator and manufacturer roles. Existing family and supplier identity are reused; ANYmal variant remains unassigned. Internal review state holds publication.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "No equivalent case in fresh native case reads and checked PRs. ANYbotics and legged-inspection already exist. Existing C, D and X models are not assigned."
+      },
+      "ops": [
+        "op-001"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "asumo-fuencarral-anymal-pilot",
+      "kind": "append_row",
+      "sheet": "Other Robot Cases",
+      "row": 28,
+      "header_row": 1,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CASE ID",
+          "value_hmac": "6999f0f954f4179561b3c93ab2d352ae5d107a9ecb8b82da97fc5a4ccad9c9d2"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CASE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e54f3c5a73a9af4bf2de8226ad18940640083149cf311f398435237402d10b7c"
+        },
+        {
+          "column": "B",
+          "header": "TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9a9b1ecf76b9f8ec121d87b1db7351f5a8b97140947d2de3aa58da80d5cb969b"
+        },
+        {
+          "column": "C",
+          "header": "OPERATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8d02f34eab6806e2a9475202cbbad30e493e286b3a971f6103f1d6ac9cc39137"
+        },
+        {
+          "column": "D",
+          "header": "SITE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "30d0dca24675501442cdf02c584d90761e5f6ee42f9c2c121e6a88fbb416eec2"
+        },
+        {
+          "column": "E",
+          "header": "COUNTRY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "92844d9f91e6246fe9784b333dfdf83896f08d1e45e61f94d68d9fc2f86c0df6"
+        },
+        {
+          "column": "F",
+          "header": "MODEL IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d2a95fa88d02748519f2a0b013de1364615d2615e5403f9e1c828824eb116e42"
+        },
+        {
+          "column": "G",
+          "header": "FAMILIES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2de44a9509d80317bd722f81dcf3ea4d7094a7fa727aee7daa9c8000f3817217"
+        },
+        {
+          "column": "H",
+          "header": "TASK",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "959fcda15c3b6eb4b5859c015384009ed09679413156fd17cede278d950b35fd"
+        },
+        {
+          "column": "I",
+          "header": "SECTOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f9809c64d168f5c3e68e0cab0b794661f24e553dfd26a081d197e8f74ee8fed4"
+        },
+        {
+          "column": "J",
+          "header": "STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a9323d9acdd7c862058457e8b0ac8c785ce35916defee2f075b2e1cd446f8329"
+        },
+        {
+          "column": "K",
+          "header": "CONTROL MODE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c76d577cdc6c1d969be2c51bdefa5d8d440866517dc3a9a08b9badb43e227c90"
+        },
+        {
+          "column": "L",
+          "header": "EVIDENCE ORIGIN",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5bebf9feb06dae3cf7ef9bb6b794ae9bca01fc68bdfb59c50a98d6b3714eaae"
+        },
+        {
+          "column": "M",
+          "header": "REPORTED DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "361fa3ca97fbe06dcdc74ab2360f3c3643d409bf381455653c06116e89167f58"
+        },
+        {
+          "column": "N",
+          "header": "EXISTING DEPLOYMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ff84676c499aae2b9fb2fcfc396223e424475a4bb4b374e6f2b09b47296214ef"
+        },
+        {
+          "column": "O",
+          "header": "DESCRIPTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f806bbbb04218c721c691ef31772502a9e0d7382163f81c80e83af438a9ba5c"
+        },
+        {
+          "column": "P",
+          "header": "HUMANOID COEXISTENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87b13665d6a2298b5c86cd2211b7445e8b3211acc1c5b83ac43fdd7817fa736d"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCES",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d04d0a596eb22bf1f90249ec8b04423438eadefd4ea78b947f43fa4aeefa6f5"
+        },
+        {
+          "column": "R",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01a5a442fd73cbc6d583dd8ba81f94942b65450af3475d9d839157faa7e1810b"
+        },
+        {
+          "column": "S",
+          "header": "REVIEW STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18cfa28a10fe5555175c772b78f440a00f4cfeae76b06979b824a564ad0c1769"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.elewit.ventures/es/actualidad/elewit-red-electrica-desarrollan-un-proyecto-para-optimizar-gestion-en-remoto-subestaciones-a-traves-de-ia-iot-analitica-de-datos",
+          "publisher": "Elewit",
+          "published": "2023-09-14",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.gmv.com/es/comunicacion/noticias/gmv-presenta-anybotics-industry-forum-proyecto-asumo-robotica-movil-autonoma",
+          "publisher": "GMV",
+          "published": "2024-09-20",
+          "reviewed": "2026-12-15"
+        },
+        {
+          "url": "https://www.anybotics.com/news/anymal-robots-transform-power-industry-with-gmv-and-elewit-collaboration/",
+          "publisher": "ANYbotics",
+          "published": "2024-12-04",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}
