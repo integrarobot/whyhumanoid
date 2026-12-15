@@ -105,10 +105,20 @@ export function robotComponentsList(cm, robotId) {
   if (!list.length) return '';
   return `<ul class="crrs">${list.map((r) => relationLine(cm, r, 'robot')).join('')}</ul><p class="key">From the <a href="/components/">Components</a> category: each relation covers what its sources show, on the configuration named. A research team's modification is not the factory robot.</p>`;
 }
+// Ordered stages in the labels of the mechanism vocabulary. A code outside it, or a value that is not a list, is
+// shown exactly as recorded.
+const stagesText = (cm, value) => {
+  if (value == null || value === '' || value === 'unknown') return 'Not documented';
+  if (value === 'not_applicable') return 'Not applicable';
+  let stages = value;
+  if (typeof value === 'string') { try { stages = JSON.parse(value); } catch { return value; } }
+  if (!Array.isArray(stages) || !stages.length) return typeof value === 'string' ? value : JSON.stringify(value);
+  return stages.map((s) => cm.linkVocab?.transmission_mechanism?.find((v) => v.id === s)?.label ?? (typeof s === 'string' ? s : JSON.stringify(s))).join(' → ');
+};
 export function classificationHtml(cm, r) {
   if (!r.product_type) return '';
   const detail = cm.classification?.rows.find(c => c.component_id === r.component_id) ?? {};
-  return `<dl class="pp-kv cx-class"><dt>Product type</dt><dd>${esc(labelOf(cm, 'product_type', r.product_type))}</dd><dt>Transmission mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd><dt>Output motion</dt><dd>${esc(labelOf(cm, 'output_motion', r.output_motion))}</dd><dt>Stages and source</dt><dd><span class="val">${esc(detail.transmission_stages === 'not_applicable' ? 'Not applicable' : detail.transmission_stages || 'Not documented')}</span>${detail.source_url ? `<small class="cond"><a href="${esc(detail.source_url)}" rel="noopener noreferrer">Source</a>${detail.source_locator ? `, ${esc(detail.source_locator)}` : ''}; checked ${esc(detail.checked_at)}</small>` : ''}</dd></dl>`;
+  return `<dl class="pp-kv cx-class"><dt>Product type</dt><dd>${esc(labelOf(cm, 'product_type', r.product_type))}</dd><dt>Transmission mechanism</dt><dd>${esc(labelOf(cm, 'transmission_mechanism', r.transmission_mechanism))}</dd><dt>Output motion</dt><dd>${esc(labelOf(cm, 'output_motion', r.output_motion))}</dd><dt>Stages and source</dt><dd><span class="val">${esc(stagesText(cm, detail.transmission_stages))}</span>${detail.source_url ? `<small class="cond"><a href="${esc(detail.source_url)}" rel="noopener noreferrer">Source</a>${detail.source_locator ? `, ${esc(detail.source_locator)}` : ''}; checked ${esc(detail.checked_at)}</small>` : ''}</dd></dl>`;
 }
 
 const makersHtml = (cm, id, companyPath) => (cm.makers[id] ?? []).map((m) => {
