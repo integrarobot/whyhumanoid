@@ -1,0 +1,53 @@
+{
+  "id": "WH-20261215-1828-catalogo-enriquecido-publicado",
+  "tarea": "Enriquecer y verificar el catálogo, y publicar también las altas que quedaron retenidas el 14 de diciembre.",
+  "origen": "Encargo WH-20261215-CATALOGUE-TRUST-01 de Javier, coordinado por Codex.",
+  "fecha": "2026-12-15T18:28:18+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "Claude, con la escritura nativa y la revisión de Codex",
+  "cambios": [
+    "Publicación agregada en el PR 890: casos e informes de Research, tesis de Investment, capacidades y proyectos de Integrators, FORM-HOI, PaXini PX6AX GEN4, los datos de Eurostat y la segunda pasada de nueve actuadores.",
+    "Nueve altas retenidas, ya servidas por la API: Milo, Viscous ROV, RoboCook, Rhosie, CoPAEI, Honghu (home concept), Roger, Syntro y Primus P1.",
+    "PR 893: la importación por ID de Humanoids admite añadir robots nuevos indicados por su página, sin cambiar ningún ID ya servido.",
+    "Los PR 884, 888 y 825 constan como fusionados por quedar su contenido dentro del PR 890."
+  ],
+  "urls": [
+    {
+      "etiqueta": "PR 890, contenido",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/890"
+    },
+    {
+      "etiqueta": "PR 893, altas por selección",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/893"
+    },
+    {
+      "etiqueta": "Informe de Eurostat",
+      "url": "https://whyhumanoid.com/reports/eurostat-enterprise-ai-use-2026/"
+    },
+    {
+      "etiqueta": "Ficha de Primus P1",
+      "url": "https://whyhumanoid.com/humanoids/primus-robotics-spain-primus-p1-265/"
+    }
+  ],
+  "despliegue": [
+    "PR 890, head 1aca4f1fe7cba0ddebcde65e11d4c7c505f3bac8, CI 49589951888 correcta, fusión 23a5d22dc5fce3ed843f63b4ef153e02c7005be6 y Pages 49594213173 correcto.",
+    "PR 893, head 4ae19184286a2c22c74cfded0370b25b358d5f36, CI 49597535970 correcta y fusión 3666b3e5e11d3d31a9bf95f1fd86f47ead44f35e.",
+    "Worker en producción 8aa8c6dc-9ff3-49a0-9295-3e3e3edab688, probado antes en el entorno de pruebas.",
+    "Importaciones en D1 sin bajas: componentes 49590511582, Other Robots 49595094546, FORM-HOI 49595812460 y cinco Humanoids 49602377853."
+  ],
+  "verificaciones": [
+    "Maestro releído en una exportación propia: 193 celdas de los tres últimos planes, 0 diferencias.",
+    "Web: 48 páginas y archivos iguales que los de la fusión del PR 890, salvo las etiquetas que inserta Cloudflare.",
+    "API: 391 productos, 185 clasificaciones y 581 robots de otros tipos sin diferencias con la web; 47 datasets y 91 cifras.",
+    "Humanoids: de 257 a 262 fichas, con las 257 anteriores idénticas en ID, orden y contenido, incluidos los ID provisionales.",
+    "Comprobación independiente de Codex de la web, la API y el MCP, anterior a las cinco altas de Humanoids."
+  ],
+  "pendientes": [
+    "Arvato Louisville (PR 841) y ASUMO Fuencarral (PR 859) siguen internos, aplazados por Javier.",
+    "Associations sigue interno según la matriz de acceso.",
+    "Nueve robots de Humanoids conservan un ID provisional aunque ya tienen página propia. Una importación de la pestaña completa los cambiaría.",
+    "El nombre escrito whyhumanoid falta en el título del servidor y la aplicación, los laboratorios de simulación y parte de los textos."
+  ],
+  "siguiente_accion": "Codex verifica las cinco altas de Humanoids en la API y el MCP y revisa este cierre."
+}
