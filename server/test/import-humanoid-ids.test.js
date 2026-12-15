@@ -405,6 +405,11 @@ test('humanoid_ids: a new robot selected by its page is appended alone; provisio
     assert.deepEqual(r.search, { upserted: 4, deleted: 0, unchanged: 0 });
     assert.deepEqual(r.humanoid_rows.map((x) => [x.added, x.natural_key, x.robot]), [[true, pageOf(91), 'Example Robot 91'], [true, pageOf(92), 'Example Robot 92']], 'sheet order');
   }
+  // The apply does what the dry run said (only the random ids differ), and the estimate counts the two robots, their
+  // identities and four search documents, the run and one snapshot stamp per served row: the cost stays bounded.
+  const plan = ({ changes, identities, search, estimated_rows_written, humanoid_ids, humanoid_rows }) => ({ changes, identities, search, estimated_rows_written, humanoid_ids, rows: humanoid_rows.map(({ id, ...r }) => r) });
+  assert.deepEqual(plan(dry), plan(done));
+  assert.equal(done.estimated_rows_written, 2 * 4 + 2 * 3 + 4 * 4 + 2 + before.rows.length);
   const after = await everything(db);
   assert.deepEqual(after.outside, before.outside);
   assert.deepEqual(after.rows.slice(0, before.rows.length).map(content), before.rows.map(content), 'every served row keeps its id, place and bytes');
@@ -418,6 +423,31 @@ test('humanoid_ids: a new robot selected by its page is appended alone; provisio
   assert.deepEqual(after.registry.filter((r) => ids.has(r.id)).map((r) => r.natural_key).sort(), [pageOf(91), pageOf(92)]);
   const again = await runScopedImport(db, values, T0 + 120, options);
   assert.match(again.error, /already identifies a Humanoids row/);
+});
+
+test('humanoid_ids: five selected robots are the only additions; served rows that share a page or hold a provisional id lend it to no one', async () => {
+  const db = createTestDb();
+  // Robots 6 and 7 share a page (both provisional) and robot 4 has none.
+  const shared = { 4: { Web: '' }, 6: { Web: 'https://example.com/robots/6' }, 7: { Web: 'https://example.com/robots/6' } };
+  assert.equal((await runImport(db, workbook(shared), T0)).ok, true);
+  const before = await everything(db);
+  for (const n of [4, 6, 7]) assert.match(before.rows.find((r) => JSON.parse(r.data).Robot === `Example Robot ${n}`).row_id, /^pending_humanoids_r\d+$/);
+  // The workbook now gives robots 4 and 7 a page of their own, and robot 94 repeats the page that 6 is served with.
+  const now = { 4: { Web: 'https://example.com/robots/4' }, 6: { Web: 'https://example.com/robots/6-own' }, 7: { Web: 'https://example.com/robots/7' } };
+  const values = withRows(workbook(now), ...[81, 82, 83, 84, 85, 86].map((n) => extra(n)), extra(94, { Web: 'https://example.com/robots/6' }));
+  for (const [page, message] of [['web|example.com/robots/6', /already identifies a Humanoids row/], [pageOf(4), /already served or repeats/], [pageOf(7), /already served or repeats/]]) {
+    const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: [pageOf(81), page], dryRun: true });
+    assert.equal(r.ok, false); assert.match(r.error, message);
+  }
+  const r = await runScopedImport(db, values, T0 + 60, { datasets: ['humanoids'], humanoidIds: [81, 82, 83, 84, 85].map(pageOf) });
+  assert.equal(r.ok, true, r.error);
+  assert.deepEqual(r.changes.humanoids, { added: 5, changed: 0, removed: 0, unchanged: before.rows.length });
+  const after = await everything(db);
+  assert.deepEqual(after.rows.slice(0, before.rows.length).map(content), before.rows.map(content));
+  assert.deepEqual(after.rows.slice(before.rows.length).map((x) => JSON.parse(x.data).Robot), [81, 82, 83, 84, 85].map((n) => `Example Robot ${n}`), '86 and 94 stay out');
+  const had = new Set(before.registry.map((x) => x.id));
+  assert.deepEqual(after.registry.filter((x) => had.has(x.id)), before.registry);
+  assert.deepEqual(after.docs.filter((d) => before.rows.some((x) => x.row_id === d.row_id)), before.docs);
 });
 
 test('humanoid_ids: an addition is refused when its page or name is missing, repeated or already served, and nothing is written', async () => {
@@ -441,6 +471,8 @@ test('humanoid_ids: an addition is refused when its page or name is missing, rep
   await db.prepare("DELETE FROM import_runs WHERE status = 'failed'").run();
   assert.deepEqual(await everything(db), before);
   for (const humanoidIds of [['web|'], ['web|a b'], ['web|a,b'], ['web|a|b'], ['example.com/robots/91'], [pageOf(91), pageOf(91)]]) assert.equal(validScopedDatasets(['humanoids'], null, null, humanoidIds), false, JSON.stringify(humanoidIds));
+  const pages = (n) => Array.from({ length: n }, (_, i) => pageOf(100 + i));
+  assert.deepEqual([20, 21].map((n) => validScopedDatasets(['humanoids'], null, null, pages(n))), [true, false], 'at most 20 rows per import');
   assert.equal(validScopedDatasets(['stocks', 'humanoids'], null, null, [pageOf(91)]), false, 'never with another tab');
   const mixed = await runScopedImport(db, withRows(noisy(), extra(91)), T0 + 60, { datasets: ['humanoids'], humanoidIds: [pageOf(91), idOf(5)] });
   assert.deepEqual(mixed.changes.humanoids, { added: 1, changed: 1, removed: 0, unchanged: before.rows.length - 1 });
