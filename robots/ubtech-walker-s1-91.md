@@ -45,6 +45,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - [ZEEKR (Geely)](https://whyhumanoid.com/deployments/ubtech-zeekr-5g-factory/)
 - [BYD](https://whyhumanoid.com/deployments/ubtech-walker-s1-byd-changsha/)
 - [Dongfeng Liuzhou Motor](https://whyhumanoid.com/deployments/ubtech-walker-s1-dongfeng-liuzhou/)
+- [Audi FAW NEV (奥迪一汽新能源汽车有限公司)](https://whyhumanoid.com/deployments/ubtech-walker-s1-audi-faw-changchun-2025/)
 
 ## Sources and checks
 

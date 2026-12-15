@@ -396,11 +396,14 @@ test('public pages: a public summary at every product address, the full passport
     assert.doesNotMatch(html, /class="pp-lockbox"/);
   }
   const digit = readFileSync(new URL('components/cmp-tac-001/index.html', root), 'utf8');
-  assert.match(digit, /Component ID CMP-TAC-001 · snapshot 26 Nov 2026/, 'a preserved product keeps its earlier snapshot');
-  assert.match(readFileSync(new URL('components/cmp-scr-001/index.html', root), 'utf8'), /Component ID CMP-SCR-001 · snapshot 30 Nov 2026/, 'the earlier ID-scoped addition keeps its own date');
-  assert.match(readFileSync(new URL('components/cmp-drv-001/index.html', root), 'utf8'), /Component ID CMP-DRV-001 · snapshot 1 Dec 2026/, 'a newly added product must not predate its source export');
-  const latest = new Date([c.snapshot.exported_at, ...(c.snapshot.additions ?? []).map((a) => a.exported_at)].sort().at(-1));
-  const latestText = `${latest.getUTCDate()} ${latest.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${latest.getUTCFullYear()}`;
+  // Each passport is dated by the last addition or revision that published its values, else by the whole-tab export.
+  const day = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}`; };
+  const changes = [...(c.snapshot.additions ?? []), ...(c.snapshot.revisions ?? [])];
+  const dated = (id) => [c.snapshot.exported_at, ...changes.filter((a) => a.ids.includes(id)).map((a) => a.exported_at)].sort().at(-1);
+  const passport = (id) => readFileSync(new URL(`components/${id.toLowerCase()}/index.html`, root), 'utf8');
+  assert.equal(day(dated('CMP-TAC-010')), '26 Nov 2026', 'CMP-TAC-010 has not been revised since the whole-tab export');
+  for (const id of ['CMP-TAC-010', 'CMP-TAC-001', 'CMP-SCR-001', 'CMP-DRV-001']) assert.ok(passport(id).includes(`Component ID ${id} · snapshot ${day(dated(id))}`), `${id} carries the date of its own values`);
+  const latestText = day([c.snapshot.exported_at, ...changes.map((a) => a.exported_at)].sort().at(-1));
   assert.ok(readFileSync(new URL('components/index.html', root), 'utf8').includes(`Data as of ${latestText}`), 'category coverage includes its most recent additions');
   assert.match(digit, /href="\/companies\/gelsight-inc\/"/);
   const company = readFileSync(new URL('companies/gelsight-inc/index.html', root), 'utf8');

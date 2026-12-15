@@ -6850,6 +6850,108 @@
       ],
       "robots": [],
       "organization_ids": []
+    },
+    "mfr_abb": {
+      "slugs": [
+        "abb"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_audi_faw_nev": {
+      "slugs": [
+        "audi-faw-nev"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_audi_faw_nev"
+      ]
+    },
+    "mfr_bowintec": {
+      "slugs": [
+        "bowintec"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_chenfeng_group": {
+      "slugs": [
+        "chenfeng-group"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_chenfeng_group"
+      ]
+    },
+    "org_harmony_castings": {
+      "slugs": [
+        "harmony-castings"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_harmony_castings"
+      ]
+    },
+    "org_lao_baixing_pharmacy": {
+      "slugs": [
+        "lao-baixing-pharmacy"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lao_baixing_pharmacy"
+      ]
+    },
+    "org_lens_technology": {
+      "slugs": [
+        "lens-technology"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lens_technology"
+      ]
+    },
+    "org_lotte_global_logistics": {
+      "slugs": [
+        "lotte-global-logistics"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_lotte_global_logistics"
+      ]
+    },
+    "org_rossmann": {
+      "slugs": [
+        "rossmann"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_rossmann"
+      ]
+    },
+    "mfr_sereact": {
+      "slugs": [
+        "sereact"
+      ],
+      "robots": [],
+      "organization_ids": []
+    },
+    "org_shengtai_group": {
+      "slugs": [
+        "shengtai-group"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_shengtai_group"
+      ]
+    },
+    "org_uaes": {
+      "slugs": [
+        "uaes"
+      ],
+      "robots": [],
+      "organization_ids": [
+        "org_uaes"
+      ]
     }
   },
   "other_robots": {
@@ -9230,6 +9332,48 @@
     ],
     "dep_xpeng_iron_auto_guangzhou_2026": [
       "xpeng-iron-auto-guangzhou-2026"
+    ],
+    "dep_sereact_zalando_ceva_greven_swiebodzin_2026": [
+      "sereact-zalando-ceva-greven-swiebodzin-2026"
+    ],
+    "dep_ubtech_walker_s1_audi_faw_changchun_2025": [
+      "ubtech-walker-s1-audi-faw-changchun-2025"
+    ],
+    "dep_ubtech_walker_s2_rossmann_burgwedel_2026": [
+      "ubtech-walker-s2-rossmann-burgwedel-2026"
+    ],
+    "dep_galbot_g1_laobaixing_hongcao_shanghai_2026": [
+      "galbot-g1-laobaixing-hongcao-shanghai-2026"
+    ],
+    "dep_bowintec_uaes_shanghai_2026": [
+      "bowintec-uaes-shanghai-2026"
+    ],
+    "dep_dexterity_fedex_tracy": [
+      "dexterity-fedex-tracy"
+    ],
+    "dep_instinct_harmony_castings_grinding": [
+      "instinct-harmony-castings-grinding"
+    ],
+    "dep_bedrock_sundt_southwest_manufacturing_2025": [
+      "bedrock-sundt-southwest-manufacturing-2025"
+    ],
+    "dep_abb_meta_new_albany_2026": [
+      "abb-meta-new-albany-2026"
+    ],
+    "dep_robros_lotte_global_logistics_2026": [
+      "robros-lotte-global-logistics-2026"
+    ],
+    "dep_midea_miro2_wuhu_2026": [
+      "midea-miro2-wuhu-2026"
+    ],
+    "dep_aitu_aini_shengtai_shirt_line_2026": [
+      "aitu-aini-shengtai-shirt-line-2026"
+    ],
+    "dep_aitu_aini_chenfeng_production_test_2026": [
+      "aitu-aini-chenfeng-production-test-2026"
+    ],
+    "dep_agibot_g2_lens_technology_phone_test_2026": [
+      "agibot-g2-lens-technology-phone-test-2026"
     ]
   },
   "software": [

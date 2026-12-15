@@ -43,9 +43,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Public deployment cases
 
+- [Not disclosed (pharmacy operators)](https://whyhumanoid.com/deployments/galbot-pharmacy-network-wrc/)
+- [Not disclosed (retail operators)](https://whyhumanoid.com/deployments/galbot-retail-network-wrc/)
 - [Not disclosed (Beijing pharmacy/retail warehouse operators)](https://whyhumanoid.com/deployments/galbot-g1-beijing-pharmacies/)
 - [Not disclosed (Galaxy Space Capsule retail stores)](https://whyhumanoid.com/deployments/galbot-g1-space-capsule-retail/)
 - [Beijing Nepstar Pharmacy](https://whyhumanoid.com/deployments/galbot-nepstar-danling-2026/)
+- [Lao Baixing Pharmacy (老百姓大药房)](https://whyhumanoid.com/deployments/galbot-g1-laobaixing-hongcao-shanghai-2026/)
 
 ## Sources and checks
 

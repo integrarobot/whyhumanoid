@@ -22,7 +22,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 {
   const read = (file) => readFileSync(new URL(file, root), 'utf8');
   const coverage = JSON.parse(read('data/components/coverage.json'));
-  const snapshot = [coverage.snapshot.exported_at, ...(coverage.snapshot.additions ?? []).map((a) => a.exported_at)]
+  const snapshot = [coverage.snapshot.exported_at, ...[...(coverage.snapshot.additions ?? []), ...(coverage.snapshot.revisions ?? [])].map((a) => a.exported_at)]
     .filter((date) => Number.isFinite(Date.parse(date))).sort((a, b) => Date.parse(a) - Date.parse(b)).at(-1).slice(0, 10);
   const products = JSON.parse(read('data/preview/hardware.json')).rows;
   const W = componentsCore();
