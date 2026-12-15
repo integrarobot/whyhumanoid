@@ -1,0 +1,45 @@
+{
+  "id": "WH-20261215-1703-corregir-el-fallo-intermitente-al-reprod",
+  "tarea": "Corregir el fallo intermitente al reproducir el simulador de paletizado, que detenía la animación y la CI de otros PR.",
+  "origen": "Coordinación del proyecto, tras el fallo detectado en la CI del PR 884; código aceptado por Codex en el hilo",
+  "fecha": "2026-12-15T17:03:20+01:00",
+  "zona": "Europe/Madrid",
+  "estado": "completado",
+  "ejecuta": "claude",
+  "cambios": [
+    "El tiempo transcurrido de la reproducción ya no baja de cero cuando el navegador fecha el primer fotograma antes del clic. Resultados y tiempos didácticos sin cambios.",
+    "Versión nueva del script en la página del laboratorio.",
+    "El verificador de navegador fuerza ese caso: arranque, reanudación sin retroceso y ausencia de errores."
+  ],
+  "urls": [
+    {
+      "etiqueta": "Simulador de paletizado",
+      "url": "https://whyhumanoid.com/simulators/labs/palletizing-flow/"
+    },
+    {
+      "etiqueta": "PR 889",
+      "url": "https://github.com/integrarobot/whyhumanoid/pull/889"
+    },
+    {
+      "etiqueta": "CI",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49575794947"
+    },
+    {
+      "etiqueta": "Pages",
+      "url": "https://github.com/integrarobot/whyhumanoid/actions/runs/49583422686"
+    }
+  ],
+  "despliegue": [
+    "PR 889, head 329dcbe68dca3fc5aae62f2187014b09ea493cbb, aceptado por Codex y fusionado en d4a77beca4d4172626b7c0dfa57aa8af54b050b4.",
+    "CI 49575794947 completa y correcta en el segundo intento; Pages 49583422686 correcta."
+  ],
+  "verificaciones": [
+    "Sin la corrección fallan las tres comprobaciones nuevas con el error original; con ella pasan 50 de 50 en tres ejecuciones locales seguidas.",
+    "Producción: 50 de 50 comprobaciones de navegador y script servido idéntico al publicado en el PR.",
+    "El primer intento de CI falló en una prueba de Planner ajena al cambio (server/test/planner-acceptance.test.js:100), que busca 95 también en identificadores aleatorios y fechas. Los textos guardados en el historial no incluyen el umbral."
+  ],
+  "pendientes": [
+    "La prueba de Planner citada puede volver a fallar por azar en otros PR."
+  ],
+  "siguiente_accion": "Acotar esa prueba de Planner a los textos del historial, en un PR aparte."
+}
