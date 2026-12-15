@@ -53,7 +53,7 @@ ${notice(r, 2)}
 <ol><li><strong>Unzip</strong> the package into a folder you will keep.</li><li><strong>Open that folder</strong> in Claude Code or Codex.</li><li><strong>Write:</strong> “I want to build a simulator of our robot cell.”</li></ol>
 <p>To try it first, write “Build the lens inspection example.” It uses a fictional robot and needs no other download. The agent answers in your language, and the package includes a quick start in Spanish.</p></section>
 <section aria-labelledby="b-need"><h2 id="b-need">What you need</h2>
-<ul><li><strong>Claude Code or Codex</strong>, with your own account. No AI subscription is included.</li><li><strong>Node.js 20 or later</strong>, free.</li><li><strong>Blender 4.2 or later</strong>, free. Without it you still get the browser simulator.</li><li><strong>About your cell:</strong> the robot and gripper, the size and position of tables and fixtures, the size of the parts and the steps.</li></ul>
+<ul><li><strong>Claude Code or Codex</strong>, with your own account. No AI subscription is included.</li><li><strong>Node.js 20 or later</strong>, free.</li><li><strong>Blender 4.2 or later</strong>, free. Without it you still get the browser simulator. Codex on macOS asks you to let Blender run outside its sandbox.</li><li><strong>About your cell:</strong> the robot and gripper, the size and position of tables and fixtures, the size of the parts and the steps.</li></ul>
 <p>Two robots come ready: a fictional demo arm, and a Unitree G1 with Dex1-1 grippers, downloaded from Unitree when you agree. For any other robot you need its URDF file with STL meshes.</p></section>
 <section aria-labelledby="b-how"><h2 id="b-how">How it works</h2>
 <a href="/simulators/assets/builder/workflow.svg"><img class="builder-diagram" src="/simulators/assets/builder/workflow.svg" alt="Six stages: start, understand, robot, build, check and decide. Changes make a new version. A private project record keeps the work between conversations." width="1120" height="640" loading="lazy"></a>
@@ -70,7 +70,7 @@ ${table('Evidence status', ['Status', 'Version ' + r.version], r.status)}</secti
 <p>Your projects stay on your computer. What you write, and the files the agent reads, go to your AI provider under the terms of your account.</p></section>
 <section aria-labelledby="b-licence"><h2 id="b-licence">Licence and versions</h2>
 <p>Programs under MIT, text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. You can use it commercially, and the simulators you build are yours. Each robot keeps its maker’s licence. Made by <a href="https://integrarobot.com">Integrarobot</a> for whyhumanoid, following the agent development method of <a href="https://timeforimportant.com">Time for Important</a>.</p>
-<ul>${releases.map((x) => `<li><a href="${SIMULATOR_BUILDER_PATH}${escape(x.file)}" download>Version ${escape(x.version)}</a>, ${escape(x.date)}, ${size(x)}</li>`).join('')}</ul>
+<ul>${releases.map((x) => `<li><a href="${SIMULATOR_BUILDER_PATH}${escape(x.file)}" download>Version ${escape(x.version)}</a>, ${escape(x.date)}, ${size(x)}${x.notice ? `. ${escape(x.notice.title)}: ${escape(x.notice.short)}` : ''}</li>`).join('')}</ul>
 <p class="builder-actions"><a href="/contact/">Tell us about a problem</a> <a href="/simulators/">Back to Simulators</a></p></section>
 </article>`,
   };
