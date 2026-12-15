@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/galaxea-kengo-161/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -17,7 +17,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Degrees of freedom and grippers**: 23+
 - **Sensors and compute**: Not disclosed
 - **Battery and charging**: Not disclosed; 2 h
-- **Software**: Not disclosed
+- **Software**: Galaxea G0 AI model for real-time decisions (Interesting Engineering); SDK not stated
 - **Voice**: Not disclosed
 - **Clothed**: No
 - **Autonomy and supervision**: Not quantified
@@ -47,9 +47,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Galaxea Kengo bipedal robot, official store page accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn, YouTube | https://galaxea-dynamics.com/
 - 2026-12-03 | Introduction-date review | 2026 | Galaxea Dynamics | Kengo public introduction | https://www.youtube.com/watch?v=t9sIxPqrc0E | Scope: Official June 2026 product presentation and August 2026 competition appearance establish this model in 2026; preserve year precision.
+- 2026-12-15 | Updated: Software | https://interestingengineering.com/videos/chinas-galaxea-dynamics-launches-its-bipedal-humanoid-called-kengo
 - <https://galaxea-dynamics.com/products/galaxea-kengo-proprietary-embodied-ai-bipedal-robot>
 - <https://galaxea-dynamics.com/>
 - <https://www.youtube.com/watch?v=t9sIxPqrc0E>
+- <https://interestingengineering.com/videos/chinas-galaxea-dynamics-launches-its-bipedal-humanoid-called-kengo>
 
 ## Per-attribute verification
 

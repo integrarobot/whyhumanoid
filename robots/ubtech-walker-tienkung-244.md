@@ -2,21 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-tienkung-244/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Specify the version: the 21-DoF unit has no hands or wrist joints and half the compute of the 42-DoF unit. Confirm revision, end effectors, territory, regulatory papers and delivery. Independent performance and deployment not established.
 
 ## Specifications
 
+- **Height (cm)**: 172
+- **Weight (kg)**: ~61 (21 DoF); ~73 (42 DoF)
+- **Runtime (hours)**: 3 working; 6 standing (maker)
+- **Running speed (km/h)**: 10 (sprint claim, maker)
 - **Unveiled**: 2025 (Walker Tienkung public launch)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: 21 (arms 4 each, no hands) or 42 (arms 7 each, 3-DoF head, two 6-DoF hands), by version (maker)
+- **Sensors and compute**: 3 depth cameras, IMU, 720p camera; Core i7 + Jetson AGX Orin 275 TOPS (21 DoF) or 2x Orin 550 TOPS and 2 six-axis force sensors (42 DoF) (maker)
+- **Battery and charging**: Two hot-swappable batteries, 30 Ah + 3 Ah (maker); charge time not stated
+- **Software**: ROS2; SDK and URDF; whole-body motor control and sensor interfaces open (maker)
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa, Funduino, Terra Robotics. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Robots Europa (retailer) lists EUR 62,093.45, subject to availability, tax basis not stated (2026-12-15). Also listed by Funduino and Terra Robotics; confirm version, country eligibility and lead time
 
 ## Company
 
@@ -28,12 +36,14 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Walker Tienkung; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Walker Tienkung; confirmed in UBTECH brochure v1.5 (21 and 42 DoF versions), checked 2026-12-15. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | UBTECH / HKEX | Walker Tienkung public launch | https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf#page=127 | Scope: Issuer Annual Report 2025 printed page 126 describes jointly launched model, distinct from original Tien Kung or 3.0.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg), Run (km/h), Buyer checks, Model checked | https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Humanoid-Robot.htm ; https://a.storyblok.com/f/298593/x/b9b4f5c422/walker-tienkung-brochure-v1-5.pdf
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Humanoid-Robot.htm>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-Tienkung-Intelligence-Humanoid-Humanoid-Robot.htm>
 - <https://funduino.com/products/ubtech-walker-tienkung>
 - <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0414/2026041401168.pdf#page=127>
+- <https://a.storyblok.com/f/298593/x/b9b4f5c422/walker-tienkung-brochure-v1-5.pdf>
 
 ## Per-attribute verification
 

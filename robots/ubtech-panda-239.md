@@ -2,21 +2,30 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-panda-239/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Built as a custom robot for the China Pavilion at Expo 2020 Dubai: ask whether a standard product and spares exist. Confirm revision, end effectors, territory, regulatory papers and delivery. Independent performance and deployment not established.
 
 ## Specifications
 
+- **Height (cm)**: 130
+- **Weight (kg)**: 63
+- **Payload or carry (kg)**: 1.5 per arm, extended (maker)
+- **Runtime (hours)**: 2 (combined working conditions, maker)
+- **Walking speed (km/h)**: 3 (maximum)
 - **Unveiled**: 2023-12-29 (Panda Youyou public appearance)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Degrees of freedom and grippers**: 41: legs 6x2, arms 7x2, hands 6x2, neck 3 (maker)
+- **Sensors and compute**: 2x Intel i7-8665U at 1.9 GHz (maker); vision, hearing, touch and environment perception
+- **Battery and charging**: Removable lithium battery, 54.6 V 10 Ah, 3.6 kg; 2 h charge (maker)
+- **Software**: ROSA framework (maker)
+- **Autonomy and supervision**: Maker claims U-SLAM navigation and autonomous path planning; required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Robots Europa (retailer) lists EUR 185,943.18, subject to availability, tax basis not stated (2026-12-15). Maker page offers contact only; confirm country eligibility and lead time
 
 ## Company
 
@@ -32,6 +41,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Checks recorded**: Manufacturer identity and commercial listing reviewed. Technical performance not graded.
 - **Model identity**: Panda; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2023-12-29 | UBTECH Robotics | Panda Youyou public appearance | https://www.linkedin.com/posts/ubtech-robotics\_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P | Scope: Issuer's listing-ceremony account explicitly documents Panda Youyou on stage at 29 December 2023 listing; later 2025 international shows are not first public year.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Software, Sensors / compute, Autonomy / supervision, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://www.robotseuropa.com/eu-es/UBTECH-Panda-Robot.htm ; https://www.ubtrobot.com/en/humanoid/products/panda-robot
 - <https://www.ubtrobot.com/en/humanoid/products/panda-robot>
 - <https://www.robotseuropa.com/eu-es/UBTECH-Panda-Robot.htm>
 - <https://www.linkedin.com/posts/ubtech-robotics_on-29-december-ubtech-robotics-9880hk-activity-7151483046372773890-Je-P>

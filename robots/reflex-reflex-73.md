@@ -2,25 +2,34 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/reflex-reflex-73/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask for the share of operator time against autonomous time, and who the remote operators are. Payload and battery are 2025 company figures without a datasheet
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Payload or carry (kg)**: Over 25 lb per arm; over 50 lb with both arms fully outstretched (second generation, 2025-03, company entry)
+- **Runtime (hours)**: 16+ (second generation, 2025-03, company entry)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-03 (Reflex public exhibition at MODEX 2024)
-- **Platform and mobility**: Wheeled humanoid; Reflex mobile manipulation platform.
+- **Platform and mobility**: Wheeled humanoid; Reflex mobile manipulation platform. Wheeled base under 2 ft x 2 ft that turns in place; vertical spine raises and lowers the upper body (second generation, 2025-03)
+- **Degrees of freedom and grippers**: Two arms with swappable grippers, including three-finger hands with built-in suction (second generation, 2025-03); DoF not stated
+- **Sensors and compute**: Head with multiple RGB sensors on an articulated neck, 180 degree field of view (second generation, 2025-03); compute not stated
+- **Battery and charging**: Battery in the wheeled base, 16+ h claimed (second generation, 2025-03); capacity and charging time not published
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Real-time remote teleoperation described as essential, with human-in-the-loop control expected for quite some time (2025-03)
 
 ## Market
 
-- **B2B clients**: Not disclosed
+- **Price and availability**: No price published. GXO signed a Robots-as-a-Service agreement to pilot it (2024-09-20)
+- **B2B clients**: GXO Logistics (pilot agreement, 2024-09-20)
 
 ## Company
 
@@ -50,8 +59,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://www.reflexrobotics.com/
 - 2026-11-23 | Platform / mobility only reviewed: Manufacturer explicitly calls it a wheeled humanoid. | https://www.reflexrobotics.com/
 - 2026-12-03 | Introduction-date review | 2024-03 | Reflex Robotics | Reflex public exhibition at MODEX 2024 | https://www.youtube.com/watch?v=ibaSW2xsIHs | Scope: Issuer's dated public trade-show footage identifies original family; later versions not separately counted in this generic record.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Platform / mobility, Autonomy / supervision, B2B Client, Buyer checks | https://www.mmh.com/article/gxo\_partners\_with\_reflex\_robotics\_to\_pilot\_deploy\_humanoid\_bots ; https://www.mmh.com/article/reflex\_robotics\_showcases\_humanoid\_robot
 - <https://www.reflexrobotics.com/>
 - <https://www.youtube.com/watch?v=ibaSW2xsIHs>
+- <https://www.mmh.com/article/gxo_partners_with_reflex_robotics_to_pilot_deploy_humanoid_bots>
+- <https://www.mmh.com/article/reflex_robotics_showcases_humanoid_robot>
 
 ## Per-attribute verification
 

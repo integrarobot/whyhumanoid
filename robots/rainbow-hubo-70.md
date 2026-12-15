@@ -2,24 +2,30 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rainbow-hubo-70/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The name covers several generations (HUBO 2004, HUBO 2, DRC-HUBO+). The row mixes family data: 120 cm and 43 kg have no generation attached. Historical platform, not a current product.
 
 ## Specifications
 
 - **Height (cm)**: 120
 - **Weight (kg)**: 43
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 7 held by the hands (HUBO 2, Engadget 2012)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
-- **Running speed (km/h)**: Not disclosed
+- **Running speed (km/h)**: 4 (HUBO 2, Engadget 2012)
 - **Unveiled**: 2004 (HUBO family first public platform)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
+- **Platform and mobility**: Bipedal humanoid research platform
+- **Battery and charging**: HUBO 2: walks 2 km per charge (Engadget, 2012); capacity and hours not stated
 - **Software**: BLDC/DC actuators; onboard real-time controller; 38 DOF
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: Historical price: HUBO 2 at USD 400,000 (Engadget, 2012-06). No current offer found; the maker presents HUBO as heritage.
 - **B2B clients**: Research platform; MIT, Google and other institutes
 
 ## Company
@@ -44,9 +50,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Hubo | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Careers | https://www.rainbow-robotics.com/
 - 2026-12-03 | Introduction-date review | 2004 | Rainbow Robotics | HUBO family first public platform | https://rainbow-robotics.com/en/company/heritage-story/ | Scope: Maker history dates original HUBO to 2004 under KAIST; not the later founding of Rainbow Robotics or the 2015 DRC-HUBO generation.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Battery / charging, Run (km/h), Platform / mobility, Buyer checks | https://www.engadget.com/2012-06-03-hubo-2-articulated-hands-400-k.html ; https://rainbow-robotics.com/en/company/heritage-story/
 - <https://news.samsung.com/sg/samsung-electronics-to-become-largest-shareholder-in-rainbow-robotics-accelerating-future-robot-development>
 - <https://www.rainbow-robotics.com/>
 - <https://rainbow-robotics.com/en/company/heritage-story/>
+- <https://www.engadget.com/2012-06-03-hubo-2-articulated-hands-400-k.html>
 
 ## Per-attribute verification
 

@@ -2,24 +2,30 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/rhoda-undisclosed-model-75/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Durability claim is 3 years of continuous operation at rated payload; ask for test evidence, robot name, specification sheet and named customer references
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 25 rated; 40 peak (maker; per-arm or total not stated)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Wheeled base, brakes in every actuator, safety-rated vision (maker); robot name not published
+- **Software**: Direct Video-Action model (FutureVision), pre-trained on web video and adapted with 1-10 hours of robot trajectory data (maker)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Maker reports 95.1% success on a bottle-sorting and crate-transport workflow (2026-11-03); intervention rate in customer sites not published
 
 ## Market
 
+- **Price and availability**: No price published; consultation form for work at customer facilities (maker, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -33,12 +39,17 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 [Company profile](https://whyhumanoid.com/companies/rhoda/)
 
+- [Website](<https://www.rhoda.ai/>)
+
 ## Sources and checks
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
 - **Model identity**: Not disclosed | technical specifications pending; partial website/funding review
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Software, Platform / mobility, Autonomy / supervision, Web, Buyer checks | https://www.rhoda.ai/ ; https://www.rhoda.ai/research/mobile-dva
+- <https://www.rhoda.ai/>
+- <https://www.rhoda.ai/research/mobile-dva>
 
 ## Per-attribute verification
 

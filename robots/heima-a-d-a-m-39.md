@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/heima-a-d-a-m-39/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,6 +19,7 @@ Confirm specifications, payload, runtime, safety and support; figures not indepe
 - **Unveiled**: 2025 (A.D.A.M. public introduction)
 - **Platform and mobility**: Full-body humanoid for developers
 - **Degrees of freedom and grippers**: &gt;25 DoF; claimed peak torque 360 N·m
+- **Sensors and compute**: IMU and joint torque readings exposed in the maker SDK sample; cameras and compute not stated
 - **Software**: Open SDK; local control; reinforcement learning and sim-to-real
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
@@ -49,6 +50,7 @@ Confirm specifications, payload, runtime, safety and support; figures not indepe
 - **Model identity**: A.D.A.M.; corporate platform specifications
 - 2026-11-19 | Corrected: Release Not disclosed → Q1 2026 (official platform launch date claimed by company; deliveries unverified | https://www.heimarobotics.com/
 - 2026-12-03 | Introduction-date review | 2025 | Heima | A.D.A.M. public introduction | https://www.prnewswire.com/news-releases/heima-inc-introduces-adam-the-future-of-home-living-302400883.html | Scope: Company-issued public introduction precedes claimed Q1 2026 platform launch; sales and deliveries remain separate.
+- 2026-12-15 | Updated: Sensors / compute | https://www.heimarobotics.com/
 - <https://www.heimarobotics.com/>
 - <https://www.prnewswire.com/news-releases/heima-inc-introduces-adam-the-future-of-home-living-302400883.html>
 

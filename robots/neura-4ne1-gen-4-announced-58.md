@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/neura-4ne1-gen-4-announced-58/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-request signed configuration specifications
+The 180 cm / 80 kg figures are not confirmed for Gen 4; request signed configuration specifications. The maker says Gen 4 is 20% lighter than its predecessor without giving a mass.
 
 ## Specifications
 
@@ -27,7 +27,7 @@ request signed configuration specifications
 
 ## Market
 
-- **Price and availability**: Not disclosed; Gen 4 being prepared for series production
+- **Price and availability**: Price not disclosed; maker page takes reservations (Reserve 4NE1). Gen 4 being prepared for series production and already running in NEURA Gyms (maker, checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -60,6 +60,7 @@ request signed configuration specifications
 - 2026-11-19 | Corrected: N Not disclosed → 2026-10-22 (4NE1 Gen 4 launch, TUM RoboGym Munich) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
 - 2026-11-19 | Corrected: W No → Yes (black textile outer skin, Gen 4) | https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
 - 2026-12-03 | Introduction-date review | 2026-10 | NEURA Robotics | 4NE1 Gen 4 reveal at RoboGym opening | https://www.youtube.com/watch?v=\_76mR2pA0mA | Scope: Official opening and reveal video published 26 October 2026; month precision avoids treating upload day as event date. Earlier 4NE1 generations not used.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://neura-robotics.com/products/4ne1/; https://neura-robotics.com/tum-robogym-munich-4ne1-gen4-launch/
 - <https://neura-robotics.com/record-series-c/>
 - <https://neura-robotics.com/products/4ne1/>
 - <https://neura-robotics.com/>

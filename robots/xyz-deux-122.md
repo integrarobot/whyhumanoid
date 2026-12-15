@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/xyz-deux-122/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -16,13 +16,13 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 - **Unveiled**: 2026-07-24 (DEUX public introduction)
 - **Platform and mobility**: Bimanual manipulator with omnidirectional base
 - **Degrees of freedom and grippers**: 32 DoF: arms 7×2; hands 7×2; lift 1; base 3
-- **Sensors and compute**: High-res dual camera + 220° ultra-wide lens (MIPI CSI-2); Meta Quest dual-hand teleoperation tracking
+- **Sensors and compute**: NVIDIA Thor optional, sold separately. High-res dual camera, 220° ultra-wide lens (MIPI CSI-2) and Meta Quest dual-hand tracking are described for the Glove X data glove, not the robot (maker)
 - **Battery and charging**: 24 V, 60 Ah (1,440 Wh)
-- **Software**: 1,000 Hz CAN-FD control
+- **Software**: 1,000 Hz CAN-FD control; ROS 2 support, Python, DEUX Controller (maker)
 
 ## Market
 
-- **Price and availability**: Website lists USD 39,900 / 29,900 options; exact configuration unconfirmed
+- **Price and availability**: Pre-order: DEUX USD 29,900; Mobile DEUX USD 39,900; Glove X USD 3,900 per unit. NVIDIA Thor compute sold separately (maker)
 
 ## Company
 
@@ -44,6 +44,7 @@ Specify the system included in each price; 11 kg combined does not mean 11 per a
 - **Model identity**: DEUX; 35 kg base + 25 kg robot
 - 2026-11-19 | https://xyzcorp.imweb.me/DEUX
 - 2026-12-03 | Introduction-date review | 2026-07-24 | XYZ Robotics | DEUX public introduction | https://www.youtube.com/watch?v=tqhQTiX0NPw | Scope: Official EVERYDAY HUMANOID, DEUX introduction video.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Software | https://xyzcorp.imweb.me/DEUX
 - <https://xyzcorp.imweb.me/DEUX>
 - <https://www.youtube.com/watch?v=tqhQTiX0NPw>
 

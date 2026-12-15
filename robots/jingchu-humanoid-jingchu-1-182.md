@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/jingchu-humanoid-jingchu-1-182/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -18,13 +18,13 @@ Knee linear actuators (planetary roller screw); confirm hand option
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2025-02-05 (Jingchu 1 public presentation)
 - **Platform and mobility**: Bipedal humanoid; planetary roller-screw linear actuators at knees; education and service
-- **Degrees of freedom and grippers**: 26 without hands
-- **Sensors and compute**: 6-core CPU, 32-core GPU, 67 TOPS
-- **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Degrees of freedom and grippers**: 26 without hands; 6-DoF humanoid hands fitted as standard (maker)
+- **Sensors and compute**: LiDAR; 2 RGBD depth cameras; 6-axis IMU; 6-core CPU, 32-core GPU, 67 TOPS
+- **Battery and charging**: 48 V, 20 Ah; about 8 h combined use (maker); charging not stated
+- **Software**: Python / C++ SDK with documentation; whole-body motor control interface open (maker)
 - **Voice**: Voice interaction, LLM access (company)
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Autonomous navigation, voice interaction and large language model access for research use (maker); supervision not stated
 
 ## Market
 
@@ -51,6 +51,7 @@ Knee linear actuators (planetary roller screw); confirm hand option
 - **Model identity**: 荆楚一号 JingChu 1, jingchurobot.cn product page accessed 2026-11-19 (Hubei Jingchu Humanoid Robot)
 - 2026-11-19 | Added: Careers | https://www.jingchurobot.cn/
 - 2026-12-03 | Introduction-date review | 2025-02-05 | Hubei Daily | Jingchu 1 public presentation | https://epaper.hubeidaily.net/pc/attachment/202502/25/1a60a0ed-529f-4307-83a4-7407183bbe57.pdf#page=1 | Scope: Contemporaneous provincial newspaper explicitly dates presentation 5 February 2025.
+- 2026-12-15 | Updated: Battery / charging, DoF / grippers, Sensors / compute, Software, Autonomy / supervision | https://www.jingchurobot.cn/product\_detail/1.html
 - <https://www.jingchurobot.cn/product_detail/1.html>
 - <https://www.jingchurobot.cn/>
 - <https://epaper.hubeidaily.net/pc/attachment/202502/25/1a60a0ed-529f-4307-83a4-7407183bbe57.pdf#page=1>

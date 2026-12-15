@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robros-igris-79/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Match robot and SDK versions: robots on v2.1.3 return positive error codes, so code written for SDK v2.1.1 can miss failures (maker developer site)
 
 ## Specifications
 
@@ -13,13 +17,18 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-02 (IGRIS public unveiling)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Legged humanoid for indoor collaboration; slopes and stairs claimed (IGRIS-C, maker)
+- **Degrees of freedom and grippers**: IGRIS-C: arms 7 each, hands 6 each, neck 2, waist 3, legs 6 each (maker)
+- **Sensors and compute**: RGB stereo and depth camera, 6-axis IMU, encoders (IGRIS-C, maker); compute not stated
+- **Battery and charging**: 17,000 mAh, 48 V; direct charge, 2.5 h (IGRIS-C, maker); runtime not published
+- **Software**: Linux, Cyclone DDS, C++ and Python APIs; reinforcement and imitation learning (IGRIS-C, maker)
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Supplied with a Master Arm for teleoperation; autonomy level not published (IGRIS-C, maker)
 
 ## Market
 
+- **Price and availability**: Available in South Korea, global inquiries welcomed; no price published (maker, checked 2026-12-15)
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -41,10 +50,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Inherited specifications not revalidated
-- **Model identity**: Igris | technical specifications pending; partial website/funding review
+- **Model identity**: IGRIS-C, robros.co.kr product page checked 2026-12-15 (154 cm, 56 kg)
 - 2026-12-03 | Introduction-date review | 2025-02 | ROBROS | IGRIS public unveiling | https://www.robros.co.kr/en/news/62a18152-3813-47f5-a346-daccfb95c739 | Scope: Issuer release 19 February 2025 dates its unveiling to Korea Robot Conference, 12–15 February. No inference of IGRIS-C date.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Autonomy / supervision, Buyer checks, Model checked | https://www.robros.co.kr/en/igrisc ; https://www.robros.co.kr/en/developers
 - <https://robros.co.kr/>
 - <https://www.robros.co.kr/en/news/62a18152-3813-47f5-a346-daccfb95c739>
+- <https://www.robros.co.kr/en/igrisc>
+- <https://www.robros.co.kr/en/developers>
 
 ## Per-attribute verification
 

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/phybot-m1-63/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The backflip and 530 N·m peak joint torque are company demonstrations, not payload or work capacity. Ask for payload, runtime, hands and a firm price.
 
 ## Specifications
 
@@ -14,12 +18,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (PHYBOT M1 public introduction)
 - **Platform and mobility**: Bipedal humanoid; PHYBOT M1.
+- **Sensors and compute**: 3D LiDAR, stereo cameras and IMU; NVIDIA Jetson Orin with Intel Core i7 (press, from company data)
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: Target price below USD 42,000 (press, 2025-11); no confirmed list price, order route or delivery date found
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -43,9 +49,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: M1 | technical specifications pending; partial website/funding review
 - 2026-11-23 | Platform / mobility only reviewed: Official page documents leg/foot dimensions, 7 DoF per leg and walking. | https://www.phybot.tech/en/phybot-m1
 - 2026-12-03 | Introduction-date review | 2025 | Tsinghua alumni public profile / The Paper | PHYBOT M1 public introduction | https://www.thepaper.cn/newsDetail\_forward\_32629082 | Scope: Affiliated alumni profile explicitly records M1 global announcement 21 November 2025. Earlier July 2025 exhibition reporting may refer to a preceding M1 configuration; use year only, not a precise first-day claim.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Buyer checks | https://www.humanoidsdaily.com/news/phybot-m1-debuts-with-a-backflip-and-a-most-powerful-claim
 - <https://www.phybot.tech/>
 - <https://www.phybot.tech/en/phybot-m1>
 - <https://www.thepaper.cn/newsDetail_forward_32629082>
+- <https://www.humanoidsdaily.com/news/phybot-m1-debuts-with-a-backflip-and-a-most-powerful-claim>
 
 ## Per-attribute verification
 

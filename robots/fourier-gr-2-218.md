@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/fourier-gr-2-218/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -19,9 +19,9 @@ Confirm hand variant, hardware/software revision and supplied compute. Approx. 3
 - **Unveiled**: 2024-09 (GR-2 public unveiling)
 - **Platform and mobility**: Full-size research bipedal humanoid; OEM reports experimental applications, not independently verified commercial operation
 - **Degrees of freedom and grippers**: Up to 53 actuators with optional 12-DoF hands; 6 per leg, 7 per arm, 1 waist, 2 head; standard hands 6 DoF each
-- **Sensors and compute**: Stereo camera, 6-axis IMU; Intel Core i7 14-core motion-control computer; OEM lists separate ARM perception module with 6 TOPS; verify supplied configuration
+- **Sensors and compute**: Stereo camera, 6-axis IMU; Intel Core i7 14-core computer; optional 275 TOPS module; 6 tactile arrays on 12-DoF hands (brochure); documentation lists a 6 TOPS ARM perception module: verify supplied configuration
 - **Battery and charging**: Approx. 950 Wh lithium-ion; approx. 2 h runtime and 2 h charge; 39.6 V nominal; conditions not specified
-- **Software**: Fourier GRX SDK and OEM documentation; interfaces and configuration must be confirmed for GR-2
+- **Software**: Ubuntu 20.04; Fourier GRX SDK; supports NVIDIA Isaac Lab, ROS and Mujoco (maker brochure); confirm interfaces for the supplied GR-2
 - **Voice**: OEM describes voice-interaction module and speakers
 - **Clothed**: Not established for this configuration
 - **Autonomy and supervision**: Research/development platform; OEM experimental-use claims have no reviewed independent success rate, intervention rate or commercial-fleet evidence
@@ -52,9 +52,11 @@ Confirm hand variant, hardware/software revision and supplied compute. Approx. 3
 - **Checks recorded**: OEM GR-2 introduction: product composition, computer performance and core parameter table. Older brochure URL now returns HTML and is not used as a live PDF specification. Launch release issued by Fourier; not independent validation. Shared corporate links/classification inherited, not re-audited.
 - **Model identity**: Fourier GR-2, OEM documentation checked 2026-12-01; standard 6-DoF hands versus optional 12-DoF hands; not GR-1
 - 2026-12-03 | Introduction-date review | 2024-09 | Fourier | GR-2 public unveiling | https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html | Scope: Company-issued September 2024 release; month precision avoids treating international press publication day as exact first local reveal.
+- 2026-12-15 | Updated: Software, Sensors / compute | https://www.fftai.com/pdf/en/gr2.pdf
 - <https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/>
 - <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262432.html>
 - <https://www.prnewswire.com/news-releases/fourier-unveils-the-next-generation-humanoid-robot-gr-2-302262068.html>
+- <https://www.fftai.com/pdf/en/gr2.pdf>
 
 ## Per-attribute verification
 

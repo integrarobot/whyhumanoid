@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/unix-wanda-94/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Confirm the generation: the maker page documents Wanda 2.0 while the family dates from 2024. Minimum passage width is 75 cm, so measure doorways. Mass is not published.
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
+- **Height (cm)**: 140-168 (adjustable, Wanda 2.0)
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
-- **Walking speed (km/h)**: Not disclosed
+- **Payload or carry (kg)**: 12 both arms combined (Wanda 2.0, maker)
+- **Runtime (hours)**: 8-16 (Wanda 2.0, maker; activity not stated)
+- **Walking speed (km/h)**: 5.4 (wheeled maximum, Wanda 2.0)
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024-12 (Wanda family public introduction)
-- **Platform and mobility**: Wheeled dual-arm humanoid; Wanda, not the separate Martian bipedal robot.
+- **Platform and mobility**: Wheeled dual-arm humanoid; Wanda, not the separate Martian bipedal robot. Wanda 2.0: differential-drive base, 280 mm lift, minimum passage width 75 cm.
+- **Degrees of freedom and grippers**: Wanda 2.0: 8-DoF arms with 982 mm reach, 2-DoF head, two-finger gripper; total DoF not stated
+- **Sensors and compute**: Wanda 2.0: dual RGB and RGB-D head cameras, 6-microphone array, 360-degree LiDAR and ultrasonic sensor on the base; up to 275 TOPS
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Maker claims autonomous perception, manipulation and workflow coordination; no supervision data published
 
 ## Market
 
+- **Price and availability**: Offered by the maker through a contact form as Wanda 2.0; no price shown (checked 2026-12-15).
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -47,10 +55,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Investors, Rounds | https://cn.chinadaily.com.cn/a/202611/09/WS6af1810de4b0e14252fca040.html ; https://www.unix-group.ai/cn/News
 - 2026-11-23 | Platform / mobility only reviewed: Official product menu explicitly distinguishes Wanda wheeled platform from Martian. | https://www.unix-group.ai
 - 2026-12-03 | Introduction-date review | 2024-12 | UniX AI | Wanda family public introduction | https://www.unix-group.ai/cn/News?page=8 | Scope: Official news archive identifies Wanda 2.0 public appearance at Robot World on 30 December 2024, with launch activity starting 23 December. Family-level date, no delivery assumption.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), DoF / grippers, Sensors / compute, Platform / mobility, Autonomy / supervision, Height (cm), Walk (km/h), Buyer checks | https://www.unix-group.ai/Wanda
 - <https://www.unix-group.ai/>
 - <https://cn.chinadaily.com.cn/a/202611/09/WS6af1810de4b0e14252fca040.html>
 - <https://www.unix-group.ai/cn/News>
 - <https://www.unix-group.ai/cn/News?page=8>
+- <https://www.unix-group.ai/Wanda>
 
 ## Per-attribute verification
 

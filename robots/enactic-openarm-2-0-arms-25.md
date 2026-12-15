@@ -2,22 +2,24 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/enactic-openarm-2-0-arms-25/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-The available page extraction contains zero-valued counters; specifications remain unverified
+Payload includes the end effector: a 1.5 kg tool leaves 2.6 kg nominal. Check the vendor: some listed makers are unevaluated or did not pass the project review. Website HTML shows zero-valued counters: do not use as specifications.
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 4.1 nominal / 6.0 peak per arm, including the end effector (maker definitions: 1 min hold; 3 s move plus 1 s hold, worst posture)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2026 (OpenArm 02 public introduction)
 - **Platform and mobility**: Arms for fixed mounting or a lift-equipped cell
+- **Degrees of freedom and grippers**: 7 DoF per arm; compact parallel gripper (maker, version 2.0)
+- **Sensors and compute**: In-hand camera in the gripper; optional ZED mini head stereo camera (maker, version 2.0)
 - **Software**: Open CAD, firmware, control and simulation
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
@@ -25,6 +27,7 @@ The available page extraction contains zero-valued counters; specifications rema
 
 ## Market
 
+- **Price and availability**: Sold as kit or assembled. OpenArm 2.0: from USD 6,500 (WowRobo, certified; 20-40 days; worldwide); USD 6,280 without or 7,080 with camera (Cereboto); RT Corporation (Japan) by quotation. Listed by the project, 2026-12; tax basis not stated.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -49,8 +52,12 @@ The available page extraction contains zero-valued counters; specifications rema
 - **Model identity**: OpenArm: component / bimanual platform; not a complete humanoid
 - 2026-11-19 | Added: YouTube | https://openarm.dev/
 - 2026-12-03 | Introduction-date review | 2026 | Enactic | OpenArm 02 public introduction | https://enactic.ai/ | Scope: Maker news dates announcement 4 March 2026; formal OpenArm 2.0 release by Reazon 19 May 2026. Preserve year only pending version-name equivalence.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), DoF / grippers, Sensors / compute, Buyer checks | https://docs.openarm.dev/purchase ; https://docs.openarm.dev/hardware/openarm-2.0/general ; https://docs.openarm.dev/
 - <https://openarm.dev/>
 - <https://enactic.ai/>
+- <https://docs.openarm.dev/purchase>
+- <https://docs.openarm.dev/hardware/openarm-2.0/general>
+- <https://docs.openarm.dev/>
 
 ## Per-attribute verification
 

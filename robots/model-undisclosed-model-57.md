@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/model-undisclosed-model-57/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -20,6 +20,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
+- **Price and availability**: Prototype shown in January 2026 while the company began pre-seed fundraising; no sale offer found
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -41,6 +42,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Corrected: C https://model.inc/ → Not found | https://model.inc/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: Not found
 - 2026-12-03 | Introduction-date review | 2026 | Andra Keay, Robots &amp; Startups / Silicon Valley Robotics | First public look at Model.inc humanoid prototype | https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit | Scope: First-hand event recap dated 17 January 2026 says Model.inc came out of stealth to give attendees a first look at its new humanoid, naming founders Jonas Blanck, Josh Chen and Tom Jacobs. The historical model.inc link exactly matches the original source domain of this catalogue row. This is a robot presentation, not merely fundraising. Keep year precision and unpublished product name; current parked-domain ownership is not attributed to the maker.
+- 2026-12-15 | Updated: Price / availability | https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit
 - <https://model.inc/>
 - <https://robotsandstartups.substack.com/p/unitree-launches-r1-humanoid-at-circuit>
 

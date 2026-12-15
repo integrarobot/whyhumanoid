@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/apptronik-apollo-2-7/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -20,7 +20,7 @@ Request Apollo 2 specifications and configuration
 - **Platform and mobility**: Modular mobility: bipedal or wheeled base
 - **Degrees of freedom and grippers**: Dexterous manipulation; DoF count unpublished on page
 - **Sensors and compute**: Artemis perception and planning; chip unspecified
-- **Battery and charging**: Swappable batteries; opportunity charging and tethered power
+- **Battery and charging**: Swappable batteries; opportunity charging and tethered power; maker says swapping supports 7x22 operation; capacity and runtime per battery not published
 - **Software**: Artemis; Fleet Connect; Google DeepMind / Gemini Robotics collaboration
 - **Voice**: Voice, listening and LED indicators
 - **Clothed**: No
@@ -64,6 +64,7 @@ Request Apollo 2 specifications and configuration
 - **Checks recorded**: Funding checked (scope in notes); Specifications / identity reviewed (limitations in notes)
 - **Model identity**: Apollo 2
 - 2026-12-03 | Introduction-date review | 2026-06-30 | Apptronik | Apollo 2 public unveiling | https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work | Scope: Issuer explicitly unveils Apollo 2 on 30 June 2026. Original Apollo presentation in 2023 does not date Apollo 2.
+- 2026-12-15 | Updated: Battery / charging | https://apptronik.com/apollo/apollo-2
 - <https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a>
 - <https://apptronik.com/apollo/apollo-2>
 - <https://apptronik.com/product-page>

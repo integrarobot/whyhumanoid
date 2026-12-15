@@ -2,25 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/elite-robots-centaur-g1-176/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Spec table on page is garbled in text capture; full parameter sheet is a download. Specs not verified
+Maker figures; height, weight, speed and runtime not found on the page. Full parameter sheet is a download. Chassis positioning is ±10 mm: check it against the task tolerance
 
 ## Specifications
 
 - **Height (cm)**: Not verified
 - **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
+- **Payload or carry (kg)**: 5 per arm maximum (maker)
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2026 (Centaur-G1 unveiling)
 - **Platform and mobility**: Wheeled dual-arm humanoid
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Degrees of freedom and grippers**: 20 whole body; 7 per arm (maker)
+- **Sensors and compute**: LiDAR; head RGB-D camera; stereo close-range wrist cameras; six-axis force sensor at the end effector (maker)
+- **Battery and charging**: 48 V, 40 Ah (maker); charging not stated
 - **Software**: Primo industrial embodied-AI model platform (multimodal perception, world model, RL)
 - **Voice**: Not verified
 - **Clothed**: Not verified
@@ -54,6 +54,7 @@ Spec table on page is garbled in text capture; full parameter sheet is a downloa
 - 2026-11-19 | Added: Careers, LinkedIn | https://www.elibot.com/ ; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: YouTube | Official channel found via web search (@eliterobots\_official)
 - 2026-12-03 | Introduction-date review | 2026 | Suzhou Industrial Park government | Centaur-G1 unveiling | https://www.sipac.gov.cn/szgyyqenglish/News/202606/6768a182bf4e40f691a287a9613f9a03.shtml | Scope: Official local government report on 4 June says recently unveiled; year precision, not report date as exact event day.
+- 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Buyer checks | https://www.elibot.com/product/wheeled
 - <https://www.elibot.com/product/wheeled>
 - <https://www.elibot.com/>
 - <https://www.sipac.gov.cn/szgyyqenglish/News/202606/6768a182bf4e40f691a287a9613f9a03.shtml>

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/wirobotics-allex-100/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Two configurations: the upper body shown in 2025 and the planned Mobile ALLEX. Ask which is deliverable, with price and payload; the automotive validation was still under discussion.
 
 ## Specifications
 
@@ -14,12 +18,15 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-08-18 (ALLEX upper-body unveiling)
 - **Platform and mobility**: Torso or arms; ALLEX upper-body humanoid, currently without lower body. Wheeled expansion is a separate configuration.
+- **Degrees of freedom and grippers**: 15-DoF hands; gravity-compensated waist (maker); total DoF not confirmed in the sources reviewed
+- **Sensors and compute**: Whole-body force control without external sensors (maker); cameras and compute not stated
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: No price published. Maker plans a research platform in 2026, "Mobile ALLEX" for research institutions, and mass-production readiness for late 2027
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -44,11 +51,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: LinkedIn, Investors, Rounds | LinkedIn company page found via web search (slug and company description match official site) ; https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html ; https://www.hankyung.com/article/202605159559O
 - 2026-11-23 | Platform / mobility only reviewed: Official Form Factor: general-purpose humanoid robot upper body, currently without lower body. | https://corp.wirobotics.com/en/product/allex
 - 2026-12-03 | Introduction-date review | 2025-08-18 | WIRobotics / PRNewswire | ALLEX upper-body unveiling | https://www.prnewswire.com/news-releases/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness-302532078.html | Scope: Initial upper-body platform, not a later complete biped or claimed commercial delivery.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Buyer checks | https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html ; https://theaiinsider.tech/2025/08/20/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness/
 - <https://www.wirobotics.com/>
 - <https://www.prnewswire.com/news-releases/wirobotics-secures-approximately-krw-100-billion-usd-68-million-series-b-funding-302772164.html>
 - <https://www.hankyung.com/article/202605159559O>
 - <https://corp.wirobotics.com/en/product/allex>
 - <https://www.prnewswire.com/news-releases/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness-302532078.html>
+- <https://theaiinsider.tech/2025/08/20/wirobotics-unveils-allex-a-general-purpose-humanoid-with-human-like-responsiveness/>
 
 ## Per-attribute verification
 

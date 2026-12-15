@@ -2,29 +2,31 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/igus-iggy-rob-42/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Separate claimed savings/ROI from measured results; request complete-system specifications
+Separate claimed savings/ROI from measured results. Arm payload and weight are not published: the 50 kg and 100 kg figures belong to the ReBeL Move base. Ask for the CE declaration of the complete robot.
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
+- **Height (cm)**: 170 (approximate, maker)
 - **Weight (kg)**: Not disclosed
 - **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Runtime (hours)**: 8 (moving, one charge, maker)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025-04-16 (Iggy Rob public introduction)
 - **Platform and mobility**: Mobile manipulator with torso; ReBeLMove base
-- **Degrees of freedom and grippers**: Arms based on ReBeL cobots; total DoF unconfirmed
-- **Software**: Not found
+- **Degrees of freedom and grippers**: Two arms based on ReBeL cobots and two bionic hands; total DoF unconfirmed
+- **Sensors and compute**: LiDAR and 3D cameras for object detection (maker); models not stated
+- **Software**: igus Robot Control; ROS 2 interface; fleet management interface written by igus as VDE 5050
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 
 ## Market
 
+- **Price and availability**: EUR 47,999 at launch (maker, 2025-04-16; tax basis not stated), with a test-before-invest programme. Current price and availability to be confirmed.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -48,6 +50,7 @@ Separate claimed savings/ROI from measured results; request complete-system spec
 - **Model identity**: Iggy Rob; igus platform
 - 2026-11-19 | Added: LinkedIn, Careers | https://www.igus.com/
 - 2026-12-03 | Introduction-date review | 2025-04-16 | igus | Iggy Rob public introduction | https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/ | Scope: Original industrial platform; not 2026 Iggy Rob Home.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Height (cm), DoF / grippers, Sensors / compute, Software, Buyer checks | https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/
 - <https://www.igus.com/automation/news/humanoid-robot>
 - <https://www.igus.com/>
 - <https://presse.igus.de/fuer-unter-50-000-euro-igus-stellt-humanoiden-roboter-iggy-rob-vor/>

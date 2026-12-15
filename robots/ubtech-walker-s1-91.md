@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-s1-91/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Maker site also sells the newer Walker S2: confirm S1 supply and support. A retailer price far below its S2 price (EUR 124,182.12) needs a written quote with configuration
 
 ## Specifications
 
@@ -18,9 +22,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Software**: LLM-based general task planning; semantic VSLAM navigation; learning-based whole-body motion control (company page)
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Maker describes LLM task planning, semantic VSLAM navigation and work with AMRs/AGVs on car assembly lines; supervision and intervention rates not published
 
 ## Market
 
+- **Price and availability**: Contact UBTECH. Robots Europa (retailer) lists EUR 35,823.14, subject to availability, tax basis not stated (2026-12-15)
 - **B2B clients**: Foxconn
 
 ## Company
@@ -56,12 +62,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Corrected: Release Not disclosed → 2024-10-14 (Walker S1 introduction, UBTECH on X) | https://x.com/UBTECHRobotics (post 2024-10-14, cited in https://www.roboticgizmos.com/ubtech-walker-s1/)
 - 2026-11-23 | Platform / mobility only reviewed: Official product describes stable walking; official treadmill demonstration https://www.youtube.com/watch?v=UHe1zSQwep0 | https://www.ubtrobot.com/en/humanoid/products/walker-s1
 - 2026-12-03 | Introduction-date review | 2024-10 | UBTECH Robotics | Walker S1 introduction | https://www.youtube.com/watch?v=UBbk18oZbTc | Scope: Official video dated 13 October and China announcement 14 October; month precision avoids timezone ambiguity.
+- 2026-12-15 | Updated: Price / availability, Autonomy / supervision, Buyer checks | https://www.robotseuropa.com/eu-es/UBTECH-Walker-S1-Industrial-Humanoid-Robot.htm ; https://www.ubtrobot.com/en/humanoid/products/walker-s1
 - <https://www.ubtrobot.com/en/>
 - <https://www.ubtrobot.com/en/humanoid/products/walker-s1>
 - <https://x.com/UBTECHRobotics>
 - <https://www.roboticgizmos.com/ubtech-walker-s1/>
 - <https://www.youtube.com/watch?v=UHe1zSQwep0>
 - <https://www.youtube.com/watch?v=UBbk18oZbTc>
+- <https://www.robotseuropa.com/eu-es/UBTECH-Walker-S1-Industrial-Humanoid-Robot.htm>
 
 ## Per-attribute verification
 

@@ -2,21 +2,25 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/robotera-m7-237/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review. Height and weight cover the upper body only: confirm whether the mobile chassis is included in the price
 
 ## Specifications
 
+- **Height (cm)**: 79.2 (upper body only)
+- **Weight (kg)**: 33 (upper body only)
 - **Unveiled**: 2025-07 (M7 half-body module product introduction)
-- **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Platform and mobility**: Upper-body humanoid: mounted on a mobile chassis or at a fixed workstation; upgrade path to L7 (distributor page)
+- **Degrees of freedom and grippers**: 43 total; 7-axis arms; five-finger hands with 12 DoF
+- **Sensors and compute**: Binocular vision and 3D LiDAR; compute not stated
+- **Autonomy and supervision**: Full-body teleoperation with Meta Quest (distributor page); autonomy level and required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: EUR 95,528.37 at Robots Europa (distributor, checked 2026-12-15), subject to availability. Tax basis not stated; country eligibility, stock and lead time require confirmation
 
 ## Company
 
@@ -33,6 +37,7 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 - **Model identity**: M7; manufacturer identity and commercial listing reviewed, checked 2026-12-03. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.robotera.com/en/robotics/M7.html
 - 2026-12-03 | Introduction-date review | 2025-07 | IPO Zaozhidao, Stone Jin, via Leju Finance | M7 half-body module product introduction | https://m.lejucaijing.com/news-7397095572492711186.html | Scope: Contemporaneous 20 November 2025 product chronology explicitly says July 2025 introduction of L7 and its half-body module M7. National Embodied Intelligence Pilot Base catalogue independently states M7 released in July 2025. This names M7 itself rather than inheriting L7 date or later deployment/firmware timestamps. Month precision retained. | Corroboration: https://www.jszn.cn/article/93741897247374849
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Platform / mobility, Autonomy / supervision, Height (cm), Weight (kg), Buyer checks | https://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm
 - <https://www.robotera.com/en/robotics/M7.html>
 - <https://www.robotseuropa.com/eu-es/Robotera-M7-Upper-Body-Humanoid-Robot.htm>
 - <https://m.lejucaijing.com/news-7397095572492711186.html>

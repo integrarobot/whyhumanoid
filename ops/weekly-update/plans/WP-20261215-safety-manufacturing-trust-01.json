@@ -1,0 +1,3607 @@
+{
+  "contract": "whyhumanoid/workbook-plan@1",
+  "plan_id": "WP-20261215-safety-manufacturing-trust-01",
+  "created_at": "2026-12-15T12:43:24Z",
+  "created_by": "Claude",
+  "basis": {
+    "workbook_modified_time": "2026-12-15T11:32:15.633Z"
+  },
+  "private_payload": {
+    "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+    "cells": 296,
+    "sha256": "c4d75db87ca390098581ad7d90d36c381a00c2fa41b532676961a72e897e8cc1"
+  },
+  "editions": [
+    {
+      "edition_id": "source:2025-11-24:safety-evidence-2-safe-agility-field-nrtl",
+      "url": "https://www.agilityrobotics.com/content/beyond-the-hype",
+      "title": "Beyond the Hype",
+      "published": "2025-11-24",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-03-31:safety-evidence-3-safe-digit-cat1",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "published": "2025-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-03-31:safety-evidence-4-safe-digit-plc",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "published": "2025-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-03-31:safety-evidence-5-safe-digit-estops",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "published": "2025-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-03-31:safety-evidence-6-safe-digit-fsoe",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "published": "2025-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:manufacturing-evidence-2-mfg-1x-hayward",
+      "url": "https://www.1x.tech/manufacturing",
+      "title": "Manufacturing",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-04-29:manufacturing-evidence-4-mfg-figure-botq",
+      "url": "https://www.figure.ai/news/ramping-figure-03-production",
+      "title": "Ramping Figure 03 production",
+      "published": "2026-04-29",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:manufacturing-evidence-7-mfg-agility-robofab",
+      "url": "https://www.agilityrobotics.com/company",
+      "title": "Company",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-07-31:manufacturing-evidence-10-mfg-unitree-output2025",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "published": "2026-07-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-07-31:manufacturing-evidence-11-mfg-unitree-shipments2025",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "published": "2026-07-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-11-08:manufacturing-evidence-18-mfg-primebot-output",
+      "url": "https://www.globaltimes.cn/page/202611/1373887.shtml",
+      "title": "PrimeBOT's 10,000th personal robot rolls off production line",
+      "published": "2026-11-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-05-29:manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+      "url": "https://www.prnewswire.com/news-releases/engineai-launches-shenzhen-intelligent-manufacturing-base-as-first-batch-of-t800-humanoid-robots-roll-off-the-production-line-to-begin-mass-delivery-302785446.html",
+      "title": "EngineAI launches Shenzhen intelligent manufacturing base",
+      "published": "2026-05-29",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-20:manufacturing-evidence-26-mfg-genisom-output",
+      "url": "https://www.genisomai.com/en/newsdetail/genisom-ai-series-b-funding-embodied-ai-robots",
+      "title": "GENISOM AI Series B funding",
+      "published": "2026-09-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-10-15:manufacturing-evidence-27-mfg-holiday-seongsu",
+      "url": "https://en.edaily.co.kr/news/eda202610155288/",
+      "title": "Humanoid Robot Factory in Seongsu-dong",
+      "published": "2026-10-15",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-09-08:manufacturing-evidence-37-mfg-xpeng-cycle-target",
+      "url": "https://xpeng.com/news/01a080371029a057bc8e8a02a2c6012b",
+      "title": "XPENG IRON Humanoid Robot Now Walks Off the Production Line",
+      "published": "2026-09-08",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:manufacturing-evidence-42-mfg-unix-shipments",
+      "url": "https://www.unix-group.ai/About-Unix-AI",
+      "title": "About UniX AI",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-10-16:manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+      "url": "https://www.freepressreleases.co.uk/releases/with-the-opening-of-its-new-factory-wandercraft-aims-to-become-the-global-leader-in-humano/",
+      "title": "With the opening of its new factory Wandercraft aims to become the global leader in humanoids",
+      "published": "2026-10-16",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:new-safety-evidence-safe-agibot-a2-ultra-marks",
+      "url": "https://www.agibot.com/products/A2_Ultra",
+      "title": "AGIBOT A2 Ultra product page",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-09-04:new-safety-evidence-safe-agibot-a3-ultra-tuv",
+      "url": "https://agibot.com/article/231/detail/96.html",
+      "title": "AGIBOT Showcases Embodied AI Robots in Action at IFA 2026",
+      "published": "2026-09-04",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2025-09-26:new-safety-evidence-safe-aimoga-mornine-ce",
+      "url": "https://www.prnewswire.com/news-releases/worlds-first-aimoga-robot-achieves-full-ce-certification-for-humanoids-covering-both-hardware-and-software-302568015.html",
+      "title": "World's First: AiMOGA Robot Achieves Full CE Certification for Humanoids, Covering Both Hardware and Software",
+      "published": "2025-09-26",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:undated:new-safety-evidence-safe-oversonic-robee-ce",
+      "url": "https://www.oversonicrobotics.com/certifications/",
+      "title": "Certifications and Compliance",
+      "published": null,
+      "section": "source",
+      "item_count": 1,
+      "publication_date_status": "not_stated",
+      "observed_at": "2026-12-15"
+    },
+    {
+      "edition_id": "source:2026-05-26:new-safety-evidence-safe-unitree-g1-ipa",
+      "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+      "title": "Benchmark for humanoid robots",
+      "published": "2026-05-26",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-sales2025",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "title": "UBTECH annual results for 2025",
+      "published": "2026-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-capacity2025",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "title": "UBTECH annual results for 2025",
+      "published": "2026-03-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "title": "UBTECH interim results for the first half of 2026",
+      "published": "2026-08-28",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-target2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "title": "UBTECH interim results for the first half of 2026",
+      "published": "2026-08-28",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-07-31:new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "published": "2026-07-31",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-03-20:new-manufacturing-evidence-mfg-unitree-base-target",
+      "url": "https://m.eeo.com.cn/2026/0320/813654.shtml",
+      "title": "深度拆解宇树科技招股书",
+      "published": "2026-03-20",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-07-26:new-manufacturing-evidence-mfg-figure-output-1000",
+      "url": "https://www.humanoidsdaily.com/news/a-golden-milestone-figure-manufactures-its-1-000th-figure-03-humanoid",
+      "title": "A Golden Milestone: Figure Manufactures Its 1,000th Figure 03 Humanoid",
+      "published": "2026-07-26",
+      "section": "source",
+      "item_count": 1
+    },
+    {
+      "edition_id": "source:2026-08-29:new-manufacturing-evidence-mfg-agibot-minth-serbia",
+      "url": "https://ras.gov.rs/minth-group-launches-europes-first-mass-production-of-humanoid-robots",
+      "title": "Minth Group Launches Europe’s First Mass Production of Humanoid Robots",
+      "published": "2026-08-29",
+      "section": "source",
+      "item_count": 1
+    }
+  ],
+  "items": [
+    {
+      "item_id": "safety-evidence-2-safe-agility-field-nrtl",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-11-24:safety-evidence-2-safe-agility-field-nrtl",
+      "title": "Beyond the Hype",
+      "link": "https://www.agilityrobotics.com/content/beyond-the-hype",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-001"
+      ]
+    },
+    {
+      "item_id": "safety-evidence-3-safe-digit-cat1",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-03-31:safety-evidence-3-safe-digit-cat1",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "link": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-002"
+      ]
+    },
+    {
+      "item_id": "safety-evidence-4-safe-digit-plc",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-03-31:safety-evidence-4-safe-digit-plc",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "link": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-003"
+      ]
+    },
+    {
+      "item_id": "safety-evidence-5-safe-digit-estops",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-03-31:safety-evidence-5-safe-digit-estops",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "link": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-004"
+      ]
+    },
+    {
+      "item_id": "safety-evidence-6-safe-digit-fsoe",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-03-31:safety-evidence-6-safe-digit-fsoe",
+      "title": "Agility Robotics Announces New Innovations for Market-Leading Humanoid Robot Digit",
+      "link": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-005"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-2-mfg-1x-hayward",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:manufacturing-evidence-2-mfg-1x-hayward",
+      "title": "Manufacturing",
+      "link": "https://www.1x.tech/manufacturing",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-006"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-4-mfg-figure-botq",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-04-29:manufacturing-evidence-4-mfg-figure-botq",
+      "title": "Ramping Figure 03 production",
+      "link": "https://www.figure.ai/news/ramping-figure-03-production",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-007"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-7-mfg-agility-robofab",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:manufacturing-evidence-7-mfg-agility-robofab",
+      "title": "Company",
+      "link": "https://www.agilityrobotics.com/company",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-008"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-10-mfg-unitree-output2025",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-31:manufacturing-evidence-10-mfg-unitree-output2025",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-009"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-11-mfg-unitree-shipments2025",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-31:manufacturing-evidence-11-mfg-unitree-shipments2025",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-010"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-18-mfg-primebot-output",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-11-08:manufacturing-evidence-18-mfg-primebot-output",
+      "title": "PrimeBOT's 10,000th personal robot rolls off production line",
+      "link": "https://www.globaltimes.cn/page/202611/1373887.shtml",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-011"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-05-29:manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+      "title": "EngineAI launches Shenzhen intelligent manufacturing base",
+      "link": "https://www.prnewswire.com/news-releases/engineai-launches-shenzhen-intelligent-manufacturing-base-as-first-batch-of-t800-humanoid-robots-roll-off-the-production-line-to-begin-mass-delivery-302785446.html",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-012"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-26-mfg-genisom-output",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-20:manufacturing-evidence-26-mfg-genisom-output",
+      "title": "GENISOM AI Series B funding",
+      "link": "https://www.genisomai.com/en/newsdetail/genisom-ai-series-b-funding-embodied-ai-robots",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-013"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-27-mfg-holiday-seongsu",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-15:manufacturing-evidence-27-mfg-holiday-seongsu",
+      "title": "Humanoid Robot Factory in Seongsu-dong",
+      "link": "https://en.edaily.co.kr/news/eda202610155288/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-014"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-37-mfg-xpeng-cycle-target",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-08:manufacturing-evidence-37-mfg-xpeng-cycle-target",
+      "title": "XPENG IRON Humanoid Robot Now Walks Off the Production Line",
+      "link": "https://xpeng.com/news/01a080371029a057bc8e8a02a2c6012b",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-015"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-42-mfg-unix-shipments",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:manufacturing-evidence-42-mfg-unix-shipments",
+      "title": "About UniX AI",
+      "link": "https://www.unix-group.ai/About-Unix-AI",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-016"
+      ]
+    },
+    {
+      "item_id": "manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-10-16:manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+      "title": "With the opening of its new factory Wandercraft aims to become the global leader in humanoids",
+      "link": "https://www.freepressreleases.co.uk/releases/with-the-opening-of-its-new-factory-wandercraft-aims-to-become-the-global-leader-in-humano/",
+      "new_information": "Completes or updates sourced fields of an existing row.",
+      "outcome": "planned",
+      "entity": {
+        "exists": true,
+        "where": "Existing catalogue row."
+      },
+      "ops": [
+        "op-017"
+      ]
+    },
+    {
+      "item_id": "new-safety-evidence-safe-agibot-a2-ultra-marks",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:new-safety-evidence-safe-agibot-a2-ultra-marks",
+      "title": "AGIBOT A2 Ultra product page",
+      "link": "https://www.agibot.com/products/A2_Ultra",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-018"
+      ]
+    },
+    {
+      "item_id": "new-safety-evidence-safe-agibot-a3-ultra-tuv",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-09-04:new-safety-evidence-safe-agibot-a3-ultra-tuv",
+      "title": "AGIBOT Showcases Embodied AI Robots in Action at IFA 2026",
+      "link": "https://agibot.com/article/231/detail/96.html",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-019"
+      ]
+    },
+    {
+      "item_id": "new-safety-evidence-safe-aimoga-mornine-ce",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2025-09-26:new-safety-evidence-safe-aimoga-mornine-ce",
+      "title": "World's First: AiMOGA Robot Achieves Full CE Certification for Humanoids, Covering Both Hardware and Software",
+      "link": "https://www.prnewswire.com/news-releases/worlds-first-aimoga-robot-achieves-full-ce-certification-for-humanoids-covering-both-hardware-and-software-302568015.html",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-020"
+      ]
+    },
+    {
+      "item_id": "new-safety-evidence-safe-oversonic-robee-ce",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:undated:new-safety-evidence-safe-oversonic-robee-ce",
+      "title": "Certifications and Compliance",
+      "link": "https://www.oversonicrobotics.com/certifications/",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-021"
+      ]
+    },
+    {
+      "item_id": "new-safety-evidence-safe-unitree-g1-ipa",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-05-26:new-safety-evidence-safe-unitree-g1-ipa",
+      "title": "Benchmark for humanoid robots",
+      "link": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-022"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-sales2025",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-sales2025",
+      "title": "UBTECH annual results for 2025",
+      "link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-023"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-capacity2025",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-capacity2025",
+      "title": "UBTECH annual results for 2025",
+      "link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-024"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+      "title": "UBTECH interim results for the first half of 2026",
+      "link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-025"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-target2026",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-target2026",
+      "title": "UBTECH interim results for the first half of 2026",
+      "link": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-026"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-31:new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+      "title": "Unitree Robotics IPO prospectus (letter of intent), 2026",
+      "link": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-027"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-unitree-base-target",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-03-20:new-manufacturing-evidence-mfg-unitree-base-target",
+      "title": "深度拆解宇树科技招股书",
+      "link": "https://m.eeo.com.cn/2026/0320/813654.shtml",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-028"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-figure-output-1000",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-07-26:new-manufacturing-evidence-mfg-figure-output-1000",
+      "title": "A Golden Milestone: Figure Manufactures Its 1,000th Figure 03 Humanoid",
+      "link": "https://www.humanoidsdaily.com/news/a-golden-milestone-figure-manufactures-its-1-000th-figure-03-humanoid",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-029"
+      ]
+    },
+    {
+      "item_id": "new-manufacturing-evidence-mfg-agibot-minth-serbia",
+      "number": 1,
+      "order": 1,
+      "edition_id": "source:2026-08-29:new-manufacturing-evidence-mfg-agibot-minth-serbia",
+      "title": "Minth Group Launches Europe’s First Mass Production of Humanoid Robots",
+      "link": "https://ras.gov.rs/minth-group-launches-europes-first-mass-production-of-humanoid-robots",
+      "new_information": "Adds a sourced row that no existing row covers.",
+      "outcome": "planned",
+      "entity": {
+        "exists": false,
+        "where": "New catalogue row."
+      },
+      "ops": [
+        "op-030"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "op_id": "op-001",
+      "item_id": "safety-evidence-2-safe-agility-field-nrtl",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Safety Evidence",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "61f015f95d7794bdc7ed4682461f12aa9c1df0a4dd118b12f4d0fccbd3cec4f7"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "125cecd1d0dceb0297c73dd908365665ab527ce7109bb122eef17a7ce4878eeb"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "private": true,
+          "proposed_hmac": "a5cb7f31fc1daca541070bd32bb7c6c379e4d1d4c323d95a9693462ae8837676",
+          "expected_previous_hmac": "b51ea750b0701d9af77d3e5ddbe19634eacd0b481067abdaca0e669a822d3957"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/beyond-the-hype",
+          "publisher": "Agility Robotics",
+          "published": "2025-11-24",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-002",
+      "item_id": "safety-evidence-3-safe-digit-cat1",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Safety Evidence",
+      "row": 3,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "7d1e736824e14dca4686700c532b23be74c38e05a042becfaece63010e6e3522"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0f1cc07df0ed86214eefa5b69c3fc7afb356cda36b15878dc6380e5e64b20bac"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "private": true,
+          "proposed_hmac": "013e4f786d766c6d13723d4ba4e1430a5618b9eceb75dbc0f89685747d5c6a4b",
+          "expected_previous_hmac": "bf4ecfd9985d695d439edc9fd5992c81742a10fe918a01e087759a43c2a19caa"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+          "publisher": "Agility Robotics",
+          "published": "2025-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-003",
+      "item_id": "safety-evidence-4-safe-digit-plc",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Safety Evidence",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "e8435c6c2f8d92dee5abe769ec2faae728e496d56dfd9c039fe073ecfa9ebf3a"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1408d845aeac84674cdaa5feb78f750279357d205184e1f72c4f8cf50a6b38f2"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "private": true,
+          "proposed_hmac": "b1d6ef5963d22762a3dc8570d7e2078518afa4798a2d7a8d6cf41c26bae53696",
+          "expected_previous_hmac": "e9cc91554444ebda13ce161f2b5bc5b1bb945389cac8fc528bb9c03a9d2046fb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+          "publisher": "Agility Robotics",
+          "published": "2025-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-004",
+      "item_id": "safety-evidence-5-safe-digit-estops",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Safety Evidence",
+      "row": 5,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "ae55c7f087b8a563391e1ddc6689fef42f5a2a6aa9977ee4383eba360081e6e8"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ec5b8b3b8339b361df048370ac77f897c8c1be3862378074ebbe3a556d2b504"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "private": true,
+          "proposed_hmac": "50e713fdcb9e6ff3ea1585daf4ece01ec86cf328fa11f349af92a6e9419d333a",
+          "expected_previous_hmac": "0fda01371f3fb8ddb10dc7d4b3f055222ffa530e1572cf58564a1304b799c389"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+          "publisher": "Agility Robotics",
+          "published": "2025-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-005",
+      "item_id": "safety-evidence-6-safe-digit-fsoe",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Safety Evidence",
+      "row": 6,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "17f32411b8776846c16ee35ee108a27d532289060dd951ee5667fd5c3c158a07"
+        }
+      },
+      "cells": [
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "38ef32c09eb6c255a5f2619b604160d00361bcdea9d70dc1a044640d2714c2a5"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "private": true,
+          "proposed_hmac": "84280550ad65664235381660bdfdc86605b2827950362bb7eba9734435f18ffe",
+          "expected_previous_hmac": "48b1ce958687d71099cf6f0fc3848f1bccb3a65e530522ec0c1a2427146d51b5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/content/agility-robotics-announces-new-innovations-for-market-leading-humanoid-robot-digit",
+          "publisher": "Agility Robotics",
+          "published": "2025-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-006",
+      "item_id": "manufacturing-evidence-2-mfg-1x-hayward",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 2,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "0981d8a07c9e6e3bd9acd5ab2e92ecac427229ba6cc17a3088af1e3c45cf31b0"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "4bf45b7b2dd033b28d206f9316a8aa50e8a6aa4df1109838c8ff115dec9ed1e9",
+          "expected_previous_hmac": "1507ae9f9aca3b9c04ff098ea3bef823fccbe550c2a84cd730115b31a0c8abed"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "ccbb4d2dd2c2d11d41b6aa7564b1227e517e3ad491c287570f5257e850069bb9",
+          "expected_previous_hmac": "83b6c49682a0b3cc251310de1058bfd27a659aebd54c79fdc34351e6a96bc697"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.1x.tech/manufacturing",
+          "publisher": "1X Technologies",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-007",
+      "item_id": "manufacturing-evidence-4-mfg-figure-botq",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 4,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "2a130288ca15c3a5e509633e2da2ce40820590cd74f48b85c14501c4b18e43ea"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "private": true,
+          "proposed_hmac": "71c2e625e244ff049ffd520cc7fe17ac726a7111bb254e514f217557731c1a43",
+          "expected_previous_hmac": "834ba2395b22fab23ac36128b37eeedf95b2b711329ec571a88964a71536be35"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "2d76209ce4e02d8ec8dcc5602dcc4872cb65867cdf6c79e624f53f7bcc70c486",
+          "expected_previous_hmac": "efa633408b723b3bec1d545cbde78170a22162c00a98f4d93bc31b69a7aacb47"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "a1f682a7e286348995a620a27d4c127dd7041c75d423a4dd48959165ddc62c1f",
+          "expected_previous_hmac": "5857396598b8d362442122a10ba912014bb87553ff770619fddd1da992dad619"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.figure.ai/news/ramping-figure-03-production",
+          "publisher": "Figure AI",
+          "published": "2026-04-29",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-008",
+      "item_id": "manufacturing-evidence-7-mfg-agility-robofab",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 7,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "7b1b39e6f510932f5f0eb1d00874a61c37ef3194d452e9bd5e3cba04d9d5a842"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "e9a41012c35cb9d62006822405876dcf91a27e13583153dfb9eeded5a417fe1c",
+          "expected_previous_hmac": "919e715242dee57a6d2c71f27c70d0267c006f79a3a4333b840c5a74c628824a"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "b6c86aa997c546e66965b1648b95a93901b0961286fbef5d81acd1c8da9a07af",
+          "expected_previous_hmac": "dfb53bd5457de74e6f5007c56ff08f2ea77d90f52f63a7b489fd7ae1ff437c56"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agilityrobotics.com/company",
+          "publisher": "Agility Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-009",
+      "item_id": "manufacturing-evidence-10-mfg-unitree-output2025",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 10,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "d4f087c6d25d780c4f43e592ca7b5c79dd9b9354037945d4f0c35cb1b01fa7d4"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "ebbaa47d163068b9b8389ae4ac4e88e52141a72e74c12e271499bafdb66ba6c0",
+          "expected_previous_hmac": "7b558d4c2c9653073bf381f114c212761cd174391436e778a100faf017463978"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "4ade17c09961abb3c4ccd18a06758dd69e5c9c961e519d0afb1b9fce818bde9f",
+          "expected_previous_hmac": "a598f9568da82097382f2c4f3c68af0f9cc147db17af1b8769518af84c7c94ac"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+          "publisher": "Unitree Robotics via CNINFO",
+          "published": "2026-07-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-010",
+      "item_id": "manufacturing-evidence-11-mfg-unitree-shipments2025",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 11,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "99c01eaf533433c147221f2b1d9bd8b8b55fc48275b1b9e93bb037c01e6696a4"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "a8d1f844d7a51b5c135410d264add6b06e1174283553a0fc57e4b138b52dd70b",
+          "expected_previous_hmac": "9a7c4b50406bb16248958b2d22139dfbfecf83f94f2ae8aee3ec44c384e8fbf9"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "f4f1becca4b4b4d248609cebbec790c60a34348c4b9303b0f6030bf4e786759b",
+          "expected_previous_hmac": "3311efa91e370278f4598c3c26f49fce0a7e707f16f4c924c8f4f4a6ab17d7ee"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+          "publisher": "Unitree Robotics via CNINFO",
+          "published": "2026-07-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-011",
+      "item_id": "manufacturing-evidence-18-mfg-primebot-output",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 18,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "2913484bbeac21b6b44f602d7d1392e246ffa28491dab16699a3a20e9fc70e87"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "0ec4300da8dbfd65b427f900b046da804dc29c36948a189ea2e01b74c51040c4",
+          "expected_previous_hmac": "f8fd7180c0bc3a7a8d075fb4cc75149fa7f7bcf3b22ee7ad88af433036af3df4"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "5b3148eb45024075b679f75defa59e903033dac5c733a05c97071b50cc50db00",
+          "expected_previous_hmac": "2d4af04754b3bb9b56595078b0915e619e6172288a65b8c6910b34a4c2471005"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.globaltimes.cn/page/202611/1373887.shtml",
+          "publisher": "Global Times",
+          "published": "2026-11-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-012",
+      "item_id": "manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 25,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "8f4af7b7f158ab319aa0e431a4304e26da0d6d2ee144222c1d8a7ef9861d45d1"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "9c9f6de948f870f416aa05d68e3331dddc275922bd37a8f793b346730b08cad3",
+          "expected_previous_hmac": "0ba02cabeb3c6dcf33a742574546b84b13d39df062562706dfbdc9ca618cd4b5"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "4e99c91a398bcd4969632f467dbfc49597781a549fd06f75fcd72ba675405bfa",
+          "expected_previous_hmac": "ce5d75ca796852b1fbadfeae57b1ce6fe1632ae7a79365a15fe6ae8b1db6170c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/engineai-launches-shenzhen-intelligent-manufacturing-base-as-first-batch-of-t800-humanoid-robots-roll-off-the-production-line-to-begin-mass-delivery-302785446.html",
+          "publisher": "EngineAI via PR Newswire",
+          "published": "2026-05-29",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-013",
+      "item_id": "manufacturing-evidence-26-mfg-genisom-output",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 26,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "d1c9d424c55dbbbdb5c0f0a77d1495b703536201575f71b753add9d422ca663e"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "5861eb9f5a27ed9cb1ef132cb85cb6bd86e08c67b679058032d61f95f3550813",
+          "expected_previous_hmac": "d8d38359b1e474fa4e71662cf11e81aa62c49f8e54e3ee798352e669466db3ff"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "49a3074cb352ffc8c7beb8848c31de08eacf038881243f9de8aa2553d5341101",
+          "expected_previous_hmac": "9a0938a4449bd27eeaa55f6c30f049502575ecdae6968a2f6f41bcebb3b1c6d8"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.genisomai.com/en/newsdetail/genisom-ai-series-b-funding-embodied-ai-robots",
+          "publisher": "GENISOM AI",
+          "published": "2026-09-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-014",
+      "item_id": "manufacturing-evidence-27-mfg-holiday-seongsu",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 27,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "3d969dab511983da7355c337037760f455ef2354f9fd761834e0e550313c0f88"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "f77d56e600062a6dfddbe5698b0d92ddbb713c6cc6c706bb3dfc6dba76d39989",
+          "expected_previous_hmac": "737bc3a7e490daa8c380f70a823c797e65778e59256e0921a9142cb30ecef92b"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "ba3553d69a6b6cbc8acc246ec746e8dd66d4c1ee775f49dec1a0ff9b8e9ec232",
+          "expected_previous_hmac": "e40e7da8ab2ad4a80d8c220c97e07ec27475eda1ec9d309cd07e18047d9e0263"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.edaily.co.kr/news/eda202610155288/",
+          "publisher": "Edaily",
+          "published": "2026-10-15",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-015",
+      "item_id": "manufacturing-evidence-37-mfg-xpeng-cycle-target",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 37,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "24015ef7f689e6b10012c5cd7bccfbf278b2cb771265b01f77603cbb76bbdd4e"
+        }
+      },
+      "cells": [
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "private": true,
+          "proposed_hmac": "b233648979674a3e90c69dd60685df3cfaf77529b2f3dddfa532abc5ae2e8650",
+          "expected_previous_hmac": "94107f2f99ed4a45314e04720851d6b53cc8c87d0bd8d0b01c80f868ee7a569e"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "30ac19836fce56a6b7ec64fb28c75bf00051c99ef5a1386a0f45452f9bdc023a",
+          "expected_previous_hmac": "c66afec9eef42425aa946909c99bdb5e346bfd483789e82dacc80ed97edf5bdb"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "66939dea0935541e77843f855dba6407b6940382f560e516d5f1de34e2d1cb37",
+          "expected_previous_hmac": "1093fc308b3fc0ac7607411d5bcdef343946492736f03636c7ec5b266505e383"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://xpeng.com/news/01a080371029a057bc8e8a02a2c6012b",
+          "publisher": "XPENG",
+          "published": "2026-09-08",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-016",
+      "item_id": "manufacturing-evidence-42-mfg-unix-shipments",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 42,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "63f303d5061ab0bc301e8aca73c916f1c253c005ce43610251d400c5da461b1f"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "3b400741e0b557715278aa217b800e556b51912f1ba0e42074e7060174f8b81c",
+          "expected_previous_hmac": "ccfae184011561a864cb853b0de3e8eb7475143926910c0768f8f48781da3014"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "f87bd64695b901cac9eb04c1520b9d9ca48332957bff67e91ee0662d0e386fa7",
+          "expected_previous_hmac": "56423f60707758f2bfd45f80689153b202d45a99a9789c20986b65d5436aba6a"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.unix-group.ai/About-Unix-AI",
+          "publisher": "UniX",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-017",
+      "item_id": "manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+      "header_row": 1,
+      "kind": "update_cells",
+      "sheet": "Manufacturing Evidence",
+      "row": 44,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "4b81512c4b16e79e133553db634f1d97f6184124c08e905c7f647de696f9e802"
+        }
+      },
+      "cells": [
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "private": true,
+          "proposed_hmac": "c56bd402e528aeef9e2b7dd6f84818d4e83756660cb85d7d581a7ff7d4d55f99",
+          "expected_previous_hmac": "cb6b935ebc4310ba9fc9ccc847267ac9a7fc4d870646bf2b0a2097274d30e050"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "private": true,
+          "proposed_hmac": "115a8f281aefdab84688dcb3bc9aca389696ba1342deeb3e7634b22dfa636d4c",
+          "expected_previous_hmac": "81e4df51876b123b247094fa7743751bc1704bb12f8cdc5277038ed0e43f3ea3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.freepressreleases.co.uk/releases/with-the-opening-of-its-new-factory-wandercraft-aims-to-become-the-global-leader-in-humano/",
+          "publisher": "Wandercraft",
+          "published": "2026-10-16",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-018",
+      "item_id": "new-safety-evidence-safe-agibot-a2-ultra-marks",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Safety Evidence",
+      "row": 12,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "f836e93ebbc5d868e160a66dd250ff48e753b2fa7771bccc1f8750a116b4dad3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9f3852df2a6b8a9c3b04586789fab86f822f5d3dee39601cd0fd3e484ec5de4a"
+        },
+        {
+          "column": "B",
+          "header": "PROFILE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7c9b36d104a157eb2e4371abd715b6b0bec50518088124f1d878408cafe8e974"
+        },
+        {
+          "column": "C",
+          "header": "MAKER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc32e9cb1486796cdf64f37c87f15baf1a666449606f40b52e1c724cd8233aca"
+        },
+        {
+          "column": "D",
+          "header": "ROBOT MODEL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "aef7f7f426cc053b84271d426ee3015c99e2b2c42cb3c81043a154a8fc28d0bd"
+        },
+        {
+          "column": "E",
+          "header": "MODEL SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "218bfc8e0c3639a414cea4561110d426a56552408e78f6a5d6f669568e0a2478"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCE TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3dc4116056a1fbc14bbc5e0c51bbb31cbd17af2f8097a9c41e866e6bce756bb0"
+        },
+        {
+          "column": "H",
+          "header": "SAFETY FUNCTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8ca061e0f706e1c8f0196f1b77aba086a1273760bde07d9a04e0130e5d1c8c1d"
+        },
+        {
+          "column": "I",
+          "header": "CLAIM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "355070dfe7fd38676bbd6659627d1e62f14a89ee48804bbdac24698b36d23b5c"
+        },
+        {
+          "column": "J",
+          "header": "STANDARD IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "eb4e59678e0066a140f85207ec1e7655824cce7034a338d132334677db5e49c9"
+        },
+        {
+          "column": "L",
+          "header": "DOCUMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "79b274f654a657de763d2a5e3de877c0606bb15a877105c34bedae357a3b1e01"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "721d9ac05b22a10d4ef2aa3d7801ae004084332745f1c315b684a753abbae26b"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fb50fb4a52081505fa59bf10b4725d059da769601e38afca3c5775fd96b2dba7"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7bc253fa498425f4c31e40edb54556006ac72961d84ab2f5b56cfeb0a8ee7ce3"
+        },
+        {
+          "column": "S",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5d9cc3e58f11fa7a717cb9d227446d08a98e70d7a1488126322f86049f8af19b"
+        },
+        {
+          "column": "T",
+          "header": "DOCUMENT STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a63c88b1d5bce4226679e33958632076258d3e7f4a97b4384553c79bbdbd424"
+        },
+        {
+          "column": "W",
+          "header": "RELATED ROBOT PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1ce6845d5e26be1f7317c18ab89ec5c6ee3ca4bd23de67b6146ee10a47623aa7"
+        },
+        {
+          "column": "X",
+          "header": "RELATED COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "087f61e48727d1a2d5a84d5cba529cc495ab8f52e283dc0c1e25dd8a6ae78c3f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.agibot.com/products/A2_Ultra",
+          "publisher": "AGIBOT",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-019",
+      "item_id": "new-safety-evidence-safe-agibot-a3-ultra-tuv",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Safety Evidence",
+      "row": 13,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "ce1f3fa0bd205f53dcb93995fca5d52ad743009ed10249fb12c48935f3e0db0d"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5521ff53415b1cef6bd73f69bc1b0fb99539727f407ee2519b4adcf5b0130c14"
+        },
+        {
+          "column": "B",
+          "header": "PROFILE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ccf5f19a6fefc83280081085d2f9cb9195abb3238734b4178b8badfb66ba4249"
+        },
+        {
+          "column": "C",
+          "header": "MAKER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "33d44c41996150978d4bd2c03660f7791eb1adde1f4e34c6804b53df883d62b2"
+        },
+        {
+          "column": "D",
+          "header": "ROBOT MODEL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "312d7c725cf9ba1f869dc5a16bf650e863c01fb334eb49db07e682a7abe07eec"
+        },
+        {
+          "column": "E",
+          "header": "MODEL SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3d509d619198640df1a9df5cc620a54ab840aa659e01d27b03c0698c25a8281"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCE TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "148e7044130397db0ccae089e56efab2e4b9b4f07ca361b74eaf7b5d38a3c02d"
+        },
+        {
+          "column": "H",
+          "header": "SAFETY FUNCTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5dc220508ccf3b46c16ac78aedb505683456fe107d718fcc1c96f6945259f49"
+        },
+        {
+          "column": "I",
+          "header": "CLAIM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5c93b29e490fd060f76788e2a3fdb9f9d75727875e1051ae67e5930a15f5e3d0"
+        },
+        {
+          "column": "J",
+          "header": "STANDARD IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4155f7c5c42dc4e0b10540b0c414146e0d100e25875ff9f6ce79c8520c0e0791"
+        },
+        {
+          "column": "K",
+          "header": "ASSESSOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fb00d6f5e33bd0ecc1cc842a0424d3d87a2f4ebf882625dfe25aaf943703ad5e"
+        },
+        {
+          "column": "L",
+          "header": "DOCUMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "661003916e5947caaad8a2965544efc6b132bedb0959c82c4fad9ca130c9e981"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e5eebec0620c357de96e364bcdc19b870fbbc75ed9bc1cf161823c2b01a66fff"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bdf82684e9fe4ca7a913d3e9292c0d22dd4a7fce8e608d06bf063e9e0b8e396d"
+        },
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d43cf6af5c1666f1cfc7b7b5016c428800e38b19fecc28b0eedeb03cca9c4114"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4a324f81bbb39f46292c2b6b892d7c0acd3f2e0ed739c6793d265c534c27f29a"
+        },
+        {
+          "column": "S",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a15f9d494615ae15832397c7bc16ffadfa0b0e218e8efd67c03555678cdcfba"
+        },
+        {
+          "column": "T",
+          "header": "DOCUMENT STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c81ee15457c716088abf09778684d9e548b9d926d32bfb590b5b38ccfdd50911"
+        },
+        {
+          "column": "W",
+          "header": "RELATED ROBOT PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e912958bb30022f37953fd049ecb57b058fd6299ccca1a10b983e4939b8c4680"
+        },
+        {
+          "column": "X",
+          "header": "RELATED COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "799492cbb4504cfee712820ce9a173a51f7b569ec2d85abfb43b697efc61d113"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://agibot.com/article/231/detail/96.html",
+          "publisher": "AGIBOT",
+          "published": "2026-09-04",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-020",
+      "item_id": "new-safety-evidence-safe-aimoga-mornine-ce",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Safety Evidence",
+      "row": 14,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "309bf8ad6aa817c068ee23564802eda5c42bdc93744dbfb2cfee9f0422f4902f"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9949fbb5e6082b23a6c7c585dbaa314e7378c08e5f676d1ca5b7d85356eee42a"
+        },
+        {
+          "column": "B",
+          "header": "PROFILE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2e321db69320c076ea959588360d1760706bebf1a66c4c980f942a8e160c8339"
+        },
+        {
+          "column": "C",
+          "header": "MAKER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0b639177dcbe408db54bb679b50261695cd4fdd67aeb50ece88cbf1e7b25c9c4"
+        },
+        {
+          "column": "D",
+          "header": "ROBOT MODEL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ddfc33ab6c151b54d5e2bac20c52c443ce57d6dafc538d0f1f3a8fbac035dc1d"
+        },
+        {
+          "column": "E",
+          "header": "MODEL SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "01ecbab48b8c149f4b8e3e6ec0a0f438bf9daa1559aeaf03faa95b88ebaefad0"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCE TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "015794797a197563d3cc9476d0eb64eefdaed77871fb5e05bef3cda3e221c93e"
+        },
+        {
+          "column": "H",
+          "header": "SAFETY FUNCTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5cb7cee20149a2d57501dbf5acdbf2afbf7d3f3113a12728474644f048d9137e"
+        },
+        {
+          "column": "I",
+          "header": "CLAIM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b5ed1ff2bf5c17440c153e3b1152be7ccdb49bba335349860022427472693c1d"
+        },
+        {
+          "column": "J",
+          "header": "STANDARD IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "00375bc678323b2f37ce68fb2aa9b22647b14f4ca9fe4648621754b15cfcb176"
+        },
+        {
+          "column": "K",
+          "header": "ASSESSOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "04165bccadd14adf60653ec010cd570f5bd1923311ed0392ce0243b1b3e7897a"
+        },
+        {
+          "column": "L",
+          "header": "DOCUMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8b26f2c7cc848ba723995057cb3060bbd6fe552d318ea93445f8a0af4150c2c9"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9dabc6d8396af2dafc6d7be767fa17dbbe32a8a4e0a7df89e9db000826b3a69e"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2841ea7476197d41fc446290c07c03a275af78ed238312d2df41a687b25ab748"
+        },
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "88adcd6a7a004c04e8790b4660136ef2b94d6324c42127d036b2201805a953d6"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "be727788ce719da056c9e88c7ba6a9aa5a56cad0be773fa3a2148b644e76bf4a"
+        },
+        {
+          "column": "S",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06cdb77373392e5a2f64f11a4d7f56d072866ef5f9bed3f684f56ab8bf8bff36"
+        },
+        {
+          "column": "T",
+          "header": "DOCUMENT STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f1c841473a72172c329c83a9a6a1ad6c731ccf485a58978dc0cbf65c13481ccd"
+        },
+        {
+          "column": "X",
+          "header": "RELATED COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d63cd4136b67a5b8721324dd09fa701fb1c3e0d58a64f81f8bea40a5bf60a63c"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/worlds-first-aimoga-robot-achieves-full-ce-certification-for-humanoids-covering-both-hardware-and-software-302568015.html",
+          "publisher": "AiMOGA Robotics via PR Newswire",
+          "published": "2025-09-26",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-021",
+      "item_id": "new-safety-evidence-safe-oversonic-robee-ce",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Safety Evidence",
+      "row": 15,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "2649e136521bfd02e19234a358831b062effef68d9d0efbbf126499c019cc11a"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b6a6790b7358b6a234c9eeacd7fbfe58608a9e619037adbff91f6820327f55fa"
+        },
+        {
+          "column": "B",
+          "header": "PROFILE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "98a836dd391161108df93ee7a5a28f4b8760e798847b4280bc3d115d0fe6105a"
+        },
+        {
+          "column": "C",
+          "header": "MAKER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "42516a8314ff967c1f25f4cedd3a72bd1e6a102d34c3d5df71447c4a48337443"
+        },
+        {
+          "column": "D",
+          "header": "ROBOT MODEL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0410fb1a02755b410dba4cfe03792f4afc53299ea204a122f410c18643fcf8c0"
+        },
+        {
+          "column": "E",
+          "header": "MODEL SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6fed9512d8d7353e55af25dfb3de8b9c86345aeebc11c929d8bd5499e7bda27f"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCE TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d817e68b445365f4812b8862006418f8f1897deb32632e92dadab41fd55782ce"
+        },
+        {
+          "column": "H",
+          "header": "SAFETY FUNCTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6cbeecba1b1ab080189b6ce3757768bd2e17394347504843589a1c4a80d903f1"
+        },
+        {
+          "column": "I",
+          "header": "CLAIM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d900432517dbef2564fba2d448eac0cad3e3d2377ed2f4a02ff7932c81549cc4"
+        },
+        {
+          "column": "J",
+          "header": "STANDARD IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1a4a3c30e978c22ee5181bbe716522493eb8f4c7c1b7c53fdf3971d8512b2a42"
+        },
+        {
+          "column": "L",
+          "header": "DOCUMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3738694226ed218eaca944e7145ac29d54aff1ecf697a3d77156edd401079b1"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "449cb9e0aa9b4ed15b9eb711ef692cf261e20a4e08333486956f071324ed22d2"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4c197476bb30741ec4a2dc93bafe14699a5e1498c69a58752b64fcf7ded024f8"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53c44328581ba6d0098c4dc8866db540b89e6f4955ec56e8f98205919c383254"
+        },
+        {
+          "column": "S",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "29b419c5b692b41a7c56417ea877333af2659d0527b1735dc31176f4b4ae7d3e"
+        },
+        {
+          "column": "T",
+          "header": "DOCUMENT STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8c41cbb7afcaf0c437b11ab689b451f8df3da7dfdd95bf1b1a425418e36281cb"
+        },
+        {
+          "column": "X",
+          "header": "RELATED COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06d1e02af7440a4eab41d9b05f8980165911c03ce132594f6f5b32c25593c6e9"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.oversonicrobotics.com/certifications/",
+          "publisher": "Oversonic Robotics",
+          "published": null,
+          "reviewed": "2026-12-15",
+          "publication_date_status": "not_stated"
+        }
+      ]
+    },
+    {
+      "op_id": "op-022",
+      "item_id": "new-safety-evidence-safe-unitree-g1-ipa",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Safety Evidence",
+      "row": 16,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "value_hmac": "ffa3cb27b6145325444a02177ba398bf30cb6c9c246833da2ac63f75470591c6"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "EVIDENCE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c6ec66cbc81c5326835ca5d465797bf3d7c5dfb311275a6e051429cd943ea3d6"
+        },
+        {
+          "column": "B",
+          "header": "PROFILE ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0a0761b2a787a757cae378986c3dd5a6e48379b5d99df239867247ea5f0a8c77"
+        },
+        {
+          "column": "C",
+          "header": "MAKER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "90b0be4ddbf68f1ff8dc43e8a0cf64b4e4d5cde4cfdff91c9c9a875d8be4afc5"
+        },
+        {
+          "column": "D",
+          "header": "ROBOT MODEL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "93c5563146accb18dedee8a2f34f2ee0cd5a736a0fdb8e55b1a66536b8491e42"
+        },
+        {
+          "column": "E",
+          "header": "MODEL SCOPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cb5b0c817f0934b670234c2b3d5b3d3a5355397e83559ad22837dd2a247d8711"
+        },
+        {
+          "column": "F",
+          "header": "HARDWARE SOFTWARE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86eaf52825d1935e5823a8db60477bfab8a83c0643e5bf59b900e8e7e312683f"
+        },
+        {
+          "column": "G",
+          "header": "EVIDENCE TYPE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2fcd347e200227c9e406b74acbe8665987f5677a3f076f685a7caa6fca16c315"
+        },
+        {
+          "column": "H",
+          "header": "SAFETY FUNCTION",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c3235fbfc0336731f5caf862b01daa1d0ebcd260e21d6248b7dbdc68b10535be"
+        },
+        {
+          "column": "I",
+          "header": "CLAIM",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "673f448784ea8e85733bc1d9ae24eb65bac7f3b1abfb76239a276a0ac60a4f47"
+        },
+        {
+          "column": "J",
+          "header": "STANDARD IDS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "efd9482a890989ae1885c812b9912568788f8adbebc21d286fcc4aa6cac509ea"
+        },
+        {
+          "column": "K",
+          "header": "ASSESSOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b2a132b766d427d0713f2efd29e967b16c26f28fc8d5dcf4cf1cde5a5650ce69"
+        },
+        {
+          "column": "L",
+          "header": "DOCUMENT URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "96ba59eead8c873695cead87d2188e727182c1ac185945c8f7170ce665633a58"
+        },
+        {
+          "column": "M",
+          "header": "SOURCE TITLE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ffa35f3385d782ed0740903a0d9542d4003baa745aa9e25849ad65a08cc0d340"
+        },
+        {
+          "column": "N",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c1493d96df37db94144bdff9490c7fb06487ac7e25a0053a351eebd64b0e0585"
+        },
+        {
+          "column": "O",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "377dac2e185d679b812d2e656c629c2aaa5c5601a5a3741bb4fbc997bce7dfea"
+        },
+        {
+          "column": "P",
+          "header": "REVIEWED AT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "67b11e5a2f30f6cbe06051bb6828c34b81230c7ecd5c4aaa0b5056b15714256d"
+        },
+        {
+          "column": "S",
+          "header": "CONDITIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e97a9489ea4037d09366a0da5e45940a986970fa394a61c1f2a8761f4b07448c"
+        },
+        {
+          "column": "T",
+          "header": "DOCUMENT STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "43f92aea5e82b09404819d5b9a1291be368cbbc6c7cf45aae3da46826c84f609"
+        },
+        {
+          "column": "X",
+          "header": "RELATED COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fd0150e5322e43d2a597e1a13c5210593cdeff1ad64bdd1b6cadaa6060327e0f"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ipa.fraunhofer.de/en/press-media/press_releases/benchmark-for-humanoid-robots.html",
+          "publisher": "Fraunhofer IPA",
+          "published": "2026-05-26",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-023",
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-sales2025",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 60,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "b135ceb73a54a736c8b96e5e7cceba7e90f7b8f9e4b215311d312b25f4ce47eb"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b038bfbae2d56b343ff409c43f2d41cda21afd52007bf10f6f12208bd19dce12"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "34c7e613e712ad2af9a0ed486b6757e4cdec2850f65f372df75e5d384dbcbdf3"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60dd028b95840078569828987e0129ca6411a6a866fb3ae37f90ebcf8c53c298"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8eaf7767dde91cf604bb559beb76b6155c5983d1b03137791243a670432b7821"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5fc30b53c54cd32517ec6ec59859556001c7a1dbf554fcde755f090c72bab718"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "953c2926b7039fb28baa3534af48ebf4fcedcc7055abdb644aa2fd339ef6d384"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1fa50c73e540b09df7ff6b8cd365c1ee8bfce7694edc1c78fa780a2fd792a3ae"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a66e1eac8e16a5621b27bfb13e1368357e23876005f1fb0829240371be7a257f"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "22de7579c04e7b1adda79a1b8844313ec452b808519e9446c064eaf7cd3c5a64"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2439399eb65049dd23b2acc67968343bf21e173878803aaf80851f4fbc73b3c"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "06016679d2bcd5f793fc1bd941b6e7dd788137cf71866d26910f0f9454f35337"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8bdc85f1ce30d3be6ec497c0d2fc68d9dbab3db878f853cbe21d10baa0645b8"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9225b2657c5ea3726ca9bc75bae8c6eafb9c05530f4fc18cf980a59908cabfb0"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e8382704762cbeec8fadbb30a9a08bd88408dbef6fc36b806f598179d98c99b3"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ff467435361a1da61033a8a747d974471ba919c386ab472bc200bfc23642562"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9b9e999118f4866493ec0e2fce27a442a1cd2ed137320a5329315c74b2252363"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "27b720201c218b811419442de2cba5aa3c0b74e297049446c5c2e0e225c40e20"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "dc56bc8e33d6e2808836a5ae47faaf26b3ac4a8ec932f1f82d308c3a0cc1b641"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "149b5ce7fb5ca99b1642e67aa7c22bafc606fe879c3621bfd63abd48f544a5ec"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "751904515cafe6a8f89014e3569d26e13c599bf4b60629181bcd5e1fbf8313e1"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ef66ded41125e0eac628d32913baa6df6e2f4f85dd3d9b651f6ef6546ac58131"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+          "publisher": "UBTECH via HKEXnews",
+          "published": "2026-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-024",
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-capacity2025",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 61,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "af8feab11169688dd9e738abfa4227f12fc277097916dc10e8d45d492e94803d"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "de4801ec93723da833ed7fe7fa7a3b8c4e36b2e175fe660b1d5cffc6f2330c6a"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "86611bd02531a9545014a670ff99e8fb02367495c5e06e5117b0bf0352e9641d"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "718aa49f88f2a37e1894f1ea6bdf67b7c6405e6ba61c1a6102bdf3500ae3e69a"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4b6d1ee799910150889f3f41c332159219a8b8a1c01a29d68a406f185f4068a5"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6c58da1a67b0641c1a571ba55d3b1dc8194c68fdaa4574bcc21d8070da2d0a9b"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7dcf8f4f5bc321a6cb92c88bc0e2a41e7453dfce1d26ec15e8af9c5b33c22369"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a8931d25bc040fa65d6ec2114d4d4949a81c8a734c848aaa69a4e9e3bfd638b8"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3395e1a460bb0d8974a7daab684b1b157f07105cc044f97f4524bcf0318da1f1"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a0762732d703bc21f7fc51314d5400de0d25294bcc8c103b2297ad6dd9bb975"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d7510dd623046c5fa9e88d4628e658f4366a8afbef01da43d7101143cbacf507"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4d36ff9310a22ebce824568422da15b30ec15ce9f40d38859d261e84d688e4df"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "044d881525980a4cb3f21566c17df944cc6c449ffee6ffec0121b91ec87b2877"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c0a4aa62a9103b19da3ebfcff914eb62c7d825ad756d8f3fad424041c886d51f"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1919d5a670bb4a18189cafed52b8872c6a4b33517d0749beabe0102e2edf37c1"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f779dd375dda6296f3ab6255a2d78a1ba186ab959f614eadefb5be73a4b9dc7"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "bcf4d5edcf5d7357124dc17f11c9735677fce7bfdd9d5af51905ca33b8ed68c7"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0206226bb4006534b43273c2eb33bc32d8da5e889f72cde3cfda7936b03f4256"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "65bfeac7bedfe5194b96ed44f06a0586a62a7295fa3e2578e4f26032f3405828"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "68745c737e26b43953e2994d7ca4c9fea522e234f0fadb4730087bad5d2ddaa8"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8a9482efd8d4ac37eb0459f792978fa74d13d02d897e02fc069595e539a7064b"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "204f4d608f200f9cef94400ea5df5def7ec703699ffe2e0b910dcc6b834247f3"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+          "publisher": "UBTECH via HKEXnews",
+          "published": "2026-03-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-025",
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 62,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "5f6afba5d7b1f92f6cc80700eeba54700a6b9980cd466e93e66fb39f9c25aed4"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d71181f26d089d3279f67b706296515c521b9466155b3567bf839b2a7953f97f"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "87d027c612ea010a08e83d72e767956c90f08a2c77bd04124851935a902bee5f"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a999189b3e1bd45248c1488afd901e67d01ffd0bc62954b933a68208389b23ca"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "39a28d23b60185933954f6715eb3870a7f4da663aee9dd2a151386c3f804c85d"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea867ed82115b868843c1b8fcb30c4ae1c0b48b7337dbb28790091edeab7f337"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f76ccd4db93b2409a81d13ec3f428290df62561d9fd389dbc2759d798a3ce412"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3b328664a6f2827bc8ed6f4596806bcd0f42fd8a9f8edf1f210a26430ef08062"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d4b6ccede8edd2cf57984f5c2d6163a11f3bb0016ba1a847d3db87960d5985bf"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5dee3457be2d46a4e83c3806152c6cff25c5a1062a76b63bcf742fb2ea21a4a1"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0450b06f55de5f3c6bbe176f28f7c31c7aee2d23adb82fa1de169ea1879ed0d6"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5fa7fecd736d54ba9cc3264620f77ea329d9650e9befdefeb7c526650344cf17"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "80f46cc0d32a81c687bb8dd36abaa308c835b0ef9ff23272c4c362d321b73671"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5b1a2ec07ede4fe99d31ed4a0e615a569b7c73bd46c020fa81553cc6292a0f2c"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "812b688d5a9a11666b5c23386783eed280b028302af802f1f49a34d6d79c909e"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a7f26bbf9e2133a9c1d2ad1ac6bf7fd3f680fce71ffd6365018f050f6c401157"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b4356d2adb5d4b1f54147d48476d87c69adb54d14c87507cd71554298d23df4c"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "24ea6d017b77a478b15a3ccfb405978f7bd53ea36e028d0ef0a49eb761bef07b"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4e3d58ae8af9cd7c5dc6813a5b0a2b1d270cd0dd835b9be0ad0da109aa248113"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ead491b0258a5f4e9f4f06bf23e4c0d7e4b61a72e69bd2292390d9b75ee9dd52"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "09e114201841cbd9f071e086ae1752dea19f8a3b99bf3526a7ae79478f779c80"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "751cd5d6a26966d46b45799c1c60d60edd457b14767484bb42a5ef85e63f6aba"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+          "publisher": "UBTECH via HKEXnews",
+          "published": "2026-08-28",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-026",
+      "item_id": "new-manufacturing-evidence-mfg-ubtech-target2026",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 63,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "38be5ef2e6877831cccea7a78f29f691a21bace7fc2d94457ee21b97f02f5a78"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e4511d5695887f06cf0bd5fc9e3984acd9929379ffba3b116c404fb283c413c9"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5f5bc631cfb161a10afe2fda3a8d0044634d978e9bb23aea55fc99dd37716f9f"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5b521ab64ed80a899b186b4cb65ca9d59ab9d9fc000ff20bde4ea00bd4e9ebc9"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0c68c4e71e4cb721e5162704d8416259d9517247fc9a6a23bba38b14f4e7caf4"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "91066cd24422022c7dadd4f34b50546deb0d2ce48803b85d84691f4200b90e59"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3cae16bf5889d7820887585f82092d0e6e886b7dbca06bf5c20c8502d0a31cba"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "23e0dbd41aafcc76563f7bb7b1b798436004d9cf1ab66a99abd62814390b2783"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02d640e1530269291f42e1875ec15631e79e2c2edec92ece5852e5bcff258704"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "444cadbbfd04ae1161c44dcd194306c89985638b0d24bd57e82b9035aa21da34"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02449cb272765d8b11fc72c6075c5add1810dfb3c4db9b8070e6c3fc6a120ccb"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f155f6759cbe8a6ee9d3081cf37911df812cd8482af0bf717d928f6f2b458266"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7fbd153dd24012477e7958ff450d41c538c5e54539ed58391ac24c4bf402fa13"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2bb42eabb4b0cbf2069894d2d1dc1debdeb2eb665555c72ba596f62734d37d1f"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "550914263d9b77127ad9128deee036dc100ff10ce88c759efe78db967d6c130b"
+        },
+        {
+          "column": "O",
+          "header": "TARGET PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "caccc49b4c487e21a8321298dc75b09a44bd922241ba53b8e092e230ef6bc3ab"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f3c532e27677b34f3d5641146dd58a4158429a4457b384d47d1feeb68b8c5a91"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1b0203083b59b4c006e6e7f39c31017294cdbb62455a600dce1c52bdb3aebda8"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8428728797f5a4f40abd96d2088e7ff1dcf1907e0bba3495884a3e4737edd22b"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1769bcc26a71d4e37ab6f86dd01e22196ce81445244d3df92b3748e20e93a468"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "904e2d94ab01e741f5c5c04218b16404234a7f2a9e3654a625967d21ccdad529"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3f4b2d4da9264b957baa4fdc0983de2b8d885932421a26ca3a514bb43390a89d"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "89ed1b0716f34e2881b43a18818708f9eb9a27c6fec9ed5f3aa613eabd5d5fbb"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+          "publisher": "UBTECH via HKEXnews",
+          "published": "2026-08-28",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-027",
+      "item_id": "new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 64,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "7f8fbe6066630b0b3504698744c5542fe7f1ff75ee1e42812bd54b329663b3dc"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2c2eb961d3d4745e258125d42ac939899dd579fcc7e357eb1ac6ca48bf212315"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "934179abe7d6c23e9c7689befd4e48edd60f8b5ff0495013656525d73ff36d50"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8e85d0919b418bed397db73a847260e0a16fcb86013f49a381fa9cafaff6797"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7dc2696a3d80cb228b7b2e998e21a0fa4070a9213ae3d22c496f7c5249664cc2"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2b850693abebda4be1acf90275726e701e927f9b04088e00504830cbf18105d0"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c2ae7fd6f64736f6992613fec787ee467a077bf8cebb281793334530bd0291fa"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a9c30c0c6909becfac704840bd83e7cbf7bbcd940134a7ace417f6b9303fa0db"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "53fe16e00a1e9e2312ca80b1a57260fab2d866f461bbef8892b3c3502ef40bf6"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2081c96a2fc58caccbddcb61bd1236f68ca7514c0c4d91f25b2b1e23703aff5f"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f6feb5226f0ff8743ce268d73545ee55c068da5afda91d6540fffdb12b4c50c1"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "811df5b20d071d63d0d80da908505605fdf0e85385f08c09aa328e13f55d84db"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "af8d1a5a41c1199e20bd0a8745b78a1f7c97350099249b04968515065c6f221a"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fe555d60dfa2b36b5636951907e8db04695b4b4b956294cea1f1f6d9a37fd1d7"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cd43721afdc5c574f216e5700c2f08a0d88354e7cf583076484d8ab13f5b68af"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "770305cfc43f120ffb2d345ed69e5a2f1d4e03a7a04700967f1a585398b18d48"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3080cee2091600697b1709cecf7507e33b8c21a182b31ec55f1e76e3f6a43b33"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba8be3895709dee755413269d10400c7de867e7886e6b7bef2504eeb30767ea1"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d355431ff13901ab00e14408b8574158b64ab178af4f42a2549971948b90d4d8"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f5a50625bc777e9c7b4f16d3b7c403f2d953e38a89e9ac89e0d0d339606f647b"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5ffe505d36a65c269b7efc0ed769a3b1727503d1d2a481f5e21d243e3b61a7cf"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "588c1ec39c5df54d3bcfb4535d99e8246654511fbb3a0febfdb7d95e804a1642"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://static.cninfo.com.cn/finalpage/2026-07-31/1225449783.PDF",
+          "publisher": "Unitree Robotics via CNINFO",
+          "published": "2026-07-31",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-028",
+      "item_id": "new-manufacturing-evidence-mfg-unitree-base-target",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 65,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "0918467f097540b40ff681b57ef0fd7c2f018863af4e8814d7c4b1c4fc6697a3"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "959159cc9463abdf687b76758eaf6f76804482d81ed6390f2619a3cb66494581"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c397a97ae5eef2650297fe6e682988720ba5cdf7532c126b93977205f2b55b6f"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a2311f4566a08f5b28bd79860e3010632923b82295ddaa0296543e3c67c48b19"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "3422c8ae250b5d3b0ceaa4d323c6e3cf4d24040e4924f3936d52ecb7f630639c"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e441c5d98b99a14ffb3728f5717a31daa9dca1337edbcf7cf0f5bbe9c6970fa7"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c297efc51df756ecb8e8bb6157f3762197f2c4de5911b58b9066e91e8d134ed9"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "70c9edc576f322dd86283c52a07af26d3264289ec16619504c3736bb69332d1b"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7635ddcc7d5e67b7c3b4f572ce7ef1c6219e30b6fe7b7bad707dcc031f2771fd"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fbb664bcc866cf2cc4f5fa3811542c689d01bcc62ec183fd144d5bd6f05acf3c"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "896335fb72567a0ce894659255e956f0ddcf463592e525e30d13bcd386db51fc"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "13172f11a1584bfbd1928bb67191aa17e8c8da107310cdf4b7a914b21d81545c"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f7aa140fe69405014ccf800fc8b9942eaa59525bf1250edcece71ae7e85bb4a4"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "511678ab78c0099a143cc774d91572dd74dce19fc51056fb287d62ab0a8f8356"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1f52d454e51b79ba1c72b96f0b804c90f57b1a3e773de322c985ac5fbe49fc00"
+        },
+        {
+          "column": "O",
+          "header": "TARGET PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fbefffb457fb902981962ecf4e066c2b62d174483b841dfff3e13b7c15f5ac0d"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "60d9e4993b21a09f3964685610ca44e9c8532a069a8f33bc35fa21e760cef7b2"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "084bdd4e5bd4925c40fdf68534e5806d3db56b6daf49cbb49d1b529f8e3c9ed8"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "a1adfe156d84732983ba53cb1d57fac901227881edec107d5cc9833c6a197b6d"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "41884725c302d7a8e7eab7f4733b8d2122855a667d4dcc17814db8719408c94c"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1654f956058e5897d14049f4c58a52fa4402088f934deb1e81b3232d33604682"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4fef168805e56d0d37ca999ce094f9cad45451dcac9ed65c80b9ed57419a4809"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "07c2091e3d6a19c72e65765dd6dcaef38cd7a36d9d3c2c5738e864753463f85d"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://m.eeo.com.cn/2026/0320/813654.shtml",
+          "publisher": "Economic Observer",
+          "published": "2026-03-20",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-029",
+      "item_id": "new-manufacturing-evidence-mfg-figure-output-1000",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 66,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "a1101f1ff5a3ded43995c5c2f5379b77723e4dc71d18c6e56b24899c2a4f01db"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9cb7dca137c808641dccc23366956d990bd2c92f8aaa1f12fc8e8fa4dcfd9e44"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2661f76dd88efe0a6bfbc96f7ee003335a1266f5f55abc6b548697558a3ec4f4"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0cba745380ed3ec0f2bc980e8000bc0bb3d616822b0d9f496c5d32eb463c488f"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ce3cbbc1713f80f1d1242f6a6a3214c4025ffaea6a30d75fb5fd32c5bb435d0c"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c108ba02caee646c3827d27a67662a7989d1fe247bef5d6fe3036b17055c5872"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "12e2e43a800cd82b13687599ce55240266f9e817141a9e9738057943f4cabdde"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f944dffe017d56aeb0234b8a724cc698886e72e1ec0b81b3545e74a1ca8b01c9"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "51d171a068dc33ee10c55a45547b400da546bfaa2d327601a052e7b9e536a4e8"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b7459eb73a3b27746aad3d3b12b98a2703bc06b5ed5b9c1ca962825a1371cb7a"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "f147335b30123152ae83f939ae8203c40dc2f1fe95721df3c839325e56ec5d42"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c8d123d4c6686311d36794e1a19d3b6d44da835c8c82e530b80ecad522a8c339"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "5e85ecaa42749189e39c62816788a383c8c0a2b1e4d4d592671486a8f514e741"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "4f933592df649db82cf11e2a1c4e62adce6e500d5b5d40caa2bd6e64a5e6e122"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ea971d08eb0385a23a9e9129227108a69205e6ffcb011e59ae5f6fc7bc11ce63"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "e01ce5017af55fac546667b208688e41c48ae3df8f4c06be203a04b9e64a64b6"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "abf9babc30d1590b2e6e0b3da1a52bfe124cfa593a6baabfdc297c2a21fe3c0b"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ba2228ecfbf1d6dc38dd4eeaf2a6f0db426ffa2809021a65eaa9a215d763d795"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d1ec170db1f5ad3e9c82cec5a471a408b0d2ccb2c2eb327d0b2926528b13b16e"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "ca9d56009e135d600757ec1f0cb938344e505e446259a3c612ea68ad6658625e"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "761d907d8b7aa350e016d9e4eea2ba4f11c1e706dc3d0e201c5f95a14dca3d40"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2593e4f9876978d8e6c48529c61e825eb0649d64f04aa859d66f59829e524337"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.humanoidsdaily.com/news/a-golden-milestone-figure-manufactures-its-1-000th-figure-03-humanoid",
+          "publisher": "Humanoids Daily",
+          "published": "2026-07-26",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "op_id": "op-030",
+      "item_id": "new-manufacturing-evidence-mfg-agibot-minth-serbia",
+      "header_row": 1,
+      "kind": "append_row",
+      "sheet": "Manufacturing Evidence",
+      "row": 67,
+      "record": {
+        "key": {
+          "column": "A",
+          "header": "CLAIM ID",
+          "value_hmac": "fbc9b0f6fb4bd40113ff85f94abf2ed7488e49ec7077358caba0c9b0fa750ee0"
+        }
+      },
+      "cells": [
+        {
+          "column": "A",
+          "header": "CLAIM ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "cfefceed3ceda6185b9759be219672c5082af13d01e230fb6631a2e32c9f81bd"
+        },
+        {
+          "column": "B",
+          "header": "COMPANY ID",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "632e4c298b410ae2bd894132234a320cffbb8a0e15ef878c4ce8d0bd47bc638e"
+        },
+        {
+          "column": "C",
+          "header": "COMPANY NAME",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "b9bae9899d5497c7b22943a475dd88d0a88ba5dc6c203839de6dd8681e6eb154"
+        },
+        {
+          "column": "D",
+          "header": "COMPANY PATH",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "02210c346dc3778b102a1a274e697e5506ad86766607c2762787937686a411a7"
+        },
+        {
+          "column": "E",
+          "header": "COMPANY URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "6de7799b8437df4ef8f6754db5c8cf30956917879713f7d1c49173d9acc0c722"
+        },
+        {
+          "column": "F",
+          "header": "FACILITY",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "18237155fde2b2b071e1192f7006805ec95cc19df5747b1754968f5a035f9707"
+        },
+        {
+          "column": "G",
+          "header": "MODELS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "2fd02d792302e10c4893c7a216cbd43116ec78e47078fdc55449ac8bcb17d6b5"
+        },
+        {
+          "column": "H",
+          "header": "METRIC",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "653ce18e50aa689f0e1c46bb0c3f910175bf6738990f60d67ed4f133301a6d78"
+        },
+        {
+          "column": "I",
+          "header": "VALUE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "d3ed3e5ff4f2bedba2353f301184b784247f52651b574fa361b61c5a2987b7ed"
+        },
+        {
+          "column": "J",
+          "header": "QUALIFIER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "8cdab87d881e2315affe62ded8a8a2b955a89b8b647532d9536c063dc040232a"
+        },
+        {
+          "column": "K",
+          "header": "UNIT",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "7840741a819b823545490ed643bea7842082f5550469e47afb03048503e4c9cf"
+        },
+        {
+          "column": "L",
+          "header": "PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "090063fa589c6841b66bd965ab9eabd8ac3be8f840c55c84decc9b10397f40e6"
+        },
+        {
+          "column": "M",
+          "header": "FACILITY STATUS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c52f355a62e3f18fe872164f521f22e5e228e3824b9b23d61950ea618b31ff72"
+        },
+        {
+          "column": "N",
+          "header": "AS OF",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "33064e7d296613bc759444d48b202b3d140ee72985a1298390d4aad1d21198c8"
+        },
+        {
+          "column": "O",
+          "header": "TARGET PERIOD",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "0fc9ec066c0ce984848623207cdcf83907074dd69ea9bf66736d1be196c717ac"
+        },
+        {
+          "column": "P",
+          "header": "EVIDENCE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "fada96ba72189a4ac6957eff31921c15a5880eba63fd35c83fa5d54b3322cd37"
+        },
+        {
+          "column": "Q",
+          "header": "SOURCE URL",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "922d2ba431fffb8275c605a55a42ccdada7289a781d9029581da6c5060adc26e"
+        },
+        {
+          "column": "R",
+          "header": "SOURCE PUBLISHER",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "84dcc061c19134bd64f1b0d3695eae6a0e89be6219b3bd1b1c084fc32984ce94"
+        },
+        {
+          "column": "S",
+          "header": "SOURCE DATE",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "1e023873b47375aa7cbab4525eb2a3be6b6d815792780325e5e5d254089051d9"
+        },
+        {
+          "column": "T",
+          "header": "SOURCE LOCATOR",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "c981e450d5d202ce167ea22119a810ba57aea7953b5bac9aaf1fc101d2c49ff9"
+        },
+        {
+          "column": "U",
+          "header": "LIMITATIONS",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "9263665989e48f4a63e08a36b57de814e391e7cdf1c46208090ad3b7eb020743"
+        },
+        {
+          "column": "V",
+          "header": "REVIEWED ON",
+          "expected_previous": "",
+          "private": true,
+          "proposed_hmac": "56df8628f4af07dd0d6eec37ff71927e7e399e449610ce0de59431a74f5d1ca7"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://ras.gov.rs/minth-group-launches-europes-first-mass-production-of-humanoid-robots",
+          "publisher": "Development Agency of Serbia",
+          "published": "2026-08-29",
+          "reviewed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}

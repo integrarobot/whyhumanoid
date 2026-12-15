@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/almond-axol-116/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-19.5 kg is the Axol module; distinguish 4 kg rated / 6.5 kg peak; base priced separately
+19.5 kg is the Axol module; distinguish 4 kg rated / 6.5 kg peak; base priced separately. Cameras, compute and headset are extras. E-stop comes with the industrial supply option (749 USD). 1-year warranty on defects.
 
 ## Specifications
 
@@ -15,13 +15,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Unveiled**: 2026-06-09 (Axol public introduction)
 - **Platform and mobility**: Arms for table / cart / optional Jelly Mobile base
 - **Degrees of freedom and grippers**: Two 7-DoF arms; 860 mm reach each
-- **Battery and charging**: Optional Jelly Mobile: 2.4 kWh
+- **Sensors and compute**: No cameras or compute in the base configuration. Options: ZED X One S wrist cameras with ZED X Mini head camera; NVIDIA Jetson Orin NX or higher
+- **Battery and charging**: Axol is mains powered: 1500 W supply at 24 V, 62.5 A included. Optional Jelly Mobile: 2.4 kWh battery, which belongs to the mobile base and not to fixed Axol
 - **Software**: Open Python SDK; CAD published; 500 Hz control
 - **Autonomy and supervision**: VR teleoperation; policy deployment; SDK control
 
 ## Market
 
-- **Price and availability**: Configuration and accessories by order; no single price found
+- **Price and availability**: In stock from 9,899 USD with grippers, 8,949 USD without; shipping and taxes extra; ships from San Francisco. Options: Jelly Mobile base 7,999 USD, Camera Kit 1,499 USD, Jetson Orin NX 16GB 1,999 USD (maker, checked 2026-12-15).
 
 ## Company
 
@@ -44,8 +45,10 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Bimanual Axol; does not include all optional bases
 - 2026-11-19 | Added: Careers | https://www.almond.bot/
 - 2026-12-03 | Introduction-date review | 2026-06-09 | Almond Robotics | Axol public introduction | https://www.youtube.com/watch?v=WjcBwSufr7Q | Scope: Official introduction video, not a date of an earlier unrelated humanoid.
+- 2026-12-15 | Updated: Price / availability, Sensors / compute, Battery / charging, Buyer checks | https://www.almond.bot/axol
 - <https://www.almond.bot/>
 - <https://www.youtube.com/watch?v=WjcBwSufr7Q>
+- <https://www.almond.bot/axol>
 
 ## Per-attribute verification
 

@@ -2,13 +2,13 @@
   "dataset": "humanoids",
   "access": "free",
   "rule": "complete Humanoids catalogue: every customer row in workbook order, 32 public fields, public (cleaned) values; rows the sheet marks as internal are not published",
-  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-14T09:52:27.005Z (every current customer row; records moved out of the tab kept apart)",
-  "snapshot": "2026-12-14T09:52:27.005Z",
+  "source": "Humanoids tab of the private Integrarobot workbook: the snapshot embedded in efca179:index.html, updated to the import of 2026-12-15T12:57:45.385Z (every current customer row; records moved out of the tab kept apart)",
+  "snapshot": "2026-12-15T12:57:45.385Z",
   "record_count": 261,
   "verified_import": {
     "environment": "workbook export",
-    "snapshot": "2026-12-14T09:52:27.005Z",
-    "import_run": "workbook export of 2026-12-14T09:52:27.005Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
+    "snapshot": "2026-12-15T12:57:45.385Z",
+    "import_run": "workbook export of 2026-12-15T12:57:45.385Z, imported in memory by the backend import (tools/sync-humanoids.mjs --from-export)",
     "updated": [
       {
         "id": 1,
@@ -21,6 +21,18 @@
       {
         "id": 1,
         "field": "Release"
+      },
+      {
+        "id": 1,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 1,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 1,
+        "field": "Price / availability"
       },
       {
         "id": 1,
@@ -40,7 +52,27 @@
       },
       {
         "id": 2,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 2,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 2,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 2,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 2,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 2,
+        "field": "Buyer checks"
       },
       {
         "id": 2,
@@ -48,11 +80,27 @@
       },
       {
         "id": 3,
+        "field": "B2B Client"
+      },
+      {
+        "id": 3,
         "field": "Release"
       },
       {
         "id": 3,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 3,
+        "field": "Software"
+      },
+      {
+        "id": 3,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 3,
+        "field": "DoF / grippers"
       },
       {
         "id": 3,
@@ -76,7 +124,19 @@
       },
       {
         "id": 4,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 4,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 4,
         "field": "Sensors / compute"
+      },
+      {
+        "id": 4,
+        "field": "Price / availability"
       },
       {
         "id": 4,
@@ -108,7 +168,31 @@
       },
       {
         "id": 5,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 5,
+        "field": "Software"
+      },
+      {
+        "id": 5,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 5,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 5,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 5,
+        "field": "Price / availability"
+      },
+      {
+        "id": 5,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 5,
@@ -148,6 +232,10 @@
       },
       {
         "id": 7,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 7,
         "field": "Buyer checks"
       },
       {
@@ -160,11 +248,27 @@
       },
       {
         "id": 8,
+        "field": "Country"
+      },
+      {
+        "id": 8,
         "field": "Release"
       },
       {
         "id": 8,
+        "field": "Software"
+      },
+      {
+        "id": 8,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 8,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 8,
+        "field": "Buyer checks"
       },
       {
         "id": 8,
@@ -180,7 +284,19 @@
       },
       {
         "id": 9,
+        "field": "Software"
+      },
+      {
+        "id": 9,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 9,
+        "field": "Price / availability"
+      },
+      {
+        "id": 9,
+        "field": "Buyer checks"
       },
       {
         "id": 9,
@@ -212,6 +328,10 @@
       },
       {
         "id": 10,
+        "field": "Software"
+      },
+      {
+        "id": 10,
         "field": "Platform / mobility"
       },
       {
@@ -225,6 +345,10 @@
       {
         "id": 11,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 11,
+        "field": "Price / availability"
       },
       {
         "id": 11,
@@ -252,7 +376,15 @@
       },
       {
         "id": 12,
+        "field": "Price / availability"
+      },
+      {
+        "id": 12,
         "field": "Autonomy / supervision"
+      },
+      {
+        "id": 12,
+        "field": "Buyer checks"
       },
       {
         "id": 12,
@@ -264,6 +396,18 @@
       },
       {
         "id": 13,
+        "field": "Software"
+      },
+      {
+        "id": 13,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 13,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 13,
         "field": "Sources / checked"
       },
       {
@@ -272,11 +416,27 @@
       },
       {
         "id": 14,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 14,
         "field": "Model checked"
       },
       {
         "id": 14,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 14,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 14,
         "field": "Battery / charging"
+      },
+      {
+        "id": 14,
+        "field": "Price / availability"
       },
       {
         "id": 14,
@@ -292,7 +452,39 @@
       },
       {
         "id": 15,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 15,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 15,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 15,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 15,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 15,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 15,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 15,
+        "field": "Price / availability"
+      },
+      {
+        "id": 15,
+        "field": "Buyer checks"
       },
       {
         "id": 15,
@@ -312,6 +504,14 @@
       },
       {
         "id": 16,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 16,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 16,
         "field": "Sources / checked"
       },
       {
@@ -325,6 +525,14 @@
       {
         "id": 17,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 17,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 17,
+        "field": "Price / availability"
       },
       {
         "id": 17,
@@ -356,7 +564,15 @@
       },
       {
         "id": 18,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 18,
         "field": "Price / availability"
+      },
+      {
+        "id": 18,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 18,
@@ -376,7 +592,35 @@
       },
       {
         "id": 19,
+        "field": "Software"
+      },
+      {
+        "id": 19,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 19,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 19,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 19,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 19,
+        "field": "Price / availability"
+      },
+      {
+        "id": 19,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 19,
+        "field": "Buyer checks"
       },
       {
         "id": 19,
@@ -401,6 +645,14 @@
       {
         "id": 20,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 20,
+        "field": "Price / availability"
+      },
+      {
+        "id": 20,
+        "field": "Buyer checks"
       },
       {
         "id": 20,
@@ -424,11 +676,55 @@
       },
       {
         "id": 21,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 21,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 21,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 21,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 21,
+        "field": "Software"
+      },
+      {
+        "id": 21,
         "field": "Model checked"
       },
       {
         "id": 21,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 21,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 21,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 21,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 21,
+        "field": "Price / availability"
+      },
+      {
+        "id": 21,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 21,
+        "field": "Buyer checks"
       },
       {
         "id": 21,
@@ -444,7 +740,39 @@
       },
       {
         "id": 22,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 22,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 22,
+        "field": "Software"
+      },
+      {
+        "id": 22,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 22,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 22,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 22,
+        "field": "Price / availability"
+      },
+      {
+        "id": 22,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 22,
+        "field": "Buyer checks"
       },
       {
         "id": 22,
@@ -468,11 +796,23 @@
       },
       {
         "id": 23,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 23,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 23,
         "field": "Price / availability"
       },
       {
         "id": 23,
         "field": "Autonomy / supervision"
+      },
+      {
+        "id": 23,
+        "field": "Buyer checks"
       },
       {
         "id": 23,
@@ -492,7 +832,15 @@
       },
       {
         "id": 24,
+        "field": "Software"
+      },
+      {
+        "id": 24,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 24,
+        "field": "Buyer checks"
       },
       {
         "id": 24,
@@ -505,6 +853,26 @@
       {
         "id": 25,
         "field": "Release"
+      },
+      {
+        "id": 25,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 25,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 25,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 25,
+        "field": "Price / availability"
+      },
+      {
+        "id": 25,
+        "field": "Buyer checks"
       },
       {
         "id": 25,
@@ -520,7 +888,15 @@
       },
       {
         "id": 26,
+        "field": "B2B Client"
+      },
+      {
+        "id": 26,
         "field": "Release"
+      },
+      {
+        "id": 26,
+        "field": "Software"
       },
       {
         "id": 26,
@@ -528,7 +904,15 @@
       },
       {
         "id": 26,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 26,
         "field": "Price / availability"
+      },
+      {
+        "id": 26,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 26,
@@ -580,11 +964,27 @@
       },
       {
         "id": 27,
+        "field": "Price / availability"
+      },
+      {
+        "id": 27,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 27,
         "field": "Sources / checked"
       },
       {
         "id": 28,
         "field": "Release"
+      },
+      {
+        "id": 28,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 28,
+        "field": "Battery / charging"
       },
       {
         "id": 28,
@@ -600,7 +1000,39 @@
       },
       {
         "id": 29,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 29,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 29,
+        "field": "Software"
+      },
+      {
+        "id": 29,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 29,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 29,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 29,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 29,
+        "field": "Price / availability"
+      },
+      {
+        "id": 29,
+        "field": "Buyer checks"
       },
       {
         "id": 29,
@@ -609,6 +1041,18 @@
       {
         "id": 30,
         "field": "Voice"
+      },
+      {
+        "id": 30,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 30,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 30,
+        "field": "Price / availability"
       },
       {
         "id": 30,
@@ -624,7 +1068,35 @@
       },
       {
         "id": 31,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 31,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 31,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 31,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 31,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 31,
+        "field": "Price / availability"
+      },
+      {
+        "id": 31,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 31,
+        "field": "Buyer checks"
       },
       {
         "id": 31,
@@ -653,6 +1125,10 @@
       {
         "id": 32,
         "field": "Battery / charging"
+      },
+      {
+        "id": 32,
+        "field": "Price / availability"
       },
       {
         "id": 32,
@@ -740,7 +1216,35 @@
       },
       {
         "id": 34,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 34,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 34,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 34,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 34,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 34,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 34,
+        "field": "Price / availability"
+      },
+      {
+        "id": 34,
+        "field": "Buyer checks"
       },
       {
         "id": 34,
@@ -757,6 +1261,14 @@
       {
         "id": 35,
         "field": "Weight (kg)"
+      },
+      {
+        "id": 35,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 35,
+        "field": "Payload/carry (kg)"
       },
       {
         "id": 35,
@@ -780,6 +1292,18 @@
       },
       {
         "id": 35,
+        "field": "Price / availability"
+      },
+      {
+        "id": 35,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 35,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 35,
         "field": "Sources / checked"
       },
       {
@@ -792,7 +1316,27 @@
       },
       {
         "id": 36,
+        "field": "Software"
+      },
+      {
+        "id": 36,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 36,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 36,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 36,
+        "field": "Price / availability"
+      },
+      {
+        "id": 36,
+        "field": "Buyer checks"
       },
       {
         "id": 36,
@@ -832,7 +1376,15 @@
       },
       {
         "id": 39,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 39,
         "field": "Sources / checked"
+      },
+      {
+        "id": 40,
+        "field": "B2B Client"
       },
       {
         "id": 40,
@@ -840,7 +1392,23 @@
       },
       {
         "id": 40,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 40,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 40,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 40,
         "field": "Autonomy / supervision"
+      },
+      {
+        "id": 40,
+        "field": "Buyer checks"
       },
       {
         "id": 40,
@@ -864,7 +1432,31 @@
       },
       {
         "id": 41,
+        "field": "Software"
+      },
+      {
+        "id": 41,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 41,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 41,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 41,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 41,
+        "field": "Price / availability"
+      },
+      {
+        "id": 41,
+        "field": "Buyer checks"
       },
       {
         "id": 41,
@@ -881,6 +1473,34 @@
       {
         "id": 42,
         "field": "Release"
+      },
+      {
+        "id": 42,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 42,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 42,
+        "field": "Software"
+      },
+      {
+        "id": 42,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 42,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 42,
+        "field": "Price / availability"
+      },
+      {
+        "id": 42,
+        "field": "Buyer checks"
       },
       {
         "id": 42,
@@ -904,7 +1524,31 @@
       },
       {
         "id": 43,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 43,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 43,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 43,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 43,
+        "field": "Price / availability"
+      },
+      {
+        "id": 43,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 43,
+        "field": "Buyer checks"
       },
       {
         "id": 43,
@@ -913,6 +1557,14 @@
       {
         "id": 44,
         "field": "Release"
+      },
+      {
+        "id": 44,
+        "field": "Software"
+      },
+      {
+        "id": 44,
+        "field": "Sensors / compute"
       },
       {
         "id": 44,
@@ -952,6 +1604,10 @@
       },
       {
         "id": 45,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 45,
         "field": "Price / availability"
       },
       {
@@ -980,7 +1636,27 @@
       },
       {
         "id": 46,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 46,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 46,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 46,
         "field": "Price / availability"
+      },
+      {
+        "id": 46,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 46,
+        "field": "Buyer checks"
       },
       {
         "id": 46,
@@ -1004,7 +1680,27 @@
       },
       {
         "id": 47,
+        "field": "Software"
+      },
+      {
+        "id": 47,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 47,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 47,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 47,
+        "field": "Price / availability"
+      },
+      {
+        "id": 47,
+        "field": "Buyer checks"
       },
       {
         "id": 47,
@@ -1021,6 +1717,14 @@
       {
         "id": 48,
         "field": "Release"
+      },
+      {
+        "id": 48,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 48,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 48,
@@ -1052,7 +1756,15 @@
       },
       {
         "id": 49,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 49,
         "field": "Run (km/h)"
+      },
+      {
+        "id": 49,
+        "field": "Power (hours)"
       },
       {
         "id": 49,
@@ -1072,6 +1784,14 @@
       },
       {
         "id": 49,
+        "field": "Price / availability"
+      },
+      {
+        "id": 49,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 49,
         "field": "Sources / checked"
       },
       {
@@ -1080,7 +1800,31 @@
       },
       {
         "id": 50,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 50,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 50,
+        "field": "Software"
+      },
+      {
+        "id": 50,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 50,
+        "field": "Price / availability"
+      },
+      {
+        "id": 50,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 50,
+        "field": "Buyer checks"
       },
       {
         "id": 50,
@@ -1093,6 +1837,18 @@
       {
         "id": 51,
         "field": "Release"
+      },
+      {
+        "id": 51,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 51,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 51,
+        "field": "Power (hours)"
       },
       {
         "id": 51,
@@ -1116,6 +1872,22 @@
       },
       {
         "id": 51,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 51,
+        "field": "Price / availability"
+      },
+      {
+        "id": 51,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 51,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 51,
         "field": "Sources / checked"
       },
       {
@@ -1136,7 +1908,43 @@
       },
       {
         "id": 52,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 52,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 52,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 52,
+        "field": "Software"
+      },
+      {
+        "id": 52,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 52,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 52,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 52,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 52,
+        "field": "Price / availability"
+      },
+      {
+        "id": 52,
+        "field": "Buyer checks"
       },
       {
         "id": 52,
@@ -1164,11 +1972,27 @@
       },
       {
         "id": 53,
+        "field": "Software"
+      },
+      {
+        "id": 53,
         "field": "Model checked"
       },
       {
         "id": 53,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 53,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 53,
+        "field": "Price / availability"
+      },
+      {
+        "id": 53,
+        "field": "Buyer checks"
       },
       {
         "id": 53,
@@ -1184,7 +2008,47 @@
       },
       {
         "id": 54,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 54,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 54,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 54,
+        "field": "Model checked"
+      },
+      {
+        "id": 54,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 54,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 54,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 54,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 54,
+        "field": "Price / availability"
+      },
+      {
+        "id": 54,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 54,
+        "field": "Buyer checks"
       },
       {
         "id": 54,
@@ -1196,7 +2060,35 @@
       },
       {
         "id": 55,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 55,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 55,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 55,
+        "field": "Price / availability"
+      },
+      {
+        "id": 55,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 55,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 55,
         "field": "Sources / checked"
+      },
+      {
+        "id": 56,
+        "field": "Country"
       },
       {
         "id": 56,
@@ -1204,7 +2096,19 @@
       },
       {
         "id": 56,
+        "field": "Software"
+      },
+      {
+        "id": 56,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 56,
+        "field": "Price / availability"
+      },
+      {
+        "id": 56,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 56,
@@ -1228,6 +2132,10 @@
       },
       {
         "id": 57,
+        "field": "Price / availability"
+      },
+      {
+        "id": 57,
         "field": "Sources / checked"
       },
       {
@@ -1276,6 +2184,14 @@
       },
       {
         "id": 59,
+        "field": "Price / availability"
+      },
+      {
+        "id": 59,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 59,
         "field": "Sources / checked"
       },
       {
@@ -1288,7 +2204,51 @@
       },
       {
         "id": 60,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 60,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 60,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 60,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 60,
+        "field": "Software"
+      },
+      {
+        "id": 60,
+        "field": "Model checked"
+      },
+      {
+        "id": 60,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 60,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 60,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 60,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 60,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 60,
+        "field": "Buyer checks"
       },
       {
         "id": 60,
@@ -1308,6 +2268,18 @@
       },
       {
         "id": 61,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 61,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 61,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 61,
         "field": "Sources / checked"
       },
       {
@@ -1320,7 +2292,35 @@
       },
       {
         "id": 62,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 62,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 62,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 62,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 62,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 62,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 62,
+        "field": "Price / availability"
+      },
+      {
+        "id": 62,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 62,
@@ -1333,6 +2333,18 @@
       {
         "id": 63,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 63,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 63,
+        "field": "Price / availability"
+      },
+      {
+        "id": 63,
+        "field": "Buyer checks"
       },
       {
         "id": 63,
@@ -1349,6 +2361,14 @@
       {
         "id": 64,
         "field": "Release"
+      },
+      {
+        "id": 64,
+        "field": "Software"
+      },
+      {
+        "id": 64,
+        "field": "DoF / grippers"
       },
       {
         "id": 64,
@@ -1369,6 +2389,18 @@
       {
         "id": 65,
         "field": "Release"
+      },
+      {
+        "id": 65,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 65,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 65,
+        "field": "Price / availability"
       },
       {
         "id": 65,
@@ -1400,6 +2432,14 @@
       },
       {
         "id": 66,
+        "field": "Price / availability"
+      },
+      {
+        "id": 66,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 66,
         "field": "Sources / checked"
       },
       {
@@ -1409,6 +2449,26 @@
       {
         "id": 67,
         "field": "Release"
+      },
+      {
+        "id": 67,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 67,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 67,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 67,
+        "field": "Price / availability"
+      },
+      {
+        "id": 67,
+        "field": "Buyer checks"
       },
       {
         "id": 67,
@@ -1440,6 +2500,10 @@
       },
       {
         "id": 68,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 68,
         "field": "Power (hours)"
       },
       {
@@ -1464,11 +2528,23 @@
       },
       {
         "id": 68,
+        "field": "Price / availability"
+      },
+      {
+        "id": 68,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 68,
         "field": "Sources / checked"
       },
       {
         "id": 69,
         "field": "Release"
+      },
+      {
+        "id": 69,
+        "field": "Price / availability"
       },
       {
         "id": 69,
@@ -1488,7 +2564,27 @@
       },
       {
         "id": 70,
+        "field": "Run (km/h)"
+      },
+      {
+        "id": 70,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 70,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 70,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 70,
+        "field": "Price / availability"
+      },
+      {
+        "id": 70,
+        "field": "Buyer checks"
       },
       {
         "id": 70,
@@ -1524,6 +2620,26 @@
       },
       {
         "id": 72,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 72,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 72,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 72,
+        "field": "Price / availability"
+      },
+      {
+        "id": 72,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 72,
         "field": "Sources / checked"
       },
       {
@@ -1532,11 +2648,47 @@
       },
       {
         "id": 73,
+        "field": "B2B Client"
+      },
+      {
+        "id": 73,
         "field": "Release"
       },
       {
         "id": 73,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 73,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 73,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 73,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 73,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 73,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 73,
+        "field": "Price / availability"
+      },
+      {
+        "id": 73,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 73,
+        "field": "Buyer checks"
       },
       {
         "id": 73,
@@ -1576,11 +2728,35 @@
       },
       {
         "id": 75,
+        "field": "Web"
+      },
+      {
+        "id": 75,
         "field": "Release"
       },
       {
         "id": 75,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 75,
+        "field": "Software"
+      },
+      {
+        "id": 75,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 75,
+        "field": "Price / availability"
+      },
+      {
+        "id": 75,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 75,
+        "field": "Buyer checks"
       },
       {
         "id": 75,
@@ -1640,6 +2816,26 @@
       },
       {
         "id": 77,
+        "field": "Software"
+      },
+      {
+        "id": 77,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 77,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 77,
+        "field": "Price / availability"
+      },
+      {
+        "id": 77,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 77,
         "field": "Sources / checked"
       },
       {
@@ -1660,7 +2856,31 @@
       },
       {
         "id": 78,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 78,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 78,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 78,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 78,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 78,
+        "field": "Price / availability"
+      },
+      {
+        "id": 78,
+        "field": "Buyer checks"
       },
       {
         "id": 78,
@@ -1672,11 +2892,47 @@
       },
       {
         "id": 79,
+        "field": "Software"
+      },
+      {
+        "id": 79,
+        "field": "Model checked"
+      },
+      {
+        "id": 79,
         "field": "Platform / mobility"
       },
       {
         "id": 79,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 79,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 79,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 79,
+        "field": "Price / availability"
+      },
+      {
+        "id": 79,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 79,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 79,
         "field": "Sources / checked"
+      },
+      {
+        "id": 80,
+        "field": "Web"
       },
       {
         "id": 80,
@@ -1696,7 +2952,15 @@
       },
       {
         "id": 80,
+        "field": "Price / availability"
+      },
+      {
+        "id": 80,
         "field": "Autonomy / supervision"
+      },
+      {
+        "id": 80,
+        "field": "Buyer checks"
       },
       {
         "id": 80,
@@ -1732,6 +2996,30 @@
       },
       {
         "id": 81,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 81,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 81,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 81,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 81,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 81,
+        "field": "Price / availability"
+      },
+      {
+        "id": 81,
         "field": "Buyer checks"
       },
       {
@@ -1760,7 +3048,31 @@
       },
       {
         "id": 83,
+        "field": "Software"
+      },
+      {
+        "id": 83,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 83,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 83,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 83,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 83,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 83,
+        "field": "Buyer checks"
       },
       {
         "id": 83,
@@ -1780,7 +3092,27 @@
       },
       {
         "id": 84,
+        "field": "Software"
+      },
+      {
+        "id": 84,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 84,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 84,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 84,
+        "field": "Price / availability"
+      },
+      {
+        "id": 84,
+        "field": "Buyer checks"
       },
       {
         "id": 84,
@@ -1797,6 +3129,18 @@
       {
         "id": 85,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 85,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 85,
+        "field": "Price / availability"
+      },
+      {
+        "id": 85,
+        "field": "Buyer checks"
       },
       {
         "id": 85,
@@ -1892,11 +3236,35 @@
       },
       {
         "id": 87,
+        "field": "Price / availability"
+      },
+      {
+        "id": 87,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 87,
         "field": "Sources / checked"
       },
       {
         "id": 88,
         "field": "Release"
+      },
+      {
+        "id": 88,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 88,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 88,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 88,
+        "field": "Platform / mobility"
       },
       {
         "id": 88,
@@ -1908,7 +3276,15 @@
       },
       {
         "id": 88,
+        "field": "Price / availability"
+      },
+      {
+        "id": 88,
         "field": "Autonomy / supervision"
+      },
+      {
+        "id": 88,
+        "field": "Buyer checks"
       },
       {
         "id": 88,
@@ -1921,6 +3297,14 @@
       {
         "id": 89,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 89,
+        "field": "Price / availability"
+      },
+      {
+        "id": 89,
+        "field": "Buyer checks"
       },
       {
         "id": 89,
@@ -1936,7 +3320,47 @@
       },
       {
         "id": 90,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 90,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 90,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 90,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 90,
+        "field": "Software"
+      },
+      {
+        "id": 90,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 90,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 90,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 90,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 90,
+        "field": "Price / availability"
+      },
+      {
+        "id": 90,
+        "field": "Buyer checks"
       },
       {
         "id": 90,
@@ -1964,6 +3388,18 @@
       },
       {
         "id": 91,
+        "field": "Price / availability"
+      },
+      {
+        "id": 91,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 91,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 91,
         "field": "Sources / checked"
       },
       {
@@ -1976,6 +3412,10 @@
       },
       {
         "id": 92,
+        "field": "Country"
+      },
+      {
+        "id": 92,
         "field": "Release"
       },
       {
@@ -1985,6 +3425,18 @@
       {
         "id": 92,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 92,
+        "field": "Price / availability"
+      },
+      {
+        "id": 92,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 92,
+        "field": "Buyer checks"
       },
       {
         "id": 92,
@@ -2036,11 +3488,51 @@
       },
       {
         "id": 94,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 94,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 94,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 94,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 94,
         "field": "Platform / mobility"
       },
       {
         "id": 94,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 94,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 94,
+        "field": "Price / availability"
+      },
+      {
+        "id": 94,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 94,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 94,
         "field": "Sources / checked"
+      },
+      {
+        "id": 95,
+        "field": "Country"
       },
       {
         "id": 95,
@@ -2049,6 +3541,14 @@
       {
         "id": 95,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 95,
+        "field": "Price / availability"
+      },
+      {
+        "id": 95,
+        "field": "Buyer checks"
       },
       {
         "id": 95,
@@ -2072,7 +3572,43 @@
       },
       {
         "id": 96,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 96,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 96,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 96,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 96,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 96,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 96,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 96,
+        "field": "Price / availability"
+      },
+      {
+        "id": 96,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 96,
+        "field": "Buyer checks"
       },
       {
         "id": 96,
@@ -2096,11 +3632,39 @@
       },
       {
         "id": 97,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 97,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 97,
         "field": "Model checked"
       },
       {
         "id": 97,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 97,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 97,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 97,
+        "field": "Price / availability"
+      },
+      {
+        "id": 97,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 97,
+        "field": "Buyer checks"
       },
       {
         "id": 97,
@@ -2120,7 +3684,35 @@
       },
       {
         "id": 98,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 98,
+        "field": "Software"
+      },
+      {
+        "id": 98,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 98,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 98,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 98,
+        "field": "Price / availability"
+      },
+      {
+        "id": 98,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 98,
+        "field": "Buyer checks"
       },
       {
         "id": 98,
@@ -2212,6 +3804,22 @@
       },
       {
         "id": 100,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 100,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 100,
+        "field": "Price / availability"
+      },
+      {
+        "id": 100,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 100,
         "field": "Sources / checked"
       },
       {
@@ -2248,6 +3856,18 @@
       },
       {
         "id": 101,
+        "field": "Software"
+      },
+      {
+        "id": 101,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 101,
+        "field": "Price / availability"
+      },
+      {
+        "id": 101,
         "field": "Sources / checked"
       },
       {
@@ -2276,6 +3896,10 @@
       },
       {
         "id": 102,
+        "field": "Price / availability"
+      },
+      {
+        "id": 102,
         "field": "Buyer checks"
       },
       {
@@ -2288,11 +3912,27 @@
       },
       {
         "id": 103,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 103,
         "field": "Software"
       },
       {
         "id": 103,
         "field": "Voice"
+      },
+      {
+        "id": 103,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 103,
+        "field": "Price / availability"
+      },
+      {
+        "id": 103,
+        "field": "Buyer checks"
       },
       {
         "id": 103,
@@ -2376,6 +4016,14 @@
       },
       {
         "id": 105,
+        "field": "Price / availability"
+      },
+      {
+        "id": 105,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 105,
         "field": "Sources / checked"
       },
       {
@@ -2396,7 +4044,59 @@
       },
       {
         "id": 106,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 106,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 106,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 106,
+        "field": "Run (km/h)"
+      },
+      {
+        "id": 106,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 106,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 106,
+        "field": "Software"
+      },
+      {
+        "id": 106,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 106,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 106,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 106,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 106,
+        "field": "Price / availability"
+      },
+      {
+        "id": 106,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 106,
+        "field": "Buyer checks"
       },
       {
         "id": 106,
@@ -2420,6 +4120,38 @@
       },
       {
         "id": 107,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 107,
+        "field": "Software"
+      },
+      {
+        "id": 107,
+        "field": "Model checked"
+      },
+      {
+        "id": 107,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 107,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 107,
+        "field": "Price / availability"
+      },
+      {
+        "id": 107,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 107,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 107,
         "field": "Sources / checked"
       },
       {
@@ -2436,7 +4168,23 @@
       },
       {
         "id": 108,
+        "field": "Software"
+      },
+      {
+        "id": 108,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 108,
+        "field": "Price / availability"
+      },
+      {
+        "id": 108,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 108,
+        "field": "Buyer checks"
       },
       {
         "id": 108,
@@ -2472,6 +4220,18 @@
       },
       {
         "id": 109,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 109,
+        "field": "Price / availability"
+      },
+      {
+        "id": 109,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 109,
         "field": "Sources / checked"
       },
       {
@@ -2489,6 +4249,10 @@
       {
         "id": 110,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 110,
+        "field": "Price / availability"
       },
       {
         "id": 110,
@@ -2524,6 +4288,14 @@
       },
       {
         "id": 111,
+        "field": "Price / availability"
+      },
+      {
+        "id": 111,
+        "field": "Buyer checks"
+      },
+      {
+        "id": 111,
         "field": "Sources / checked"
       },
       {
@@ -2532,7 +4304,43 @@
       },
       {
         "id": 112,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 112,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 112,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 112,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 112,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 112,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 112,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 112,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 112,
+        "field": "Price / availability"
+      },
+      {
+        "id": 112,
+        "field": "Buyer checks"
       },
       {
         "id": 112,
@@ -2552,11 +4360,27 @@
       },
       {
         "id": 114,
+        "field": "Software"
+      },
+      {
+        "id": 114,
         "field": "Model checked"
       },
       {
         "id": 114,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 114,
+        "field": "Price / availability"
+      },
+      {
+        "id": 114,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 114,
+        "field": "Buyer checks"
       },
       {
         "id": 114,
@@ -2569,6 +4393,10 @@
       {
         "id": 115,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 115,
+        "field": "Price / availability"
       },
       {
         "id": 115,
@@ -2588,7 +4416,19 @@
       },
       {
         "id": 116,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 116,
         "field": "Battery / charging"
+      },
+      {
+        "id": 116,
+        "field": "Price / availability"
+      },
+      {
+        "id": 116,
+        "field": "Buyer checks"
       },
       {
         "id": 116,
@@ -2616,6 +4456,14 @@
       },
       {
         "id": 117,
+        "field": "Software"
+      },
+      {
+        "id": 117,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 117,
         "field": "DoF / grippers"
       },
       {
@@ -2640,6 +4488,10 @@
       },
       {
         "id": 118,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 118,
         "field": "Buyer checks"
       },
       {
@@ -2652,7 +4504,19 @@
       },
       {
         "id": 119,
+        "field": "Software"
+      },
+      {
+        "id": 119,
         "field": "Voice"
+      },
+      {
+        "id": 119,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 119,
+        "field": "Price / availability"
       },
       {
         "id": 119,
@@ -2668,11 +4532,35 @@
       },
       {
         "id": 120,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 120,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 120,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 120,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 120,
         "field": "Software"
       },
       {
         "id": 120,
         "field": "Voice"
+      },
+      {
+        "id": 120,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 120,
+        "field": "Battery / charging"
       },
       {
         "id": 120,
@@ -2696,7 +4584,23 @@
       },
       {
         "id": 121,
+        "field": "B2B Client"
+      },
+      {
+        "id": 121,
         "field": "Release"
+      },
+      {
+        "id": 121,
+        "field": "Software"
+      },
+      {
+        "id": 121,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 121,
+        "field": "Buyer checks"
       },
       {
         "id": 121,
@@ -2708,6 +4612,10 @@
       },
       {
         "id": 122,
+        "field": "Software"
+      },
+      {
+        "id": 122,
         "field": "Sensors / compute"
       },
       {
@@ -2716,6 +4624,10 @@
       },
       {
         "id": 122,
+        "field": "Price / availability"
+      },
+      {
+        "id": 122,
         "field": "Sources / checked"
       },
       {
@@ -2725,6 +4637,18 @@
       {
         "id": 123,
         "field": "Release"
+      },
+      {
+        "id": 123,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 123,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 123,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 123,
@@ -2756,7 +4680,39 @@
       },
       {
         "id": 125,
+        "field": "Walk (km/h)"
+      },
+      {
+        "id": 125,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 125,
+        "field": "Software"
+      },
+      {
+        "id": 125,
+        "field": "Model checked"
+      },
+      {
+        "id": 125,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 125,
+        "field": "Price / availability"
+      },
+      {
+        "id": 125,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 125,
         "field": "Sources / checked"
+      },
+      {
+        "id": 126,
+        "field": "Country"
       },
       {
         "id": 126,
@@ -2768,7 +4724,35 @@
       },
       {
         "id": 126,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 126,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 126,
         "field": "Platform / mobility"
+      },
+      {
+        "id": 126,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 126,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 126,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 126,
+        "field": "Price / availability"
+      },
+      {
+        "id": 126,
+        "field": "Buyer checks"
       },
       {
         "id": 126,
@@ -2788,11 +4772,63 @@
       },
       {
         "id": 128,
+        "field": "Country"
+      },
+      {
+        "id": 128,
         "field": "Careers"
       },
       {
         "id": 128,
         "field": "Release"
+      },
+      {
+        "id": 128,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 128,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 128,
+        "field": "Run (km/h)"
+      },
+      {
+        "id": 128,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 128,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 128,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 128,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 128,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 128,
+        "field": "Battery / charging"
+      },
+      {
+        "id": 128,
+        "field": "Price / availability"
+      },
+      {
+        "id": 128,
+        "field": "Autonomy / supervision"
+      },
+      {
+        "id": 128,
+        "field": "Buyer checks"
       },
       {
         "id": 128,
@@ -2808,7 +4844,23 @@
       },
       {
         "id": 129,
+        "field": "Software"
+      },
+      {
+        "id": 129,
         "field": "Model checked"
+      },
+      {
+        "id": 129,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 129,
+        "field": "Price / availability"
+      },
+      {
+        "id": 129,
+        "field": "Autonomy / supervision"
       },
       {
         "id": 129,
@@ -2817,6 +4869,26 @@
       {
         "id": 131,
         "field": "Release"
+      },
+      {
+        "id": 131,
+        "field": "Platform / mobility"
+      },
+      {
+        "id": 131,
+        "field": "DoF / grippers"
+      },
+      {
+        "id": 131,
+        "field": "Sensors / compute"
+      },
+      {
+        "id": 131,
+        "field": "Price / availability"
+      },
+      {
+        "id": 131,
+        "field": "Buyer checks"
       },
       {
         "id": 131,
@@ -2832,6 +4904,22 @@
       },
       {
         "id": 133,
+        "field": "Height (cm)"
+      },
+      {
+        "id": 133,
+        "field": "Weight (kg)"
+      },
+      {
+        "id": 133,
+        "field": "Payload/carry (kg)"
+      },
+      {
+        "id": 133,
+        "field": "Power (hours)"
+      },
+      {
+        "id": 133,
         "field": "Software"
       },
       {
@@ -2849,6 +4937,10 @@
       {
         "id": 133,
         "field": "Sensors / compute"
+      },
+      {
+        "id": 133,
+        "field": "Battery / charging"
       },
       {
         "id": 133,
@@ -3490,14 +5582,6 @@
         "field": "Rounds"
       },
       {
-        "id": 25,
-        "field": "Buyer checks"
-      },
-      {
-        "id": 28,
-        "field": "Platform / mobility"
-      },
-      {
         "id": 36,
         "field": "Rounds"
       },
@@ -3518,12 +5602,12 @@
   "license": null,
   "files": {
     "humanoids-catalogue.json": {
-      "sha256": "b0f69b93a3c7e09a5613bee37b6a9a9efca4a44a7aeb739dc842a5f1934e2353",
-      "bytes": 614150
+      "sha256": "2baae0e9e99b3b3baaa0a563de8f0bb0c2d4ae1b9a82913c1071afdb10c22a1f",
+      "bytes": 755436
     },
     "humanoids-catalogue.csv": {
-      "sha256": "7f454ca09edae4ffed7a652396be7d1642fdf01c0d26d39d420a30e27b9443c9",
-      "bytes": 426589
+      "sha256": "10e62c2cb0049a62bcab38ef0dbab520b7de6b7872da286210ef84d4914c96c7",
+      "bytes": 569979
     }
   }
 }

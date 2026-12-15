@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/generative-bionics-gene-01-36/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The recorded payload, runtime and speed do not appear in the January or July 2026 maker releases. Request a specification sheet for the functional version and for the hands or tools of your application.
 
 ## Specifications
 
@@ -13,13 +17,16 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: 4
 - **Running speed (km/h)**: 4
 - **Unveiled**: 2026-01-05 (GENE.01 concept unveiling at CES)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Custom robotics OS; AMD compute; tactile skin
+- **Platform and mobility**: Walking humanoid platform (base type not named): the maker optimises for walking stability and offers exchangeable hands and feet
+- **Degrees of freedom and grippers**: End effectors, including hands and feet, change with the application (maker); DoF not published
+- **Sensors and compute**: Full-body tactile skin sensing touch, temperature, proximity and force (maker); compute model not stated
+- **Software**: Custom robotics OS; AMD compute; tactile skin. Open robot model (digital twin) via PyPI, conda-forge and the ROS build farm (maker, 2026-07)
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: Functional prototype since July 2026; no price or order route published. The maker customises the platform per application; January 2026 release aimed at a robot launch in Q4 2026, not confirmed as of 2026-12-15.
 - **B2B clients**: Industrial, collaborative robotics
 
 ## Company
@@ -45,9 +52,12 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: GENE.01 | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review | 2026-01-05 | Generative Bionics | GENE.01 concept unveiling at CES | https://gbionics.ai/downloads/CES/PressRelease\_GENE01\_Unveiling\_CES\_AMD.pdf#page=1 | Scope: Issuer explicitly calls it a concept, not a production or delivered robot.
+- 2026-12-15 | Updated: Price / availability, Platform / mobility, DoF / grippers, Sensors / compute, Software, Buyer checks | https://gbionics.ai/downloads/CES/PressRelease\_GENE01\_Unveiling\_CES\_AMD.pdf ; https://www.roboticstomorrow.com/news/2026/07/20/generative-bionics-introduces-gene01-a-fully-functional-smart-skin-humanoid-robot-platform-designed-for-safe-human-collaboration/26860/
 - <https://gbionics.ai/downloads/PRESS_RELEASE.pdf>
 - <https://gbionics.ai/>
 - <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf#page=1>
+- <https://gbionics.ai/downloads/CES/PressRelease_GENE01_Unveiling_CES_AMD.pdf>
+- <https://www.roboticstomorrow.com/news/2026/07/20/generative-bionics-introduces-gene01-a-fully-functional-smart-skin-humanoid-robot-platform-designed-for-safe-human-collaboration/26860/>
 
 ## Per-attribute verification
 

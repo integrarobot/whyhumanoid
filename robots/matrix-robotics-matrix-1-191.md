@@ -2,33 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/matrix-robotics-matrix-1-191/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Only menu listing verified; specs not verified
+Ask for the rated speed: one maker page gives both 1.2 m/s and 7.6 km/h. MATRIX-1 is listed beside the newer MATRIX-3
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
-- **Payload or carry (kg)**: Not verified
-- **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Height (cm)**: 180
+- **Weight (kg)**: 67
+- **Payload or carry (kg)**: 10 per arm (maker)
+- **Runtime (hours)**: 5 (maker)
+- **Walking speed (km/h)**: 4.3 (1.2 m/s) or 7.6; the maker page gives both
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2024-12-26 (MATRIX-1 official public reveal)
-- **Platform and mobility**: Humanoid
-- **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Platform and mobility**: Full-size humanoid; electric (maker)
+- **Degrees of freedom and grippers**: Dexterous hand 22 DoF; 55 actuators (maker)
+- **Sensors and compute**: 8 RGB cameras; LiDAR and ultrasonic sensors optional; 8-core onboard computer with integrated GPU (maker)
+- **Battery and charging**: 2.28 kWh battery; 45-minute fast charge; autonomous charging base (maker)
 - **Software**: Not verified
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Maker claims autonomous real-world tasks; no supervision level or test result given
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed. Maker now promotes MATRIX-3, with early access for selected industry partners; confirm whether MATRIX-1 can still be ordered
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -54,8 +54,10 @@ Only menu listing verified; specs not verified
 - **Model identity**: MATRIX-1 earlier-generation humanoid listed in matrixrobotics.ai menu, accessed 2026-11-19
 - 2026-11-19 | Added: LinkedIn | LinkedIn company page found via web search (slug and company description match official site)
 - 2026-12-03 | Introduction-date review | 2024-12-26 | Matrix Robotics | MATRIX-1 official public reveal | https://www.bilibili.com/video/BV1pGCiYXEdG/ | Scope: Issuer launch video dated 26 December 2024, corroborated by China Securities Journal 31 December 2024 report explicitly naming event date.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Platform / mobility, Autonomy / supervision, Height (cm), Weight (kg), Walk (km/h), Buyer checks | https://matrixrobotics.ai/ ; https://www.matrixrobotics.ai/en/matrix-1
 - <https://matrixrobotics.ai/>
 - <https://www.bilibili.com/video/BV1pGCiYXEdG/>
+- <https://www.matrixrobotics.ai/en/matrix-1>
 
 ## Per-attribute verification
 

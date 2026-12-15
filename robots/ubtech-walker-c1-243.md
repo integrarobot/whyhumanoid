@@ -2,21 +2,23 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-walker-c1-243/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Exact hardware revision, developer access, end effectors, service territory, regulatory documentation and delivery require confirmation with the seller. Independent task performance, runtime and deployment are not established by this listing review.
+Robots Europa lists 26 DoF, 10 of them in the hands, which does not match the UBTECH figure: ask for the maker data sheet. Confirm revision, end effectors, territory, regulatory papers and delivery. Independent performance and deployment not established.
 
 ## Specifications
 
 - **Unveiled**: 2026 (Walker C1 public announcement)
 - **Platform and mobility**: Bipedal humanoid, as identified by the cited product sources.
-- **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
+- **Degrees of freedom and grippers**: 53 (UBTECH interim results 2026); active and passive split not stated there
+- **Software**: SDK and standard interfaces; motion library with customisable motions (maker)
+- **Autonomy and supervision**: Maker claims 3D whole-body planning and real-time avoidance of centimetre-level obstacles; required human assistance not published
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa, Terra Robotics. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Robots Europa (retailer) lists EUR 49,669.98, subject to availability, tax basis not stated (2026-12-15). Also listed by Terra Robotics; confirm country eligibility and lead time
 
 ## Company
 
@@ -24,15 +26,20 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
 
+- [Website](<https://www.ubtrobot.com/en/humanoid/products/walker-c1>)
+
 ## Sources and checks
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Walker C1; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Walker C1; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Walker C. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2026 | GA Robotics, UBTECH distributor | Walker C1 public announcement | https://ga-robotics.co.jp/pr/42500/ | Scope: Dated distributor announcement June 2026 and official WRC 2026 footage; year precision because earlier May video may precede distribution launch.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Software, Autonomy / supervision, Buyer checks, Model checked, Web | https://www.robotseuropa.com/eu-es/UBTECH-Walker-C1-Humanoid-Service-Robot.htm ; https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf ; https://www.ubtrobot.com/en/humanoid/products/walker-c1
 - <https://www.robotseuropa.com/eu-es/UBTECH-Walker-C1-Humanoid-Service-Robot.htm>
 - <https://terra-robotics.de/products/ubtech-walker-c1-humanoider-roboter>
 - <https://ga-robotics.co.jp/pr/42500/>
+- <https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf>
+- <https://www.ubtrobot.com/en/humanoid/products/walker-c1>
 
 ## Per-attribute verification
 

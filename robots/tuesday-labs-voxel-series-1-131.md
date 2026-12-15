@@ -2,20 +2,22 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/tuesday-labs-voxel-series-1-131/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Website describes company as venture-backed; investor names and amount not identified in text
+Voxel is a concept and the maker expects to substantially redesign its hardware before delivery; no FCC equipment authorization yet. Website describes company as venture-backed; investors not named
 
 ## Specifications
 
 - **Unveiled**: 2026-10-20 (Voxel public introduction by the Tuesday Labs founder)
-- **Platform and mobility**: Home-tidying robot; mechanical specifications pending
+- **Platform and mobility**: Home-tidying robot with Z-shaped legs and feet (maker, concept)
+- **Degrees of freedom and grippers**: 7-DoF arms with actuated wrists; 1-DoF grippers (maker, concept)
+- **Sensors and compute**: Stereo RGB and wide-field vision (maker, concept)
 
 ## Market
 
-- **Price and availability**: Website presentation / reservation; delivery and price unverified
+- **Price and availability**: Reservation only, US delivery addresses; estimated price USD 20,000, not binding; deliveries expected from 2028 or later (maker)
 
 ## Company
 
@@ -37,10 +39,12 @@ Website describes company as venture-backed; investor names and amount not ident
 - **Model identity**: Voxel Series-1; household robotics company
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://tuesdaylabs.com/
 - 2026-12-03 | Pending-introduction follow-up | 2026-10-20 | Tuesday Labs founder; dated launch record by its campaign operator Doomers AI | Voxel public introduction by the Tuesday Labs founder | https://x.com/make\_robot\_go/status/2112565146354860151 | Scope: The operator that ran the launch records the date and links the original founder post: https://doomers.ai/launches/tuesday-labs. Exact Series-1 product identity: https://tuesdaylabs.com/robot. Public product presentation, not a delivery; the 2028 shipping target remains separate.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Platform / mobility, Buyer checks | https://tuesdaylabs.com/reservation-terms ; https://tuesdaylabs.com/robot
 - <https://tuesdaylabs.com/>
 - <https://x.com/make_robot_go/status/2112565146354860151>
 - <https://doomers.ai/launches/tuesday-labs>
 - <https://tuesdaylabs.com/robot>
+- <https://tuesdaylabs.com/reservation-terms>
 
 ## Per-attribute verification
 

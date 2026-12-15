@@ -2,13 +2,14 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/genesis-eno-117/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
 - **Unveiled**: 2026-06-16 (Eno public unveiling)
-- **Platform and mobility**: General-purpose robot; mechanical specifications pending
+- **Platform and mobility**: General-purpose robot on a wheeled base; articulated panel tower changes height and reach and folds for storage (maker)
 - **Degrees of freedom and grippers**: Dexterous hand mapped 1:1:1 to a data-collection glove and the human hand; DoF not disclosed
+- **Software**: GENE, the Genesis AI foundation model
 - **Autonomy and supervision**: GENE brain; validate capabilities per task and configuration
 
 ## Market
@@ -37,6 +38,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Genesis AI SAS / Eno
 - 2026-11-19 | Added: Careers | https://www.genesis.ai/
 - 2026-12-03 | Introduction-date review | 2026-06-16 | Genesis AI / PRNewswire | Eno public unveiling | https://www.prnewswire.com/news-releases/introducing-eno-genesis-ais-first-general-purpose-robot-is-challenging-traditional-humanoid-design-302801103.html | Scope: Issuer release explicitly says first general-purpose robot unveiled that day.
+- 2026-12-15 | Updated: Platform / mobility, Software | https://www.prnewswire.com/news-releases/introducing-eno-genesis-ais-first-general-purpose-robot-is-challenging-traditional-humanoid-design-302801103.html
 - <https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html>
 - <https://www.genesis.ai/news/genesis-raises-dollar500m-series-a-to-fund-its-next-chapter>
 - <https://www.prnewswire.com/news-releases/genesis-ai-emerges-from-stealth-with-105m-to-build-universal-robotics-foundation-model-and-horizontal-platform-for-general-purpose-physical-ai-302495016.html>

@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/flourish-flourish-1-129/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -15,13 +15,14 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 - **Payload or carry (kg)**: 1.5
 - **Runtime (hours)**: 12
 - **Unveiled**: 2026-09-29 (Flourish 1 first public introduction)
-- **Platform and mobility**: Household robot; configuration unconfirmed
+- **Platform and mobility**: Household robot on a wheeled base, not a balancing biped; cannot handle stairs (CNET)
 - **Battery and charging**: 12 h claimed; conditions unpublished
-- **Autonomy and supervision**: AI features: 6 months cloud included, then optional USD 50/month or own GPU
+- **Software**: Developer SDK included; users can write their own nodes (maker)
+- **Autonomy and supervision**: AI features: 6 months cloud included, then optional USD 50/month or own GPU. Company says no remote human operator in normal operation (CNET)
 
 ## Market
 
-- **Price and availability**: USD 3,555; USD 200 deposit; 50 units; shipping planned December 2026
+- **Price and availability**: USD 3,555; USD 200 deposit, fully refundable until shipping; 50 units; shipping planned December 2026
 
 ## Company
 
@@ -42,8 +43,10 @@ Price does not prove delivery; confirm warranty, support, runtime and recurring 
 - **Model identity**: Flourish 1; name confirmed in manufacturer announcement dated 2026-09-29; technical specifications not re-audited.
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://flourish-robots.com/
 - 2026-12-03 | Pending-introduction follow-up | 2026-09-29 | Flourish Robots via PR Newswire | Flourish 1 first public introduction | https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html | Scope: The manufacturer explicitly introduces its first home robot and confirms the previously unspecified model name as Flourish 1. Reservation offer and future shipment targets are separate from this presentation.
+- 2026-12-15 | Updated: Platform / mobility, Software, Autonomy / supervision, Price / availability | https://www.cnet.com/tech/computing/flourish-3555-humanoid-robot-learns-chores-in-30-minutes-startup-says/ ; https://flourish-robots.com/
 - <https://flourish-robots.com/>
 - <https://www.prnewswire.com/news-releases/flourish-robots-launches-flourish-1--a-3-555-home-robot-built-to-give-people-their-potential-back-302891638.html>
+- <https://www.cnet.com/tech/computing/flourish-3555-humanoid-robot-learns-chores-in-30-minutes-startup-says/>
 
 ## Per-attribute verification
 

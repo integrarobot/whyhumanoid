@@ -2,24 +2,32 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/estun-codroid-codroid-02-29/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+RBTX lists "Codroid 02" as 75 kg, 168 cm, 10 kg payload and a wheeled chassis, while the maker lists 170 cm, 70 kg without battery, 5 kg per arm and legs. Confirm the exact variant before ordering.
 
 ## Specifications
 
 - **Height (cm)**: 170
-- **Weight (kg)**: 70
-- **Payload or carry (kg)**: Not disclosed
+- **Weight (kg)**: 70 (excluding battery, maker)
+- **Payload or carry (kg)**: 5 per arm, excluding hand (maker)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (Codroid 02 public introduction)
 - **Platform and mobility**: Bipedal humanoid; CODROID 02 has articulated legs.
-- **Software**: Not found
+- **Degrees of freedom and grippers**: 29 or 31 body DoF: arms 7 each, legs 6 each, head 2, waist 1 or 3; dexterous hands 6 DoF each (maker)
+- **Sensors and compute**: Head and chest cameras; optional tactile hand sensor; separate brain and cerebellum controllers (maker; models not stated)
+- **Battery and charging**: 15 Ah battery (maker); voltage, runtime and charge time not stated
+- **Software**: Secondary development supported (maker); SDK terms not published
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: Quote only. Distributor RBTX (igus marketplace) lists it "on request", excl. VAT and shipping, usual delivery 2 weeks to 3 months
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -42,9 +50,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Codroid | technical specifications pending; partial website/funding review
 - 2026-11-23 | Platform / mobility only reviewed: Official specification: 6 DoF per leg. | https://www.codroid.ai/en/robot-humanoid
 - 2026-12-03 | Introduction-date review | 2025 | Estun Codroid | Codroid 02 public introduction | https://www.codroid.ai/ | Scope: Issuer 2025 exhibition news identifies second-generation Codroid 02. Contemporary launch reporting locates presentation in June 2025.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Weight (kg), Battery / charging, DoF / grippers, Sensors / compute, Software, Buyer checks | https://rbtx.de/en-GB/components/humanoid/estun-codroid-02-humanoid-robot-31-dof-32kg ; https://www.codroid.ai/en/robot-humanoid
 - <https://www.codroid.ai/en/>
 - <https://www.codroid.ai/en/robot-humanoid>
 - <https://www.codroid.ai/>
+- <https://rbtx.de/en-GB/components/humanoid/estun-codroid-02-humanoid-robot-31-dof-32kg>
 
 ## Per-attribute verification
 

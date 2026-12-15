@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/pal-tiago-pro-153/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,25 +10,25 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
+- **Height (cm)**: 120-155 (adjustable)
+- **Weight (kg)**: 80
 - **Payload or carry (kg)**: 3 per arm (excluding end-effector)
-- **Runtime (hours)**: Not disclosed
+- **Runtime (hours)**: 4 (maker; activity not stated)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2023-05-19 (TIAGo Pro introduction)
 - **Platform and mobility**: Omnidirectional mobile manipulator: 4 mecanum wheels, lifting torso (35 cm range), pan-tilt head; PAL calls it a mobile manipulator, not a humanoid
-- **Degrees of freedom and grippers**: Arms 2×7; head 2 (pan/tilt); torso 1; optional Allegro Hand 16 DoF with Xela tactile fingertips
-- **Sensors and compute**: Integrated perception stack (not itemised here)
-- **Battery and charging**: Not disclosed
-- **Software**: Open-source mobile manipulator (company)
+- **Degrees of freedom and grippers**: 23 DoF including default grippers: arms 2x7; head 2 (pan/tilt); torso 1; base 4; optional Allegro Hand 16 DoF with Xela tactile fingertips
+- **Sensors and compute**: RGB-D head camera, 2 laser range finders (10 m, 360-degree coverage), torque sensing on each arm actuator; Intel i5, 16 GB RAM. NVIDIA Jetson is an upgrade
+- **Battery and charging**: Capacity not disclosed; additional battery and dock charging station are optional upgrades
+- **Software**: ROS 2 on Ubuntu LTS with real-time kernel; MoveIt2, Nav2, ros2\_control; Docker image with PAL SDK; MuJoCo and Gazebo simulation
 - **Voice**: Not disclosed
 - **Clothed**: No
 - **Autonomy and supervision**: Research platform; autonomy depends on integration
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Price not disclosed; quote through the maker. A single-arm version is also available.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -51,9 +51,11 @@ Reach: ~92-96 cm vertical, 236-240 cm horizontal depending on configuration. Bor
 - 2026-11-19 | Added: Careers | https://pal-robotics.com/
 - 2026-11-19 | Added: Release | https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/
 - 2026-12-03 | Introduction-date review | 2023-05-19 | PAL Robotics | TIAGo Pro introduction | https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/ | Scope: Issuer article explicitly dated 19 May 2023; original TIAGo dates not inherited.
+- 2026-12-15 | Updated: Price / availability, Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Height (cm), Weight (kg) | https://pal-robotics.com/robot/tiago-pro/; https://pal-robotics.com/datasheet/tiago-pro/
 - <https://pal-robotics.com/robot/tiago-pro/>
 - <https://pal-robotics.com/>
 - <https://pal-robotics.com/blog/new-robot-concept-in-mobile-manipulation/>
+- <https://pal-robotics.com/datasheet/tiago-pro/>
 
 ## Per-attribute verification
 

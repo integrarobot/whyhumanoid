@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/ubtech-cruzr-s2-245/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,19 +10,26 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 ## Specifications
 
+- **Payload or carry (kg)**: 15 across a 0-1.8 m workspace (maker)
+- **Walking speed (km/h)**: 7.2 (wheeled base)
 - **Unveiled**: 2025 (Cruzr S2 unveiling at WRC 2025)
 - **Platform and mobility**: Wheeled humanoid with articulated upper body, as identified by the cited product sources.
+- **Degrees of freedom and grippers**: Fourth-generation UBTECH dexterous hands; body rotation ±170° (maker); total DoF not in page text
+- **Sensors and compute**: RGB binocular stereo vision in the head with depth estimation (maker); compute not stated
+- **Software**: UBTECH Co-Agent industrial agent (maker); SDK not stated
 - **Autonomy and supervision**: Autonomy and required human assistance were not assessed for this configuration.
 
 ## Market
 
-- **Price and availability**: Listed by Robots Europa, Terra Robotics. Current price, country eligibility, stock and lead time require confirmation on the exact listing.
+- **Price and availability**: Robots Europa (retailer) lists EUR 114,629.28, subject to availability, tax basis not stated (2026-12-15). Also listed by Terra Robotics; confirm country eligibility and lead time
 
 ## Company
 
 - **Company country**: China
 
 [Company profile](https://whyhumanoid.com/companies/ubtech/)
+
+- [Website](<https://www.ubtrobot.com/en/humanoid/products/cruzr-s2>)
 
 ## Public deployment cases
 
@@ -32,11 +39,13 @@ Exact hardware revision, developer access, end effectors, service territory, reg
 
 - **Last checked**: 2026-12-03
 - **Checks recorded**: Retailer-listed product identity; manufacturer confirmation pending. Technical performance not graded.
-- **Model identity**: Cruzr S2; retailer-listed product identity; manufacturer confirmation pending, checked 2026-12-03. Equipment packages remain variants of this model.
+- **Model identity**: Cruzr S2; confirmed on the UBTECH product page, checked 2026-12-15; distinct from Cruzr 1S and Y1. Equipment packages remain variants of this model.
 - 2026-12-03 | Introduction-date review | 2025 | UBTECH Robotics / HKEX | Cruzr S2 unveiling at WRC 2025 | https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf | Scope: Interim report 2025, printed page 15, explicitly names new Cruzr S2 and event.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), DoF / grippers, Sensors / compute, Software, Walk (km/h), Model checked, Web | https://www.robotseuropa.com/eu-es/Ubtech-Cruzr-S2-Wheeled-Humanoid-Robot.htm ; https://www.ubtrobot.com/en/humanoid/products/cruzr-s2
 - <https://www.robotseuropa.com/eu-es/Ubtech-Cruzr-S2-Wheeled-Humanoid-Robot.htm>
 - <https://terra-robotics.de/products/ubtech-cruzr-s2>
 - <https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0912/2025091200470.pdf>
+- <https://www.ubtrobot.com/en/humanoid/products/cruzr-s2>
 
 ## Per-attribute verification
 

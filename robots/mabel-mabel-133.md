@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/mabel-mabel-133/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,10 +10,15 @@ Research open-source build; fingertip reach floor to 2.23 m; parts cost excludes
 
 ## Specifications
 
+- **Height (cm)**: 116-180 (lift range, paper)
+- **Weight (kg)**: 61.8 (paper)
+- **Payload or carry (kg)**: ~3.5 (model load limit, paper; not a measured payload)
+- **Runtime (hours)**: 4 with the 24 V pack; about 2 with power-tool batteries (paper)
 - **Unveiled**: 2026 (MABEL public research platform introduction)
 - **Platform and mobility**: Wheeled; Anthropomorphic mobile bimanual robot: two 7-DOF arms, pitching torso, 0.635 m lift, 3-DOF head, holonomic base
 - **Degrees of freedom and grippers**: 56 functional DOF (59 motors): 2×17-DOF ORCA hands, 2×7-DOF arms, 3-DOF head, 1-DOF torso pitch, lift
-- **Sensors and compute**: Stereo head camera view streamed to Vision Pro; synchronized camera recording
+- **Sensors and compute**: ZED Mini on the head and Intel RealSense D405 on each wrist in the experiments; runs on MacBook Pro M1, Raspberry Pi 5, Jetson Orin or Jetson Thor; head view streamed to Vision Pro
+- **Battery and charging**: 24 V pack, about 4 h; or swappable 40 V power-tool batteries, about 2 h (paper)
 - **Software**: Open-source stack: teleoperation, control, simulation and learning pipeline; Apple Vision Pro whole-body teleoperation
 - **Autonomy and supervision**: Teleoperated demonstration collection and policy training (AI harness); not a turnkey autonomous product
 
@@ -31,8 +36,10 @@ Research open-source build; fingertip reach floor to 2.23 m; parts cost excludes
 - **Checks recorded**: https://robotmabel.github.io/website/index.html
 - **Model identity**: MABEL v1.0 open-source mobile bimanual robot (robotmabel.github.io)
 - 2026-12-03 | Introduction-date review | 2026 | MABEL authors | MABEL public research platform introduction | https://arxiv.org/abs/2611.04083 | Scope: 2026 primary paper, distinct from older Michigan MABEL; year precision because IROS proceedings may precede November preprint.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Payload/carry (kg), Battery / charging, Power (hours), Sensors / compute | https://arxiv.org/html/2611.04083v1
 - <https://robotmabel.github.io/website/index.html>
 - <https://arxiv.org/abs/2611.04083>
+- <https://arxiv.org/html/2611.04083v1>
 
 ## Per-attribute verification
 

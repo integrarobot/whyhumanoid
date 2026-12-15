@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/gento-robotics-gento-luna-178/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,21 +10,21 @@ Company also lists Gento Skye (wheeled lifting humanoid dev platform, 23 DoF), n
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 172 standing; 79 folded (maker)
+- **Weight (kg)**: 150 (maker)
 - **Payload or carry (kg)**: 5 / 4 / 3 per arm (by arm reach option)
-- **Runtime (hours)**: Not verified
+- **Runtime (hours)**: 4-6 (maker)
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: 2026 (Gento Luna public exhibition at WAIC 2026)
 - **Platform and mobility**: Wheeled foldable humanoid on omnidirectional chassis
 - **Degrees of freedom and grippers**: 26 excluding dexterous hands; 7-DoF force-controlled arms (615/680/750 mm reach)
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Sensors and compute**: Jetson Orin AGX 64 GB, 275 TOPS; Orbbec RGB-D and stereo cameras; LiDAR; 8 ultrasonic sensors (maker)
+- **Battery and charging**: 48 V 34.4 Ah LiFePO4; charge in 1.5 h or less; manual, automatic or quick-swap (maker)
+- **Software**: ROS 2 support and SDK (maker)
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Not verified
+- **Autonomy and supervision**: Real-time obstacle avoidance and autonomous path planning; VR teleoperation system (maker)
 
 ## Market
 
@@ -53,6 +53,7 @@ Company also lists Gento Skye (wheeled lifting humanoid dev platform, 23 DoF), n
 - **Model identity**: Gento Luna wheeled foldable robot, gentorobotics.ai/products/gento-luna accessed 2026-11-19
 - 2026-11-19 | Added: Careers | https://www.gentorobotics.ai/
 - 2026-12-03 | Introduction-date review | 2026 | Gento Robotics | Gento Luna public exhibition at WAIC 2026 | https://www.youtube.com/watch?v=qo\_SeQFmq3o | Scope: Dated issuer footage published 31 July, plus current product manual. Public appearance year; no exact first unveiling day established.
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Power (hours), Battery / charging, Sensors / compute, Software, Autonomy / supervision | https://www.gentorobotics.ai/products/gento-luna/
 - <https://www.gentorobotics.ai/products/gento-luna/>
 - <https://www.gentorobotics.ai/>
 - <https://www.youtube.com/watch?v=qo_SeQFmq3o>

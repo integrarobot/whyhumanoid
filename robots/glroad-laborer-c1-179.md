@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/glroad-laborer-c1-179/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,18 +10,18 @@ Specs not verified for C1
 
 ## Specifications
 
-- **Height (cm)**: Not verified
-- **Weight (kg)**: Not verified
+- **Height (cm)**: 138 (Hubei Daily)
+- **Weight (kg)**: 38 (Hubei Daily)
 - **Payload or carry (kg)**: Not verified
 - **Runtime (hours)**: Not verified
 - **Walking speed (km/h)**: Not verified
 - **Running speed (km/h)**: Not verified
 - **Unveiled**: 2026-08 (Laborer C1 first public presentation at World Robot Conference 2026)
-- **Platform and mobility**: Humanoid for guided tours / reception
+- **Platform and mobility**: Bipedal humanoid for guided tours / reception; running, dance and somersault shown in demonstration (Hubei Daily)
 - **Degrees of freedom and grippers**: Not verified
-- **Sensors and compute**: Not verified
+- **Sensors and compute**: LiDAR from Wanji Technology (Hubei Daily); other sensors and compute not stated
 - **Battery and charging**: Not verified
-- **Software**: Not verified
+- **Software**: Secondary development interfaces for third parties; skills tuned with sim-to-real training (company, via Hubei Daily)
 - **Voice**: Not verified
 - **Clothed**: Not verified
 - **Autonomy and supervision**: Not verified
@@ -52,6 +52,7 @@ Specs not verified for C1
 - 2026-11-19 | Added: Careers | https://www.glroad.com/
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.glroad.com/HumanoidRobots/index.aspx
 - 2026-12-03 | Pending-introduction follow-up | 2026-08 | Hubei Daily, on-site reporting | Laborer C1 first public presentation at World Robot Conference 2026 | https://news.hubeidaily.net/mobile/c\_5887654.html | Scope: Reporter describes the exact C1 first public appearance on 20 August, while the Hubei economic authority places its release in the conference opening coverage from 19 August. Keep month precision to avoid imposing a single day. Government corroboration: https://jxt.hubei.gov.cn/bmdt/rdjj/202608/t20260821\_5998821.shtml
+- 2026-12-15 | Updated: Height (cm), Weight (kg), Sensors / compute, Software, Platform / mobility | https://news.hubeidaily.net/mobile/c\_5887654.html
 - <https://www.glroad.com/>
 - <https://www.glroad.com/HumanoidRobots/index.aspx>
 - <https://news.hubeidaily.net/mobile/c_5887654.html>

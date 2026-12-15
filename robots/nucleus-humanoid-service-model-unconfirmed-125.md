@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/nucleus-humanoid-service-model-unconfirmed-125/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -10,12 +10,16 @@ Service rate is not robot price; verify robot, task, intervention and contract
 
 ## Specifications
 
+- **Payload or carry (kg)**: Up to 20; mobile base up to 250 (Nucleus Worker, maker)
+- **Walking speed (km/h)**: 10.8 max (3 m/s, wheeled base, maker)
 - **Unveiled**: Not verified (no dated presentation source established for this model)
-- **Platform and mobility**: Humanoid service; specific manufacturer/model unconfirmed
+- **Platform and mobility**: Nucleus Worker: two arms on a mobile base, offered as a service; hardware manufacturer unconfirmed
+- **Software**: Adapted vision-language-action models (maker)
+- **Autonomy and supervision**: Scope of autonomy and supervision is agreed for each task (maker)
 
 ## Market
 
-- **Price and availability**: EUR 25–45/h advertised; terms and task subject to proposal
+- **Price and availability**: Standard EUR 25 per planned hour plus EUR 25,000 one-time introduction for the first robot; Premium EUR 28.75/h; net prices (maker). Previously advertised EUR 25-45/h
 
 ## Company
 
@@ -33,10 +37,12 @@ Service rate is not robot price; verify robot, task, intervention and contract
 
 - **Last checked**: 2026-10-29
 - **Checks recorded**: Funding verification pending; Specifications / identity reviewed (limitations in notes)
-- **Model identity**: Nucleus; robotic labor offer, not model specifications
+- **Model identity**: Nucleus Worker; robotic labor offer with maker specifications on nucleuslab.ai, checked 2026-12-15
 - 2026-11-19 | Added: Careers | https://nucleuslab.ai/
 - 2026-12-03 | Introduction-date review pending | No confirmed robot model identity; company/software/funding dates are not robot presentation dates. | Reviewed manufacturer route: https://nucleuslab.ai/
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Walk (km/h), Platform / mobility, Software, Autonomy / supervision, Model checked | https://nucleuslab.ai/ ; https://nucleuslab.ai/worker
 - <https://nucleuslab.ai/>
+- <https://nucleuslab.ai/worker>
 
 ## Per-attribute verification
 

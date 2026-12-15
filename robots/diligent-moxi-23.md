@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/diligent-moxi-23/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask which generation is supplied: Moxi 2.0, unveiled in October 2025, uses NVIDIA Thor and redesigned hardware, and the maker claims 10x the compute of Moxi 1.0
 
 ## Specifications
 
@@ -15,6 +19,8 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Unveiled**: 2018 (Moxi public beta introduction)
 - **Platform and mobility**: Wheeled hospital mobile manipulator; opens doors and elevators autonomously
 - **Degrees of freedom and grippers**: Single compliant arm and hand (DoF not published)
+- **Sensors and compute**: Sensors respond to people walking, standing or moving nearby (maker); sensor models and compute of current Moxi not published
+- **Battery and charging**: Own docking station; navigates to it and charges without human help (maker); capacity and charge time not published
 - **Software**: Human-guided learning; new workflows added by Diligent implementation team; runs over existing Wi-Fi
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
@@ -22,7 +28,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
-- **Price and availability**: Contact sales; implementation in as little as 12 weeks
+- **Price and availability**: Offered as robot-as-a-service (maker); contact sales; implementation in as little as 12 weeks
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -53,10 +59,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Model identity**: Moxi | technical specifications pending; partial website/funding review
 - 2026-11-19 | Added: Software, Platform / mobility, DoF / grippers, Price / availability, Autonomy / supervision | https://www.diligentrobots.com/moxi
 - 2026-12-03 | Introduction-date review | 2018 | Diligent Robotics | Moxi public beta introduction | https://www.diligentrobots.com/press/prweb | Scope: Issuer October 2019 market-launch release explicitly states Moxi launched into beta previous year. Later Moxi 2.0 separate.
+- 2026-12-15 | Updated: Price / availability, Battery / charging, Sensors / compute, Buyer checks | https://www.diligentrobots.com/faq ; https://www.diligentrobots.com/blog/moxi2-0
 - <https://ir.serverobotics.com/news-releases/news-release-details/serve-robotics-acquire-diligent-robotics-expanding-physical-ai>
 - <https://www.diligentrobots.com/>
 - <https://www.diligentrobots.com/moxi>
 - <https://www.diligentrobots.com/press/prweb>
+- <https://www.diligentrobots.com/faq>
+- <https://www.diligentrobots.com/blog/moxi2-0>
 
 ## Per-attribute verification
 

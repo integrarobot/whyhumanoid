@@ -2,11 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/engineai-t800-151/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-450 N·m is peak joint torque. Specify edition: Basic has no LiDAR, hands or secondary development
+450 N·m is peak joint torque. Specify edition: Basic has no LiDAR, hands or secondary development. Maker pages showed no price in October 2026; a USD 40,500-80,800 list was withdrawn in September (There's A Robot For That)
 
 ## Specifications
 
@@ -28,7 +28,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 
 ## Market
 
-- **Price and availability**: Price not disclosed
+- **Price and availability**: Basic from CNY 180,000; other three editions by quote (Shenzhen Daily, 2025-12-05). Confirm the current quote
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -56,10 +56,13 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers, LinkedIn | https://en.engineai.com.cn/; LinkedIn company page found via web search (slug and company description match official site)
 - 2026-11-19 | Added: Release | https://en.engineai.com.cn/about-news-media/37.html
 - 2026-12-03 | Introduction-date review | 2025-12 | EngineAI | T800 unveiling | https://en.engineai.com.cn/about-news/37.html | Scope: Issuer launch account published 8 December 2025; month precision, not later CES 2026 attendance.
+- 2026-12-15 | Updated: Price / availability, Buyer checks | https://drc.sz.gov.cn/ywb/szxw/ztbd/content/post\_12533344.html; https://theresarobotforthat.com/blog/engineai-t800-price/
 - <https://en.engineai.com.cn/product-t800>
 - <https://en.engineai.com.cn/>
 - <https://en.engineai.com.cn/about-news-media/37.html>
 - <https://en.engineai.com.cn/about-news/37.html>
+- <https://drc.sz.gov.cn/ywb/szxw/ztbd/content/post_12533344.html>
+- <https://theresarobotforthat.com/blog/engineai-t800-price/>
 
 ## Per-attribute verification
 

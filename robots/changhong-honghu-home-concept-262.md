@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/changhong-honghu-home-concept-262/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
@@ -13,8 +13,9 @@ Confirm hardware generation, supplied configuration, support and measured task r
 - **Height (cm)**: 174
 - **Weight (kg)**: 56
 - **Unveiled**: Reported 2026-12-02; first announcement and delivery dates unconfirmed.
-- **Platform and mobility**: Humanoid concept oriented to household tasks; final commercial configuration unconfirmed.
-- **Sensors and compute**: Changhong describes on-device embodied-AI inference without an internet connection. Installed compute configuration, measured latency and independent task results are unconfirmed.
+- **Platform and mobility**: Full-size bipedal humanoid, described by Changhong as a concept model for household tasks; final commercial configuration unconfirmed.
+- **Degrees of freedom and grippers**: DoF not stated; single-arm span 720 mm; working height 0 to 2.1 m (company)
+- **Sensors and compute**: Over 2,000 TFLOPS on-device compute claimed; runs embodied-AI models without an internet connection (Changhong). Hardware, measured latency and independent task results are unconfirmed.
 - **Battery and charging**: Company-reported in-house semi-solid battery for the home-oriented concept. Capacity, rated-load runtime, charging and replacement protocols are not established.
 - **Autonomy and supervision**: No independently validated household autonomy, intervention rate or operational reliability established.
 
@@ -35,6 +36,7 @@ Confirm hardware generation, supplied configuration, support and measured task r
 - **Last checked**: 2026-12-14
 - **Checks recorded**: SCOL report quoting Changhong Group, 2026-12-02
 - **Model identity**: Home-oriented Honghu concept described by Changhong Group in the cited report; not Chengdu Honghu II. Dimensions are company-reported, not independently measured.
+- 2026-12-15 | Updated: Sensors / compute, Platform / mobility, DoF / grippers | https://sichuan.scol.com.cn/ggxw/202612/83367326.html
 - <https://sichuan.scol.com.cn/ggxw/202612/83367326.html>
 
 ## Per-attribute verification

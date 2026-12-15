@@ -2,24 +2,33 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/plim-robotics-plim-21/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+The maker claims 24/7 support but lists a 2 h runtime with self-docking. Ask for duty cycle, which tasks run without a remote operator, and who can step in and see camera images in the home.
 
 ## Specifications
 
-- **Height (cm)**: Not disclosed
-- **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
-- **Runtime (hours)**: Not disclosed
+- **Height (cm)**: 165
+- **Weight (kg)**: 80
+- **Payload or carry (kg)**: 3 (maker arm specification)
+- **Runtime (hours)**: 2 (maker; activity not stated)
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2026-10-16 (Plim public unveiling)
-- **Platform and mobility**: Unknown; mobility not verified for a specific robot model.
-- **Software**: Not found
+- **Platform and mobility**: Wheeled: 3-wheel omnidirectional drive (maker)
+- **Degrees of freedom and grippers**: 7-DoF arms; 2-finger gripper (maker)
+- **Sensors and compute**: 4K fisheye RGB, mm-wave radar, stereo microphone; NVIDIA Jetson Thor (maker). The same page also cites stereo RGB plus depth.
+- **Battery and charging**: 2 h runtime with self-docking (maker); capacity and charge time not stated
+- **Software**: ROS 2 middleware (maker); no public SDK found
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
+- **Autonomy and supervision**: Two modes per maker: autonomous mode for household tasks, and step-in mode in which a person operates the robot remotely
 
 ## Market
 
+- **Price and availability**: No public price or delivery date; the maker page takes registrations of interest. First home placement announced October 2026.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -46,6 +55,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-10-29 | Funding verification pending; Inherited specifications not revalidated | Website captured
 - 2026-11-19 | Corrected: Linkedin https://www.linkedin.com/company/robodies/ → https://www.linkedin.com/company/devanthro/ | https://devanthro.com/
 - 2026-12-03 | Introduction-date review | 2026-10-16 | Plim Robotics | Plim public unveiling | https://www.plim.com/de/news | Scope: Current Plim name/design; maker distinguishes prior Robody care use since 2024.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), Power (hours), Battery / charging, DoF / grippers, Sensors / compute, Software, Platform / mobility, Height (cm), Weight (kg), Autonomy / supervision, Buyer checks | https://www.plim.com/meet-plim
 - <https://www.plim.com/news>
 - <https://www.plim.com/meet-plim>
 - <https://www.devanthro.com/>

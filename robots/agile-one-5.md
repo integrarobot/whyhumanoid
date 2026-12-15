@@ -2,7 +2,7 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/agile-one-5/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
@@ -10,16 +10,20 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Weight (kg)**: 69
 - **Payload or carry (kg)**: Not disclosed
 - **Runtime (hours)**: Not disclosed
-- **Walking speed (km/h)**: Not disclosed
+- **Walking speed (km/h)**: 7.2
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2025 (Agile ONE public introduction)
 - **Platform and mobility**: Bipedal humanoid; Agile ONE walking configuration.
-- **Software**: Not found
+- **Degrees of freedom and grippers**: Hands with modular fingers, 21 joints, integrated force and tactile sensors (maker); whole-body DoF not published
+- **Sensors and compute**: Cameras, LiDARs and speech recognition; force and tactile sensors in the hands; chest information display (maker); compute not stated
+- **Software**: AgileCore software platform; Robot Foundation Models trained on industrial, simulated, teleoperation and human data (maker)
 - **Voice**: Not disclosed
 - **Clothed**: No
+- **Autonomy and supervision**: Maker says it moves autonomously between workstations and executes complex tasks autonomously; required supervision and intervention rates not published
 
 ## Market
 
+- **Price and availability**: Contact maker; no public price found. In November 2025 Agile Robots planned full production from early 2026 at a new facility in Bavaria; start not confirmed in sources read
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -45,6 +49,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Careers | https://www.agile-robots.com/
 - 2026-11-23 | Platform / mobility only reviewed: Official walking description and full-body platform. | https://www.agile-robots.com/en/products/humanoid-robots/agile-one/
 - 2026-12-03 | Introduction-date review | 2025 | Agile Robots | Agile ONE public introduction | https://www.agile-robots.com/en/news/detail/agile-robots-launches-humanoid-robot-for-industry-agile-one/ | Scope: Issuer release 19 November 2025; official introduction video dated 18 November 2025. Corrects inherited 2026 year.
+- 2026-12-15 | Updated: Price / availability, DoF / grippers, Sensors / compute, Software, Autonomy / supervision, Walk (km/h) | https://www.agile-robots.com/en/news/detail/agile-robots-launches-humanoid-robot-for-industry-agile-one/ ; https://www.agile-robots.com/en/products/humanoid-robots/agile-one/
 - <https://www.agile-robots.com/en/news/detail/physical-ai-leader-agile-robots-raises-500-million-series-f-funding/>
 - <https://www.prnewswire.com/news-releases/agile-robots-announces-the-completion-of-series-c-financing-led-by-softbank-vision-fund-2-301373152.html>
 - <https://www.agile-robots.com/en/>

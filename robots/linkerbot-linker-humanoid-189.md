@@ -2,29 +2,29 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/linkerbot-linker-humanoid-189/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Before comparing
 
-Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
+The wheeled chassis is optional: confirm whether the quote includes it. Page notes that parameters vary by configuration and version. Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
 
 ## Specifications
 
 - **Height (cm)**: 145-195 (lifting column)
 - **Weight (kg)**: ~100
-- **Payload or carry (kg)**: Not verified
+- **Payload or carry (kg)**: 2 per arm end (maker)
 - **Runtime (hours)**: Not verified
-- **Walking speed (km/h)**: Not verified
+- **Walking speed (km/h)**: 4.3 maximum (optional wheeled chassis, maker)
 - **Running speed (km/h)**: Not applicable (wheeled)
 - **Unveiled**: Not verified (no dated presentation source established for this model)
 - **Platform and mobility**: Wheeled humanoid: differential two-wheel base with lifting column
-- **Degrees of freedom and grippers**: Arms 2×7
-- **Sensors and compute**: Not verified
-- **Battery and charging**: Not verified
+- **Degrees of freedom and grippers**: Arms 2×7; compatible with all hand models of the maker
+- **Sensors and compute**: RGBD depth vision (optional); RGB camera, infrared ranging and ultrasonic on the optional chassis (maker)
+- **Battery and charging**: 16 Ah; charge in 3 h or less (maker, optional chassis); voltage and runtime not stated
 - **Software**: Self-developed ROS-based teleoperation system
 - **Voice**: Not verified
 - **Clothed**: Not verified
-- **Autonomy and supervision**: Teleoperation supported (company)
+- **Autonomy and supervision**: Teleoperation supported; autonomous route planning with the optional chassis (company)
 
 ## Market
 
@@ -53,6 +53,7 @@ Company is mainly a dexterous-hand maker; LinkerArm A7 (arm) not added
 - 2026-11-19 | Added: Careers | https://www.linkerbot.cn/
 - 2026-11-19 | Added: LinkedIn, Stock, Rounds | LinkedIn company page found via web search (homepage field matches official site) ; https://www.linkedin.com/posts/linker-bot\_robotics-embodiedai-humanoidrobots-activity-7427742110222712834-29Wn
 - 2026-12-03 | Introduction-date review pending | No substantiated presentation year established for this exact model/version in the sources reviewed. Do not inherit the year of an earlier model, company founding, review or product-page update. | Reviewed manufacturer route: https://www.linkerbot.cn/details/LinkerHumanoid
+- 2026-12-15 | Updated: Payload/carry (kg), Battery / charging, DoF / grippers, Sensors / compute, Walk (km/h), Autonomy / supervision, Buyer checks | https://www.linkerbot.cn/details/LinkerHumanoid
 - <https://www.linkerbot.cn/details/LinkerHumanoid>
 - <https://www.linkerbot.cn/>
 - <https://www.linkedin.com/posts/linker-bot_robotics-embodiedai-humanoidrobots-activity-7427742110222712834-29Wn>

@@ -2,7 +2,11 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/deep-dr01-20/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+
+## Before comparing
+
+Ask DEEP Robotics whether DR01 is still supplied: its second-generation DR02 (October 2025) is the only humanoid on the current product page. DR02 figures such as IP66 belong to DR02 only.
 
 ## Specifications
 
@@ -13,13 +17,14 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2024 (DR01 public release)
-- **Platform and mobility**: Bipedal humanoid; DR01 research platform.
+- **Platform and mobility**: Bipedal humanoid; DR01 research platform. Target use stated by the maker: scientific research and education.
 - **Software**: Not found
 - **Voice**: Not disclosed
 - **Clothed**: No
 
 ## Market
 
+- **Price and availability**: No DR01 offer found: the maker's current humanoid page lists only DR02 (checked 2026-12-15). The maker's 2026 prospectus says DR01 and DR02 completed initial technical exploration and validation.
 - **B2B clients**: Not disclosed
 
 ## Company
@@ -47,6 +52,7 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Investors, Rounds | https://www.deeprobotics.cn/en/news/detail/42.html ; http://static.sse.com.cn/stock/disclosure/announcement/c/202609/002190\_20260928\_NSDJ.pdf
 - 2026-11-23 | Platform / mobility only reviewed: Official DR01 locomotion page; issuer prospectus explicitly identifies bipedal control: https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | https://www.deeprobotics.cn/robot/wap/humanoid.html
 - 2026-12-03 | Introduction-date review | 2024 | Deep Robotics issuer prospectus | DR01 public release | https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf | Scope: Issuer prospectus product history table, printed page 1-1-82 / PDF page 83, identifies DR01 release year 2024 and DR02 2025.
+- 2026-12-15 | Updated: Price / availability, Buyer checks, Platform / mobility | https://pdf.dfcfw.com/pdf/H2\_AN202605181822411069\_1.pdf
 - <https://www.deeprobotics.cn/en/index/humanoid.html>
 - <https://www.deeprobotics.cn/>
 - <https://www.deeprobotics.cn/en/news/detail/42.html>

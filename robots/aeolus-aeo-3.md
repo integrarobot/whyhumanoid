@@ -2,27 +2,28 @@
 
 [Canonical robot page](https://whyhumanoid.com/humanoids/aeolus-aeo-3/) · [Method](https://whyhumanoid.com/method/)
 
-Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
+Catalogue snapshot: 2026-12-15. Catalogue entries report what their sources say. Check the original source, date, model and test conditions. Missing values are left blank or marked as unknown.
 
 ## Specifications
 
 - **Height (cm)**: Not disclosed
 - **Weight (kg)**: Not disclosed
-- **Payload or carry (kg)**: Not disclosed
+- **Payload or carry (kg)**: 3.6 per arm (8 lb; stated at the 2023 launch)
 - **Runtime (hours)**: Not disclosed
 - **Walking speed (km/h)**: Not disclosed
 - **Running speed (km/h)**: Not disclosed
 - **Unveiled**: 2023-01 (aeo dual-arm introduction at CES 2023)
-- **Platform and mobility**: Wheeled dual-arm service humanoid; rides elevators autonomously
-- **Software**: Not found
+- **Platform and mobility**: Wheeled dual-arm service humanoid; rides elevators autonomously; two independent drive wheels (2023 launch)
+- **Degrees of freedom and grippers**: 7 DoF per arm, two arms (2023 launch); total DoF not stated
+- **Software**: Web and native smartphone apps to schedule work, request tasks, check status and receive alerts; Aeolus APIs used by third-party developers (2023)
 - **Voice**: Not disclosed
 - **Clothed**: Not disclosed
 - **Autonomy and supervision**: Autonomous disinfection, care, delivery and security patrol services; real-time monitoring (company)
 
 ## Market
 
-- **Price and availability**: Flexible leasing plans (company)
-- **B2B clients**: Not disclosed
+- **Price and availability**: Flexible leasing plans (company); at CES 2023 pricing was unannounced and the company said it hoped to rent aeo as a service rather than sell it (CNET, 2023-01-05)
+- **B2B clients**: HIMEDIC, Inc. (Japan, senior care): customer testimonial published by the maker; robot count and dates not stated
 
 ## Company
 
@@ -47,8 +48,11 @@ Catalogue snapshot: 2026-12-14. Catalogue entries report what their sources say.
 - 2026-11-19 | Added: Platform / mobility, Price / availability, Autonomy / supervision | https://aeolusbot.com/
 - 2026-11-19 | Corrected: Release Not disclosed → 2023-01 (aeo dual-arm humanoid debut at CES 2023, per Robotics 24/7 linked on co | https://aeolusbot.com/
 - 2026-12-03 | Introduction-date review | 2023-01 | Security Systems News | aeo dual-arm introduction at CES 2023 | https://www.securitysystemsnews.com/article/aeolus-debuts-humanoid-robot-at-ces | Scope: Contemporaneous event reporting; not Aeolus's earlier CES prototype.
+- 2026-12-15 | Updated: Price / availability, Payload/carry (kg), DoF / grippers, Software, Platform / mobility, B2B Client | https://www.cnet.com/home/this-robot-isnt-going-to-replace-your-in-home-nurse-yet/ ; https://www.robotics247.com/article/aeolus\_debuts\_aeo\_dual\_arm\_humanoid\_robot\_ces\_2023/ ; https://aeolusbot.com/
 - <https://aeolusbot.com/>
 - <https://www.securitysystemsnews.com/article/aeolus-debuts-humanoid-robot-at-ces>
+- <https://www.cnet.com/home/this-robot-isnt-going-to-replace-your-in-home-nurse-yet/>
+- <https://www.robotics247.com/article/aeolus_debuts_aeo_dual_arm_humanoid_robot_ces_2023/>
 
 ## Per-attribute verification
 
