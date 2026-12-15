@@ -258,7 +258,7 @@ test('the CLI runs from a path with spaces and a question mark, and fails on a m
 });
 
 test('the thesis columns of Investment travel as HMACs, its other columns in clear', () => {
-  for (const h of ['THESIS_COUNT', 'INVESTMENT_THESES', 'THESIS_PUBLISHERS', 'THESIS_DATES', 'THESIS_SOURCES', 'THESIS_RECORDS', 'THESIS_VERIFIED_AT', 'THESIS_COVERAGE']) assert.equal(isPrivateCell('Investment', h), true, h);
+  for (const h of ['THESIS_COUNT', 'INVESTMENT_THESES', 'THESIS_PUBLISHERS', 'THESIS_DATES', 'THESIS_SOURCES', 'THESIS_RECORDS', 'THESIS_VERIFIED_AT', 'THESIS_COVERAGE', 'THESIS_ANY_LATER_COLUMN']) assert.equal(isPrivateCell('Investment', h), true, h);
   assert.equal(isPrivateCell('Investment', 'NAME'), false);
 });
 
