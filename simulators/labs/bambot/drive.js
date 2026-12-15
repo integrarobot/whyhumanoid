@@ -1,4 +1,6 @@
 import * as THREE from "../../assets/vendor/three/three.module.min.js";
+import { attachSimulatorCamera } from "../../assets/simulator-camera.js?v=3.0.0";
+import { createStepRunner } from "../../assets/simulator-step-runner.js?v=3.0.0";
 import { loadEngine } from "../../assets/engine-loader.js";
 
 const find = (id) => document.getElementById(id);
@@ -21,11 +23,11 @@ const wheels = [
 ];
 const timeStepCount = 480;
 const stepsPerFrame = 4;
-const linePositions = new Float32Array(3 * (timeStepCount / stepsPerFrame + 1));
+const linePositions = new Float32Array(3 * (timeStepCount + 1));
 const rotation = new THREE.Matrix4();
 let engine, model, data, renderer, scene, camera, visualParts, trail, trailLength;
 let movement = "forward";
-let animation;
+let playback, orbit;
 
 function setupView() {
   renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -35,6 +37,8 @@ function setupView() {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(40, 1, .05, 20);
   camera.up.set(0, 0, 1);
+  orbit = attachSimulatorCamera(camera, renderer.domElement, {target:[0,0,.055],position:[1.45,-1.7,1.75],changed:()=>renderer.render(scene,camera)});
+  mount.simulatorCamera=orbit;
   const grid = new THREE.GridHelper(8, 32, 0x497283, 0x254c62);
   grid.rotation.x = Math.PI / 2;
   const key = new THREE.DirectionalLight(0xffefda, 3.2);
@@ -89,8 +93,7 @@ function render() {
     mesh.quaternion.setFromRotationMatrix(rotation);
   }
   const [x, y] = data.qpos;
-  camera.position.set(1.45 + x * .45, -1.7 + y * .45, 1.75);
-  camera.lookAt(x * .45, y * .45, .055);
+  orbit?.follow([x * .45, y * .45, .055]);
   renderer.render(scene, camera);
 }
 
@@ -101,7 +104,7 @@ function present() {
   find("wheels").textContent = Array.from(data.qvel.subarray(3), (value) => value.toFixed(1)).join(" / ") + " rad/s";
   find("wheels").title = "Left, right, rear";
   find("time").textContent = `${data.time.toFixed(2)} s`;
-  if (trail) {
+  if (trail && trailLength <= timeStepCount) {
     linePositions.set([x, y, .009], 3 * trailLength);
     trailLength += 1;
     trail.geometry.getAttribute("position").needsUpdate = true;
@@ -111,7 +114,6 @@ function present() {
 }
 
 function initialState() {
-  cancelAnimationFrame(animation);
   engine.mj_resetData(model, data);
   engine.mj_forward(model, data);
   trailLength = 0;
@@ -146,32 +148,8 @@ for (const button of buttons) {
   });
 }
 speed.addEventListener("input", () => { find("speed-label").textContent = `${speed.value}%`; });
-reset.addEventListener("click", () => {
-  initialState();
-  enableMovement(true);
-  status.textContent = `MuJoCo ${engine.mj_versionString()} · ready`;
-});
-start.addEventListener("click", () => {
-  initialState();
-  enableMovement(false);
-  status.textContent = "Stepping MuJoCo";
-  const command = commands[movement].map((value) => value * Number(speed.value) / 100);
-  let steps = 0;
-  const tick = () => {
-    for (let i = 0; i < stepsPerFrame; i += 1) {
-      applyCommand(...command);
-      engine.mj_step(model, data);
-      steps += 1;
-    }
-    present();
-    if (steps < timeStepCount) animation = requestAnimationFrame(tick);
-    else {
-      enableMovement(true);
-      status.textContent = `Drive complete · ${steps} steps`;
-    }
-  };
-  animation = requestAnimationFrame(tick);
-});
+reset.addEventListener("click", () => playback?.reset());
+start.addEventListener("click", () => playback?.play());
 
 try {
   const [runtime, response] = await Promise.all([loadEngine(), fetch(new URL("model.xml", import.meta.url))]);
@@ -186,7 +164,14 @@ try {
     renderer = null;
     find("view-note").textContent = "WebGL is unavailable. You can still run the engine and inspect the measurements.";
   }
-  initialState();
+  playback = createStepRunner({ count:timeStepCount, batch:stepsPerFrame,
+    initialise:initialState, present,
+    advance() { applyCommand(...commands[movement].map(value=>value*Number(speed.value)/100)); engine.mj_step(model,data); },
+    changed(state) { enableMovement(state!=='running'); status.textContent=`MuJoCo ${engine.mj_versionString()} · ${state}`; }
+  });
+  mount.simulatorController={ ...playback, get running(){return playback.running;}, get ready(){return Boolean(data);},
+    getRecord:()=>({schemaVersion:1,mode:'Live MuJoCo dynamics',movement,commandPercent:Number(speed.value),time:data.time,qpos:Array.from(data.qpos),qvel:Array.from(data.qvel),engineVersion:engine.mj_versionString()}) };
+  playback.reset();
   start.disabled = false;
   reset.disabled = false;
   status.textContent = `MuJoCo ${engine.mj_versionString()} · live in browser`;

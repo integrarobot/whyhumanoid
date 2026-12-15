@@ -1,3 +1,4 @@
+import { attachFlatCamera } from "../../assets/simulator-camera-2d.js?v=3.0.0";
 import { fetchModel, rollout } from "./infer.mjs";
 
 const find = (id) => document.getElementById(id);
@@ -11,6 +12,8 @@ const chart = find("chart");
 const number = new Intl.NumberFormat("en", {maximumFractionDigits: 3, minimumFractionDigits: 3});
 let model;
 let forecast;
+const flatCamera=attachFlatCamera(chart,()=>{if(forecast)show();});
+chart.simulatorController={get ready(){return !run.disabled;},get running(){return run.disabled;},reset(){if(run.disabled)return;forecast=undefined;form.reset();result.hidden=true;chart.getContext('2d').clearRect(0,0,chart.width,chart.height);status.textContent='Choose a recorded history and run a forecast.';},getRecord:()=>forecast};
 
 function renderTable(items, dimension) {
   find("rows").replaceChildren(...items.map((step) => {
@@ -41,6 +44,7 @@ function draw(items, dimension) {
   const surface = chart.getContext("2d");
   surface.scale(density, density);
   const width = box.width, height = box.height;
+  flatCamera.apply(surface,width,height);
   const originX = 44, right = 12, originY = 16, bottom = 26;
   const style = getComputedStyle(chart);
   const amber = style.getPropertyValue("--lab-amber") || "#ebbd7c";

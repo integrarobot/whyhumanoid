@@ -1,4 +1,4 @@
-import { createPhysicalViewport } from './physical-viewport.js';
+import { createPhysicalViewport } from './physical-viewport.js?v=3.0.0';
 
 const VERSION = '1.1.0';
 const BASE = new URL('./', import.meta.url);
@@ -17,6 +17,8 @@ export function initPhysicalLab(root) {
   let pendingFrame = null, renderAnimation = 0, lastRenderClock = 0;
   const settings = () => Object.fromEntries(fields.filter((el) => !el.disabled).map((el) => [el.dataset.phyInput, Number(el.value)]));
   const config = () => ({ laboratoryVersion: VERSION, engine, modelId: selected, task: q('task').value, settings: settings() });
+  let playbackSpeed=1;
+  root.simulatorController={setSpeed(value){playbackSpeed=value;worker?.postMessage({type:'playback-speed',session:generation,speed:value});if(state==='replaying')replay(true);}};
   const model = () => models.find((m) => m.id === selected);
   const candidateFixture = () => availability?.fixtures?.find((f) => f.verified === true && f.engine === engine && f.modelId === selected && f.task === q('task').value) ?? null;
   function status(text, next = state) { state = next; root.dataset.phyState = next; q('status').textContent = text; controls(); }
@@ -113,7 +115,7 @@ export function initPhysicalLab(root) {
     if (!describeAvailability()) { status('Physical model unavailable', 'blocked'); return; }
     const worldConfiguration = config();
     status('Loading source geometry and physical engine…', 'loading');
-    const current = new Worker(new URL(`./physical-worker.js?v=${VERSION}`, import.meta.url)); worker = current;
+    const current = new Worker(new URL(`./physical-worker.js?v=${VERSION}-workbench-3`, import.meta.url)); worker = current;
     current.onerror = (event) => { if (mine === generation) fail(`The physical engine could not continue: ${event.message || 'runtime or memory limit'}. Some source models require more browser memory. Try a smaller model or reset.`); };
     current.onmessage = ({ data }) => {
       if (mine !== generation || current !== worker || data.session !== mine) return;
@@ -135,12 +137,12 @@ export function initPhysicalLab(root) {
       } else if (data.type === 'paused') { if (state !== 'replaying') { flushFrame(); status(dirty ? 'Settings changed · apply and reset' : inspectingTrace ? 'Inspecting measured motion · no new physics' : 'Physical simulation paused', 'paused'); } }
       else if (data.type === 'complete') { flushFrame(); record.outcome = data.outcome; record.summary = data.summary; q('outcome').textContent = data.outcome.text; if (data.outcome.passed !== null) q('outcome').dataset.passed = String(data.outcome.passed); status(data.outcome.kind === 'task' ? 'Physical task complete · measured outcome below' : 'Dynamics probe complete', 'complete'); }
     };
-    current.postMessage({ type: 'init', session: mine, configuration: worldConfiguration });
+    current.postMessage({ type: 'init', session: mine, configuration: worldConfiguration, playbackSpeed });
   }
   function replay(fromCurrent = false) {
     if (!(record?.frames?.length > 1)) return;
     worker?.postMessage({ type: 'pause', session: generation }); endReplay(); inspectingTrace = true; replayClock = 0; replayIndex = fromCurrent ? Number(q('timeline').value) : 0; replayStart = record.frames[replayIndex]?.time ?? 0; status('Replaying measured motion · no new physics', 'replaying');
-    function tick(clock) { if (state !== 'replaying') return; replayClock ||= clock; const time = replayStart + (clock - replayClock) / 1000; while (replayIndex + 1 < record.frames.length && record.frames[replayIndex + 1].time <= time) replayIndex++; updateFrame(record.frames[replayIndex], { label: 'Recorded engine state', detail: 'Replay changes the view only. No robot state is imposed on a running engine.' }); q('timeline').value = String(replayIndex); drawChart(); if (replayIndex === record.frames.length - 1) status('Measured replay ended', 'complete'); else replayAnimation = requestAnimationFrame(tick); }
+    function tick(clock) { if (state !== 'replaying') return; replayClock ||= clock; const time = replayStart + (clock - replayClock) / 1000 * playbackSpeed; while (replayIndex + 1 < record.frames.length && record.frames[replayIndex + 1].time <= time) replayIndex++; updateFrame(record.frames[replayIndex], { label: 'Recorded engine state', detail: 'Replay changes the view only. No robot state is imposed on a running engine.' }); q('timeline').value = String(replayIndex); drawChart(); if (replayIndex === record.frames.length - 1) status('Measured replay ended', 'complete'); else replayAnimation = requestAnimationFrame(tick); }
     replayAnimation = requestAnimationFrame(tick);
   }
   function exportExperiment() { if (!record) return; const payload = { ...record, exportedAt: new Date().toISOString(), execution: record.runKind ? 'Measured fresh computation; exported poses are replay data' : 'Initial physical configuration only; no task result', integrationTimestep: record.metadata.integrationTimestep, measurementPeriodSeconds: .02, replaySampling: 'Poses sampled for display, not a new physics run' }; const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `whyhumanoid-physical-${engine}-${selected}-${q('task').value}-${record.runKind ?? 'initial'}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }

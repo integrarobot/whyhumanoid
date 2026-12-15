@@ -1,3 +1,5 @@
+import { attachFlatCamera } from "../../assets/simulator-camera-2d.js?v=3.0.0";
+
 const find = (id) => document.getElementById(id);
 const engine = find("engine");
 const friction = find("friction");
@@ -9,6 +11,8 @@ const names = { genesis: "Genesis World", gazebo: "Gazebo Harmonic" };
 let catalogue;
 let trace;
 let animation;
+let playbackSpeed = 1;
+const flatCamera=attachFlatCamera(canvas,draw);
 
 function stop() {
   cancelAnimationFrame(animation);
@@ -43,6 +47,7 @@ function draw() {
   }
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, height);
+  flatCamera.apply(context,width,height);
   const scale = Math.min((width - 44) / 4.4, (height - 52) / 2.6);
   const x = (meters) => width / 2 + meters * scale - 0.35 * scale;
   const z = (meters) => height / 2 - (meters - 1) * scale;
@@ -123,7 +128,7 @@ function togglePlayback() {
   const began = performance.now();
   play.textContent = "Pause trace";
   function tick(now) {
-    const elapsed = (now - began) / 1000 + offset;
+    const elapsed = (now - began) / 1000 * playbackSpeed + offset;
     let index = Number(time.value);
     while (index + 1 < trace.frames.length && trace.frames[index + 1].t <= elapsed) index += 1;
     time.value = String(index);
@@ -151,6 +156,7 @@ try {
   friction.addEventListener("change", () => changeRun(Number(time.value)));
   time.addEventListener("input", () => { stop(); draw(); });
   play.addEventListener("click", togglePlayback);
+  canvas.simulatorController={get ready(){return Boolean(trace);},get running(){return animation!==undefined;},play(){if(animation===undefined)togglePlayback();},pause:stop,step(){stop();time.value=String(Math.min(Number(time.max),Number(time.value)+1));draw();},reset(){stop();time.value='0';draw();},setSpeed(value){const active=animation!==undefined;stop();playbackSpeed=value;if(active)togglePlayback();},getRecord:()=>({schemaVersion:1,mode:'Recorded engine output; no fresh physics',engine:engine.value,frame:Number(time.value),trace})};
   new ResizeObserver(draw).observe(canvas);
 } catch (error) {
   find("status").textContent = "Recorded runs are temporarily unavailable. Please reload to try again.";

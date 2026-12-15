@@ -1,3 +1,4 @@
+import { attachSimulatorCamera } from "./simulator-camera.js?v=3.0.0";
 import * as THREE from "./vendor/three/three.module.min.js";
 import { halfCubeSize } from "./ramp.js";
 
@@ -56,6 +57,7 @@ export function createViewport(mount) {
   scene.add(trail);
 
   function render() { renderer.render(scene, camera); }
+  mount.simulatorCamera=attachSimulatorCamera(camera,renderer.domElement,{target:[0,0,.91],position:[3.3,-4,2.85],changed:render});
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = mount;
     if (!width || !height) return;

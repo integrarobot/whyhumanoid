@@ -1,4 +1,6 @@
 import * as THREE from "../../assets/vendor/three/three.module.min.js";
+import { attachSimulatorCamera } from "../../assets/simulator-camera.js?v=3.0.0";
+import { createStepRunner } from "../../assets/simulator-step-runner.js?v=3.0.0";
 import { loadEngine } from "../../assets/engine-loader.js";
 
 const find = (id) => document.getElementById(id);
@@ -14,8 +16,9 @@ const stepsPerFrame = 20;
 const toDegrees = 180 / Math.PI;
 const basis = new THREE.Matrix4();
 let command = 10;
-let engine, model, data, jointAddress, actuator, view, animation;
+let engine, model, data, jointAddress, actuator, view;
 let trajectory = [];
+let playback;
 
 async function loadFiles() {
   const manifestResponse = await fetch(new URL("model-files.json", import.meta.url));
@@ -107,6 +110,8 @@ function buildView() {
     renderer.setSize(mount.clientWidth, mount.clientHeight, false);
     displayView();
   }).observe(mount);
+  const orbit=attachSimulatorCamera(camera,renderer.domElement,{target:[0,0,.72],position:[1.95,-2.05,1.48],changed:()=>renderer.render(scene,camera)});
+  mount.simulatorCamera=orbit;
   return { renderer, camera, scene, parts };
 }
 
@@ -171,43 +176,24 @@ function controls(ready) {
 }
 
 function resetPose() {
-  cancelAnimationFrame(animation);
   engine.mj_resetData(model, data);
   engine.mj_forward(model, data);
   trajectory = [];
   present();
 }
 
-function runPose() {
-  resetPose();
-  controls(false);
-  data.ctrl[actuator] = command / toDegrees;
-  status.textContent = "Stepping the original Reachy 2 model";
-  let steps = 0;
-  const tick = () => {
-    for (let i = 0; i < stepsPerFrame; i += 1) engine.mj_step(model, data);
-    steps += stepsPerFrame;
-    engine.mj_forward(model, data);
-    present();
-    if (steps < stepCount) animation = requestAnimationFrame(tick);
-    else {
-      controls(true);
-      status.textContent = `Motion complete · ${steps} steps`;
-    }
-  };
-  animation = requestAnimationFrame(tick);
-}
+function runPose() { playback?.play(); }
 
 for (const button of presets) {
   button.addEventListener("click", () => {
     command = Number(button.dataset.yaw);
     for (const other of presets) other.setAttribute("aria-pressed", String(other === button));
     find("target").textContent = `${command.toFixed(2)}°`;
-    resetPose();
+    playback?.reset();
   });
 }
 reset.addEventListener("click", () => {
-  resetPose();
+  playback?.reset();
   controls(true);
   status.textContent = "Initial pose";
 });
@@ -232,7 +218,12 @@ start.addEventListener("click", async () => {
     } catch {
       find("view-note").textContent = "WebGL is unavailable. Joint measurements remain available.";
     }
-    resetPose();
+    playback=createStepRunner({count:stepCount,batch:stepsPerFrame,initialise:resetPose,present,
+      advance(){data.ctrl[actuator]=command/toDegrees;engine.mj_step(model,data);},
+      changed(state){controls(state!=='running');status.textContent=`MuJoCo ${engine.mj_versionString()} · ${state}`;}
+    });
+    mount.simulatorController={...playback,get running(){return playback.running;},get ready(){return Boolean(data);},getRecord:()=>({schemaVersion:1,mode:'Live MuJoCo dynamics',targetDegrees:command,time:data.time,qpos:Array.from(data.qpos),trajectory:trajectory.map(row=>[...row]),engineVersion:engine.mj_versionString(),source:'Pollen Robotics Reachy 2 base scene'})};
+    playback.reset();
     controls(true);
     reset.disabled = false;
     start.textContent = "Run motion";
@@ -242,3 +233,6 @@ start.addEventListener("click", async () => {
     start.disabled = false;
   }
 });
+
+// Prepare the official model without starting motion.
+start.click();

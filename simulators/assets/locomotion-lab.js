@@ -1,5 +1,5 @@
 import { createLocomotionWorld } from './locomotion-world.js';
-import { createPhysicalViewport } from './physical-viewport.js';
+import { createPhysicalViewport } from './physical-viewport.js?v=3.0.0';
 
 const root = document.querySelector('[data-locomotion-lab]');
 if (root) {
@@ -7,7 +7,7 @@ if (root) {
   const status = find('status'), load = find('load'), controls = [...root.querySelectorAll('[data-needs-model]')];
   const preview = find('preview'), loading = find('loading'), progress = find('progress'), progressBar = find('progress-bar'), retry = find('retry');
   const settings = [find('policy'), find('friction')];
-  let world, view, playing = false, previousTime = 0, budget = 0, busy = false;
+  let world, view, playing = false, previousTime = 0, budget = 0, busy = false, playbackSpeed = 1;
   function showProgress(text) { status.textContent = text; progress.textContent = text; }
   function command() { return ['vx', 'vy', 'wz'].map((name) => Number(find(name).value)); }
   function updateLabels() {
@@ -66,7 +66,7 @@ if (root) {
       world?.dispose(); world = null;
       view?.dispose(); view = null;
       world = await createLocomotionWorld({ policyId: find('policy').value, friction: Number(find('friction').value), progress: showProgress });
-      view = createPhysicalViewport(find('viewport')); view.setup(world.geometry()); view.zoom(.62);
+      view = createPhysicalViewport(find('viewport')); view.setup(world.geometry()); view.zoom(.5); find('viewport').simulatorCamera?.saveHome();
       world.setCommand(command()); display(world.sample());
       find('mass').textContent = `${world.massKg.toFixed(3)} kg in this model`;
       find('interface').textContent = `${world.config.inputSize} observations → ${world.config.outputSize} actions · 50 Hz`;
@@ -89,7 +89,7 @@ if (root) {
   function animate(now) {
     try {
       if (playing && world) {
-        if (previousTime) budget += Math.min((now - previousTime) / 1000, .08);
+        if (previousTime) budget += Math.min((now - previousTime) / 1000, .08) * playbackSpeed;
         previousTime = now;
         let steps = 0;
         let frame;
@@ -120,6 +120,7 @@ if (root) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { setPlaying(false); status.textContent = 'Paused while this page is hidden.'; } });
   window.addEventListener('pagehide', () => { setPlaying(false); world?.dispose(); view?.dispose(); });
   // Read-only access for reproducible browser verification and experiment export.
+  root.simulatorController = { setSpeed: value => { playbackSpeed=value; }, get running() { return playing; } };
   root.locomotionLab = { getRecord: () => world?.record(), advance: (ticks = 1) => {
     if (!Number.isInteger(ticks) || ticks < 1 || ticks > 100) throw new Error('Choose 1 to 100 policy ticks.');
     setPlaying(false); let frame;

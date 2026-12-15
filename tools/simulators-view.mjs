@@ -98,6 +98,8 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   if (!physical?.includes('data-physical-lab')) throw new Error('The articulated physical laboratory is missing.');
   const featured = /<section class="locomotion-lab"[\s\S]*?<\/section>/.exec(read('tools/simulators/asimov-1.html'))?.[0];
   if (!featured) throw new Error('The featured Asimov laboratory is missing.');
+  const workcell = /<main>([\s\S]*?)<\/main>/.exec(read('tools/simulators/humanoid-workcell.html'))?.[1]?.replace('<h1>', '<h2>').replace('</h1>', '</h2>');
+  if (!workcell?.includes('data-workcell')) throw new Error('The inline G1 planner is missing.');
   const extraRobots = robotLabs().experiments.filter((lab) => lab.id !== 'asimov-1').map((lab) => `<p><a href="${escape(lab.path)}">${escape(lab.name)}</a> · ${escape(lab.description)}</p>`).join('');
   const oldExperiments = hero.slice(hero.indexOf('<section id="humanoid"')).replace(/<section id="engines"[\s\S]*?<\/section>/, '')
     .replace('<section id="method"', '</details>\n<section id="method"')
@@ -105,12 +107,9 @@ export function simulatorLanding(atlas, { explorer = '' } = {}) {
   const content = `<div class="page simulators-lab">
 <header class="hero simulator-hero"><div><p class="eyebrow kicker">Simulators <span class="badge">Free</span></p><h1>Robotics simulation lab</h1><p>Plan a Unitree G1 workcell, make Asimov walk, then explore all ${atlas.simulators.length} simulators.</p></div></header>
 <nav class="simulator-jumps" aria-label="Simulation sections"><a href="#workcell-planning">Unitree G1 workcell</a><a href="#robot-labs">Asimov walking lab</a><a href="#engines">All ${atlas.simulators.length} simulators</a><a href="#task-lab">MuJoCo &amp; Bullet tasks</a></nav>
-<section id="workcell-planning" class="featured-lab workcell-feature" aria-labelledby="workcell-feature-title">
-<header><p class="eyebrow">01 / Geometric planning</p><h2 id="workcell-feature-title">Unitree G1 workcell planner</h2></header>
-<div class="workcell-feature-body">
-<a class="workcell-feature-preview" href="/simulators/labs/humanoid-workcell/" aria-label="Open the Unitree G1 workcell planner"><img src="/simulators/assets/workcell/overview.webp?v=2.0.0" alt="The official Unitree G1 model arranging connectors at the workbench, rendered in Blender" width="1440" height="1000" fetchpriority="high" decoding="async"><span>Official G1 geometry · Dex1-1 grippers</span></a>
-<div class="workcell-feature-copy"><p>Arrange a connector-potting workcell around the Unitree G1. Move the fixtures and inspect arm motion within the model's dimensions and joint limits.</p><p class="workcell-feature-mode">Kinematic planning · runs in your browser</p><p class="workcell-feature-actions"><a class="simulator-launch" href="/simulators/labs/humanoid-workcell/">Open the Unitree G1 planner <span aria-hidden="true">→</span></a><a href="/simulators/assets/workcell/humanoid-workcell.blend?v=2.0.0" download>Download Blender scene</a></p><p class="featured-footnote">Editable Blender scene included. Collisions, grasp and balance remain unverified.</p></div>
-</div></section>
+<section id="workcell-planning" class="featured-lab" aria-label="Unitree G1 workcell planner"><header class="featured-lab-heading"><h2>Unitree G1 workcell planner</h2></header>
+${workcell}
+</section>
 <section id="robot-labs" class="featured-lab" aria-labelledby="featured-lab-title"><header class="featured-lab-heading"><div><p class="eyebrow">02 / Walking lab · Menlo Research source model</p><h2 id="featured-lab-title">Make Asimov walk</h2><p>Choose Walk, press Run policy and try a push.</p></div><p class="featured-mode">MuJoCo · live physics<br><span>No account or installation</span></p></header>
 ${featured}
 <p class="featured-footnote">The model loads automatically (about 45 MB); physics waits for Run policy. Requires JavaScript and WebGL. This research experiment does not validate real robot performance. <a href="/simulators/labs/asimov-1/#experiment-method">Method and limits</a> · <a href="/simulators/labs/asimov-1/#source-guide">Models, policies and licences</a> · <a href="/simulators/labs/asimov-1/">Open the dedicated lab</a></p>${extraRobots}</section>
