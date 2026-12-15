@@ -4843,6 +4843,53 @@
       "private_cells": 0,
       "public_plan_sha256": "0280543a957a36fe38a82bd65f4c1b7eafd7cd6fb11eda54b08232f7616ecdf8",
       "request": "WH-20261215-CATALOGUE-TRUST-01"
+    },
+    {
+      "plan_id": "WP-20261215-safety-manufacturing-trust-01",
+      "plan": "ops/weekly-update/plans/WP-20261215-safety-manufacturing-trust-01.json",
+      "editions": [
+        "source:2025-11-24:safety-evidence-2-safe-agility-field-nrtl",
+        "source:2025-03-31:safety-evidence-3-safe-digit-cat1",
+        "source:2025-03-31:safety-evidence-4-safe-digit-plc",
+        "source:2025-03-31:safety-evidence-5-safe-digit-estops",
+        "source:2025-03-31:safety-evidence-6-safe-digit-fsoe",
+        "source:undated:manufacturing-evidence-2-mfg-1x-hayward",
+        "source:2026-04-29:manufacturing-evidence-4-mfg-figure-botq",
+        "source:undated:manufacturing-evidence-7-mfg-agility-robofab",
+        "source:2026-07-31:manufacturing-evidence-10-mfg-unitree-output2025",
+        "source:2026-07-31:manufacturing-evidence-11-mfg-unitree-shipments2025",
+        "source:2026-11-08:manufacturing-evidence-18-mfg-primebot-output",
+        "source:2026-05-29:manufacturing-evidence-25-mfg-engineai-shenzhen-cycle",
+        "source:2026-09-20:manufacturing-evidence-26-mfg-genisom-output",
+        "source:2026-10-15:manufacturing-evidence-27-mfg-holiday-seongsu",
+        "source:2026-09-08:manufacturing-evidence-37-mfg-xpeng-cycle-target",
+        "source:undated:manufacturing-evidence-42-mfg-unix-shipments",
+        "source:2026-10-16:manufacturing-evidence-44-mfg-wandercraft-paris-cadence",
+        "source:undated:new-safety-evidence-safe-agibot-a2-ultra-marks",
+        "source:2026-09-04:new-safety-evidence-safe-agibot-a3-ultra-tuv",
+        "source:2025-09-26:new-safety-evidence-safe-aimoga-mornine-ce",
+        "source:undated:new-safety-evidence-safe-oversonic-robee-ce",
+        "source:2026-05-26:new-safety-evidence-safe-unitree-g1-ipa",
+        "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-sales2025",
+        "source:2026-03-31:new-manufacturing-evidence-mfg-ubtech-capacity2025",
+        "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-sales-h1-2026",
+        "source:2026-08-28:new-manufacturing-evidence-mfg-ubtech-target2026",
+        "source:2026-07-31:new-manufacturing-evidence-mfg-unitree-output2025-prospectus",
+        "source:2026-03-20:new-manufacturing-evidence-mfg-unitree-base-target",
+        "source:2026-07-26:new-manufacturing-evidence-mfg-figure-output-1000",
+        "source:2026-08-29:new-manufacturing-evidence-mfg-agibot-minth-serbia"
+      ],
+      "status": "awaiting_write",
+      "operations": 30,
+      "cells": 296,
+      "private_cells": 296,
+      "public_plan_sha256": "f61ab785b6425ec99399a7171cd3a15539ec4d671fac2e0db64c10cd7b5e4ef2",
+      "private_payload": {
+        "delivery": "Unshared Google Drive file; its ID and SHA-256 are delivered privately to Codex in the coordination chat.",
+        "cells": 296,
+        "sha256": "c4d75db87ca390098581ad7d90d36c381a00c2fa41b532676961a72e897e8cc1"
+      },
+      "request": "WH-20261215-CATALOGUE-TRUST-01"
     }
   ]
 }
