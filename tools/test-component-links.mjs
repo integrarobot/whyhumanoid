@@ -65,3 +65,21 @@ test('views: facets with labels, paid detail held back; the limits a source leav
   const mcm = { relations: mech.relations.relations, linkVocab: { ...mech.classification.vocabulary, ...mech.relations.vocabulary } };
   assert.match(robotComponentsSection(mcm, 7), /Planetary gear <span class="dim">\(technology only, no part named\)<\/span>/);
 });
+
+test('ordered stages read in the vocabulary labels, keep their order and source, and leave unknown codes as recorded', () => {
+  const linkVocab = { transmission_mechanism: [{ id: 'planetary_gear', label: 'Planetary gear' }, { id: 'spur_gear', label: 'Spur gear' }, { id: 'cycloidal', label: 'Cycloidal' }] };
+  const r = { component_id: 'CMP-TST-002', product_type: 'reducer', transmission_mechanism: 'cycloidal', output_motion: 'rotary' };
+  const html = (transmission_stages) => classificationHtml({ linkVocab, classification: { rows: [{ component_id: 'CMP-TST-002', transmission_stages, source_url: 'https://reducer.example.com/product', source_locator: 'Table 2', checked_at: '2026-12-15' }] } }, r);
+  const shown = (v) => html(v).match(/Stages and source<\/dt><dd><span class="val">(.*?)<\/span>/)[1];
+  assert.equal(shown('["planetary_gear"]'), 'Planetary gear');
+  assert.equal(shown('["spur_gear","cycloidal"]'), 'Spur gear → Cycloidal');
+  assert.equal(shown('["cycloidal","spur_gear"]'), 'Cycloidal → Spur gear');
+  assert.equal(shown('["planetary_gear","planetary_gear"]'), 'Planetary gear → Planetary gear');
+  assert.equal(shown('["spur_gear","new_drive"]'), 'Spur gear → new_drive', 'an unknown code gets no invented label');
+  assert.equal(shown('not_applicable'), 'Not applicable');
+  for (const v of [null, undefined, '', 'unknown']) assert.equal(shown(v), 'Not documented');
+  assert.equal(shown('two stages'), 'two stages', 'a value that is not a list stays as recorded');
+  assert.equal(shown('["<b>x</b>"]'), '&lt;b&gt;x&lt;/b&gt;');
+  assert.equal(shown('<i>x</i>'), '&lt;i&gt;x&lt;/i&gt;');
+  assert.match(html('["planetary_gear"]'), /<a href="https:\/\/reducer\.example\.com\/product" rel="noopener noreferrer">Source<\/a>, Table 2; checked 2026-12-15/);
+});
