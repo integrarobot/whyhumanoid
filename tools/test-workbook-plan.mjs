@@ -264,7 +264,8 @@ test('the thesis columns of Investment travel as HMACs, its other columns in cle
 
 test('a private cell may link to the workbook itself without any plan or payload holding its address', () => {
   const id = 'x'.repeat(44);
-  const real = (row) => ['https://docs', 'google', `com/spreadsheets/d/${id}/edit#gid=1&range=A${row}`].join('.'); // assembled so the public guard does not see a URL
+  const book = (x) => ['https://docs', 'google', `com/spreadsheets/d/${x}`].join('.'); // assembled so the public guard does not see a URL
+  const real = (row) => `${book(id)}/edit#gid=1&range=A${row}`;
   const d = draft();
   const at = d.operations[1].cells[1];
   const before = exportBefore();
@@ -274,12 +275,12 @@ test('a private cell may link to the workbook itself without any plan or payload
   const { plan, payload, payloadText } = splitDraft(d);
   assert.deepEqual(validatePlan(plan, { text: JSON.stringify(plan), payload, payloadBytes: Buffer.from(payloadText) }), []);
   assert.ok(!payloadText.includes(id) && !JSON.stringify(plan).includes(WORKBOOK_TOKEN));
-  assert.equal(preflight(plan, before, payload, id).conflicts, 0);
+  assert.equal(preflight(plan, before, payload, book(id)).conflicts, 0);
   assert.equal(preflight(plan, before, payload).unverifiable, 1);
-  assert.equal(preflight(plan, before, payload, 'y'.repeat(44)).conflicts, 1);
-  const after = simulate(plan, before, payload, id);
+  assert.equal(preflight(plan, before, payload, book('y'.repeat(44))).conflicts, 1);
+  const after = simulate(plan, before, payload, book(id));
   assert.equal(after.Datasets[1][4], real(3));
-  assert.deepEqual(readback(plan, after, payload, before, id).differences, []);
+  assert.deepEqual(readback(plan, after, payload, before, book(id)).differences, []);
   at.proposed = real(3);
   const literal = splitDraft(d);
   assert.ok(validatePayload(literal.plan, literal.payload).some((x) => /Google/.test(x)));
