@@ -9,7 +9,7 @@ const ui=readFileSync(new URL('../simulators/assets/simulator-workbench.js',impo
 
 test('all owned laboratories retain their real parameter controls in the shared shell',()=>{
   assert.equal(new Set(workbenchProfiles.map(p=>p.id)).size,workbenchProfiles.length);
-  assert.equal(workbenchProfiles.length,12);
+  assert.equal(workbenchProfiles.length,13);
   for(const name of ['landing',...workbenchLabPages]){
     const html=name==='landing'?simulatorLanding(simulatorsAtlas()):simulatorLabPage(name).body;
     const {window:w}=new JSDOM(html,{url:'https://whyhumanoid.com/simulators/',runScripts:'outside-only'});

@@ -67,15 +67,15 @@ try {
     check((await outcome(page))[1] === '4/2/72', `${name}: Compare outcomes keeps the chosen settings`);
     await page.click('[data-preset="baseline"]');
     const pose = await page.locator('#g1-pose').getAttribute('href');
-    await page.click('#replay');
+    await page.click('[data-sim-workbench=palletizing] [data-swb-action=play]');
     await page.waitForFunction((before) => document.getElementById('g1-pose').getAttribute('href') !== before, pose, { timeout: 5000 });
     await page.waitForFunction(() => document.getElementById('amr-load').getAttribute('visibility') === 'visible', null, { timeout: 8000 });
-    await page.click('#pause');
+    await page.click('[data-sim-workbench=palletizing] [data-swb-action=play]');
     const paused = await page.locator('#scene-stage').textContent();
     await page.waitForTimeout(300);
     check(await page.locator('#scene-stage').textContent() === paused && !paused.startsWith('0 /'), `${name}: Pause holds the sequence`);
     if (shots) await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
-    await page.click('#replay');
+    await page.click('[data-sim-workbench=palletizing] [data-swb-action=play]');
     await page.waitForFunction(() => document.getElementById('scene-stage').textContent.startsWith('120 /'), null, { timeout: 20000 });
     check((await page.locator('#scene-stage').textContent()).endsWith('2 at dispatch'), `${name}: playback ends on the table result`);
     const images = await page.evaluate(() => Promise.all(['ready', 'reach', 'lift', 'transfer', 'place', 'return'].map((n) => new Promise((done) => {
@@ -86,13 +86,14 @@ try {
     }))));
     check(images.every(Boolean), `${name}: the six G1 poses load`);
     check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${name}: no horizontal overflow`);
+    await page.click('#swb-palletizing-metrics-tab');
     check(await page.locator('.table-wrap').evaluate((w) => w.scrollWidth <= w.clientWidth && [...w.querySelectorAll('th,td')].every((c) => c.offsetWidth > 0)), `${name}: every result column is visible without scrolling`);
     check(problems.length === 0, `${name}: no errors, missing files or CSP blocks ${problems.join(' | ')}`);
     await page.close();
   }
   const calm = await browser.newPage({ reducedMotion: 'reduce' });
   await calm.goto(base + ROUTE);
-  await calm.click('#replay');
+  await calm.click('[data-sim-workbench=palletizing] [data-swb-action=play]');
   check((await calm.locator('#scene-stage').textContent()).startsWith('10 / 120 s') && await calm.locator('#replay').textContent() === 'Step 10 seconds', 'reduced motion advances in steps');
   await calm.close();
   const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
