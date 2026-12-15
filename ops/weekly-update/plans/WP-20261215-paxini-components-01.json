@@ -1,7 +1,7 @@
 {
  "contract": "whyhumanoid/workbook-plan@1",
  "plan_id": "WP-20261215-paxini-components-01",
- "created_at": "2026-12-15T16:11:25Z",
+ "created_at": "2026-12-15T16:19:42Z",
  "created_by": "Claude",
  "basis": {
   "workbook_modified_time": "2026-12-15T15:35:59.881Z"
@@ -99,7 +99,7 @@
      "column": "H",
      "header": "Sensing principle",
      "expected_previous": "",
-     "proposed": "Not established for GEN4: the GEN4 specifications do not state it. PaXini describes a 6D Hall-array technology as the core of its product range and names the GEN3 sensor in that text"
+     "proposed": "Not established for GEN4: the GEN4 specifications do not state it. The site description in the metadata of paxini.com puts a 6D Hall-array technology at the core of the product range and names the GEN3 sensor"
     },
     {
      "column": "I",
@@ -255,19 +255,19 @@
      "column": "AH",
      "header": "Review status",
      "expected_previous": "",
-     "proposed": "Seven sources read on 2026-12-15, each dated in Sources; performance figures remain maker claims"
+     "proposed": "Eight sources read on 2026-12-15, each dated in Sources; performance figures remain maker claims"
     },
     {
      "column": "AJ",
      "header": "Sources and evidence",
      "expected_previous": "",
-     "proposed": "Maker product page\nhttps://paxini.com/en/ax/gen4\nAccessed: 2026-12-15\nReview status: Read; specifications and model sizes\n\nOfficial store\nhttps://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1\nAccessed: 2026-12-15\nReview status: Read; model codes, CNY prices, accessories and warranty\n\nDistributor page (TorqueMicro)\nhttps://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; repeats maker specifications\n\nDirectory entry (Growbotics)\nhttps://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; curated directory, not a seller; content names GEN4\n\nLaunch article (18 August 2026)\nhttps://www.sensorexpert.com.cn/article/503118.html\nAccessed: 2026-12-15\nReview status: Read; launch date, 1.9 mm minimum thickness and measured quantities\n\nDexH13 hand page\nhttps://paxini.com/ax/dex/gen2\nAccessed: 2026-12-15\nReview status: Read; 1,140 ITPU units; names ITPU GEN2, not GEN4\n\nCommunity ROS 2 driver\nhttps://github.com/THU-DA-Robotics/paxini_ros2\nAccessed: 2026-12-15\nReview status: Read; GEN3 only, not made by PaXini"
+     "proposed": "Maker product page\nhttps://paxini.com/en/ax/gen4\nAccessed: 2026-12-15\nReview status: Read; specifications and model sizes\n\nPaXini home page\nhttps://paxini.com/\nAccessed: 2026-12-15\nReview status: Read; site description in the page metadata (Chinese): 6D Hall-array technology, names GEN3 and not GEN4\n\nOfficial store\nhttps://mall.paxini.com/product/itpu/6a7eb70240ca54a2f80e8bb1\nAccessed: 2026-12-15\nReview status: Read; model codes, CNY prices, accessories and warranty\n\nDistributor page (TorqueMicro)\nhttps://torquemicro.com/products/paxini-px6ax-gen4-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; repeats maker specifications\n\nDirectory entry (Growbotics)\nhttps://robotics.growbotics.ai/suppliers/products/px-6ax-gen3-multidimensional-tactile-sensor\nAccessed: 2026-12-15\nReview status: Read; curated directory, not a seller; content names GEN4\n\nLaunch article (18 August 2026)\nhttps://www.sensorexpert.com.cn/article/503118.html\nAccessed: 2026-12-15\nReview status: Read; launch date, 1.9 mm minimum thickness and measured quantities\n\nDexH13 hand page\nhttps://paxini.com/ax/dex/gen2\nAccessed: 2026-12-15\nReview status: Read; 1,140 ITPU units; names ITPU GEN2, not GEN4\n\nCommunity ROS 2 driver\nhttps://github.com/THU-DA-Robotics/paxini_ros2\nAccessed: 2026-12-15\nReview status: Read; GEN3 only, not made by PaXini"
     },
     {
      "column": "AK",
      "header": "Comparison summary",
      "expected_previous": "",
-     "proposed": "Sensor: PX6AX GEN4\nGroup: Commercial\nManufacturer / lab: PaXini Tech (帕西尼感知科技) (not Contactile)\nPrinciple: Not established for GEN4: the GEN4 specifications do not state it. PaXini describes a 6D Hall-array technology as the core of its product range and names the GEN3 sensor in that text\nMeasured: Distributed 3D force, resultant force and 3D torque (maker). The launch article adds texture, material and temperature, with more than 15 quantities in all\nTaxels: 30 taxels/cm² (maker, range-level figure)\nSpatial resolution: 0.1 mm (manufacturer)\nForce range: Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)\nForce resolution: Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)\nOutput rate: Chip sampling 1 MHz; maximum output 1,000 Hz (maker)\nPrice: Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated)\nAdvantages: Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers, palms and grippers\nDrawbacks: Figures come from the maker, with no third-party certification found; sensing principle and GEN4 SDK not stated in the sources read"
+     "proposed": "Sensor: PX6AX GEN4\nGroup: Commercial\nManufacturer / lab: PaXini Tech (帕西尼感知科技) (not Contactile)\nPrinciple: Not established for GEN4: the GEN4 specifications do not state it. The site description in the metadata of paxini.com puts a 6D Hall-array technology at the core of the product range and names the GEN3 sensor\nMeasured: Distributed 3D force, resultant force and 3D torque (maker). The launch article adds texture, material and temperature, with more than 15 quantities in all\nTaxels: 30 taxels/cm² (maker, range-level figure)\nSpatial resolution: 0.1 mm (manufacturer)\nForce range: Normal 0-25 N; tangential ±10 N; customisable to 300 N and beyond; safe overload 200%, shock overload 300% (maker)\nForce resolution: Minimum detectable force 0.005 N; repeatability <0.5% FS (maker laboratory data)\nOutput rate: Chip sampling 1 MHz; maximum output 1,000 Hz (maker)\nPrice: Fingertip DP-S1510 499 CNY; palm S2723 799 CNY; U-shaped finger pad S3323 1,299 CNY (official store, 2026-12-15; tax basis not stated)\nAdvantages: Force and torque in a module from 2 mm thick; published store price; IP68; several shapes for fingers, palms and grippers\nDrawbacks: Figures come from the maker, with no third-party certification found; sensing principle and GEN4 SDK not stated in the sources read"
     },
     {
      "column": "AL",
@@ -322,6 +322,13 @@
     {
      "url": "https://paxini.com/en/ax/gen4",
      "publisher": "Maker product page",
+     "published": null,
+     "reviewed": "2026-12-15",
+     "publication_date_status": "not_stated"
+    },
+    {
+     "url": "https://paxini.com/",
+     "publisher": "PaXini home page",
      "published": null,
      "reviewed": "2026-12-15",
      "publication_date_status": "not_stated"

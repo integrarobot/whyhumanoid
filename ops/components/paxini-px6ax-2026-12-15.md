@@ -15,18 +15,19 @@ The second layout is the one to use: insert one blank row above the current row 
 
 ## What changes in the published record
 
-- The sensing principle of GEN4 is recorded as not established. PaXini's text about its range mentions a 6D Hall-array technology and names GEN3.
+- The sensing principle of GEN4 is recorded as not established. The site description in the metadata of paxini.com mentions a 6D Hall-array technology and names GEN3, not GEN4.
 - No robot or hand is recorded as a confirmed user of GEN4.
 - Model sizes, CNY prices, limits and supply voltage come from the maker page and the official store.
 - All performance figures remain maker claims. No third-party certification was found.
 
 ## Sources and dates
 
-The seven cited pages were read at 2026-12-15T16:10:55Z. The copies stay outside Git.
+The eight cited pages were read at 2026-12-15T16:10:55Z. The copies stay outside Git.
 
 | Source | SHA256, first 16 characters | What it supports |
 |---|---|---|
 | Maker page | `e56d9aaa7b720163` | GEN4 specifications and sizes. It does not state a sensing principle |
+| PaXini home page, metadata | `6bac515b926508e8` | 6D Hall-array technology for the range; names GEN3, not GEN4 |
 | Official store | `083c93bbad85d799` | Model codes and CNY prices |
 | TorqueMicro, distributor | `a88a77fce66cb955` | Repeats the maker's figures |
 | Growbotics, directory | `2d2dec0146ad3f62` | A "$" range with no currency or model, kept in the notes only |

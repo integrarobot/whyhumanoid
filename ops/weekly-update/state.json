@@ -7452,7 +7452,7 @@
       "operations": 1,
       "cells": 44,
       "private_cells": 0,
-      "public_plan_sha256": "9e4ce85da0cae88b010e5f6532f2f1f83e7ae4ad99b2fe2f844f3d85ad2dbdf7",
+      "public_plan_sha256": "8c20ff9caeca4a95e0449f4e5c1c38cb304d2764a9accf0531bff25476d1a661",
       "request": "WH-20261215-CATALOGUE-TRUST-01",
       "precondition": "Insert one blank row above Components row 392 first, so an empty row still closes the product table (ops/components/paxini-px6ax-2026-12-15.md)."
     },
