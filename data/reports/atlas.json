@@ -4,7 +4,7 @@
  "note": "Findings from the Reports tab of the Why Humanoid? workbook, reviewed one claim at a time. Checked findings were compared with the public original on the page given; only those are drawn. A figure repeated in several reports is one original estimate. Ranges across publishers show dispersion, not uncertainty. Reports are summarised and linked, never rehosted.",
  "snapshot": {
   "exported_at": "2026-12-15T15:35:59.881Z",
-  "built_at": "2026-12-15T15:42:14.913Z",
+  "built_at": "2026-12-15T16:16:54.399Z",
   "checked_on": "2026-11-24"
  },
  "vocabulary": {
@@ -71,6 +71,7 @@
   "metrics": {
    "shipments_annual": "Annual shipments (a flow: units per year)",
    "shipments_period": "Shipments in a stated period shorter than a year (not an annual total)",
+   "units_sold_annual": "Units sold in a year (as stated; not checked as shipments)",
    "installed_base": "Installed base or units in operation (a stock)",
    "market_revenue": "Annual humanoid robot market (revenue)",
    "physical_ai_segment_revenue": "Revenue from a physical AI segment",
@@ -93,6 +94,7 @@
    "production_cost": "Production cost per unit",
    "bom": "Bill of materials per unit",
    "selling_price": "Selling price per unit",
+   "unit_cost_unspecified": "Cost of one unit (the source does not say whether it is a production cost or a price)",
    "list_price": "Observed list price",
    "bom_structure": "Structure of the bill of materials",
    "price_structure": "Structure of the selling price",
@@ -12429,7 +12431,7 @@
    "id": "ifr-humanoids-sold-2025",
    "report": "RPT-022",
    "theme": "market",
-   "metric": "shipments_annual",
+   "metric": "units_sold_annual",
    "kind": "observed",
    "statement": "About 7,000 full-size humanoids, above 140 cm, were sold worldwide in 2025.",
    "value": 7000,
@@ -12447,7 +12449,7 @@
    "stage": null,
    "sample": null,
    "assumptions": null,
-   "limits": "Smaller humanoids are outside this count, so it is not comparable with trackers that count every size.",
+   "limits": "Units sold, as the IFR states them, not checked shipments. Smaller humanoids are outside this count, so it is not comparable with trackers that count every size.",
    "attribution": "International Federation of Robotics",
    "estimate": null,
    "locator": "Press release, section on humanoid robots",
@@ -12992,7 +12994,7 @@
    "id": "ms5t-cost-2024",
    "report": "RPT-024",
    "theme": "costs",
-   "metric": "selling_price",
+   "metric": "unit_cost_unspecified",
    "kind": "estimate",
    "statement": "One humanoid cost about US$200,000 in 2024 in high-income countries.",
    "value": 200000,
@@ -13002,7 +13004,7 @@
    "unit": "USD per unit",
    "currency": "USD",
    "geography": "High-income countries",
-   "scope": "Humanoid robots, cost to the buyer as stated",
+   "scope": "Humanoid robots, cost as stated",
    "denominator": null,
    "reference_year": null,
    "target_year": 2024,
@@ -13010,9 +13012,9 @@
    "stage": null,
    "sample": null,
    "assumptions": null,
-   "limits": null,
+   "limits": "The source says “cost” and does not say whether it is a production cost or a price to the buyer.",
    "attribution": "Morgan Stanley (May 2025)",
-   "estimate": "ms-2025-unit-price-high-income",
+   "estimate": null,
    "locator": "Section on cost",
    "constraint": null,
    "constraints_also": null,
@@ -13034,7 +13036,7 @@
    },
    "source_url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
    "numeric": true,
-   "origin": "ms-2025-unit-price-high-income@2024@estimate",
+   "origin": "own:ms5t-cost-2024",
    "appears_in": [
     "RPT-024"
    ]

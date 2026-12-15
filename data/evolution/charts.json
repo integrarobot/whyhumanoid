@@ -4449,9 +4449,9 @@
    "summary": "For 2025, the two past-year estimates are 20,000 (BofA Global Research) and 16,000 (Berg Insight). For 2035, published forecasts range from 1,400,000 to 10,000,000 units, made in different years with different scopes.",
    "coverage": {
     "included": 10,
-    "total": 15,
+    "total": 14,
     "unit": "findings",
-    "summary": "10 original estimates plotted from 15 annual-shipment findings. Full Research library: 24 report editions and 235 findings across all topics.",
+    "summary": "10 original estimates plotted from 14 annual-shipment findings. Full Research library: 24 report editions and 235 findings across all topics.",
     "excluded": [
      {
       "reason": "Repetitions of an estimate already drawn (one point per original estimate)",
@@ -4460,16 +4460,12 @@
      {
       "reason": "fayd-bcg-span-2030: a range or no single value",
       "count": 1
-     },
-     {
-      "reason": "ifr-humanoids-sold-2025: different unit, geography or no target year",
-      "count": 1
      }
     ],
     "note": "Installed base, revenue and other metrics are separate measures and are not drawn on this scale."
    },
    "status": "partial",
-   "status_note": "10 original estimates plotted from 15 annual-shipment findings. The full Research library contains 24 report editions and 235 findings across all topics. This chart covers global annual shipments in units only.",
+   "status_note": "10 original estimates plotted from 14 annual-shipment findings. The full Research library contains 24 report editions and 235 findings across all topics. This chart covers global annual shipments in units only.",
    "sources": [
     {
      "label": "Research Conclusions Atlas, checked 2026-11-24",

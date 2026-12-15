@@ -5916,7 +5916,7 @@
    "id": "ifr-humanoids-sold-2025",
    "report": "RPT-022",
    "theme": "market",
-   "metric": "shipments_annual",
+   "metric": "units_sold_annual",
    "kind": "observed",
    "statement": "About 7,000 full-size humanoids, above 140 cm, were sold worldwide in 2025.",
    "attribution": "International Federation of Robotics",
@@ -5936,7 +5936,7 @@
    "geography": "Worldwide",
    "scope": "Full-size humanoids above 140 cm, intended for commercial and professional use",
    "target_year": 2025,
-   "limits": "Smaller humanoids are outside this count, so it is not comparable with trackers that count every size."
+   "limits": "Units sold, as the IFR states them, not checked shipments. Smaller humanoids are outside this count, so it is not comparable with trackers that count every size."
   },
   {
    "id": "ifr-transport-logistics-2025",
@@ -6186,7 +6186,7 @@
    "id": "ms5t-cost-2024",
    "report": "RPT-024",
    "theme": "costs",
-   "metric": "selling_price",
+   "metric": "unit_cost_unspecified",
    "kind": "estimate",
    "statement": "One humanoid cost about US$200,000 in 2024 in high-income countries.",
    "attribution": "Morgan Stanley (May 2025)",
@@ -6205,9 +6205,9 @@
    "currency": "USD",
    "qualifier": "about",
    "geography": "High-income countries",
-   "scope": "Humanoid robots, cost to the buyer as stated",
+   "scope": "Humanoid robots, cost as stated",
    "target_year": 2024,
-   "estimate": "ms-2025-unit-price-high-income"
+   "limits": "The source says “cost” and does not say whether it is a production cost or a price to the buyer."
   },
   {
    "id": "ms5t-price-2028",
