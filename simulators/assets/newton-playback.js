@@ -1,3 +1,4 @@
+import { attachFlatCamera } from "./simulator-camera-2d.js?v=3.0.0";
 const lookup = (id) => document.getElementById(id);
 const canvas = lookup("newton-view");
 const loadButton = lookup("load-newton");
@@ -5,7 +6,8 @@ const scrub = lookup("newton-time");
 const selector = lookup("newton-preset");
 const play = lookup("newton-play");
 const context = canvas.getContext("2d");
-let trace, playing = false, animation;
+let trace, playing = false, animation, playbackSpeed=1;
+const flatCamera=attachFlatCamera(canvas,draw);
 
 function draw() {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -20,6 +22,7 @@ function draw() {
   }
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, height);
+  flatCamera.apply(context,width,height);
 
   const origin = 28, ground = height - 55, spacing = (width - 60) / 5.6;
   const x = (meters) => origin + meters * spacing;
@@ -81,7 +84,7 @@ loadButton.addEventListener("click", async () => {
     loadButton.hidden = true;
     lookup("newton-state").textContent = `Engine output · ${trace.engine.solver} · ${trace.engine.device}`;
     draw();
-    play.focus();
+
   } catch (error) {
     loadButton.disabled = false;
     lookup("newton-state").textContent = "Could not load Newton traces. Try again.";
@@ -96,7 +99,7 @@ play.addEventListener("click", () => {
   playing = true;
   play.textContent = "Pause trace";
   function tick(now) {
-    scrub.value = Math.min(Number(scrub.max), initial + Math.floor((now - start) * trace.setup.sampleHz / 1000));
+    scrub.value = Math.min(Number(scrub.max), initial + Math.floor((now - start) * playbackSpeed * trace.setup.sampleHz / 1000));
     draw();
     if (Number(scrub.value) >= Number(scrub.max)) stop();
     else animation = requestAnimationFrame(tick);
@@ -107,3 +110,6 @@ scrub.addEventListener("input", () => { stop(); draw(); });
 selector.addEventListener("change", () => { stop(); scrub.value = 0; draw(); });
 new ResizeObserver(draw).observe(canvas);
 draw();
+
+canvas.simulatorController={get ready(){return Boolean(trace);},get running(){return playing;},play(){if(!playing&&trace)play.click();},pause:stop,step(){if(!trace)return;stop();scrub.value=Math.min(Number(scrub.max),Number(scrub.value)+1);draw();},reset(){stop();scrub.value=0;draw();},setSpeed(value){const active=playing;stop();playbackSpeed=value;if(active)play.click();},getRecord:()=>({schemaVersion:1,mode:'Recorded Newton CPU output; no fresh physics',trace:trace?.runs[Number(selector.value)]})};
+loadButton.disabled=false;loadButton.click();

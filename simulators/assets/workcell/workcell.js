@@ -1,3 +1,4 @@
+import { attachSimulatorCamera } from '../simulator-camera.js?v=3.0.0';
 import * as THREE from '../vendor/three/three.module.min.js';
 import { GLTFLoader } from '../vendor/three/addons/GLTFLoader.js';
 import { VERSION, MODEL, DEFAULTS, LIMITS, PHASES, DURATION, parameters, layout, pose, assess, exportPlan } from './workcell-core.mjs?v=2.0.0';
@@ -26,9 +27,7 @@ async function start() {
   key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:12});key.shadow.bias=-.00015;scene.add(key);
   const fill=new THREE.DirectionalLight(0xe4edff,1.3);fill.position.set(3,-2,3);scene.add(fill);
   const target=new THREE.Vector3(0,.27,.78);
-  let azimuth=.58,elevation=.37,distance=3.55;
-  function cameraUpdate(){camera.position.set(target.x+distance*Math.cos(elevation)*Math.sin(azimuth),target.y+distance*Math.cos(elevation)*Math.cos(azimuth),target.z+distance*Math.sin(elevation));camera.lookAt(target);}
-  cameraUpdate();
+  const orbit=attachSimulatorCamera(camera,canvas,{target:target.toArray(),position:[1.20,2.10,1.64],minDistance:.55,maxDistance:7});root.simulatorCamera=orbit;
   const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();});resize.observe(stage);
   const gltf=await new GLTFLoader().loadAsync(new URL('./humanoid-workcell.glb?v=2.0.0',import.meta.url).href);
   model=gltf.scene;model.name='Blender workcell';scene.add(model);
@@ -98,26 +97,20 @@ async function start() {
   $('[data-wc-paths]').addEventListener('change',e=>paths.visible=e.target.checked);
   $$('[data-wc-view]').forEach(b=>b.addEventListener('click',()=>{
     $$('[data-wc-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-    const view=b.dataset.wcView;
-    if(view==='detail'){target.set(0,.26,settings.tableHeight+.12);azimuth=.35;elevation=.66;distance=1.12;}
-    else if(view==='top'){target.set(0,.40,.65);azimuth=Math.PI;elevation=1.55;distance=2.05;}
-    else{target.set(0,.27,.78);azimuth=.58;elevation=.37;distance=3.55;}
-    cameraUpdate();
+    orbit.preset(b.dataset.wcView==='top'?'top':'3d');if(b.dataset.wcView==='detail')orbit.zoom(.46);
   }));
-  let drag=null;
-  const raycaster=new THREE.Raycaster();
-  canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,originX:e.clientX,originY:e.clientY};canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;azimuth-=(e.clientX-drag.x)*.006;elevation=Math.max(.08,Math.min(1.55,elevation+(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY;cameraUpdate();});
-  canvas.addEventListener('pointerup',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.originX,e.clientY-drag.originY)<6){const r=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=raycaster.intersectObjects(Object.values(parts),true)[0];let o=hit?.object;while(o&&!o.userData.fixture)o=o.parent;if(o){$('[data-wc-part]').value=o.userData.fixture;syncInputs();}}drag=null;});
-  canvas.addEventListener('pointercancel',()=>drag=null);
-  canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(.55,Math.min(7,distance*Math.exp(e.deltaY*.001)));cameraUpdate();},{passive:false});
-  $('[data-wc-export]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(exportPlan(settings),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='whyhumanoid-workcell-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$('[data-wc-file-status]').textContent='Exported the G1 model revision, joint limits, current layout and sampled joint motion.';});
+  const raycaster=new THREE.Raycaster();let pickStart=null;
+  canvas.addEventListener('pointerdown',e=>{if(e.button===0)pickStart={id:e.pointerId,x:e.clientX,y:e.clientY};});
+  canvas.addEventListener('pointerup',e=>{if(pickStart?.id!==e.pointerId)return;if(Math.hypot(e.clientX-pickStart.x,e.clientY-pickStart.y)<6){const r=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=raycaster.intersectObjects(Object.values(parts),true)[0];let o=hit?.object;while(o&&!o.userData.fixture)o=o.parent;if(o){$('[data-wc-part]').value=o.userData.fixture;syncInputs();}}pickStart=null;});
+  canvas.addEventListener('pointercancel',()=>pickStart=null);
+  $('[data-wc-export]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(exportPlan(settings),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='whyhumanoid-workcell-plan.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('[data-wc-file-status]').textContent='Exported the G1 model revision, joint limits, current layout and sampled joint motion.';});
   $('[data-wc-import]').addEventListener('change',async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>15_000_000)throw new Error('The plan is too large (maximum 15 MB).');const imported=JSON.parse(await file.text());if(imported.schema!=='whyhumanoid.workcell-plan'||imported.version!==VERSION||imported.robot?.id!==MODEL.id||imported.robot?.urdfSha256!==MODEL.urdfSha256)throw new Error('Choose a supported Why Humanoid? workcell plan.');const next=parameters(imported.settings);pause();settings=next;time=0;updateLayout();$('[data-wc-file-status]').textContent='Imported the layout. Motion and geometry checks have been recalculated.';}catch(error){$('[data-wc-file-status]').textContent=error.message;}finally{e.target.value='';}});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();disposed=true;$('[data-wc-status]').textContent='3D view interrupted. Reload to restore.';$('[data-wc-loading]').hidden=false;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-  window.addEventListener('pagehide',()=>{disposed=true;resize.disconnect();renderer.dispose();},{once:true});
+  window.addEventListener('pagehide',()=>{disposed=true;visibility.disconnect();resize.disconnect();orbit.dispose();renderer.dispose();},{once:true});
   $$('[data-wc-play],[data-wc-next],[data-wc-reset],[data-wc-export],[data-wc-import]').forEach(el=>el.disabled=false);$('[data-wc-loading]').hidden=true;updateLayout();
+  let visible=true;const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});visibility.observe(root);
   let previous=performance.now();
-  function frame(now){if(disposed)return;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(playing&&!document.hidden){time=Math.min(DURATION,time+dt*speed);if(time===DURATION)pause();draw();}renderer.render(scene,camera);requestAnimationFrame(frame);}
+  function frame(now){if(disposed)return;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(playing&&!document.hidden){time=Math.min(DURATION,time+dt*speed);if(time===DURATION)pause();draw();}if(visible&&!document.hidden)renderer.render(scene,camera);requestAnimationFrame(frame);}
   requestAnimationFrame(frame);
 }

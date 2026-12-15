@@ -8,7 +8,7 @@ if (details) {
     if (!details.open || loading) return;
     starts.forEach((button) => { button.disabled = true; });
     if (notice) { notice.hidden = false; notice.textContent = 'Preparing the additional experiments…'; }
-    loading = Promise.all([import('./lab.js'), import('./humanoid.js'), import('./newton-playback.js')]).then(() => {
+    loading = Promise.all([import('./lab.js?v=3.0.0'), import('./humanoid.js?v=3.0.0'), import('./newton-playback.js?v=3.0.0')]).then(() => {
       starts.forEach((button) => { button.disabled = false; });
       if (notice) notice.hidden = true;
     }).catch(() => {

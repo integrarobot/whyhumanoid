@@ -1,3 +1,4 @@
+import { attachSimulatorCamera } from './simulator-camera.js?v=3.0.0';
 import * as THREE from './vendor/three/three.module.min.js';
 import { createCalvinIllustration } from './calvin-illustration.js';
 import { loadEngine } from './engine-loader.js';
@@ -50,15 +51,12 @@ function createScene(mount, settings, onRender) {
   support.add(line([[-.16, -.25, .008], [.18, -.25, .008], [.18, .25, .008], [-.16, .25, .008], [-.16, -.25, .008]], 0x72a795));
   const com = new THREE.Mesh(new THREE.RingGeometry(.018, .035, 20), new THREE.MeshBasicMaterial({ color: 0x72a795, side: THREE.DoubleSide })); com.position.set(0, 0, .009);support.add(com); overlays.add(support);
   const route = new THREE.Group(); overlays.add(route);
-  let box, wheels = [], collision, target, connector, p = settings, view = 'perspective', zoom = 1, lastPose = taskPose(p, 0), lastFrame = null;
+  let box, wheels = [], collision, target, connector, p = settings, lastPose = taskPose(p, 0), lastFrame = null;
   const vec = new THREE.Vector3(), matrix = new THREE.Matrix4();
-  function render() {
-    const centre = lastPose.position[0] * .55 + p.distance * .22;
-    if (view === 'side') camera.position.set(centre + .05, -4.1*zoom, .75+.4*zoom);
-    else if (view === 'top') camera.position.set(centre + .01, -.01, .75+4.25*zoom);
-    else camera.position.set(centre + 2.55*zoom, -3.15*zoom, .75+1.35*zoom);
-    camera.lookAt(centre, 0, .75); renderer.render(scene, camera);
-  }
+  const orbit=attachSimulatorCamera(camera,renderer.domElement,{target:[p.distance*.22,0,.75],position:[p.distance*.22+2.55,-3.15,2.1],changed:()=>renderer.render(scene,camera)});
+  mount.simulatorCamera=orbit;
+  function render() { orbit.follow([lastPose.position[0]*.55+p.distance*.22,0,.75]); renderer.render(scene,camera); }
+
   function empty(group) { while (group.children.length) { const child = group.children.pop(); child.parent = null; child.traverse((node) => { node.geometry?.dispose(); disposeMaterial(node.material); }); } }
   function setup(next) {
     p = next; empty(objects); empty(route); wheels = [];
@@ -107,10 +105,10 @@ function createScene(mount, settings, onRender) {
   const resize = new ResizeObserver(() => { if (mount.clientWidth && mount.clientHeight) { camera.aspect = mount.clientWidth / mount.clientHeight;camera.fov = camera.aspect < 1 ? 42 : 32;camera.updateProjectionMatrix();renderer.setSize(mount.clientWidth,mount.clientHeight,false);render(); } });resize.observe(mount);
   setup(p);
   return { scene, robot, setup, update, render,
-    camera(id) { view = id;render(); },
-    zoom(direction) { zoom = THREE.MathUtils.clamp(zoom * (direction==='in'?.82:1.22), .45, 1.8);render(); },
+    camera(id) { orbit.preset(id); },
+    zoom(direction) { orbit.zoom(direction==='in'?.82:1.22); },
     overlay(id, shown) { if (id === 'route') route.visible = shown;else if (id === 'support') support.visible = shown;else if (id === 'collision') collision.visible = shown;else if (id === 'force') {force.visible = shown && (lastFrame?.forceN ?? 0) > .1;connector.visible = shown && !!lastFrame?.coupled;} render(); },
-    dispose() { resize.disconnect();scene.traverse((n)=>{ n.geometry?.dispose();disposeMaterial(n.material); });renderer.dispose(); },
+    dispose() { orbit.dispose();resize.disconnect();scene.traverse((n)=>{ n.geometry?.dispose();disposeMaterial(n.material); });renderer.dispose(); },
   };
 }
 
@@ -120,7 +118,7 @@ export function initTaskLab(root) {
   const fields = [...root.querySelectorAll('[data-task-input]')];
   let task = 'transport', selectedEngine = { id: 'mujoco', name: 'MuJoCo' }, p = taskInputs(), viewport, models, calvin, initial;
   let engine, runner, phase = 'idle', raf = 0, lastClock = 0, accumulator = 0, playhead = 0, record = null, currentFrame = null, initPromise, generation = 0;
-  let visualId = 'calvin', importedRecording = false;
+  let visualId = 'calvin', importedRecording = false, playbackSpeed=1;
   const rootPose = new THREE.Matrix4(), initialRotation = new THREE.Matrix4();
   function settings() { return taskInputs({ task, ...Object.fromEntries(fields.map((input) => [input.dataset.taskInput, input.value])) }); }
   function configuration() { return { laboratoryVersion: TASK_LAB_VERSION, selectedEngine, visualModel: {id:visualId,note:'Appearance only; same guided demonstration dynamics'}, parameters: settings(), execution: importedRecording&&record ? 'Recorded native-engine output; no fresh native computation' : selectedEngine.id === 'mujoco' ? 'MuJoCo object dynamics with guided robot' : 'Configuration preview; native engine not running' }; }
@@ -224,7 +222,7 @@ export function initTaskLab(root) {
   }
   function tick(clock) {
     if(!['running','replaying'].includes(phase))return;
-    const elapsed=lastClock?Math.min(.08,(clock-lastClock)/1000):1/60;lastClock=clock;accumulator+=elapsed;
+    const elapsed=lastClock?Math.min(.08,(clock-lastClock)/1000)*playbackSpeed:1/60*playbackSpeed;lastClock=clock;accumulator+=elapsed;
     if(phase==='running'){const steps=Math.min(40,Math.floor(accumulator/DT));accumulator-=steps*DT;advance(steps);}
     else {const targetTime=record.frames[Math.floor(playhead)].t+elapsed;let low=Math.floor(playhead),high=record.frames.length-1;while(low<high){const mid=Math.floor((low+high)/2);if(record.frames[mid].t<targetTime)low=mid+1;else high=mid;}playhead=low;const index=low;q('timeline').value=String(index);showFrame(record.frames[index]);drawChart();if(index>=record.frames.length-1){phase='complete';state(`${record.engine.id} · replay ended`);if(importedRecording){const outcome=record.outcome??taskOutcome(p,record.frames.at(-1));q('result').textContent=`Recorded result: ${outcome.text}`;q('result').dataset.passed=String(outcome.passed);}controls();}}
     if(['running','replaying'].includes(phase))raf=requestAnimationFrame(tick);
@@ -263,6 +261,7 @@ export function initTaskLab(root) {
     state(`${record.engine.id} · recorded output ready`);controls();
     return true;
   }
+  root.simulatorController={get ready(){return Boolean(viewport)&&phase!=='loading';},get running(){return ['running','replaying'].includes(phase);},play(){if(phase==='paused')q('pause').click();else if(importedRecording)q('replay').click();else void run();},pause(){if(['running','replaying'].includes(phase))q('pause').click();},step,reset,setSpeed(value){playbackSpeed=value;}};
   root.taskLab={ getConfiguration:configuration,getScene:()=>taskScene(settings()),getRecord:()=>record,getCurrentFrame:()=>currentFrame,get scene(){return viewport?.scene;}, get currentPose(){return currentFrame?.robot;},render:()=>viewport?.render(),setVisualModel:(id)=>models?.select(id),reset,loadRecording };
   fields.forEach((input)=>input.addEventListener('input',notifySettings));
   root.querySelectorAll('[data-task-test]').forEach((button)=>button.addEventListener('click',()=>{task=button.dataset.taskTest;root.querySelectorAll('[data-task-test]').forEach((b)=>b.setAttribute('aria-pressed',String(b===button)));q('scene-title').textContent=task==='transport'?'Wheeled transport':'Floor pickup';q('object-note').textContent=task==='transport'?'A four-wheel suitcase is pulled by a compliant tow. Wheels and floor contact are computed by MuJoCo.':'A free object starts on the floor. The guided hand approaches it, then applies a bounded lifting force.';q('distance-label').textContent=task==='transport'?'Destination distance':'Object forward position';notifySettings();}));

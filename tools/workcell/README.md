@@ -1,6 +1,6 @@
 # Unitree G1 workcell planner
 
-An authored connector-potting layout study for Why Humanoid?. Blender and the browser share the same sampled joint motion. This is kinematic planning, not a physical robot controller or proof of task feasibility.
+An authored connector-potting layout study for whyhumanoid. Blender and the browser share the same sampled joint motion. This is kinematic planning, not a physical robot controller or proof of task feasibility.
 
 ## Exact robot configuration
 
@@ -27,7 +27,7 @@ Not validated: self/scene collision, balance, grasp, contact, payload, torque, a
 
 ## Rebuild Blender offline
 
-Requires Blender 5.2+ and Node.js 22+ for generating a plan. The source archive includes the original meshes and URDF, the baseline plan, fonts with OFL licences and the Why Humanoid? brand PNG. Do not fetch a mutable upstream branch during a build.
+Requires Blender 5.2+ and Node.js 22+ for generating a plan. The source archive includes the original meshes and URDF, the baseline plan, fonts with OFL licences and the whyhumanoid brand PNG. Do not fetch a mutable upstream branch during a build.
 
 ```sh
 node export-plan.mjs default-plan.json
@@ -40,7 +40,7 @@ For an edited layout, use the JSON exported by the web planner directly with `--
 
 ## Browser integration
 
-Copy `workcell-core.mjs`, `g1-model.mjs`, `g1-kinematics.mjs`, `workcell.js`, `workcell.css`, GLB, images and downloads to the site's workcell asset directory. The host site supplies its reviewed Three.js vendor files. `humanoid-workcell.html` is the source page template; use the site's page generator for shared navigation and CSP.
+Copy `workcell-core.mjs`, `g1-model.mjs`, `g1-kinematics.mjs`, `workcell.js`, `workcell.css`, GLB, images and downloads to the site's workcell asset directory. The host site supplies its reviewed Three.js vendor files. The shared `simulator-camera.js` sits in the parent asset directory. `simulator-workbench.js`, its profiles and CSS provide the common DOM controls on both the landing page and dedicated page. The archive includes these helpers in `shared/`; install them into `/simulators/assets/`, alongside the existing vendor directory. `humanoid-workcell.html` is the source page template; use the site's page generator for shared navigation and CSP.
 
 The GLB retains articulated source frames and unit scale. It references the adjacent original `brand.png` with a same-origin URL, avoiding embedded-image blob fetches under the existing CSP. The `.blend` independently packs its fonts and image. No external tracking or layout upload is introduced.
 

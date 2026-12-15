@@ -14,6 +14,7 @@
 <h1>What slows down palletizing?</h1>
 <p class="lede">A humanoid stacks boxes from a conveyor. A mobile robot takes full pallets to dispatch. Change one step at a time and see how many pallets make it out.</p>
 <p class="hint">An illustrative 2D process model with invented timings. The Blender G1 is a visual aid. It does not simulate robot physics, measure performance, or validate safety or ROI.</p>
+<section data-palletizing-lab aria-label="Palletizing flow experiment">
 <section class="card" aria-labelledby="try">
 <h2 id="try">Run a two-minute shift</h2>
 <p class="hint" id="settings-help">Four boxes fill a pallet. One loading position, one AMR, continuous box supply. Dispatch is reached at 70% of the AMR cycle, rounded up to a whole second. The rest is the return trip.</p>
@@ -63,7 +64,8 @@
 </ul>
 <p>For a real pilot, measure time to fill a pallet, the wait for pickup, arrivals at dispatch and when someone has to step in. <a href="https://whyhumanoid.com/planner/">Plan a robot deployment</a>.</p>
 </section>
+</section>
 </main>
-<script src="/simulators/assets/palletizing-flow.js" defer></script>
+<script type="module" src="/simulators/assets/palletizing-flow.js"></script>
 </body>
 </html>

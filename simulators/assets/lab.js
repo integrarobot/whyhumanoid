@@ -1,6 +1,6 @@
 import { loadEngine } from "./engine-loader.js";
 import { rampScene, startRamp, steps } from "./ramp.js";
-import { createViewport } from "./viewport.js";
+import { createViewport } from "./viewport.js?v=3.0.0";
 import { populateLibrary } from "./library.js";
 
 const id = (value) => document.getElementById(value);
@@ -15,6 +15,7 @@ const presets = Object.freeze({ slide: [.25, 20], grip: [.7, 20], edge: [.36, 20
 const presetButtons = [...document.querySelectorAll("[data-preset]")];
 let runtime, simulation, record, previous, animation, paused = false;
 let view;
+let playbackSpeed=1,stepBudget=0;
 try {
   view = createViewport(id("viewport"));
 } catch (error) {
@@ -111,7 +112,8 @@ function stop() {
 }
 
 function animate() {
-  const frameCount = Math.min(6, steps + 1 - record.frames.length);
+  const frameCount = Math.min(Math.floor(stepBudget+=6*playbackSpeed), steps + 1 - record.frames.length);
+  stepBudget-=Math.floor(stepBudget);
   for (let i = 0; i < frameCount; i++) simulation.step();
   present();
   if (record.frames.length > steps) {
@@ -184,3 +186,5 @@ for (const input of [friction, angle]) input.addEventListener("input", displaySe
 new ResizeObserver(drawChart).observe(chart);
 displaySettings();
 if (!id("engine-grid").hasChildNodes()) populateLibrary(id("engine-grid"));
+
+id('viewport').simulatorController={get ready(){return !runButton.disabled||Boolean(simulation);},get running(){return Boolean(simulation)&&!paused;},play(){if(simulation&&paused)pauseButton.click();else runButton.click();},pause(){if(simulation&&!paused)pauseButton.click();},step(){if(!simulation)return;cancelAnimationFrame(animation);paused=true;simulation.step();present();pauseButton.textContent='Resume';id('run-state').textContent='Paused · advanced one 2 ms step';if(record.frames.length>steps)stop();},reset(){resetButton.click();},setSpeed(value){playbackSpeed=value;}};

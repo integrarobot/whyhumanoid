@@ -31,10 +31,15 @@ function start() {
   scene.scene.remove(scene.axesHelper, scene.gridHelper);
   scene.camera.position.set(0.35, -1.1, 4.2);
   scene.controls.target.set(0, 0, 0.04);
-  scene.controls.enablePan = false;
+  scene.controls.enablePan = true;
   scene.controls.minDistance = 1.8;
   scene.controls.maxDistance = 7;
   scene.controls.update();
+  const home={position:scene.camera.position.toArray(),target:scene.controls.target.toArray()};
+  const cameraState=()=>({position:scene.camera.position.toArray(),target:scene.controls.target.toArray()});
+  const fit=()=>{scene.camera.position.set(...home.position);scene.controls.target.set(...home.target);scene.controls.update();scene.render();};
+  scene.canvas.simulatorCamera={fit,getState:cameraState,preset(id){fit();if(id==='top')scene.camera.position.set(.001,.001,4.2);else if(id==='side')scene.camera.position.set(0,-4.2,.15);scene.controls.update();scene.render();}};
+  scene.canvas.addEventListener('dblclick',fit);
 
   // The upstream Robot supplies the transform chain. Our own primitive meshes visualise it.
   const robot = new Robot([[0, 0], [0, 0], [0, 0], lengths, [0, 0, 2]]);
@@ -60,7 +65,7 @@ function start() {
   let iterations = 0;
   let request = 0;
   let lastStep = 0;
-  let unchangedSteps = 0;
+  let unchangedSteps = 0, running = false, playbackSpeed = 1;
 
   function position(config, frame = 2) {
     robot.config(matrix(config.map(angle => [angle])));
@@ -98,6 +103,7 @@ function start() {
   function cancel() {
     cancelAnimationFrame(request);
     request = 0;
+    running = false;
     form.run.disabled = false;
   }
 
@@ -142,7 +148,7 @@ function start() {
   }
 
   function animate(time) {
-    if (time - lastStep < 24) {
+    if (time - lastStep < 24 / playbackSpeed) {
       request = requestAnimationFrame(animate);
       return;
     }
@@ -172,8 +178,10 @@ function start() {
     unchangedSteps = 0;
     form.run.disabled = true;
     setMessage('Solving for the joint angles…');
+    running = true;
     request = requestAnimationFrame(animate);
   });
+  scene.canvas.simulatorController={get ready(){return true;},get running(){return running;},play(){running=true;form.run.disabled=true;lastStep=0;setMessage('Solving for the joint angles…');request=requestAnimationFrame(animate);},pause(){cancel();setMessage('Solver paused.');},step(){cancel();lastStep=0;animate(performance.now()+24);cancel();},reset(){form.reset.click();},setSpeed(value){playbackSpeed=value;},getRecord:()=>({schemaVersion:1,mode:'Kinematic solver; no contact physics',targetMetres:[...target],jointAnglesRadians:[...angles],iterations,errorMetres:errorAt(position(angles)),linkLengthsMetres:[...lengths]})};
   form.reset.addEventListener('click', () => {
     angles = [...initialAngles];
     setTarget([...defaults]);

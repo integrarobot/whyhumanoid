@@ -54,6 +54,7 @@ try {
   check(await p.locator('#source-guide tbody tr').count() === 8, 'The static guide covers hardware, models, five policies, training, viewer, benchmark, USD and SDK');
   for (const policy of ['whole-body', 'legs-only']) {
     if (policy !== 'whole-body') {
+      await p.locator('#swb-asimov-settings-tab').click();
       await p.selectOption('[data-loco-policy]', policy);
       await p.locator('[data-loco-load]').click();
     }
@@ -65,7 +66,8 @@ try {
     let record = await p.evaluate(() => document.querySelector('[data-locomotion-lab]').locomotionLab.getRecord());
     check(!record.outcome.stoppedAfterFall && record.frames.at(-1).time >= 1.99, `${policy}: fresh standing dynamics remain upright for 2 s`);
     check(Math.abs(record.robot.massKg - 32.2249129654972) < 1e-5, `${policy}: model mass differs explicitly from the nominal hardware mass`);
-    await p.locator('[data-loco-reset]').click();
+    await p.locator('[data-sim-workbench=asimov] [data-swb-action=reset]').click();
+    await p.locator('#swb-asimov-task-tab').click();
     await p.locator('[data-command="0.3,0,0"]').click();
     await advance(p, 250);
     record = await p.evaluate(() => document.querySelector('[data-locomotion-lab]').locomotionLab.getRecord());
@@ -74,16 +76,16 @@ try {
     check(record.frames.every((f) => f.torques.every((v, i) => Math.abs(v) <= record.policy.config.effortLimits[i] + 1e-5)), `${policy}: every sampled torque respects its training effort limit`);
     check(record.policy.inputs === (policy === 'whole-body' ? 78 : 45) && record.policy.actions === (policy === 'whole-body' ? 23 : 12), `${policy}: the active observation and action interfaces are recorded`);
     runs.push({ policy, duration: end.time, position: end.basePosition, tiltDeg: end.tiltDeg, fallen: record.outcome.stoppedAfterFall });
-    await p.locator('[data-loco-push]').click(); await advance(p, 25);
+    await p.locator('#swb-asimov-push-tab').click();await p.locator('[data-loco-push]').click(); await advance(p, 25);
     record = await p.evaluate(() => document.querySelector('[data-locomotion-lab]').locomotionLab.getRecord());
     check(record.events.some((e) => e.type === 'push' && e.impulseNs === 10.5 && e.body === 'pelvis_link'), `${policy}: an actual timed pelvis push and its impulse enter the export`);
   }
-  const download = p.waitForEvent('download'); await p.locator('[data-loco-export]').click();
+  const download = p.waitForEvent('download'); await p.locator('[data-sim-workbench=asimov] [data-swb-action=export]').click();
   const saved = await download, record = JSON.parse(readFileSync(await saved.path()));
   check(record.engine.name === 'MuJoCo' && record.frames.length > 200 && record.assetManifest.files.length > 25 && record.policy.revision && !record.outcome.hardwareValidated, 'Downloaded experiment contains measured states, engine, exact policy/model provenance and scope');
-  await p.locator('[data-loco-reset]').click(); await p.locator('[data-loco-run]').click();
+  await p.locator('[data-sim-workbench=asimov] [data-swb-action=reset]').click(); await p.locator('[data-sim-workbench=asimov] [data-swb-action=play]').click();
   await p.waitForFunction(() => parseFloat(document.querySelector('[data-loco-time]').textContent) > .1);
-  await p.locator('[data-loco-run]').click();
+  await p.locator('[data-sim-workbench=asimov] [data-swb-action=play]').click();
   const paused = await p.locator('[data-loco-time]').textContent(); await p.waitForTimeout(100);
   check(await p.locator('[data-loco-time]').textContent() === paused, 'Pause stops physics without changing measured time');
   await p.locator('[data-loco-friction]').evaluate((e) => { e.value = '.2'; e.dispatchEvent(new Event('input', { bubbles: true })); });

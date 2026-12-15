@@ -1,3 +1,4 @@
+import { attachSimulatorCamera } from "./simulator-camera.js?v=3.0.0";
 import * as THREE from "./vendor/three/three.module.min.js";
 import { createCalvinIllustration } from "./calvin-illustration.js";
 import { drawCalvinTelemetry } from "./calvin-telemetry.js";
@@ -35,7 +36,7 @@ let renderer, camera, scene, illustration, arrow, engine, model, data, compariso
 let recordings = [];
 let phase = "idle";
 let animation;
-let playhead = 0;
+let playhead = 0, orbit, playbackSpeed=1, frameBudget=0;
 
 function createView() {
   scene = new THREE.Scene();
@@ -45,6 +46,8 @@ function createView() {
   mount.append(renderer.domElement);
   camera = new THREE.PerspectiveCamera(33, 1, .05, 40);
   camera.up.set(0, 0, 1);
+  orbit=attachSimulatorCamera(camera,renderer.domElement,{target:[0,0,.78],position:[3.75,-1.05,1.68],changed:()=>renderer.render(scene,camera)});
+  mount.simulatorCamera=orbit;
   const grid = new THREE.GridHelper(10, 40, 0x5b5750, 0x323135);
   grid.rotation.x = Math.PI / 2;
   scene.add(grid, new THREE.HemisphereLight(0xf7ede1, 0x56514e, 2.1));
@@ -71,8 +74,7 @@ function render() {
   const deadZone = Math.min(.38, camera.aspect * .16);
   const followX = focus.x - THREE.MathUtils.clamp(focus.x, -deadZone, deadZone);
   const followY = focus.y - THREE.MathUtils.clamp(focus.y, -deadZone, deadZone);
-  camera.position.set(3.75 + followX, -1.05 + followY, 1.68);
-  camera.lookAt(followX, followY, .78);
+  orbit.follow([followX, followY, .78]);
   renderer.render(scene, camera);
 }
 
@@ -276,7 +278,8 @@ function finish() {
 function runFrame() {
   try {
     const end = Number(replay.max);
-    for (let count = 0; count < 3 && playhead < end; count += 1) {
+    frameBudget+=3*playbackSpeed;const batch=Math.floor(frameBudget);frameBudget-=batch;
+    for (let count = 0; count < batch && playhead < end; count += 1) {
       for (const recording of recordings) advance(recording);
       playhead += 1;
     }
@@ -404,7 +407,7 @@ play.addEventListener("click", () => {
   let firstFrame;
   const replayFrame = (now) => {
     firstFrame ??= now;
-    playhead = Math.min(end, start + Math.floor((now - firstFrame) / (1000 * timestep)));
+    playhead = Math.min(end, start + Math.floor((now - firstFrame) * playbackSpeed / (1000 * timestep)));
     present(playhead);
     if (playhead < end) animation = requestAnimationFrame(replayFrame);
     else {
@@ -431,3 +434,5 @@ download.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 showInputs();
+
+mount.simulatorController={get ready(){return phase!=='loading';},get running(){return ['running','replaying'].includes(phase);},play(){if(phase==='paused')pause.click();else if(recordings.length&&playhead<Number(replay.max))play.click();else run.click();},pause(){if(phase==='running')pause.click();else if(phase==='replaying')play.click();},step(){if(!recordings.length)return;cancelAnimationFrame(animation);if(phase==='running'||phase==='paused'){for(const recording of recordings)if(!recording.summary)advance(recording);playhead=Math.min(Number(replay.max),playhead+1);phase='paused';}else{playhead=Math.min(Number(replay.max),playhead+1);phase='idle';}present(playhead);setControls();},reset(){reset.click();},setSpeed(value){const replaying=phase==='replaying';if(replaying)play.click();playbackSpeed=value;if(replaying)play.click();}};

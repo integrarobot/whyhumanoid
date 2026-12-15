@@ -1307,15 +1307,16 @@ export const softwarePaths = () => (softwareAtlasExists() ? (() => {
 // Robot model explorer (1 Dec 2026): the reviewed list of third-party models, read once (tools/robot-model-explorer.json).
 let explorerCache = null;
 const explorerData = () => (explorerCache ??= readExplorer());
-const simulatorLabs = ['native', 'uaibot', 'bambot', 'reachy', 'rwm-lite', 'humanoid-workcell', 'asimov-1', 'palletizing-flow'];
+const { workbenchLabPages: simulatorLabs } = await import('../simulators/assets/simulator-workbench-profiles.js');
 const simulatorStyle = () => `<link rel="stylesheet" href="/simulators/assets/lab.css?v=${assetVersion('simulators/assets/lab.css')}">\n`;
+const simulatorWorkbenchAssets = () => `<link rel="stylesheet" href="/simulators/assets/simulator-workbench.css?v=${assetVersion('simulators/assets/simulator-workbench.css')}">\n<script type="module" src="/simulators/assets/simulator-workbench.js?v=${assetVersion('simulators/assets/simulator-workbench.js')}"></script>\n`;
 function simulatorPages(files) {
   const atlas = simulatorsAtlas();
   const calvinAssets = `<link rel="stylesheet" href="/simulators/assets/calvin.css?v=${assetVersion('simulators/assets/calvin.css')}">`;
   const taskAssets = ['task-lab', 'task-engine-picker'].map((name) => `<link rel="stylesheet" href="/simulators/assets/${name}.css?v=${assetVersion(`simulators/assets/${name}.css`)}">`).join('\n');
   const physicalAssets = `<link rel="stylesheet" href="/simulators/assets/physical-lab.css?v=${assetVersion('simulators/assets/physical-lab.css')}">\n`;
-  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell-feature.css?v=${assetVersion('simulators/assets/workcell-feature.css')}">\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
-    `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n');
+  const landingHead = simulatorStyle() + `<link rel="stylesheet" href="/simulators/assets/workcell/workcell.css?v=3.0.0">\n<script type="module" src="/simulators/assets/workcell/workcell.js?v=3.0.0"></script>\n` + `<link rel="stylesheet" href="/simulators/assets/locomotion-lab.css?v=${assetVersion('simulators/assets/locomotion-lab.css')}">` + physicalAssets + taskAssets + ['locomotion-lab', 'simulator-library', 'legacy-labs'].map((name) =>
+    `<script type="module" src="/simulators/assets/${name}.js?v=${assetVersion(`simulators/assets/${name}.js`)}"></script>`).concat(calvinAssets).join('\n') + simulatorWorkbenchAssets();
   files.set('simulators/index.html', page({
     title: 'Simulators: run and compare robot physics · whyhumanoid',
     description: 'Plan a Unitree G1 workcell with OEM geometry and joint limits, run published Asimov walking policies and explore the full simulator library.',
@@ -1341,10 +1342,13 @@ ${review}`, head: (previous ? softwareHead() : '') + simulatorStyle(),
   for (const name of simulatorLabs) {
     const { title, description, head, body } = simulatorLabPage(name);
     const path = `/simulators/labs/${name}/`;
-    const labHead = head.replace(/(href|src)="(\/simulators\/assets\/(?:locomotion-lab|palletizing-flow)\.(?:css|js))"/g,
-      (_, attr, url) => `${attr}="${url}?v=${assetVersion(url.slice(1))}"`);
+    const labHead = head.replace(/(href|src)="([^"?]+)(?:\?[^"]*)?"/g, (original,attr,url)=>{
+      if(/^(?:https?:|data:)/.test(url))return original;
+      const asset=url.startsWith('/')?url.slice(1):`simulators/labs/${name}/${url.replace(/^\.\//,'')}`;
+      return existsSync(new URL(asset,root))?`${attr}="${url}?v=${assetVersion(asset)}"`:original;
+    });
     files.set(`simulators/labs/${name}/index.html`, page({
-      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + '\n',
+      title, description, path, section: 'simulators', wide: true, head: simulatorStyle() + labHead + simulatorWorkbenchAssets(),
       body: `${crumbs([['/', 'Why Humanoid?'], ['/simulators/', 'Simulators'], [null, title.split(' · ')[0]]])}\n${body}`,
     }));
   }

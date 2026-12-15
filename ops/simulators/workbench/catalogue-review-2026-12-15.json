@@ -1,0 +1,514 @@
+{
+  "reviewedAt": "2026-12-15",
+  "count": 21,
+  "scope": "All published catalogue profiles reviewed; not a claim that external installations were run",
+  "simulators": [
+    {
+      "slug": "mujoco",
+      "name": "MuJoCo",
+      "functioning": "MuJoCo advances a multibody model in time. An MJCF model defines bodies, joints, actuators, contact geometry and sensors. The engine computes forces and constraints before integrating the next state.",
+      "requirements": [
+        "Native releases cover Linux x86-64/AArch64, Windows x86-64 and universal macOS.",
+        "The single-threaded WebAssembly package works in modern browsers without special headers. The multithreaded build uses SharedArrayBuffer and requires cross-origin isolation."
+      ],
+      "sources": [
+        {
+          "url": "https://mujoco.readthedocs.io/en/stable/overview.html",
+          "title": "MuJoCo documentation"
+        },
+        {
+          "url": "https://github.com/google-deepmind/mujoco",
+          "title": "MuJoCo source project"
+        },
+        {
+          "url": "https://github.com/google-deepmind/mujoco/blob/main/wasm/README.md",
+          "title": "Official MuJoCo Wasm bindings"
+        },
+        {
+          "url": "https://github.com/google-deepmind/mujoco_menagerie",
+          "title": "MuJoCo Menagerie"
+        }
+      ]
+    },
+    {
+      "slug": "newton",
+      "name": "Newton",
+      "functioning": "Newton uses NVIDIA Warp to represent simulated worlds, articulations, collisions and solvers behind a common Python interface. The selected solver advances the model and writes the next simulation state.",
+      "requirements": [
+        "Current install documentation lists Linux and Windows targets and CPU-only operation on macOS. GPU driver and architecture requirements depend on the Warp build.",
+        "Record the package, Warp and solver versions when reproducing an experiment."
+      ],
+      "sources": [
+        {
+          "url": "https://newton-physics.github.io/newton/stable/guide/overview.html",
+          "title": "Newton overview"
+        },
+        {
+          "url": "https://newton-physics.github.io/newton/stable/faq.html",
+          "title": "Newton FAQ"
+        },
+        {
+          "url": "https://newton-physics.github.io/newton/stable/guide/installation.html",
+          "title": "Newton installation guide"
+        },
+        {
+          "url": "https://newton-physics.github.io/newton/stable/solvers/index.html",
+          "title": "Newton solver guide"
+        }
+      ]
+    },
+    {
+      "slug": "isaac-sim",
+      "name": "NVIDIA Isaac Sim",
+      "functioning": "Isaac Sim combines USD-based scene composition, physics, rendering and robot integration in an Omniverse application. The physics backend updates the scene and sensor models provide synthetic observations to scripts or a robot stack.",
+      "requirements": [
+        "Use the documented driver, operating system, memory and GPU requirements for the chosen release. The documented container route is Linux.",
+        "A browser client requires a separately running Isaac Sim instance and compatible network setup."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/index.html",
+          "title": "What is Isaac Sim?"
+        },
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html",
+          "title": "Isaac Sim requirements"
+        },
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/install_container.html",
+          "title": "Isaac Sim Docker installation"
+        },
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/manual_livestream_clients.html",
+          "title": "Isaac Sim livestream clients"
+        },
+        {
+          "url": "https://docs.isaacsim.omniverse.nvidia.com/latest/common/legal.html",
+          "title": "Isaac Sim legal notices"
+        }
+      ]
+    },
+    {
+      "slug": "genesis-world",
+      "name": "Genesis World",
+      "functioning": "Genesis World exposes a unified multiphysics simulation and rendering stack through Python. Its Quadrants compiler targets different compute backends. The simulation updates scene state across its configured solvers, and Nyx provides a photorealistic rendering option.",
+      "requirements": [
+        "Install platform-compatible PyTorch and the genesis-world package. Current documentation lists Linux, macOS and Windows, with CPU, NVIDIA, AMD and Apple Silicon options."
+      ],
+      "sources": [
+        {
+          "url": "https://genesis-world.readthedocs.io/en/latest/",
+          "title": "Genesis World documentation"
+        },
+        {
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+          "title": "Genesis World source"
+        },
+        {
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html",
+          "title": "Genesis World installation"
+        },
+        {
+          "url": "https://genesis-world.readthedocs.io/en/latest/user_guide/configuration/initialization.html",
+          "title": "Genesis World initialization and backends"
+        }
+      ]
+    },
+    {
+      "slug": "gazebo",
+      "name": "Gazebo",
+      "functioning": "Gazebo loads a world and robot models from SDF. A server runs simulation systems such as physics and sensors. A separate GUI can display state while plugins and ROS 2 bridges connect controllers and other software.",
+      "requirements": [
+        "Follow the Harmonic install instructions for the host. Use the documented matching ROS release and vendor packages if running a ROS 2 stack."
+      ],
+      "sources": [
+        {
+          "url": "https://gazebosim.org/docs/harmonic/getstarted/",
+          "title": "Gazebo Harmonic getting started"
+        },
+        {
+          "url": "https://gazebosim.org/docs/harmonic/sensors/",
+          "title": "Gazebo Harmonic sensors"
+        },
+        {
+          "url": "https://gazebosim.org/docs/harmonic/ros_installation/",
+          "title": "Gazebo and ROS installation"
+        },
+        {
+          "url": "https://gazebosim.org/docs/harmonic/install/",
+          "title": "Gazebo Harmonic installation"
+        },
+        {
+          "url": "https://github.com/gazebosim/gz-sim",
+          "title": "Gazebo Sim source repository"
+        }
+      ]
+    },
+    {
+      "slug": "uaibot",
+      "name": "UAIbot",
+      "functioning": "UAIbot presents robots and geometric objects in interactive 3D. In UAIbotJS, link configuration and transforms define the robot pose, and the animation loop renders scenes that can respond to user input.",
+      "requirements": [
+        "Interactive JavaScript 3D needs a modern browser with WebGL. The Python examples use the separate UAIbotPy setup."
+      ],
+      "sources": [
+        {
+          "url": "https://uaibot.github.io/",
+          "title": "UAIbot project"
+        },
+        {
+          "url": "https://uaibot.github.io/docs/User_Guide/UAIbotJS_quickstart.html",
+          "title": "UAIbotJS quickstart"
+        },
+        {
+          "url": "https://github.com/UAIbot/UAIbotJS/blob/v1.0.1/LICENSE.md",
+          "title": "UAIbotJS 1.0.1 license"
+        }
+      ]
+    },
+    {
+      "slug": "bambot",
+      "name": "BamBot",
+      "functioning": "BamBot offers browser scenes selected by robot model. The project connects simulated scenes, low-cost robot designs and assembly guides so users can explore a model before building hardware.",
+      "requirements": [
+        "Use a modern browser capable of rendering the published scene. Pin the source and robot assets before mirroring a particular scene."
+      ],
+      "sources": [
+        {
+          "url": "https://bambot.org/",
+          "title": "BamBot scenes and assembly"
+        },
+        {
+          "url": "https://github.com/timqian/bambot",
+          "title": "BamBot source repository"
+        }
+      ]
+    },
+    {
+      "slug": "reachy-2",
+      "name": "Reachy 2 Simulation",
+      "functioning": "Pollen Robotics provides a standalone Reachy 2 container. Its launch configuration starts a simulated robot and exposes interfaces to view and program it. The provider documents Gazebo and MuJoCo launch examples.",
+      "requirements": [
+        "The published image targets linux/amd64. The provider documents Docker and Apple Silicon emulation through Docker Desktop and Rosetta."
+      ],
+      "sources": [
+        {
+          "url": "https://hub.docker.com/r/pollenrobotics/reachy2",
+          "title": "Reachy 2 official container"
+        },
+        {
+          "url": "https://github.com/pollen-robotics/Reachy2-UnityDigitalTwin",
+          "title": "Reachy 2 Unity Digital Twin"
+        }
+      ]
+    },
+    {
+      "slug": "lucky-engine",
+      "name": "Lucky Engine",
+      "functioning": "Lucky Engine combines a desktop scene editor and MuJoCo physics. The editor assembles robots and objects, launches the scene and supports a vendor workflow for recording simulation data.",
+      "requirements": [
+        "The 2026.3 install guide lists Windows 10 version 1809 or later and 64-bit Linux, with .NET 9 SDK or higher. Hardware ray tracing is needed for the path-traced mode."
+      ],
+      "sources": [
+        {
+          "url": "https://luckyrobots.com/download",
+          "title": "Lucky Engine download"
+        },
+        {
+          "url": "https://docs.luckyrobots.com/stable/get-started/",
+          "title": "Lucky Engine getting started"
+        },
+        {
+          "url": "https://github.com/google-deepmind/mujoco",
+          "title": "MuJoCo upstream license"
+        },
+        {
+          "url": "https://luckyrobots.com/license",
+          "title": "Lucky Engine Software Licence Agreement"
+        }
+      ]
+    },
+    {
+      "slug": "abb-robotstudio",
+      "name": "ABB RobotStudio",
+      "functioning": "RobotStudio models industrial robot cells and uses ABB virtual controllers to run and check robot programs before commissioning. The cloud product provides browser access and collaboration with the desktop workflow.",
+      "requirements": [
+        "Desktop and Cloud have different delivery requirements. Use the ABB system requirements and eligible license corresponding to the selected edition."
+      ],
+      "sources": [
+        {
+          "url": "https://one.robotics.abb.com/en/software/p/RobotStudio",
+          "title": "ABB RobotStudio product page"
+        },
+        {
+          "url": "https://www.abb.com/global/en/areas/robotics/products/software/robotstudio-suite/robotstudio-cloud",
+          "title": "ABB RobotStudio Cloud"
+        }
+      ]
+    },
+    {
+      "slug": "simulink",
+      "name": "Simulink",
+      "functioning": "Simulink models dynamic systems as block diagrams. Simulation evaluates blocks and model states along a time axis using a configured solver. Robotics applications typically specify a plant, controller, signals and required toolboxes.",
+      "requirements": [
+        "Use a compatible MATLAB and Simulink installation with required products, or sign in to a supported Simulink Online configuration."
+      ],
+      "sources": [
+        {
+          "url": "https://www.mathworks.com/products/simulink.html",
+          "title": "Simulink product overview"
+        },
+        {
+          "url": "https://www.mathworks.com/help/simulink/slref/simulink-concepts-simulation.html",
+          "title": "Simulink simulation concepts"
+        },
+        {
+          "url": "https://www.mathworks.com/products/simulink-online.html",
+          "title": "Simulink Online"
+        }
+      ]
+    },
+    {
+      "slug": "robotic-world-model",
+      "name": "Robotic World Model",
+      "functioning": "The published research models learn to predict robot-state transitions from data. Predicted rollouts provide a simulation environment for robust policy optimization and offline model-based reinforcement learning in the tasks studied.",
+      "requirements": [
+        "Reproduction follows the repository’s instructions and requires the matching task, dependencies and training assets or checkpoint."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/leggedrobotics/robotic_world_model",
+          "title": "Robotic World Model source"
+        },
+        {
+          "url": "https://sites.google.com/view/roboticworldmodel",
+          "title": "Robotic World Model research site"
+        },
+        {
+          "url": "https://github.com/leggedrobotics/robotic_world_model_lite/blob/13a798e9d35dabf12c0e6e02977b25ec64dfb2bd/readme.md",
+          "title": "ETH Zurich Robotic World Model Lite"
+        }
+      ]
+    },
+    {
+      "slug": "webots",
+      "name": "Webots",
+      "functioning": "Webots combines a robot and world editor with controllers, actuators and simulated sensors. A controller advances the world in steps and commands the devices defined in the robot model.",
+      "requirements": [
+        "Native installation is documented for Linux, Windows and macOS. A published interactive web simulation additionally needs its model, controller and deployment configuration on a server.",
+        "The basic streaming server and the interactive cloud workflow have different control arrangements. Confirm a working session and supported input controls before advertising an embedded live laboratory."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/cyberbotics/webots",
+          "title": "Webots official project"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/reference/motor.md",
+          "title": "Webots Motor reference"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/samples-howto.md",
+          "title": "Webots official How-to examples"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/webots-cloud.md",
+          "title": "Webots.cloud documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/cyberbotics/webots/master/docs/guide/web-streaming.md",
+          "title": "Webots Web Streaming documentation"
+        }
+      ]
+    },
+    {
+      "slug": "pybullet",
+      "name": "PyBullet / Bullet",
+      "functioning": "Bullet supplies collision detection and multibody physics. PyBullet exposes that engine to Python so a program can load a model, command joints and step the simulation while reading the resulting state.",
+      "requirements": [
+        "PyBullet installs as a Python package. Bullet C++ is documented across Windows, Linux and macOS, with optional OpenGL requirements for graphical examples.",
+        "Use a fixed timestep, recorded solver settings and the same model and controller when repeating an experiment. The official IK example explicitly selects stepped execution."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/bulletphysics/bullet3",
+          "title": "Bullet Physics official repository"
+        },
+        {
+          "url": "https://github.com/bulletphysics/bullet3/blob/master/examples/pybullet/examples/inverse_kinematics.py",
+          "title": "Official PyBullet inverse-kinematics example"
+        }
+      ]
+    },
+    {
+      "slug": "drake",
+      "name": "Drake",
+      "functioning": "Drake connects multibody dynamics, mathematical optimization and control in a C++ and Python toolbox. It exposes the structure of the model and its equations for planning and analysis alongside simulation.",
+      "requirements": [
+        "Official installation targets include specified Linux and macOS configurations, with pip, APT and binary options. Check the current platform matrix and rendering setup for the selected release.",
+        "Record the model, task constraints, controller and solver for both luggage pulling and floor pickup. Interactive remote computation requires a running native process behind the web viewer."
+      ],
+      "sources": [
+        {
+          "url": "https://drake.mit.edu/",
+          "title": "Drake official overview"
+        },
+        {
+          "url": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_inverse_kinematics.html",
+          "title": "Drake InverseKinematics API"
+        },
+        {
+          "url": "https://drake.mit.edu/doxygen_cxx/group__drake__contacts.html",
+          "title": "Contact Modeling in Drake"
+        },
+        {
+          "url": "https://drake.mit.edu/doxygen_cxx/classdrake_1_1visualization_1_1_meshcat_pose_sliders.html",
+          "title": "Drake MeshcatPoseSliders API"
+        },
+        {
+          "url": "https://drake.mit.edu/installation.html",
+          "title": "Drake installation and quickstart"
+        },
+        {
+          "url": "https://github.com/RobotLocomotion/drake/blob/master/LICENSE.TXT",
+          "title": "Drake BSD licence"
+        }
+      ]
+    },
+    {
+      "slug": "coppeliasim",
+      "name": "CoppeliaSim",
+      "functioning": "CoppeliaSim combines scene objects, kinematic motion and dynamics. Its physics backend can be selected from several engines, while scripts or external programs drive joints and step the simulation.",
+      "requirements": [
+        "Remote control requires a running CoppeliaSim installation and the appropriate interface plugin and add-on. The Python ZeroMQ client is a client of that process, not a browser physics engine.",
+        "Confirm the applicable commercial and plugin licences before offering public third-party sessions. Vortex integration additionally documents a vendor licence-key workflow."
+      ],
+      "sources": [
+        {
+          "url": "https://manual.coppeliarobotics.com/en/dynamicsModule.htm",
+          "title": "CoppeliaSim dynamics documentation"
+        },
+        {
+          "url": "https://manual.coppeliarobotics.com/en/sim/simSetJointTargetPosition.htm",
+          "title": "CoppeliaSim joint position target API"
+        },
+        {
+          "url": "https://manual.coppeliarobotics.com/en/zmqRemoteApiOverview.htm",
+          "title": "CoppeliaSim ZeroMQ remote API"
+        },
+        {
+          "url": "https://manual.coppeliarobotics.com/en/licensing.htm",
+          "title": "CoppeliaSim licensing"
+        },
+        {
+          "url": "https://github.com/CoppeliaRobotics/coppeliaSimLib",
+          "title": "CoppeliaSim core library licence"
+        }
+      ]
+    },
+    {
+      "slug": "sapien",
+      "name": "SAPIEN",
+      "functioning": "SAPIEN builds scenes from rigid actors and articulated links, with PhysX systems advancing physical state and a separate rendering system producing the view. Python programs set materials, drives and simulation steps.",
+      "requirements": [
+        "The SAPIEN 3.0 installation guide documents Linux and experimental Windows support, with GPU requirements for rendering and NVIDIA hardware for GPU simulation. Check the exact release and backend.",
+        "Native Python installation and a tested scene are required before advertising a live adapter. Keep the physics timestep, joint losses and drive gains in every exported experiment."
+      ],
+      "sources": [
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html",
+          "title": "SAPIEN 3.0 physics tutorial"
+        },
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/create_articulations.html",
+          "title": "SAPIEN create articulations"
+        },
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/robotics/pid.html",
+          "title": "SAPIEN drive a robot with PID control"
+        },
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/contact.html",
+          "title": "SAPIEN contact tutorial"
+        },
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/installation.html",
+          "title": "SAPIEN 3.0 installation"
+        },
+        {
+          "url": "https://github.com/haosulab/SAPIEN/blob/master/LICENSE",
+          "title": "SAPIEN official licence"
+        }
+      ]
+    },
+    {
+      "slug": "maniskill",
+      "name": "ManiSkill",
+      "functioning": "ManiSkill defines robot-learning tasks, observations, actions and episode outcomes on top of SAPIEN. A chosen controller translates policy actions into joint control signals while the underlying simulator advances the scene.",
+      "requirements": [
+        "The project best supports Linux. Its current matrix distinguishes CPU simulation, GPU simulation and rendering across Linux, Windows, WSL and macOS; GPU simulation is documented for Linux with NVIDIA hardware.",
+        "The Python package and Vulkan rendering setup are documented. Public fresh execution requires a tested native session or runner; the linked Colab workflow uses remote compute."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/mani-skill/ManiSkill",
+          "title": "ManiSkill 3 official project"
+        },
+        {
+          "url": "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html",
+          "title": "ManiSkill controllers and action spaces"
+        },
+        {
+          "url": "https://sapien-sim.github.io/docs/user_guide/getting_started/physics.html",
+          "title": "Underlying SAPIEN physics"
+        },
+        {
+          "url": "https://github.com/mani-skill/ManiSkill/blob/main/LICENSE",
+          "title": "ManiSkill repository licence"
+        }
+      ]
+    },
+    {
+      "slug": "unity-robotics",
+      "name": "Unity Robotics / Simulation Pro",
+      "functioning": "Adds robot import, simulated sensors and ROS messaging workflows to Unity.",
+      "requirements": [
+        "Current Hub documentation specifies Unity 6.3 or newer and Simulation Pro; ROS setup is separate. Access and package terms need checking."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Unity-Technologies/Unity-Robotics-Hub",
+          "title": "Unity Robotics / Simulation Pro official documentation"
+        }
+      ]
+    },
+    {
+      "slug": "unreal-engine",
+      "name": "Unreal Engine for robotics simulation",
+      "functioning": "Provides rendering, physics and environment tooling used in robotics simulation platforms.",
+      "requirements": [
+        "Requires an engine installation and a task-specific robotics integration. Engine version, physics backend, assets and commercial terms must be specified."
+      ],
+      "sources": [
+        {
+          "url": "https://www.unrealengine.com/spotlights/ue5-is-becoming-the-platform-of-choice-for-robotics-simulation",
+          "title": "Unreal Engine for robotics simulation official documentation"
+        }
+      ]
+    },
+    {
+      "slug": "physx",
+      "name": "NVIDIA PhysX",
+      "functioning": "Provides rigid-body, articulation and multiphysics simulation primitives used in robot simulation applications.",
+      "requirements": [
+        "Integrate the SDK or a compatible application and select a supported CPU/GPU backend and release. A realistic scene is not physical validation."
+      ],
+      "sources": [
+        {
+          "url": "https://developer.nvidia.com/physx-sdk",
+          "title": "NVIDIA PhysX SDK official overview"
+        }
+      ]
+    }
+  ]
+}

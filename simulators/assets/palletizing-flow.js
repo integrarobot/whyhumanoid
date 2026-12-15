@@ -1,3 +1,4 @@
+import {attachFlatCamera} from './simulator-camera-2d.js?v=3.0.0';
 (() => {
 'use strict';
 const presets = {baseline:[6,42], stack:[3,42], move:[6,18]};
@@ -22,7 +23,10 @@ function simulate(stackSec, moveSec) {
   }
   return {frames, ...frames[horizon]};
 }
-let frames, raf=0, start=0, at=0;
+const workspace = lab.querySelector('[data-palletizing-lab]');
+const scene = lab.querySelector('svg.scene');
+const time = document.createElement('span'); time.dataset.palletTime=''; workspace.append(time);
+let frames, raf=0, start=0, at=0, playbackSpeed=1;
 let motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let base = simulate(...presets.baseline);
 const settings = () => [Number($('stack').value),Number($('move').value)];
@@ -41,6 +45,7 @@ function draw(r,subsecond=0) {
   moving.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
   moving.setAttribute('visibility',!r.blocked&&phase>=.23?'visible':'hidden');
   const action = r.blocked?'Full pallet waiting for pickup':r.transit?(r.loaded?'AMR carrying a full pallet':'AMR returning after delivery'):'Loading position available';
+  time.textContent=r.t+' / '+horizon+' s';
   $('scene-stage').textContent = r.t+' / '+horizon+' s · '+action+' · '+r.delivered+' at dispatch';
 }
 function display(prefix, r) {
@@ -68,20 +73,34 @@ lab.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',
 }));
 [$('stack'),$('move')].forEach(el=>el.addEventListener('input',compare));
 $('compare').addEventListener('click',compare);
-$('replay').addEventListener('click',()=>{
+function play(){
+  stop();
   if(at>=horizon)at=0;
   if(motion.matches){at=Math.min(horizon,at+10);draw(frames[at]);return}
   $('pause').disabled=false;$('replay').disabled=true;
   const from=at;start=performance.now();
   function tick(now){
-    at=Math.min(horizon,from+Math.floor((now-start)/95));
-    draw(frames[at],at<horizon?((now-start)/95)%1:0);
+    at=Math.min(horizon,from+Math.floor((now-start)*playbackSpeed/95));
+    draw(frames[at],at<horizon?((now-start)*playbackSpeed/95)%1:0);
     if(at<horizon)raf=requestAnimationFrame(tick);else stop();
   }
   raf=requestAnimationFrame(tick);
-});
+}
+$('replay').addEventListener('click',play);
 $('pause').addEventListener('click',stop);
 motion.addEventListener('change',()=>{stop();$('replay').textContent=motion.matches?'Step 10 seconds':'Play sequence'});
 lab.querySelectorAll('.presets,#controls,.actions').forEach(el=>el.removeAttribute('hidden'));
 compare();
+const camera=attachFlatCamera(scene,()=>{
+  const {scale,x,y}=camera.getState();
+  const width=740/scale,height=270/scale;
+  scene.setAttribute('viewBox',`${(740-width)/2-x*740/Math.max(1,scene.clientWidth)/scale} ${(270-height)/2-y*270/Math.max(1,scene.clientHeight)/scale} ${width} ${height}`);
+});
+workspace.simulatorController=scene.simulatorController={
+  get ready(){return Boolean(frames);},get running(){return Boolean(raf);},
+  play,pause:stop,reset:compare,
+  step(){stop();at=at>=horizon?0:at+1;draw(frames[at]);},
+  setSpeed(rate){const active=Boolean(raf);stop();playbackSpeed=Math.max(.25,Math.min(2,Number(rate)||1));if(active)play();},
+  getRecord(){return {schema:'whyhumanoid-palletizing-flow-v1',scope:'Illustrative 2D process model. Invented timings; no robot dynamics, performance, safety or ROI validation.',settings:{secondsPerBox:settings()[0],amrCycleSeconds:settings()[1],horizonSeconds:horizon,boxesPerPallet:4},presentation:{modelSecondsPerWallSecond:1000/95,relativeRate:playbackSpeed},baseline:base,scenario:{frames,...frames[horizon]},atSeconds:at};}
+};
 })();
