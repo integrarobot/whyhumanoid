@@ -37,7 +37,7 @@
       "status": [
         [
           "Package available",
-          "Yes. An independent review is pending"
+          "Yes, with a known defect. Not approved by the independent review"
         ],
         [
           "Installation verified on a company computer",
@@ -47,7 +47,11 @@
           "Use validated in a company pilot",
           "Pending"
         ]
-      ]
+      ],
+      "notice": {
+        "title": "Known defect in version 0.1.0",
+        "text": "The joint speed check can pass when it should fail. It does not check joints that copy the movement of another joint, such as some gripper fingers, so one of them can exceed its speed limit without a warning. Do not rely on the speed result of this version. An independent review found the defect and has not approved this version. A corrected version is in preparation."
+      }
     }
   ]
 }

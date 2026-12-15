@@ -1,4 +1,7 @@
 /* Robot Simulator Builder: landing entry and download page. Uses the catalogue tokens. */
+.builder-notice { max-width:75ch; margin:20px 0; padding:14px 18px; border:1px solid var(--amber-hi); border-left-width:4px; }
+.builder-notice :is(h2, h3) { margin:0 0 6px; padding:0; border:0; font-size:1.15rem; }
+.builder-notice p { margin:0; }
 .simulators-lab .builder-entry { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:24px 40px; align-items:center; }
 .builder-entry img, .builder-hero img, .builder-diagram { display:block; width:100%; height:auto; border:1px solid var(--line-2); }
 .builder-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
